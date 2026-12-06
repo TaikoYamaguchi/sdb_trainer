@@ -4,7 +4,12 @@ on:
     branches: [agent/issue-7-supero-u2]
     paths:
       - '.github/workflows/supero-u2-product.yml'
-      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/*product*'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_cancel.dart'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_device.sh'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/receiver.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh'
       - 'flutter/**'

@@ -27,6 +27,27 @@ Element? locate(bool Function(Widget widget) test) {
   return found;
 }
 
+Future<void> verifyTimerNotification({required bool present}) async {
+  final elapsed = Stopwatch()..start();
+  var consecutive = 0;
+  var samples = 0;
+  while (elapsed.elapsed < const Duration(seconds: 5)) {
+    final active = await notifications.getActiveNotifications();
+    final timer = active.where((notice) => notice.id == 0).toList();
+    if (timer.any((notice) => notice.channelId != 'Supero' || notice.tag != null)) {
+      throw StateError('Unexpected channel or tag for timer ID 0');
+    }
+    samples++;
+    consecutive = (timer.isNotEmpty == present) ? consecutive + 1 : 0;
+    if (consecutive >= (present ? 1 : 3)) {
+      print('U2_TIMER_OBSERVED id=0 present=$present samples=$samples elapsed_ms=${elapsed.elapsedMilliseconds}');
+      return;
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 150));
+  }
+  throw StateError('Timer ID 0 did not reach present=$present in five seconds ($samples samples)');
+}
+
 Future<void> observeUpdate() async {
   final client = HttpClient()..connectionTimeout = const Duration(seconds: 3);
   Future<String> mode() async {
@@ -78,13 +99,11 @@ Future<void> observeUpdate() async {
           final timer = app.read<RoutineTimeProvider>();
           if (timer.isstarted) throw StateError('Unexpected synthetic workout timer at start');
           await timer.routinecheck(0);
-          if (!(await notifications.getActiveNotifications()).any((n) => n.id == 0)) {
-            throw StateError('Missing package timer before logout');
-          }
+          if (!timer.isstarted) throw StateError('Routine provider did not start');
+          await verifyTimerNotification(present: true);
           await timer.routinecheck(0);
-          if (timer.isstarted || (await notifications.getActiveNotifications()).any((n) => n.id == 0)) {
-            throw StateError('Timer notification survived the stop action');
-          }
+          if (timer.isstarted) throw StateError('Routine provider did not stop');
+          await verifyTimerNotification(present: false);
           if (!app.mounted || !await userLogOut(app)) throw StateError('Product logout failed');
           stage = 'product-revoked';
           continue;
