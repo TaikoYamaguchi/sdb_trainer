@@ -10,6 +10,8 @@
 
 Upstream merged the HTTPX change on 4 December. The smallest ordinary recovery is a stable Firebase release containing that change. Refresh both direct releases, run the strict build and pip check, capture the resolved graph and have it independently verified. An earlier change to the stable-version requirement needs an explicit decision with scope and expiry. Neither scratch build was promoted. [Upstream change](https://github.com/firebase/firebase-admin-python/pull/1014) · [Compatibility diagnostic](evidence/freeze-v3/python-diagnostic-build.txt) · [Upstream diagnostic](evidence/freeze-v3/python-upstream-build.txt)
 
+In the diagnostic image, bcrypt and Pillow installed CPython 3.15 ARM64 wheels. psycopg2 2.9.13 built a CPython 3.15 ARM64 wheel from its source archive. Celery 5.7.0's tagged release notes list 3.15 under supported versions, while their introduction and the PyPI classifiers stop at 3.14. The tagged CI matrix includes 3.15 on Linux. Preserve that discrepancy and verify a real isolated broker/worker in U5. U0's installation evidence covers dependency resolution only. [Diagnostic build log](evidence/freeze-v3/python-diagnostic-build.txt) · [Tagged Celery notes](https://github.com/celery/celery/blob/v5.7.0/docs/history/whatsnew-5.7.rst) · [Tagged CI matrix](https://github.com/celery/celery/blob/v5.7.0/.github/workflows/python-package.yml)
+
 ## Android and iOS support evidence
 
 | Component | Exact candidate or observation | Qualification and consequence |
