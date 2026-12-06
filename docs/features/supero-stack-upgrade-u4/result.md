@@ -2,7 +2,9 @@
 
 Issue [#9](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9), registry phase 5, run `run_supero_stack_upgrade_ee6e6869`, item `item_run_supero_stack_upgrade_ee6e6869_phase_5`, job `job_20261206T200633Z_4a16aae1bd62`. The existing mono-spec task is `supero-stack-upgrade-u4` on `agent/issue-9-supero-u4`. U3 PR [#19](https://github.com/TaikoYamaguchi/sdb_trainer/pull/19) merged at `ce06857314eb302ea4adf6f0f0883cc69a17cdcf`. The U4 branch descends from that revision.
 
-**Disposition: BLOCKED for G3/G4 qualification.** The owner has not identified the authorized test identities and projects, devices, same-signer prior app, or iOS provisioning/archive for the required live matrix. The existing social identity assurance decision is still open. The implementation and tests are frozen at `52656cef94607db3ada629ba80b375451135558d`. The independent locked suite and hosted build receipts below are scoped to this revision. No Draft PR was opened. PlaySpec remains in implementation. Spec and plan validation records are [spec-validation.yaml](spec-validation.yaml) and [plan-validation.yaml](plan-validation.yaml).
+**Phase progression accepted by the owner on 2026-12-07.** The [U4 progression decision](../supero-stack-upgrade/u4-progression-decision.md) permits the reviewed U4 PR to advance the chain. The following disposition records the original implementation handoff.
+
+**Live G3/G4 qualification remains BLOCKED.** The owner has not identified the authorized test identities and projects, devices, same-signer prior app, or iOS provisioning/archive for the required live matrix. The existing social identity assurance decision is still open. The implementation and tests are frozen at `52656cef94607db3ada629ba80b375451135558d`. The independent locked suite and hosted build receipts below are scoped to this revision. No Draft PR was opened. PlaySpec remains in implementation. Spec and plan validation records are [spec-validation.yaml](spec-validation.yaml) and [plan-validation.yaml](plan-validation.yaml).
 
 ## Changes on the issue branch
 
