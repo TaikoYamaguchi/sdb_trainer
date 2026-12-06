@@ -1,0 +1,62 @@
+version: 1
+taskId: supero-stack-upgrade-u3
+phaseId: implementation_plan_validate
+summary: |
+  Independent implementation plan review by /root/u3_plan_review for GitHub issue #8. Reviewed commit 1e968e663838a8cdc3ef7d15ca1f9a418636f12a, plan SHA-256 0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734 and spec SHA-256 963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2.
+
+  Low. Step 6 at plan.md:10 asks for protected navigation to stay closed until fresh authorization. For the U4 disposal test, seed a signed-out Supero session and distinguish a fresh user gesture starting a current Supero attempt from a fresh provider consent screen. Spec.md:19 explicitly allows independent restoration of an already-valid Supero session. login.dart:285–293 can reuse a valid Kakao provider token on a fresh gesture and login.dart:387–404 independently restores a valid Supero account. These existing paths and the revised spec determine the expected result. An explicit initial state on this handoff row would avoid misclassifying valid restore as a failed disposal test. No blockers remain.
+
+  The changed plan correctly identifies two distinct owners. Locked Kakao user SDK 2.1.0 user_api.dart:79–85,134–140 exchanges the provider code, awaits the SDK token-manager write and then returns. Its native auth plugin registers application and scene delegates. login.dart:283–315 can call the fallback and profile APIs before reaching _social. Disposal invalidates the app attempt at login.dart:422–424. _social checks mounted/current before starting the Supero request, _acceptLogin verifies the Supero token/profile, AccountSessions.activate checks epoch/generation across the durable write and handles a concurrent cancellation, and initializeAccountProviders rechecks the epoch before opening the account route. App logout in util.dart:30–42 revokes the app session and closes the visible route. Kakao's SDK logout separately clears its token manager in a finally block. There is no call to that SDK method in the app logout routine. U4 therefore has explicit live checks for ownership, disposal during each provider stage, cleanup and retry. U3 may report the static guards and compiled forwarding without claiming a provider result.
+
+  The U2 merge dd2eb13269ec1338ed272758a3819ef19e3a7ba3 is an ancestor. The Dart product and vendored storage fork have no delta from that merge. The outer spec and phase plan match issue #8 at SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Operator decision 7462218904 selects iOS 15.0, requires the PR/U9 impact disclosure and reopens support impact for a higher minimum. Current pub lock, Pod lock and entitlement digests are b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca, 842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92 and 194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e. The CocoaPods lock selects Firebase/CoreOnly 12.19.3 and GoogleSignIn 10.1.0. The current native source and verification entry points support the plan's one-registrant lifecycle, lock replay, both ordinary Flutter builds, permission macro, callback and resource checks.
+
+  Verification limits. This review evaluated requirements, plan readiness and source paths. It did not validate or rerun hosted build products, contact any provider, inspect protected configuration, or execute a device update. Clean lock replay, successful builds and all native checks on the reviewed product revision remain conditions of partial G3-iOS. U4 owns signed archives, existing-install update, real provider and device outcomes, including SDK token cleanup and retry. U9 owns integrated G3/G4. No database or deployment behavior changes are proposed.
+
+  Score 99/100 (30 + 25 + 20 + 14 + 10). Verdict approved for implementation-plan readiness. Unresolved blockers: none.
+dimensions:
+  - name: correctness
+    earned: 30
+    max: 30
+    evidence:
+      - "plan.md:3,5–11, spec.md:19,27–32, outer phase plan:63–75 and issue #8 comment 7462218904."
+      - "flutter/ios/Runner/AppDelegate.swift:5–16, flutter/ios/Flutter/Profile.xcconfig, flutter/ios/Podfile:1,35–43, flutter/ios/Podfile.lock:22,35–36,146,396."
+    deductions: "Full credit. The operator's floor, installed identity, dependency ownership, coordinated rollback and cumulative partial-gate criteria agree with the issue and spec."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence:
+      - "plan.md:5–10 and spec.md:14–23. Flutter SDK 7ba05ddf9b7af365a5d690bd7c42718d74a17a75 packages/flutter_tools/lib/src/migrations/uiscene_migration.dart:174–183,282–286. Locked KakaoFlutterSdkAuthPlugin.swift:14–24 and kakao_flutter_sdk_user 2.1.0 user_api.dart:79–85,134–140,279–288."
+      - "flutter/lib/pages/login/login.dart:249–279,283–315,322–336,382–385,437–470. flutter/lib/repository/user_repository.dart:45–54,69–78. flutter/lib/src/utils/account_session.dart:95–121,191–233. flutter/lib/src/utils/util.dart:30–42."
+    deductions: "Full credit. Provider exchange and storage, the guarded Supero exchange/Keychain, route ownership and revocation are independently identifiable and have separate evidence owners."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence:
+      - "plan.md:3,7–11 and spec.md:19–23,27,30–32. flutter/lib/pages/login/login.dart:249–264,293–315,387–425 and flutter/lib/src/utils/account_session.dart:138–154,191–233,239–273."
+      - "flutter/test/account_session_test.dart covers stale activation, generation-specific revocation, incomplete restore and retained prior sessions. flutter/test/plugin_boundaries_test.dart:41–71 exercises canceled/failed Google prompts and retry."
+    deductions: "Full credit. A stale callback cannot authorize a new Supero account. The plan explicitly carries provider-side disposal, fallback and cleanup to U4, preserves retry, and keeps native acceptance open for missing/failed evidence."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence:
+      - "plan.md:7–10, spec.md:19,23,28–32, .github/workflows/supero-u3-ios.yml:55–89, docs/features/supero-stack-upgrade-u3/evidence/verify_ios.py:47–85,103–159."
+      - "flutter/lib/pages/login/login.dart:283–315,387–404 and flutter/lib/src/utils/account_session.dart:239–273 establish distinct initial-session and provider-cache cases."
+    deductions: "1 point for leaving the signed-out initial state implicit in the U4 disposal/navigation row. Current implementation and the approved spec distinguish independent restore and SDK token reuse. The other tests have observable source-, configuration- or product-level outcomes."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - "plan.md:3,7,9–11, spec.md:3,19,23,29–32, outer phase plan:63–79, outer total spec:129–130."
+    deductions: "Full credit. U3 owns native configuration, registration and unsigned compilation. U4 receives archive plus signing/provisioning receipt, same-signer update, provider token cleanup and user-visible device acceptance. U9 integrates the evidence."
+score: 99
+blockers: []
+result: approved
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The U4 disposal/navigation instruction leaves its starting Supero session state implicit. Independent restore and cached provider token reuse are observable in the existing Dart code and covered by the approved spec."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u3/plan.md
+    sha256: 0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734
+  - path: docs/features/supero-stack-upgrade-u3/spec.md
+    sha256: 963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2

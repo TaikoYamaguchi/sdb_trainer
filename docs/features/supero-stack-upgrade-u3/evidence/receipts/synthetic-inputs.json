@@ -1,0 +1,27 @@
+{
+  "fixture_sha256": {
+    "flutter/ios/GoogleService-Info.plist": "cf68e58db5023b7733521772ae9fd275b8fb1ae14563a700db15e5b5e53a4d67",
+    "flutter/ios/Runner/Info.plist": "5eccb50b0ace14a387a8521ac760271d4c2552a864716591479aeafddfc0f842",
+    "flutter/lib/firebase_options.dart": "d81e8d56a8666952bfb059c8fb6ead34f5dd697e323ac79d45cf4d05e4221bc9",
+    "flutter/lib/localhost.dart": "db64d12f159eff002eb6ce56677fbbe040e7ead4f398feee4e2a4d1021e6a889",
+    "flutter/lib/main.dart": "0df12cc95dd458141d98374c6c0dfd501c412ea501587e61003b9d5f600555e5",
+    "flutter/lib/pages/app.dart": "7b8b9c72061cae1799147dea62c226163da78577a8d8685dc25bff77a5aedfe8",
+    "flutter/lib/pages/exercise/exercise.dart": "d68288090740deede35327f0c5efc81d5ed6b73fee885a5d4512631dd8103218",
+    "flutter/lib/pages/feed/feed.dart": "3d51df0cf41525a572dc20501a74171d15d4b940b1c55a52a42db3bb17e1dd74",
+    "flutter/lib/src/utils/feedCard.dart": "3aa8e9dcc3d0946dfa70cdc951a0c164ce142efd631e2d376d884f6d1985e74d"
+  },
+  "generated": [
+    "flutter/ios/GoogleService-Info.plist",
+    "flutter/lib/localhost.dart",
+    "flutter/lib/firebase_options.dart"
+  ],
+  "revision": "e06de97f3af191dbeb33bf5fd9e102b93a07f70c",
+  "substitution_counts": {
+    "flutter/ios/Runner/Info.plist": 4,
+    "flutter/lib/main.dart": 1,
+    "flutter/lib/pages/app.dart": 2,
+    "flutter/lib/pages/exercise/exercise.dart": 4,
+    "flutter/lib/pages/feed/feed.dart": 4,
+    "flutter/lib/src/utils/feedCard.dart": 4
+  }
+}
