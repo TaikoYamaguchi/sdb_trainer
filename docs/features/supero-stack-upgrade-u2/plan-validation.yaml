@@ -2,74 +2,71 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u2",
   "phaseId": "implementation_plan_validate",
-  "result": "needs_revision",
-  "score": 92,
-  "blockers": [
-    "B1 (P1): plan.md:45 requires every legacy record to be authenticated before conversion, but verified9.2.2 StorageCipher18Implementation uses AES/CBC/PKCS7 without an authentication tag/MAC. Correct the format-specific validation contract without claiming authentication of historical CBC data; preserve originals, validate every decoded record structurally and verify account/token identity separately before durable authenticated destination readback.",
-    "B2 (P1): plan.md:47-49 leaves the crash-atomic persistence mechanism and generation recovery/serialization write-set undecided. Specify which durable store/commit primitive contains compatibility pair plus authoritative session record, how committed migration generation is selected after process death, and the cross-engine serialization/generation compare boundary before implementation. Merely requiring a transaction and complete generation does not select a realizable protocol."
-  ],
-  "summary": "Independent reviewer /root/supero_independent_review; author/editor /root. Fixed commit221985419caf5a36e620a7aa6732c1fb02bc90d1. Severity-ordered findings B1/P1 and B2/P1 remain; result needs_revision,92/100. B1 concrete source: exact official9.2.2 archive165164745e6afb5c0e3e3fcc72a012fb9e58496fb26ffb92cf22e16a821e85d0, android/.../StorageCipher18Implementation.java raw027cc72595ba41176e60e7500676f1f2eed67e63955dca6db1853a4e3c324048 has CBC/PKCS7 ciphertext without authentication tag. Successful decrypt/PKCS7 padding cannot establish historical ciphertext authenticity. The fix must distinguish authenticated AEAD verification where present, structural/semantic checking of legacy CBC, independently validated account identity and fully verified destination readback; unknown/corrupt/partial inputs stay untouched and closed. B2 minimal patch is an explicit persistence design, not implementation code or a demand for a specific database: identify durable commit primitive, record/compatibility-pair write-set, authoritative completion selection, failed/unknown commit handling, and generation-CAS/serialization across engines. Example counterexample: separately committed pair, session record and migration marker can each be durable but expose mixed generations or lose acknowledged revocation after a crash. Current tests would detect such a bad implementation but do not decide the architecture before coding. Positive evidence: known9.2.2/10.0.0 source identities, local patch provenance, unsupported lineage keeping update gate open, real app entry coverage, prior-only fixture limits and full release/update gates are preserved. Official PlaySpec phase/rendered schema and actual CI47649638169 were inspected: COMPLETED/success at0b3aa8df93791b80ac2421acd661ee90a2d41983, prior API30 fixture only, not candidate or migration success. Current artifact hashes independently verified; no prior scores used. Limits: static read-only plan/spec/current source/review evidence/archive inspection and live CI metadata; no app/device/DB/container execution or error/security reproduction. Evaluated artifacts/task/queue/GitHub unchanged; only this requested report written. No U2/partialG3/release/merge approval.",
+  "result": "approved",
+  "score": 100,
+  "blockers": [],
+  "summary": "Independent reviewer /root/supero_independent_review; author /root. Fixed target1f17024b032687da4b9a3566b25f7acd4f922491. Severity-ordered unresolved findings: none. B1 resolved in current bytes:9.2.2 CBC decoding/provenance/structure/preserved record identities explicitly do not establish historical ciphertext authenticity; trusted account verification remains separate and destination values use authenticated encryption plus complete durable readback. B2 resolved in current bytes: one effective-data-prefs file and one synchronous Editor.commit write-set contain compatibility email/token plus authoritative active/revoked record; one application-scoped native dispatcher/lock and generation comparison fence all engines, with unexpected processes refused before plugin initialization. False/unknown commit outcomes invalidate cached authorization and require fresh-owner-process reconciliation. Migration stages a complete AtomicFile generation, preserves old key material, uses one live prefs commit to select full replacement/key identity/pointer, and selects only a verified committed generation after crash; staged data alone never wins. Cleanup is deferred/idempotent and revocation dominates legacy/backup recovery. Requirements are sufficiently decided for implementation; ordinary file names/serialization details may be bounded implementation choices within this protocol. Existing exact lineage/provenance, chart/caller/release/update acceptance are preserved. Official native primitive documentation inspected: https://developer.android.com/reference/android/content/SharedPreferences.Editor and https://developer.android.com/reference/android/util/AtomicFile; AtomicFile does not supply locking and plan explicitly supplies it. Current raw artifact hashes independently measured and diff whitespace checked. No prior score used. Limits: static current-plan/spec/source/archive and API-contract review; no runtime/native/device/crypto failure reproduction, package install, CI rerun, or implementation proof. Earlier CI47649638169 remains prior-only evidence at0b3aa8df, not new migration proof. Approval concerns implementation-plan readiness only; exact repair/native proof, all app callers and release/in-place update evidence remain required. Only requested report written; no task/artifact/commit changes.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 27,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "plan.md:39 exact9.2.2 and10.0.0 lineages distinguish stale intermediate lock from actual shipped-source evidence. Verified9.2.2 archive hash matches declared source.",
-        "plan.md:45 authentication requirement conflicts with9.2.2 StorageCipher18Implementation.java:getCipher/encrypt/decrypt; no tag or MAC is encoded or verified.",
-        "Actual CI47649638169 success belongs to prior fixture only; plan correctly separates candidate update and fault/retry."
+        "plan.md format-specific paragraph distinguishes CBC lacks-tag limitation, strict correct decoder and record validation from AEAD verification and separately verified legacy account identity.",
+        "Exact9.2.2/10.0.0 archive/source lineages retained; ambiguous stale-lock source not called a released binary.",
+        "New3-step native protocol uses actual Android commit/AtomicFile primitives with explicit failure-cache and cold-process qualifications rather than claiming atomicity across independent commits."
       ],
-      "deductions": "-3 for impossible unqualified legacy-authentication requirement B1. Source lineage, source-pinned patch and evidence limits otherwise accurate."
+      "deductions": "None: both prior correctness issues are reflected as concrete current-byte decisions; future implementation remains separately reviewable."
     },
     {
       "name": "contracts",
-      "earned": 22,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "plan.md:49 specifies authoritative versioned encrypted session plus compatibility pair, durable ack/readback, stale-generation fencing and revocation, matching spec intent.",
-        "plan.md:47-49 does not choose atomic persistence write-set/primitive or authority/serialization protocol; those correctness-critical choices remain for coding (B2).",
-        "All18 readers, protected navigation, incomplete legacy pair, preserved native/provider/editor/chart acceptance and no data reset are retained."
+        "One existing effective prefs file; pair plus active/revoked generation in one synchronous editor commit; success only after true commit and coherent readback.",
+        "Application-default-process dispatcher and lock cover all engine/isolate opens/recovery/compare/write/ack; no lock over network, stale expected generation rejected, alternate writer paths forbidden.",
+        "Migration pointer/key/payload consistency selects live generation; no pointer preserves verified legacy, inconsistent state closes access; staged file alone cannot authorize."
       ],
-      "deductions": "-3 for undecided storage/transaction ownership protocol B2. Requires a bounded protocol decision rather than a particular implementation technology."
+      "deductions": "None: storage model, ownership, write-set and selection authority are decided; no correctness-critical architectural choice remains for coding."
     },
     {
       "name": "failure_handling",
-      "earned": 18,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "Failed opens must preserve keys/ciphertext/markers; positively-new-only key creation, storagefull/readback/commit failures, processdeath/retry and concurrent firstaccess are explicit.",
-        "Unknown results stay closed; acknowledged logout stays revoked; original generations retained until verified commit; destructive cache/reset shortcuts prohibited.",
-        "Without chosen generation commit/recovery ordering (B2), these remain acceptance goals rather than a sufficiently decided loss-prevention procedure."
+        "Commit false/exception/readback mismatch leaves unknown unacknowledged outcome, invalidates memory-cache authorization and requires fresh-process disk reconciliation.",
+        "AtomicFile staged generation and generation-specific keys retain originals until a subsequent cold read verifies committed replacement; pending cleanup idempotent, failed initialization cannot create keys in populated stores.",
+        "Durable revocation dominates all backup/legacy recovery; targeted account cleanup preserves unrelated records; interrupted cleanup/repeated logout and before/after durable commit failures are tested."
       ],
-      "deductions": "-2 for unresolved crash/recovery commit boundary B2; fault matrix and rollback scope otherwise concrete."
+      "deductions": "None: lossless error/retry/acknowledgment, cleanup and rollback boundaries are concrete and preserve prior acceptance."
     },
     {
       "name": "testability",
       "earned": 15,
       "max": 15,
       "evidence": [
-        "Plan.md:51-53 tests account-field preparation, precommit/postcommit/precallback, process death, disk failure, reopened generations, stale completions and preserved unrelated bytes.",
-        "Real app repository/provider/navigation, callback AOT, channels, editor/upload ordering,4chart paths, old9.2.2 and10.0.0 same-signer updates, API24 launch, analyze/tests/APK/AAB remain mandatory.",
-        "Prior checkpoint6test/20analyzererror and CI prior-only limitations are explicit; no scratch evidence is substituted for app/native/release pass."
+        "Native process-death/disk-error tests span account field preparation, precommit/postcommit/precallback/acknowledged logout and concurrent first access; actual fresh guest disk read required.",
+        "Both known legacy configurations must pass actual same-signer candidate update without reset, plus API24 launch/channel/settings/session/workout/theme/caller tests.",
+        "Real app analyze/tests/APK/AAB,4chart paths, callback AOT, editor/upload/keyboard/store and distinct independent source/evidence/final reviews remain; earlier checkpoints explicitly partial."
       ],
-      "deductions": "None: meaningful tests and independent exact-source acceptance boundaries are well specified; future execution is not itself a plan defect."
+      "deductions": "None: meaningful current-to-future proof obligations are reproducible and do not substitute scratch or historical success for product/native pass."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Repair remains exact official11.2 archive-derived repo-local source with notices/manifests and immutable identity; publicDart/nonAndroid interfaces preserved, no shared cache mutation.",
-        "Full update compatibility for known lineages stays open until verified; provider live behavior/iOS work remain U3/U4, no production devices/data/signing/deploy.",
-        "Recorded API24 decision and conditional-license/OSS adapter acceptance preserved; no automatic full-stack success."
+        "Exact verified11.2.0 archive-derived smallest Android repair, repo-local direct package/no shared cache mutation, full patched manifest and preserved Dart/nonAndroid interfaces.",
+        "Known unreadable lineage blocks U2; no loss/discard waiver, unsupported floor backdoor or stage advancement.",
+        "No production data/devices/credentials, signing/deploy/store submission; latest/local-source exceptions and U3/U4/U9 handoff remain explicit."
       ],
-      "deductions": "None: source scope and gates are retained without unrelated work or permission expansion."
+      "deductions": "None: changes stay within approved storage-preservation repair and broader U2 acceptance; no unrelated permission expansion."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u2/plan.md",
-      "sha256": "a2f03557cb851178d45aa1caa999d23af9734652be7e9124a707620e37109be0"
+      "sha256": "277427593ef0d2d593b1a2a3ff837135639c197eb1d60e68b693f5fbe6312392"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u2/spec.md",
@@ -79,7 +76,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan preserves broad acceptance and realistic evidence limits, but overstates what CBC legacy authentication can prove and leaves the durable atomic-write/generation-recovery primitive undecided. These are current artifact readiness issues, not failed future tests or lack of owner approval."
-  },
-  "evolutionTargetPhaseId": "implementation_plan_create"
+    "summary": "Prior B1/B2 are resolved by format-specific legacy validation and an explicit native single-file commit/generation recovery/serialization protocol. No current plan-readiness blocker; future implementation/native acceptance remains unproven and mandatory."
+  }
 }
