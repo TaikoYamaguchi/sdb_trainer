@@ -149,3 +149,9 @@ U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사�
 ## Reader Aids / 산출물
 
 [의존성 표](dependency-inventory.md) → [전체 단계 계획](supero-stack-upgrade_phase_plan.md) → [최종 검토](result.md). 단계 계획은 다음 PlaySpec phase에서 작성한다. 검토자는 증거 표로 현재 상태, 후보 표로 목표, G0–G7로 실행 완료 조건을 구분해서 읽는다.
+
+## U0 bootstrap 수리 보완 — 2026-12-06
+
+사용자의 현재 전체 업그레이드 진행 지시에 따라, 격리 baseline 기동을 막는 기존 오류를 U0에서 최소 수리한다. `backend/app/db/models.py`의 User.body_stats, Workout.routinedatas, History.exercises, Exercises.exercises, Famous.routinedata, Notification.content 6개 plain JSON 컬럼에서 불가능한 기본 B-tree `index=True`만 제거한다. JSON 타입·nullable·default·키·기타 인덱스·API는 유지한다. 운영 인덱스 DROP, DB 접속, Alembic 실행 또는 JSONB 변환은 포함하지 않는다. 기존 실패 원본을 보존하고, 수정 후 새 disposable project에서 DDL/import·양성 G0·기존 전체 pytest를 실행하여 수리된 baseline으로 분리 보고한다. 기존 migration의 JSONB와 모델 JSON 차이는 U1/U6 검증 의무로 남긴다. rollback은 이 6개 선언 변경의 revert이며 운영 schema 호환성을 주장하지 않는다.
+
+Flutter 후보 충돌은 사용자 선택 대기 대신 scratch에서 최신 upstream 및 동등 기능 대체안을 조사한다. HTML 입출력·편집·업로드·플랫폼·라이선스·native 지원을 비교하고, 적용 계획을 독립 검토하여 실제 교체는 U2/U4에서 수행한다. 임의 downgrade·dependency override·기능 삭제로 해결하지 않는다. 기존 필수 freeze 및 G0 종료 기준을 완화하지 않으며, 새 정확한 artifact hash의 독립 승인 전 구현을 진행하지 않는다.
