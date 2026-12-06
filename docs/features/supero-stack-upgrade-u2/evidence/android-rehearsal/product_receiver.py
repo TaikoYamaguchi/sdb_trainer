@@ -38,7 +38,7 @@ class Product(Receiver):
         elif path == '/api/exercise/'+ACCOUNT:
             self.reply(200, {'id': 7, 'user_email': ACCOUNT, 'exercises': [
                 dict(name=name, custom=False, goal=52.0, onerm=66.0, category='근력',
-                     target='다리', image='', note='') for name in
+                     target=['다리'], image='', note='') for name in
                 ['바벨 스쿼트', '바벨 데드리프트', '바벨 벤치 프레스', '가상 운동']
             ], 'date': '2026-01-03T12:00:00', 'modified_number': 0})
         else:
