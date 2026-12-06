@@ -8,8 +8,8 @@ import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
 
 class NotificationRepository {
-  static Future<String> _loadNotificationdataAllFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/notification");
+  static Future<String> _loadNotificationdataAllFromServer(String? baseUrl) async {
+    var url = Uri.parse("${baseUrl ?? LocalHost.getLocalHost()}/api/notification");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -20,8 +20,8 @@ class NotificationRepository {
     }
   }
 
-  static Future<NotificationList> loadNotificationdataAll() async {
-    String jsonString = await _loadNotificationdataAllFromServer();
+  static Future<NotificationList> loadNotificationdataAll({String? baseUrl}) async {
+    String jsonString = await _loadNotificationdataAllFromServer(baseUrl);
     final jsonResponse = json.decode(jsonString);
     NotificationList notificationdatalist =
         NotificationList.fromJson(jsonResponse);

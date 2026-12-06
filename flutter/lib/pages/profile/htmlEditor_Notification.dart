@@ -23,6 +23,22 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
   bool _ready = false;
   bool _busy = false;
 
+  Future<void> _inspect() async {
+    if (_busy) return;
+    final provider = context.read<NotificationdataProvider>();
+    setState(() => _busy = true);
+    try {
+      await provider.getdata();
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      _submission?.inspect(provider.notificationdata);
+      Navigator.pop(context);
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공지 목록을 불러올 수 없습니다.')));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _submit() async {
     if (_busy || !_ready) return;
     final submission = _submission ??= context.read<NotificationdataProvider>().beginSubmission(onProgress: (sent, total) {
@@ -33,7 +49,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
       final draft = submission.createdId == null
           ? NotificationDraft.fromHtml(_notiNameCtrl.text, await _editor.currentState!.html())
           : _draft!;
-      if (!mounted) return;
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       _draft = draft;
       await submission.submit(draft);
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('등록완료')));
@@ -60,11 +76,13 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
                 Navigator.of(context).pop();
               })
             ];
-      return Scaffold(
+      return PopScope(
+        onPopInvokedWithResult: (didPop, _) { if (didPop) _submission?.cancel(); },
+        child: Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: _appbarWidget(),
         body: _HtmlEditorWidget(),
-      );
+      ));
     });
   }
 
@@ -129,10 +147,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
           children: <Widget>[
             if (_busy) LinearProgressIndicator(value: _progress),
             if (_submission?.needsInspection == true)
-              TextButton(onPressed: () {
-                context.read<NotificationdataProvider>().getdata();
-                Navigator.of(context).pop();
-              }, child: const Text('공지 목록 확인')),
+              TextButton(onPressed: _busy ? null : _inspect, child: const Text('공지 목록 확인')),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [

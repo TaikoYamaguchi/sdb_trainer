@@ -1,3 +1,10 @@
+import 'package:provider/provider.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:sdb_trainer/providers/notification.dart';
+import 'package:sdb_trainer/providers/popmanage.dart';
+import 'package:sdb_trainer/providers/themeMode.dart';
+import 'package:sdb_trainer/pages/profile/htmlEditor_Notification.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
@@ -89,6 +96,45 @@ class _RefusingOs extends UrlLauncherPlatform {
 }
 
 void main() {
+  for (final status in [200, 503]) {
+    testWidgets('editor holds a second submission after an uncertain HTTP $status response', (tester) async {
+      final platform = _Platform();
+      WebViewPlatform.instance = platform;
+      tester.view.physicalSize = const Size(1250, 1600);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      var writes = 0;
+      await http.runWithClient(() async {
+        await tester.pumpWidget(MultiProvider(providers: [
+          ChangeNotifierProvider(create: (_) => NotificationdataProvider(baseUrl: 'http://127.0.0.1:19127', readToken: () async => 'synthetic')),
+          ChangeNotifierProvider(create: (_) => PopProvider()),
+          ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ], child: MaterialApp(home: NotificationHtmlEditor())));
+        await tester.pump();
+        platform.delegate.finished(editorOrigin);
+        await tester.pumpAndSettle();
+        platform.controller.response = '{"value":"<p>Fixture</p>"}';
+        final submit = find.widgetWithText(TextButton, 'Submit');
+        await tester.ensureVisible(submit);
+        await tester.tap(submit);
+        await tester.pump();
+        await tester.pump();
+        await tester.tap(submit);
+        await tester.pump();
+        expect(writes, 1);
+        expect(tester.widget<TextButton>(submit).onPressed, isNull);
+        expect(find.text('공지 목록 확인'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }, () => MockClient((request) async {
+        expect(request.url.host, '127.0.0.1');
+        expect(request.url.path, '/api/notificationcreate');
+        writes++;
+        return http.Response.bytes([255], status);
+      }));
+    });
+  }
+
   testWidgets(
     'only local editor readiness and native gestures reach the picker, and late results are discarded',
     (tester) async {

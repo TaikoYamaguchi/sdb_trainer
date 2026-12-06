@@ -14,7 +14,7 @@ class NotificationdataProvider extends AccountDataNotifier {
 
   getdata() async {
     final epoch = sessionEpoch;
-    await NotificationRepository.loadNotificationdataAll().then((value) {
+    await NotificationRepository.loadNotificationdataAll(baseUrl: baseUrl).then((value) {
       if (!accepts(epoch)) return;
       _notificationdata = value;
       notifyListeners();

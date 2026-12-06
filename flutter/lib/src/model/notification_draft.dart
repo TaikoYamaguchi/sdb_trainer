@@ -76,6 +76,22 @@ class NotificationSubmission {
   Future<void>? _operation;
   bool complete = false;
 
+  void inspect(NotificationList records) {
+    final draft = _draft;
+    if (!needsInspection || draft == null || createdId == null || _canceled) return;
+    for (final notice in records.notifications) {
+      if (notice.id != createdId || notice.title != draft.notification.title ||
+          notice.content.html != draft.notification.content.html) continue;
+      final images = notice.images;
+      if (images != null && images.length == draft.files.length &&
+          images.every((image) => image is String && image.isNotEmpty)) {
+        complete = true;
+        needsInspection = false;
+      }
+      return;
+    }
+  }
+
   Future<void> submit(NotificationDraft draft) {
     if (_canceled || needsInspection) return Future.error(const UnconfirmedNoticeWrite());
     if (complete) return Future.value();
@@ -96,6 +112,7 @@ class NotificationSubmission {
     }
     if (_canceled) throw const UnconfirmedNoticeWrite();
     if (draft.files.isNotEmpty) await upload(createdId!, draft.files);
+    if (_canceled) throw const UnconfirmedNoticeWrite();
     complete = true;
   }
 }
