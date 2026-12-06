@@ -220,10 +220,10 @@ final class GenerationMigration {
         // On immediate logout strip just its account fields before acknowledging the revocation.
         if (PROCESS.equals(state.getString("writer"))) {
             if (removingAccount) {
-                JSONObject original = state.getJSONObject("original");
+                JSONObject backup = state.getJSONObject("original");
                 JSONObject replacement = state.getJSONObject("replacement");
                 for (String key : new String[]{AccountGeneration.EMAIL, AccountGeneration.TOKEN, AccountGeneration.RECORD}) {
-                    original.remove(PriorStorage.PREFIX + key);
+                    backup.remove(PriorStorage.PREFIX + key);
                     replacement.remove(PriorStorage.PREFIX + key);
                 }
                 persist(state);
