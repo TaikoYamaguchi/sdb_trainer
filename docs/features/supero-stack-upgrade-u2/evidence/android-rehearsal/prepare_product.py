@@ -146,8 +146,18 @@ else:
     login = app/'lib/pages/login/login.dart'
     cancel = 'if (_kakaoCanceled(error)) return;'
     if login.read_text().count(cancel) != 1: raise SystemExit('Unexpected typed cancellation path')
+    login_src = login.read_text()
+    ready = 'if (mounted) await _storageLoginCheck();'
+    error = "    } catch (_) {\n      if (mounted) showToast('로그인할 수 없습니다. 다시 시도해주세요.');"
+    account = 'await UserApi.instance.loginWithKakaoAccount();'
+    if login_src.count(ready) != 1 or login_src.count(error) != 1 or login_src.count(account) != 2:
+        raise SystemExit('Unexpected login probe sites')
+    login_src = login_src.replace(ready, 'if (mounted) { await _storageLoginCheck(); if (mounted) recordLabLoginReady(); }')
+    login_src = login_src.replace(account, "print('U2_KAKAO_NATIVE_REQUEST'); " + account)
+    login_src = login_src.replace(error, error.replace('catch (_) {', """catch (fault) {
+      print('U2_KAKAO_LOGIN_ERROR type=${fault.runtimeType}');"""))
     login.write_text("import 'package:sdb_trainer/u2_product_cancel.dart';\n" +
-                     login.read_text().replace(cancel,'if (_kakaoCanceled(error)) { recordLabCancellation(); return; }'))
+                     login_src.replace(cancel,'if (_kakaoCanceled(error)) { recordLabCancellation(); return; }'))
 main.write_text(s)
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = app/'android/app/src/main/AndroidManifest.xml'

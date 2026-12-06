@@ -11,7 +11,13 @@ class LocalCancelHosts extends ServerHosts {
   final String kauth = 'supero-u2-auth.invalid';
 }
 
+bool initialRestoreFinished = false;
 int observedCancellations = 0;
+
+void recordLabLoginReady() {
+  initialRestoreFinished = true;
+  print('U2_KAKAO_LOGIN_READY');
+}
 
 void recordLabCancellation() {
   if (++observedCancellations != 1) throw StateError('Duplicate provider cancellation');
@@ -25,6 +31,8 @@ Future<void> exerciseLabCancellation() async {
     if (scenario['isolation'] != 'u2-api30-loopback') throw StateError('Unexpected lab');
     if (scenario['mode'] != 'kakao-cancel') return;
     var launched = false;
+    var sawLogin = false;
+    var sawButton = false;
     for (var attempt = 0; attempt < 100; attempt++) {
       await Future<void>.delayed(const Duration(milliseconds: 250));
       IconButton? button;
@@ -41,8 +49,11 @@ Future<void> exerciseLabCancellation() async {
       final root = WidgetsBinding.instance.rootElement;
       if (root == null) continue;
       visit(root);
-      if (!launched && login && button?.onPressed != null) {
+      sawLogin |= login;
+      sawButton |= button != null;
+      if (!launched && initialRestoreFinished && login && button?.onPressed != null) {
         launched = true;
+        print('U2_KAKAO_BUTTON_PRESSED');
         button!.onPressed!();
       }
       if (launched && login && observedCancellations == 1) {
@@ -53,7 +64,8 @@ Future<void> exerciseLabCancellation() async {
         return;
       }
     }
-    throw StateError('Cancellation did not reach the login route');
+    throw StateError('Cancellation incomplete: login=$sawLogin button=$sawButton '
+        'ready=$initialRestoreFinished pressed=$launched cancelCount=$observedCancellations');
   } catch (error) {
     print('U2_KAKAO_CANCEL_FAILED $error');
   } finally {

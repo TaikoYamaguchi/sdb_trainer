@@ -67,16 +67,40 @@ for launch in first cold; do
 done
 
 # On a fresh unauthenticated account exercise the real login button and native delegate.
+# This .invalid origin is owned solely by the disposable app. Select it on this
+# guest as the user-selected link handler if API 24 offers domain preferences.
+"${guest[@]}" shell pm set-app-link --user 0 "$pkg" always || true
+"${guest[@]}" shell pm resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://supero-u2-auth.invalid/oauth/authorize || true
 printf '%s\n' kakao-cancel > "$RUNNER_TEMP/product-mode"
 "${guest[@]}" shell am force-stop "$pkg"
 "${guest[@]}" logcat -c
 "${guest[@]}" shell am start -n "$pkg/.MainActivity"
+host_denial=0
 for attempt in $(seq 1 45); do
   "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-cancel.log"
   if grep -Eq 'FATAL EXCEPTION|U2_KAKAO_CANCEL_FAILED' "$RUNNER_TEMP/product-cancel.log"; then
-    cat "$RUNNER_TEMP/product-cancel.log"; exit 1
+    cat "$RUNNER_TEMP/product-cancel.log"
+    "${guest[@]}" shell dumpsys activity activities | grep -E 'mResumedActivity|mFocusedActivity' || true
+    "${guest[@]}" logcat -d -s 'ActivityManager:I' | grep -E 'START|Displayed' | tail -30 || true
+    exit 1
   fi
   if grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then break; fi
+  # If Android presents its generic browser/chooser for the .invalid origin,
+  # return a denial to the real receiver while the authentic SDK is awaiting it.
+  if (( attempt >= 5 && host_denial == 0 )) &&
+     grep -Fq U2_KAKAO_NATIVE_REQUEST "$RUNNER_TEMP/product-cancel.log" &&
+     ! grep -Fq U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log"; then
+    "${guest[@]}" shell dumpsys activity activities > "$RUNNER_TEMP/product-task.txt"
+    "${guest[@]}" logcat -d -s 'ActivityManager:I' > "$RUNNER_TEMP/product-intents.txt"
+    if grep -Fq 'com.kakao.sdk.flutter.auth.CustomTabsActivity' "$RUNNER_TEMP/product-task.txt" &&
+       grep -Eq 'mResumedActivity.*(ResolverActivity|com.android.browser|com.android.chrome)' "$RUNNER_TEMP/product-task.txt" &&
+       grep -Fq 'https://supero-u2-auth.invalid' "$RUNNER_TEMP/product-intents.txt"; then
+      host_denial=1
+      "${guest[@]}" shell am start -a android.intent.action.VIEW -c android.intent.category.BROWSABLE \
+        -p "$pkg" -d 'kakao00000000000000000000000000000007://oauth?error=access_denied'
+      echo "U2_KAKAO_DEVICE_DENIAL delivered to waiting SDK via package-scoped VIEW"
+    fi
+  fi
   sleep 1
 done
 if ! grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then
@@ -84,6 +108,9 @@ if ! grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then
   "${guest[@]}" shell dumpsys activity activities | grep -E 'mResumedActivity|mFocusedActivity' || true
   exit 1
 fi
-test "$(grep -c U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log")" = 1
+native_denials=$(grep -c U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log" || true)
+test "$((host_denial+native_denials))" = 1
+test "$(grep -c U2_KAKAO_BUTTON_PRESSED "$RUNNER_TEMP/product-cancel.log")" = 1
+test "$(grep -c U2_KAKAO_NATIVE_REQUEST "$RUNNER_TEMP/product-cancel.log")" = 1
 test "$(grep -c U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log")" = 1
 grep -E 'U2_KAKAO_(TEST_DENIAL|CANCEL_PASS)' "$RUNNER_TEMP/product-cancel.log"
