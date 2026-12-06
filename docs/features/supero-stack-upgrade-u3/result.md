@@ -67,3 +67,7 @@ Phase 8 repeated `flutter pub get --offline --enforce-lockfile` and `flutter tes
 | APNs/FCM and local notification | BLOCKED pending confirmed sandbox provider/device. Exercise foreground, background and terminated receipt, notification taps, notification-off preference and local alarm. U9 integrates G3/G4. |
 
 For source rollback, restore the coordinated earlier SDK, pub/Pod locks, Pods configuration, Runner project and registration. Recover an upgraded installation through a separately verified forward fix or lab backup. A device downgrade has no demonstrated recovery guarantee.
+
+## Safe-refactor review
+
+The implementation diff against fetched `origin/master` at `dd2eb13269ec1338ed272758a3819ef19e3a7ba3` contains the iOS registration and configuration, app dependency-manager selection and the corresponding qualification inputs. The application already shares plugin registration through the implicit-engine bridge. The verifier shares one image traversal between the executable and runtime asset and keeps their class ownership separate. No additional product or harness refactor was warranted. Their bytes still match the qualifying hosted revision, so the phase reused both compiled product inspections and the focused 43-test replay. [Independent product review](evidence/product-review.md)
