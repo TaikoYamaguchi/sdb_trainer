@@ -162,6 +162,13 @@ class AccountSessions {
 
   Future<SessionSnapshot> _read() => _operation('sessionSnapshot', const {});
 
+  Future<bool> stillActive(SessionSnapshot expected) => _serialized(() async {
+    final session = await _read();
+    return !_revocationPending &&
+        session.state == 'active' &&
+        session == expected;
+  });
+
   Future<SessionSnapshot> active() => _serialized(() async {
     final session = await _read();
     if (_revocationPending || session.state != 'active') {

@@ -42,7 +42,7 @@ Future<void> _inOrder(Future<void> Function() change) {
 
 Future<void> fcmSetting() async {
   final revision = ++_settingsRevision;
-  _foregroundChannel = null;
+  _foreground = null;
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
   final prefs = await SharedPreferences.getInstance();
@@ -111,8 +111,12 @@ Future<void> fcmSetting() async {
         >()
         ?.createNotificationChannel(channel);
     if (currentRequest()) {
-      _foregroundChannel = channel;
-      _foregroundEpoch = epoch;
+      _foreground = (
+        channel: channel,
+        owner: account,
+        epoch: epoch,
+        revision: revision,
+      );
     }
   });
 
@@ -129,21 +133,32 @@ Future<void> fcmSetting() async {
   await _inOrder(() => updateRegistration(id));
 }
 
-AndroidNotificationChannel? _foregroundChannel;
-int? _foregroundEpoch;
+({
+  AndroidNotificationChannel channel,
+  SessionSnapshot owner,
+  int epoch,
+  int revision,
+})?
+_foreground;
 
 Future<void> presentForegroundMessage(RemoteMessage message) async {
-  final channel = _foregroundChannel;
+  final registration = _foreground;
   final notification = message.notification;
   final android = notification?.android;
-  if (channel == null || notification == null || android == null) return;
+  if (registration == null || notification == null || android == null) return;
+  final sessions = AccountSessions.platform;
   final prefs = await SharedPreferences.getInstance();
-  if (channel != _foregroundChannel ||
-      _foregroundEpoch != AccountSessions.platform.epoch ||
-      prefs.getBool('FCM_ENABLED') == false ||
-      prefs.getBool('commentNotification') == false) {
+  bool enabled() =>
+      registration == _foreground &&
+      sessions.current(registration.epoch) &&
+      prefs.getBool('FCM_ENABLED') != false &&
+      prefs.getBool('commentNotification') != false;
+  if (!enabled() ||
+      !await sessions.stillActive(registration.owner) ||
+      !enabled()) {
     return;
   }
+  final channel = registration.channel;
   await FlutterLocalNotificationsPlugin().show(
     id: notification.hashCode,
     title: notification.title,

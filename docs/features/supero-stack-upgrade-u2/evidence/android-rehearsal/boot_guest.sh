@@ -42,12 +42,17 @@ test "$(ip -o link show | wc -l)" -eq 1
 ip -o link show dev lo >/dev/null
 if ip -4 route get 192.0.2.1; then exit 1; fi
 if ip -6 route get 2001:db8::1; then exit 1; fi
+# The emulator's user-mode network and the loopback receiver must share the same
+# route-less namespace. The runner's normal network namespace must be different.
+offline_ns=$(readlink /proc/self/ns/net)
+test -n "$U2_RUNNER_NETNS" && test "$offline_ns" != "$U2_RUNNER_NETNS"
 "$adb" start-server
 echo "Starting API $API; test target has no application or data"
 "$emu" -avd supero_test -port 5554 -cores 2 -memory 1536 -skin 720x1280 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
 emu_pid=$!
 trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
-echo "Boot monitor PID $emu_pid"
+test "$(readlink "/proc/$emu_pid/ns/net")" = "$offline_ns"
+echo "Boot monitor PID $emu_pid uses isolated network namespace $offline_ns"
 tail -n +1 -F "$RUNNER_TEMP/supero-emulator.log" &
 log_pid=$!
 trap 'kill "$emu_pid" "$log_pid" 2>/dev/null || true' EXIT
@@ -56,7 +61,7 @@ deadline=$((SECONDS+360))
 booted=""
 while (( SECONDS < deadline )); do
   if ! kill -0 "$emu_pid" 2>/dev/null; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
-  booted=$("$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+  booted=$(timeout --kill-after=3s 12s "$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
   echo "Boot sample $SECONDS; completed=$booted"
   if [[ "$booted" == 1 ]]; then break; fi
   sleep 5
@@ -66,7 +71,10 @@ actual=$("$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r'
 echo "Booted guest reports SDK $actual"
 test "$actual" = "$API"
 "$adb" -s emulator-5554 shell getprop ro.product.cpu.abi
-echo "Boot verified on Android API $actual in a loopback-only network namespace"
+test "$(readlink "/proc/$emu_pid/ns/net")" = "$offline_ns"
+test "$(ip -o link show | wc -l)" -eq 1
+test -z "$(ip -4 route show default)$(ip -6 route show default)"
+echo "Boot verified on Android API $actual in emulator network namespace $offline_ns with only lo and no outside routes"
 case "$U2_DEVICE_TEST" in
   prior) cd "$RUNNER_TEMP/reviewed"; runner=device.sh ;;
   update) cd "$RUNNER_TEMP/product-checkout"; runner=product_update_device.sh ;;
@@ -76,5 +84,5 @@ esac
 bash "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/$runner"
 
 OFFLINE_BOOT
-sudo ip netns exec supero-offline sudo -u "$(id -un)" env HOME="$HOME" PATH="$PATH" ANDROID_HOME="$ANDROID_HOME" ANDROID_USER_HOME="$ANDROID_USER_HOME" ANDROID_EMULATOR_HOME="$ANDROID_EMULATOR_HOME" ANDROID_AVD_HOME="$ANDROID_AVD_HOME" RUNNER_TEMP="$RUNNER_TEMP" API="$API" PRIOR_FORMAT="${PRIOR_FORMAT:-}" U2_DEVICE_TEST="$U2_DEVICE_TEST" bash "$RUNNER_TEMP/supero-offline-boot.sh"
+sudo ip netns exec supero-offline sudo -u "$(id -un)" env U2_RUNNER_NETNS="$(readlink /proc/self/ns/net)" HOME="$HOME" PATH="$PATH" ANDROID_HOME="$ANDROID_HOME" ANDROID_USER_HOME="$ANDROID_USER_HOME" ANDROID_EMULATOR_HOME="$ANDROID_EMULATOR_HOME" ANDROID_AVD_HOME="$ANDROID_AVD_HOME" RUNNER_TEMP="$RUNNER_TEMP" API="$API" PRIOR_FORMAT="${PRIOR_FORMAT:-}" U2_DEVICE_TEST="$U2_DEVICE_TEST" bash "$RUNNER_TEMP/supero-offline-boot.sh"
 sudo ip netns delete supero-offline

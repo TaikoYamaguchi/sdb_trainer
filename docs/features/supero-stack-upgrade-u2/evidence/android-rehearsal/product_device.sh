@@ -11,11 +11,8 @@ test "$(ip -o link show | wc -l)" -eq 1
 ip -o link show dev lo >/dev/null
 if ip -4 route get 192.0.2.1 || ip -6 route get 2001:db8::1; then exit 1; fi
 test "$("${guest[@]}" shell getprop ro.build.version.sdk | tr -d '\r')" = 24
-# The guest runs in a loopback-only host namespace. Enforce a second, per-app
-# network boundary before its first launch, including when this image has no Wi-Fi service.
-"${guest[@]}" root
-"${guest[@]}" wait-for-device
-test "$("${guest[@]}" shell id -u | tr -d '\r')" = 0
+# boot_guest verified the actual emulator process is in the loopback-only namespace.
+# Guest radio services are optional on API 24. No host transport reaches the Internet.
 for radio in wifi data; do
   timeout 8 "${guest[@]}" shell svc "$radio" disable || echo "API24 svc $radio unavailable"
 done
@@ -31,13 +28,6 @@ done
 python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["mode"]=="new-product"' "$RUNNER_TEMP/product-target.json"
 "${guest[@]}" reverse tcp:19127 tcp:19127
 "${guest[@]}" install "$apk"
-uid=$("${guest[@]}" shell dumpsys package "$pkg" | sed -n 's/.*userId=\([0-9][0-9]*\).*/\1/p' | head -1)
-[[ "$uid" =~ ^[0-9]+$ ]] && ((uid >= 10000)) || exit 1
-for family in iptables ip6tables; do
-  "${guest[@]}" shell "$family" -I OUTPUT 1 ! -o lo -m owner --uid-owner "$uid" -j REJECT
-  "${guest[@]}" shell "$family" -C OUTPUT ! -o lo -m owner --uid-owner "$uid" -j REJECT
-done
-echo "Application UID $uid restricted to loopback for IPv4 and IPv6"
 for launch in first cold; do
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
@@ -53,7 +43,10 @@ for launch in first cold; do
       grep -Fq U2_CALLBACK_RESOLVED "$RUNNER_TEMP/product-launch.log"; then ready=1; break; fi
     sleep 1
   done
-  test "$ready" = 1
+  if [[ "$ready" != 1 ]]; then
+    cat "$RUNNER_TEMP/product-launch.log"
+    exit 1
+  fi
   echo "U2_PRODUCT_LOGIN_READY $launch API24 PID=$("${guest[@]}" shell pidof "$pkg")"
 done
 
