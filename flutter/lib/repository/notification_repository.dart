@@ -183,7 +183,14 @@ class NotificationImageEdit {
   Future<Notification> patchHistoryImage() async {
     final reply = await _patchHistoryImageFromServer();
     try {
-      return Notification.fromJson(reply);
+      final notice = Notification.fromJson(reply);
+      final images = notice.images;
+      if (images == null || images.length != file.length ||
+          images.any((image) => image is! String || image.isEmpty) ||
+          images.toSet().length != images.length) {
+        throw const UnconfirmedNoticeWrite();
+      }
+      return notice;
     } catch (_) {
       throw const UnconfirmedNoticeWrite();
     }

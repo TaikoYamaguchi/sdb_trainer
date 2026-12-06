@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:sdb_trainer/src/utils/push_registration.dart';
+import 'package:sdb_trainer/src/utils/provider_sessions.dart';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -57,7 +58,10 @@ void _invalidatePush() {
 }
 
 Future<void> setUpPushLifecycle() async {
-  AccountSessions.platform.beforeRevoke = clearPushForLogout;
+  AccountSessions.platform.beforeRevoke = (owner) async {
+    unawaited(ProviderSessions.clear().catchError((Object _) {}));
+    await clearPushForLogout(owner);
+  };
   if (await AccountSessions.platform.isNewInstallation &&
       await PushRegistration.read() == null && await appStorage.read(key: 'sdb_fcm_token') == null) {
     await PushRegistration.released.save();

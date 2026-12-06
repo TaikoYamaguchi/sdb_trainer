@@ -21,7 +21,7 @@ class GoogleAccountPrompt {
     },
   );
 
-  Future<GoogleProfile?> select() async {
+  Future<void> ensureInitialized() async {
     final ready = _initialization ??= initialize();
     try {
       await ready;
@@ -29,6 +29,10 @@ class GoogleAccountPrompt {
       if (identical(_initialization, ready)) _initialization = null;
       rethrow;
     }
+  }
+
+  Future<GoogleProfile?> select() async {
+    await ensureInitialized();
     try {
       return await authenticate();
     } on GoogleSignInException catch (error) {

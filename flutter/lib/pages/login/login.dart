@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/provider_sessions.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
@@ -246,14 +247,21 @@ class LoginPageState extends State<LoginPage> {
     );
   }
 
-  Future<void> _runLogin(Future<void> Function(SessionAttempt) operation) async {
+  Future<void> _runLogin(Future<void> Function(SessionAttempt) operation, {LoginProvider? provider}) async {
     if (isLoading) return;
     setState(() => isLoading = true);
     try {
       final attempt = await AccountSessions.platform.begin();
       if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
       _attempt = attempt;
-      await operation(attempt);
+      if (provider == null) {
+        await operation(attempt);
+      } else {
+        await ProviderSessions.run(provider,
+            valid: () => mounted && AccountSessions.platform.current(attempt.epoch),
+            accepted: () => _attempt == null && AccountSessions.platform.current(attempt.epoch),
+            handoff: () => operation(attempt));
+      }
     } catch (_) {
       if (mounted) showToast('로그인할 수 없습니다. 다시 시도해주세요.');
     } finally {
@@ -290,12 +298,16 @@ class LoginPageState extends State<LoginPage> {
         if (!error.isInvalidTokenError()) rethrow;
       }
     }
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
     if (!authorized) {
       try {
-        if (await isKakaoTalkInstalled()) {
+        final hasTalk = await isKakaoTalkInstalled();
+        if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+        if (hasTalk) {
           try {
             await UserApi.instance.loginWithKakaoTalk();
           } catch (error) {
+            if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
             if (_kakaoCanceled(error)) rethrow;
             await UserApi.instance.loginWithKakaoAccount();
           }
@@ -307,13 +319,14 @@ class LoginPageState extends State<LoginPage> {
         rethrow;
       }
     }
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
     final account = await UserApi.instance.me();
     final email = account.kakaoAccount?.email;
     if (email != null) {
       await _social(attempt, email, name: account.kakaoAccount?.name,
         photo: account.properties?['profile_image'], gender: account.kakaoAccount?.gender);
     }
-  });
+  }, provider: LoginProvider.kakao);
 
   bool _kakaoCanceled(Object error) =>
       (error is PlatformException && error.code == 'CANCELED') ||
@@ -322,7 +335,7 @@ class LoginPageState extends State<LoginPage> {
   Future<void> _loginGooglePressed() => _runLogin((attempt) async {
     final account = await GoogleAccountPrompt.platform.select();
     if (account != null) await _social(attempt, account.email, name: account.name, photo: account.photo);
-  });
+  }, provider: LoginProvider.google);
 
   Future<void> _loginApplePressed() => _runLogin((attempt) async {
     final credential = await SignInWithApple.getAppleIDCredential(scopes: [
@@ -334,7 +347,7 @@ class LoginPageState extends State<LoginPage> {
           accessToken: credential.authorizationCode));
     final email = user.user?.email;
     if (email != null) await _social(attempt, email, name: credential.givenName);
-  });
+  }, provider: LoginProvider.apple);
 
   Widget _signInUpButton(String content, context) {
     final Map<String, Color> _loginColor = <String, Color>{
@@ -403,6 +416,8 @@ class LoginPageState extends State<LoginPage> {
           _attempt = null;
         });
       } else {
+        await ProviderSessions.clear();
+        if (!mounted) return;
         _userProvider.clearAccount();
         _loginState.change(false);
         _loginState.changeSignup(false);
