@@ -1,0 +1,104 @@
+{
+  "pgadmin": {
+    "source": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/9.19",
+    "fetched": "2026-12-06T08:09:37.984505+00:00",
+    "raw_sha256": "34897dbdd8e44ce221c42da39097c3c42f63b82d90f5002ddbc1388d8499b957",
+    "observed": {
+      "name": "9.19",
+      "digest": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "images": [
+        {
+          "architecture": "amd64",
+          "features": "",
+          "variant": null,
+          "digest": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+          "os": "linux",
+          "os_features": "",
+          "os_version": null,
+          "size": 159988985,
+          "status": "active",
+          "last_pulled": "2026-12-06T07:59:06.785608196Z",
+          "last_pushed": "2026-10-27T00:58:40.153043401Z"
+        },
+        {
+          "architecture": "arm64",
+          "features": "",
+          "variant": null,
+          "digest": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+          "os": "linux",
+          "os_features": "",
+          "os_version": null,
+          "size": 159080862,
+          "status": "active",
+          "last_pulled": "2026-12-06T08:03:15.900881455Z",
+          "last_pushed": "2026-10-27T00:58:40.669441674Z"
+        }
+      ],
+      "last_updated": "2026-10-29T15:29:20.899082Z"
+    }
+  },
+  "compose": {
+    "source": "https://api.github.com/repos/docker/compose/releases/latest",
+    "fetched": "2026-12-06T08:09:38.345878+00:00",
+    "raw_sha256": "7a70f5a8052c3f0eb6b2998ae98feaa2ffcebc3f876d6b8fab00e1e54f0f33e5",
+    "observed": {
+      "tag": "v5.8.1",
+      "date": "2026-11-27T13:24:04Z",
+      "assets": [
+        {
+          "name": "docker-compose-darwin-aarch64",
+          "digest": "sha256:775ddf9cfad37b21a29dd83707481d3806c2a83ed2139bc5f19543857d341d81",
+          "browser_download_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-darwin-aarch64"
+        },
+        {
+          "name": "docker-compose-linux-aarch64",
+          "digest": "sha256:e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce",
+          "browser_download_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64"
+        },
+        {
+          "name": "docker-compose-linux-x86_64",
+          "digest": "sha256:cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359",
+          "browser_download_url": "https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64"
+        }
+      ]
+    }
+  },
+  "temurin": {
+    "source": "https://api.adoptium.net/v3/assets/latest/17/hotspot?os=mac&architecture=aarch64&image_type=jdk",
+    "fetched": "2026-12-06T08:09:38.693102+00:00",
+    "raw_sha256": "0f9920c711a1101c21fb55770a5acd0e531b02c9a7d2ef6757e271dbd4ab11d8",
+    "observed": {
+      "openjdk": "17.0.21.1+2",
+      "package": {
+        "checksum": "2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109",
+        "checksum_link": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz.sha256.txt",
+        "download_count": 205312,
+        "link": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz",
+        "metadata_link": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz.json",
+        "name": "OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz",
+        "signature_link": "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_mac_hotspot_17.0.21.1_2.tar.gz.sig",
+        "size": 186220273
+      }
+    }
+  },
+  "pods": {
+    "source": "https://rubygems.org/api/v1/gems/cocoapods.json",
+    "fetched": "2026-12-06T08:09:38.911855+00:00",
+    "raw_sha256": "6b139b9047975372e6ac633e671f72dc92a8409453f1bb93f8faba84a79f2e24",
+    "observed": {
+      "version": "1.17.0",
+      "sha": "dacf6f11ac3b00d60e6dd326485b616935230aacf95f385d145db27bfdf284af",
+      "version_created_at": "2026-07-06T21:36:34.328Z"
+    }
+  },
+  "firebase-head": {
+    "source": "https://raw.githubusercontent.com/firebase/firebase-admin-python/8fe9cb96fd65474fcb6a1329aadea5c321804234/setup.py",
+    "fetched": "2026-12-06T08:09:38.947964+00:00",
+    "raw_sha256": "33308711a63b6c3578d3e613f42ceb0a04543d6af68ca19aa914879532bd9010",
+    "observed": {
+      "requires": [
+        "'httpx[http2] == 0.29.0',"
+      ]
+    }
+  }
+}

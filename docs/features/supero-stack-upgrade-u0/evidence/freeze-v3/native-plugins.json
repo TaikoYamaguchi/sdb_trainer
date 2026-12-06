@@ -1,0 +1,4838 @@
+[
+  {
+    "version": "6.3.3",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "url_launcher",
+    "platforms": {
+      "android": {
+        "default_package": "url_launcher_android"
+      },
+      "ios": {
+        "default_package": "url_launcher_ios"
+      },
+      "linux": {
+        "default_package": "url_launcher_linux"
+      },
+      "macos": {
+        "default_package": "url_launcher_macos"
+      },
+      "web": {
+        "default_package": "url_launcher_web"
+      },
+      "windows": {
+        "default_package": "url_launcher_windows"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "6.4.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "url_launcher_ios",
+    "platforms": {
+      "ios": {
+        "pluginClass": "URLLauncherPlugin",
+        "dartPluginClass": "UrlLauncherIOS"
+      }
+    },
+    "declarations": [
+      {
+        "file": "ios/url_launcher_ios.podspec",
+        "sha256": "0307afd17d3408d04e375872d6563bb76457ffb1f38027aa3271647332329e93",
+        "lines": [
+          [
+            23,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/url_launcher_ios/Package.swift",
+        "sha256": "a084c5f43a622fa55111da7a765002d43c312f601fcd232a0b03a673927f4660",
+        "lines": [
+          [
+            13,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "ios/url_launcher_ios.podspec",
+        "sha256": "0307afd17d3408d04e375872d6563bb76457ffb1f38027aa3271647332329e93",
+        "lines": [
+          [
+            22,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            23,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/url_launcher_ios/Package.swift",
+        "sha256": "a084c5f43a622fa55111da7a765002d43c312f601fcd232a0b03a673927f4660",
+        "lines": [
+          [
+            13,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "6.3.35",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "url_launcher_android",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.urllauncher",
+        "pluginClass": "UrlLauncherPlugin",
+        "dartPluginClass": "UrlLauncherAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "76cc034e266a879f864fe789d6c601d1e2e40b0a496ea5b979af5279d72628e3",
+        "lines": [
+          [
+            40,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            43,
+            "minSdk = 24"
+          ],
+          [
+            93,
+            "testImplementation(\"org.mockito.kotlin:mockito-kotlin:6.3.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "76cc034e266a879f864fe789d6c601d1e2e40b0a496ea5b979af5279d72628e3",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            30,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            40,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            43,
+            "minSdk = 24"
+          ],
+          [
+            48,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            49,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            55,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            88,
+            "implementation(\"androidx.core:core:1.17.0\")"
+          ],
+          [
+            89,
+            "implementation(\"androidx.annotation:annotation:1.10.0\")"
+          ],
+          [
+            90,
+            "implementation(\"androidx.browser:browser:1.9.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "13.4.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "file_picker",
+    "platforms": {
+      "android": {
+        "default_package": "android_file_picker"
+      },
+      "ios": {
+        "default_package": "file_picker_darwin"
+      },
+      "linux": {
+        "default_package": "file_picker_linux"
+      },
+      "macos": {
+        "default_package": "file_picker_darwin"
+      },
+      "web": {
+        "default_package": "file_picker_web"
+      },
+      "windows": {
+        "default_package": "windows_file_picker"
+      }
+    },
+    "declarations": [
+      {
+        "file": "README.md",
+        "sha256": "c1e81d1d82bb3678f39d1dd7bf4e6d6441172a00b2a486891b5fd1aba6b73334",
+        "lines": [
+          [
+            59,
+            "The iOS and macOS native implementations live under the shared Darwin source tree (`file_picker_darwin`). The iOS implementation requires iOS 14.0 or newer because it uses `PHPickerViewController` and `PHPickerResult`."
+          ]
+        ]
+      }
+    ],
+    "published_native_files": []
+  },
+  {
+    "version": "2.5.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "file_picker_darwin",
+    "platforms": {
+      "ios": {
+        "pluginClass": "FilePickerPlugin",
+        "dartPluginClass": "FilePickerDarwin",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "FilePickerPlugin",
+        "dartPluginClass": "FilePickerDarwin",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/file_picker_darwin.podspec",
+        "sha256": "ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7",
+        "lines": [
+          [
+            23,
+            "s.ios.deployment_target = '14.0'"
+          ],
+          [
+            24,
+            "s.osx.deployment_target = '10.13'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/file_picker_darwin/Package.swift",
+        "sha256": "d21ac883b861b34e336ba4bd2fb5fb4048ba3b3c9b24c13986077e5c513304ec",
+        "lines": [
+          [
+            9,
+            ".iOS(\"14.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/file_picker_darwin.podspec",
+        "sha256": "ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7",
+        "lines": [
+          [
+            23,
+            "s.ios.deployment_target = '14.0'"
+          ],
+          [
+            24,
+            "s.osx.deployment_target = '10.13'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/file_picker_darwin/Package.swift",
+        "sha256": "d21ac883b861b34e336ba4bd2fb5fb4048ba3b3c9b24c13986077e5c513304ec",
+        "lines": [
+          [
+            9,
+            ".iOS(\"14.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.2.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "android_file_picker",
+    "platforms": {
+      "android": {
+        "package": "com.mr.flutter.plugin.filepicker",
+        "pluginClass": "FilePickerPlugin",
+        "dartPluginClass": "FilePickerAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "8c5c86589f72546fd9ce1889df16cd15b748a50cd269c1d8e49d04f58a291376",
+        "lines": [
+          [
+            50,
+            "val isBuiltInKotlinEnabled = agpVersion >= 9 &&"
+          ],
+          [
+            63,
+            "compileSdk = flutterCompileSdkVersion"
+          ],
+          [
+            67,
+            "minSdk = 21"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "8c5c86589f72546fd9ce1889df16cd15b748a50cd269c1d8e49d04f58a291376",
+        "lines": [
+          [
+            25,
+            "classpath(\"com.android.tools.build:gradle:8.5.2\")"
+          ],
+          [
+            26,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.22\")"
+          ],
+          [
+            60,
+            "val flutterCompileSdkVersion = flutterExtension.intProperty(\"compileSdkVersion\")"
+          ],
+          [
+            63,
+            "compileSdk = flutterCompileSdkVersion"
+          ],
+          [
+            67,
+            "minSdk = 21"
+          ],
+          [
+            77,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            78,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            84,
+            "setProperty(\"jvmTarget\", JavaVersion.VERSION_17.toString())"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "11.2.0",
+    "graphs": [
+      "quill"
+    ],
+    "package": "quill_native_bridge",
+    "platforms": {
+      "android": {
+        "default_package": "quill_native_bridge_android"
+      },
+      "ios": {
+        "default_package": "quill_native_bridge_ios"
+      },
+      "macos": {
+        "default_package": "quill_native_bridge_macos"
+      },
+      "web": {
+        "default_package": "quill_native_bridge_web"
+      },
+      "windows": {
+        "default_package": "quill_native_bridge_windows"
+      },
+      "linux": {
+        "default_package": "quill_native_bridge_linux"
+      }
+    },
+    "declarations": [
+      {
+        "file": "README.md",
+        "sha256": "1e413bf813ab783f7eff9642c12d4a628d7ec490243b88a3eaca505aa405c7ac",
+        "lines": [
+          [
+            212,
+            "> If the album name was specified, read-write permission (`NSPhotoLibraryUsageDescription`) is always required even on **iOS 14 and later**."
+          ],
+          [
+            229,
+            "An example of the permission dialog on iOS 18, requesting access to **add-only** to the photo library without specifying the album name:"
+          ],
+          [
+            233,
+            "An example of the permission dialog on iOS 18, requesting"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": []
+  },
+  {
+    "version": "0.0.3",
+    "graphs": [
+      "quill"
+    ],
+    "package": "quill_native_bridge_ios",
+    "platforms": {
+      "ios": {
+        "pluginClass": "QuillNativeBridgePlugin",
+        "dartPluginClass": "QuillNativeBridgeIos"
+      }
+    },
+    "declarations": [
+      {
+        "file": "ios/quill_native_bridge_ios.podspec",
+        "sha256": "9259e6ee0d86ae4bd64d8b1fa83b2e34c29ef780876d2053958d3e59c1731572",
+        "lines": [
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/quill_native_bridge_ios/Package.swift",
+        "sha256": "ff110077dd6d4fb011094cbb5b6442a761c136931abf3865e2964c4c2c81ba07",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "ios/quill_native_bridge_ios.podspec",
+        "sha256": "9259e6ee0d86ae4bd64d8b1fa83b2e34c29ef780876d2053958d3e59c1731572",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/quill_native_bridge_ios/Package.swift",
+        "sha256": "ff110077dd6d4fb011094cbb5b6442a761c136931abf3865e2964c4c2c81ba07",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "graphs": [
+      "quill"
+    ],
+    "package": "is_ios_simulator",
+    "platforms": {
+      "ios": {
+        "pluginClass": "IosSimulatorDetectionPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "ios/is_ios_simulator.podspec",
+        "sha256": "ef82e764dec358c21fe1de367453135a60a1a4685b9c6b209fb7d243c0f1464e",
+        "lines": [
+          [
+            18,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/is_ios_simulator/Package.swift",
+        "sha256": "9bd69eebde35be2f2cd5645d21af2e91fcbdd38056c622e6a282de61540ec7f9",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "ios/is_ios_simulator.podspec",
+        "sha256": "ef82e764dec358c21fe1de367453135a60a1a4685b9c6b209fb7d243c0f1464e",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            18,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/is_ios_simulator/Package.swift",
+        "sha256": "9bd69eebde35be2f2cd5645d21af2e91fcbdd38056c622e6a282de61540ec7f9",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.0.2",
+    "graphs": [
+      "quill"
+    ],
+    "package": "quill_native_bridge_android",
+    "platforms": {
+      "android": {
+        "package": "dev.flutterquill.quill_native_bridge",
+        "pluginClass": "QuillNativeBridgePlugin",
+        "dartPluginClass": "QuillNativeBridgeAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "e6b3e3d2b0656c661c97047822c40c4247e710f84442da79bb26092d6c79d2bc",
+        "lines": [
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ],
+          [
+            49,
+            "minSdk = 21"
+          ],
+          [
+            70,
+            "testImplementation(\"org.mockito.kotlin:mockito-kotlin:5.4.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "e6b3e3d2b0656c661c97047822c40c4247e710f84442da79bb26092d6c79d2bc",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            30,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ],
+          [
+            44,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            45,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            49,
+            "minSdk = 21"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.1.6",
+    "graphs": [
+      "quill"
+    ],
+    "package": "flutter_keyboard_visibility_temp_fork",
+    "platforms": {
+      "android": {
+        "package": "com.jrai.flutter_keyboard_visibility_temp_fork",
+        "pluginClass": "FlutterKeyboardVisibilityTempForkPlugin"
+      },
+      "ios": {
+        "pluginClass": "FlutterKeyboardVisibilityTempForkPlugin"
+      },
+      "web": {
+        "pluginClass": "FlutterKeyboardVisibilityTempForkWeb",
+        "fileName": "flutter_keyboard_visibility_web.dart"
+      },
+      "macos": {
+        "default_package": "flutter_keyboard_visibility_macos"
+      },
+      "linux": {
+        "default_package": "flutter_keyboard_visibility_linux"
+      },
+      "windows": {
+        "default_package": "flutter_keyboard_visibility_windows"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "eddda4ab35325ed5c087681887e41952e6bc727d039e479d1c7ed96a5b2124a5",
+        "lines": [
+          [
+            30,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            33,
+            "minSdkVersion 19"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility_temp_fork.podspec",
+        "sha256": "8a04fe2620938353583f0e58ba73a6100a7ecac97955f40ee6442ce692e32f4a",
+        "lines": [
+          [
+            19,
+            "s.platform = :ios, '9.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility_temp_fork/Package.swift",
+        "sha256": "f1a2e17970dfc00cd93c9fd7a60e0bafaf875634df619bdf6b3eb95727089628",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "eddda4ab35325ed5c087681887e41952e6bc727d039e479d1c7ed96a5b2124a5",
+        "lines": [
+          [
+            30,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            33,
+            "minSdkVersion 19"
+          ],
+          [
+            41,
+            "sourceCompatibility JavaVersion.VERSION_1_8"
+          ],
+          [
+            42,
+            "targetCompatibility JavaVersion.VERSION_1_8"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility_temp_fork.podspec",
+        "sha256": "8a04fe2620938353583f0e58ba73a6100a7ecac97955f40ee6442ce692e32f4a",
+        "lines": [
+          [
+            18,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            19,
+            "s.platform = :ios, '9.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility_temp_fork/Package.swift",
+        "sha256": "f1a2e17970dfc00cd93c9fd7a60e0bafaf875634df619bdf6b3eb95727089628",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.4.6",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "sqflite",
+    "platforms": {
+      "android": {
+        "default_package": "sqflite_android"
+      },
+      "ios": {
+        "default_package": "sqflite_darwin"
+      },
+      "macos": {
+        "default_package": "sqflite_darwin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "README.md",
+        "sha256": "5a08fa5c80f251c59f74dcf6e7b2ed34505ab5da6d355afa6f59d28733339bd9",
+        "lines": [
+          [
+            50,
+            "minimum applies), iOS 12, macOS 10.14 (CocoaPods or Swift Package Manager)."
+          ]
+        ]
+      }
+    ],
+    "published_native_files": []
+  },
+  {
+    "version": "2.4.6",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "sqflite_darwin",
+    "platforms": {
+      "ios": {
+        "pluginClass": "SqflitePlugin",
+        "dartPluginClass": "SqfliteDarwin",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "SqflitePlugin",
+        "dartPluginClass": "SqfliteDarwin",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/sqflite_darwin.podspec",
+        "sha256": "129d0f63c692cef848a74563b2bc8a8fdc676a65ba93802c7130462e33092605",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '12.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sqflite_darwin/Package.swift",
+        "sha256": "4fb85181c3b455145523c5edd8470090615ee1ec29c434cc9552a2d39578e5df",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "b6bc2c97a1b033702f1b0678c9e561cf464edc0ccd351918c955073c7bf5edb2",
+        "lines": [
+          [
+            51,
+            "* iOS 12.0+ and macOS 10.14+ (one Objective-C source tree), Flutter >= 3.44,"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/sqflite_darwin.podspec",
+        "sha256": "129d0f63c692cef848a74563b2bc8a8fdc676a65ba93802c7130462e33092605",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '12.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sqflite_darwin/Package.swift",
+        "sha256": "4fb85181c3b455145523c5edd8470090615ee1ec29c434cc9552a2d39578e5df",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.4.6",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "sqflite_android",
+    "platforms": {
+      "android": {
+        "package": "com.tekartik.sqflite",
+        "pluginClass": "SqflitePlugin",
+        "dartPluginClass": "SqfliteAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "221614566e9463dbfd529144cbab45a8d77f22bb591ee8f9ee7a8b00ba2334db",
+        "lines": [
+          [
+            41,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            49,
+            "minSdk = 19"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "10410992357464dbe25fc1b0b458e82572bf78c861cbf44afc94a1a7711178eb",
+        "lines": [
+          [
+            50,
+            "* Android only (`minSdk 19`), Flutter >= 3.44, Dart >= 3.12, Java 17."
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "221614566e9463dbfd529144cbab45a8d77f22bb591ee8f9ee7a8b00ba2334db",
+        "lines": [
+          [
+            41,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            44,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            45,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            49,
+            "minSdk = 19"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.1.6",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "path_provider",
+    "platforms": {
+      "android": {
+        "default_package": "path_provider_android"
+      },
+      "ios": {
+        "default_package": "path_provider_foundation"
+      },
+      "linux": {
+        "default_package": "path_provider_linux"
+      },
+      "macos": {
+        "default_package": "path_provider_foundation"
+      },
+      "windows": {
+        "default_package": "path_provider_windows"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "2.6.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "path_provider_foundation",
+    "platforms": {
+      "ios": {
+        "dartPluginClass": "PathProviderFoundation"
+      },
+      "macos": {
+        "dartPluginClass": "PathProviderFoundation"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "2.3.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "path_provider_android",
+    "platforms": {
+      "android": {
+        "dartPluginClass": "PathProviderAndroid"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "1.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "jni_flutter",
+    "platforms": {
+      "android": {
+        "package": "com.github.dart_lang.jni_flutter",
+        "pluginClass": "JniFlutterPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "efe6792295979b44a5112d66ea4797095f5ce54799564201b54d9b6aa8f37ce0",
+        "lines": [
+          [
+            27,
+            "compileSdk = 35"
+          ],
+          [
+            30,
+            "minSdk = 21"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "efe6792295979b44a5112d66ea4797095f5ce54799564201b54d9b6aa8f37ce0",
+        "lines": [
+          [
+            27,
+            "compileSdk = 35"
+          ],
+          [
+            30,
+            "minSdk = 21"
+          ],
+          [
+            41,
+            "sourceCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            42,
+            "targetCompatibility = JavaVersion.VERSION_11"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.2.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "jni",
+    "platforms": {
+      "linux": {
+        "ffiPlugin": true
+      },
+      "windows": {
+        "ffiPlugin": true
+      },
+      "android": {
+        "ffiPlugin": true,
+        "package": "com.github.dart_lang.jni",
+        "pluginClass": "JniPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "7a70fa8cb48b09cb272b7163e3268eaf82f0dd3dad4b6ca484fe6a9a9b135dc5",
+        "lines": [
+          [
+            50,
+            "compileSdk = 35"
+          ],
+          [
+            75,
+            "minSdk = 21"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "7a70fa8cb48b09cb272b7163e3268eaf82f0dd3dad4b6ca484fe6a9a9b135dc5",
+        "lines": [
+          [
+            50,
+            "compileSdk = 35"
+          ],
+          [
+            70,
+            "sourceCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            71,
+            "targetCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            75,
+            "minSdk = 21"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "13.0.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "permission_handler",
+    "platforms": {
+      "android": {
+        "default_package": "permission_handler_android"
+      },
+      "ios": {
+        "default_package": "permission_handler_apple"
+      },
+      "web": {
+        "default_package": "permission_handler_html"
+      },
+      "windows": {
+        "default_package": "permission_handler_windows"
+      }
+    },
+    "declarations": [
+      {
+        "file": "README.md",
+        "sha256": "4a8f9e87babae1fab8d43f1f8203eb8cf854ace333f0d591a48fd7a1898ec4bf",
+        "lines": [
+          [
+            40,
+            "compileSdkVersion 35"
+          ],
+          [
+            57,
+            "> Requires Flutter 3.24.0 or higher and Xcode 15.0 or higher."
+          ],
+          [
+            63,
+            "| `PermissionGroup.calendar` (< iOS 17) | `NSCalendarsUsageDescription` |"
+          ],
+          [
+            64,
+            "| `PermissionGroup.calendarWriteOnly` / `calendarFullAccess` (iOS 17+) | `NSCalendarsFullAccessUsageDescription` or `NSCalendarsWriteOnlyAccessUsageDescription` |"
+          ],
+          [
+            269,
+            "| PermissionGroup.calendar (< iOS 17)                                                         | NSCalendarsUsageDescription                                                                                    | PERMISSION_EVENTS                      |"
+          ],
+          [
+            270,
+            "| PermissionGroup.calendarWriteOnly (iOS 17+)                                                 | NSCalendarsWriteOnlyAccessUsageDescription                                                                     | PERMISSION_EVENTS                      |"
+          ],
+          [
+            271,
+            "| PermissionGroup.calendarFullAccess  (iOS 17+)                                               | NSCalendarsFullAccessUsageDescription                                                                          | PERMISSION_EVENTS_FULL_ACCESS          |"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": []
+  },
+  {
+    "version": "9.6.5",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "permission_handler_apple",
+    "platforms": {
+      "ios": {
+        "pluginClass": "PermissionHandlerPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "ios/permission_handler_apple.podspec",
+        "sha256": "79a59da810810053610dd7d9b361ed9b58f839a0825461e6fc3a4291c833b218",
+        "lines": [
+          [
+            19,
+            "s.ios.deployment_target = '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/permission_handler_apple/Package.swift",
+        "sha256": "73415d4ddc462510cb3f1ff68c40e57ebe70cf94c7cd7b78664c8abc1320c48d",
+        "lines": [
+          [
+            724,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "ios/permission_handler_apple.podspec",
+        "sha256": "79a59da810810053610dd7d9b361ed9b58f839a0825461e6fc3a4291c833b218",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            19,
+            "s.ios.deployment_target = '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/permission_handler_apple/Package.swift",
+        "sha256": "73415d4ddc462510cb3f1ff68c40e57ebe70cf94c7cd7b78664c8abc1320c48d",
+        "lines": [
+          [
+            724,
+            ".iOS(\"12.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "14.1.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "permission_handler_android",
+    "platforms": {
+      "android": {
+        "package": "com.baseflow.permissionhandler",
+        "pluginClass": "PermissionHandlerPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "5d303288bced221ceb3534eab8c83f0655ea781f26ee1e76de976a879442240f",
+        "lines": [
+          [
+            31,
+            "compileSdk = 37"
+          ],
+          [
+            48,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "5d303288bced221ceb3534eab8c83f0655ea781f26ee1e76de976a879442240f",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:9.0.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            31,
+            "compileSdk = 37"
+          ],
+          [
+            34,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            35,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            48,
+            "minSdk = 24"
+          ],
+          [
+            70,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        ]
+      },
+      {
+        "file": "android/jvm-tests/build.gradle.kts",
+        "sha256": "a8671b038fc13f87d6c3d7394cddcf2acc0e929082d5c1b36b12536ef9d17269",
+        "lines": [
+          [
+            19,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            20,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "9.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "google_mobile_ads",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.googlemobileads",
+        "pluginClass": "GoogleMobileAdsPlugin"
+      },
+      "ios": {
+        "pluginClass": "FLTGoogleMobileAdsPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0af93887703e87dde69a95fa9ec2c6aa431b4b7d3d4006f796952685aa7d980d",
+        "lines": [
+          [
+            40,
+            "compileSdk 36"
+          ],
+          [
+            47,
+            "minSdk 24"
+          ],
+          [
+            104,
+            "compileOnly \"android.arch.lifecycle:common-java8:$lifecycle_version\""
+          ]
+        ]
+      },
+      {
+        "file": "ios/google_mobile_ads.podspec",
+        "sha256": "a51ecb63cd15424d9a332156320f406ff265955d81cabcbc7df7c0e89d5af900",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/google_mobile_ads/Package.swift",
+        "sha256": "6a59a534eb19d0c80f8720ab11d778fbf4db37e61ed5670d017ade3cc7d5e393",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0af93887703e87dde69a95fa9ec2c6aa431b4b7d3d4006f796952685aa7d980d",
+        "lines": [
+          [
+            40,
+            "compileSdk 36"
+          ],
+          [
+            47,
+            "minSdk 24"
+          ]
+        ]
+      },
+      {
+        "file": "ios/google_mobile_ads.podspec",
+        "sha256": "a51ecb63cd15424d9a332156320f406ff265955d81cabcbc7df7c0e89d5af900",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            18,
+            "s.dependency 'Google-Mobile-Ads-SDK','~> 13.11'"
+          ],
+          [
+            19,
+            "s.dependency 'webview_flutter_wkwebview'"
+          ],
+          [
+            20,
+            "s.ios.deployment_target = '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/google_mobile_ads/Package.swift",
+        "sha256": "6a59a534eb19d0c80f8720ab11d778fbf4db37e61ed5670d017ade3cc7d5e393",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "4.14.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "webview_flutter",
+    "platforms": {
+      "android": {
+        "default_package": "webview_flutter_android"
+      },
+      "ios": {
+        "default_package": "webview_flutter_wkwebview"
+      },
+      "macos": {
+        "default_package": "webview_flutter_wkwebview"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "3.27.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "webview_flutter_wkwebview",
+    "platforms": {
+      "ios": {
+        "pluginClass": "WebViewFlutterPlugin",
+        "dartPluginClass": "WebKitWebViewPlatform",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "WebViewFlutterPlugin",
+        "dartPluginClass": "WebKitWebViewPlatform",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/webview_flutter_wkwebview.podspec",
+        "sha256": "417fab460b10de51dc9df5196bea368ed9e155da646ab90e3c28e58e5dfbac4a",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.15'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/webview_flutter_wkwebview/Package.swift",
+        "sha256": "29adf395eac8dca944f08b407ee2dfd610abf3e3f1f85f21c674def1e3585a1d",
+        "lines": [
+          [
+            12,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/webview_flutter_wkwebview.podspec",
+        "sha256": "417fab460b10de51dc9df5196bea368ed9e155da646ab90e3c28e58e5dfbac4a",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.15'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/webview_flutter_wkwebview/Package.swift",
+        "sha256": "29adf395eac8dca944f08b407ee2dfd610abf3e3f1f85f21c674def1e3585a1d",
+        "lines": [
+          [
+            12,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "4.14.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "webview_flutter_android",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.webviewflutter",
+        "pluginClass": "WebViewFlutterPlugin",
+        "dartPluginClass": "AndroidWebViewPlatform"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "2d3b756ba8198a79018597171f8346cb71f1087c673b968f443d337de9ad6af7",
+        "lines": [
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            44,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "2d3b756ba8198a79018597171f8346cb71f1087c673b968f443d337de9ad6af7",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            30,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            40,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            44,
+            "minSdk = 24"
+          ],
+          [
+            51,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            56,
+            "implementation(\"androidx.annotation:annotation:1.10.0\")"
+          ],
+          [
+            57,
+            "implementation(\"androidx.webkit:webkit:1.15.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.0.12",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "in_app_review",
+    "platforms": {
+      "android": {
+        "package": "dev.britannio.in_app_review",
+        "pluginClass": "InAppReviewPlugin"
+      },
+      "ios": {
+        "pluginClass": "InAppReviewPlugin"
+      },
+      "macos": {
+        "pluginClass": "InAppReviewPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "fd8590d6a241faae5c3961d1ef41e7fb59e3e75fd271d5971224157e23c701e2",
+        "lines": [
+          [
+            30,
+            "compileSdk = 35"
+          ],
+          [
+            47,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/in_app_review.podspec",
+        "sha256": "7f7cb46befc1bb3fe9c1dfc751f09236a7144604966cb568b0ea8e0dfa25e073",
+        "lines": [
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/in_app_review/Package.swift",
+        "sha256": "6e162256596c382b06d2a507821d0266ce1025022cf4864e6e5db79bbee898fa",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\")"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "f7aa8a822eaf63727ea127b82e524643ed185630e156b8aefdee3abaadb17873",
+        "lines": [
+          [
+            123,
+            "Requires iOS version 10.3"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "fd8590d6a241faae5c3961d1ef41e7fb59e3e75fd271d5971224157e23c701e2",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.7.3\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version\")"
+          ],
+          [
+            30,
+            "compileSdk = 35"
+          ],
+          [
+            33,
+            "sourceCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            34,
+            "targetCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            38,
+            "jvmTarget = JavaVersion.VERSION_11"
+          ],
+          [
+            47,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/in_app_review.podspec",
+        "sha256": "7f7cb46befc1bb3fe9c1dfc751f09236a7144604966cb568b0ea8e0dfa25e073",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/in_app_review/Package.swift",
+        "sha256": "6e162256596c382b06d2a507821d0266ce1025022cf4864e6e5db79bbee898fa",
+        "lines": [
+          [
+            9,
+            ".iOS(\"12.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "13.3.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "share_plus",
+    "platforms": {
+      "android": {
+        "package": "dev.fluttercommunity.plus.share",
+        "pluginClass": "SharePlusPlugin"
+      },
+      "ios": {
+        "pluginClass": "FPPSharePlusPlugin"
+      },
+      "linux": {
+        "dartPluginClass": "SharePlusLinuxPlugin"
+      },
+      "macos": {
+        "pluginClass": "SharePlusMacosPlugin"
+      },
+      "web": {
+        "pluginClass": "SharePlusWebPlugin",
+        "fileName": "src/share_plus_web.dart"
+      },
+      "windows": {
+        "dartPluginClass": "SharePlusWindowsPlugin",
+        "pluginClass": "SharePlusWindowsPluginCApi"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "0fa45ec1e7442ecdcaebd763c7edfb17f3d4904655bc55423e0d728d4be84145",
+        "lines": [
+          [
+            50,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            58,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/share_plus.podspec",
+        "sha256": "3f5582089b3329f8f63865cc082500640b6255211ba971b29787606ab612ab46",
+        "lines": [
+          [
+            22,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/share_plus/Package.swift",
+        "sha256": "29b0ec39e3557602fa2c1a831b2f7b5f09a8335bf5b531255fda801f6330e5a2",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "dc101e70d04656744c694002e4d1c9f3c27d4ad07a7dfa288347f7f315285634",
+        "lines": [
+          [
+            31,
+            "- iOS >=13.0"
+          ],
+          [
+            33,
+            "- Java 17"
+          ],
+          [
+            34,
+            "- Kotlin 2.2.0"
+          ],
+          [
+            35,
+            "- Android Gradle Plugin >=8.12.1"
+          ],
+          [
+            36,
+            "- Gradle wrapper >=8.13"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "0fa45ec1e7442ecdcaebd763c7edfb17f3d4904655bc55423e0d728d4be84145",
+        "lines": [
+          [
+            13,
+            "classpath(\"com.android.tools.build:gradle:8.12.1\")"
+          ],
+          [
+            14,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            44,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            50,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            53,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            54,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            58,
+            "minSdk = 21"
+          ],
+          [
+            67,
+            "implementation(\"androidx.core:core-ktx:1.16.0\")"
+          ],
+          [
+            68,
+            "implementation(\"androidx.annotation:annotation:1.9.1\")"
+          ],
+          [
+            69,
+            "implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0\")"
+          ]
+        ]
+      },
+      {
+        "file": "ios/share_plus.podspec",
+        "sha256": "3f5582089b3329f8f63865cc082500640b6255211ba971b29787606ab612ab46",
+        "lines": [
+          [
+            19,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            22,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/share_plus/Package.swift",
+        "sha256": "29b0ec39e3557602fa2c1a831b2f7b5f09a8335bf5b531255fda801f6330e5a2",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.2.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "package_info_plus",
+    "platforms": {
+      "android": {
+        "package": "dev.fluttercommunity.plus.packageinfo",
+        "pluginClass": "PackageInfoPlugin"
+      },
+      "ios": {
+        "pluginClass": "FPPPackageInfoPlusPlugin"
+      },
+      "linux": {
+        "dartPluginClass": "PackageInfoPlusLinuxPlugin"
+      },
+      "macos": {
+        "pluginClass": "FPPPackageInfoPlusPlugin"
+      },
+      "web": {
+        "pluginClass": "PackageInfoPlusWebPlugin",
+        "fileName": "src/package_info_plus_web.dart"
+      },
+      "windows": {
+        "dartPluginClass": "PackageInfoPlusWindowsPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "1fbc4122b6e622b2a8196e00eb7a5777c2e46f0a8f32b6176d5e2164416bb8dd",
+        "lines": [
+          [
+            49,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            57,
+            "minSdk = 19"
+          ]
+        ]
+      },
+      {
+        "file": "ios/package_info_plus.podspec",
+        "sha256": "20f18a30bd015d3c8787cae62c09105a79b1c0a8374711e78b41ad4a7a00948c",
+        "lines": [
+          [
+            17,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/package_info_plus/Package.swift",
+        "sha256": "c86dfeeb8b2fdf724c52f352d9a1fd149f77684d811b841ce26c4b434f08b3ea",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "727de090246f8afcdac399d9ede50716be463241aeea6952d218e68b037e25c3",
+        "lines": [
+          [
+            21,
+            "- iOS >=13.0"
+          ],
+          [
+            23,
+            "- Java 17"
+          ],
+          [
+            24,
+            "- Kotlin 2.2.0"
+          ],
+          [
+            25,
+            "- Android Gradle Plugin >=8.12.1"
+          ],
+          [
+            26,
+            "- Gradle wrapper >=8.13"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "1fbc4122b6e622b2a8196e00eb7a5777c2e46f0a8f32b6176d5e2164416bb8dd",
+        "lines": [
+          [
+            13,
+            "classpath(\"com.android.tools.build:gradle:8.12.1\")"
+          ],
+          [
+            14,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            43,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            49,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            52,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            53,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            57,
+            "minSdk = 19"
+          ]
+        ]
+      },
+      {
+        "file": "ios/package_info_plus.podspec",
+        "sha256": "20f18a30bd015d3c8787cae62c09105a79b1c0a8374711e78b41ad4a7a00948c",
+        "lines": [
+          [
+            16,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            17,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/package_info_plus/Package.swift",
+        "sha256": "c86dfeeb8b2fdf724c52f352d9a1fd149f77684d811b841ce26c4b434f08b3ea",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "13.3.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "device_info_plus",
+    "platforms": {
+      "android": {
+        "package": "dev.fluttercommunity.plus.device_info",
+        "pluginClass": "DeviceInfoPlusPlugin"
+      },
+      "ios": {
+        "pluginClass": "FPPDeviceInfoPlusPlugin"
+      },
+      "linux": {
+        "dartPluginClass": "DeviceInfoPlusLinuxPlugin"
+      },
+      "web": {
+        "pluginClass": "DeviceInfoPlusWebPlugin",
+        "fileName": "src/device_info_plus_web.dart"
+      },
+      "macos": {
+        "pluginClass": "DeviceInfoPlusMacosPlugin"
+      },
+      "windows": {
+        "dartPluginClass": "DeviceInfoPlusWindowsPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "fc00b2536f167838423eceda17411aee32a6c491b5af370ae4e1f5676246a4e4",
+        "lines": [
+          [
+            49,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            57,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/device_info_plus.podspec",
+        "sha256": "6d2ea5f7f1558a876c183e3ac5bb65fc70922f61ea61c8abfe5b6fd28d7f4be6",
+        "lines": [
+          [
+            20,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/device_info_plus/Package.swift",
+        "sha256": "510e6b8bc445a1152da72bdca2fac36477d43fbffa0662ee68033267bea16920",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "52d89691b10c113c97346427aa8c63ed9fb39f789dee2f554a6fdcedb2669ef8",
+        "lines": [
+          [
+            21,
+            "- iOS >=13.0"
+          ],
+          [
+            23,
+            "- Java 17"
+          ],
+          [
+            24,
+            "- Kotlin 2.2.0"
+          ],
+          [
+            25,
+            "- Android Gradle Plugin >=8.12.1"
+          ],
+          [
+            26,
+            "- Gradle wrapper >=8.13"
+          ],
+          [
+            27,
+            "- Xcode >= 26.1.1"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "fc00b2536f167838423eceda17411aee32a6c491b5af370ae4e1f5676246a4e4",
+        "lines": [
+          [
+            13,
+            "classpath(\"com.android.tools.build:gradle:8.12.1\")"
+          ],
+          [
+            14,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            43,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            49,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            52,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            53,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            57,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/device_info_plus.podspec",
+        "sha256": "6d2ea5f7f1558a876c183e3ac5bb65fc70922f61ea61c8abfe5b6fd28d7f4be6",
+        "lines": [
+          [
+            19,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            20,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/device_info_plus/Package.swift",
+        "sha256": "510e6b8bc445a1152da72bdca2fac36477d43fbffa0662ee68033267bea16920",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "11.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_email_sender",
+    "platforms": {
+      "android": {
+        "default_package": "flutter_email_sender_method_channel"
+      },
+      "ios": {
+        "default_package": "flutter_email_sender_method_channel"
+      },
+      "linux": {
+        "default_package": "flutter_email_sender_linux"
+      },
+      "macos": {
+        "default_package": "flutter_email_sender_method_channel"
+      },
+      "web": {
+        "default_package": "flutter_email_sender_web"
+      },
+      "windows": {
+        "default_package": "flutter_email_sender_windows"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "2.0.1",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_email_sender_method_channel",
+    "platforms": {
+      "android": {
+        "package": "com.sidlatau.flutteremailsender",
+        "pluginClass": "FlutterEmailSenderPlugin",
+        "dartPluginClass": "MethodChannelFlutterEmailSender",
+        "dartFileName": "src/method_channel_flutter_email_sender.dart"
+      },
+      "ios": {
+        "pluginClass": "FlutterEmailSenderPlugin",
+        "dartPluginClass": "MethodChannelFlutterEmailSender",
+        "dartFileName": "src/method_channel_flutter_email_sender.dart"
+      },
+      "macos": {
+        "pluginClass": "FlutterEmailSenderPlugin",
+        "dartPluginClass": "MethodChannelFlutterEmailSender",
+        "dartFileName": "src/method_channel_flutter_email_sender.dart"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "0e4e5c2bd9842b722e2ebdd338974d0a558c0c140ed66ccf484e06a407d2c36c",
+        "lines": [
+          [
+            23,
+            "compileSdk = 36"
+          ],
+          [
+            40,
+            "minSdk = 24"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_email_sender_method_channel.podspec",
+        "sha256": "50bdfe0ca311c17d12f33fc5d80d3c232e6286d5c50ac259a38019914d3ff4d7",
+        "lines": [
+          [
+            15,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_email_sender_method_channel/Package.swift",
+        "sha256": "cf134afdb1e565a52b8116ff78713030fd2871e104643dc492a37d92a3127284",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "0e4e5c2bd9842b722e2ebdd338974d0a558c0c140ed66ccf484e06a407d2c36c",
+        "lines": [
+          [
+            23,
+            "compileSdk = 36"
+          ],
+          [
+            26,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            27,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            40,
+            "minSdk = 24"
+          ],
+          [
+            56,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            61,
+            "implementation(\"androidx.core:core:1.16.0\")"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_email_sender_method_channel.podspec",
+        "sha256": "50bdfe0ca311c17d12f33fc5d80d3c232e6286d5c50ac259a38019914d3ff4d7",
+        "lines": [
+          [
+            14,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            15,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_email_sender_method_channel/Package.swift",
+        "sha256": "cf134afdb1e565a52b8116ff78713030fd2871e104643dc492a37d92a3127284",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "13.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "firebase_analytics",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.firebase.analytics",
+        "pluginClass": "FlutterFirebaseAnalyticsPlugin"
+      },
+      "ios": {
+        "pluginClass": "FirebaseAnalyticsPlugin"
+      },
+      "macos": {
+        "pluginClass": "FirebaseAnalyticsPlugin"
+      },
+      "web": {
+        "default_package": "firebase_analytics_web"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "a2fc06f397e0edbd11396516f382367b1ac16115623d06e24614ce3e562e4090",
+        "lines": [
+          [
+            40,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            43,
+            "minSdkVersion project.ext.minSdk"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_analytics.podspec",
+        "sha256": "7c99e8145567f008de1fb285e59846cac46b1dd165c1d1cae5b525a612908d12",
+        "lines": [
+          [
+            35,
+            "s.ios.deployment_target = '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_analytics/Package.swift",
+        "sha256": "0b4e718f0a62835cece39034aaf6b1a4d4034d2ee41f956835655d27a4abd5c1",
+        "lines": [
+          [
+            21,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "a2fc06f397e0edbd11396516f382367b1ac16115623d06e24614ce3e562e4090",
+        "lines": [
+          [
+            24,
+            "} else if (!firebaseCoreProject.properties['FirebaseSDKVersion']) {"
+          ],
+          [
+            40,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            43,
+            "minSdkVersion project.ext.minSdk"
+          ],
+          [
+            67,
+            "implementation platform(\"com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty(\"FirebaseSDKVersion\", firebaseCoreProject)}\")"
+          ],
+          [
+            78,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ],
+          [
+            85,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ],
+          [
+            6,
+            "androidGradlePluginVersion = '9.3.1'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_analytics.podspec",
+        "sha256": "7c99e8145567f008de1fb285e59846cac46b1dd165c1d1cae5b525a612908d12",
+        "lines": [
+          [
+            11,
+            "if defined?($FirebaseSDKVersion)"
+          ],
+          [
+            12,
+            "Pod::UI.puts \"#{pubspec['name']}: Using user specified Firebase SDK version '#{$FirebaseSDKVersion}'\""
+          ],
+          [
+            13,
+            "firebase_sdk_version = $FirebaseSDKVersion"
+          ],
+          [
+            35,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            36,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            40,
+            "s.dependency 'firebase_core'"
+          ],
+          [
+            42,
+            "s.dependency firebase_analytics, \"~> #{firebase_sdk_version.split('.')[0..1].join('.')}.0\""
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_analytics/Package.swift",
+        "sha256": "0b4e718f0a62835cece39034aaf6b1a4d4034d2ee41f956835655d27a4abd5c1",
+        "lines": [
+          [
+            11,
+            "let firebaseSdkVersion: Version = \"13.2.0\""
+          ],
+          [
+            21,
+            ".iOS(\"15.0\")"
+          ],
+          [
+            27,
+            ".package(url: \"https://github.com/firebase/firebase-ios-sdk\", exact: firebaseSdkVersion),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "5.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "firebase_core",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.firebase.core",
+        "pluginClass": "FlutterFirebaseCorePlugin"
+      },
+      "ios": {
+        "pluginClass": "FLTFirebaseCorePlugin"
+      },
+      "macos": {
+        "pluginClass": "FLTFirebaseCorePlugin"
+      },
+      "web": {
+        "default_package": "firebase_core_web"
+      },
+      "windows": {
+        "pluginClass": "FirebaseCorePluginCApi"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0e3be74c747fa022658b218523ba0abd06200bfaa72ea143856c1d33017d9487",
+        "lines": [
+          [
+            33,
+            "compileSdk project.ext.compileSdk"
+          ],
+          [
+            36,
+            "minSdkVersion project.ext.minSdk"
+          ],
+          [
+            37,
+            "targetSdkVersion project.ext.targetSdk"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_core.podspec",
+        "sha256": "2103122d17746bc33514b79f33ea4bee8ee2abc4496d4502f4a409f5c009e7ad",
+        "lines": [
+          [
+            30,
+            "s.ios.deployment_target = '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_core/Package.swift",
+        "sha256": "c688542da924c885b8d946d9f97073905675a90685c3e2f62b33464e46814789",
+        "lines": [
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0e3be74c747fa022658b218523ba0abd06200bfaa72ea143856c1d33017d9487",
+        "lines": [
+          [
+            33,
+            "compileSdk project.ext.compileSdk"
+          ],
+          [
+            36,
+            "minSdkVersion project.ext.minSdk"
+          ],
+          [
+            37,
+            "targetSdkVersion project.ext.targetSdk"
+          ],
+          [
+            59,
+            "implementation platform(\"com.google.firebase:firebase-bom:${getRootProjectExtOrDefaultProperty(\"FirebaseSDKVersion\")}\")"
+          ],
+          [
+            71,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ],
+          [
+            78,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ]
+        ]
+      },
+      {
+        "file": "android/gradle.properties",
+        "sha256": "6490e1fad67789f01e8c0fa5134596e5cf303cbb719d95cab7f653ff3750957a",
+        "lines": [
+          [
+            2,
+            "FirebaseSDKVersion=35.2.0"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ],
+          [
+            6,
+            "androidGradlePluginVersion = '9.3.1'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_core.podspec",
+        "sha256": "2103122d17746bc33514b79f33ea4bee8ee2abc4496d4502f4a409f5c009e7ad",
+        "lines": [
+          [
+            6,
+            "if defined?($FirebaseSDKVersion)"
+          ],
+          [
+            7,
+            "Pod::UI.puts \"#{pubspec['name']}: Using user specified Firebase SDK version '#{$FirebaseSDKVersion}'\""
+          ],
+          [
+            8,
+            "firebase_sdk_version = $FirebaseSDKVersion"
+          ],
+          [
+            30,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            34,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            37,
+            "s.dependency 'Firebase/CoreOnly', firebase_sdk_version"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_core/Package.swift",
+        "sha256": "c688542da924c885b8d946d9f97073905675a90685c3e2f62b33464e46814789",
+        "lines": [
+          [
+            11,
+            "let firebaseSdkVersion: Version = \"13.2.0\""
+          ],
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ],
+          [
+            22,
+            ".package(url: \"https://github.com/firebase/firebase-ios-sdk\", exact: firebaseSdkVersion),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "firebase_auth",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.firebase.auth",
+        "pluginClass": "FlutterFirebaseAuthPlugin"
+      },
+      "ios": {
+        "pluginClass": "FLTFirebaseAuthPlugin"
+      },
+      "macos": {
+        "pluginClass": "FLTFirebaseAuthPlugin"
+      },
+      "web": {
+        "default_package": "firebase_auth_web"
+      },
+      "windows": {
+        "pluginClass": "FirebaseAuthPluginCApi"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "db7d1c069401fe0bde7af3e51f1ed70f0732de62cee4a724e1e0aa6dbce08ba4",
+        "lines": [
+          [
+            40,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            43,
+            "minSdkVersion project.ext.minSdk"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b32c47a38b788c6dc610fa9779111da98fb0583754f6d38c8cdc5b8d7f60a58c",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_auth.podspec",
+        "sha256": "cf1800075b5d6c44a12da86776efd886b54369473bc12d1e52ba01ba88e5e7ec",
+        "lines": [
+          [
+            32,
+            "s.ios.deployment_target = '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_auth/Package.swift",
+        "sha256": "fffe942730beb007c2531bfe8ccd6e315c5ab02a303aecd3aab996377dd7136a",
+        "lines": [
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "db7d1c069401fe0bde7af3e51f1ed70f0732de62cee4a724e1e0aa6dbce08ba4",
+        "lines": [
+          [
+            24,
+            "} else if (!firebaseCoreProject.properties['FirebaseSDKVersion']) {"
+          ],
+          [
+            40,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            43,
+            "minSdkVersion project.ext.minSdk"
+          ],
+          [
+            66,
+            "implementation platform(\"com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty(\"FirebaseSDKVersion\", firebaseCoreProject)}\")"
+          ],
+          [
+            77,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ],
+          [
+            84,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(project.ext.javaVersion.toString())"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b32c47a38b788c6dc610fa9779111da98fb0583754f6d38c8cdc5b8d7f60a58c",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ],
+          [
+            6,
+            "androidGradlePluginVersion = '9.3.1'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_auth.podspec",
+        "sha256": "cf1800075b5d6c44a12da86776efd886b54369473bc12d1e52ba01ba88e5e7ec",
+        "lines": [
+          [
+            6,
+            "if defined?($FirebaseSDKVersion)"
+          ],
+          [
+            7,
+            "Pod::UI.puts \"#{pubspec['name']}: Using user specified Firebase SDK version '#{$FirebaseSDKVersion}'\""
+          ],
+          [
+            8,
+            "firebase_sdk_version = $FirebaseSDKVersion"
+          ],
+          [
+            32,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            33,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            35,
+            "s.dependency 'firebase_core'"
+          ],
+          [
+            36,
+            "s.dependency 'Firebase/Auth', firebase_sdk_version"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_auth/Package.swift",
+        "sha256": "fffe942730beb007c2531bfe8ccd6e315c5ab02a303aecd3aab996377dd7136a",
+        "lines": [
+          [
+            11,
+            "let firebaseSdkVersion: Version = \"13.2.0\""
+          ],
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ],
+          [
+            22,
+            ".package(url: \"https://github.com/firebase/firebase-ios-sdk\", exact: firebaseSdkVersion),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "8.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "sign_in_with_apple",
+    "platforms": {
+      "android": {
+        "package": "com.aboutyou.dart_packages.sign_in_with_apple",
+        "pluginClass": "SignInWithApplePlugin"
+      },
+      "ios": {
+        "pluginClass": "SignInWithApplePlugin",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "SignInWithApplePlugin",
+        "sharedDarwinSource": true
+      },
+      "web": {
+        "default_package": "sign_in_with_apple_web"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "d892fb34961542b020e631b750d040c0f268fe2ffae3d2fdb996ae6a99c76a72",
+        "lines": [
+          [
+            27,
+            "compileSdk = 36"
+          ],
+          [
+            40,
+            "minSdk = 24"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sign_in_with_apple.podspec",
+        "sha256": "b2286e2f21d0cd395e99496d43949471da70e92cfb0cb5accd6004375b6b8dd3",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '12.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sign_in_with_apple/Package.swift",
+        "sha256": "c14ce11c181a666ba8e0e32697803fbe38905d9b47aaa39db186c0a99edef628",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "d892fb34961542b020e631b750d040c0f268fe2ffae3d2fdb996ae6a99c76a72",
+        "lines": [
+          [
+            27,
+            "compileSdk = 36"
+          ],
+          [
+            32,
+            "sourceCompatibility JavaVersion.VERSION_17"
+          ],
+          [
+            33,
+            "targetCompatibility JavaVersion.VERSION_17"
+          ],
+          [
+            40,
+            "minSdk = 24"
+          ],
+          [
+            54,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sign_in_with_apple.podspec",
+        "sha256": "b2286e2f21d0cd395e99496d43949471da70e92cfb0cb5accd6004375b6b8dd3",
+        "lines": [
+          [
+            20,
+            "s.ios.deployment_target = '12.0'"
+          ],
+          [
+            21,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/sign_in_with_apple/Package.swift",
+        "sha256": "c14ce11c181a666ba8e0e32697803fbe38905d9b47aaa39db186c0a99edef628",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "23.0.4",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_local_notifications",
+    "platforms": {
+      "android": {
+        "package": "com.dexterous.flutterlocalnotifications",
+        "pluginClass": "FlutterLocalNotificationsPlugin",
+        "dartPluginClass": "AndroidFlutterLocalNotificationsPlugin"
+      },
+      "ios": {
+        "pluginClass": "FlutterLocalNotificationsPlugin",
+        "dartPluginClass": "IOSFlutterLocalNotificationsPlugin"
+      },
+      "macos": {
+        "pluginClass": "FlutterLocalNotificationsPlugin",
+        "dartPluginClass": "MacOSFlutterLocalNotificationsPlugin"
+      },
+      "linux": {
+        "default_package": "flutter_local_notifications_linux"
+      },
+      "windows": {
+        "default_package": "flutter_local_notifications_windows"
+      },
+      "web": {
+        "default_package": "flutter_local_notifications_web"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "22629934a9d2ae3fe152d3cdfb8601601f708ffbfb9ad2fc3316f8071eb281e6",
+        "lines": [
+          [
+            28,
+            "compileSdk = 37"
+          ],
+          [
+            38,
+            "minSdk = 24"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_local_notifications.podspec",
+        "sha256": "2c4b903e7b394d831c0702073e0d36e0fe1141d4e3fca1cadb5ec4fd585389e8",
+        "lines": [
+          [
+            19,
+            "s.ios.deployment_target = '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_local_notifications/Package.swift",
+        "sha256": "203f1fb8a69b53e336f59972e8837a35948f23ee95fc5227c5fea23c75727986",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "0836000d8a0d631a616633f79de1b445e932e65723cff7ba3ec3b2a92c03996a",
+        "lines": [
+          [
+            108,
+            "* [iOS 10+] Request CarPlay notification permissions for notifications to appear in CarPlay interface"
+          ],
+          [
+            109,
+            "* [iOS 10 or newer and macOS 10.14 or newer] Display notifications with attachments"
+          ],
+          [
+            110,
+            "* [iOS 12.0+] Support for custom notification settings UI via \"Configure Notifications in <application name>\" button in notification context menu (API available on macOS 10.14+ but UI button does not appear in practice)"
+          ],
+          [
+            112,
+            "* [iOS 15.4+] Attempt to open the app's notification settings page (falls back to app settings on older iOS versions)"
+          ],
+          [
+            332,
+            "implementation 'androidx.window:window-java:1.0.0'"
+          ],
+          [
+            345,
+            "implementation(\"androidx.window:window-java:1.0.0\")"
+          ],
+          [
+            361,
+            "compileSdk 37"
+          ],
+          [
+            373,
+            "compileSdk = 37"
+          ],
+          [
+            497,
+            "For iOS 10+, use the presentation options to control the behaviour for when a notification is triggered while the app is in the foreground. The default settings of the plugin will configure these such that a notification will be displayed when the app is in the foreground."
+          ],
+          [
+            794,
+            "When `requestCarPlayPermission` is set to `true`, the plugin will request CarPlay notification permissions if the device supports it (iOS 10.0+). This allows your app's notifications to appear on the CarPlay interface when the device is connected to a compatible vehicle."
+          ],
+          [
+            797,
+            "- CarPlay permissions are only available on iOS 10.0 or newer"
+          ],
+          [
+            1016,
+            "- iOS 10.0 or newer"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "22629934a9d2ae3fe152d3cdfb8601601f708ffbfb9ad2fc3316f8071eb281e6",
+        "lines": [
+          [
+            11,
+            "classpath(\"com.android.tools.build:gradle:9.1.1\")"
+          ],
+          [
+            28,
+            "compileSdk = 37"
+          ],
+          [
+            32,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            33,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            38,
+            "minSdk = 24"
+          ],
+          [
+            49,
+            "implementation(\"androidx.core:core:1.19.0\")"
+          ],
+          [
+            50,
+            "implementation(\"androidx.media:media:1.1.0\")"
+          ],
+          [
+            51,
+            "implementation(\"com.google.code.gson:gson:2.12.0\")"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_local_notifications.podspec",
+        "sha256": "2c4b903e7b394d831c0702073e0d36e0fe1141d4e3fca1cadb5ec4fd585389e8",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            19,
+            "s.ios.deployment_target = '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_local_notifications/Package.swift",
+        "sha256": "203f1fb8a69b53e336f59972e8837a35948f23ee95fc5227c5fea23c75727986",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "17.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "firebase_messaging",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.firebase.messaging",
+        "pluginClass": "FlutterFirebaseMessagingPlugin"
+      },
+      "ios": {
+        "pluginClass": "FLTFirebaseMessagingPlugin"
+      },
+      "macos": {
+        "pluginClass": "FLTFirebaseMessagingPlugin"
+      },
+      "web": {
+        "default_package": "firebase_messaging_web"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "10975c9b65772c7a114a37eb5a722c574f54ab9a6562824dbdf5b97e9404a4c8",
+        "lines": [
+          [
+            42,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            45,
+            "minSdkVersion project.ext.minSdk"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_messaging.podspec",
+        "sha256": "a448567b1f132013b626ac76347e7f0f7182b7512e688681932e96a0990f26c3",
+        "lines": [
+          [
+            31,
+            "s.ios.deployment_target = '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_messaging/Package.swift",
+        "sha256": "59a1ff57f88aa18fff54f25960865e5c421d2aca30e56d4e444ee201fbbec4a3",
+        "lines": [
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "10975c9b65772c7a114a37eb5a722c574f54ab9a6562824dbdf5b97e9404a4c8",
+        "lines": [
+          [
+            7,
+            "androidGradlePluginVersion = project.ext.androidGradlePluginVersion"
+          ],
+          [
+            26,
+            "} else if (!firebaseCoreProject.properties['FirebaseSDKVersion']) {"
+          ],
+          [
+            42,
+            "compileSdkVersion project.ext.compileSdk"
+          ],
+          [
+            45,
+            "minSdkVersion project.ext.minSdk"
+          ],
+          [
+            71,
+            "implementation platform(\"com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty(\"FirebaseSDKVersion\", firebaseCoreProject)}\")"
+          ]
+        ]
+      },
+      {
+        "file": "android/local-config.gradle",
+        "sha256": "b2b8417e5fc37bc2e1a949a1c49644c4e1c861bc6fb93977d6986400595f461b",
+        "lines": [
+          [
+            2,
+            "compileSdk=34"
+          ],
+          [
+            3,
+            "minSdk=24"
+          ],
+          [
+            4,
+            "targetSdk=34"
+          ],
+          [
+            6,
+            "androidGradlePluginVersion = '9.3.1'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_messaging.podspec",
+        "sha256": "a448567b1f132013b626ac76347e7f0f7182b7512e688681932e96a0990f26c3",
+        "lines": [
+          [
+            6,
+            "if defined?($FirebaseSDKVersion)"
+          ],
+          [
+            7,
+            "Pod::UI.puts \"#{pubspec['name']}: Using user specified Firebase SDK version '#{$FirebaseSDKVersion}'\""
+          ],
+          [
+            8,
+            "firebase_sdk_version = $FirebaseSDKVersion"
+          ],
+          [
+            31,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            33,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            39,
+            "s.dependency 'firebase_core'"
+          ],
+          [
+            40,
+            "s.dependency 'Firebase/Messaging', firebase_sdk_version"
+          ]
+        ]
+      },
+      {
+        "file": "ios/firebase_messaging/Package.swift",
+        "sha256": "59a1ff57f88aa18fff54f25960865e5c421d2aca30e56d4e444ee201fbbec4a3",
+        "lines": [
+          [
+            11,
+            "let firebaseSdkVersion: Version = \"13.2.0\""
+          ],
+          [
+            16,
+            ".iOS(\"15.0\")"
+          ],
+          [
+            22,
+            ".package(url: \"https://github.com/firebase/firebase-ios-sdk\", exact: firebaseSdkVersion),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "3.0.1",
+    "graphs": [
+      "quill",
+      "webview"
+    ],
+    "package": "launch_review",
+    "platforms": {
+      "android": {
+        "package": "com.iyaffle.launchreview",
+        "pluginClass": "LaunchReviewPlugin"
+      },
+      "ios": {
+        "pluginClass": "LaunchReviewPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "e9cde00d348fd7564d427d1fd554d5b8109cd74a16f26aedc383915260272a1f",
+        "lines": [
+          [
+            25,
+            "compileSdkVersion 28"
+          ],
+          [
+            28,
+            "minSdkVersion 16"
+          ]
+        ]
+      },
+      {
+        "file": "ios/launch_review.podspec",
+        "sha256": "82df1f881241a9081149d1232b05e971dcd7b8be2f162165d59a830aca01fc12",
+        "lines": [
+          [
+            19,
+            "s.ios.deployment_target = '8.0'"
+          ]
+        ]
+      },
+      {
+        "file": "README.md",
+        "sha256": "4671565ae40522d76ad9662ed8769fe10284a31f3ddcdebc939547edbd21fcdd",
+        "lines": [
+          [
+            12,
+            "For iOS 9 and above, your `Info.plist` file  __MUST__ have the following:"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "e9cde00d348fd7564d427d1fd554d5b8109cd74a16f26aedc383915260272a1f",
+        "lines": [
+          [
+            25,
+            "compileSdkVersion 28"
+          ],
+          [
+            28,
+            "minSdkVersion 16"
+          ]
+        ]
+      },
+      {
+        "file": "ios/launch_review.podspec",
+        "sha256": "82df1f881241a9081149d1232b05e971dcd7b8be2f162165d59a830aca01fc12",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            19,
+            "s.ios.deployment_target = '8.0'"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "3.3.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "vibration",
+    "platforms": {
+      "android": {
+        "package": "com.benjaminabel.vibration",
+        "pluginClass": "VibrationPlugin"
+      },
+      "ios": {
+        "pluginClass": "VibrationPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "9188341316798b63c66a4a8c03ef32f254c4d8efaa0813d3ec08ec69dcffa142",
+        "lines": [
+          [
+            27,
+            "compileSdk = 34"
+          ],
+          [
+            41,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/vibration.podspec",
+        "sha256": "8810e305fbb164191990010690816f6a92ccc56b0c445ef09b4e784d8ed16418",
+        "lines": [
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/vibration/Package.swift",
+        "sha256": "5f2896f9cd61079c83031396c84c01b678f7634b8cd6f53ee30666f23d0809ba",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "9188341316798b63c66a4a8c03ef32f254c4d8efaa0813d3ec08ec69dcffa142",
+        "lines": [
+          [
+            11,
+            "classpath(\"com.android.tools.build:gradle:8.1.0\")"
+          ],
+          [
+            27,
+            "compileSdk = 34"
+          ],
+          [
+            36,
+            "sourceCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            37,
+            "targetCompatibility = JavaVersion.VERSION_11"
+          ],
+          [
+            41,
+            "minSdk = 21"
+          ]
+        ]
+      },
+      {
+        "file": "ios/vibration.podspec",
+        "sha256": "8810e305fbb164191990010690816f6a92ccc56b0c445ef09b4e784d8ed16418",
+        "lines": [
+          [
+            17,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            18,
+            "s.platform = :ios, '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/vibration/Package.swift",
+        "sha256": "5f2896f9cd61079c83031396c84c01b678f7634b8cd6f53ee30666f23d0809ba",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "1.2.4",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "image_picker",
+    "platforms": {
+      "android": {
+        "default_package": "image_picker_android"
+      },
+      "ios": {
+        "default_package": "image_picker_ios"
+      },
+      "linux": {
+        "default_package": "image_picker_linux"
+      },
+      "macos": {
+        "default_package": "image_picker_macos"
+      },
+      "web": {
+        "default_package": "image_picker_for_web"
+      },
+      "windows": {
+        "default_package": "image_picker_windows"
+      }
+    },
+    "declarations": [
+      {
+        "file": "README.md",
+        "sha256": "0eb9964bf4b9c08fd9ad551ca48690648482a7a99ab626bf71b64bf33e332c08",
+        "lines": [
+          [
+            10,
+            "| **Support** | SDK 24+ | iOS 13+ | Any   | 10.15+ | [See `image_picker_for_web`](https://pub.dev/packages/image_picker_for_web#limitations-on-the-web-platform) | Windows 10+ |"
+          ],
+          [
+            17,
+            "(multiple) images on iOS 14 or higher."
+          ],
+          [
+            19,
+            "on the iOS simulator in iOS 14+. This is a known issue. Please test this on a"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": []
+  },
+  {
+    "version": "0.8.13+16",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "image_picker_ios",
+    "platforms": {
+      "ios": {
+        "dartPluginClass": "ImagePickerIOS",
+        "pluginClass": "ImagePickerPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "ios/image_picker_ios.podspec",
+        "sha256": "538a0fee797cfa65eba0885da9587b7cd6eb4d07c550c0b0ee2a8585c6984b2a",
+        "lines": [
+          [
+            20,
+            "s.platform = :ios, '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/image_picker_ios/Package.swift",
+        "sha256": "6a5161b6c6aca4faa0c1191d3b1536651e3dd782c15a9af976deb0cf269658a2",
+        "lines": [
+          [
+            12,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "ios/image_picker_ios.podspec",
+        "sha256": "538a0fee797cfa65eba0885da9587b7cd6eb4d07c550c0b0ee2a8585c6984b2a",
+        "lines": [
+          [
+            19,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            20,
+            "s.platform = :ios, '15.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/image_picker_ios/Package.swift",
+        "sha256": "6a5161b6c6aca4faa0c1191d3b1536651e3dd782c15a9af976deb0cf269658a2",
+        "lines": [
+          [
+            12,
+            ".iOS(\"15.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.8.13+25",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "image_picker_android",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.imagepicker",
+        "pluginClass": "ImagePickerPlugin",
+        "dartPluginClass": "ImagePickerAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "7a09e83dcddc5b23d0948173ba6b0ac2aaa3a9011994462c55af8e1d3caac111",
+        "lines": [
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "7a09e83dcddc5b23d0948173ba6b0ac2aaa3a9011994462c55af8e1d3caac111",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            30,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ],
+          [
+            46,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            50,
+            "implementation(\"androidx.core:core:1.18.0\")"
+          ],
+          [
+            51,
+            "implementation(\"androidx.annotation:annotation:1.10.0\")"
+          ],
+          [
+            52,
+            "implementation(\"androidx.exifinterface:exifinterface:1.4.2\")"
+          ],
+          [
+            53,
+            "implementation(\"androidx.activity:activity:1.13.0\")"
+          ],
+          [
+            62,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            63,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.0.35",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_plugin_android_lifecycle",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.flutter_plugin_android_lifecycle",
+        "pluginClass": "FlutterAndroidLifecyclePlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "dd6b424f03f08a6d91799199e89b67a95011b7122edcdc90a920acbf06be9b0f",
+        "lines": [
+          [
+            28,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            31,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "dd6b424f03f08a6d91799199e89b67a95011b7122edcdc90a920acbf06be9b0f",
+        "lines": [
+          [
+            11,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            28,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            31,
+            "minSdk = 24"
+          ],
+          [
+            37,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            38,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            44,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            48,
+            "implementation(\"androidx.annotation:annotation:1.10.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "google_sign_in",
+    "platforms": {
+      "android": {
+        "default_package": "google_sign_in_android"
+      },
+      "ios": {
+        "default_package": "google_sign_in_ios"
+      },
+      "macos": {
+        "default_package": "google_sign_in_ios"
+      },
+      "web": {
+        "default_package": "google_sign_in_web"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "6.4.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "google_sign_in_ios",
+    "platforms": {
+      "ios": {
+        "dartPluginClass": "GoogleSignInIOS",
+        "pluginClass": "GoogleSignInPlugin",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "dartPluginClass": "GoogleSignInIOS",
+        "pluginClass": "GoogleSignInPlugin",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/google_sign_in_ios.podspec",
+        "sha256": "d0c81c680f01fea71c49ae8c84e26c82771ec3ada43d2ba9c6dd676867cf7223",
+        "lines": [
+          [
+            29,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            30,
+            "s.osx.deployment_target = '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/google_sign_in_ios/Package.swift",
+        "sha256": "19639e84dfd57c4a7f088bf7bc6fb09a8eaf74ae699d0776000a16a482b6e4e5",
+        "lines": [
+          [
+            12,
+            ".iOS(\"15.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/google_sign_in_ios.podspec",
+        "sha256": "d0c81c680f01fea71c49ae8c84e26c82771ec3ada43d2ba9c6dd676867cf7223",
+        "lines": [
+          [
+            24,
+            "s.dependency 'GTMSessionFetcher', '>= 3.4.0'"
+          ],
+          [
+            25,
+            "s.dependency 'GoogleSignIn', '>= 9.0', '< 11.0'"
+          ],
+          [
+            29,
+            "s.ios.deployment_target = '15.0'"
+          ],
+          [
+            30,
+            "s.osx.deployment_target = '12.0'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/google_sign_in_ios/Package.swift",
+        "sha256": "19639e84dfd57c4a7f088bf7bc6fb09a8eaf74ae699d0776000a16a482b6e4e5",
+        "lines": [
+          [
+            12,
+            ".iOS(\"15.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.2.20",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "google_sign_in_android",
+    "platforms": {
+      "android": {
+        "dartPluginClass": "GoogleSignInAndroid",
+        "package": "io.flutter.plugins.googlesignin",
+        "pluginClass": "GoogleSignInPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "9584bfa8183c992c23555c32b537e739643129c951d800e2866d45d2e52dd637",
+        "lines": [
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ],
+          [
+            77,
+            "testImplementation(\"org.mockito.kotlin:mockito-kotlin:6.3.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "9584bfa8183c992c23555c32b537e739643129c951d800e2866d45d2e52dd637",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            30,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            36,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            39,
+            "minSdk = 24"
+          ],
+          [
+            44,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            45,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            51,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            71,
+            "implementation(\"androidx.credentials:credentials:1.6.0\")"
+          ],
+          [
+            72,
+            "implementation(\"androidx.credentials:credentials-play-services-auth:1.6.0\")"
+          ],
+          [
+            73,
+            "implementation(\"com.google.android.libraries.identity.googleid:googleid:1.2.0\")"
+          ],
+          [
+            74,
+            "implementation(\"com.google.android.gms:play-services-auth:22.0.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.5.6",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "shared_preferences",
+    "platforms": {
+      "android": {
+        "default_package": "shared_preferences_android"
+      },
+      "ios": {
+        "default_package": "shared_preferences_foundation"
+      },
+      "linux": {
+        "default_package": "shared_preferences_linux"
+      },
+      "macos": {
+        "default_package": "shared_preferences_foundation"
+      },
+      "web": {
+        "default_package": "shared_preferences_web"
+      },
+      "windows": {
+        "default_package": "shared_preferences_windows"
+      }
+    },
+    "declarations": [],
+    "published_native_files": []
+  },
+  {
+    "version": "2.6.2",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "shared_preferences_foundation",
+    "platforms": {
+      "ios": {
+        "pluginClass": "SharedPreferencesPlugin",
+        "dartPluginClass": "SharedPreferencesFoundation",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "SharedPreferencesPlugin",
+        "dartPluginClass": "SharedPreferencesFoundation",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/shared_preferences_foundation.podspec",
+        "sha256": "9ac7465a3a57d6cc2bf0ff8829df55185869f437cda6243e356c9c2bcc921a29",
+        "lines": [
+          [
+            18,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            19,
+            "s.osx.deployment_target = '10.15'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/shared_preferences_foundation/Package.swift",
+        "sha256": "e0aae125c494d061044a058c54e0e52e3f1cfcb63fa7c430eaa65792b9413269",
+        "lines": [
+          [
+            12,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/shared_preferences_foundation.podspec",
+        "sha256": "9ac7465a3a57d6cc2bf0ff8829df55185869f437cda6243e356c9c2bcc921a29",
+        "lines": [
+          [
+            18,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            19,
+            "s.osx.deployment_target = '10.15'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/shared_preferences_foundation/Package.swift",
+        "sha256": "e0aae125c494d061044a058c54e0e52e3f1cfcb63fa7c430eaa65792b9413269",
+        "lines": [
+          [
+            12,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.5.5",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "shared_preferences_android",
+    "platforms": {
+      "android": {
+        "package": "io.flutter.plugins.sharedpreferences",
+        "pluginClass": "SharedPreferencesPlugin",
+        "dartPluginClass": "SharedPreferencesAndroid"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "ac77fcc08a0cf86a9b123f806e215b1968c66c54e8aef742bcdead4577af2a19",
+        "lines": [
+          [
+            42,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            50,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "ac77fcc08a0cf86a9b123f806e215b1968c66c54e8aef742bcdead4577af2a19",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.13.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion\")"
+          ],
+          [
+            36,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ],
+          [
+            42,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            45,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            46,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            50,
+            "minSdk = 24"
+          ],
+          [
+            57,
+            "disable.addAll(setOf(\"AndroidGradlePluginVersion\", \"InvalidPackage\", \"GradleDependency\", \"NewerVersionAvailable\"))"
+          ],
+          [
+            62,
+            "implementation(\"androidx.datastore:datastore:1.2.1\")"
+          ],
+          [
+            63,
+            "implementation(\"androidx.datastore:datastore-preferences:1.2.1\")"
+          ],
+          [
+            64,
+            "implementation(\"androidx.preference:preference:1.2.1\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "kakao_flutter_sdk_auth",
+    "platforms": {
+      "android": {
+        "package": "com.kakao.sdk.flutter.auth",
+        "pluginClass": "KakaoFlutterSdkAuthPlugin"
+      },
+      "ios": {
+        "pluginClass": "KakaoFlutterSdkAuthPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "303889b03ae8c21e2349419b3017c14bc6a8448b92cece0d317a7bc7d30b36d2",
+        "lines": [
+          [
+            44,
+            "compileSdk = 36"
+          ],
+          [
+            57,
+            "minSdk = 24"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_auth.podspec",
+        "sha256": "9da48dc91bc162c026b3715c207cc7fb7fac9c1cd76bf5255439aa35c7659787",
+        "lines": [
+          [
+            20,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_auth/Package.swift",
+        "sha256": "9ccc08f4ad7d6d60ba102a7ce9dc803a591f06598cae60d3abd555e38e81f8b1",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "303889b03ae8c21e2349419b3017c14bc6a8448b92cece0d317a7bc7d30b36d2",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.11.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version\")"
+          ],
+          [
+            44,
+            "compileSdk = 36"
+          ],
+          [
+            47,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            48,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            57,
+            "minSdk = 24"
+          ],
+          [
+            61,
+            "implementation(\"androidx.browser:browser:1.9.0\")"
+          ],
+          [
+            82,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_auth.podspec",
+        "sha256": "9da48dc91bc162c026b3715c207cc7fb7fac9c1cd76bf5255439aa35c7659787",
+        "lines": [
+          [
+            19,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            20,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_auth/Package.swift",
+        "sha256": "9ccc08f4ad7d6d60ba102a7ce9dc803a591f06598cae60d3abd555e38e81f8b1",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "2.1.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "kakao_flutter_sdk_common",
+    "platforms": {
+      "android": {
+        "package": "com.kakao.sdk.flutter.common",
+        "pluginClass": "KakaoFlutterSdkCommonPlugin"
+      },
+      "ios": {
+        "pluginClass": "KakaoFlutterSdkCommonPlugin"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "d16c5e0c6e1e962bdc3c06465f9e05505d457525334ef40164a1da08b594307b",
+        "lines": [
+          [
+            44,
+            "compileSdk = 36"
+          ],
+          [
+            57,
+            "minSdk = 24"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_common.podspec",
+        "sha256": "9ed731a4f7377ca1fdb0c63a1838a8175346180d0e36e7dcdec55fe9732a1a4a",
+        "lines": [
+          [
+            20,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_common/Package.swift",
+        "sha256": "9950db9cfcfe637ed3a3d813481cd9f75ee9b81be72feabedb909f74589a7670",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "d16c5e0c6e1e962bdc3c06465f9e05505d457525334ef40164a1da08b594307b",
+        "lines": [
+          [
+            12,
+            "classpath(\"com.android.tools.build:gradle:8.11.1\")"
+          ],
+          [
+            13,
+            "classpath(\"org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version\")"
+          ],
+          [
+            44,
+            "compileSdk = 36"
+          ],
+          [
+            47,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            48,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            57,
+            "minSdk = 24"
+          ],
+          [
+            61,
+            "implementation(\"androidx.browser:browser:1.9.0\")"
+          ],
+          [
+            82,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_common.podspec",
+        "sha256": "9ed731a4f7377ca1fdb0c63a1838a8175346180d0e36e7dcdec55fe9732a1a4a",
+        "lines": [
+          [
+            19,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            20,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/kakao_flutter_sdk_common/Package.swift",
+        "sha256": "9950db9cfcfe637ed3a3d813481cd9f75ee9b81be72feabedb909f74589a7670",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "10.0.3",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "fluttertoast",
+    "platforms": {
+      "android": {
+        "package": "io.github.ponnamkarthik.toast.fluttertoast",
+        "pluginClass": "FlutterToastPlugin"
+      },
+      "ios": {
+        "pluginClass": "FluttertoastPlugin"
+      },
+      "web": {
+        "pluginClass": "FluttertoastWebPlugin",
+        "fileName": "fluttertoast_web.dart"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "9f29036b2b6622889ce91d42fa9dc19a2d2f468d9f0b49bfa72cf43ea5babb63",
+        "lines": [
+          [
+            27,
+            "compileSdk = 36"
+          ],
+          [
+            39,
+            "minSdk = 19"
+          ]
+        ]
+      },
+      {
+        "file": "ios/fluttertoast.podspec",
+        "sha256": "7da1e7779fe3105c406b6b0f8e7882dd4a23d8b3dd0bee77063e819ba9b3117a",
+        "lines": [
+          [
+            7,
+            "s.platform         = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/fluttertoast/Package.swift",
+        "sha256": "53eb04f252a78512b7d762b140b3af357a0c21b4b3f319c90ff4ff0961bba082",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle.kts",
+        "sha256": "9f29036b2b6622889ce91d42fa9dc19a2d2f468d9f0b49bfa72cf43ea5babb63",
+        "lines": [
+          [
+            10,
+            "classpath(\"com.android.tools.build:gradle:8.13.0\")"
+          ],
+          [
+            27,
+            "compileSdk = 36"
+          ],
+          [
+            30,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            31,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            39,
+            "minSdk = 19"
+          ],
+          [
+            49,
+            "jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        ]
+      },
+      {
+        "file": "ios/fluttertoast.podspec",
+        "sha256": "7da1e7779fe3105c406b6b0f8e7882dd4a23d8b3dd0bee77063e819ba9b3117a",
+        "lines": [
+          [
+            7,
+            "s.platform         = :ios, '13.0'"
+          ],
+          [
+            18,
+            "s.dependency 'Flutter'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/fluttertoast/Package.swift",
+        "sha256": "53eb04f252a78512b7d762b140b3af357a0c21b4b3f319c90ff4ff0961bba082",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "11.2.0",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_secure_storage",
+    "platforms": {
+      "android": {
+        "package": "com.it_nomads.fluttersecurestorage",
+        "pluginClass": "FlutterSecureStoragePlugin"
+      },
+      "ios": {
+        "default_package": "flutter_secure_storage_darwin"
+      },
+      "macos": {
+        "default_package": "flutter_secure_storage_darwin"
+      },
+      "linux": {
+        "default_package": "flutter_secure_storage_linux"
+      },
+      "web": {
+        "default_package": "flutter_secure_storage_web"
+      },
+      "windows": {
+        "default_package": "flutter_secure_storage_windows"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
+        "lines": [
+          [
+            22,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            30,
+            "minSdk = 24"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
+        "lines": [
+          [
+            22,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            25,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            26,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            30,
+            "minSdk = 24"
+          ],
+          [
+            69,
+            "implementation(\"com.google.crypto.tink:tink-android:1.23.0\")"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "0.4.3",
+    "graphs": [
+      "quill",
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_secure_storage_darwin",
+    "platforms": {
+      "ios": {
+        "pluginClass": "FlutterSecureStorageDarwinPlugin",
+        "sharedDarwinSource": true
+      },
+      "macos": {
+        "pluginClass": "FlutterSecureStorageDarwinPlugin",
+        "sharedDarwinSource": true
+      }
+    },
+    "declarations": [
+      {
+        "file": "darwin/flutter_secure_storage_darwin.podspec",
+        "sha256": "61285edb1b63e7c32da558d9923b60ce227bd73013c800dbaae5f009793bfeb2",
+        "lines": [
+          [
+            18,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            19,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/flutter_secure_storage_darwin/Package.swift",
+        "sha256": "9611d5065efffaf2336a48a284412736ee814b71782cf898d9a812aeea11d443",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "darwin/flutter_secure_storage_darwin.podspec",
+        "sha256": "61285edb1b63e7c32da558d9923b60ce227bd73013c800dbaae5f009793bfeb2",
+        "lines": [
+          [
+            18,
+            "s.ios.deployment_target = '13.0'"
+          ],
+          [
+            19,
+            "s.osx.deployment_target = '10.14'"
+          ]
+        ]
+      },
+      {
+        "file": "darwin/flutter_secure_storage_darwin/Package.swift",
+        "sha256": "9611d5065efffaf2336a48a284412736ee814b71782cf898d9a812aeea11d443",
+        "lines": [
+          [
+            9,
+            ".iOS(\"13.0\"),"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "version": "7.0.1",
+    "graphs": [
+      "webview",
+      "webview-store"
+    ],
+    "package": "flutter_keyboard_visibility",
+    "platforms": {
+      "android": {
+        "package": "com.jrai.flutter_keyboard_visibility",
+        "pluginClass": "FlutterKeyboardVisibilityPlugin"
+      },
+      "ios": {
+        "pluginClass": "FlutterKeyboardVisibilityPlugin"
+      },
+      "web": {
+        "default_package": "flutter_keyboard_visibility_web"
+      },
+      "macos": {
+        "default_package": "flutter_keyboard_visibility_macos"
+      },
+      "linux": {
+        "default_package": "flutter_keyboard_visibility_linux"
+      },
+      "windows": {
+        "default_package": "flutter_keyboard_visibility_windows"
+      }
+    },
+    "declarations": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "8e82b44a74f5f338c183accf1c5b7ff0b0ffbdfd89d747b74ff2f563423eb078",
+        "lines": [
+          [
+            27,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            30,
+            "minSdk = flutter.minSdkVersion"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility.podspec",
+        "sha256": "5775714572ef76c8b8561fc3bb671089a1e3d2f75f68504f6b05f911cc6d23d3",
+        "lines": [
+          [
+            19,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility/Package.swift",
+        "sha256": "9e34eb4e25bc7c4aef4963dba8bb9de2cc49aa9ba9145af2c653894da09c9716",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ],
+    "published_native_files": [
+      {
+        "file": "android/build.gradle",
+        "sha256": "8e82b44a74f5f338c183accf1c5b7ff0b0ffbdfd89d747b74ff2f563423eb078",
+        "lines": [
+          [
+            27,
+            "compileSdk = flutter.compileSdkVersion"
+          ],
+          [
+            30,
+            "minSdk = flutter.minSdkVersion"
+          ],
+          [
+            34,
+            "sourceCompatibility = JavaVersion.VERSION_17"
+          ],
+          [
+            35,
+            "targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility.podspec",
+        "sha256": "5775714572ef76c8b8561fc3bb671089a1e3d2f75f68504f6b05f911cc6d23d3",
+        "lines": [
+          [
+            18,
+            "s.dependency 'Flutter'"
+          ],
+          [
+            19,
+            "s.platform = :ios, '13.0'"
+          ]
+        ]
+      },
+      {
+        "file": "ios/flutter_keyboard_visibility/Package.swift",
+        "sha256": "9e34eb4e25bc7c4aef4963dba8bb9de2cc49aa9ba9145af2c653894da09c9716",
+        "lines": [
+          [
+            8,
+            ".iOS(\"13.0\")"
+          ]
+        ]
+      }
+    ]
+  }
+]
