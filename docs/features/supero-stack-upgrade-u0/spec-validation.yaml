@@ -2,49 +2,51 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u0",
   "phaseId": "tech_spec_validate",
-  "result": "needs_revision",
-  "score": 86,
-  "blockers": [
-    "B1: Active app.main -> comment router -> crud_comment import reads a Firebase service account file and initializes Firebase before pytest fixtures. Specify a test-only no-credential/no-provider adapter before this import, exclude credential material from image context/copies, and prove zero credential reads/provider calls."
-  ],
-  "summary": "Independent reviewer session /root/u0_spec_review; author/editor /root. Reviewed commit 13996da65c94467360eb01eb09defcd704cd056a, spec raw SHA256 147733254588274ab6cceef12ff5a745f69db3a590bf6651e1d8859f2a073910. Findings in severity order: B1 BLOCKER: backend/app/main.py imports comment router, whose crud_comment.py import invokes credentials.Certificate(\"./app/core/serviceAccountKey.json\") and firebase_admin.initialize_app at lines 19-20. Spec covers DB imports and no credential mounts, but the backend source copy and app import path have no decided test adapter or exclusion to prevent this existing credential-file access. The internal network does not prevent local credential reads. Smallest patch: define an explicit test-only Firebase adapter installed before app imports, prohibit Certificate/default-credential/provider access, exclude credential files from build context/copies and verify zero credential reads/provider calls; actual provider behavior remains NOT RUN. F2 LOW: enumerate backend/app/api/api_v1/routers/tests/test_auth.py and test_users.py as existing baseline-discovered tests in addition to app/tests, so collection failures are classified rather than lost. Evidence: static code/import reads and source hash verification only. Verdict needs_revision; B1 unresolved. No app.main import, pytest, DB/Docker operations, credential-file contents, CSV contents or notebook execution. Exact freeze/resolution and safety execution remain future required evidence. The evaluated spec was not edited. Distinct spawned review session is recorded; no automatic provider-independence certification claimed.",
+  "result": "approved",
+  "score": 100,
+  "blockers": [],
+  "summary": "Independent re-review session /root/u0_spec_review; author/editor /root. Reviewed current commit dc214e6401c36fd0a57a75d8141d67dae662ccbc and current spec raw SHA256 7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180. Findings, severity order: no unresolved findings. B1 is resolved in current bytes by the validated-test Firebase boundary, explicit no Certificate/default credentials/initialize_app/get_app/token/provider accesses, disabled sending, allowlisted staging that excludes known credential files and core/sms.py, and zero credential/provider effects verification. F2 is resolved by explicit preservation/classification of nested router tests and collection failures. Verdict approved for implementation planning only, not G0/G1/U0 completion. The defined negative-before-positive and current-byte independent implementation review remain mandatory. Evidence: current spec, main/comment-router/crud_comment credential initialization chain, crud_history send path, SMS call-site structure, conftest/config/session baseline paths and approved amended sources. Limits: static review only; no app import, pytest discovery, runtime DB/Docker operations, dependency installation, registry re-freeze, credential-file contents, CSV contents or notebook execution. Provider behavior remains NOT RUN. The evaluated spec stayed read-only. Distinct spawned session ref is recorded; provider independence is not automatically certified.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 26,
+      "earned": 30,
       "max": 30,
       "evidence": [
         "spec.md User result/current paths matches backend/conftest.py eager app import, _test URL and engine-bound session; backend/app/db/session.py single global engine and get_db; backend/app/main.py import-time DDL and middleware cleanup bypass. Proposed single validated target and connection-bound test transactions address the observed paths.",
-        "backend/app/main.py -> backend/app/api/api_v1/routers/comment.py:4 -> backend/app/db/crud_comment.py:19-20; certificate-file initialization occurs at import time."
+        "backend/app/main.py -> backend/app/api/api_v1/routers/comment.py:4 -> backend/app/db/crud_comment.py:19-20; certificate-file initialization occurs at import time.",
+        "Current spec Additional verified bypass plus Concrete implementation boundaries now describe the active Firebase credential initialization path and production-preserving/test-disabled adapter; this closes B1 without claiming runtime success."
       ],
-      "deductions": "-4: active Firebase credential-read initialization bypass omitted from safe baseline entry-point analysis (B1)."
+      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
     },
     {
       "name": "contracts",
-      "earned": 20,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "spec.md Concrete implementation boundaries defines exact token/host/project/database patterns, DSN authority/port/query rejection, bootstrap order, one-target fixture/engine/get_db/middleware propagation, standalone internal Compose and resource identity checks. Approved total spec G0 and phase plan U0/common handoff agree; raw source hashes independently matched."
+        "spec.md Concrete implementation boundaries defines exact token/host/project/database patterns, DSN authority/port/query rejection, bootstrap order, one-target fixture/engine/get_db/middleware propagation, standalone internal Compose and resource identity checks. Approved total spec G0 and phase plan U0/common handoff agree; raw source hashes independently matched.",
+        "Current spec specifies Firebase/SMS no-provider boundary before imports, staged source allowlist excluding credential/data/venv files and SMS source, and fail-closed send stubs. Existing credential literals are explicitly not sandbox credentials."
       ],
-      "deductions": "-5: no decided test-only Firebase adapter or image-context credential exclusion before app import; coding would require a new safety boundary decision (B1)."
+      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
     },
     {
       "name": "failure_handling",
-      "earned": 17,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "spec.md rejects unsafe targets before engine creation/import, preserves existing/unidentified resources, requires preflight nonexistence and revalidation before cleanup, finally cleanup and override restoration, and rollback by commit revert plus confirmed owned resources only. Production/credential/CSV/notebook/merge prohibitions retained."
+        "spec.md rejects unsafe targets before engine creation/import, preserves existing/unidentified resources, requires preflight nonexistence and revalidation before cleanup, finally cleanup and override restoration, and rollback by commit revert plus confirmed owned resources only. Production/credential/CSV/notebook/merge prohibitions retained.",
+        "Test-mode validation precedes boundary branch selection; no default credential fallback or provider initialization is permitted; send attempts raise test-disabled errors; normal runtime behavior must remain preserved."
       ],
-      "deductions": "-3: no fail-closed handling for provider initialization/credential read in the discovered bypass (B1)."
+      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
     },
     {
       "name": "testability",
-      "earned": 13,
+      "earned": 15,
       "max": 15,
       "evidence": [
-        "spec.md Negative harness requires fresh subprocesses, import/DB operation counters and zero effects before pytest; positive tests cover actual bind targets, middleware with override active, import/fixture DDL and success/exception cleanup. Existing test_main.py Hello World versus main.py hello from Backend is preserved as predicted baseline failure; test_tasks.py remains in scope. Command/exit/hash/reviewer evidence required."
+        "spec.md Negative harness requires fresh subprocesses, import/DB operation counters and zero effects before pytest; positive tests cover actual bind targets, middleware with override active, import/fixture DDL and success/exception cleanup. Existing test_main.py Hello World versus main.py hello from Backend is preserved as predicted baseline failure; test_tasks.py remains in scope. Command/exit/hash/reviewer evidence required.",
+        "Current spec requires sentinel credential/provider modules and filesystem read hooks, repeated zero-read/call checks on disposable app import and fail-closed Firebase/SMS send tests. Nested router test_auth/test_users and collection failures explicitly preserved/classified."
       ],
-      "deductions": "-1: no zero-credential-read/provider-call acceptance for B1. -1: nested router tests are not enumerated in baseline evidence (F2)."
+      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
     },
     {
       "name": "scope",
@@ -53,18 +55,18 @@
       "evidence": [
         "spec.md limits U0 to baseline/freeze and auxiliary static handoff; dependency-amendment.md governs auxiliary-only blocker. Targeted rg across backend/app, flutter/lib, scripts, Compose and backend/Dockerfile found no parser/pandas coupling. Notebook JSON metadata/import/read/write line extraction confirms historical metadata only. Tracked .venv is preserved; no future stack upgrade or real auxiliary execution included."
       ],
-      "deductions": "None. U9 owner/fact/environment/pin/regression or explicit exclusion obligations remain open without blocking unrelated U0 work."
+      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u0/spec.md",
-      "sha256": "147733254588274ab6cceef12ff5a745f69db3a590bf6651e1d8859f2a073910"
+      "sha256": "7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The technical specification omits an active import-time Firebase credential read and needs a concrete test-only adapter/build exclusion boundary before safe implementation. Nested existing tests should also be recorded."
+    "summary": "No current artifact-quality blocker remains: the revised specification now decides the previously missing Firebase/credential staging boundary and required zero-effect tests; approval concerns specification readiness only."
   }
 }
