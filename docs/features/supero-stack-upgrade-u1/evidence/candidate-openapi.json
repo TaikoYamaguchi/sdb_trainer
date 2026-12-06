@@ -1,0 +1,4572 @@
+{
+  "components": {
+    "schemas": {
+      "Body_create_famous_image_api_temp_famousimages__famous_id__post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_famous_image_api_temp_famousimages__famous_id__post",
+        "type": "object"
+      },
+      "Body_create_history_image_api_temp_historyimages__history_id__post": {
+        "properties": {
+          "files": {
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "format": "binary",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_create_history_image_api_temp_historyimages__history_id__post",
+        "type": "object"
+      },
+      "Body_create_image_api_temp_images_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_image_api_temp_images_post",
+        "type": "object"
+      },
+      "Body_create_notification_image_api_temp_notificationimages__notification_id__post": {
+        "properties": {
+          "files": {
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "format": "binary",
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "array"
+          }
+        },
+        "required": [
+          "files"
+        ],
+        "title": "Body_create_notification_image_api_temp_notificationimages__notification_id__post",
+        "type": "object"
+      },
+      "Body_create_video_api_temp_videos_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "format": "binary",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_create_video_api_temp_videos_post",
+        "type": "object"
+      },
+      "Body_login_api_token_post": {
+        "properties": {
+          "client_id": {
+            "title": "Client Id",
+            "type": "string"
+          },
+          "client_secret": {
+            "format": "password",
+            "title": "Client Secret",
+            "type": "string"
+          },
+          "grant_type": {
+            "pattern": "^password$",
+            "title": "Grant Type",
+            "type": "string"
+          },
+          "password": {
+            "format": "password",
+            "title": "Password",
+            "type": "string"
+          },
+          "scope": {
+            "default": "",
+            "title": "Scope",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Body_login_api_token_post",
+        "type": "object"
+      },
+      "Body_signup_api_signup_post": {
+        "properties": {
+          "client_id": {
+            "title": "Client Id",
+            "type": "string"
+          },
+          "client_secret": {
+            "format": "password",
+            "title": "Client Secret",
+            "type": "string"
+          },
+          "grant_type": {
+            "pattern": "^password$",
+            "title": "Grant Type",
+            "type": "string"
+          },
+          "password": {
+            "format": "password",
+            "title": "Password",
+            "type": "string"
+          },
+          "scope": {
+            "default": "",
+            "title": "Scope",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "Body_signup_api_signup_post",
+        "type": "object"
+      },
+      "CommentCreate": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "history_id": {
+            "title": "History Id",
+            "type": "integer"
+          },
+          "reply_id": {
+            "title": "Reply Id",
+            "type": "integer"
+          },
+          "writer_email": {
+            "title": "Writer Email",
+            "type": "string"
+          },
+          "writer_nickname": {
+            "title": "Writer Nickname",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "reply_id",
+          "writer_email",
+          "writer_nickname",
+          "content"
+        ],
+        "title": "CommentCreate",
+        "type": "object"
+      },
+      "CommentDelete": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "CommentDelete",
+        "type": "object"
+      },
+      "CommentOut": {
+        "properties": {
+          "comment_created_at": {
+            "format": "date-time",
+            "title": "Comment Created At",
+            "type": "string"
+          },
+          "comment_modified_at": {
+            "format": "date-time",
+            "title": "Comment Modified At",
+            "type": "string"
+          },
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "dislikes": {
+            "items": {},
+            "title": "Dislikes",
+            "type": "array"
+          },
+          "history_id": {
+            "title": "History Id",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "likes": {
+            "items": {},
+            "title": "Likes",
+            "type": "array"
+          },
+          "reply_id": {
+            "title": "Reply Id",
+            "type": "integer"
+          },
+          "writer_email": {
+            "title": "Writer Email",
+            "type": "string"
+          },
+          "writer_nickname": {
+            "title": "Writer Nickname",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "reply_id",
+          "writer_email",
+          "writer_nickname",
+          "content",
+          "id",
+          "likes",
+          "dislikes",
+          "comment_created_at",
+          "comment_modified_at"
+        ],
+        "title": "CommentOut",
+        "type": "object"
+      },
+      "ExercisesAll": {
+        "properties": {
+          "exercisedatas": {
+            "title": "Exercisedatas",
+            "type": "string"
+          }
+        },
+        "required": [
+          "exercisedatas"
+        ],
+        "title": "ExercisesAll",
+        "type": "object"
+      },
+      "ExercisesCreate": {
+        "properties": {
+          "exercises": {
+            "title": "Exercises"
+          },
+          "modified_number": {
+            "title": "Modified Number",
+            "type": "integer"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "modified_number"
+        ],
+        "title": "ExercisesCreate",
+        "type": "object"
+      },
+      "ExercisesOut": {
+        "properties": {
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "exercises": {
+            "title": "Exercises"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "modified_number": {
+            "title": "Modified Number",
+            "type": "integer"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "modified_number",
+          "id",
+          "date"
+        ],
+        "title": "ExercisesOut",
+        "type": "object"
+      },
+      "FamousCreate": {
+        "properties": {
+          "category": {
+            "items": {},
+            "title": "Category",
+            "type": "array"
+          },
+          "dislike": {
+            "items": {},
+            "title": "Dislike",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "routinedata": {
+            "title": "Routinedata"
+          },
+          "subscribe": {
+            "default": 0,
+            "title": "Subscribe",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "integer"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "user_email",
+          "like",
+          "dislike",
+          "level",
+          "category"
+        ],
+        "title": "FamousCreate",
+        "type": "object"
+      },
+      "FamousOut": {
+        "properties": {
+          "category": {
+            "items": {},
+            "title": "Category",
+            "type": "array"
+          },
+          "dislike": {
+            "items": {},
+            "title": "Dislike",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "level": {
+            "title": "Level",
+            "type": "integer"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "routinedata": {
+            "title": "Routinedata"
+          },
+          "subscribe": {
+            "title": "Subscribe",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "integer"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "user_email",
+          "like",
+          "dislike",
+          "level",
+          "subscribe",
+          "category"
+        ],
+        "title": "FamousOut",
+        "type": "object"
+      },
+      "FindUser": {
+        "properties": {
+          "phone_number": {
+            "title": "Phone Number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone_number"
+        ],
+        "title": "FindUser",
+        "type": "object"
+      },
+      "FindUserCode": {
+        "properties": {
+          "phone_number": {
+            "title": "Phone Number",
+            "type": "string"
+          },
+          "verifyCode": {
+            "title": "Verifycode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "phone_number",
+          "verifyCode"
+        ],
+        "title": "FindUserCode",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HistoryAll": {
+        "properties": {
+          "sdbdatas": {
+            "title": "Sdbdatas",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sdbdatas"
+        ],
+        "title": "HistoryAll",
+        "type": "object"
+      },
+      "HistoryCommentEdit": {
+        "properties": {
+          "comment": {
+            "title": "Comment",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "comment"
+        ],
+        "title": "HistoryCommentEdit",
+        "type": "object"
+      },
+      "HistoryCreate": {
+        "properties": {
+          "comment": {
+            "title": "Comment",
+            "type": "string"
+          },
+          "dislike": {
+            "items": {},
+            "title": "Dislike",
+            "type": "array"
+          },
+          "exercises": {
+            "title": "Exercises"
+          },
+          "image": {
+            "items": {},
+            "title": "Image",
+            "type": "array"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "new_record": {
+            "title": "New Record",
+            "type": "integer"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          },
+          "workout_time": {
+            "title": "Workout Time",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_email",
+          "new_record",
+          "workout_time",
+          "like",
+          "dislike",
+          "image",
+          "comment",
+          "nickname"
+        ],
+        "title": "HistoryCreate",
+        "type": "object"
+      },
+      "HistoryExercisesEdit": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "exercises": {
+            "title": "Exercises"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "email"
+        ],
+        "title": "HistoryExercisesEdit",
+        "type": "object"
+      },
+      "HistoryImage": {
+        "properties": {
+          "image": {
+            "items": {},
+            "title": "Image",
+            "type": "array"
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "title": "HistoryImage",
+        "type": "object"
+      },
+      "HistoryOut": {
+        "properties": {
+          "comment": {
+            "title": "Comment",
+            "type": "string"
+          },
+          "comment_length": {
+            "title": "Comment Length",
+            "type": "integer"
+          },
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "dislike": {
+            "items": {},
+            "title": "Dislike",
+            "type": "array"
+          },
+          "exercises": {
+            "title": "Exercises"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image": {
+            "items": {},
+            "title": "Image",
+            "type": "array"
+          },
+          "isVisible": {
+            "default": true,
+            "title": "Isvisible",
+            "type": "boolean"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "new_record": {
+            "title": "New Record",
+            "type": "integer"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          },
+          "workout_time": {
+            "title": "Workout Time",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "user_email",
+          "new_record",
+          "workout_time",
+          "like",
+          "dislike",
+          "image",
+          "comment",
+          "nickname",
+          "id",
+          "date",
+          "comment_length"
+        ],
+        "title": "HistoryOut",
+        "type": "object"
+      },
+      "InterviewCreate": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "tags": {
+            "items": {},
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          },
+          "user_nickname": {
+            "title": "User Nickname",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "user_nickname",
+          "title",
+          "content",
+          "tags"
+        ],
+        "title": "InterviewCreate",
+        "type": "object"
+      },
+      "InterviewOut": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "progress": {
+            "title": "Progress",
+            "type": "string"
+          },
+          "reply_id": {
+            "title": "Reply Id",
+            "type": "integer"
+          },
+          "tags": {
+            "items": {},
+            "title": "Tags",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          },
+          "user_nickname": {
+            "title": "User Nickname",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "user_nickname",
+          "title",
+          "content",
+          "tags",
+          "id",
+          "progress",
+          "like",
+          "date"
+        ],
+        "title": "InterviewOut",
+        "type": "object"
+      },
+      "ManageLikeComment": {
+        "properties": {
+          "comment_id": {
+            "title": "Comment Id",
+            "type": "integer"
+          },
+          "disorlike": {
+            "title": "Disorlike",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "comment_id",
+          "email",
+          "status",
+          "disorlike"
+        ],
+        "title": "ManageLikeComment",
+        "type": "object"
+      },
+      "ManageLikeFamous": {
+        "properties": {
+          "disorlike": {
+            "title": "Disorlike",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "famous_id": {
+            "title": "Famous Id",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "famous_id",
+          "email",
+          "status",
+          "disorlike"
+        ],
+        "title": "ManageLikeFamous",
+        "type": "object"
+      },
+      "ManageLikeHistory": {
+        "properties": {
+          "disorlike": {
+            "title": "Disorlike",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "history_id": {
+            "title": "History Id",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "email",
+          "status",
+          "disorlike"
+        ],
+        "title": "ManageLikeHistory",
+        "type": "object"
+      },
+      "ManageLikeInterview": {
+        "properties": {
+          "disorlike": {
+            "title": "Disorlike",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "interview_id": {
+            "title": "Interview Id",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "interview_id",
+          "email",
+          "status",
+          "disorlike"
+        ],
+        "title": "ManageLikeInterview",
+        "type": "object"
+      },
+      "ManageLikeUser": {
+        "properties": {
+          "disorlike": {
+            "title": "Disorlike",
+            "type": "string"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "liked_email": {
+            "title": "Liked Email",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "liked_email",
+          "email",
+          "status",
+          "disorlike"
+        ],
+        "title": "ManageLikeUser",
+        "type": "object"
+      },
+      "ManageStatusInterview": {
+        "properties": {
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "interview_id": {
+            "title": "Interview Id",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "interview_id",
+          "email",
+          "status"
+        ],
+        "title": "ManageStatusInterview",
+        "type": "object"
+      },
+      "ManageVisibleHistory": {
+        "properties": {
+          "history_id": {
+            "title": "History Id",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "history_id",
+          "status"
+        ],
+        "title": "ManageVisibleHistory",
+        "type": "object"
+      },
+      "NotificationCreate": {
+        "properties": {
+          "content": {
+            "title": "Content"
+          },
+          "images": {
+            "items": {},
+            "title": "Images",
+            "type": "array"
+          },
+          "ispopup": {
+            "title": "Ispopup",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "images",
+          "ispopup"
+        ],
+        "title": "NotificationCreate",
+        "type": "object"
+      },
+      "NotificationIn": {
+        "properties": {
+          "notification": {
+            "title": "Notification",
+            "type": "string"
+          }
+        },
+        "required": [
+          "notification"
+        ],
+        "title": "NotificationIn",
+        "type": "object"
+      },
+      "NotificationOut": {
+        "properties": {
+          "content": {
+            "title": "Content"
+          },
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "images": {
+            "items": {},
+            "title": "Images",
+            "type": "array"
+          },
+          "ispopup": {
+            "title": "Ispopup",
+            "type": "boolean"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "images",
+          "ispopup",
+          "id",
+          "date"
+        ],
+        "title": "NotificationOut",
+        "type": "object"
+      },
+      "TemporaryVideo": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "video": {
+            "default": "",
+            "title": "Video",
+            "type": "string"
+          },
+          "views": {
+            "default": 0,
+            "title": "Views",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "TemporaryVideo",
+        "type": "object"
+      },
+      "User": {
+        "properties": {
+          "body_stats": {
+            "title": "Body Stats"
+          },
+          "comment_cnt": {
+            "title": "Comment Cnt",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "dislike": {
+            "items": {},
+            "title": "Dislike",
+            "type": "array"
+          },
+          "disliked": {
+            "items": {},
+            "title": "Disliked",
+            "type": "array"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "favor_exercise": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Favor Exercise",
+            "type": "array"
+          },
+          "height": {
+            "title": "Height",
+            "type": "number"
+          },
+          "height_unit": {
+            "title": "Height Unit",
+            "type": "string"
+          },
+          "history_cnt": {
+            "title": "History Cnt",
+            "type": "integer"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "isMan": {
+            "title": "Isman",
+            "type": "boolean"
+          },
+          "is_active": {
+            "default": true,
+            "title": "Is Active",
+            "type": "boolean"
+          },
+          "is_superuser": {
+            "default": false,
+            "title": "Is Superuser",
+            "type": "boolean"
+          },
+          "level": {
+            "default": 1,
+            "title": "Level",
+            "type": "integer"
+          },
+          "like": {
+            "items": {},
+            "title": "Like",
+            "type": "array"
+          },
+          "liked": {
+            "items": {},
+            "title": "Liked",
+            "type": "array"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "point": {
+            "default": 0,
+            "title": "Point",
+            "type": "integer"
+          },
+          "selfIntroduce": {
+            "title": "Selfintroduce",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          },
+          "weight_unit": {
+            "title": "Weight Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "nickname",
+          "height",
+          "weight",
+          "height_unit",
+          "weight_unit",
+          "selfIntroduce",
+          "isMan",
+          "id",
+          "email",
+          "created_at",
+          "like",
+          "dislike",
+          "liked",
+          "disliked",
+          "history_cnt",
+          "comment_cnt"
+        ],
+        "title": "User",
+        "type": "object"
+      },
+      "UserBodyStatIn": {
+        "properties": {
+          "body_stats": {
+            "title": "Body Stats"
+          }
+        },
+        "title": "UserBodyStatIn",
+        "type": "object"
+      },
+      "UserCore": {
+        "properties": {
+          "favor_exercise": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Favor Exercise",
+            "type": "array"
+          },
+          "height": {
+            "title": "Height",
+            "type": "number"
+          },
+          "height_unit": {
+            "title": "Height Unit",
+            "type": "string"
+          },
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "selfIntroduce": {
+            "title": "Selfintroduce",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          },
+          "weight_unit": {
+            "title": "Weight Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "nickname",
+          "height",
+          "weight",
+          "height_unit",
+          "weight_unit"
+        ],
+        "title": "UserCore",
+        "type": "object"
+      },
+      "UserCreate": {
+        "properties": {
+          "body_stats": {
+            "title": "Body Stats"
+          },
+          "email": {
+            "title": "Email",
+            "type": "string"
+          },
+          "favor_exercise": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Favor Exercise",
+            "type": "array"
+          },
+          "height": {
+            "title": "Height",
+            "type": "number"
+          },
+          "height_unit": {
+            "title": "Height Unit",
+            "type": "string"
+          },
+          "image": {
+            "default": "",
+            "title": "Image",
+            "type": "string"
+          },
+          "isMan": {
+            "title": "Isman",
+            "type": "boolean"
+          },
+          "nickname": {
+            "title": "Nickname",
+            "type": "string"
+          },
+          "password": {
+            "title": "Password",
+            "type": "string"
+          },
+          "phone_number": {
+            "title": "Phone Number",
+            "type": "string"
+          },
+          "selfIntroduce": {
+            "title": "Selfintroduce",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          },
+          "weight_unit": {
+            "title": "Weight Unit",
+            "type": "string"
+          }
+        },
+        "required": [
+          "username",
+          "nickname",
+          "height",
+          "weight",
+          "height_unit",
+          "weight_unit",
+          "isMan",
+          "password",
+          "phone_number",
+          "email"
+        ],
+        "title": "UserCreate",
+        "type": "object"
+      },
+      "UserFCMTokenIn": {
+        "properties": {
+          "fcm_token": {
+            "title": "Fcm Token",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fcm_token"
+        ],
+        "title": "UserFCMTokenIn",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkoutCreate": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "routinedatas": {
+            "title": "Routinedatas"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "id"
+        ],
+        "title": "WorkoutCreate",
+        "type": "object"
+      },
+      "WorkoutOut": {
+        "properties": {
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "routinedatas": {
+            "title": "Routinedatas"
+          },
+          "user_email": {
+            "title": "User Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_email",
+          "id",
+          "date"
+        ],
+        "title": "WorkoutOut",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "OAuth2PasswordBearer": {
+        "flows": {
+          "password": {
+            "scopes": {},
+            "tokenUrl": "/api/token"
+          }
+        },
+        "type": "oauth2"
+      }
+    }
+  },
+  "info": {
+    "title": "sdb_trainer",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/comment/{comment_id}": {
+      "delete": {
+        "operationId": "comment_auth_delete_api_comment__comment_id__delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentDelete"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Comment Auth Delete",
+        "tags": [
+          "comment"
+        ]
+      }
+    },
+    "/api/comments": {
+      "get": {
+        "operationId": "comments_all_api_comments_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommentOut"
+                  },
+                  "title": "Response Comments All Api Comments Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Comments All",
+        "tags": [
+          "comment"
+        ]
+      },
+      "post": {
+        "operationId": "comment_create_api_comments_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comment Create",
+        "tags": [
+          "comment"
+        ]
+      }
+    },
+    "/api/comments/likes/{comment_id}": {
+      "patch": {
+        "operationId": "comment_likes_api_comments_likes__comment_id__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeComment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comment Likes",
+        "tags": [
+          "comment"
+        ]
+      }
+    },
+    "/api/comments/{post_id}": {
+      "get": {
+        "operationId": "comments_list_api_comments__post_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "post_id",
+            "required": true,
+            "schema": {
+              "title": "Post Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/CommentOut"
+                  },
+                  "title": "Response Comments List Api Comments  Post Id  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comments List",
+        "tags": [
+          "comment"
+        ]
+      }
+    },
+    "/api/create/{phone_number}": {
+      "get": {
+        "operationId": "user_phone_number_api_create__phone_number__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "phone_number",
+            "required": true,
+            "schema": {
+              "title": "Phone Number",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Phone Number",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/exercise": {
+      "put": {
+        "operationId": "exercise_edit_api_exercise_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExercisesCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Exercise Edit",
+        "tags": [
+          "exercise"
+        ]
+      }
+    },
+    "/api/exercise/": {
+      "get": {
+        "operationId": "exercises_list_api_exercise__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExercisesOut"
+                  },
+                  "title": "Response Exercises List Api Exercise  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Exercises List",
+        "tags": [
+          "exercise"
+        ]
+      }
+    },
+    "/api/exercise/all": {
+      "put": {
+        "operationId": "exercise_edit_api_exercise_all_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExercisesAll"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExercisesOut"
+                  },
+                  "title": "Response Exercise Edit Api Exercise All Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Exercise Edit",
+        "tags": [
+          "exercise"
+        ]
+      }
+    },
+    "/api/exercise/{email}": {
+      "get": {
+        "operationId": "exercises_list_api_exercise__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Exercises List",
+        "tags": [
+          "exercise"
+        ]
+      }
+    },
+    "/api/exercisecreate": {
+      "post": {
+        "operationId": "exercise_create_api_exercisecreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExercisesCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExercisesCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Exercise Create",
+        "tags": [
+          "exercise"
+        ]
+      }
+    },
+    "/api/famous": {
+      "get": {
+        "operationId": "famouss_list_api_famous_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FamousOut"
+                  },
+                  "title": "Response Famouss List Api Famous Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Famouss List",
+        "tags": [
+          "famous"
+        ]
+      },
+      "put": {
+        "operationId": "famous_edit_api_famous_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamousCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famous Edit",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/famous/likes/{famous_id}": {
+      "patch": {
+        "operationId": "famous_likes_api_famous_likes__famous_id__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeFamous"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famous Likes",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/famous/{id}": {
+      "delete": {
+        "operationId": "famous_delete_api_famous__id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famous Delete",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/famous/{type}": {
+      "get": {
+        "operationId": "famouss_list_api_famous__type__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "title": "Type",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FamousOut"
+                  },
+                  "title": "Response Famouss List Api Famous  Type  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famouss List",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/famouscreate": {
+      "post": {
+        "operationId": "famous_create_api_famouscreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamousCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famous Create",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/famoussubscribe/{famous_id}": {
+      "get": {
+        "operationId": "famous_subscribe_api_famoussubscribe__famous_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "famous_id",
+            "required": true,
+            "schema": {
+              "title": "Famous Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Famous Subscribe",
+        "tags": [
+          "famous"
+        ]
+      }
+    },
+    "/api/friends/{email}": {
+      "get": {
+        "operationId": "friend_email_api_friends__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  },
+                  "title": "Response Friend Email Api Friends  Email  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Friend Email",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/histories/{history_id}": {
+      "get": {
+        "operationId": "histories_list_by_page_api_histories__history_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "title": "History Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response Histories List By Page Api Histories  History Id  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Histories List By Page",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history": {
+      "get": {
+        "operationId": "histories_list_api_history_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "skip",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Skip",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response Histories List Api History Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Histories List",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history/all": {
+      "put": {
+        "operationId": "history_edit_api_history_all_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryAll"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response History Edit Api History All Put",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Edit",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history/comment/edit": {
+      "patch": {
+        "operationId": "history_comment_api_history_comment_edit_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryCommentEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Comment",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history/exercises/edit": {
+      "patch": {
+        "operationId": "history_exercises_edit_api_history_exercises_edit_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryExercisesEdit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Exercises Edit",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history/likes/{history_id}": {
+      "patch": {
+        "operationId": "history_likes_api_history_likes__history_id__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeHistory"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Likes",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/history/{email}": {
+      "get": {
+        "operationId": "histories_list_email_api_history__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response Histories List Email Api History  Email  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Histories List Email",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/historyDelete/{history_id}": {
+      "delete": {
+        "operationId": "history_delete_api_historyDelete__history_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "title": "History Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "History Delete",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/historyFriends/{email}": {
+      "get": {
+        "operationId": "histories_friends_list_api_historyFriends__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response Histories Friends List Api Historyfriends  Email  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Histories Friends List",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/historyVisible": {
+      "patch": {
+        "operationId": "history_visible_edit_api_historyVisible_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageVisibleHistory"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "History Visible Edit",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/historyallget": {
+      "get": {
+        "operationId": "histories_all_list_api_historyallget_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryOut"
+                  },
+                  "title": "Response Histories All List Api Historyallget Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Histories All List",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/historycreate": {
+      "post": {
+        "operationId": "history_create_api_historycreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "History Create",
+        "tags": [
+          "history"
+        ]
+      }
+    },
+    "/api/images/{image_id}": {
+      "get": {
+        "operationId": "get_image_api_images__image_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "image_id",
+            "required": true,
+            "schema": {
+              "title": "Image Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/interview": {
+      "get": {
+        "operationId": "interviews_list_api_interview_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "skip",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "title": "Skip",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewOut"
+                  },
+                  "title": "Response Interviews List Api Interview Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interviews List",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interview/likes/{interview_id}": {
+      "patch": {
+        "operationId": "interview_likes_api_interview_likes__interview_id__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeInterview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interview Likes",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interview/status/{interview_id}": {
+      "patch": {
+        "operationId": "interview_status_api_interview_status__interview_id__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageStatusInterview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interview Status",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interview/{email}": {
+      "get": {
+        "operationId": "interviews_list_email_api_interview__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewOut"
+                  },
+                  "title": "Response Interviews List Email Api Interview  Email  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interviews List Email",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interviewDelete/{interview_id}": {
+      "delete": {
+        "operationId": "interview_delete_api_interviewDelete__interview_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "interview_id",
+            "required": true,
+            "schema": {
+              "title": "Interview Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Interview Delete",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interviewcreate": {
+      "post": {
+        "operationId": "interview_create_api_interviewcreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InterviewOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interview Create",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/interviews/{interview_id}": {
+      "get": {
+        "operationId": "interviews_list_by_page_api_interviews__interview_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "interview_id",
+            "required": true,
+            "schema": {
+              "title": "Interview Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/InterviewOut"
+                  },
+                  "title": "Response Interviews List By Page Api Interviews  Interview Id  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Interviews List By Page",
+        "tags": [
+          "interview"
+        ]
+      }
+    },
+    "/api/notification": {
+      "get": {
+        "operationId": "notifications_list_api_notification_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NotificationOut"
+                  },
+                  "title": "Response Notifications List Api Notification Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Notifications List",
+        "tags": [
+          "notification"
+        ]
+      },
+      "put": {
+        "operationId": "notification_edit_api_notification_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Notification Edit",
+        "tags": [
+          "notification"
+        ]
+      }
+    },
+    "/api/notification/{id}": {
+      "delete": {
+        "operationId": "notification_delete_api_notification__id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Notification Delete",
+        "tags": [
+          "notification"
+        ]
+      }
+    },
+    "/api/notificationcreate": {
+      "post": {
+        "operationId": "notification_create_api_notificationcreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Notification Create",
+        "tags": [
+          "notification"
+        ]
+      }
+    },
+    "/api/remove/historyimages/{history_id}": {
+      "put": {
+        "operationId": "remove_history_image_api_remove_historyimages__history_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "title": "History Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove History Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/signup": {
+      "post": {
+        "operationId": "signup_api_signup_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_signup_api_signup_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Signup",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/temp/famousimages/{famous_id}": {
+      "post": {
+        "operationId": "create_famous_image_api_temp_famousimages__famous_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "famous_id",
+            "required": true,
+            "schema": {
+              "title": "Famous Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_famous_image_api_temp_famousimages__famous_id__post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FamousOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Famous Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/temp/historyimages/{history_id}": {
+      "post": {
+        "operationId": "create_history_image_api_temp_historyimages__history_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "title": "History Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_history_image_api_temp_historyimages__history_id__post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create History Image",
+        "tags": [
+          "images"
+        ]
+      },
+      "put": {
+        "operationId": "edit_history_image_api_temp_historyimages__history_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "history_id",
+            "required": true,
+            "schema": {
+              "title": "History Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HistoryImage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Edit History Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/temp/images": {
+      "post": {
+        "operationId": "create_image_api_temp_images_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_image_api_temp_images_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/temp/notificationimages/{notification_id}": {
+      "post": {
+        "operationId": "create_notification_image_api_temp_notificationimages__notification_id__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "notification_id",
+            "required": true,
+            "schema": {
+              "title": "Notification Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_notification_image_api_temp_notificationimages__notification_id__post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Notification Image",
+        "tags": [
+          "images"
+        ]
+      }
+    },
+    "/api/temp/videos": {
+      "post": {
+        "operationId": "create_video_api_temp_videos_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_create_video_api_temp_videos_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemporaryVideo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create Video",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/api/token": {
+      "post": {
+        "operationId": "login_api_token_post",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_login_api_token_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/tokenkakao/{email}": {
+      "post": {
+        "operationId": "loginkakao_api_tokenkakao__email__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Loginkakao",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/user/likes/{user_email}": {
+      "patch": {
+        "operationId": "user_likes_api_user_likes__user_email__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Likes",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/user/{email}": {
+      "get": {
+        "operationId": "user_email_api_user__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Email",
+        "tags": [
+          "auth"
+        ]
+      },
+      "patch": {
+        "operationId": "user_email_get_api_user__email__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "User Email Get",
+        "tags": [
+          "auth"
+        ]
+      },
+      "put": {
+        "description": "Update existing user",
+        "operationId": "user_edit_api_user__email__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCore"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Edit",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/userDelete": {
+      "delete": {
+        "operationId": "user_delete_api_userDelete_delete",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "User Delete",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/userFind": {
+      "patch": {
+        "operationId": "send_sms_api_userFind_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Send Sms",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/userFindVerify": {
+      "patch": {
+        "operationId": "verify_sms_api_userFindVerify_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FindUserCode"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Verify Sms",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/userNickname/{nickname}": {
+      "get": {
+        "operationId": "user_nickname_api_userNickname__nickname__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "nickname",
+            "required": true,
+            "schema": {
+              "title": "Nickname",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Nickname",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/usercreate": {
+      "post": {
+        "operationId": "user_create_api_usercreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "User Create",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "user_all_api_users_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  },
+                  "title": "Response User All Api Users Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "User All",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/usersNickname/{nickname}": {
+      "get": {
+        "operationId": "users_nickname_api_usersNickname__nickname__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "nickname",
+            "required": true,
+            "schema": {
+              "title": "Nickname",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  },
+                  "title": "Response Users Nickname Api Usersnickname  Nickname  Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Users Nickname",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1": {
+      "get": {
+        "operationId": "root_api_v1_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Root"
+      }
+    },
+    "/api/v1/task": {
+      "get": {
+        "operationId": "example_task_api_v1_task_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Example Task"
+      }
+    },
+    "/api/v1/user/bodystat": {
+      "patch": {
+        "operationId": "user_patch_bodystat_api_v1_user_bodystat_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserBodyStatIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "User Patch Bodystat",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/user/fcm_token": {
+      "patch": {
+        "operationId": "user_fcm_token_api_v1_user_fcm_token_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserFCMTokenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "User Fcm Token",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/user/likes/{user_email}": {
+      "patch": {
+        "operationId": "user_likes_api_v1_user_likes__user_email__patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageLikeUser"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "User Likes",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "description": "Get all users",
+        "operationId": "users_list_api_v1_users_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  },
+                  "title": "Response Users List Api V1 Users Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Users List",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/version": {
+      "get": {
+        "description": "Get any user details",
+        "operationId": "get_supero_version_api_version_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Supero Version",
+        "tags": [
+          "version"
+        ]
+      }
+    },
+    "/api/videos/{video}": {
+      "get": {
+        "operationId": "get_video_api_videos__video__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video",
+            "required": true,
+            "schema": {
+              "title": "Video",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Video",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/api/workout": {
+      "put": {
+        "operationId": "workout_edit_api_workout_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workout Edit",
+        "tags": [
+          "workout"
+        ]
+      }
+    },
+    "/api/workout/{email}": {
+      "get": {
+        "operationId": "workouts_list_api_workout__email__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "title": "Email",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workouts List",
+        "tags": [
+          "workout"
+        ]
+      }
+    },
+    "/api/workout/{id}": {
+      "delete": {
+        "operationId": "workout_delete_api_workout__id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "title": "Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workout Delete",
+        "tags": [
+          "workout"
+        ]
+      }
+    },
+    "/api/workoutcreate": {
+      "post": {
+        "operationId": "workout_create_api_workoutcreate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkoutCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkoutCreate"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Workout Create",
+        "tags": [
+          "workout"
+        ]
+      }
+    }
+  }
+}

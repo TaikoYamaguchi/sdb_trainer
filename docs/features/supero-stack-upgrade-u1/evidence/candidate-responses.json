@@ -1,0 +1,166 @@
+{
+  "create_workout": {
+    "body": {
+      "id": 1,
+      "routinedatas": "[{\"sets\":[2,1]}]",
+      "user_email": "u1-contract@example.invalid"
+    },
+    "status": 200
+  },
+  "delete_workout": {
+    "body": {
+      "id": 1,
+      "routinedatas": [
+        {
+          "sets": [
+            1,
+            2
+          ]
+        },
+        {
+          "sets": []
+        }
+      ],
+      "user_email": "u1-contract@example.invalid"
+    },
+    "status": 200
+  },
+  "history_page_empty": {
+    "body": [],
+    "status": 200
+  },
+  "invalid_workout": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "id"
+          ],
+          "msg": "value is not a valid integer",
+          "type": "type_error.integer"
+        }
+      ]
+    },
+    "status": 422
+  },
+  "login": {
+    "keys": [
+      "access_token",
+      "token_type"
+    ],
+    "status": 200,
+    "token_type": "bearer"
+  },
+  "missing_workout": {
+    "body": {
+      "detail": "User not found"
+    },
+    "status": 404
+  },
+  "protected_list_admin": {
+    "body": [
+      {
+        "body_stats": {},
+        "comment_cnt": 0,
+        "created_at": "2026-01-02T03:04:05",
+        "dislike": [],
+        "disliked": [],
+        "email": "u1-contract@example.invalid",
+        "favor_exercise": [],
+        "height": 165.0,
+        "height_unit": "cm",
+        "history_cnt": 0,
+        "id": 1,
+        "image": "",
+        "isMan": true,
+        "is_active": true,
+        "is_superuser": true,
+        "level": 1,
+        "like": [],
+        "liked": [],
+        "nickname": "fixture",
+        "point": 0,
+        "selfIntroduce": "",
+        "username": "fixture",
+        "weight": 65.0,
+        "weight_unit": "kg"
+      }
+    ],
+    "status": 200
+  },
+  "protected_list_anonymous": {
+    "body": {
+      "detail": "Not authenticated"
+    },
+    "status": 401
+  },
+  "read_workout": {
+    "body": {
+      "date": "2026-12-06T20:04:23.382332",
+      "id": 1,
+      "routinedatas": "[{\"sets\":[2,1]}]",
+      "user_email": "u1-contract@example.invalid"
+    },
+    "status": 200
+  },
+  "removed_item": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "status": 404
+  },
+  "removed_me": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "status": 404
+  },
+  "root": {
+    "body": {
+      "message": "hello from Backend"
+    },
+    "status": 200
+  },
+  "update_workout": {
+    "body": {
+      "id": 1,
+      "routinedatas": [
+        {
+          "sets": [
+            1,
+            2
+          ]
+        },
+        {
+          "sets": []
+        }
+      ],
+      "user_email": "u1-contract@example.invalid"
+    },
+    "status": 200
+  },
+  "workout_required": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "user_email"
+          ],
+          "msg": "field required",
+          "type": "value_error.missing"
+        },
+        {
+          "loc": [
+            "body",
+            "id"
+          ],
+          "msg": "field required",
+          "type": "value_error.missing"
+        }
+      ]
+    },
+    "status": 422
+  }
+}

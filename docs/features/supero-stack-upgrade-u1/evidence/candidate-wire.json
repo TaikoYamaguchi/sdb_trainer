@@ -1,0 +1,750 @@
+{
+  "anonymous_list": {
+    "body": {
+      "detail": "Not authenticated"
+    },
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
+    },
+    "status": 401
+  },
+  "duplicate_email": {
+    "body": {
+      "detail": "이메일이 중복 됐습니다"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "duplicate_nickname": {
+    "body": {
+      "detail": "닉네임이 중복 됐습니다"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 404
+  },
+  "fixed_bearer": {
+    "body": {
+      "detail": "The user doesn't have enough privileges"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "fixed_bearer_sha256": "9c62dd10b150eb635ead617efadb3fe1ead6c68aca386b2f6571a9ce89ddd53f",
+  "form_duplicate": {
+    "body": {
+      "detail": "Account already exists"
+    },
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
+    },
+    "status": 409
+  },
+  "form_malformed": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "password"
+          ],
+          "msg": "field required",
+          "type": "value_error.missing"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "form_new": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body"
+          ],
+          "msg": "Submit a complete profile to /api/usercreate",
+          "type": "value_error"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "image": {
+    "body": "9e6117cafe97288f7905006273a9bcfdc5ef18d1a1ac604369e9453d8978602c",
+    "headers": {
+      "content-type": "image/png"
+    },
+    "status": 200
+  },
+  "json_registration": {
+    "body": {
+      "body_stats": {},
+      "comment_cnt": 0,
+      "created_at": "2026-01-02T12:04:05.123456",
+      "dislike": [],
+      "disliked": [],
+      "email": "profile@example.invalid",
+      "favor_exercise": [],
+      "height": 170.0,
+      "height_unit": "cm",
+      "history_cnt": 0,
+      "id": 1,
+      "image": "",
+      "isMan": true,
+      "is_active": true,
+      "is_superuser": false,
+      "level": 1,
+      "like": [],
+      "liked": [],
+      "nickname": "운동",
+      "point": 0,
+      "selfIntroduce": "",
+      "username": "user",
+      "weight": 70.0,
+      "weight_unit": "kg"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "login": {
+    "body": {
+      "keys": [
+        "access_token",
+        "token_type"
+      ],
+      "token_type": "bearer"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "page_1": {
+    "body": [
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 22,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p21",
+        "user_email": "page21@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 21,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p20",
+        "user_email": "page20@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 20,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p19",
+        "user_email": "page19@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 19,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p18",
+        "user_email": "page18@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 18,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p17",
+        "user_email": "page17@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 17,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p16",
+        "user_email": "page16@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 16,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p15",
+        "user_email": "page15@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 15,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p14",
+        "user_email": "page14@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 14,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p13",
+        "user_email": "page13@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 13,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p12",
+        "user_email": "page12@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 12,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p11",
+        "user_email": "page11@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 11,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p10",
+        "user_email": "page10@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 10,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p9",
+        "user_email": "page9@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 9,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p8",
+        "user_email": "page8@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 8,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p7",
+        "user_email": "page7@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 7,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p6",
+        "user_email": "page6@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 6,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p5",
+        "user_email": "page5@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 5,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p4",
+        "user_email": "page4@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 4,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p3",
+        "user_email": "page3@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 3,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p2",
+        "user_email": "page2@example.invalid",
+        "workout_time": 30
+      }
+    ],
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "page_2": {
+    "body": [
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 2,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p1",
+        "user_email": "page1@example.invalid",
+        "workout_time": 30
+      },
+      {
+        "comment": "",
+        "comment_length": 0,
+        "date": "2026-01-02T03:04:05.123456",
+        "dislike": [],
+        "exercises": [],
+        "id": 1,
+        "image": [],
+        "isVisible": true,
+        "like": [],
+        "new_record": 0,
+        "nickname": "p0",
+        "user_email": "page0@example.invalid",
+        "workout_time": 30
+      }
+    ],
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "regular_list": {
+    "body": {
+      "detail": "The user doesn't have enough privileges"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 403
+  },
+  "retired_DELETE": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 404
+  },
+  "retired_GET": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 404
+  },
+  "retired_PUT": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 404
+  },
+  "retired_me": {
+    "body": {
+      "detail": "Not Found"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 404
+  },
+  "root": {
+    "body": {
+      "message": "hello from Backend"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "self_delete": {
+    "body": {
+      "body_stats": {},
+      "comment_cnt": 0,
+      "created_at": "2026-01-02T12:04:05.123456",
+      "dislike": [],
+      "disliked": [],
+      "email": "profile@example.invalid",
+      "favor_exercise": [],
+      "height": 170.0,
+      "height_unit": "cm",
+      "history_cnt": 0,
+      "id": 1,
+      "image": "http://43.200.121.48:8000/api/images/1",
+      "isMan": true,
+      "is_active": true,
+      "is_superuser": false,
+      "level": 1,
+      "like": [],
+      "liked": [],
+      "nickname": "운동",
+      "point": 0,
+      "selfIntroduce": "",
+      "username": "user",
+      "weight": 70.0,
+      "weight_unit": "kg"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "upload": {
+    "body": {
+      "body_stats": {},
+      "comment_cnt": 0,
+      "created_at": "2026-01-02T12:04:05.123456",
+      "dislike": [],
+      "disliked": [],
+      "email": "profile@example.invalid",
+      "favor_exercise": [],
+      "height": 170.0,
+      "height_unit": "cm",
+      "history_cnt": 0,
+      "id": 1,
+      "image": "http://43.200.121.48:8000/api/images/1",
+      "isMan": true,
+      "is_active": true,
+      "is_superuser": false,
+      "level": 1,
+      "like": [],
+      "liked": [],
+      "nickname": "운동",
+      "point": 0,
+      "selfIntroduce": "",
+      "username": "user",
+      "weight": 70.0,
+      "weight_unit": "kg"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "upload_denied": {
+    "body": {
+      "detail": "Not authenticated"
+    },
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
+    },
+    "status": 401
+  },
+  "workout_create": {
+    "body": {
+      "id": 1,
+      "routinedatas": "[{\"운동\":[2,1]}]",
+      "user_email": "profile@example.invalid"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "workout_delete": {
+    "body": {
+      "id": 1,
+      "routinedatas": [
+        {
+          "운동": [
+            1,
+            2
+          ]
+        }
+      ],
+      "user_email": "profile@example.invalid"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "workout_invalid": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "id"
+          ],
+          "msg": "value is not a valid integer",
+          "type": "type_error.integer"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "workout_null": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "user_email"
+          ],
+          "msg": "none is not an allowed value",
+          "type": "type_error.none.not_allowed"
+        },
+        {
+          "loc": [
+            "body",
+            "id"
+          ],
+          "msg": "none is not an allowed value",
+          "type": "type_error.none.not_allowed"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "workout_omitted": {
+    "body": {
+      "detail": [
+        {
+          "loc": [
+            "body",
+            "user_email"
+          ],
+          "msg": "field required",
+          "type": "value_error.missing"
+        },
+        {
+          "loc": [
+            "body",
+            "id"
+          ],
+          "msg": "field required",
+          "type": "value_error.missing"
+        }
+      ]
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 422
+  },
+  "workout_read": {
+    "body": {
+      "date": "2026-01-02T12:04:05.123456",
+      "id": 1,
+      "routinedatas": "[{\"운동\":[2,1]}]",
+      "user_email": "profile@example.invalid"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "workout_update": {
+    "body": {
+      "id": 1,
+      "routinedatas": [
+        {
+          "운동": [
+            1,
+            2
+          ]
+        }
+      ],
+      "user_email": "profile@example.invalid"
+    },
+    "headers": {
+      "content-type": "application/json"
+    },
+    "status": 200
+  },
+  "wrong_password": {
+    "body": {
+      "detail": "Incorrect username or password"
+    },
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer"
+    },
+    "status": 401
+  }
+}

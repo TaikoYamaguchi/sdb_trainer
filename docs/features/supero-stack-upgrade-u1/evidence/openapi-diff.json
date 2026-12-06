@@ -1,0 +1,47 @@
+[
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_create_famous_image_api_temp_famousimages__famous_id__post/properties/file/contentMediaType",
+    "value": "application/octet-stream"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_create_history_image_api_temp_historyimages__history_id__post/properties/files/items/contentMediaType",
+    "value": "application/octet-stream"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_create_image_api_temp_images_post/properties/file/contentMediaType",
+    "value": "application/octet-stream"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_create_notification_image_api_temp_notificationimages__notification_id__post/properties/files/items/contentMediaType",
+    "value": "application/octet-stream"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_create_video_api_temp_videos_post/properties/file/contentMediaType",
+    "value": "application/octet-stream"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_login_api_token_post/properties/client_secret/format",
+    "value": "password"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_login_api_token_post/properties/password/format",
+    "value": "password"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_signup_api_signup_post/properties/client_secret/format",
+    "value": "password"
+  },
+  {
+    "op": "add",
+    "path": "/components/schemas/Body_signup_api_signup_post/properties/password/format",
+    "value": "password"
+  }
+]

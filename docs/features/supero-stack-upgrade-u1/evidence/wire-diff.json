@@ -1,0 +1,80 @@
+[
+  {
+    "op": "replace",
+    "path": "/duplicate_email/body",
+    "old": "Internal Server Error",
+    "value": {
+      "detail": "이메일이 중복 됐습니다"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/duplicate_email/headers/content-type",
+    "old": "text/plain; charset=utf-8",
+    "value": "application/json"
+  },
+  {
+    "op": "replace",
+    "path": "/duplicate_email/status",
+    "old": 500,
+    "value": 403
+  },
+  {
+    "op": "replace",
+    "path": "/form_duplicate/body",
+    "old": "Internal Server Error",
+    "value": {
+      "detail": "Account already exists"
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/form_duplicate/headers/content-type",
+    "old": "text/plain; charset=utf-8",
+    "value": "application/json"
+  },
+  {
+    "op": "add",
+    "path": "/form_duplicate/headers/www-authenticate",
+    "value": "Bearer"
+  },
+  {
+    "op": "replace",
+    "path": "/form_duplicate/status",
+    "old": 500,
+    "value": 409
+  },
+  {
+    "op": "replace",
+    "path": "/form_new/body",
+    "old": "Internal Server Error",
+    "value": {
+      "detail": [
+        {
+          "loc": [
+            "body"
+          ],
+          "msg": "Submit a complete profile to /api/usercreate",
+          "type": "value_error"
+        }
+      ]
+    }
+  },
+  {
+    "op": "replace",
+    "path": "/form_new/headers/content-type",
+    "old": "text/plain; charset=utf-8",
+    "value": "application/json"
+  },
+  {
+    "op": "replace",
+    "path": "/form_new/status",
+    "old": 500,
+    "value": 422
+  },
+  {
+    "op": "remove",
+    "path": "/new_form_exception",
+    "old": "AttributeError"
+  }
+]
