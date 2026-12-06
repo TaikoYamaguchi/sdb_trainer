@@ -28,6 +28,9 @@ jobs:
           test -r /dev/kvm && test -w /dev/kvm
           "$manager/sdkmanager" "emulator" "$image" </dev/null
           test -x "$emu"
+          sudo apt-get -qq update
+          sudo apt-get -qy install --no-install-recommends libpulse0
+          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" | grep 'not found' || true
           test -d "$ANDROID_HOME/system-images/android-${API}/default/x86_64"
           "$emu" -version
           "$emu" -accel-check
