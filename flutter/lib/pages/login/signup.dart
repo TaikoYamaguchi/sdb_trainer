@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/pages/login/login.dart';
 import 'package:sdb_trainer/providers/themeMode.dart';
 import 'package:sdb_trainer/providers/userpreference.dart';
@@ -10,7 +11,6 @@ import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/repository/exercises_repository.dart';
-import 'package:sdb_trainer/providers/bodystate.dart';
 import 'package:sdb_trainer/providers/loginState.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/src/model/exercisesdata.dart';
@@ -29,7 +29,6 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  var _bodyStater;
   var _loginState;
   var _userProvider;
   var _PrefProvider;
@@ -74,7 +73,6 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    _bodyStater = Provider.of<BodyStater>(context, listen: false);
     _loginState = Provider.of<LoginPageProvider>(context, listen: false);
     _PrefProvider = Provider.of<PrefsProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
@@ -911,6 +909,8 @@ class _SignUpPageState extends State<SignUpPage> {
   void _signUpCheck() async {
     showToast("회원가입이 완료 중이니 기다려주세요");
     DateTime _toDay = DateTime.now();
+    final attempt = await AccountSessions.platform.begin();
+    if (!mounted) return;
     UserSignUp(
             userEmail: _userEmailCtrl.text,
             userName: _userNameCtrl.text,
@@ -932,14 +932,15 @@ class _SignUpPageState extends State<SignUpPage> {
             ],
             password: _userPasswordCtrl.text)
         .signUpUser()
-        .then((data) => data["username"] != null
+        .then((data) => mounted && AccountSessions.platform.current(attempt.epoch) && data["username"] != null
             ? {
                 _initialGoalCheck(),
                 UserLogin(
                         userEmail: _userEmailCtrl.text,
                         password: _userPasswordCtrl.text)
-                    .loginUser()
+                    .loginUser(attempt)
                     .then((token) {
+                  if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
                   token["access_token"] != null
                       ? {
                           _userProvider.getdata(token["access_token"]),
@@ -954,21 +955,20 @@ class _SignUpPageState extends State<SignUpPage> {
             : showToast("회원가입을 할 수 없습니다"));
   }
 
-  void _postExerciseCheck(context) async {
-    const storage = FlutterSecureStorage();
+  Future<void> _postExerciseCheck(BuildContext context) async {
+    final epoch = AccountSessions.platform.epoch;
     try {
-      String? storageToken = await storage.read(key: "sdb_token");
-      ExercisePost(user_email: _userEmailCtrl.text, exercises: exerciseList)
-          .postExercise()
-          .then((data) => data["user_email"] != null
-              ? {
-                  _bodyStater.change(1),
-                  _loginState.change(true),
-                  LoginPageState().initialProviderGet(context, storageToken)
-                }
-              : showToast("입력을 확인해주세요"));
-    } catch (e) {
-      showToast("입력을 확인해주세요");
+      final token = await appStorage.read(key: 'sdb_token');
+      if (token == null || !mounted || !AccountSessions.platform.current(epoch)) return;
+      final email = _userEmailCtrl.text;
+      final user = await UserService.verifySession(email, token);
+      if (user == null || !mounted || !AccountSessions.platform.current(epoch)) return;
+      final result = await ExercisePost(user_email: email, exercises: exerciseList).postExercise();
+      if (!mounted || !AccountSessions.platform.current(epoch)) return;
+      if (result['user_email'] == null) throw StateError('Incomplete exercise setup');
+      await initializeAccountProviders(context, user, epoch);
+    } catch (_) {
+      if (mounted) showToast('입력을 확인해주세요');
     }
   }
 

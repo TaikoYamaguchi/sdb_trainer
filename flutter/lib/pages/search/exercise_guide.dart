@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:sdb_trainer/src/widgets/history_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -16,8 +18,6 @@ import '../../src/model/historydata.dart' as historyModel;
 import 'package:sdb_trainer/src/model/workoutdata.dart' as wod;
 import 'package:sdb_trainer/src/utils/my_flexible_space_bar.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
-import 'dart:ui' as ui;
 
 // ignore: must_be_immutable
 class ExerciseGuide extends StatefulWidget {
@@ -46,27 +46,17 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   var selectedItem2 = '기타';
   var _customExUsed = false;
   var _delete = false;
-  late TooltipBehavior _tooltipBehavior;
-  late ZoomPanBehavior _zoomPanBehavior;
   List<historyModel.Exercises>? _sdbChartData = [];
   final TextEditingController _workoutNameCtrl =
       TextEditingController(text: "");
-  int _chartTooltipIndex = -1;
+  String? _chartContent;
+  bool _resettingChart = false;
+  Future<void>? _loadingChartHistory;
 
   @override
   void initState() {
     // TODO: implement initState
     selectedEvents = {};
-    _tooltipBehavior = TooltipBehavior(enable: true);
-    _zoomPanBehavior = ZoomPanBehavior(
-        enablePinching: true,
-        enableDoubleTapZooming: true,
-        enableSelectionZooming: true,
-        selectionRectBorderColor: Colors.red,
-        selectionRectBorderWidth: 2,
-        selectionRectColor: Colors.white,
-        enablePanning: true,
-        maximumZoomLevel: 0.7);
     super.initState();
   }
 
@@ -711,28 +701,28 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
-  void _getChartSourcefromDay() async {
-    _sdbChartData = [];
-    if (_hisProvider.historydata == null) {
-      await initialHistorydataGet();
+  void _getChartSourcefromDay() {
+    final history = _hisProvider.historydata;
+    if (history == null) {
+      _loadingChartHistory ??= initialHistorydataGet();
+      _sdbChartData = [];
+      return;
     }
-    var _sdbChartDataExample = _hisProvider.historydata.sdbdatas
-        .map((name) => name.exercises
-            .where((name) => name.name ==
-                    _exProvider.exercisesdata!.exercises[widget.eindex].name
-                ? true
-                : false)
-            .toList())
-        .toList();
-    for (int i = 0; i < _sdbChartDataExample.length; i++) {
-      if (_sdbChartDataExample[i].isEmpty) {
-        null;
-      } else {
-        for (int k = 0; k < _sdbChartDataExample[i].length; k++) {
-          _sdbChartData!.add(_sdbChartDataExample[i][k]);
-        }
-      }
+    final name = _exProvider.exercisesdata!.exercises[widget.eindex].name;
+    _sdbChartData = [
+      for (final day in history.sdbdatas)
+        for (final historyModel.Exercises row in day.exercises)
+          if (row.name == name) row
+    ];
+    final snapshot = jsonEncode(_sdbChartData);
+    if (_chartContent != null && snapshot != _chartContent) {
+      _resettingChart = true;
+      _chartIndexProvider.initStaticChartPointIndex(-1);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _chartContent == snapshot) setState(() => _resettingChart = false);
+      });
     }
+    _chartContent = snapshot;
   }
 
   _showMyDialog() async {
@@ -758,7 +748,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     }
   }
 
-  initialHistorydataGet() async {
+  Future<void> initialHistorydataGet() async {
     final _initHistorydataProvider =
         Provider.of<HistorydataProvider>(context, listen: false);
     final _initExercisesdataProvider =
@@ -794,73 +784,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                     bottomRight: Radius.circular(20),
                     topLeft: Radius.circular(20),
                     bottomLeft: Radius.circular(20))),
-            child: SfCartesianChart(
-                onTooltipRender: (tooltipArgs) {
-                  _chartIndexProvider.changeStaticChartPointIndex(
-                      tooltipArgs.pointIndex!.toInt());
-                },
-                plotAreaBorderWidth: 0,
-                primaryXAxis: DateTimeAxis(
-                  majorGridLines: const MajorGridLines(width: 0),
-                  majorTickLines: const MajorTickLines(size: 0),
-                  axisLine: const AxisLine(width: 0),
-                ),
-                primaryYAxis: NumericAxis(
-                    axisLine: const AxisLine(width: 0),
-                    majorTickLines: const MajorTickLines(size: 0),
-                    majorGridLines: const MajorGridLines(width: 0),
-                    minimum: _sdbChartData!.isEmpty
-                        ? 0
-                        : _sdbChartData!.length > 1
-                            ? _sdbChartData!
-                                    .reduce((curr, next) =>
-                                        curr.onerm! < next.onerm! ? curr : next)
-                                    .onerm! *
-                                0.9
-                            : _sdbChartData![0].onerm),
-                tooltipBehavior: _tooltipBehavior,
-                zoomPanBehavior: _zoomPanBehavior,
-                legend: Legend(
-                    isVisible: true,
-                    position: LegendPosition.bottom,
-                    textStyle:
-                        TextStyle(color: Theme.of(context).primaryColorLight)),
-                series: [
-                  // Renders line chart
-                  LineSeries<historyModel.Exercises, DateTime>(
-                    isVisibleInLegend: true,
-                    color: const Color(0xFF101012),
-                    name: "goal",
-                    dataSource: _sdbChartData!,
-                    xValueMapper: (historyModel.Exercises sales, _) =>
-                        DateTime.parse(sales.date!),
-                    yValueMapper: (historyModel.Exercises sales, _) =>
-                        sales.goal,
-                  ),
-
-                  LineSeries<historyModel.Exercises, DateTime>(
-                    isVisibleInLegend: true,
-                    onCreateShader: (ShaderDetails details) {
-                      return ui.Gradient.linear(details.rect.topRight,
-                          details.rect.bottomLeft, color, stops);
-                    },
-                    markerSettings: MarkerSettings(
-                        isVisible: true,
-                        height: 6,
-                        width: 6,
-                        borderWidth: 3,
-                        color: Theme.of(context).primaryColor,
-                        borderColor: Theme.of(context).primaryColor),
-                    name: "1rm",
-                    color: Theme.of(context).primaryColor,
-                    width: 5,
-                    dataSource: _sdbChartData!,
-                    xValueMapper: (historyModel.Exercises sales, _) =>
-                        DateTime.parse(sales.date!),
-                    yValueMapper: (historyModel.Exercises sales, _) =>
-                        sales.onerm,
-                  ),
-                ])),
+            child: HistoryChart(key: ValueKey(_chartContent), exercise:true, onPoint:(index)=>_chartIndexProvider.changeStaticChartPointIndex(index), rows:<Sample>[for(final r in _sdbChartData!) (date:DateTime.parse(r.date!),actual:r.onerm!,goal:r.goal)], gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops))),
         _onechartExercisesWidget(_sdbChartData)
       ],
     )));
@@ -869,7 +793,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   Widget _onechartExercisesWidget(exercises) {
     return Consumer<ChartIndexProvider>(
         builder: (builder, chartProvider, child) {
-      if (chartProvider.staticChartPointIndex == -1) {
+      if (_resettingChart || chartProvider.staticChartPointIndex < 0 || chartProvider.staticChartPointIndex >= exercises.length) {
         return ListView.separated(
             itemBuilder: (BuildContext _context, int index) {
               return _onechartExerciseWidget(
@@ -944,7 +868,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                     Text(
                         "1RM: " +
                             exuniq.onerm.toStringAsFixed(1) +
-                            "/${exuniq.goal.toStringAsFixed(1)}${userdata.weight_unit}",
+                            "/${exuniq.goal?.toStringAsFixed(1) ?? '—'}${userdata.weight_unit}",
                         textScaleFactor: 0.8,
                         style: const TextStyle(color: Color(0xFF717171))),
                   ],
@@ -1125,7 +1049,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
-    _hisProvider = Provider.of<HistorydataProvider>(context, listen: false);
+    _hisProvider = context.watch<HistorydataProvider>();
     _chartIndexProvider =
         Provider.of<ChartIndexProvider>(context, listen: false);
     _getChartSourcefromDay();

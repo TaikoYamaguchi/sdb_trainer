@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
@@ -26,17 +27,20 @@ void showToast(String message) {
       gravity: ToastGravity.BOTTOM);
 }
 
-void userLogOut(context) {
-  var loginState = Provider.of<LoginPageProvider>(context, listen: false);
-  var userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  userProvider.setUserKakaoEmail(null);
-  userProvider.setUserKakaoName(null);
-  userProvider.setUserKakaoImageUrl(null);
-  userProvider.setUserKakaoGender(null);
-  loginState.changeSignup(false);
-  userProvider.getUsersFriendsAll();
-  loginState.change(false);
-  UserLogOut.logOut();
+Future<bool> userLogOut(BuildContext context) async {
+  final login = context.read<LoginPageProvider>();
+  final user = context.read<UserdataProvider>();
+  final clearing = AccountSessions.platform.revoke();
+  login.changeSignup(false);
+  login.change(false);
+  user.clearAccount();
+  try {
+    await clearing;
+    return true;
+  } catch (_) {
+    showToast('로그아웃을 완료하지 못했습니다. 다시 시도해주세요.');
+    return false;
+  }
 }
 
 Future _getUserImage(ImageSource imageSource, context) async {

@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:dio/dio.dart';
 
 class FamousRepository {
@@ -209,7 +209,7 @@ class FamousImageEdit {
   final dynamic file;
   FamousImageEdit({required this.famous_id, required this.file});
   Future<Map<String, dynamic>> _patchFamousImageFromServer() async {
-    final storage = new FlutterSecureStorage();
+    final storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var formData =
         FormData.fromMap({'file': await MultipartFile.fromFile(file)});

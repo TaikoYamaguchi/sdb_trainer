@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:sdb_trainer/src/model/exercisesdata.dart';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ExercisesRepository {
   static Future<String> _loadExercisesdataFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/exercise/" + user_email!);

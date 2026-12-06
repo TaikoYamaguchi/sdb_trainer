@@ -1,9 +1,10 @@
+import 'package:material_ui/material_ui.dart' as newer show Material, MaterialType;
+import 'package:sdb_trainer/src/widgets/history_chart.dart';
 import 'dart:async';
 
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_flip_card/controllers/flip_card_controllers.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:intl/intl.dart';
 import 'dart:ui' as ui;
@@ -13,7 +14,6 @@ import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/src/model/historydata.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:sdb_trainer/src/utils/alerts.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
 
 class WeightCard extends StatefulWidget {
   const WeightCard({Key? key}) : super(key: key);
@@ -23,8 +23,6 @@ class WeightCard extends StatefulWidget {
 }
 
 class _WeightCardState extends State<WeightCard> {
-  TooltipBehavior? _tooltipBehavior;
-  ZoomPanBehavior? _zoomPanBehavior;
   var _userProvider;
   var _tapPosition;
   bool _bodyWeightChartIsOpen = true;
@@ -46,16 +44,6 @@ class _WeightCardState extends State<WeightCard> {
           }
         });
     _tapPosition = const Offset(0.0, 0.0);
-    _tooltipBehavior = TooltipBehavior(enable: true);
-    _zoomPanBehavior = ZoomPanBehavior(
-        enablePinching: true,
-        enableDoubleTapZooming: true,
-        enableSelectionZooming: true,
-        selectionRectBorderColor: Colors.red,
-        selectionRectBorderWidth: 2,
-        selectionRectColor: Colors.grey,
-        enablePanning: true,
-        maximumZoomLevel: 0.7);
     super.initState();
   }
 
@@ -65,6 +53,13 @@ class _WeightCardState extends State<WeightCard> {
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     return _calendarCard();
+  }
+
+  @override
+  void dispose() {
+    keyboardSubscription.cancel();
+    _exSearchCtrl.dispose();
+    super.dispose();
   }
 
   Widget _calendarCard(){
@@ -203,17 +198,17 @@ class _WeightCardState extends State<WeightCard> {
                       ),
                       SizedBox(
                         width: 100,
-                        child: CustomSlidingSegmentedControl(
+                        child: newer.Material(type:newer.MaterialType.transparency, textStyle:Theme.of(context).textTheme.bodyMedium, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,
                             height: 24.0,
                             children: {
                               true: Text("on",
-                                  style: TextStyle(
+                                  style: TextStyle(fontFamily:'Noto_Sans_KR', fontSize:12, height:1.2, decoration:TextDecoration.none, fontWeight:FontWeight.normal,
                                       color: _bodyWeightChartIsOpen
                                           ? Theme.of(context).highlightColor
                                           : Theme.of(context)
                                           .primaryColorLight)),
                               false: Text("off",
-                                  style: TextStyle(
+                                  style: TextStyle(fontFamily:'Noto_Sans_KR', fontSize:12, height:1.2, decoration:TextDecoration.none, fontWeight:FontWeight.normal,
                                       color: _bodyWeightChartIsOpen
                                           ? Theme.of(context).primaryColorLight
                                           : Theme.of(context).highlightColor))
@@ -229,7 +224,7 @@ class _WeightCardState extends State<WeightCard> {
                               setState(() {
                                 _bodyWeightChartIsOpen = value;
                               });
-                            }),
+                            })),
                       )
                     ],
                   ),
@@ -243,79 +238,7 @@ class _WeightCardState extends State<WeightCard> {
                               bottomRight: Radius.circular(20),
                               topLeft: Radius.circular(20),
                               bottomLeft: Radius.circular(20))),
-                      child: SfCartesianChart(
-                          plotAreaBorderWidth: 0,
-                          primaryXAxis: DateTimeAxis(
-                            majorGridLines: const MajorGridLines(width: 0),
-                            majorTickLines: const MajorTickLines(size: 0),
-                            axisLine: const AxisLine(width: 0),
-                          ),
-                          primaryYAxis: NumericAxis(
-                              axisLine: const AxisLine(width: 0),
-                              majorTickLines: const MajorTickLines(size: 0),
-                              majorGridLines:
-                              const MajorGridLines(width: 0),
-                              minimum: _userProvider
-                                  .userdata.bodyStats!.length ==
-                                  0
-                                  ? 0
-                                  : _userProvider.userdata.bodyStats!.length >
-                                  1
-                                  ? _userProvider.userdata.bodyStats!
-                                  .reduce((BodyStat curr,
-                                  BodyStat next) =>
-                              curr.weight! < next.weight!
-                                  ? curr
-                                  : next)
-                                  .weight
-                                  : _userProvider
-                                  .userdata.bodyStats![0].weight),
-                          tooltipBehavior: _tooltipBehavior,
-                          zoomPanBehavior: _zoomPanBehavior,
-                          legend: Legend(
-                              isVisible: true,
-                              position: LegendPosition.bottom,
-                              textStyle: TextStyle(
-                                  color: Theme.of(context).primaryColorLight)),
-                          series: [
-                            LineSeries<BodyStat, DateTime>(
-                              isVisibleInLegend: true,
-                              color: Theme.of(context).primaryColorLight,
-                              name: "목표",
-                              dataSource: _userProvider.userdata.bodyStats!,
-                              xValueMapper: (BodyStat sales, _) =>
-                                  DateTime.parse(sales.date!),
-                              yValueMapper: (BodyStat sales, _) =>
-                              sales.weight_goal!,
-                            ),
-                            // Renders line chart
-                            LineSeries<BodyStat, DateTime>(
-                              isVisibleInLegend: true,
-                              onCreateShader: (ShaderDetails details) {
-                                return ui.Gradient.linear(
-                                    details.rect.topRight,
-                                    details.rect.bottomLeft,
-                                    color,
-                                    stops);
-                              },
-                              markerSettings: MarkerSettings(
-                                  isVisible: true,
-                                  height: 6,
-                                  width: 6,
-                                  borderWidth: 3,
-                                  color: Theme.of(context).primaryColor,
-                                  borderColor:
-                                  Theme.of(context).primaryColor),
-                              name: "몸무게",
-                              color: Theme.of(context).primaryColor,
-                              width: 5,
-                              dataSource: _userProvider.userdata.bodyStats!,
-                              xValueMapper: (BodyStat sales, _) =>
-                                  DateTime.parse(sales.date!),
-                              yValueMapper: (BodyStat sales, _) =>
-                              sales.weight!,
-                            ),
-                          ]))
+                      child: HistoryChart(exercise:false, rows:<Sample>[for(final BodyStat r in _userProvider.userdata.bodyStats!) (date:DateTime.parse(r.date!),actual:r.weight!,goal:r.weight_goal)], gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops)))
                       : Container(),
                 ],
               )),
@@ -472,7 +395,7 @@ class _WeightCardState extends State<WeightCard> {
                 SizedBox(
                   width: deviceWidth / 3 - 20,
                   child: Text(
-                      bodyStat.weight_goal.toStringAsFixed(1) +
+                      (bodyStat.weight_goal?.toStringAsFixed(1) ?? '—') +
                           "${userdata.weight_unit}",
                       textScaleFactor: 1.3,
                       style:
@@ -560,7 +483,9 @@ class _WeightCardState extends State<WeightCard> {
           (userWeight - _userProvider.userdata.bodyStats.last.weight)
               .toStringAsFixed(1) +
           "kg 증가했어요";
-      if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
+        weightSuccess = "";
+      } else if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 분발이 필요해요";
       } else if (_userProvider.userdata.bodyStats.last.weight <
@@ -576,7 +501,9 @@ class _WeightCardState extends State<WeightCard> {
           (userWeight - _userProvider.userdata.bodyStats.last.weight)
               .toStringAsFixed(1) +
           "kg 감소했어요";
-      if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
+        weightSuccess = "";
+      } else if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 성공중 이에요";
       } else if (_userProvider.userdata.bodyStats.last.weight <
@@ -588,7 +515,9 @@ class _WeightCardState extends State<WeightCard> {
       }
     } else {
       weightChange = "몸무게가 유지 되었어요";
-      if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
+        weightSuccess = "";
+      } else if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 분발이 필요해요";
       } else if (_userProvider.userdata.bodyStats.last.weight <

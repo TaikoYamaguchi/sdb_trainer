@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:provider/provider.dart';
@@ -112,37 +111,6 @@ class _UserProfileState extends State<UserProfile> {
         });
   }
 
-  void _displayUserLogoutAfterDeleteAlert() {
-    showDialog(
-        context: context,
-        builder: (context) {
-          return WillPopScope(
-              onWillPop: () => Future.value(false),
-              child: AlertDialog(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                ),
-                backgroundColor: Theme.of(context).cardColor,
-                title: Text('탈퇴가 완료되었어요',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                        fontSize: 24.0,
-                        color: Theme.of(context).primaryColorLight)),
-                content: const Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text('더 나은 모습으로 발전할게요',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 14.0, color: Colors.grey)),
-                  ],
-                ),
-                actions: <Widget>[
-                  _LogOutAfterDeleteButton(),
-                ],
-              ));
-        });
-  }
-
   Widget _DeleteConfirmButton() {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -157,41 +125,17 @@ class _UserProfileState extends State<UserProfile> {
               disabledForegroundColor: const Color.fromRGBO(246, 58, 64, 20),
               padding: const EdgeInsets.all(12.0),
             ),
-            onPressed: () {
-              const storage = FlutterSecureStorage();
-
-              UserDelete().deleteUser().then((data) {
-                if (data!.email != "") {
-                  Navigator.of(context, rootNavigator: true).pop();
-                  _displayUserLogoutAfterDeleteAlert();
-                }
-              });
-              storage.deleteAll();
+            onPressed: () async {
+              try {
+                final deleted = await UserDelete().deleteUser();
+                if (!mounted || deleted == null || deleted.email.isEmpty) return;
+                Navigator.of(context, rootNavigator: true).pop();
+                await userLogOut(context);
+              } catch (_) {
+                if (mounted) showToast('탈퇴를 완료할 수 없습니다.');
+              }
             },
             child: Text("탈퇴",
-                textScaleFactor: 1.7,
-                style: TextStyle(color: Theme.of(context).primaryColorLight))));
-  }
-
-  Widget _LogOutAfterDeleteButton() {
-    return SizedBox(
-        width: MediaQuery.of(context).size.width,
-        child: TextButton(
-            style: TextButton.styleFrom(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8.0),
-              ),
-              textStyle: TextStyle(
-                color: Theme.of(context).primaryColorLight,
-              ),
-              disabledForegroundColor: const Color.fromRGBO(246, 58, 64, 20),
-              padding: const EdgeInsets.all(12.0),
-            ),
-            onPressed: () {
-              userLogOut(context);
-              Navigator.of(context, rootNavigator: true).pop();
-            },
-            child: Text("로그아웃",
                 textScaleFactor: 1.7,
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }

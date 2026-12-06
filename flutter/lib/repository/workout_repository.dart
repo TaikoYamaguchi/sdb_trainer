@@ -3,7 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:flutter/services.dart';
 import 'package:sdb_trainer/localhost.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class RoutineRepository {
   static Future<String> _loadRoutinedataFromLocation() async {
@@ -11,7 +11,7 @@ class RoutineRepository {
   }
 
   static Future<String> _loadRoutinedataFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/workout/" + user_email!);

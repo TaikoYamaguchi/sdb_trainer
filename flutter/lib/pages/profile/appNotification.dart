@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:sdb_trainer/src/widgets/notification_images.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:html/parser.dart';
@@ -371,18 +371,7 @@ class _AppNotificationState extends State<AppNotification> {
                                                 .getElementsByTagName("img")
                                                 .length !=
                                             0
-                                        ? Image(
-                                            image: CachedNetworkImageProvider(
-                                              notificationdata.images![
-                                                  int.parse(body
-                                                      .getElementsByTagName(
-                                                          "p")[index]
-                                                      .getElementsByTagName(
-                                                          "img")[0]
-                                                      .attributes["src"]!)],
-                                            ),
-                                            fit: BoxFit.cover,
-                                          )
+                                        ? NotificationImages(body.getElementsByTagName('p')[index], notificationdata.images)
                                         : body
                                                     .getElementsByTagName(
                                                         "p")[index]

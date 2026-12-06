@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:ui';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:sdb_trainer/src/widgets/notification_images.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:html/parser.dart';
 import 'package:sdb_trainer/pages/mystat/my_stat.dart';
@@ -97,7 +97,7 @@ class _AppState extends State<App> {
   checkNoti() async {
     bool isChecked = false;
     List notiBanlist;
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
       notiBanlist = [];
@@ -210,20 +210,7 @@ class _AppState extends State<App> {
                                                           .isNotEmpty
                                                       ? Column(
                                                           children: [
-                                                            Image(
-                                                              image:
-                                                                  CachedNetworkImageProvider(
-                                                                notificationdata
-                                                                        .images![
-                                                                    int.parse(body
-                                                                        .getElementsByTagName("p")[
-                                                                            index]
-                                                                        .getElementsByTagName(
-                                                                            "img")[0]
-                                                                        .attributes["src"]!)],
-                                                              ),
-                                                              fit: BoxFit.cover,
-                                                            ),
+                                                            NotificationImages(body.getElementsByTagName('p')[index], notificationdata.images),
                                                             const SizedBox(
                                                                 height: 5)
                                                           ],
@@ -346,7 +333,7 @@ class _AppState extends State<App> {
   }
 
   addnotistorage(nid) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
       List<int> listViewerBuilderString = [nid];
@@ -361,7 +348,7 @@ class _AppState extends State<App> {
   }
 
   removenotistorage(nid) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
     } else {

@@ -1,9 +1,10 @@
 import 'dart:async' show Future;
 import 'dart:convert';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import '../src/model/userdata.dart';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 import 'dart:io';
 import 'package:dio/dio.dart';
@@ -13,38 +14,30 @@ class UserService {
 
   UserService({required this.token});
 
-  Future<String> _loadUserdataFromServer() async {
-    final storage = FlutterSecureStorage();
-
-    String? user_email = await storage.read(key: "sdb_email");
-
-    final url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/user/" + user_email!);
-    final response = await http.patch(
-      url,
-      headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
-      },
-    );
-
-    if (response.statusCode == 200) {
-      // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
-      return utf8.decode(response.bodyBytes);
-    } else if (response.statusCode == 401) {
-      throw Exception('인증 실패');
-    } else {
-      // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('데이터를 불러오는데 실패 했습니다');
-    }
-    //API통신
-    //await Future.delayed(Duration(milliseconds: 1000));
+  static Future<User?> verifySession(String email, String token,
+      {http.Client? client, String? baseUrl}) async {
+    final uri = Uri.parse(baseUrl ?? LocalHost.getLocalHost()).replace(pathSegments: ['api', 'user', email]);
+    final headers = {HttpHeaders.authorizationHeader: 'Bearer $token'};
+    final response = client == null ? await http.patch(uri, headers: headers)
+        : await client.patch(uri, headers: headers);
+    if (response.statusCode == 401) return null;
+    if (response.statusCode != 200) throw StateError('Session verification unavailable');
+    // The authenticated route returns the requested profile. Also bind the subject of
+    // the exact bearer accepted by that route before authorizing its compatibility pair.
+    final parts = token.split('.');
+    if (parts.length != 3) return null;
+    final claims = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))));
+    if (claims is! Map || claims['sub'] != email) return null;
+    final user = User.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
+    return user.email == email && user.is_active ? user : null;
   }
 
   Future<User> loadUserdata() async {
-    String jsonString = await _loadUserdataFromServer();
-    final jsonResponse = json.decode(jsonString);
-    User user = User.fromJson(jsonResponse);
-    return (user);
+    final email = await appStorage.read(key: 'sdb_email');
+    if (email == null) throw StateError('Login required');
+    final user = await verifySession(email, token);
+    if (user == null) throw StateError('Invalid session');
+    return user;
   }
 }
 
@@ -54,11 +47,7 @@ class UserLogin {
 
   UserLogin({required this.userEmail, required this.password});
 
-  Future<String> _userLoginFromServer() async {
-    var formData = Map<String, dynamic>();
-    formData["username"] = userEmail;
-    formData["passowrd"] = password;
-
+  Future<String> _userLoginFromServer(SessionAttempt attempt) async {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/token");
     var response = await http
         .post(url, body: {'username': userEmail, 'password': password});
@@ -67,10 +56,9 @@ class UserLogin {
       String jsonString = utf8.decode(response.bodyBytes);
       final jsonResponse = json.decode(jsonString);
 
-      const storage = FlutterSecureStorage();
-      await storage.write(key: "sdb_email", value: userEmail);
-      await storage.write(
-          key: "sdb_token", value: jsonResponse["access_token"]);
+      final token = jsonResponse['access_token'];
+      if (token is! String || token.isEmpty) throw const FormatException('Missing login token');
+      await AccountSessions.platform.activate(attempt, userEmail, token);
 
       return utf8.decode(response.bodyBytes);
     } else {
@@ -81,8 +69,8 @@ class UserLogin {
     //await Future.delayed(Duration(milliseconds: 1000));
   }
 
-  Future<Map<String, dynamic>> loginUser() async {
-    String jsonString = await _userLoginFromServer();
+  Future<Map<String, dynamic>> loginUser([SessionAttempt? attempt]) async {
+    String jsonString = await _userLoginFromServer(attempt ?? await AccountSessions.platform.begin());
     final jsonResponse = json.decode(jsonString);
     return (jsonResponse);
   }
@@ -91,7 +79,7 @@ class UserLogin {
 class UserLoginKakao {
   final String userEmail;
   UserLoginKakao({required this.userEmail});
-  Future<String> _userLoginFromServer() async {
+  Future<String> _userLoginFromServer(SessionAttempt attempt) async {
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/tokenkakao/" + userEmail);
     var response =
@@ -101,25 +89,29 @@ class UserLoginKakao {
       String jsonString = utf8.decode(response.bodyBytes);
       final jsonResponse = json.decode(jsonString);
 
-      const storage = FlutterSecureStorage();
-      await storage.write(key: "sdb_email", value: userEmail);
-      await storage.write(
-          key: "sdb_token", value: jsonResponse["access_token"]);
+      final token = jsonResponse['access_token'];
+      if (token is! String || token.isEmpty) throw const FormatException('Missing login token');
+      await AccountSessions.platform.activate(attempt, userEmail, token);
 
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (response.statusCode == 401) throw const SocialAccountMissing();
+      throw StateError('Social login unavailable');
     }
     //API통신
     //await Future.delayed(Duration(milliseconds: 1000));
   }
 
-  Future<Map<String, dynamic>> loginKakaoUser() async {
-    String jsonString = await _userLoginFromServer();
+  Future<Map<String, dynamic>> loginKakaoUser([SessionAttempt? attempt]) async {
+    String jsonString = await _userLoginFromServer(attempt ?? await AccountSessions.platform.begin());
     final jsonResponse = json.decode(jsonString);
     return (jsonResponse);
   }
+}
+
+class SocialAccountMissing implements Exception {
+  const SocialAccountMissing();
 }
 
 class UserSignUp {
@@ -172,14 +164,6 @@ class UserSignUp {
         body: json.encode(formData));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
-      String jsonString = utf8.decode(response.bodyBytes);
-      final jsonResponse = json.decode(jsonString);
-
-      const storage = FlutterSecureStorage();
-      await storage.write(key: "sdb_email", value: userEmail);
-      await storage.write(
-          key: "sdb_token", value: jsonResponse["access_token"]);
-
       return utf8.decode(response.bodyBytes);
     } else if (response.statusCode == 404) {
       showToast("중복된 닉네임 입니다.");
@@ -199,14 +183,6 @@ class UserSignUp {
     String jsonString = await _userSignUpFromServer();
     final jsonResponse = json.decode(jsonString);
     return (jsonResponse);
-  }
-}
-
-class UserLogOut {
-  static logOut() async {
-    const storage = FlutterSecureStorage();
-    await storage.delete(key: "sdb_email");
-    await storage.delete(key: "sdb_token");
   }
 }
 
@@ -424,7 +400,7 @@ class UserLike {
 
 class UserLikeFriends {
   Future<String> _userLikeFriendsFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/friends/${user_email}");
@@ -485,7 +461,7 @@ class UserImageEdit {
   final dynamic file;
   UserImageEdit({required this.file});
   Future<Map<String, dynamic>> _patchUserImageFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var formData =
         FormData.fromMap({'file': await MultipartFile.fromFile(file)});
@@ -524,7 +500,7 @@ class UserFCMTokenEdit {
   Future<String> _patchUserFCMTokenFromServer() async {
     var formData = Map<String, dynamic>();
     formData["fcm_token"] = fcmToken;
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/v1/user/fcm_token");
     var response = await http.patch(
@@ -560,7 +536,7 @@ class UserFCMTokenEdit {
 
 class UserDelete {
   Future<String> _deleteUserFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/userDelete");
     var response = await http.delete(
@@ -667,7 +643,7 @@ class UserBodyStatEdit {
   Future<String> _patchUserBodyStatFromServer() async {
     var formData = Map<String, dynamic>();
     formData["body_stats"] = bodyStat;
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/v1/user/bodystat");
     var response = await http.patch(

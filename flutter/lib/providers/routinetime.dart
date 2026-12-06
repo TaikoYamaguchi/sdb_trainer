@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/notification.dart';
 
 class RoutineTimeProvider extends ChangeNotifier {
@@ -109,7 +109,7 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   Future<void> routinecheck(rindex) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     _starttime = await getstarttime();
     if (_isstarted == false) {
       await storage.write(key: "sdb_isStart", value: "true");
@@ -159,7 +159,7 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   void routineInitialCheck() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     try {
       String? _isInitialStart = await storage.read(key: "sdb_isStart");
       String? _isInitialTime = await storage.read(key: "sdb_startTime");

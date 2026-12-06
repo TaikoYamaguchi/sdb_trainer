@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:sdb_trainer/localhost.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/model/interviewdata.dart';
 
 class InterviewService {
   static Future<String> _loadInterviewDataFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/interview/" + user_email!);
@@ -198,7 +198,7 @@ class InterviewDelete {
     required this.interview_id,
   });
   Future<String> _interviewDeletefromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(

@@ -1,0 +1,68 @@
+import 'dart:typed_data';
+
+import 'package:html/parser.dart';
+import 'package:sdb_trainer/src/model/notification.dart';
+
+// Upload order follows the final DOM after edits, undo, drag or removal.
+class NotificationImage {
+  const NotificationImage(this.name, this.mimeType, this.bytes);
+  final String name;
+  final String mimeType;
+  final Uint8List bytes;
+}
+
+class NotificationDraft {
+  NotificationDraft._(this.notification, this.files);
+  final Notification notification;
+  final List<NotificationImage> files;
+
+  factory NotificationDraft.fromHtml(String title, String html) {
+    final document = parse(html);
+    final files = <NotificationImage>[];
+    for (final image in document.getElementsByTagName('img')) {
+      final src = image.attributes['src'] ?? '';
+      if (!src.startsWith('data:')) continue;
+      final data = UriData.parse(src);
+      if (!data.isBase64 ||
+          !const {'image/jpeg', 'image/png', 'image/gif', 'image/webp'}.contains(data.mimeType)) {
+        throw const FormatException('Unsupported inline image');
+      }
+      final number = files.length;
+      final bytes = data.contentAsBytes();
+      if (bytes.isEmpty) throw const FormatException('Empty inline image');
+      final extension = data.mimeType.split('/').last;
+      files.add(NotificationImage('image-$number.$extension', data.mimeType, bytes));
+      image.attributes['src'] = number.toString();
+    }
+    return NotificationDraft._(
+      Notification(title: title, content: Content(html: document.outerHtml), images: [], ispopup: true),
+      List.unmodifiable(files),
+    );
+  }
+}
+
+class NotificationSubmission {
+  NotificationSubmission({required this.create, required this.upload});
+  final Future<int> Function(Notification) create;
+  final Future<void> Function(int, List<NotificationImage>) upload;
+  int? createdId;
+  NotificationDraft? _draft;
+  Future<void>? _operation;
+  bool complete = false;
+
+  Future<void> submit(NotificationDraft draft) {
+    if (complete) return Future.value();
+    return _operation ??= _send(_draft ?? draft).whenComplete(() { _operation = null; });
+  }
+
+  Future<void> _send(NotificationDraft draft) async {
+    if (createdId == null) {
+      final id = await create(draft.notification);
+      if (id <= 0) throw const FormatException('Notification ID is missing');
+      createdId = id;
+      _draft = draft;
+    }
+    if (draft.files.isNotEmpty) await upload(createdId!, draft.files);
+    complete = true;
+  }
+}
