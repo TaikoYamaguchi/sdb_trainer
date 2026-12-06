@@ -135,10 +135,22 @@ for arch in runner_archs:
             "Frameworks/" + entry[1].removeprefix("@rpath/") in mach,
             f"{target} Objective-C asset mapping has no packaged binary: {entry}")
     linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1], sdk_root)
-require(plist(ios / "Flutter/AppFrameworkInfo.plist")["MinimumOSVersion"] == "15.0", "Framework configuration drift")
+require("MinimumOSVersion" not in plist(ios / "Flutter/AppFrameworkInfo.plist"), "Stale source framework floor")
+framework_minimum = plist(app / "Frameworks/App.framework/Info.plist").get("MinimumOSVersion")
+require(framework_minimum == "15.0", f"Packaged App.framework minimum is {framework_minimum}")
 inputs = json.loads((root / "projection-hashes.json").read_text())
 drift = [name for name, sha in inputs.items() if not Path(name).is_file() or digest(Path(name)) != sha]
-report = {"revision": os.environ["GITHUB_SHA"], "sdk": sdk, "configuration": configuration,
+# The frozen SDK inserts analysis exclusions for the build and iOS scaffolds during pub get.
+# Record this exact non-native migration without changing the product analyzer policy.
+analysis_path = "flutter/analysis_options.yaml"
+analysis_hash = digest(root / analysis_path)
+analysis_migration = None
+if (analysis_path in drift and inputs[analysis_path] == "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+        and analysis_hash == "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb"):
+    drift.remove(analysis_path)
+    analysis_migration = {"source_sha256": inputs[analysis_path], "generated_sha256": analysis_hash,
+                          "added_exclusions": ["build/**", "ios/**"]}
+report = {"framework_minimum": framework_minimum, "lab_analyzer_migration": analysis_migration, "revision": os.environ["GITHUB_SHA"], "sdk": sdk, "configuration": configuration,
           "bundle": expected, "floor": "15.0", "settings": build_settings, "binaries": mach,
           "registrant_classes": classes, "linkage": linkage, "pub_lock_sha256": digest(root / "flutter/pubspec.lock"),
           "pods_lock_sha256": digest(ios / "Podfile.lock"), "entitlements_sha256": entitlement,
