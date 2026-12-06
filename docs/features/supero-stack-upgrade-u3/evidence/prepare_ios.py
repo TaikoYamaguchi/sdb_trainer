@@ -53,7 +53,11 @@ class DefaultFirebaseOptions {{
 """)
 service = {"PROJECT_ID": project, "API_KEY": key, "GOOGLE_APP_ID": app_id, "GCM_SENDER_ID": sender,
            "BUNDLE_ID": bundle, "CLIENT_ID": client, "REVERSED_CLIENT_ID": reversed_client, "PLIST_VERSION": "1"}
-(runner / "GoogleService-Info.plist").write_bytes(plistlib.dumps(service))
+pbx = (app / "ios/Runner.xcodeproj/project.pbxproj").read_text()
+if pbx.count('path = "GoogleService-Info.plist"; sourceTree = SOURCE_ROOT;') != 1:
+    raise SystemExit("Unexpected Firebase resource location")
+service_file = app / "ios/GoogleService-Info.plist"
+service_file.write_bytes(plistlib.dumps(service))
 info_file = runner / "Info.plist"
 info = plistlib.loads(info_file.read_bytes())
 expected_kakao = "kakao" + info["KAKAO_APP_KEY"]
@@ -75,12 +79,23 @@ source, count = re.subn(r"""(KakaoSdk\.init\(nativeAppKey:\s*)["'][^"']+["']""",
 if count != 1:
     raise SystemExit("Unexpected Kakao initialization")
 main.write_text(source)
+ad_replacements = {}
 for path in (app / "lib").rglob("*.dart"):
     source = path.read_text()
-    rewritten = re.sub(r"ca-app-pub-\d{16}/\d+", "ca-app-pub-3940256099942544/2934735716", source)
-    if source != rewritten:
+    rewritten, count = re.subn(r"ca-app-pub-\d{16}/\d+", "ca-app-pub-3940256099942544/2934735716", source)
+    if count:
+        ad_replacements[str(path)] = count
         path.write_text(rewritten)
+if ad_replacements != {"flutter/lib/pages/exercise/exercise.dart": 4, "flutter/lib/pages/app.dart": 2,
+                       "flutter/lib/pages/feed/feed.dart": 4, "flutter/lib/src/utils/feedCard.dart": 4}:
+    raise SystemExit("Unexpected ad configuration locations or counts")
+generated = [str(service_file), "flutter/lib/localhost.dart", "flutter/lib/firebase_options.dart"]
+substitutions = {**ad_replacements, str(main): 1, str(info_file): 4}
+manifest = {"revision": revision, "generated": generated, "substitution_counts": substitutions,
+            "fixture_sha256": {p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
+                               for p in sorted([*generated, *substitutions])}}
+Path("synthetic-inputs.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 # Only hashes are needed to detect product input rewrites by Flutter or CocoaPods.
-baseline = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in selected}
+baseline = {p: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in [*selected, *generated]}
 Path("projection-hashes.json").write_text(json.dumps(baseline, sort_keys=True))
 print(f"Projected {len(selected)} tracked paths at {revision} with synthetic configuration")

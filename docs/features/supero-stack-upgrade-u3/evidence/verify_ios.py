@@ -42,7 +42,7 @@ product = plist(app / "Info.plist")
 fixture = plist(ios / "Runner/Info.plist")
 service = plist(app / "GoogleService-Info.plist")
 expected = "com.tklck.sdbTrainer"
-require(service == plist(ios / "Runner/GoogleService-Info.plist"), "Firebase resource differs")
+require(service == plist(ios / "GoogleService-Info.plist"), "Firebase resource differs")
 require(service["BUNDLE_ID"] == product["CFBundleIdentifier"] == expected, "Bundle identity differs")
 require(product["MinimumOSVersion"] == "15.0" and set(product["UIDeviceFamily"]) == {1, 2},
         "Unexpected product floor or device families")
@@ -104,11 +104,14 @@ expected_classes = {"FPPDeviceInfoPlusPlugin", "FirebaseAnalyticsPlugin", "Flutt
                     "SignInWithApplePlugin", "FlutterLocalNotificationsPlugin", "PermissionHandlerPlugin",
                     "FlutterSecureStorageDarwinPlugin", "ImagePickerPlugin", "FilePickerPlugin"}
 require(expected_classes == set(classes) and len(classes) == len(set(classes)), "Generated plugin registration differs")
-missing = set(classes)
+runner_archs = set(run("xcrun", "lipo", "-archs", str(binaries[0])).split())
+require(bool(runner_archs), "Missing Runner architecture")
+missing = {arch: set(classes) for arch in runner_archs}
 for binary in binaries:
     name = str(binary.relative_to(app))
     slices = run("xcrun", "lipo", "-archs", str(binary)).split()
-    require(bool(slices) and (sdk != "iphoneos" or "arm64" in slices), f"Unexpected architecture: {name}")
+    require(runner_archs <= set(slices) and (sdk != "iphoneos" or "arm64" in slices),
+            f"Incompatible architectures for {name}: {slices}, Runner: {runner_archs}")
     builds = run("xcrun", "vtool", "-show-build", str(binary))
     platforms = re.findall(r'^\s*platform\s+(\S+)', builds, re.M)
     floors = re.findall(r'^\s*minos\s+([\d.]+)', builds, re.M)
@@ -116,12 +119,43 @@ for binary in binaries:
             f"{name}: platform {platforms}, minOS {floors}, slices {slices}")
     require(all(tuple(int(n) for n in (v.split(".") + ["0", "0"])[:3]) <= (15, 0, 0) for v in floors),
             f"{name} needs a higher iOS minimum: {floors}")
-    data = binary.read_bytes()
-    missing = {symbol for symbol in missing if symbol.encode() not in data}
-    mach[name] = {"archs": slices, "platform": platforms, "minos": floors, "sha256": hashlib.sha256(data).hexdigest()}
-require(not missing, f"Registered plugin classes missing from product binaries: {sorted(missing)}")
-require(any("objective_c" in name for name in mach), "Objective-C native asset was not embedded")
-require(any(name.endswith("Flutter.framework/Flutter") for name in mach), "Flutter engine missing")
+    dependencies = set()
+    for arch in runner_archs:
+        libraries = run("xcrun", "otool", "-arch", arch, "-L", str(binary))
+        for library in re.findall(r'^\s+(.+?) \(compatibility version', libraries, re.M):
+            dependencies.add(library)
+            if library.startswith(("/System/Library/", "/usr/lib/")) or re.fullmatch(r"@rpath/libswift\w+\.dylib", library):
+                continue
+            if library.startswith("@rpath/"):
+                target = app / "Frameworks" / library.removeprefix("@rpath/")
+                if not target.exists():
+                    target = app / library.removeprefix("@rpath/")
+            elif library.startswith("@loader_path/"):
+                target = binary.parent / library.removeprefix("@loader_path/")
+            elif library.startswith("@executable_path/"):
+                target = app / library.removeprefix("@executable_path/")
+            else:
+                raise SystemExit(f"Unexpected dylib dependency for {name}: {library}")
+            require(target.is_file() and target.resolve().is_relative_to(app.resolve()), f"{name} missing {library}")
+        if missing[arch]:
+            # Defined class symbols distinguish an implementation from the name literal in the registrant.
+            symbols = run("xcrun", "nm", "-arch", arch, "-jU", str(binary)).splitlines()
+            defined = [line for line in symbols if line.startswith("_OBJC_CLASS_$_")]
+            missing[arch] = {cls for cls in missing[arch] if not any(sym.endswith(cls) for sym in defined)}
+    mach[name] = {"archs": slices, "platform": platforms, "minos": floors, "sha256": digest(binary),
+                  "dependencies": sorted(dependencies)}
+require(all(not names for names in missing.values()), f"Undefined registered plugin classes: {missing}")
+require({"Frameworks/App.framework/App", "Frameworks/Flutter.framework/Flutter"} <= set(mach),
+        "App or Flutter engine framework missing")
+asset_manifest = app / "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json"
+asset_targets = json.loads(asset_manifest.read_bytes())["native-assets"]
+require(bool(asset_targets), "Empty native asset manifest")
+for arch in runner_archs:
+    target = "ios_" + ("x64" if arch == "x86_64" else arch)
+    entry = asset_targets[target]["package:objective_c/objective_c.dylib"]
+    require(entry[0] == "absolute" and entry[1].startswith("@rpath/") and
+            "Frameworks/" + entry[1].removeprefix("@rpath/") in mach,
+            f"{target} Objective-C asset mapping has no packaged binary: {entry}")
 require(plist(ios / "Flutter/AppFrameworkInfo.plist")["MinimumOSVersion"] == "15.0", "Framework configuration drift")
 inputs = json.loads((root / "projection-hashes.json").read_text())
 drift = [name for name, sha in inputs.items() if not Path(name).is_file() or digest(Path(name)) != sha]
