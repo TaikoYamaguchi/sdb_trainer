@@ -31,7 +31,8 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 
 class LoginPage extends StatefulWidget {
   final bool isUpdateNeeded;
-  const LoginPage({Key? key, required this.isUpdateNeeded}) : super(key: key);
+  final GoogleAccountPrompt? googlePrompt;
+  const LoginPage({Key? key, required this.isUpdateNeeded, this.googlePrompt}) : super(key: key);
 
   @override
   LoginPageState createState() => LoginPageState();
@@ -333,7 +334,7 @@ class LoginPageState extends State<LoginPage> {
       (error is KakaoAuthException && error.error == AuthErrorCause.accessDenied);
 
   Future<void> _loginGooglePressed() => _runLogin((attempt) async {
-    final account = await GoogleAccountPrompt.platform.select();
+    final account = await (widget.googlePrompt ?? GoogleAccountPrompt.platform).select();
     if (account != null) await _social(attempt, account.email, name: account.name, photo: account.photo);
   }, provider: LoginProvider.google);
 

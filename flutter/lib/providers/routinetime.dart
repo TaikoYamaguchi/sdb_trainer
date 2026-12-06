@@ -115,10 +115,14 @@ class RoutineTimeProvider extends ChangeNotifier {
   Future<void> routinecheck(rindex) => _change ??= _changeRoutine(rindex)
       .whenComplete(() { _change = null; });
 
-  Future<void> _changeRoutine(rindex) async {
+  Future<void> _changeRoutine(int rindex) async {
     await _restore;
     const storage = appStorage;
     if (!_isstarted) {
+      if (await storage.read(key: 'sdb_timer_cancel_pending') == 'true') {
+        await cancelNotificationWithChronometer();
+        await storage.delete(key: 'sdb_timer_cancel_pending');
+      }
       _starttime = DateTime.now();
       await storage.write(key: "sdb_startTime", value: _starttime.toString());
       await storage.write(key: "sdb_initialEx", value: "");
@@ -152,6 +156,8 @@ class RoutineTimeProvider extends ChangeNotifier {
       await showNotificationWithChronometer(_starttime);
       notifyListeners();
     } else {
+      // The stop intent survives a crash between local state and native tray cleanup.
+      await storage.write(key: 'sdb_timer_cancel_pending', value: 'true');
       await storage.write(key: "sdb_isStart", value: "false");
       await storage.write(key: "sdb_startTime", value: "");
       await storage.write(key: "sdb_initialEx", value: "");
@@ -164,8 +170,12 @@ class RoutineTimeProvider extends ChangeNotifier {
       _nowonrindex = -1;
       _buttoncolor = const Color(0xff7a28cb);
       _isstarted = false;
-      await cancelNotificationWithChronometer();
-      notifyListeners();
+      try {
+        await cancelNotificationWithChronometer();
+        await storage.delete(key: 'sdb_timer_cancel_pending');
+      } finally {
+        notifyListeners();
+      }
     }
   }
 
@@ -178,6 +188,13 @@ class RoutineTimeProvider extends ChangeNotifier {
   Future<void> _restoreRoutine() async {
     if (timer1?.isActive == true) return;
     const storage = appStorage;
+    final pendingStop = await storage.read(key: 'sdb_timer_cancel_pending') == 'true';
+    if (pendingStop) {
+      await storage.write(key: 'sdb_isStart', value: 'false');
+      await cancelNotificationWithChronometer();
+      await storage.delete(key: 'sdb_timer_cancel_pending');
+      return;
+    }
     String? _isInitialStart = await storage.read(key: "sdb_isStart");
     String? _isInitialTime = await storage.read(key: "sdb_startTime");
     String? _initialRindex = await storage.read(key: "sdb_initialRindex");
