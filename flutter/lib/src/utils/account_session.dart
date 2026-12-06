@@ -128,6 +128,13 @@ class AccountSessions {
   AccountSessions(this._operation);
   static final platform = AccountSessions(_platform);
   final AccountOperation _operation;
+  Future<void> Function(SessionSnapshot)? beforeRevoke;
+
+  Future<bool> get isNewInstallation => _serialized(() async {
+    final snapshot = await _read();
+    return snapshot.state == 'empty' && snapshot.generation == 0;
+  });
+
   final _refusals = StreamController<String>.broadcast();
   Stream<String> get refusedBearers => _refusals.stream;
 
@@ -301,6 +308,9 @@ class AccountSessions {
             _revocationPending = false;
             _expectedRevoke = null;
             throw StateError('Session changed before sign-out');
+          }
+          if (before.generation == generation && before.state == 'active') {
+            await beforeRevoke?.call(before);
           }
           final after = before.generation == generation
               ? await _operation('revokeSession', {'generation': generation})

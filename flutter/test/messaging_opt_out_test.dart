@@ -11,16 +11,31 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
+import 'package:sdb_trainer/src/utils/push_registration.dart';
 
 import 'fixtures/synthetic_profile.dart';
 
-class _Granted extends Fake implements NotificationSettings {}
+class _Granted extends Fake implements NotificationSettings {
+  @override
+  AuthorizationStatus get authorizationStatus => AuthorizationStatus.authorized;
+}
 
 class HeldMessaging extends FirebaseMessagingPlatform {
   final ids = StreamController<String>.broadcast(sync: true);
   final started = Completer<void>();
   final settings = <bool>[];
   int permissions = 0;
+  int unregisterCalls = 0;
+  final releases = StreamController<String>.broadcast(sync: true);
+  @override
+  Stream<String> get onUnregistered => releases.stream;
+  @override
+  Future<void> setAutoInitEnabled(bool enabled) async {}
+  @override
+  Future<void> unregister() async {
+    unregisterCalls++;
+    releases.add('lab-installation');
+  }
   @override
   FirebaseMessagingPlatform delegateFor({required FirebaseApp app}) => this;
   @override
@@ -70,7 +85,7 @@ void main() {
     FirebaseMessagingPlatform.instance = messaging;
     SharedPreferences.setMockInitialValues({'commentNotification': true});
     final prefs = await SharedPreferences.getInstance();
-    final store = <String, String>{};
+    final store = <String, String>{PushRegistration.key: '{"state":"released"}'};
     final notices = <String>[];
     final patches = <String>[];
     final active = <String, Object?>{
@@ -113,7 +128,8 @@ void main() {
         await prefs.setBool('commentNotification', false);
         await fcmSetting();
         expect(patches, ['']);
-        expect(store, isEmpty);
+        expect(store['sdb_fcm_token'], isNull);
+        expect(jsonDecode(store[PushRegistration.key]!)['state'], 'released');
         await presentForegroundMessage(
           const RemoteMessage(
             notification: RemoteNotification(
@@ -124,11 +140,14 @@ void main() {
         );
         messaging.ids.add('lab-obsolete-fid');
         await first;
-        expect(messaging.settings, [true, false]);
+        expect(messaging.settings, [false]);
+        expect(messaging.unregisterCalls, 1);
+        expect(messaging.ids.hasListener, isFalse);
         expect(messaging.permissions, 1);
         expect(prefs.getBool('commentNotification'), isFalse);
         expect(patches, ['']);
-        expect(store, isEmpty);
+        expect(store['sdb_fcm_token'], isNull);
+        expect(jsonDecode(store[PushRegistration.key]!)['state'], 'released');
         expect(notices, isNot(contains('show')));
       },
       () => MockClient((request) async {

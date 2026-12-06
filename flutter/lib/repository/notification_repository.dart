@@ -58,7 +58,13 @@ class NotificationPost {
     } on Exception {
       throw const UnconfirmedNoticeWrite();
     }
-    if (response.statusCode == 200) return utf8.decode(response.bodyBytes);
+    if (response.statusCode == 200) {
+      try {
+        return utf8.decode(response.bodyBytes);
+      } on FormatException {
+        throw const UnconfirmedNoticeWrite();
+      }
+    }
     if ({400, 401, 403, 404, 413, 415, 422}.contains(response.statusCode)) {
       throw StateError('Notice rejected');
     }
@@ -174,6 +180,12 @@ class NotificationImageEdit {
     }
   }
 
-  Future<Notification> patchHistoryImage() async =>
-      Notification.fromJson(await _patchHistoryImageFromServer());
+  Future<Notification> patchHistoryImage() async {
+    final reply = await _patchHistoryImageFromServer();
+    try {
+      return Notification.fromJson(reply);
+    } catch (_) {
+      throw const UnconfirmedNoticeWrite();
+    }
+  }
 }

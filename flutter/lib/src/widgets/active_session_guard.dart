@@ -101,15 +101,15 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
     try {
       final owner = await sessions.active();
       if (!_current(epoch) ||
-          (bearer != null && bearer != owner.token) ||
-          _checking == epoch) {
+          (bearer != null && bearer != owner.token)) {
         return;
       }
-      _checking = epoch;
       final expiry = _expires(owner.token!);
       if (expiry != null && !expiry.isAfter(DateTime.now())) {
         setState(() => _locked = true);
       }
+      if (_checking == epoch) return;
+      _checking = epoch;
       try {
         final user = await UserService.verifySession(
           owner.email!,

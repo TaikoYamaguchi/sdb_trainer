@@ -47,6 +47,11 @@ Future<void> initializeAppServices() async {
   }
 
   await initLocalNotificationPlugin();
+  try {
+    await setUpPushLifecycle();
+  } catch (_) {
+    // The account can still open offline. Push requires a confirmed receipt.
+  }
 }
 
 void main() async {
