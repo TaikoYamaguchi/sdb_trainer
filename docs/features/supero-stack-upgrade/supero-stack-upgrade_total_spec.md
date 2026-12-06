@@ -35,7 +35,7 @@
 
 ## 최신 안정 버전 후보와 근거
 
-직접 Dart 의존성 53개 및 Python 의존성 26개를 공식 레지스트리에서 조회했다. 전체 현재 선언/최신 후보/SDK 요구조건/출처는 [dependency-inventory.md](dependency-inventory.md), 원자료는 [registry-snapshot.json](registry-snapshot.json)에 보관한다. 이 숫자는 flutter_lints를 포함하며 Flutter SDK 자체는 제외한다. SDK JSON 조회 실패는 원자료에 남겼다. 레지스트리 후보는 호환 조합이나 보안 승인 결과가 아니다.
+직접 Dart 의존성 53개 및 Python 의존성 26개를 공식 레지스트리에서 조회했다. 별도로 보조 데이터 경로의 unmanaged pandas 직접 사용을 정적으로 확인하고 공식 PyPI 최신 후보를 auxiliary_packages에 기록했다. 79는 앱/서버 manifest 선언 개수이며 보조 pandas는 별도 1개다. 전체 현재 선언/최신 후보/SDK 요구조건/출처는 [dependency-inventory.md](dependency-inventory.md), 원자료는 [registry-snapshot.json](registry-snapshot.json)에 보관한다. 이 숫자는 flutter_lints를 포함하며 Flutter SDK 자체는 제외한다. SDK JSON 조회 실패는 원자료에 남겼다. 레지스트리 후보는 호환 조합이나 보안 승인 결과가 아니다.
 
 | 구성 | 조사 시점 방향 | 확정 조건 / 공식 출처 |
 |---|---|---|
@@ -48,9 +48,9 @@
 | PostgreSQL | 12 → 19.0 후보 | [지원 정책](https://www.postgresql.org/support/versioning/); 12는 지원 종료. dump/restore 또는 검증된 pg_upgrade 필요, image tag만 변경 금지 |
 | Nginx | stable 1.30.8 후보 | [공식 다운로드](https://nginx.org/en/download.html); mainline과 stable 구별, proxy/TLS/upload 검증 |
 | Redis server | 8.12.0 GA 후보 | [공식 릴리스](https://github.com/redis/redis/releases), [업그레이드](https://redis.io/docs/latest/operate/oss_and_stack/install/upgrade/); redis-py 8.2.0과 별개, 실제 기존 버전 미확인 |
-| Elasticsearch / Logstash / Kibana | 동일 9.5.7 후보 | [릴리스](https://www.elastic.co/docs/release-notes), [준비 절차](https://www.elastic.co/docs/deploy-manage/upgrade/prepare-to-upgrade); 8.14.3부터 공식 지원 중간 버전과 Upgrade Assistant 경로 확정 필수 |
+| Elasticsearch / Logstash / Kibana | 동일 9.5.7 후보 | [릴리스](https://www.elastic.co/docs/release-notes), [준비 절차](https://www.elastic.co/docs/deploy-manage/upgrade/prepare-to-upgrade); 필수 경로 8.14.3 → 최신 8.19.x → 9.5.7; 8.19 exact patch/digest와 Upgrade Assistant 결과는 U0/U8에서 확인 |
 | pgAdmin / Compose | 최신 안정 패치 확정 필요 | [pgAdmin 릴리스](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes.html), [Compose 릴리스](https://docs.docker.com/compose/releases/release-notes/); 런타임·이미지 manifest/digest 미확인으로 미확정 |
-| supero_data_hub / scripts/package-lock.json | 별도 보조 실행 경로 조사 | 분석 데이터·notebook 실행 또는 npm install 금지; 사용 여부와 소유자를 확인한 뒤 필요 의존성만 후속 목록에 추가 |
+| supero_data_hub / scripts/package-lock.json | pandas 직접 사용(manifest/lock 없음), json 표준 라이브러리; scripts lock packages={} | U0가 보조 경로 사용 여부/소유자·관리 환경·합성 입력 검증을 책임진다. 사용 시 pandas와 notebook 실행 도구의 exact pins/회귀 조건을 freeze에 포함한다. 비사용 판정은 근거와 사용자 제외 승인 전까지 범위에서 빠지지 않는다. 분석 데이터·notebook 실행 또는 npm install은 이 PR에서 금지 |
 
 후보가 설치 불가하면 최신 호환 안정 조합과 막힌 최신 목표를 함께 기록한다. 오래된 버전을 조용히 선택하고 전체 최신화 완료로 보고하지 않는다. 보안 advisory·라이선스·패키지 중단 여부는 후속 검증 대상으로 남긴다.
 
@@ -78,6 +78,12 @@
 - P4: PG12 및 ELK 메이저 이동은 tag 치환으로 해결할 수 없다 → G5/G6.
 - P5: 무태그 이미지·추적 .venv·테스트 공백 때문에 재현성과 회귀 증거가 부족하다 → G0/G1/G3/G7.
 
+## 보조 데이터 경로 범위 계약
+
+supero_data_hub/parse_history.py:1,3 및 dataparse.ipynb code imports는 pandas와 pandas.json_normalize를 직접 사용한다. json은 표준 라이브러리다. 현재 관리 manifest/lock 및 실제 설치 pandas 버전은 없으므로 설치 버전을 추정하지 않는다. scripts/package-lock.json은 packages={}이고 package.json은 없어서 npm 패키지 후보를 만들지 않는다.
+
+U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사하고 보조 도구의 사용 여부/소유자/실행 방식·Python 환경을 기록한다. 사용 중이면 pandas 및 notebook 실행 도구의 exact 버전과 전이 의존성·라이선스를 auxiliary freeze에 추가하고 합성 CSV로 입력→JSON 변환→출력 schema/row count/실패 행 처리 회귀를 검증한다. 실제 사용자 CSV/notebook은 실행하지 않는다. 실행 환경/도구가 불명확하면 U0는 BLOCKED다. 사용하지 않는 경로를 제외하려면 비사용 근거와 명시적 사용자 제외 승인을 기록해야 하며 그 전까지 전체 범위에서 누락시키지 않는다. 보조 상태와 검증 결과는 앱/서버 79개와 구별해 보고한다.
+
 ## G0 격리 선행 계약
 
 후속 baseline 담당자는 **pytest discovery 및 첫 app.main import 이전**에 폐기용 Compose project와 새 DB/Redis volume, 비식별 fixture, 전용 DSN을 준비한다. 환경변수만 바꿨다는 사실은 격리 증거가 아니다. 실제 config가 읽는 DSN과 engine/get_db/request.state.db 경로가 같은 테스트 환경에 연결됨을 확인해야 한다. test DB host는 생성한 project 내부 서비스 allowlist, database 이름은 실행별 고유 prefix `supero_upgrade_test_` allowlist로 제한한다. 값 누락, localhost/외부 host, 운영 DB명, URL parse 실패, 서로 다른 session 대상 중 하나라도 발견되면 import·collection·create/drop을 수행하기 전에 nonzero로 중단한다.
@@ -91,7 +97,7 @@
 3. SQLAlchemy session·트랜잭션과 Alembic revision chain을 검증한다. import 시 DB 접근과 fixture cleanup이 격리를 우회하지 못하게 한다. 실제 해시를 이용한 password 확인 회귀를 포함해 passlib/bcrypt 조합 변경을 검증한다.
 4. Celery/Redis client/server를 분리 관리하고 queue 이름, serializer, retry/backoff, expiry, visibility timeout, ack 및 중복 부작용을 보존한다. notification 중복 발송/손실을 검증한다.
 5. PostgreSQL은 합성·비식별 복사본으로 별도 새 volume에 복구한다. 기존 PG12 data volume을 신규 major에 직접 마운트하지 않는다. roles/grants/extensions/encoding/collation/sequences/constraints와 전체 테이블 row count 및 정렬된 내용 checksum을 비교한다.
-6. ELK는 8.14.3 → 지원 중간 8.x → 9.x 경로를 공식 가이드로 고정하고 세 구성요소 버전, ARM64/AMD64 이미지, TLS/auth, index template/pipeline 및 로그 검색을 검증한다. 업그레이드된 data dir의 binary downgrade를 롤백으로 사용하지 않는다.
+6. ELK는 공식 필수 경로 8.14.3 → 최신 8.19.x → 9.5.7을 고정하고 세 구성요소 버전, ARM64/AMD64 이미지, TLS/auth, index template/pipeline 및 로그 검색을 검증한다. 업그레이드된 data dir의 binary downgrade를 롤백으로 사용하지 않는다.
 7. Nginx/pgAdmin/Compose는 정확한 patch+digest, healthcheck, 준비 대기, 비밀 주입 및 dev/prod override 동작을 함께 점검한다. 기존 credentials를 스펙에 복제하지 않으며 배포 전 교체 필요 여부는 별도 비공개 점검으로 확인한다.
 
 ## File-By-File Plan (후속 구현 범위, 이 PR에서 변경하지 않음)
@@ -118,7 +124,7 @@
 | G0 baseline | 폐기 가능한 DB·Redis·volume와 sandbox credentials만 허용. 기존 backend 테스트를 실행하고 알려진 실패별 이유/재현 추가. 모든 pre-existing failure의 분류 없이 다음 단계 금지 |
 | G1 resolution | 선택 Flutter/Python의 clean dependency resolution, flutter pub outdated, pip check, 이미지 manifest/digest 확인. 전이 의존성 충돌 0; 최신 미달은 명시 예외 결정 없으면 차단 |
 | G2 API | pytest backend 전체, OpenAPI/응답 fixture diff, 권한 없는 요청·expired JWT·invalid input·multipart·pagination·nested workout 비교. 미승인 계약 변경 0, 실패 테스트 0 |
-| G3 mobile | flutter analyze, flutter test(새 feature 회귀 포함), Android release APK/AAB, iOS simulator 및 device archive. 신규 진단/빌드 실패 0; 기존 진단은 baseline과 원인별 처리. 빈 테스트 suite를 통과로 계산 금지 |
+| G3 mobile | 전체 G3는 flutter analyze, flutter test(새 feature 회귀 포함), Android release APK/AAB, iOS simulator 및 device archive. U2의 부분 G3-Android는 U2가 작성할 최소 의미 있는 Dart/widget 회귀 테스트와 Android compile만, U3의 부분 G3-iOS는 iOS compile만 담당하며 전체 G3를 대체하지 않는다. U2 최소 테스트는 SDK/plugin 경계의 adapter 성공·취소·오류와 token/provider clear 동작을 외부 네트워크 없이 검증하며 빈 suite나 앱 골격 smoke만으로 통과 불가. U4가 전체 기능 테스트, U9가 통합 전체 G3를 책임진다. 신규 진단/빌드 실패 0; 기존 진단은 baseline과 원인별 처리. 빈 테스트 suite를 통과로 계산 금지 |
 | G4 사용자 흐름 | 실제 시험 계정으로 email/Google/Kakao/Apple 로그인, 실패/취소·재로그인·logout token clear, 운동 저장/재실행 복원, 통계/피드/좋아요·댓글, 업로드/선택·권한 거절, FCM foreground/background/terminated 수신 및 tap, local alarm, review/share/ads smoke. Android+iOS 결과 기록 |
 | G5 data | 합성 DB Alembic upgrade head와 PG major restore, row count/content checksum/sequence/권한 비교, 취소/복구 rehearsal. 데이터 손실·중복 0; migration head 충돌 0 |
 | G6 async/infra | real Redis broker enqueue→worker→결과/외부 부작용 mock, retry/kill/restart/중복 delivery; Nginx→API, ELK log ingestion/search; base+dev/base+prod Compose config와 health. broker 중단 후 유실/중복 부작용 0 |

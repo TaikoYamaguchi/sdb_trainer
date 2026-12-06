@@ -83,3 +83,11 @@
 | pypi | twilio | ==9.4.6 | 9.14.0 | >=3.7.0 | [metadata](https://pypi.org/pypi/twilio/json) |
 | pypi | sqlakeyset | ==2.0.1716332987 | 2.0.1796008381 | >=3.9 | [metadata](https://pypi.org/pypi/sqlakeyset/json) |
 | pypi | firebase_admin | ==6.7.0 | 7.8.0 | >=3.10 | [metadata](https://pypi.org/pypi/firebase_admin/json) |
+
+## 보조 데이터 경로 (앱/서버의 79개 직접 선언과 별도)
+
+| Package | 현재 상태 | 최신 후보 | Python constraint | 정적 근거 | 처리 책임 |
+|---|---|---|---|---|---|
+| pandas | 관리 manifest/lock 없음 | 3.1.2 | >=3.11 | parse_history.py:1,3 및 dataparse.ipynb imports | U0: 사용 여부/소유자·독립 실행환경·합성 입력 회귀를 정하고 포함 또는 명시 제외 승인 전 종료 차단. [공식 metadata](https://pypi.org/pypi/pandas/json) |
+
+json은 Python 표준 라이브러리로 별도 패키지 업그레이드 대상이 아니다. notebook 실행 도구/Jupyter의 실제 환경과 scripts/package-lock.json은 packages={}인 빈 lock이며 npm 직접 의존성은 발견되지 않았다. notebook 실행 도구의 사용 경로·소유자·실행환경은 미확인이다. U0 담당자가 정적으로 조사해 freeze 또는 명시적 제외 결정으로 기록해야 하며, 본 조사에서는 CSV/notebook 실행이나 npm install을 하지 않았다.

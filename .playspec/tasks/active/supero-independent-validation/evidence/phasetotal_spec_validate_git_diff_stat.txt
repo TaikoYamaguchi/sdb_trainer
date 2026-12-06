@@ -1,0 +1,3 @@
+ .playspec/HEAD                                     |  2 +-
+ .../total-spec-validation.yaml                     | 44 +++++++++++++---------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
