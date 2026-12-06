@@ -1,0 +1,63 @@
+version: 1
+taskId: supero-stack-upgrade-u3
+phaseId: implementation_plan_validate
+summary: |
+  Independent plan review by /root/u3_plan_review for GitHub issue #8. Reviewed commit 406eaec362c20280f2ff42cadc3a8b5a22d915d5, plan SHA-256 4290964b092d4aa1df8a6fcb9ded557db3873e60d856f89e455eace9f6a035aa and spec SHA-256 69b1a2399fc124cf14ee21b1c0757fd1050341646b02e77a12e0d41cf3f4a6c0.
+
+  Blocker B1. The final sentence of plan.md:10 explicitly qualifies partial G3-iOS on compile success alone. The approved phase plan at line 69, issue #8 and spec.md:3,30–31 also require clean dependency resolution and native configuration checks. Steps 4 and 5 prescribe those checks and step 7 gates the Draft PR, but the separate instruction in step 6 still permits a false partial-gate result. For example, permission_handler_apple 9.6.5 defaults PERMISSION_NOTIFICATIONS to 0 when the flag is absent. Both builds can succeed with that setting. A wrong synthetic callback scheme or absent remote-notification mode can also compile. Replace the last sentence of step 6 with an explicit conjunction of clean lock replay, both successful Flutter builds and passing native configuration/packaging checks on the reviewed revision. A failed or unverified check keeps partial G3-iOS open.
+
+  Low L1. Step 6 specifies a signed same-signer update in the U4 handoff matrix but omits the signed archive itself. A developer can install a signed device build directly without producing an archive. Spec.md:3,32 and the phase plan at line 69 require U4 archive evidence as well. Add a signed archive row with its artifact reference or BLOCKED prerequisite to the U4 matrix. This requests a handoff entry only.
+
+  Evidence. PR #18 is merged into master at dd2eb13269ec1338ed272758a3819ef19e3a7ba3 and that commit is an ancestor. The outer total spec and phase plan match the issue hashes 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Issue #8 comment 7462218904 records the iOS 15.0 decision, loss of update eligibility for 13–14, unknown counts, PR/U9 disclosure and return for a new decision on a higher minimum. Plan.md:3,8 preserve those terms. The merged pub lock SHA-256 is b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca and Runner.entitlements SHA-256 is 194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e.
+
+  The repository's Xcode configuration, SDK migration and plugin sources support the proposed CocoaPods owner, one implicit-engine registration, built-in FlutterSceneDelegate and Main storyboard. The plan covers current and stale login attempts, failed/canceled attempts and retry, durable revocation and physical Keychain pair removal. U2 provides offline adapter/session tests. The hosted preflight job 146069771816 reports runner capability. Clean Pods and lock replay, both built products, effective flags, native binary minima and actual resource mappings still require implementation evidence. Signed archive, update, restart, provider and push outcomes require U4 evidence. U9 integrates G3/G4. No build, app launch, provider, database, secret or production plist access was used in this plan review. Database migrations and deployment are outside U3.
+
+  Score 95/100 (26 + 25 + 20 + 15 + 9). Verdict needs_revision because B1 is unresolved. Re-review the author's corrected plan bytes before advancement.
+dimensions:
+  - name: correctness
+    earned: 26
+    max: 30
+    evidence:
+      - "plan.md:3,5–11, spec.md:3,27–31, supero-stack-upgrade_phase_plan.md:63–71 and issue #8 comment 7462218904."
+      - "Frozen permission_handler_apple 9.6.5 PermissionHandlerEnums.h:73–74. flutter/ios/Podfile and Runner.xcodeproj/project.pbxproj currently contain 13/12/13 settings. Flutter SDK 7ba05ddf9b7af365a5d690bd7c42718d74a17a75 packages/flutter_tools/bin/podhelper.rb applies per-target minimum and framework settings."
+    deductions: "4 points for B1. The floor, graph, build and product inspections are specified, but the stated partial-gate result can pass despite a failed inspection."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence:
+      - "plan.md:5–8 and spec.md:14–23. Frozen firebase_core 5.2.0 ios/firebase_sdk_version.rb selects 12.19.3. google_mobile_ads 9.2.0 and google_sign_in_ios 6.4.0 have owning podspecs. The native iOS plugin classes in the cached U2 lock graph have CocoaPods manifests. Kakao auth/common 2.1.0 register application and scene delegates."
+      - "Flutter SDK 7ba05ddf9b7af365a5d690bd7c42718d74a17a75 packages/flutter_tools/lib/src/migrations/uiscene_migration.dart:174–183,282–286. Runner/Base.lproj/Main.storyboard:13, Runner/AppDelegate.swift, project.pbxproj:37,198,380–398, and Flutter/Debug.xcconfig and Release.xcconfig."
+    deductions: "Full credit. Manager selection, plugin and FFI owners, lifecycle, build configurations, frozen package/entitlement inputs and preservation of the installed identity are implementable."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence:
+      - "plan.md:3,7–11, flutter/lib/pages/login/login.dart:249–279,299–333,395,424 and flutter/lib/src/utils/account_session.dart:68–123,239–270."
+      - "flutter/test/account_session_test.dart and flutter/test/plugin_boundaries_test.dart cover stale attempts, revocation, restore, cancellation and retry. The signed device matrix, graph drift and new-floor decision paths are explicit."
+    deductions: "Full credit. Application failures, source recovery, blocked device prerequisites and a higher deployment floor all have defined outcomes."
+  - name: testability
+    earned: 15
+    max: 15
+    evidence:
+      - "plan.md:7–10, spec.md:28–32, .github/workflows/supero-u2-product.yml:30–59 and https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47645624786/job/146069771816."
+      - "Spec and plan require both ordinary Flutter build commands, an empty Pods deployment replay, byte comparison, per-product plists, Mach-O slices/minima, generated registration, effective target flags and artifact/revision identity."
+    deductions: "Full credit. The listed checks can distinguish a correct native build from a compile-only success. B1 concerns the acceptance decision made from those checks."
+  - name: scope
+    earned: 9
+    max: 10
+    evidence:
+      - "plan.md:3,7,10–11, spec.md:3,32, supero-stack-upgrade_phase_plan.md:63–79 and supero-stack-upgrade_total_spec.md:129–130."
+    deductions: "1 point for L1. The signed same-signer update and provider rows are assigned to U4. Its separately required signed archive is omitted from the proposed handoff matrix."
+score: 95
+blockers:
+  - "B1. Plan step 6 permits partial G3-iOS on compilation alone. Bind the gate to clean Pods lock replay, both builds and passing native configuration/packaging checks on the reviewed revision."
+result: needs_revision
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The plan's compile-only acceptance sentence contradicts the explicit U3 criteria in the issue and specification. The U4 handoff also omits signed archive evidence. The planning and validation instructions already supply both requirements."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u3/plan.md
+    sha256: 4290964b092d4aa1df8a6fcb9ded557db3873e60d856f89e455eace9f6a035aa
+  - path: docs/features/supero-stack-upgrade-u3/spec.md
+    sha256: 69b1a2399fc124cf14ee21b1c0757fd1050341646b02e77a12e0d41cf3f4a6c0
