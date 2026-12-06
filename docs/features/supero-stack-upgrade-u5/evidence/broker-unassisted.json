@@ -1,0 +1,34 @@
+{
+  "project": "supero-u5-broker-ea1e84e2ec6fc11ebe955723",
+  "task_id": "856a7e51-c21f-4977-904a-49d2fd01db5f",
+  "journal_at_failure": [
+    {
+      "event": "reserved",
+      "id": "856a7e51-c21f-4977-904a-49d2fd01db5f",
+      "time": 10947630.454545213,
+      "pid": 27,
+      "tag": "613f6712-1f58-45be-bf70-8f2f50732b58",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "856a7e51-c21f-4977-904a-49d2fd01db5f",
+      "time": 10947630.45514651,
+      "pid": 29,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    }
+  ],
+  "worker_log_sha256_at_failure": "aca64f931dd4ce6d923855d74df78807bfa63ce6d8f4f77aa52b73416c7a81d9",
+  "worker_log_excerpt": [
+    "[2026-12-06 23:23:23,204: WARNING/MainProcess] consumer: Connection to broker lost. Trying to re-establish the connection... (network:ConnectionError)",
+    "[2026-12-06 23:23:23,205: INFO/MainProcess] Restoring 1 unacknowledged message(s)",
+    "[2026-12-06 23:23:23,205: CRITICAL/MainProcess] Unrecoverable error: AttributeError(\"'NoneType' object has no attribute 'hostname'\")",
+    "AttributeError: 'NoneType' object has no attribute 'hostname'"
+  ],
+  "unassisted_wait_seconds": 160,
+  "qualification_command_exit": 1,
+  "wait_error": "RuntimeError: timeout: 856a7e51-c21f-4977-904a-49d2fd01db5f result and ack",
+  "coverage": "Initial instrumented worker. The same task had no successful return and acknowledgment within the observation window. Resource cleanup completed."
+}

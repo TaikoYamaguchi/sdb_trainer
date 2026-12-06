@@ -2,7 +2,7 @@
 
 Issue #10, mono-spec task `supero-stack-upgrade-u5`, registry phase 6. The implementation base is U4 merge `5052a8a1979d1bfe7104181bef20de2a05f048eb`. The total specification and phase plan match the issue SHA-256 values `5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa` and `85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac`. PR #20's progression decision applies to U4. U5 owns G1 for its dependencies and the async part of G6.
 
-People should receive each intended workout, comment or mention notification once when a broker or worker restarts. The proposed worker must preserve the existing API, recipients, display text, queue and encoding. The current Firebase send interface leaves one design decision open before implementation.
+People should receive each intended workout, comment or mention notification once when a broker or worker restarts. The proposed worker must preserve the existing API, recipients, display text, queue and encoding. The current Firebase send interface leaves one design decision open before full implementation. The operator authorized disposable broker qualification during that decision.
 
 ## Current entry points and structured evidence
 
@@ -49,6 +49,33 @@ The first independent review of `f43b5817` scored 75/100. B1 remains open. The e
 
 **M2 — shared or reassigned installations.** `User.fcm_token` is nullable and nonunique. The authenticated update changes only the caller's user row. If the token is cleared, belongs to another account, or has multiple owners at dispatch, hold the intent durably with its intended recipient and a reason indicating missing or disputed ownership. A duplicate task must observe the hold and make zero provider calls. Resume delivery only for a still-eligible intent after authoritative registration confirms an exclusive current installation for the original recipient. The recovery path must serialize destination assignment/checks across competing registration updates, and avoid using a cached token from the queue. Tests must seed two committed user rows with the same synthetic token, and separately reassign it between enqueue and dispatch. Verify zero sends to the disputed installation, an intact hold on the original intent, and no retargeting to the other user. Recheck ordinary exclusive registration as a positive control. Old installations and ownership changes concurrent with provider acceptance remain part of the end-to-end qualification.
 
+## Broker qualification during the delivery decision
+
+The independent review at `ecb994e4` recorded 81/100 and one open finding, B1. The transport-retry and recipient-ownership specification findings were closed. B1 blocks the notification acceptance row and formal U5 exit. The following broker checks can be measured on the U4 code with test-only task registrations while the owner considers that row.
+
+| Boundary | Observable acceptance criteria |
+|---|---|
+| Ready queue and pre-upgrade snapshot | Preserve the pending legacy JSON ID across a graceful Redis restart. Restore an old-format snapshot onto fresh Redis 7 and Redis 8 volumes and correlate the original ID, result and empty ready/unacked counts. The independent operator replay already measured these two cases. [Receipts and review](https://github.com/TaikoYamaguchi/sdb_trainer/issues/10#issuecomment-7466833601) |
+| In-flight delivery | Interrupt the candidate Redis process after a prefork child starts and its ID is present in the unacked hash and sorted set. Observe persistence after restart, reconnect by the same worker parent, a redelivered execution, its return, acknowledgment and final pending counts. Explicitly record acknowledgment and cancellation settings. |
+| Recovery and termination | For provable pre-effect failures, compare retry counters, actual delay, return and acknowledgments. For an already-expired synthetic message, verify discard and ACK before entry into its body and run a valid control. Distinguish child loss and hard timeout from worker reconnect. Count attempts separately from successful results. |
+| Rollback compatibility | Fence publishers and incompatible workers. Drain candidate-only work including delayed and unacked items, or preserve outstanding work before backout. Verify restored old-format persistence on a fresh old broker. Exercise candidate-generated legacy envelopes with the old registry and isolate a disposable unknown-name negative. An unknown task rejected by an old consumer makes a mixed pool unsafe. |
+| External notification acceptance (B1, open) | Require exactly one external acceptance for each eligible committed history/comment/mention intent across a lost response, a crash and SDK retries. A broker acknowledgment or a synthetic task result cannot establish this count. The owner must identify a retry-safe or definitively reconcilable final interface, or explicitly change the guarantee and specify how to handle uncertainty. |
+
+### Observations on the isolated candidate
+
+These results use Redis server 8.12.1, redis-py 8.2.0, Celery/Kombu 5.7.0 and Python 3.15.2 on Linux arm64. The four release values (including the server image digest) in the registry receipt were rechecked against PyPI, GitHub Releases and Docker Hub on December 6 UTC. Prefork concurrency was one. The jobs used the application's JSON encoding and `main-queue`. Each trace names its task ID, attempts, return or terminal disposition, and broker counts. The receipt records successful Redis QoS acknowledgments where tracing is enabled. The native disconnect and pre-reservation faults run without those wrappers. [Broker traces and image identities](evidence/broker-qualification.json) · [Candidate HTTP and backend suite](evidence/broker-http.json)
+
+| Scenario | Measured outcome and limit |
+|---|---|
+| HTTP and compatibility | `GET /api/v1/task` returned 200. Its JSON example task returned `test task returns Hello World` and left 0 ready/0 unacked. All 50 existing backend tests, six G0 tests and pip check passed on the candidate fixture. |
+| Broker shutdown during a late-ack task | Redis preserved the same unacked ID and delivery tag after a graceful stop/start with AOF and synchronous fsync. The original worker, configured to cancel long-running tasks after connection loss, logged a fatal Kombu `AttributeError` during connection cleanup. An initial unassisted run timed out after 160 s. In the separate recovery run, the harness fenced the failed worker group after the 12 s visibility timeout and started a replacement. It received the same ID with the redelivery flag, returned once, acknowledged once and emptied the indices. [Initial failed reconnect](evidence/broker-unassisted.json) |
+| Docker-supervised worker with `restart: always` | The worker container restarted automatically (count 0 → 1) after the broker interruption and returned to readiness. Its first child had already appended one non-idempotent effect to an independent volume. About 110 s after the original attempt, the replacement received the same ID with `redelivered=true` and appended a second effect. Final ready/unacked/index counts were 0/0/0. The host stopped and started only the broker. The worker policy was real, the task and effect synthetic. No direct worker ACK instrumentation was installed in this case. |
+| Worker crash before reservation | With an outstanding Redis blocking pop, the fixture suspended the consumer parent and published one legacy task. Redis recorded one push and one completed pop. The foreground ready list and both unacked indices were empty before the consumer could record a reservation. The fixture killed the worker group. A replacement processed a positive control after visibility expiry while the first ID had zero executions or acknowledgments. A notification relay must revisit committed intents lacking terminal completion, including already-published work. A durable published flag alone would strand this ID. |
+| Retry, expiry and limits | Two synthetic pre-effect failures produced retry counters 0, 1, 2, approximately 1 s and 2 s intervals, one successful return and three ACKs. An expired task was revoked and acknowledged with zero body executions. With reject-on-worker-lost enabled, child death led to requeue, a redelivered second attempt and one success. With ACK-on-timeout enabled, a 2 s hard limit produced an ACK and zero successful returns. Product expiry and timeout require durable dispositions. |
+| Drain and mixed-version rollback | A fenced producer staged three tasks including a future ETA. The compatible worker drained all three and the final indices were empty. One additional legacy-shaped post-cutover envelope was preserved byte-for-byte, with its original ID, while the candidate consumer was stopped. A fresh Redis 7.4.12 volume loaded the byte-identical pre-cutover RDB, taken after the old backlog drained. The Python 3.11.18/Celery 5.5.1/redis-py 5.2.1 worker consumed the preserved envelope once. It rejected a separate unknown fixture task without requeue or execution. The retired candidate retained a copy until teardown and must stay fenced. This rehearsal covered one compatible backlog transfer between single-consumer fixtures. |
+
+The actual notification producers and durable reconciliation still need implementation and independent validation. The candidate cannot rely on same-process reconnect. A replacement worker can recover a reservation, including one whose previous execution already caused an effect. Before selecting a worker configuration, qualify bounded failure detection, recovery latency and duplicate-safe handling with both the configured supervisor and the development policy. After a pop without a reservation, recovery also needs authoritative intent state outside Redis. Preserve the original send contract when testing both cases. The product's no-loss/no-duplicate outcome, candidate Compose rollout, production digest, abrupt host/storage failure and U6 remain unqualified.
+
 ## Remaining qualification and rollback
 
 | Check on the implemented candidate | Required observation |
@@ -60,7 +87,7 @@ The first independent review of `f43b5817` scored 75/100. B1 remains open. The e
 
 No operational drain, provider call, deployment, destructive broker command or migration is part of this investigation. Real production topology and credentials are unnecessary for the isolated evidence.
 
-## Baseline reproduction
+## First-attempt baseline reproduction
 
 The existing isolated Python 3.15.2 backend suite passed 50 tests with 22 warnings. Six positive G0 tests and pip check passed. On the pinned U1 Redis 7.4.12 fixture, two HTTP calls in separate probe runs each produced exactly one legacy envelope. The normal prefork worker consumed each and returned the expected value. The second receipt records its task ID, payload, return and final empty ready/unacked counts. The four synthetic ambiguity runs above used the candidate Redis 8.12.1. [HTTP receipt](evidence/http.json) · [Backend commands and log hashes](evidence/backend-baseline.json)
 
@@ -79,4 +106,23 @@ docker --context colima exec -i supero_u0_163e2084db5c_runner python - < docs/fe
 python3 scripts/u0_baseline.py cleanup 163e2084db5c
 ```
 
-Each command exited 0. Both disposable environments had their owned resources removed and verified absent. The candidate implementation, actual notification enqueue integration, Redis interruption/backup restore, expiry, backoff, mixed-worker rollback and candidate G6 qualification remain unexecuted.
+Each command exited 0. Both disposable environments had their owned resources removed and verified absent. At that revision, the candidate implementation, actual notification enqueue integration, Redis interruption/backup restore, expiry, backoff, mixed-worker rollback and candidate G6 qualification were still outstanding.
+
+
+## Replaying the broker handoff
+
+Run `python3 docs/features/supero-stack-upgrade-u5/evidence/broker_qualification.py` from the issue worktree. It requires the two retained worker image IDs and the two pinned server digests in its source. The command runs `python3 scripts/u0_negative.py` first, creates an internal Colima network and fresh labeled volumes, removes its owned containers, volumes and network, and prints its receipt after verifying cleanup. A successful harness exit includes expected negative observations. Inspect the individual task outcomes before interpreting it.
+
+For the candidate HTTP run, the existing guarded harness accepted the Redis 8 digest as its test image. The actual generated token was `18b90e60ce21`. A replay uses the token printed by its own prepare command. Its manifest binds the checked source, image and resource identities. The run executes the Python version, freeze, pip check, G0 import probe, G0 pytest and full pytest commands listed under the first-attempt baseline.
+
+```sh
+python3 -c 'import sys; sys.path.insert(0,"scripts"); import u0_baseline as b; b.REDIS_IMAGE="redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"; sys.exit(b.main())' prepare
+# Set run_token to the newly generated token.
+python3 scripts/u0_baseline.py run "$run_token"
+python3 -c 'import sys; sys.path.insert(0,"scripts"); import u0_baseline as b; b.endpoint(); b.resource_check(sys.argv[1],require_runner=True)' "$run_token"
+env -u DOCKER_HOST -u DOCKER_CONTEXT docker --context colima exec -i "supero_u0_${run_token}_runner" python - < docs/features/supero-stack-upgrade-u5/evidence/http_probe.py
+python3 scripts/u0_baseline.py cleanup "$run_token"
+python3 -c 'import sys; sys.path.insert(0,"scripts"); import u0_baseline as b; b.endpoint(); b.absent(sys.argv[1])' "$run_token"
+```
+
+Product implementation, notification integration, a live Firebase call, production stack startup and final G6/PR validation were outside this pre-implementation run. The two source overlays can be inspected statically. The development worker and Redis have no restart policy. The production overlay sets both to `always`. [Operator configuration inspection](https://github.com/TaikoYamaguchi/sdb_trainer/issues/10#issuecomment-7467040496)
