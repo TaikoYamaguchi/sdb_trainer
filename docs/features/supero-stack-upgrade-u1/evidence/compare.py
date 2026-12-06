@@ -6,7 +6,21 @@ from pathlib import Path
 
 
 def changes(before, after, path=""):
-    if isinstance(before, dict) and isinstance(after, dict):
+    """Keep JSON booleans, integers and floating-point numbers distinct at every depth.
+
+    >>> [c["path"] for c in changes([{"a/b": True}, [1], 3], [{"a/b": 1}, [1.0]])]
+    ['/0/a~1b', '/1/0', '/2']
+    >>> list(changes([], [False]))
+    [{'op': 'add', 'path': '/0', 'value': False}]
+    """
+    if isinstance(before, list) and isinstance(after, list):
+        for index in range(min(len(before), len(after))):
+            yield from changes(before[index], after[index], f"{path}/{index}")
+        for index in range(len(before) - 1, len(after) - 1, -1):
+            yield {"op": "remove", "path": f"{path}/{index}", "old": before[index]}
+        for index in range(len(before), len(after)):
+            yield {"op": "add", "path": f"{path}/{index}", "value": after[index]}
+    elif isinstance(before, dict) and isinstance(after, dict):
         for key in sorted(before.keys() | after.keys()):
             pointer = path + "/" + key.replace("~", "~0").replace("/", "~1")
             if key not in before:
