@@ -219,7 +219,9 @@ class _NotificationRoutesState extends State<NotificationRoutes> {
     _foreground = FirebaseMessaging.onMessage.listen((message) async {
       final current = await _enabledOwner();
       if (current == null || !current.receipt.covers(message.sentTime) ||
-          !mounted || !context.read<LoginPageProvider>().isLogin) return;
+          !mounted || !context.read<LoginPageProvider>().isLogin) {
+        return;
+      }
       _refresh(openHistory: false);
       await presentForegroundMessage(message);
     });

@@ -4,7 +4,6 @@ import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:chips_choice/chips_choice.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/providers/famous.dart';
-import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/repository/famous_repository.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
@@ -25,7 +24,6 @@ class ProgramUpload extends StatefulWidget {
 }
 
 class _ProgramUploadState extends State<ProgramUpload> {
-  var _userProvider;
   var _famousdataProvider;
   var _btnDisabled;
   final TextEditingController _famousimageCtrl =
@@ -577,7 +575,6 @@ class _ProgramUploadState extends State<ProgramUpload> {
 
   @override
   Widget build(BuildContext context) {
-    _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _famousdataProvider =
         Provider.of<FamousdataProvider>(context, listen: false);
     return Scaffold(

@@ -83,8 +83,7 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
       if (!_current(epoch)) return;
       final expiry = _expires(owner.token!);
       if (expiry == null) return;
-      final wait = expiry.difference(DateTime.now());
-      _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _verify(deadline: true));
+      _armDeadline(epoch, expiry.difference(DateTime.now()));
     } catch (_) {
       if (_current(epoch)) {
         setState(() {
@@ -93,6 +92,15 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
         });
       }
     }
+  }
+
+  void _armDeadline(int epoch, Duration wait) {
+    _timer?.cancel();
+    _timer = Timer(wait.isNegative ? Duration.zero : wait, () {
+      if (!_current(epoch)) return;
+      setState(() => _locked = true);
+      _verify(deadline: true);
+    });
   }
 
   Future<void> _verify({String? bearer, bool deadline = false}) async {
@@ -132,9 +140,9 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
             _retry = false;
             _locked = false;
           });
-          if (expiry != null && !expiry.isAfter(DateTime.now())) {
-            _timer?.cancel();
-            _timer = Timer(const Duration(minutes: 1), () => _verify());
+          if (expiry != null) {
+            final remaining = expiry.difference(DateTime.now());
+            _armDeadline(epoch, remaining.isNegative ? const Duration(minutes: 1) : remaining);
           }
         }
       } finally {

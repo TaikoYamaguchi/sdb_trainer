@@ -58,9 +58,9 @@ void _invalidatePush() {
 }
 
 Future<void> setUpPushLifecycle() async {
-  AccountSessions.platform.beforeRevoke = (owner) async {
+  AccountSessions.platform.beforeRevoke = (owner, deleted) async {
     unawaited(ProviderSessions.clear().catchError((Object _) {}));
-    await clearPushForLogout(owner);
+    await clearPushForLogout(owner, deleted: deleted);
   };
   if (await AccountSessions.platform.isNewInstallation &&
       await PushRegistration.read() == null && await appStorage.read(key: 'sdb_fcm_token') == null) {
@@ -74,20 +74,27 @@ Future<void> _patchRegistration(SessionSnapshot owner, String id) async {
   if (user?.email != owner.email) throw StateError('Unconfirmed push association');
 }
 
-Future<void> _disable(PushRegistration receipt, SessionSnapshot owner, {required bool revokedAccount}) async {
+Future<void> _releaseNative(String? expectedId) async {
+  final messaging = FirebaseMessaging.instance;
+  await messaging.setAutoInitEnabled(false);
+  await messaging.setForegroundNotificationPresentationOptions();
+  final id = await registeredInstallationId(messaging.onUnregistered, messaging.unregister);
+  if (expectedId != null && id != expectedId) throw StateError('Unexpected installation released');
+}
+
+Future<void> _disable(PushRegistration receipt, SessionSnapshot owner,
+    {required bool revokedAccount, bool deleted = false}) async {
   final uncertain = receipt.state == PushState.binding || receipt.state == PushState.uncertain;
   if (receipt.state == PushState.released) return;
   if (receipt.email != owner.email) throw StateError('Prior push cleanup pending');
   final pending = receipt.asState(uncertain ? PushState.uncertain : PushState.clearing);
   await pending.save();
   Future<void> release() async {
-    final messaging = FirebaseMessaging.instance;
-    await messaging.setAutoInitEnabled(false);
-    await messaging.setForegroundNotificationPresentationOptions();
-    final id = await registeredInstallationId(messaging.onUnregistered, messaging.unregister);
-    if (pending.id != null && id != pending.id) throw StateError('Unexpected installation released');
-    await _patchRegistration(owner, '');
-    if (uncertain) throw StateError('Prior server write needs confirmation');
+    await _releaseNative(pending.id);
+    if (!deleted) {
+      await _patchRegistration(owner, '');
+      if (uncertain) throw StateError('Prior server write needs confirmation');
+    }
     await appStorage.delete(key: 'sdb_fcm_token');
     await PushRegistration.released.save();
   }
@@ -100,12 +107,12 @@ Future<void> _disable(PushRegistration receipt, SessionSnapshot owner, {required
   }
 }
 
-Future<void> clearPushForLogout(SessionSnapshot owner) async {
+Future<void> clearPushForLogout(SessionSnapshot owner, {bool deleted = false}) async {
   _invalidatePush();
   await _inOrder(() async {
     final receipt = await PushRegistration.read();
     if (receipt != null && receipt.email == owner.email) {
-      await _disable(receipt, owner, revokedAccount: true);
+      await _disable(receipt, owner, revokedAccount: true, deleted: deleted);
     }
   });
 }
@@ -124,8 +131,18 @@ Future<void> fcmSetting() async {
       description: 'This channel is used for important notifications.', importance: Importance.max);
   await _inOrder(() async {
     if (!current() || !await sessions.stillActive(account) || !current()) return;
-    var stored = await PushRegistration.read();
-    if (stored == null) throw StateError('Installation ownership is unconfirmed');
+    PushRegistration? stored;
+    try {
+      stored = await PushRegistration.read();
+    } catch (_) {
+      await _releaseNative(null);
+      rethrow;
+    }
+    if (stored == null || stored.state == PushState.binding || stored.state == PushState.uncertain ||
+        (stored.state != PushState.released && stored.email != account.email)) {
+      await _releaseNative(stored?.id);
+      throw StateError('Previous push registration needs recovery');
+    }
     final messaging = FirebaseMessaging.instance;
     var enabled = prefs.getBool('commentNotification') ?? true;
     if (enabled) {
@@ -169,6 +186,7 @@ Future<void> fcmSetting() async {
     final binding = candidate.asState(PushState.binding, installation: id);
     await binding.save();
     await _patchRegistration(account, id);
+    if (!current() || !await sessions.stillActive(account) || !current()) return;
     final accepted = binding.asState(PushState.active,
       start: stored.id == id && stored.since != null ? stored.since : DateTime.now().millisecondsSinceEpoch);
     await accepted.save();
@@ -195,7 +213,9 @@ Future<void> presentForegroundMessage(RemoteMessage message) async {
   final notification = message.notification;
   final android = notification?.android;
   if (registration == null || notification == null || android == null ||
-      !registration.receipt.covers(message.sentTime)) return;
+      !registration.receipt.covers(message.sentTime)) {
+    return;
+  }
   final sessions = AccountSessions.platform;
   final prefs = await SharedPreferences.getInstance();
   bool enabled() =>

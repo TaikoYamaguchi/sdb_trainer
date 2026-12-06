@@ -1,4 +1,4 @@
-import 'package:sdb_trainer/src/model/historydata.dart' show SDBdata, SDBdataList, Comment;
+import 'package:sdb_trainer/src/model/historydata.dart' as history;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:flutter/widgets.dart';
@@ -125,13 +125,13 @@ class HistorydataProvider extends AccountDataNotifier {
   final _likesInFlight = <int, Future<bool>>{};
   final _unconfirmedLikes = <int>{};
 
-  Future<bool> setHistoryLiked(SDBdata entry, String email, bool liked) {
+  Future<bool> setHistoryLiked(history.SDBdata entry, String email, bool liked) {
     return _likesInFlight[entry.id] ??= _writeLike(entry, email, liked).whenComplete(() {
       _likesInFlight.remove(entry.id);
     });
   }
 
-  Future<bool> _writeLike(SDBdata entry, String email, bool liked) async {
+  Future<bool> _writeLike(history.SDBdata entry, String email, bool liked) async {
     final epoch = sessionEpoch;
     if (_unconfirmedLikes.contains(entry.id)) {
       final fresh = await HistorydataAll.loadSDBdataAll();
@@ -156,10 +156,10 @@ class HistorydataProvider extends AccountDataNotifier {
     }
   }
 
-  void _publishLikes(SDBdata entry, List<dynamic> likes) {
-    final records = <SDBdata>{entry};
+  void _publishLikes(history.SDBdata entry, List<dynamic> likes) {
+    final records = <history.SDBdata>{entry};
     for (final collection in [_historydata, _historydataAll, _historydataFriends, _historydataUserEmail]) {
-      if (collection is SDBdataList) {
+      if (collection is history.SDBdataList) {
         records.addAll(collection.sdbdatas.where((record) => record.id == entry.id));
       }
     }
@@ -170,7 +170,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  void acceptComment(Comment comment) {
+  void acceptComment(history.Comment comment) {
     final list = _commentAll;
     if (list != null && !list.comments.any((item) => item.id == comment.id)) {
       list.comments.add(comment);

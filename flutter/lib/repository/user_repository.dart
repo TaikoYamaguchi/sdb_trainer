@@ -514,7 +514,7 @@ class UserDelete {
     if (deleted.email != account.email) throw StateError('Unexpected deletion result');
     if (!sessions.current(epoch)) return;
     // The route may have been dismissed while the authenticated request was in flight.
-    final clearing = sessions.revoke(expected: account.generation);
+    final clearing = sessions.revoke(expected: account.generation, deleted: true);
     closeAccount();
     await clearing;
   }

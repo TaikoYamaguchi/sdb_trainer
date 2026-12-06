@@ -6,7 +6,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
-import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:dio/dio.dart';
 
 class FamousRepository {
