@@ -1,7 +1,22 @@
+import 'dart:async';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 
 final notifications = FlutterLocalNotificationsPlugin();
+final _localResponses = StreamController<String>.broadcast();
+Stream<String> get localNotificationResponses => _localResponses.stream;
+
+void _onLocalResponse(NotificationResponse response) {
+  if (response.id == 0 || response.payload == null) return;
+  _localResponses.add(response.payload!);
+}
+
+Future<String?> localLaunchPayload() async {
+  final launch = await notifications.getNotificationAppLaunchDetails();
+  final response = launch?.notificationResponse;
+  return launch?.didNotificationLaunchApp == true && response?.id != 0 ? response?.payload : null;
+}
+
 
 Future<void> initLocalNotificationPlugin({
   Future<bool?> Function(InitializationSettings)? initialize,
@@ -20,7 +35,7 @@ Future<void> initLocalNotificationPlugin({
     macOS: initializationSettingsiOS,
   );
   final initialized = await (initialize == null
-      ? notifications.initialize(settings: initializationSettings)
+      ? notifications.initialize(settings: initializationSettings, onDidReceiveNotificationResponse: _onLocalResponse)
       : initialize(initializationSettings));
   if (initialized != true) {
     throw StateError('The native notification plugin did not initialize.');
