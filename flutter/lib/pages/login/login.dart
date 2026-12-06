@@ -439,6 +439,9 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   final timer = context.read<RoutineTimeProvider>();
   final login = context.read<LoginPageProvider>();
   final body = context.read<BodyStater>();
+  await timer.routineInitialCheck();
+  await timer.getrest();
+  if (!context.mounted || !AccountSessions.platform.current(epoch)) return;
   accounts.setUserdata(user);
   accounts.getUsersFriendsAll();
   accounts.getFriendsdata();
@@ -453,8 +456,6 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   preferences.getprefs();
   preferences.getAlarmPrefs();
   preferences.getSystemNotification();
-  timer.routineInitialCheck();
-  timer.getrest();
   onAuthorized?.call();
   body.change(1);
   login.changeSignup(false);

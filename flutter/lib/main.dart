@@ -48,8 +48,11 @@ void main() async {
 
   await initLocalNotificationPlugin();
 
-  runApp(ChangeNotifierProvider(create: (_) => LoginPageProvider(),
-      child: const AccountProviders(child: MyApp())));
+  runApp(MultiProvider(providers: [
+    ChangeNotifierProvider(create: (_) => LoginPageProvider()),
+    ChangeNotifierProvider(create: (_) => ThemeProvider()),
+    ChangeNotifierProvider(create: (_) => RoutineTimeProvider()),
+  ], child: const AccountProviders(child: MyApp())));
 }
 
 class AccountProviders extends StatelessWidget {
@@ -73,8 +76,6 @@ class AccountProviders extends StatelessWidget {
         create: (BuildContext context) => WorkoutdataProvider()),
     ChangeNotifierProvider(
         create: (BuildContext context) => HistorydataProvider()),
-    ChangeNotifierProvider(
-        create: (BuildContext context) => RoutineTimeProvider()),
     ChangeNotifierProvider(create: (BuildContext context) => PopProvider()),
     ChangeNotifierProvider(create: (BuildContext context) => PrefsProvider()),
     ChangeNotifierProvider(
@@ -85,7 +86,6 @@ class AccountProviders extends StatelessWidget {
         create: (BuildContext context) => InterviewdataProvider()),
     ChangeNotifierProvider(
         create: (BuildContext context) => NotificationdataProvider()),
-    ChangeNotifierProvider(create: (BuildContext context) => ThemeProvider()),
     ChangeNotifierProvider(create: (BuildContext context) => TempImgStorage()),
   ], child: child);
   }

@@ -187,6 +187,32 @@ void main() {
     expect(store.settings['sdb_theme'], 'dark');
   });
 
+  test('a disappearing restore view preserves a previously verified pair during migration', () async {
+    final store = MemoryStore();
+    final commit = Completer<void>();
+    final started = Completer<void>();
+    final app = AccountSessions((method, args) async {
+      if (method == 'activateSession') {
+        started.complete();
+        await commit.future;
+      }
+      return store.call(method, args);
+    });
+    late SessionAttempt view;
+    final pending = app.restore(
+      (e, t) async => e,
+      onAttempt: (attempt) => view = attempt,
+    );
+    await started.future;
+    app.cancel(view);
+    commit.complete();
+    await expectLater(pending, throwsStateError);
+    expect(store.snapshot.state, 'active');
+    expect(store.snapshot.email, 'prior@example.invalid');
+    expect(store.snapshot.token, 'synthetic');
+    expect(store.snapshot.generation, 1);
+  });
+
   test(
     'disposal during cold verification leaves the prior pair untouched',
     () async {

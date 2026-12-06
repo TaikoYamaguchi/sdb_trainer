@@ -503,36 +503,23 @@ class UserFCMTokenEdit {
 }
 
 class UserDelete {
-  Future<String> _deleteUserFromServer() async {
-    const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/userDelete");
-    var response = await http.delete(
-      url,
-      headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
-      },
-    );
-    if (response.statusCode == 200) {
-      // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
-
-      return utf8.decode(response.bodyBytes);
-    } else {
-      // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
-    }
-  }
-
-  Future<User?> deleteUser() async {
-    String jsonString = await _deleteUserFromServer();
-
-    final jsonResponse = json.decode(jsonString);
-    if (jsonResponse == null) {
-      return null;
-    } else {
-      User user = User.fromJson(jsonResponse);
-      return (user);
-    }
+  Future<void> deleteUser(void Function() closeAccount) async {
+    final sessions = AccountSessions.platform;
+    final epoch = sessions.epoch;
+    final account = await sessions.active();
+    if (!sessions.current(epoch)) throw StateError('Session changed');
+    final url = Uri.parse(LocalHost.getLocalHost() + "/api/userDelete");
+    final response = await http.delete(url, headers: {
+      HttpHeaders.authorizationHeader: 'Bearer ${account.token}',
+    });
+    if (response.statusCode != 200) throw StateError('Deletion unavailable');
+    final deleted = User.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
+    if (deleted.email != account.email) throw StateError('Unexpected deletion result');
+    if (!sessions.current(epoch)) return;
+    // The route may have been dismissed while the authenticated request was in flight.
+    final clearing = sessions.revoke(expected: account.generation);
+    closeAccount();
+    await clearing;
   }
 }
 

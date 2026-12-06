@@ -162,6 +162,13 @@ class AccountSessions {
 
   Future<SessionSnapshot> _read() => _operation('sessionSnapshot', const {});
 
+  Future<SessionSnapshot> active() => _serialized(() async {
+    final session = await _read();
+    if (_revocationPending || session.state != 'active')
+      throw StateError('Login required');
+    return session;
+  });
+
   Future<SessionAttempt> begin() {
     if (_revocationPending) return Future.error(StateError('Sign-out pending'));
     final epoch = ++_epoch;
@@ -176,8 +183,9 @@ class AccountSessions {
   Future<SessionSnapshot> activate(
     SessionAttempt attempt,
     String email,
-    String token,
-  ) => _serialized(() async {
+    String token, {
+    bool restoringExisting = false,
+  }) => _serialized(() async {
     _check(attempt.epoch);
     if (email.isEmpty || token.isEmpty) {
       throw const FormatException('Incomplete login');
@@ -196,7 +204,7 @@ class AccountSessions {
       throw StateError('Unconfirmed login');
     }
     if (!current(attempt.epoch)) {
-      if (!_revocationPending) {
+      if (!restoringExisting && !_revocationPending) {
         // No subsequent local operation can begin until this serialized action ends.
         // The native generation check also protects a newer login from another engine.
         try {
@@ -216,7 +224,7 @@ class AccountSessions {
       }
       throw StateError('Session attempt superseded');
     }
-    _provisional = attempt;
+    if (!restoringExisting) _provisional = attempt;
     return durable;
   });
 
@@ -248,6 +256,7 @@ class AccountSessions {
         (epoch: epoch, generation: before.generation),
         before.email!,
         before.token!,
+        restoringExisting: true,
       );
     } else if (await _serialized(_read) != before) {
       throw StateError('Session changed during restore');

@@ -50,7 +50,7 @@
     }
   });
   const editable = document.querySelector('.note-editable');
-  let selectedLink = '';
+  let selectedLink = null;
   let selectionText = '';
   const commands = new Set(['bold','italic','underline','strikethrough','superscript','subscript',
     'undo','redo','insertUnorderedList','insertOrderedList','justifyLeft','justifyCenter',
@@ -63,14 +63,16 @@
   }
   function rememberSelection() {
     const selection = window.getSelection();
-    if (selection?.rangeCount && editable.contains(selection.anchorNode)) selectionText = selection.toString();
+    selectionText = selection?.rangeCount && editable.contains(selection.anchorNode) ? selection.toString() : '';
+    if (selectedLink && !selectedLink.contains(selection?.anchorNode || null)) selectedLink = null;
     editor.summernote('saveRange');
   }
   for (const event of ['keyup','mouseup','touchend']) editable.addEventListener(event, rememberSelection);
   editable.addEventListener('click', event => {
     const link = event.target.closest('a[href],img[src],video[src],video,audio[src],audio');
+    selectedLink = link;
     if (link) {
-      event.preventDefault(); selectedLink = link.getAttribute('href') || link.getAttribute('src') || link.querySelector('source')?.getAttribute('src') || '';
+      event.preventDefault();
       editor.summernote('saveRange');
     }
   });
@@ -79,14 +81,16 @@
   window.superoEditor = Object.freeze({
     command, restore: () => { editor.summernote('focus'); editor.summernote('restoreRange'); }, save: () => editor.summernote('saveRange'), focus: () => editor.summernote('focus'),
     html: () => clean(editor.summernote('code')),
-    setHtml: html => { editor.summernote('code', clean(html)); editor.summernote('saveRange'); },
-    reset: () => editor.summernote('reset'),
+    setHtml: html => { selectedLink = null; selectionText = ''; editor.summernote('code', clean(html)); editor.summernote('saveRange'); },
+    reset: () => { selectedLink = null; selectionText = ''; editor.summernote('reset'); },
     insert: html => {
       editor.summernote('restoreRange');
       editor.summernote('pasteHTML', clean(html));
       editor.summernote('saveRange');
     },
-    link: () => selectedLink, selection: () => selectionText,
+    link: () => selectedLink && editable.contains(selectedLink)
+        ? selectedLink.getAttribute('href') || selectedLink.getAttribute('src') || selectedLink.querySelector('source')?.getAttribute('src') || ''
+        : '', selection: () => selectionText,
     theme: dark => document.documentElement.classList.toggle('dark', dark)
   });
 })();

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
+import 'package:sdb_trainer/providers/loginState.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
@@ -127,10 +128,14 @@ class _UserProfileState extends State<UserProfile> {
             ),
             onPressed: () async {
               try {
-                final deleted = await UserDelete().deleteUser();
-                if (!mounted || deleted == null || deleted.email.isEmpty) return;
-                Navigator.of(context, rootNavigator: true).pop();
-                await userLogOut(context);
+                final login = context.read<LoginPageProvider>();
+                final user = context.read<UserdataProvider>();
+                final scope = login.accountScope;
+                await UserDelete().deleteUser(() {
+                  if (login.accountScope != scope) return;
+                  user.clearAccount();
+                  login.closeAccount();
+                });
               } catch (_) {
                 if (mounted) showToast('탈퇴를 완료할 수 없습니다.');
               }
