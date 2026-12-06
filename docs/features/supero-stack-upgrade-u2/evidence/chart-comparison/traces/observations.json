@@ -1,0 +1,1820 @@
+{
+  "multi-year": {
+    "ticks": [
+      "2022년",
+      "2024년",
+      "2026년"
+    ],
+    "tooltip": "2027년 1월 1일 · 1rm 77"
+  },
+  "sub-hour": {
+    "ticks": [
+      "10:05",
+      "10:20"
+    ],
+    "tooltip": "1월 1일 10:26 · 1rm 77"
+  },
+  "new-year-minutes": {
+    "ticks": [
+      "2026. 12. 31. 23:45",
+      "2027. 1. 1. 00:00",
+      "2027. 1. 1. 00:15"
+    ]
+  },
+  "tooltip-light": {
+    "foreground": 4278190080,
+    "background": 4294112245,
+    "contrast": 18.914200381089323
+  },
+  "tooltip-dark": {
+    "foreground": 4294967295,
+    "background": 4280624940,
+    "contrast": 14.944062588448215
+  },
+  "weight-light": {
+    "plot": "Rect.fromLTRB(73.2, 171.0, 438.8, 365.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "1월 1일",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 85.15887850485916
+      },
+      {
+        "text": "1월 4일",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 187.66355140205545
+      },
+      {
+        "text": "1월 7일",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 290.16822429925173
+      },
+      {
+        "text": "1월 10일",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 392.672897196448
+      }
+    ],
+    "points": [
+      "Offset(85.2, 219.5)",
+      "Offset(153.5, 316.5)",
+      "Offset(153.5, 268.0)",
+      "Offset(426.8, 365.0)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4278190080,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 400.0)",
+      "Offset(276.6, 400.0)"
+    ]
+  },
+  "weight-dark": {
+    "plot": "Rect.fromLTRB(73.2, 171.0, 438.8, 365.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "Jan 1",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 85.15887850485916
+      },
+      {
+        "text": "Jan 4",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 187.66355140205545
+      },
+      {
+        "text": "Jan 7",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 290.16822429925173
+      },
+      {
+        "text": "Jan 10",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 392.672897196448
+      }
+    ],
+    "points": [
+      "Offset(85.2, 219.5)",
+      "Offset(153.5, 316.5)",
+      "Offset(153.5, 268.0)",
+      "Offset(426.8, 365.0)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4294967295,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 400.0)",
+      "Offset(276.6, 400.0)"
+    ]
+  },
+  "weight-pinch": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(187.9, 309.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "weight-double": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          0.7199999999999995,
+          9.28,
+          74.4,
+          77.6
+        ],
+        "fractions": [
+          0.8,
+          0.7999999999999972
+        ],
+        "ticks": [
+          {
+            "text": "1월 4일",
+            "tick": "[<'date-tick-3.0'>]",
+            "labelCenterX": 170.57943925252272
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 298.710280374018
+          },
+          {
+            "text": "1월 10일",
+            "tick": "[<'date-tick-9.0'>]",
+            "labelCenterX": 404.8000000001863
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(187.9, 309.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "weight-rectangle": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 109.5647530041916
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 207.18825100152142
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 304.81174899885116
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 402.435246996181
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(187.9, 309.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "statistics-light": {
+    "plot": "Rect.fromLTRB(42.0, 129.0, 470.0, 323.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "1월 1일",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 56.0
+      },
+      {
+        "text": "1월 4일",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 176.00000000000003
+      },
+      {
+        "text": "1월 7일",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 296.0
+      },
+      {
+        "text": "1월 10일",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 416.0
+      }
+    ],
+    "points": [
+      "Offset(56.0, 177.5)",
+      "Offset(136.0, 274.5)",
+      "Offset(136.0, 226.0)",
+      "Offset(456.0, 323.0)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4278190080,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 358.0)",
+      "Offset(276.6, 358.0)"
+    ]
+  },
+  "statistics-dark": {
+    "plot": "Rect.fromLTRB(42.0, 129.0, 470.0, 323.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "Jan 1",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 56.0
+      },
+      {
+        "text": "Jan 4",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 176.00000000000003
+      },
+      {
+        "text": "Jan 7",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 296.0
+      },
+      {
+        "text": "Jan 10",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 416.0
+      }
+    ],
+    "points": [
+      "Offset(56.0, 177.5)",
+      "Offset(136.0, 274.5)",
+      "Offset(136.0, 226.0)",
+      "Offset(456.0, 323.0)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4294967295,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 358.0)",
+      "Offset(276.6, 358.0)"
+    ]
+  },
+  "statistics-pinch": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 267.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "statistics-double": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          0.7199999999999995,
+          9.28,
+          74.4,
+          77.6
+        ],
+        "fractions": [
+          0.8,
+          0.7999999999999972
+        ],
+        "ticks": [
+          {
+            "text": "1월 4일",
+            "tick": "[<'date-tick-3.0'>]",
+            "labelCenterX": 156.0
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 306.0
+          },
+          {
+            "text": "1월 10일",
+            "tick": "[<'date-tick-9.0'>]",
+            "labelCenterX": 436.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 267.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "statistics-rectangle": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 267.6)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "compact-light": {
+    "plot": "Rect.fromLTRB(122.0, 381.5, 390.0, 525.5)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "1월 1일",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 130.76635514018693
+      },
+      {
+        "text": "1월 8일",
+        "tick": "[<'date-tick-7.0'>]",
+        "labelCenterX": 306.0934579439253
+      }
+    ],
+    "points": [
+      "Offset(130.8, 417.5)",
+      "Offset(180.9, 489.5)",
+      "Offset(180.9, 453.5)",
+      "Offset(381.2, 525.5)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4278190080,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 560.5)",
+      "Offset(276.6, 560.5)"
+    ]
+  },
+  "compact-dark": {
+    "plot": "Rect.fromLTRB(122.0, 381.5, 390.0, 525.5)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "ticks": [
+      {
+        "text": "Jan 1",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 130.76635514018693
+      },
+      {
+        "text": "Jan 8",
+        "tick": "[<'date-tick-7.0'>]",
+        "labelCenterX": 306.0934579439253
+      }
+    ],
+    "points": [
+      "Offset(130.8, 417.5)",
+      "Offset(180.9, 489.5)",
+      "Offset(180.9, 453.5)",
+      "Offset(381.2, 525.5)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4294967295,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(216.2, 560.5)",
+      "Offset(276.6, 560.5)"
+    ]
+  },
+  "compact-pinch": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "compact-double": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          0.7199999999999995,
+          9.28,
+          74.4,
+          77.6
+        ],
+        "fractions": [
+          0.8,
+          0.7999999999999972
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "compact-rectangle": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      74.0,
+      78.0
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          74.6,
+          77.4
+        ],
+        "fractions": [
+          0.7,
+          0.7000000000000028
+        ],
+        "ticks": [
+          {
+            "text": "1월 6일",
+            "tick": "[<'date-tick-5.0'>]",
+            "labelCenterX": 256.0
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        74.0,
+        76.8
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        75.2,
+        78.0
+      ]
+    ],
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
+    "tooltip": "1월 3일 · 몸무게 76",
+    "sourceIndex": null
+  },
+  "exercise-light": {
+    "plot": "Rect.fromLTRB(42.0, 10.0, 470.0, 204.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      72.0,
+      123.36
+    ],
+    "ticks": [
+      {
+        "text": "1월 1일",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 56.0
+      },
+      {
+        "text": "1월 4일",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 176.00000000000003
+      },
+      {
+        "text": "1월 7일",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 296.0
+      },
+      {
+        "text": "1월 10일",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 416.0
+      }
+    ],
+    "points": [
+      "Offset(56.0, 136.0)",
+      "Offset(136.0, 173.8)",
+      "Offset(136.0, 60.5)",
+      "Offset(456.0, 98.2)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4279242770,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(221.2, 239.0)",
+      "Offset(277.8, 239.0)"
+    ]
+  },
+  "exercise-dark": {
+    "plot": "Rect.fromLTRB(42.0, 10.0, 470.0, 204.0)",
+    "domain": [
+      -0.35000000000000003,
+      10.35,
+      72.0,
+      123.36
+    ],
+    "ticks": [
+      {
+        "text": "Jan 1",
+        "tick": "[<'date-tick-0.0'>]",
+        "labelCenterX": 56.0
+      },
+      {
+        "text": "Jan 4",
+        "tick": "[<'date-tick-3.0'>]",
+        "labelCenterX": 176.00000000000003
+      },
+      {
+        "text": "Jan 7",
+        "tick": "[<'date-tick-6.0'>]",
+        "labelCenterX": 296.0
+      },
+      {
+        "text": "Jan 10",
+        "tick": "[<'date-tick-9.0'>]",
+        "labelCenterX": 416.0
+      }
+    ],
+    "points": [
+      "Offset(56.0, 136.0)",
+      "Offset(136.0, 173.8)",
+      "Offset(136.0, 60.5)",
+      "Offset(456.0, 98.2)"
+    ],
+    "lineWidth": 5.0,
+    "goalColor": 4279242770,
+    "gradient": [
+      3019661480,
+      3866765515,
+      3866765515,
+      3019661480
+    ],
+    "markerSize": "Size(6.0, 6.0)",
+    "markerBorder": 3.0,
+    "legendCenters": [
+      "Offset(221.2, 239.0)",
+      "Offset(277.8, 239.0)"
+    ]
+  },
+  "exercise-pinch": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      72.0,
+      123.36
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        72.0,
+        107.952
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        87.408,
+        123.36
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 82.1)",
+    "tooltip": "1월 3일 · 1rm 110",
+    "sourceIndex": 2
+  },
+  "exercise-double": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      72.0,
+      123.36
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          0.7199999999999995,
+          9.28,
+          77.136,
+          118.224
+        ],
+        "fractions": [
+          0.8,
+          0.8000000000000002
+        ],
+        "ticks": [
+          {
+            "text": "1월 4일",
+            "tick": "[<'date-tick-3.0'>]",
+            "labelCenterX": 156.0
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 306.0
+          },
+          {
+            "text": "1월 10일",
+            "tick": "[<'date-tick-9.0'>]",
+            "labelCenterX": 436.0
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        72.0,
+        107.952
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        87.408,
+        123.36
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 82.1)",
+    "tooltip": "1월 3일 · 1rm 110",
+    "sourceIndex": 2
+  },
+  "exercise-rectangle": {
+    "fullDomain": [
+      -0.35000000000000003,
+      10.35,
+      72.0,
+      123.36
+    ],
+    "interactions": [
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      },
+      {
+        "viewport": [
+          1.2550000000000001,
+          8.745,
+          79.70400000000001,
+          115.656
+        ],
+        "fractions": [
+          0.7,
+          0.7
+        ],
+        "ticks": [
+          {
+            "text": "1월 3일",
+            "tick": "[<'date-tick-2.0'>]",
+            "labelCenterX": 84.57142857142857
+          },
+          {
+            "text": "1월 5일",
+            "tick": "[<'date-tick-4.0'>]",
+            "labelCenterX": 198.8571428571429
+          },
+          {
+            "text": "1월 7일",
+            "tick": "[<'date-tick-6.0'>]",
+            "labelCenterX": 313.14285714285717
+          },
+          {
+            "text": "1월 9일",
+            "tick": "[<'date-tick-8.0'>]",
+            "labelCenterX": 427.4285714285715
+          }
+        ]
+      }
+    ],
+    "panEnds": [
+      [
+        2.8600000000000003,
+        10.35,
+        72.0,
+        107.952
+      ],
+      [
+        -0.35000000000000003,
+        7.14,
+        87.408,
+        123.36
+      ]
+    ],
+    "postZoomHitPixel": "Offset(176.3, 82.1)",
+    "tooltip": "1월 3일 · 1rm 110",
+    "sourceIndex": 2
+  }
+}

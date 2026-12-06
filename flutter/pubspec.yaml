@@ -23,7 +23,8 @@ version: 1.5.9+121
 
 
 environment:
-  sdk: ">=3.3.0 <4.0.0"
+  sdk: ">=3.14.2 <4.0.0"
+  flutter: ">=3.50.2"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -38,60 +39,69 @@ dependencies:
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  tutorial: ^1.0.9
-  flutter_svg: ^2.2.4
-  table_calendar: ^3.2.0
-  intl: ^0.20.2
-  syncfusion_flutter_charts: ^32.2.9
-  transition: ^2.0.2
-  http: ^1.6.0
-  provider: ^6.1.5+1
-  flutter_secure_storage: ^10.0.0
-  fluttertoast: ^9.0.0
-  dio: ^5.9.2
-  kakao_flutter_sdk: ^1.10.0
-  shared_preferences: ^2.5.4
-  google_sign_in: ^7.2.0
-  like_button: ^2.1.0
-  image_picker: ^1.2.1
-  vibration: ^3.1.8
-  flutter_keyboard_visibility: ^6.0.0
-  flutter_slidable: ^4.0.3
-  expandable: ^5.0.1
-  launch_review: ^3.0.1
-  step_progress_indicator: ^1.0.2
-  firebase_messaging: ^16.1.2
-  firebase_core: ^4.5.0
-  flutter_local_notifications: ^21.0.0
-  cached_network_image: ^3.4.1
-  smooth_page_indicator: ^2.0.1
-  just_the_tooltip: ^0.0.12
-  chips_choice: ^3.0.1
-  percent_indicator: ^4.2.5
-  circular_countdown_timer: ^0.2.4
-  confetti: ^0.8.0
-  sign_in_with_apple: ^7.0.1
-  firebase_auth: ^6.2.0
-  firebase_analytics: ^12.1.3
-  custom_sliding_segmented_control: ^1.8.5
-  flutter_email_sender: ^8.0.0
-  device_info_plus: ^12.3.0
-  package_info_plus: ^9.0.0
-  share_plus: ^12.0.1
-  in_app_review: ^2.0.11
-  image: ^4.8.0
-  typicons_flutter: ^0.5.0
-  google_mobile_ads: ^7.0.0
-  zoom_pinch_overlay: ^1.4.3
-  permission_handler: ^12.0.1
-  flutter_cache_manager: ^3.4.1
-  html_editor_enhanced: ^2.7.1
-  html: ^0.15.6
-  url_launcher: ^6.3.2
-  flutter_flip_card: ^0.0.6
-  carousel_slider: ^5.1.2
+  tutorial: 1.0.9
+  flutter_svg: 2.5.1
+  table_calendar: 3.3.0
+  intl: 0.20.3
+  fl_chart: 1.3.2
+  material_ui: 1.12.0
+  cupertino_ui: 1.1.7
+  transition: 2.0.2
+  http: 1.6.0
+  provider: 6.1.5+1
+  flutter_secure_storage:
+    path: ../third_party/flutter_secure_storage
+  fluttertoast: 10.0.3
+  dio: 5.11.1
+  kakao_flutter_sdk: 2.1.0
+  shared_preferences: 2.5.6
+  google_sign_in: 7.2.0
+  like_button: 2.1.0
+  image_picker: 1.2.4
+  vibration: 3.3.0
+  flutter_keyboard_visibility: 7.0.1
+  flutter_slidable: 5.2.0
+  expandable: 5.0.1
+  step_progress_indicator: 1.0.2
+  firebase_messaging: 17.1.0
+  firebase_core: 5.2.0
+  flutter_local_notifications: 23.0.4
+  cached_network_image: 4.1.1
+  smooth_page_indicator: 3.0.0
+  just_the_tooltip: 0.0.12
+  chips_choice: 3.0.1
+  percent_indicator: 4.2.5
+  circular_countdown_timer: 0.2.4
+  confetti: 0.8.0
+  sign_in_with_apple: 8.2.0
+  firebase_auth: 7.1.0
+  firebase_analytics: 13.1.0
+  custom_sliding_segmented_control: 2.0.0
+  flutter_email_sender: 11.2.0
+  device_info_plus: 13.3.0
+  package_info_plus: 10.2.2
+  share_plus: 13.3.1
+  in_app_review: 2.0.12
+  image: 4.13.1
+  typicons_flutter: 0.5.0
+  google_mobile_ads: 9.2.0
+  zoom_pinch_overlay: 1.4.3
+  permission_handler: 13.0.2
+  flutter_cache_manager: 3.5.0
+  webview_flutter: 4.14.1
+  file_picker: 13.4.1
+  html: 0.15.7
+  url_launcher: 6.3.3
+  flutter_flip_card: 1.1.1
+  carousel_slider: 5.1.2
 
 dev_dependencies:
+  url_launcher_platform_interface: 2.3.2
+  firebase_analytics_platform_interface: 6.1.0
+  firebase_core_platform_interface: 8.2.0
+  firebase_messaging_platform_interface: 4.12.0
+  image_picker_platform_interface: 2.11.2
+  webview_flutter_platform_interface: 2.15.1
   flutter_test:
     sdk: flutter
 
@@ -101,7 +111,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^6.0.0
+  flutter_lints: 6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -120,6 +130,7 @@ flutter:
     - assets/json/
     - assets/png/
     - assets/gif/
+    - assets/editor/
     - assets/jpeg/
 
   # An image asset can refer to one or more resolution-specific "variants", see

@@ -1,32 +1,15 @@
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_flip_card/flipcard/flip_card.dart';
-import 'package:flutter_flip_card/flutter_flip_card.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-import 'package:sdb_trainer/pages/feed/friendHistory.dart';
 import 'package:sdb_trainer/pages/mystat/calendar_card.dart';
 import 'package:sdb_trainer/pages/mystat/weight_card.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
-import 'package:sdb_trainer/src/model/exerciseList.dart';
-import 'package:sdb_trainer/src/model/userdata.dart';
-import 'package:sdb_trainer/src/utils/alerts.dart';
-import 'package:table_calendar/table_calendar.dart';
 import 'package:intl/intl.dart';
-import 'package:intl/date_symbol_data_local.dart';
-import 'package:transition/transition.dart';
-import '../../repository/history_repository.dart';
 import '../../src/model/historydata.dart';
-import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:sdb_trainer/providers/chartIndexState.dart';
 import 'package:sdb_trainer/providers/staticPageState.dart';
 import 'package:provider/provider.dart';
-import 'package:sdb_trainer/providers/historydata.dart';
-import 'package:sdb_trainer/providers/exercisesdata.dart';
-import 'package:flutter/cupertino.dart';
-import 'dart:ui' as ui;
-import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 
 class MyStat extends StatefulWidget {
   const MyStat({Key? key}) : super(key: key);
@@ -37,8 +20,6 @@ class MyStat extends StatefulWidget {
 
 class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
   List<Widget> statSliders = [];
-  TooltipBehavior? _tooltipBehavior;
-  ZoomPanBehavior? _zoomPanBehavior;
   var _userProvider;
   var _tapPosition;
   bool _bodyWeightChartIsOpen = true;
@@ -59,21 +40,13 @@ class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
       }
     });
     _tapPosition = const Offset(0.0, 0.0);
-    _tooltipBehavior = TooltipBehavior(enable: true);
-    _zoomPanBehavior = ZoomPanBehavior(
-        enablePinching: true,
-        enableDoubleTapZooming: true,
-        enableSelectionZooming: true,
-        selectionRectBorderColor: Colors.red,
-        selectionRectBorderWidth: 2,
-        selectionRectColor: Colors.grey,
-        enablePanning: true,
-        maximumZoomLevel: 0.7);
     super.initState();
   }
 
   @override
   void dispose() {
+    keyboardSubscription.cancel();
+    _exSearchCtrl.dispose();
     super.dispose();
   }
 

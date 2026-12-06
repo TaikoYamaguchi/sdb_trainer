@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/famous_repository.dart';
 
-class FamousdataProvider extends ChangeNotifier {
+class FamousdataProvider extends AccountDataNotifier {
   var _famousdata;
   get famousdata => _famousdata;
   var _download;
@@ -49,7 +49,9 @@ class FamousdataProvider extends ChangeNotifier {
   }
 
   getdata() {
+    final epoch = sessionEpoch;
     FamousRepository.loadFamousdata().then((value) {
+      if (!accepts(epoch)) return;
       _famousdata = value;
       notifyListeners();
     });

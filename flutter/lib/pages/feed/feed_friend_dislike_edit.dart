@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:like_button/like_button.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
@@ -25,14 +25,9 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
 
-    return WillPopScope(
-      child: Scaffold(
+    return Scaffold(
         appBar: _appbarWidget(),
         body: _dislikeEditWidget(),
-      ),
-      onWillPop: () async {
-        return true;
-      },
     );
   }
 

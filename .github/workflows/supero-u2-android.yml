@@ -1,0 +1,157 @@
+name: Supero U2 Android rehearsal
+on:
+  push:
+    branches: [agent/issue-7-supero-u2]
+    paths:
+      - '.github/workflows/supero-u2-android.yml'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
+      - '!docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/*product*'
+      - '!docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt'
+      - 'third_party/flutter_secure_storage/**'
+      - 'flutter/tool/storage-sources.json'
+      - 'flutter/tool/verify_storage_source.py'
+permissions: {}
+jobs:
+  prior:
+    name: Prior app-owned paths (${{ matrix.storage }}, API 30)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - storage: '9.2.2'
+            format: CBC
+            prior_code: 120
+            source: '2fb329303f3863d2c5846e54b2985c52d2fe6ba1'
+            sdk: '3.22.3'
+            revision: 'b0850beeb25f6d5b10426284f506557f66181b36'
+          - storage: '10.0.0'
+            format: GCM
+            prior_code: 121
+            source: 'b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f'
+            sdk: '3.50.2'
+            revision: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      API: '30'
+      PRIOR_FORMAT: ${{ matrix.format }}
+      PRIOR_CODE: ${{ matrix.prior_code }}
+      PRIOR_STORAGE: ${{ matrix.storage }}
+      PRIOR_SOURCE: ${{ matrix.source }}
+      PRIOR_SDK: ${{ matrix.sdk }}
+      PRIOR_REVISION: ${{ matrix.revision }}
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Reuse public Maven artifacts for the isolated builds
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1
+          key: supero-u2-public-maven-v1-${{ runner.os }}-android-${{ matrix.storage }}
+          restore-keys: |
+            supero-u2-public-maven-v1-${{ runner.os }}-
+      - name: Prepare the pinned Flutter SDK and allowlisted fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/reviewed"
+          cd "$RUNNER_TEMP/reviewed"
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" "$PRIOR_SOURCE"
+          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage flutter/tool/{verify_storage_source.py,storage-sources.json}
+          python3 flutter/tool/verify_storage_source.py
+          git clone --branch "$PRIOR_SDK" --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$PRIOR_REVISION"
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          flutter --version
+          flutter precache --android
+          LAB="$PWD/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
+          flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/prior"
+          python3 "$LAB/prepare_prior.py" "$PWD" "$RUNNER_TEMP/prior" --storage "$PRIOR_STORAGE"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Synthetic U2 Rehearsal"
+          cd "$RUNNER_TEMP/prior"
+          flutter pub get --enforce-lockfile
+          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number="$PRIOR_CODE" --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$apk"
+          sha256sum "$apk" pubspec.lock prior-inputs.json
+      - name: Build paired storage candidate and verify update identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reviewed"
+          sdk="$RUNNER_TEMP/flutter"
+          if [[ "$PRIOR_SDK" != 3.50.2 ]]; then
+            sdk="$RUNNER_TEMP/flutter-candidate"
+            git clone --branch 3.50.2 --depth 1 https://github.com/flutter/flutter.git "$sdk"
+          fi
+          test "$(git -C "$sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          test -f "$U2_TEST_KEYSTORE"
+          flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/candidate"
+          python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_storage.py "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/candidate"
+          flutter pub get --enforce-lockfile
+          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=122 --no-pub
+          prior="$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+          candidate="$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+          buildtools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          for app in "$prior" "$candidate"; do
+            "$buildtools/apksigner" verify --print-certs "$app" > "$app.certs"
+            "$buildtools/aapt" dump badging "$app" | sed -n '1p' > "$app.identity"
+            cat "$app.identity"
+            sha256sum "$app"
+          done
+          grep -F "package: name='com.tk_lck.supero' versionCode='$PRIOR_CODE'" "$prior.identity"
+          grep -F "package: name='com.tk_lck.supero' versionCode='122'" "$candidate.identity"
+          grep -F 'certificate SHA-256 digest:' "$prior.certs" > "$RUNNER_TEMP/prior-cert"
+          grep -F 'certificate SHA-256 digest:' "$candidate.certs" > "$RUNNER_TEMP/candidate-cert"
+          diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/candidate-cert"
+          cat "$RUNNER_TEMP/candidate-cert"
+      - name: Build the separately identified fault-instrumented update
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/flutter"
+          if [[ "$PRIOR_SDK" != 3.50.2 ]]; then sdk="$RUNNER_TEMP/flutter-candidate"; fi
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          cd "$RUNNER_TEMP/candidate"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/unmodified-candidate.apk"
+          lab="$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
+          python3 "$lab/prepare_faults.py" "$PWD"
+          flutter pub get --enforce-lockfile
+          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=123 --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$tools/apksigner" verify --print-certs "$apk" | grep -F 'certificate SHA-256 digest:' > "$RUNNER_TEMP/fault-cert"
+          diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/fault-cert"
+          "$tools/aapt" dump badging "$apk" | sed -n '1p' | grep -F "package: name='com.tk_lck.supero' versionCode='123'"
+          sha256sum "$apk"
+      - name: Build the intervening published 10.0.0 application for the chronological update
+        if: matrix.format == 'CBC'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reviewed"
+          git fetch --filter=blob:none --no-tags --depth=1 origin b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter-candidate/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/intermediate"
+          python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_prior.py "$PWD" "$RUNNER_TEMP/intermediate" --storage 10.0.0
+          cd "$RUNNER_TEMP/intermediate"
+          flutter pub get --enforce-lockfile
+          # Historical releases both declared 121. The lab builds use 120, 121, 122.
+          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define=U2_PRIOR_FORMAT=GCM --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$tools/apksigner" verify --print-certs "$apk" | grep -F 'certificate SHA-256 digest:' > "$RUNNER_TEMP/intermediate-cert"
+          diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/intermediate-cert"
+          "$tools/aapt" dump badging "$apk" | sed -n '1p' | grep -F "package: name='com.tk_lck.supero' versionCode='121'"
+          sha256sum "$apk"
+      - name: Install and boot a disposable AOSP emulator
+        env:
+          U2_DEVICE_TEST: prior
+        run: bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh"

@@ -5,12 +5,12 @@ import 'package:sdb_trainer/localhost.dart';
 import 'package:http/http.dart' as http;
 import 'dart:io';
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/model/historydata.dart';
 
 class ExerciseService {
   static Future<String> _loadSDBdataFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/history/" + user_email!);
@@ -103,7 +103,7 @@ class HistorydataPagination {
 
 class HistorydataFriends {
   Future<String> _loadFriendsSDBdataFromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url = Uri.parse(
         LocalHost.getLocalHost() + "/api/historyFriends/${user_email}");
@@ -311,7 +311,7 @@ class HistoryVisibleEdit {
     required this.status,
   });
   Future<String> _historyVisibleEditfromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var formData = Map<String, dynamic>();
     formData["history_id"] = history_id;
@@ -346,7 +346,7 @@ class HistoryDelete {
     required this.history_id,
   });
   Future<String> _historyDeletefromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(
@@ -383,7 +383,7 @@ class HistoryImageEdit {
               img.path,
             ))
         .toList();
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
     var formData = FormData.fromMap({'files': _files});
     var dio = Dio();
@@ -404,14 +404,8 @@ class HistoryImageEdit {
   }
 
   Future<SDBdata?> patchHistoryImage() async {
-    var jsonString = await _patchHistoryImageFromServer();
-    // ignore: unnecessary_null_comparison
-    if (jsonString == null) {
-      return null;
-    } else {
-      SDBdata user = SDBdata.fromJson(jsonString);
-      return (user);
-    }
+    final record = await _patchHistoryImageFromServer();
+    return SDBdata.fromJson(record);
   }
 }
 
@@ -423,7 +417,7 @@ class HistoryImagePut {
     required this.images,
   });
   Future<String> _historyImageListEditfromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
 
     var formData = Map<String, dynamic>();
@@ -460,7 +454,7 @@ class HistoryImageDelete {
     required this.history_id,
   });
   Future<String> _historyImageDeletefromServer() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(

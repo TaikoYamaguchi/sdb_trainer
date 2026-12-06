@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userpreference.dart';
@@ -124,12 +124,19 @@ class _UserNotificationState extends State<UserNotification> {
                                 thumbDecoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
                                     color: Theme.of(context).primaryColor),
-                                onValueChanged: (bool value) {
+                                onValueChanged: (bool value) async {
                                   if (!provider.systemNotification!) {
                                     openAppSettings();
                                   }
-                                  provider.setAlarmPrefs(value);
-                                  fcmSetting();
+                                  try {
+                                    await provider.setAlarmPrefs(value);
+                                    await fcmSetting();
+                                  } catch (_) {
+                                    if (mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(content: Text('알림 설정을 완료할 수 없습니다.')));
+                                    }
+                                  }
                                 }),
                           )
                         ]),

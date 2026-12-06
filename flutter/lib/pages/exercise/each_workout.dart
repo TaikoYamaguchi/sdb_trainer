@@ -1,6 +1,5 @@
-import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:provider/provider.dart';
@@ -278,11 +277,9 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         return Column(children: [
           ReorderableListView.builder(
               physics: scrollable ? const NeverScrollableScrollPhysics() : null,
-              onReorder: (int oldIndex, int newIndex) {
+              onReorderItem: (int oldIndex, int newIndex) {
                 setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
+
                   final item = exlist.removeAt(oldIndex);
                   exlist.insert(newIndex, item);
                   if (oldIndex == _routinetimeProvider.nowoneindex &&

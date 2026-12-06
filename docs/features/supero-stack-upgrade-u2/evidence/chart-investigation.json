@@ -1,0 +1,209 @@
+{
+  "source_revision": "b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f",
+  "date": "2026-12-06",
+  "runner": "macOS 26.4.1 arm64",
+  "sdk": {
+    "flutter": "3.50.2",
+    "dart": "3.14.2",
+    "framework": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75"
+  },
+  "package": {
+    "name": "fl_chart",
+    "version": "1.3.2",
+    "archive_sha256": "19e4b58179f77b0858ddb9f2db321394e466cba7b2b918b0af7abd79754a1de9",
+    "license": "MIT"
+  },
+  "graph": {
+    "source_manifest": "docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/webview-store.pubspec.yaml",
+    "source_sha256": "f77a26006ffb94a2838ba35c4b043a2322f3f5ccddfa4de84427992b1137e6c9",
+    "only_replacement": {
+      "syncfusion_flutter_charts: 35.2.15": "fl_chart: 1.3.2"
+    },
+    "manifest_sha256": "55127a1119ebf28a0e07c79abdfd441463f9adc4abc998cc459db6f0791be7ec",
+    "lock_sha256": "081967cb813291582be82dd9f286803787df61e879e6a76e3d6d2442ee82d057",
+    "package_count": 239,
+    "commercial_packages_in_new_cache": 0,
+    "commands": [
+      {
+        "cmd": "flutter pub get",
+        "exit": 0
+      },
+      {
+        "cmd": "flutter pub get --enforce-lockfile",
+        "exit": 0
+      },
+      {
+        "cmd": "flutter pub outdated --json",
+        "exit": 0
+      }
+    ],
+    "outdated": [
+      {
+        "package": "animated_checkmark",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "1.0.1"
+        },
+        "upgradable": {
+          "version": "1.0.1"
+        },
+        "resolvable": {
+          "version": "1.0.1"
+        },
+        "latest": {
+          "version": "3.1.0"
+        }
+      },
+      {
+        "package": "cross_file",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "0.3.5+5"
+        },
+        "upgradable": {
+          "version": "0.3.5+5"
+        },
+        "resolvable": {
+          "version": "0.3.5+5"
+        },
+        "latest": {
+          "version": "0.4.0"
+        }
+      },
+      {
+        "package": "material_color_utilities",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "0.13.0"
+        },
+        "upgradable": {
+          "version": "0.13.0"
+        },
+        "resolvable": {
+          "version": "0.13.0"
+        },
+        "latest": {
+          "version": "0.13.1"
+        }
+      },
+      {
+        "package": "pointycastle",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "3.9.1"
+        },
+        "upgradable": {
+          "version": "3.9.1"
+        },
+        "resolvable": {
+          "version": "3.9.1"
+        },
+        "latest": {
+          "version": "4.0.0"
+        }
+      },
+      {
+        "package": "test_api",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "0.7.14"
+        },
+        "upgradable": {
+          "version": "0.7.14"
+        },
+        "resolvable": {
+          "version": "0.7.14"
+        },
+        "latest": {
+          "version": "0.7.15"
+        }
+      },
+      {
+        "package": "widget_event",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "1.11.0"
+        },
+        "upgradable": {
+          "version": "1.11.0"
+        },
+        "resolvable": {
+          "version": "1.11.0"
+        },
+        "latest": {
+          "version": "2.0.1"
+        }
+      },
+      {
+        "package": "xml",
+        "kind": "transitive",
+        "isDiscontinued": false,
+        "replacedBy": null,
+        "isCurrentRetracted": false,
+        "isCurrentAffectedByAdvisory": false,
+        "current": {
+          "version": "7.0.1"
+        },
+        "upgradable": {
+          "version": "7.0.1"
+        },
+        "resolvable": {
+          "version": "7.0.1"
+        },
+        "latest": {
+          "version": "7.2.0"
+        }
+      }
+    ]
+  },
+  "gesture_probe": {
+    "command": "flutter test --no-pub --reporter expanded",
+    "exit": 1,
+    "pass": [
+      "touch reports middle exercise index",
+      "pinch changes the visible range"
+    ],
+    "fail": [
+      {
+        "test": "double tap zooms as requested by the existing screens",
+        "expected": "scale > 1",
+        "actual": 1.0
+      },
+      {
+        "test": "long press and drag zooms into a selection rectangle",
+        "expected": "scale > 1",
+        "actual": 1.0
+      }
+    ],
+    "input_sha256": {
+      "chart-probe.pubspec.lock": "3719da2feb533a1be62378d40005ac63c0a86b039b14f22e6938ea24b4fecc85",
+      "chart-probe.pubspec.yaml": "361dfe8daa47cbcb58484b721537bfcce5f3367dd3947cc96a9e8c7d96bbddc0",
+      "chart_probe_test.dart": "862e71ae6344ca8cb41155207368c13d7bee7d433e807a9832b6d42f72fc4180"
+    }
+  },
+  "limits": "Unadapted OSS widget in Flutter test. No proprietary package execution, production service, Android device, application build or whole-chart equivalence assessment."
+}

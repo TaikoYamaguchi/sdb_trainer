@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ProfileNickname extends StatefulWidget {
   const ProfileNickname({Key? key}) : super(key: key);
@@ -176,7 +176,7 @@ class _ProfileNicknameState extends State<ProfileNickname> {
   }
 
   void _editCheck() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageToken = await storage.read(key: "sdb_token");
     if (_userNicknameCtrl.text != "" && _isNickNameused == false) {
       UserEdit(

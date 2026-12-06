@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:like_button/like_button.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
@@ -32,14 +32,9 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
       _usersdata = _userProvider.userFriendsAll;
     }
 
-    return WillPopScope(
-      child: Scaffold(
+    return Scaffold(
         appBar: _appbarWidget(),
         body: _friend_searchWidget(),
-      ),
-      onWillPop: () async {
-        return true;
-      },
     );
   }
 

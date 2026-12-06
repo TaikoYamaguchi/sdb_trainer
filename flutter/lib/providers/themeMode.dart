@@ -1,5 +1,5 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter/widgets.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ThemeProvider extends ChangeNotifier {
   var _userFontSize;
@@ -8,7 +8,7 @@ class ThemeProvider extends ChangeNotifier {
   get userThemeDark => _userThemeDark;
 
   Future<double> getUserFontsize() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     _userFontSize = 0.8;
     try {
       var _fontsize = await storage.read(key: "sdb_fontSize");
@@ -29,7 +29,7 @@ class ThemeProvider extends ChangeNotifier {
   }
 
   setUserFontsize(double fontSize) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     try {
       await storage.write(
           key: "sdb_fontSize", value: fontSize.toStringAsFixed(1));
@@ -41,7 +41,7 @@ class ThemeProvider extends ChangeNotifier {
   }
 
   Future<String> getUserTheme() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     _userThemeDark = "white";
     try {
       var _userThemeStorage = await storage.read(key: "sdb_theme");
@@ -67,7 +67,7 @@ class ThemeProvider extends ChangeNotifier {
   }
 
   setUserTheme(String theme) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     try {
       await storage.write(key: "sdb_theme", value: theme);
       _userThemeDark = theme;

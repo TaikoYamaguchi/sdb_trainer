@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u2",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Findings in severity order. No blockers or medium findings. Low — plan.md:27,77 requires full release lint on the tracked product and states the outputs to check, but does not explicitly name a lint report or Gradle task execution record to keep alongside the two binary digests. The trial release log itself proved compilation but did not show a complete lint report. For easy independent inspection, retain the invoked lint task paths/outcomes and report with the compiler logs. This is an evidence-packaging detail; requiring full release lint is already explicit. No plan patch is required to start implementation.\n\nReviewer session /root/prior_fixture_review, separate from author /root. I examined the immutable tree 083d033e541b79ee09de248b9e82b07de355d4e2. The two evaluated artifact hashes below were recomputed from raw Git blobs. The official prompt SHA-256 was 5981b5ce159a24ad1d65afb4872c69a1efb8b65b524dda3962217babfe452199. The approved-spec report references the same spec bytes. Direct comparison against a2d48ed3 shows the plan changed only its spec digest and added the AGP implementation paragraph. No storage, session, editor, chart, analyzer, update or review exit requirements were removed. The outer spec and phase plan rehashed to 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. git merge-base --is-ancestor confirmed that the required U1 revision is in the reviewed history. I checked the actual tracked source, third-party repair and test inventory, runner definitions, raw trial logs, CI job identities, the published Google Maven POM and Google's compatibility/fix table. The score is my assessment of readiness.\n\nThe independent evidence supports planning the patch. Both historical CI runs concluded failure, on different product commits. The 9.3.1 job reached :firebase_core:lintVitalAnalyzeRelease and failed in JavaDocParser/List.removeLast. The isolated 9.3.3 job emitted release APK and AAB checksums and then exited 137 before app launch was demonstrated. Neither establishes the outcome of a tracked-pin run, a controlled same-source A/B trial, or an in-place update. No earlier numeric review score was used.\n\nRubric total 30 + 25 + 20 + 14 + 10 = 99/100. Verdict approved for implementation-plan readiness. No unresolved plan blockers. This review ran source/diff/hash, release-reference and existing CI-evidence checks. I did not implement the pin, run Gradle/Flutter, inspect or install any binary, run a device, invoke providers, prove Material/Cupertino migration parity, or advance the workflow. Product analysis and regression results, native failure tests, per-lineage API 30 update, API 24 launch, tracked APK/AAB builds and final review require their own evidence. Production, iOS device execution and store publication are outside this review.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "plan.md:23–29; spec.md:17–19,48–52. Plan pins 9.3.3 where the real AGP declaration lives, removes both workflow env overrides and the synthetic script rewrite, retains JDK 17/full release lint and checks the resolved plugin/JVM/wrapper. Both wrapper properties blobs share SHA-256 93b4f2c5ddcfc9e6f630fc7e004b31b389695cd0228be6da42e196e5d4af7acb. Actual flutter/android/app/build.gradle retains compile 37, min 24, target 36, JVM 17 and NDK 28.2.13676358.",
+        "Actual remaining edit surfaces at reviewed commit: flutter/android/settings.gradle:16 SHA-256 b234ddef24a1249bdbeb304a805e254203ddb2e242ae8a35511fdeaec2c53aa9; evidence/android-rehearsal/prepare_product.py:27–34 SHA-256 2214815db13f9fa6fa36c70bd05ec7df45bea81bf0701ca3ef5e5f3fcc1c385c; .github/workflows/supero-u2-product.yml:13 SHA-256 f6a1daa0797c293dbea0815d99f0ca00e754cabf1bde8b8e1440850d959c4fca and supero-u2-update.yml:15 SHA-256 0b47afcfb4fee1809b29c527e425be88eeaf9d92cc432ddc1ae92adfc6b4d4df. The planned removal cannot silently fall back to the unpatched setting if the effective-version check is performed.",
+        "Google's official table lists Gradle 9.5.0, JDK 17 and support for API 37, and records issue 522845800 as fixed in 9.3.2. https://developer.android.com/build/releases/agp-9-3-0-release-notes?hl=en . Independently fetched published 9.3.3 POM SHA-256 27d27f8d7b4c47a2bbf5f1a28050416ab1c0675018c48ce135da3f8c4e2e8572. https://dl.google.com/dl/android/maven2/com/android/tools/build/gradle/9.3.3/gradle-9.3.3.pom"
+      ],
+      "deductions": "Full credit. Version, effective settings, affected entry points and migration from trial to tracked source are decided."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "plan.md:19,29–37,41–57,65–71,75–85; spec.md:24–46,54–72. The app ID, old cohorts and matching synthetic signing, API floor impact, channel IDs, provider/callback and startup ownership, server-accepted session import, revoked generations and unrelated workout/theme retention remain explicit.",
+        "The plan describes one application-scoped process/lock and one durable SharedPreferences write set for compatibility keys and the encrypted session marker, readback and fresh-owner recovery. Format transition has an authenticated staged generation, exact source/decoder identity, retained old key material and one live selection commit. The 9.2.2 CBC reader cannot establish authenticity; trusted legacy login verification remains separate.",
+        "Repository wiring exists in flutter/lib/src/utils/account_session.dart, native PreferenceDisk.java and PriorStorage.java, the retained account/notification/editor tests and the two rows in .github/workflows/supero-u2-update.yml. Plan.md:7–19,67–71 retains qualified OSS chart behavior, editor submit/upload ordering, keyboard and store boundaries."
+      ],
+      "deductions": "Full credit. No correctness-critical ownership, API, crypto migration, unrelated-data cleanup, account or toolchain choice was introduced by the refinement."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "Actual 9.3.1 job 146112530806 at 5c213d417ae753e98ca5aa3ad6d2d3397c4e2598, raw log SHA-256 eae63b1fb91017054703072e0c6ada4b3067dcf300904eb7f7e0a9474c353599, records lint failure at lines 363,371–372. Actual 9.3.3 job 146118250122 at 992607498474673364287b77be7270140f5c8521, raw log SHA-256 7b6ea942193c3ff4bd1d22c9fa572915fb3b324a2c248442b8cada837d3c18a9, records APK/AAB build at 378,396, hashes at 408–409, exit 137 at 909. Both job conclusions and heads checked using gh. Trial-report SHA-256 d8678be44de1e8b9d0a6b0b78c03b3d52a7195ce39254da8f4e018771e14d42f.",
+        "plan.md:27,35,41,45–61,79–85. A failed compiler, lint or device check cannot count as success. Earlier-install failure, unreadable/mixed storage, stale login, interrupted writes and unknown recovery outcomes stay closed. Classification and native disk fault, process kill/retry, simultaneous engine use, scoped cleanup and integrated rollback are specified."
+      ],
+      "deductions": "Full credit. Plan keeps compile, launch and same-signer update results separately attributable and retains explicit storage and startup failure behavior."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "plan.md:27,59–61,73–85 specifies actual product APK/AAB, effective versions, full release lint, per-artifact identity/hash, analyzer baseline/new diagnostics, meaningful offline tests, API 24 app launch and same-signer API 30 migration for the two selected sources. Existing update job uses separate 9.2.2/CBC and 10.0.0/GCM rows, with ephemeral signing and increasing version codes.",
+        "The actual historical product workflow runs assemble/bundle via Flutter and reports checksums. A successful compile alone could conceal absence of the requested full lint evidence. Plan explicitly requires the full lint tasks; an explicit task-outcome or report reference would tighten auditability."
+      ],
+      "deductions": "1 point for the minor release-lint evidence packaging ambiguity in the finding. The executable requirement and exit contract themselves are sufficient."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "plan.md:3,7–19,23–29,63–85; approved spec sections Inputs and scope / Android release lint compatibility / Exit evidence and rollback. One AGP patch is selected for the supported matrix. Existing graph, Java, SDK floor, two historical cohorts, SDK/plugin boundary tests, commercial rights restriction and release-signing limits persist.",
+        "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md:52–61 and total spec G3. Full G3, live provider/editor-on-device qualification, iOS and final adoption remain assigned to their specified later phases. U2 owns required real Android compiles, analyzer and in-place data checks; version or trial evidence alone does not close them."
+      ],
+      "deductions": "Full credit. The change preserves the authorized phase, independent evidence boundary and coupled rollback."
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "Only the nonblocking evidence-packaging detail for the invoked full release lint tasks remains. The plan already specifies the requirement, and the prompt defines adequate validation criteria."
+  },
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/plan.md",
+      "sha256": "3af213242cea1216eeaf1de33768eb40962972b30e36c6454f01a4cfb1e1e8b4"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
+      "sha256": "ea194b3a2c8dfda67308afe1a2b7e5f331b58d3dcd82626709f749a56fc973be"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/exercises_repository.dart';
 
-class ExercisesdataProvider extends ChangeNotifier {
+class ExercisesdataProvider extends AccountDataNotifier {
   var _exercisesdata;
   get exercisesdata => _exercisesdata;
   var _testdata;
@@ -48,14 +48,18 @@ class ExercisesdataProvider extends ChangeNotifier {
   ];
 
   getdata() async {
+    final epoch = sessionEpoch;
     await ExercisesRepository.loadExercisesdata().then((value) {
+      if (!accepts(epoch)) return;
       _exercisesdata = value;
       notifyListeners();
     });
   }
 
   getdata_all() async {
+    final epoch = sessionEpoch;
     await ExercisesRepository.loadExercisesdataAll().then((value) {
+      if (!accepts(epoch)) return;
       _exercisesdatas = value;
       notifyListeners();
     });

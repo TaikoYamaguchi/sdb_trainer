@@ -1,10 +1,11 @@
 import 'dart:io';
 
 import 'package:confetti/confetti.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:launch_review/launch_review.dart';
+import 'package:flutter/foundation.dart';
+import 'package:sdb_trainer/src/utils/store_listing.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/bodystate.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
@@ -16,14 +17,26 @@ import 'package:sdb_trainer/repository/exercises_repository.dart';
 import 'package:sdb_trainer/repository/workout_repository.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 
+Future<void> _openUpdateListing({required bool requiredUpdate}) async {
+  try {
+    if (await StoreListing.platform.open(defaultTargetPlatform)) {
+      if (requiredUpdate) exit(0);
+      return;
+    }
+  } catch (_) {
+    // The update dialog remains available for a retry.
+  }
+  showToast('스토어를 열 수 없습니다. 다시 시도해주세요.');
+}
+
 Future<dynamic> showUpdateVersion(_appUpdateVersion, context) {
   var type = _appUpdateVersion[_appUpdateVersion.length - 1];
   return showDialog(
     barrierDismissible: false,
     context: context,
     builder: (BuildContext context) {
-      return WillPopScope(
-          onWillPop: () => Future.value(false),
+      return PopScope(
+          canPop: false,
           child: AlertDialog(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),
@@ -96,12 +109,7 @@ Future<dynamic> showUpdateVersion(_appUpdateVersion, context) {
                                       fontSize: 16.0,
                                       color:
                                           Theme.of(context).primaryColorLight)),
-                              onPressed: () {
-                                LaunchReview.launch(
-                                    androidAppId: "com.tk_lck.supero",
-                                    iOSAppId: "6444859542");
-                                exit(0);
-                              }))
+                              onPressed: () => _openUpdateListing(requiredUpdate: true)))
                       : Row(
                           mainAxisSize: MainAxisSize.max,
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -132,11 +140,7 @@ Future<dynamic> showUpdateVersion(_appUpdateVersion, context) {
                                             fontSize: 16.0,
                                             color: Theme.of(context)
                                                 .highlightColor)),
-                                    onPressed: () {
-                                      LaunchReview.launch(
-                                          androidAppId: "com.tk_lck.supero",
-                                          iOSAppId: "6444859542");
-                                    })),
+                                    onPressed: () => _openUpdateListing(requiredUpdate: false))),
                             Padding(
                               padding: const EdgeInsets.only(left: 4.0),
                               child: SizedBox(

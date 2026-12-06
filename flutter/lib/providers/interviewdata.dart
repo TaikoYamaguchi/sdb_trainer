@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/interview_repository.dart';
 
-class InterviewdataProvider extends ChangeNotifier {
+class InterviewdataProvider extends AccountDataNotifier {
   var _interviewdataAll;
   List<String> _selectedTags = [];
   get interviewdataAll => _interviewdataAll;

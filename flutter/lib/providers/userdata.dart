@@ -1,9 +1,10 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 
-class UserdataProvider extends ChangeNotifier {
+class UserdataProvider extends AccountDataNotifier {
   var _userdata;
   var _userKakaoEmail;
   var _userKakaoName;
@@ -23,16 +24,24 @@ class UserdataProvider extends ChangeNotifier {
   get userFeedData => _userFeedData;
   get userFontSize => _userFontSize;
 
-  getdata(token) async {
-    try {
-      await UserService(token: token).loadUserdata().then((value) {
-        _userdata = value;
-        notifyListeners();
-        return true;
-      });
-    } catch (e) {
-      return false;
-    }
+  Future<bool> getdata(String token) async {
+    final epoch = AccountSessions.platform.epoch;
+    final user = await UserService(token: token).loadUserdata();
+    if (!AccountSessions.platform.current(epoch)) return false;
+    setUserdata(user);
+    return true;
+  }
+
+  void clearAccount() {
+    _userdata = null;
+    _userKakaoEmail = null;
+    _userKakaoName = null;
+    _userKakaoImage = null;
+    _userKakaoGender = null;
+    _userFriends = null;
+    _userFriendsAll = null;
+    _userFeedData = null;
+    notifyListeners();
   }
 
   setUserdata(user) {
@@ -41,14 +50,18 @@ class UserdataProvider extends ChangeNotifier {
   }
 
   getFriendsdata() {
+    final epoch = AccountSessions.platform.epoch;
     UserLikeFriends().getUserLikeFriends().then((value) {
+      if (!AccountSessions.platform.current(epoch)) return;
       _userFriends = value;
       notifyListeners();
     });
   }
 
   getUsersFriendsAll() async {
+    final epoch = AccountSessions.platform.epoch;
     await UserAll().getUsers().then((value) {
+      if (!AccountSessions.platform.current(epoch)) return;
       _userFriendsAll = value;
 
       notifyListeners();
@@ -57,7 +70,9 @@ class UserdataProvider extends ChangeNotifier {
   }
 
   getUserdata(email) {
+    final epoch = AccountSessions.platform.epoch;
     UserInfo(userEmail: email).getUserByEmail().then((value) {
+      if (!AccountSessions.platform.current(epoch)) return;
       _userFeedData = value;
       notifyListeners();
     });
@@ -176,7 +191,7 @@ class UserdataProvider extends ChangeNotifier {
   }
 
   Future<double> getUserFontsize() async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     _userFontSize = 1.0;
     try {
       var _fontsize = await storage.read(key: "sdb_fontSize");
@@ -197,7 +212,7 @@ class UserdataProvider extends ChangeNotifier {
   }
 
   setUserFontsize(double fontSize) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     try {
       await storage.write(
           key: "sdb_fontSize", value: fontSize.toStringAsFixed(1));

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sdb_trainer/pages/exercise/exercise_done.dart';
@@ -1663,6 +1663,8 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                 tooltipController.showTooltip();
                                               },
                                               child: JustTheTooltip(
+                                                backgroundColor: Theme.of(context).cardColor,
+                                                shadow: Shadow(color: Theme.of(context).shadowColor),
                                                 controller: tooltipController,
                                                 content: Padding(
                                                   padding:

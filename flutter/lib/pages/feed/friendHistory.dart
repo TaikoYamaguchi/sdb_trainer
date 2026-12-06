@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
@@ -125,12 +125,10 @@ class _FriendHistoryState extends State<FriendHistory>
         ReorderableListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
-            onReorder: (int oldIndex, int newIndex) {
+            onReorderItem: (int oldIndex, int newIndex) {
               if (_isEdited) {
                 setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
+
                   final item = widget.sdbdata.exercises.removeAt(oldIndex);
                   widget.sdbdata.exercises.insert(newIndex, item);
                 });

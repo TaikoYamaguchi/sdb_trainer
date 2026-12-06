@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/pages/login/login.dart';
 import 'package:sdb_trainer/providers/themeMode.dart';
 import 'package:sdb_trainer/providers/userpreference.dart';
@@ -10,7 +11,6 @@ import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/repository/exercises_repository.dart';
-import 'package:sdb_trainer/providers/bodystate.dart';
 import 'package:sdb_trainer/providers/loginState.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/src/model/exercisesdata.dart';
@@ -29,8 +29,8 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  var _bodyStater;
   var _loginState;
+  SessionAttempt? _signupAttempt;
   var _userProvider;
   var _PrefProvider;
   var _themeProvider;
@@ -74,7 +74,6 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   Widget build(BuildContext context) {
-    _bodyStater = Provider.of<BodyStater>(context, listen: false);
     _loginState = Provider.of<LoginPageProvider>(context, listen: false);
     _PrefProvider = Provider.of<PrefsProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
@@ -868,7 +867,7 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
               padding: const EdgeInsets.all(8.0),
             ),
-            onPressed: () => _postExerciseCheck(context),
+            onPressed: () => _postExerciseCheck(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -909,9 +908,15 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   void _signUpCheck() async {
+    if (isLoading) return;
+    setState(() => isLoading = true);
     showToast("회원가입이 완료 중이니 기다려주세요");
     DateTime _toDay = DateTime.now();
-    UserSignUp(
+    try {
+    final attempt = await AccountSessions.platform.begin();
+    if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
+    _signupAttempt = attempt;
+    final created = await UserSignUp(
             userEmail: _userEmailCtrl.text,
             userName: _userNameCtrl.text,
             userNickname: _userNicknameCtrl.text,
@@ -931,44 +936,38 @@ class _SignUpPageState extends State<SignUpPage> {
                   height_goal: double.parse(_userHeightCtrl.text))
             ],
             password: _userPasswordCtrl.text)
-        .signUpUser()
-        .then((data) => data["username"] != null
-            ? {
-                _initialGoalCheck(),
-                UserLogin(
-                        userEmail: _userEmailCtrl.text,
-                        password: _userPasswordCtrl.text)
-                    .loginUser()
-                    .then((token) {
-                  token["access_token"] != null
-                      ? {
-                          _userProvider.getdata(token["access_token"]),
-                          _postWorkoutCheck(),
-                          setState(() {
-                            _isSignupIndex = 3;
-                          }),
-                        }
-                      : showToast("아이디와 비밀번호를 확인해주세요");
-                }),
-              }
-            : showToast("회원가입을 할 수 없습니다"));
+        .signUpUser();
+    if (created['email'] != _userEmailCtrl.text || created['username'] != _userNameCtrl.text) {
+      throw StateError('Signup was not confirmed');
+    }
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    _initialGoalCheck();
+    final user = await UserLogin(userEmail: _userEmailCtrl.text, password: _userPasswordCtrl.text).loginUser(attempt);
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    _userProvider.setUserdata(user);
+    _postWorkoutCheck();
+    setState(() => _isSignupIndex = 3);
+    } catch (_) {
+      if (mounted) showToast('회원가입을 완료할 수 없습니다. 다시 시도해주세요.');
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
   }
 
-  void _postExerciseCheck(context) async {
-    const storage = FlutterSecureStorage();
+  Future<void> _postExerciseCheck() async {
+    final epoch = AccountSessions.platform.epoch;
     try {
-      String? storageToken = await storage.read(key: "sdb_token");
-      ExercisePost(user_email: _userEmailCtrl.text, exercises: exerciseList)
-          .postExercise()
-          .then((data) => data["user_email"] != null
-              ? {
-                  _bodyStater.change(1),
-                  _loginState.change(true),
-                  LoginPageState().initialProviderGet(context, storageToken)
-                }
-              : showToast("입력을 확인해주세요"));
-    } catch (e) {
-      showToast("입력을 확인해주세요");
+      final token = await appStorage.read(key: 'sdb_token');
+      if (token == null || !mounted || !AccountSessions.platform.current(epoch)) return;
+      final email = _userEmailCtrl.text;
+      final user = await UserService.verifySession(email, token);
+      if (user == null || !mounted || !AccountSessions.platform.current(epoch)) return;
+      final result = await ExercisePost(user_email: email, exercises: exerciseList).postExercise();
+      if (!mounted || !AccountSessions.platform.current(epoch)) return;
+      if (result['user_email'] == null) throw StateError('Incomplete exercise setup');
+      await initializeAccountProviders(context, user, epoch, onAuthorized: () { final attempt = _signupAttempt; if (attempt != null) AccountSessions.platform.acknowledge(attempt); _signupAttempt = null; });
+    } catch (_) {
+      if (mounted) showToast('입력을 확인해주세요');
     }
   }
 
@@ -1174,7 +1173,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   void dispose() {
-    print('dispose');
+    final attempt = _signupAttempt;
+    if (attempt != null) AccountSessions.platform.cancel(attempt);
     super.dispose();
   }
 

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
+import 'package:sdb_trainer/src/model/notification_draft.dart';
 import 'package:sdb_trainer/src/model/notification.dart';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
@@ -33,12 +33,14 @@ class NotificationPost {
   final Content content;
   final List<dynamic>? images;
   final bool ispopup;
+  final String baseUrl;
   NotificationPost({
+    String? baseUrl,
     required this.title,
     required this.content,
     required this.images,
     required this.ispopup,
-  });
+  }) : baseUrl = baseUrl ?? LocalHost.getLocalHost();
   Future<String> _notificationPostFromServer() async {
     var formData = Map<String, dynamic>();
     formData["title"] = title;
@@ -46,7 +48,7 @@ class NotificationPost {
     formData["images"] = images;
     formData["ispopup"] = ispopup;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/notificationcreate");
+    var url = Uri.parse("$baseUrl/api/notificationcreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -121,43 +123,37 @@ class NotificationDelete {
 
 class NotificationImageEdit {
   final int notification_id;
-  final List<XFile> file;
-  NotificationImageEdit({required this.notification_id, required this.file});
+  final List<NotificationImage> file;
+  final String baseUrl;
+  final Future<String?> Function() readToken;
+  NotificationImageEdit({required this.notification_id, required this.file,
+      String? baseUrl, Future<String?> Function()? readToken})
+      : baseUrl = baseUrl ?? LocalHost.getLocalHost(),
+        readToken = readToken ?? _storedToken;
+
+  static Future<String?> _storedToken() => appStorage.read(key: 'sdb_token');
   Future<Map<String, dynamic>> _patchHistoryImageFromServer() async {
-    final List<MultipartFile> _files = file
-        .map((img) => MultipartFile.fromFileSync(
-              img.path,
-            ))
-        .toList();
-    const storage = FlutterSecureStorage();
-    String? token = await storage.read(key: "sdb_token");
-    var formData = FormData.fromMap({'files': _files});
-    var dio = Dio();
+    final formData = FormData();
+    for (final image in file) {
+      formData.files.add(MapEntry('files', MultipartFile.fromBytes(image.bytes,
+          filename: image.name, contentType: DioMediaType.parse(image.mimeType))));
+    }
+    final token = await readToken();
+    if (token == null || token.isEmpty) throw StateError('Login required');
+    final dio = Dio(BaseOptions(followRedirects: false));
     try {
-      dio.options.contentType = 'multipart/form-data';
-      dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = "Bearer " + token!;
-
-      var response = await dio.post(
-        LocalHost.getLocalHost() +
-            '/api/temp/notificationimages/${notification_id}',
+      final response = await dio.post<Map<String, dynamic>>(
+        '$baseUrl/api/temp/notificationimages/$notification_id',
         data: formData,
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
-      return response.data;
-    } catch (e) {
-      print(e);
-      throw Exception('Failed to load post');
+      if (response.data == null) throw const FormatException('Missing updated notification');
+      return response.data!;
+    } finally {
+      dio.close();
     }
   }
 
-  Future<Notification?> patchHistoryImage() async {
-    var jsonString = await _patchHistoryImageFromServer();
-    // ignore: unnecessary_null_comparison
-    if (jsonString == null) {
-      return null;
-    } else {
-      Notification user = Notification.fromJson(jsonString);
-      return (user);
-    }
-  }
+  Future<Notification> patchHistoryImage() async =>
+      Notification.fromJson(await _patchHistoryImageFromServer());
 }

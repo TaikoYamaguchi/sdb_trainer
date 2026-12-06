@@ -1,0 +1,27 @@
+name: supero_chart_comparison
+publish_to: none
+environment:
+  sdk: '>=3.14.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  fl_chart: 1.3.2
+  material_ui: 1.12.0
+  intl: 0.20.3
+  provider: 6.1.5+1
+  carousel_slider: 5.1.2
+  custom_sliding_segmented_control: 2.0.0
+  flutter_svg: 2.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/svg/multiply.svg
+  fonts:
+    - family: Noto_Sans_KR
+      fonts:
+        - asset: fonts/NotoSansKR-Regular.otf

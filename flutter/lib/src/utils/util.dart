@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
@@ -26,35 +27,44 @@ void showToast(String message) {
       gravity: ToastGravity.BOTTOM);
 }
 
-void userLogOut(context) {
-  var loginState = Provider.of<LoginPageProvider>(context, listen: false);
-  var userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  userProvider.setUserKakaoEmail(null);
-  userProvider.setUserKakaoName(null);
-  userProvider.setUserKakaoImageUrl(null);
-  userProvider.setUserKakaoGender(null);
-  loginState.changeSignup(false);
-  userProvider.getUsersFriendsAll();
-  loginState.change(false);
-  UserLogOut.logOut();
-}
-
-Future _getUserImage(ImageSource imageSource, context) async {
-  final ImagePicker picker = ImagePicker();
-  var userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  final XFile? selectImage =
-      await picker.pickImage(source: imageSource, imageQuality: 30);
-  if (selectImage != null) {
-    dynamic sendData = selectImage.path;
-    UserImageEdit(file: sendData).patchUserImage().then((data) {
-      userProvider.setUserdata(data);
-    });
+Future<bool> userLogOut(BuildContext context) async {
+  final login = context.read<LoginPageProvider>();
+  final user = context.read<UserdataProvider>();
+  final clearing = AccountSessions.platform.revoke();
+  user.clearAccount();
+  login.closeAccount();
+  try {
+    await clearing;
+    return true;
+  } catch (_) {
+    showToast('로그아웃을 완료하지 못했습니다. 다시 시도해주세요.');
+    return false;
   }
 }
 
-void displayPhotoDialog(context) {
+Future<void> _getUserImage(ImageSource source, BuildContext context) async {
+  final sessions = AccountSessions.platform;
+  final epoch = sessions.epoch;
+  final user = context.read<UserdataProvider>();
+  try {
+    final account = await sessions.active();
+    if (!context.mounted || !sessions.current(epoch)) return;
+    final file = await ImagePicker().pickImage(source: source, imageQuality: 30);
+    if (file == null || !context.mounted || !sessions.current(epoch)) return;
+    final result = await UserImageEdit(file: file.path, token: account.token!, epoch: epoch).patchUserImage();
+    if (context.mounted && sessions.current(epoch) && result?.email == account.email) {
+      user.setUserdata(result);
+    }
+  } catch (_) {
+    if (context.mounted && sessions.current(epoch)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+    }
+  }
+}
+
+void displayPhotoDialog(BuildContext owner) {
   showDialog(
-      context: context,
+      context: owner,
       builder: (context) {
         return AlertDialog(
           backgroundColor: Theme.of(context).cardColor,
@@ -96,7 +106,7 @@ void displayPhotoDialog(context) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.camera, context);
+                                _getUserImage(ImageSource.camera, owner);
                                 Navigator.pop(context);
                               },
                               child: Column(
@@ -129,7 +139,7 @@ void displayPhotoDialog(context) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.gallery, context);
+                                _getUserImage(ImageSource.gallery, owner);
                                 Navigator.pop(context);
                               },
                               child: Column(
@@ -386,11 +396,6 @@ class DecimalTextInputFormatter extends TextInputFormatter {
     }
 
     final double value = double.parse(newValue.text);
-    if (value == null) {
-      // 입력이 올바르지 않은 경우 빈 값을 반환하여 입력을 거부합니다.
-      return TextEditingValue.empty;
-    }
-
     final String newText = value.toStringAsFixed(1);
     return newValue.copyWith(
       text: newText,

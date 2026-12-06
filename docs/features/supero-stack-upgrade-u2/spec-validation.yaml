@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u2",
+  "phaseId": "tech_spec_validate",
+  "result": "approved",
+  "score": 98,
+  "blockers": [],
+  "summary": "Findings, most severe first. No blocking or medium specification finding. Low: the input matrix juxtaposes the old template and new target, and several inherited descriptions use present tense for the U1 baseline; label baseline and target distinctly in the implementation record (spec.md:15–20,32,48–52). Low: the exit receipt could explicitly capture the effective Gradle daemon JVM and release-lint task outcome, alongside the required versions and exit codes (spec.md:48–52,70). These are evidence-clarity improvements, not unresolved implementation decisions. Independent reviewer session /root/storage_patch_review did not author or edit the evaluated specification. I recalculated the raw spec digest from Git commit 0f6a75342bad73e5fd1350dbceff296185fae276, compared the previous approved input bytes and checked current repository contracts, the linked operator source, outer spec and phase plan against the official prompt. I did not rely on an earlier score. The AGP-only matrix revision is ready for plan creation. Existing account trust, Material/runtime, API 24 launch, historical update chronology, native failure and application evidence remain separate acceptance work. This review makes no claim of product qualification, trusted social issuance, provider verification, PR readiness or permission to merge. External database and production operations are inapplicable to this specification revision. No application, provider or database was invoked.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 29,
+      "max": 30,
+      "evidence": [
+        "spec.md:15–20,48–52. The required pin is published AGP 9.3.3 on the original 9.3 compatibility line, with Gradle 9.5.0, JDK 17, Kotlin 2.4.20, unchanged NDK and release lint, compile SDK 37, min SDK 24 and target SDK 36. The source explicitly records that the Flutter 3.50.2 template used 9.3.1.",
+        "The official Android release notes list issue 522845800 under 9.3.2. Official 9.3.3 POM SHA-256 27d27f8d7b4c47a2bbf5f1a28050416ab1c0675018c48ce135da3f8c4e2e8572. Job 146112530806 failed in release lint's JDK-17 List.removeLast call. Isolated job 146118250122 compiled the APK and AAB. The two baselines differed in other app bytes. The spec requires rerun on the tracked candidate and does not infer successful launch.",
+        "The diff against the prior spec, SHA-256 c6ad8f9f88fbd12519a8485b21b0c9c17b4239c177ca0b51381837ba2763e753, changes the AGP row and adds its qualification and retest section. Both wrapper identities, support-floor impact, app ID and rollback are preserved."
+      ],
+      "deductions": "1 point for interleaved baseline/target wording. The explicit release-lint section removes any ambiguity about the required version."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "spec.md:22–46. The app, Activity, Flutter engines, callback registration, authenticated restore, account-generation authority, compatible keys and user-visible provider/navigation outcomes have identified entry points. The app can update a supported cohort only after reading and validating its complete prior records. Unknown states remain closed without destructive repair.",
+        "spec.md:54–66 names owner boundaries for the local editor, picker, keyboard, store and four chart placements. The referenced independent OSS chart evidence addresses the rights gate without authorizing commercial evaluation.",
+        "spec.md:7–9,32,42. The requested U2 contract preserves the application exchange and exercises fake provider boundaries. Static review of unchanged backend issuer SHA-256 41d6c4fe4ee2c5ba9344667e300a33eb80c74c6c48cfd0c1602e5c1ffa199c9e found no independently verified social-provider proof at issuance. Password/bearer restoration and client mocks do not prove that external trust property; no new backend protocol, bypass, provider removal or U4/G4 approval follows from this matrix change."
+      ],
+      "deductions": "Full credit. The matrix revision leaves ownership and the U2 client/storage contracts determinate; the external social issuance decision stays open for acceptance and release."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "spec.md:24–28,34–46. Native plugin initialization must surface failures. The fail-closed storage path requires full source inventory, retained encrypted originals, atomic compatible account fields and authority, durable commit/readback, generation fences, closed navigation and retry. It distinguishes invalidation from a transient error and protects unrelated data.",
+        "spec.md:38,44–46,68–74. Real same-signer synthetic updates of both coherent source lineages, interrupted login/logout migration and retry, targeted channel and timer checks, cold restart and independent review are specified. Chronological multi-version and unsupported mixed states cannot be counted as passed merely from two direct cohort updates. No change to those requirements is made by the AGP row.",
+        "spec.md:48–52,74 requires coupled rollback of the toolchain and retains the prior lint failure, synthetic-only qualification and failed API 24 launch evidence. Existing Material/runtime problems continue to require fixes and re-verification under the actual launch gate."
+      ],
+      "deductions": "Full credit. The required recovery and failed-verification outcomes are explicit; outstanding execution is not a missing design."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "spec.md:24–28,44–46,54–74. The contract distinguishes SDK adapter success/cancel/error, durable state and provider/navigation outcomes, isolated synthetic callback/fixture tests, real same-signer update and API 24 launch, and the mandatory Flutter version, pub, analyze, test and release compile commands. Zero external calls, unknown data preservation, old/new complete generations and checkable APK/AAB identities are observable.",
+        "The linked AGP qualification separates build evidence from runtime evidence: APK 56641c91d4c7ee7b658b30d208c8a059cfa133bcd6b772a8fe237f39a61552c7, AAB ab7a7876ef5c1b081dda8daea401c7e76cc72e0fbc64add0be0290732b25d842; API 24 boot happened and the job exited 137 before proving launch. Full checked-in rerun and exact artifact review are required."
+      ],
+      "deductions": "1 point because actual Gradle JVM/vendor/patch and release-lint task execution could be stated as concrete additional evidence fields. The pin, prohibition on suppressing release lint and actual release build gate already specify the required behavior."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Outer spec SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan SHA-256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. U2 retains minimum Android plugin/API compilation, offline adapter coverage and partial G3-Android. Actual iOS is U3, cross-platform provider/user flows are U4, and U9 integrates full G3. The U9 template exception, serial execution and operator-controlled merge are preserved.",
+        "Official tech_spec_validate prompt SHA-256 5ce9d80c3125b6ef478196871b658543a3f134e7984f24e74bcd988c2610d3a5 and linked source-problem SHA-256 2327400ad457ea6df0f01b0cbf05b0a2a13a1da517b77e5afed7f1160ffa4c7c. Spec.md:3,9,52,70–74 retains package identity, synthetic-only signing and scoped evidence without deployment. The old plan's 9.3.1 pin is a downstream plan-update item after this spec gate."
+      ],
+      "deductions": "Full credit. No additional provider, UI redesign, expanded production authority or change in workflow completion criteria."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
+      "sha256": "ea194b3a2c8dfda67308afe1a2b7e5f331b58d3dcd82626709f749a56fc973be"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The old template pin had a reproduced Android release-lint incompatibility on the required JDK. The revised artifact makes a compatible point-release choice with published provenance, preserves the earlier failure, and requires independent checked-in compile and runtime acceptance. Two nonblocking evidence/chronology clarifications remain. Calculated score 29+25+20+14+10=98/100; no unresolved specification blocker."
+  }
+}

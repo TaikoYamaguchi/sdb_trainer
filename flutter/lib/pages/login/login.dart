@@ -1,5 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter/services.dart' show PlatformException;
+import 'package:material_ui/material_ui.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
+import 'package:sdb_trainer/src/model/userdata.dart' as model;
 import 'package:sdb_trainer/providers/famous.dart';
 import 'package:sdb_trainer/providers/notification.dart';
 import 'package:sdb_trainer/providers/routinetime.dart';
@@ -15,12 +18,11 @@ import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:provider/provider.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
-import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sdb_trainer/src/utils/google_account_prompt.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
 import 'dart:convert';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:flutter/foundation.dart' as foundation;
 import 'package:firebase_auth/firebase_auth.dart' as firebase;
@@ -35,10 +37,11 @@ class LoginPage extends StatefulWidget {
 }
 
 class LoginPageState extends State<LoginPage> {
-  var _bodyStater;
   var _loginState;
   var _userProvider;
   bool isLoading = false;
+  bool _retryRestore = false;
+  SessionAttempt? _attempt;
   bool _isEmailLogin = false;
   bool _isiOS = false;
   TextEditingController _userEmailCtrl = TextEditingController(text: "");
@@ -54,18 +57,13 @@ class LoginPageState extends State<LoginPage> {
     _userEmailCtrl = TextEditingController(text: "");
     _userPasswordCtrl = TextEditingController(text: "");
     Future.delayed(Duration.zero, () async {
-      await _storageLoginCheck(context);
+      if (mounted) await _storageLoginCheck();
     });
     super.initState();
   }
 
-  Future<void> _testSetUserId(email) async {
-    await analytics.setUserId(id: email);
-  }
-
   @override
   Widget build(BuildContext context) {
-    _bodyStater = Provider.of<BodyStater>(context, listen: false);
     _loginState = Provider.of<LoginPageProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _isiOS = foundation.defaultTargetPlatform == foundation.TargetPlatform.iOS;
@@ -92,6 +90,8 @@ class LoginPageState extends State<LoginPage> {
                           fontSize: 20,
                           fontWeight: FontWeight.w500)),
                   const Expanded(flex: 3, child: SizedBox(height: 6)),
+                  if (_retryRestore)
+                    TextButton(onPressed: isLoading ? null : _storageLoginCheck, child: const Text('계정 복원 다시 시도')),
                   _isEmailLogin ? _emailWidget() : Container(),
                   const SizedBox(height: 8),
                   _isEmailLogin ? _passwordWidget() : Container(),
@@ -246,176 +246,95 @@ class LoginPageState extends State<LoginPage> {
     );
   }
 
-  Future<void> _loginButtonPressed() async {
+  Future<void> _runLogin(Future<void> Function(SessionAttempt) operation) async {
+    if (isLoading) return;
+    setState(() => isLoading = true);
+    try {
+      final attempt = await AccountSessions.platform.begin();
+      if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
+      _attempt = attempt;
+      await operation(attempt);
+    } catch (_) {
+      if (mounted) showToast('로그인할 수 없습니다. 다시 시도해주세요.');
+    } finally {
+      final unfinished = _attempt;
+      if (unfinished != null) AccountSessions.platform.cancel(unfinished);
+      _attempt = null;
+      if (mounted) setState(() => isLoading = false);
+    }
+  }
+
+  Future<void> _social(SessionAttempt attempt, String email,
+      {String? name, String? photo, Object? gender}) async {
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    try {
+      final result = await UserLoginKakao(userEmail: email).loginKakaoUser(attempt);
+      await _finishLogin(attempt, result);
+    } on SocialAccountMissing {
+      if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+      _userProvider.setUserKakaoEmail(email);
+      _userProvider.setUserKakaoName(name);
+      _userProvider.setUserKakaoImageUrl(photo);
+      _userProvider.setUserKakaoGender(gender);
+      _loginState.changeSignup(true);
+    }
+  }
+
+  Future<void> _loginButtonPressed() => _runLogin((attempt) async {
+    var authorized = false;
     if (await AuthApi.instance.hasToken()) {
       try {
-        AccessTokenInfo tokenInfo = await UserApi.instance.accessTokenInfo();
-        print('토큰 유효성 체크 성공 ${tokenInfo.id} ${tokenInfo.expiresIn}');
-        try {
-          User user = await UserApi.instance.me();
-          print('사용자 정보 요청 성공'
-              '\n회원번호: ${user.id}'
-              '\n이름: ${user.kakaoAccount?.name}'
-              '\n닉네임: ${user.kakaoAccount?.name}'
-              '\n이미지: ${user.properties?["profile_image"]}'
-              '\n프로필: ${user.kakaoAccount?.profile}'
-              '\n성별: ${user.kakaoAccount?.gender}'
-              '\n이메일: ${user.kakaoAccount?.email}');
-          _userEmailCtrl.text = user.kakaoAccount!.email!;
-          _userProvider.setUserKakaoEmail(user.kakaoAccount!.email!);
-          _userProvider.setUserKakaoImageUrl(user.properties?["profile_image"]);
-          _userProvider.setUserKakaoName(user.kakaoAccount?.name);
-          _userProvider.setUserKakaoGender(user.kakaoAccount?.gender);
-          _loginkakaoCheck();
-        } catch (error) {
-          print('사용자 정보 요청 실패 $error');
-        }
-      } catch (error) {
-        if (error is KakaoException && error.isInvalidTokenError()) {
-          print('토큰 만료 $error');
-        } else {
-          print('토큰 정보 조회 실패 $error');
-        }
-
-        try {
-          // 카카오 계정으로 로그인
-          OAuthToken token = await UserApi.instance.loginWithKakaoTalk();
-
-          User user = await UserApi.instance.me();
-
-          _userProvider.setUserKakaoEmail(user.kakaoAccount!.email!);
-          _userProvider.setUserKakaoImageUrl(user.properties?["profile_image"]);
-          _userProvider.setUserKakaoName(user.kakaoAccount?.name);
-          _userProvider.setUserKakaoGender(user.kakaoAccount?.gender);
-          _userEmailCtrl.text = user.kakaoAccount!.email!;
-          _userPasswordCtrl.text = user.kakaoAccount!.email!;
-          print('로그인 성공 ${token.accessToken}');
-          _loginkakaoCheck();
-        } catch (error) {
-          print('로그인 실패 $error');
-          print('카카오계정으로 로그인');
-          OAuthToken token = await UserApi.instance.loginWithKakaoAccount();
-
-          User user = await UserApi.instance.me();
-
-          _userEmailCtrl.text = user.kakaoAccount!.email!;
-          _userProvider.setUserKakaoEmail(user.kakaoAccount!.email!);
-          _userProvider.setUserKakaoImageUrl(user.properties?["profile_image"]);
-          _userProvider.setUserKakaoName(user.kakaoAccount?.name);
-          _userProvider.setUserKakaoGender(user.kakaoAccount?.gender);
-          _userPasswordCtrl.text = user.kakaoAccount!.email!;
-          print('로그인 성공 ${token.accessToken}');
-          _loginkakaoCheck();
-        }
+        await UserApi.instance.accessTokenInfo();
+        authorized = true;
+      } on KakaoException catch (error) {
+        if (!error.isInvalidTokenError()) rethrow;
       }
-    } else {
-      print('발급된 토큰 없음');
-      print('카카오톡으로 로그인');
+    }
+    if (!authorized) {
       try {
-        print('카카오톡으로 로그인');
-        OAuthToken token = await UserApi.instance.loginWithKakaoTalk();
-
-        User user = await UserApi.instance.me();
-
-        _userProvider.setUserKakaoEmail(user.kakaoAccount!.email!);
-        _userProvider.setUserKakaoImageUrl(user.properties?["profile_image"]);
-        _userProvider.setUserKakaoName(user.kakaoAccount?.name);
-        _userProvider.setUserKakaoGender(user.kakaoAccount?.gender);
-        _userEmailCtrl.text = user.kakaoAccount!.email!;
-        _userPasswordCtrl.text = user.kakaoAccount!.email!;
-        print('로그인 성공 ${token.accessToken}');
-        _loginkakaoCheck();
+        if (await isKakaoTalkInstalled()) {
+          try {
+            await UserApi.instance.loginWithKakaoTalk();
+          } catch (error) {
+            if (_kakaoCanceled(error)) rethrow;
+            await UserApi.instance.loginWithKakaoAccount();
+          }
+        } else {
+          await UserApi.instance.loginWithKakaoAccount();
+        }
       } catch (error) {
-        print('로그인 실패 $error');
-        print('카카오계정으로 로그인');
-        OAuthToken token = await UserApi.instance.loginWithKakaoAccount();
-
-        User user = await UserApi.instance.me();
-
-        _userEmailCtrl.text = user.kakaoAccount!.email!;
-        _userProvider.setUserKakaoEmail(user.kakaoAccount!.email!);
-        _userProvider.setUserKakaoImageUrl(user.properties?["profile_image"]);
-        _userProvider.setUserKakaoName(user.kakaoAccount?.name);
-        _userProvider.setUserKakaoGender(user.kakaoAccount?.gender);
-        _userPasswordCtrl.text = user.kakaoAccount!.email!;
-        print('로그인 성공 ${token.accessToken}');
-        _loginkakaoCheck();
+        if (_kakaoCanceled(error)) return;
+        rethrow;
       }
     }
-  }
-
-  final GoogleSignIn _googleSignIn = GoogleSignIn(
-    scopes: [
-      'email',
-    ],
-  );
-
-  Future<void> _loginGooglePressed() async {
-    try {
-      await _googleSignIn.signIn();
-      GoogleSignInAccount? user = _googleSignIn.currentUser;
-      print(user);
-      if (user != null) {
-        try {
-          _userEmailCtrl.text = user.email;
-          _userProvider.setUserKakaoEmail(user.email);
-          _userProvider.setUserKakaoImageUrl(user.photoUrl);
-          _userProvider.setUserKakaoName(user.displayName);
-          _loginkakaoCheck();
-        } catch (error) {
-          showToast("구글 권한을 확인 해주세요");
-          print('사용자 정보 요청 실패 $error');
-        }
-      } else {
-        showToast("구글 권한을 확인 해주세요");
-      }
-    } catch (error) {
-      print(error);
+    final account = await UserApi.instance.me();
+    final email = account.kakaoAccount?.email;
+    if (email != null) {
+      await _social(attempt, email, name: account.kakaoAccount?.name,
+        photo: account.properties?['profile_image'], gender: account.kakaoAccount?.gender);
     }
-  }
+  });
 
-  Future<void> _loginApplePressed() async {
-    final credential = await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
-    );
-    print(credential);
-    print("identityToken");
-    print(credential.identityToken);
-    print("authorizationCode");
-    print(credential.authorizationCode);
+  bool _kakaoCanceled(Object error) =>
+      (error is PlatformException && error.code == 'CANCELED') ||
+      (error is KakaoAuthException && error.error == AuthErrorCause.accessDenied);
 
-    final oauthCredential = firebase.OAuthProvider("apple.com").credential(
-      idToken: credential.identityToken,
-      accessToken: credential.authorizationCode,
-    );
-    print("oauthCredential");
-    print(oauthCredential);
-    var user = await firebase.FirebaseAuth.instance
-        .signInWithCredential(oauthCredential);
-    print("user");
-    print(user);
-    print("usergogogog");
-    print(user.user!.providerData[0].email);
-    try {
-      if (user.user!.providerData[0].email != null) {
-        try {
-          _userEmailCtrl.text = user.user!.providerData[0].email!;
-          _userProvider.setUserKakaoEmail(user.user!.providerData[0].email);
-          _userProvider.setUserKakaoName(credential.givenName);
-          _loginkakaoCheck();
-        } catch (error) {
-          print('사용자 정보 요청 실패 $error');
-        }
-      } else {
-        showToast("애플 권한을 확인 해주세요");
-      }
-    } catch (error) {
-      print(error);
-    }
-  }
+  Future<void> _loginGooglePressed() => _runLogin((attempt) async {
+    final account = await GoogleAccountPrompt.platform.select();
+    if (account != null) await _social(attempt, account.email, name: account.name, photo: account.photo);
+  });
+
+  Future<void> _loginApplePressed() => _runLogin((attempt) async {
+    final credential = await SignInWithApple.getAppleIDCredential(scopes: [
+      AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName,
+    ]);
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    final user = await firebase.FirebaseAuth.instance.signInWithCredential(
+      firebase.OAuthProvider('apple.com').credential(idToken: credential.identityToken,
+          accessToken: credential.authorizationCode));
+    final email = user.user?.email;
+    if (email != null) await _social(attempt, email, name: credential.givenName);
+  });
 
   Widget _signInUpButton(String content, context) {
     final Map<String, Color> _loginColor = <String, Color>{
@@ -454,262 +373,57 @@ class LoginPageState extends State<LoginPage> {
         ));
   }
 
-  void _loginCheck(context) async {
-    const storage = FlutterSecureStorage();
-    try {
-      String? storageEmail = await storage.read(key: "sdb_email");
-      String? storageToken = await storage.read(key: "sdb_token");
-      if (storageEmail != null &&
-          storageToken != null &&
-          storageEmail != "" &&
-          storageEmail == _userEmailCtrl.text) {
-        initialProviderGet(context, storageToken);
-        _bodyStater.change(1);
-        _loginState.change(true);
-        _testSetUserId(storageEmail);
-        fcmSetting();
-      } else {
-        UserLogin(
-                userEmail: _userEmailCtrl.text,
-                password: _userPasswordCtrl.text)
-            .loginUser()
-            .then((token) => token["access_token"] != null
-                ? {
-                    initialProviderGet(context, token["access_token"]),
-                    _bodyStater.change(1),
-                    _loginState.change(true),
-                    _testSetUserId(_userEmailCtrl.text),
-                    fcmSetting(),
-                  }
-                : showToast("아이디와 비밀번호를 확인해주세요"));
-      }
-    } catch (e) {
-      UserLogin(
-              userEmail: _userEmailCtrl.text, password: _userPasswordCtrl.text)
-          .loginUser()
-          .then((token) => token["access_token"] != null
-              ? {
-                  initialProviderGet(context, token["access_token"]),
-                  _bodyStater.change(1),
-                  _loginState.change(true),
-                  _testSetUserId(_userEmailCtrl.text),
-                  fcmSetting(),
-                }
-              : showToast("아이디와 비밀번호를 확인해주세요"));
-    }
+  Future<void> _loginCheck(BuildContext context) => _runLogin((attempt) async {
+    final email = _userEmailCtrl.text;
+    final result = await UserLogin(userEmail: email, password: _userPasswordCtrl.text).loginUser(attempt);
+    await _finishLogin(attempt, result);
+  });
+
+  Future<void> _finishLogin(SessionAttempt attempt, model.User user) async {
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    await initializeAccountProviders(context, user, attempt.epoch, onAuthorized: () { AccountSessions.platform.acknowledge(attempt); _attempt = null; });
   }
 
-  void _loginkakaoCheck() async {
-    const storage = FlutterSecureStorage();
+  Future<void> _storageLoginCheck() async {
+    if (isLoading) return;
+    setState(() { isLoading = true; _retryRestore = false; });
     try {
-      String? storageEmail = await storage.read(key: "sdb_email");
-      String? storageToken = await storage.read(key: "sdb_token");
-      if (storageEmail != null &&
-          storageEmail != "" &&
-          storageEmail == _userEmailCtrl.text &&
-          storageToken != null) {
-        initialProviderGet(context, storageToken);
-        _bodyStater.change(1);
-        _loginState.change(true);
-        _testSetUserId(_userEmailCtrl.text);
-        fcmSetting();
-      } else {
-        try {
-          await UserLoginKakao(
-            userEmail: _userEmailCtrl.text,
-          ).loginKakaoUser().then((token) => token["access_token"] != null
-              ? {
-                  initialProviderGet(context, token["access_token"]),
-                  _bodyStater.change(1),
-                  _loginState.change(true),
-                  _testSetUserId(_userEmailCtrl.text),
-                  fcmSetting(),
-                }
-              : _loginState.changeSignup(true));
-        } catch (error) {
-          _loginState.changeSignup(true);
-          showToast("회원가입 페이지로 이동할게요");
-        }
-      }
-    } catch (e) {
-      try {
-        await UserLoginKakao(
-          userEmail: _userEmailCtrl.text,
-        ).loginKakaoUser().then((token) => token["access_token"] != null
-            ? {
-                initialProviderGet(context, token["access_token"]),
-                _bodyStater.change(1),
-                _loginState.change(true),
-                _testSetUserId(_userEmailCtrl.text),
-                fcmSetting(),
-              }
-            : _loginState.changeSignup(true));
-      } catch (error) {
-        print(error);
-        _loginState.changeSignup(true);
-        showToast("회원가입 페이지로 이동할게요");
-      }
-    }
-  }
-
-  Future<void> _storageLoginCheck(context) async {
-    const storage = FlutterSecureStorage();
-    String? storageEmail = await storage.read(key: "sdb_email");
-    String? storageToken = await storage.read(key: "sdb_token");
-    if (storageEmail != null && storageEmail != "" && storageToken != null) {
-      _loginState.change(true);
-      initialProviderGet(context, storageToken);
-      _userProvider.getdata(storageToken).then((value) async {
-        if (value == false) {
-          await storage.delete(key: "sdb_email");
-          await storage.delete(key: "sdb_token");
-          _loginState.change(false);
-          showToast("로그인이 만료되었어요");
+      final user = await AccountSessions.platform.restore(UserService.verifySession, onAttempt: (attempt) {
+        if (mounted) {
+          _attempt = attempt;
         } else {
-          if (_userProvider.userdata.is_active == true) {
-            _bodyStater.change(1);
-            _testSetUserId(storageEmail);
-            fcmSetting();
-          } else {
-            await storage.delete(key: "sdb_email");
-            await storage.delete(key: "sdb_token");
-            _loginState.change(false);
-            showToast("로그인이 제한되었습니다");
-          }
+          AccountSessions.platform.cancel(attempt);
         }
       });
-    }
-  }
-
-  void _storageInitialExerciseCheck(_initExercisesdataProvider) async {
-    const storage = FlutterSecureStorage();
-    print("storage check for initial exercise");
-    try {
-      String? storageExerciseList = await storage.read(key: "sdb_HomeExList");
-      if (storageExerciseList == null || storageExerciseList == "") {
-        List<String> listViewerBuilderString = [
-          '바벨 스쿼트',
-          '바벨 데드리프트',
-          '바벨 벤치 프레스'
-        ];
-        await storage.write(
-            key: 'sdb_HomeExList', value: jsonEncode(listViewerBuilderString));
-        _initExercisesdataProvider.putHomeExList(listViewerBuilderString);
+      if (!mounted) return;
+      if (user != null) {
+        await initializeAccountProviders(context, user, AccountSessions.platform.epoch, onAuthorized: () {
+          final attempt = _attempt;
+          if (attempt != null) AccountSessions.platform.acknowledge(attempt);
+          _attempt = null;
+        });
       } else {
-        List homeexlist = jsonDecode(storageExerciseList);
-        for (int n = 0; n < homeexlist.length; n++) {
-          if (namechange[homeexlist[n]] != null) {
-            homeexlist[n] = namechange[homeexlist[n]];
-          }
-        }
-        ;
-
-        await storage.write(
-            key: 'sdb_HomeExList', value: jsonEncode(homeexlist));
-        _initExercisesdataProvider.putHomeExList(homeexlist);
-
-        //_initExercisesdataProvider.putHomeExList(jsonDecode(storageExerciseList));
+        _userProvider.clearAccount();
+        _loginState.change(false);
+        _loginState.changeSignup(false);
       }
-    } catch (e) {
-      List<String> listViewerBuilderString = [
-        '바벨 스쿼트',
-        '바벨 데드리프트',
-        '바벨 벤치 프레스'
-      ];
-      _initExercisesdataProvider.putHomeExList(listViewerBuilderString);
-      await storage.write(
-          key: 'sdb_HomeExList', value: jsonEncode(listViewerBuilderString));
+    } catch (_) {
+      if (!mounted) return;
+      _userProvider.clearAccount();
+      _loginState.change(false);
+      _loginState.changeSignup(false);
+      setState(() => _retryRestore = true);
+    } finally {
+      if (mounted) setState(() => isLoading = false);
     }
-  }
-
-  void initialProviderGet(context, access_token) async {
-    final _initUserdataProvider =
-        Provider.of<UserdataProvider>(context, listen: false);
-    final _initHistorydataProvider =
-        Provider.of<HistorydataProvider>(context, listen: false);
-
-    final _initExercisesdataProvider =
-        Provider.of<ExercisesdataProvider>(context, listen: false);
-    final _workoutdataProvider =
-        Provider.of<WorkoutdataProvider>(context, listen: false);
-    final _famousdataProvider =
-        Provider.of<FamousdataProvider>(context, listen: false);
-    final _PrefsProvider = Provider.of<PrefsProvider>(context, listen: false);
-
-    final _routinetimeProvider =
-        Provider.of<RoutineTimeProvider>(context, listen: false);
-    final _notificationProvider =
-        Provider.of<NotificationdataProvider>(context, listen: false);
-
-    const storage = FlutterSecureStorage();
-    String? storageEmail = await storage.read(key: "sdb_email");
-    String? storageToken = await storage.read(key: "sdb_token");
-
-    _storageInitialExerciseCheck(_initExercisesdataProvider);
-    _routinetimeProvider.routineInitialCheck();
-
-    var usertestList;
-    await [
-      print(access_token),
-      _initUserdataProvider.getdata(access_token).then((value) async {
-        if (value == false) {
-          await storage.delete(key: "sdb_email");
-          await storage.delete(key: "sdb_token");
-          _loginState.change(false);
-          showToast("로그인이 만료되었어요");
-        } else {
-          if (_userProvider.userdata.is_active == true) {
-            _bodyStater.change(1);
-            _testSetUserId(storageEmail);
-            fcmSetting();
-          } else {
-            await storage.delete(key: "sdb_email");
-            await storage.delete(key: "sdb_token");
-            _loginState.change(false);
-            showToast("로그인이 제한되었습니다");
-          }
-        }
-      }),
-      _initUserdataProvider.getUsersFriendsAll(),
-      _initHistorydataProvider.getdata(),
-      _workoutdataProvider.getdata(),
-      _famousdataProvider.getdata(),
-      _initExercisesdataProvider.getdata(),
-      _PrefsProvider.getprefs(),
-      _PrefsProvider.getAlarmPrefs(),
-      _PrefsProvider.getSystemNotification(),
-      _routinetimeProvider.getrest(),
-      _notificationProvider.getdata(),
-      UserAll().getUsers().then((userlist) {
-        usertestList =
-            userlist!.userdatas.where((user) => user.image != "").toList();
-      }),
-    ];
-    _initHistorydataProvider.getHistorydataAll();
-    _initHistorydataProvider.getCommentAll();
-    _initHistorydataProvider.getFriendsHistorydata();
-    _initUserdataProvider.getFriendsdata();
-
-    _initUserdataProvider.userdata != null
-        ? [
-            _initUserdataProvider.getFriendsdata(),
-            _initHistorydataProvider.getFriendsHistorydata()
-          ]
-        : null;
-    final binding = WidgetsFlutterBinding.ensureInitialized();
-
-    binding.addPostFrameCallback((_) async {
-      BuildContext context = binding.renderViewElement!;
-      await Future.delayed(Duration.zero);
-      for (var user in usertestList) {
-        await precacheImage(CachedNetworkImageProvider(user.image), context);
-      }
-    });
   }
 
   @override
   void dispose() {
-    print('dispose');
+    final attempt = _attempt;
+    if (attempt != null) AccountSessions.platform.cancel(attempt);
+    _userEmailCtrl.dispose();
+    _userPasswordCtrl.dispose();
     super.dispose();
   }
 
@@ -717,5 +431,52 @@ class LoginPageState extends State<LoginPage> {
   void deactivate() {
     print('deactivate');
     super.deactivate();
+  }
+}
+
+Future<void> initializeAccountProviders(BuildContext context, model.User user, int epoch, {VoidCallback? onAuthorized}) async {
+  final exercises = context.read<ExercisesdataProvider>();
+  final raw = await appStorage.read(key: 'sdb_HomeExList');
+  final home = raw == null || raw.isEmpty ? ['바벨 스쿼트', '바벨 데드리프트', '바벨 벤치 프레스']
+      : List<String>.from(jsonDecode(raw)).map((e) => namechange[e] as String? ?? e).toList();
+  if (!context.mounted || !AccountSessions.platform.current(epoch)) return;
+  final normalized = jsonEncode(home);
+  if (raw != normalized) await appStorage.write(key: 'sdb_HomeExList', value: normalized);
+  if (!context.mounted || !AccountSessions.platform.current(epoch)) return;
+  exercises.putHomeExList(home);
+  final accounts = context.read<UserdataProvider>();
+  final history = context.read<HistorydataProvider>();
+  final preferences = context.read<PrefsProvider>();
+  final timer = context.read<RoutineTimeProvider>();
+  final login = context.read<LoginPageProvider>();
+  final body = context.read<BodyStater>();
+  await timer.routineInitialCheck();
+  await timer.getrest();
+  if (!context.mounted || !AccountSessions.platform.current(epoch)) return;
+  accounts.setUserdata(user);
+  accounts.getUsersFriendsAll();
+  accounts.getFriendsdata();
+  history.getdata();
+  history.getHistorydataAll();
+  history.getCommentAll();
+  history.getFriendsHistorydata();
+  exercises.getdata();
+  context.read<WorkoutdataProvider>().getdata();
+  context.read<FamousdataProvider>().getdata();
+  context.read<NotificationdataProvider>().getdata();
+  onAuthorized?.call();
+  body.change(1);
+  login.changeSignup(false);
+  login.change(true);
+  try {
+    await preferences.getprefs();
+    await preferences.getAlarmPrefs();
+    if (!AccountSessions.platform.current(epoch)) return;
+    await preferences.getSystemNotification();
+    if (!AccountSessions.platform.current(epoch)) return;
+    await FirebaseAnalytics.instance.setUserId(id: user.email);
+    if (AccountSessions.platform.current(epoch)) await fcmSetting();
+  } catch (_) {
+    if (AccountSessions.platform.current(epoch)) showToast('알림 설정을 완료할 수 없습니다.');
   }
 }

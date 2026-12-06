@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:ui';
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/widgets/notification_images.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
-import 'package:html/parser.dart';
 import 'package:sdb_trainer/pages/mystat/my_stat.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
@@ -38,8 +36,6 @@ import 'package:sdb_trainer/supero_version.dart';
 import 'dart:math' as math;
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/pages/exercise/exercise_done.dart';
-import 'package:url_launcher/url_launcher_string.dart';
-import 'statistics/statics.dart';
 
 class App extends StatefulWidget {
   const App({Key? key}) : super(key: key);
@@ -97,7 +93,7 @@ class _AppState extends State<App> {
   checkNoti() async {
     bool isChecked = false;
     List notiBanlist;
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
       notiBanlist = [];
@@ -121,10 +117,6 @@ class _AppState extends State<App> {
                       // You need this, notice the parameters below:
                       builder: (BuildContext context, StateSetter setState) {
                         var notificationdata = value.notifications[i];
-                        int length;
-                        var afterparse = parse(notificationdata.content.html);
-                        var body = afterparse.getElementsByTagName("body")[0];
-                        length = body.getElementsByTagName("p").length;
                         return Container(
                           padding: const EdgeInsets.all(12.0),
                           height: MediaQuery.of(context).size.height * 0.7,
@@ -197,91 +189,7 @@ class _AppState extends State<App> {
                                               MediaQuery.of(context).size.width,
                                           child: Padding(
                                             padding: const EdgeInsets.all(8.0),
-                                            child: ListView.builder(
-                                                physics: const ScrollPhysics(),
-                                                itemBuilder:
-                                                    (BuildContext context,
-                                                        int index) {
-                                                  return body
-                                                          .getElementsByTagName(
-                                                              "p")[index]
-                                                          .getElementsByTagName(
-                                                              "img")
-                                                          .isNotEmpty
-                                                      ? Column(
-                                                          children: [
-                                                            Image(
-                                                              image:
-                                                                  CachedNetworkImageProvider(
-                                                                notificationdata
-                                                                        .images![
-                                                                    int.parse(body
-                                                                        .getElementsByTagName("p")[
-                                                                            index]
-                                                                        .getElementsByTagName(
-                                                                            "img")[0]
-                                                                        .attributes["src"]!)],
-                                                              ),
-                                                              fit: BoxFit.cover,
-                                                            ),
-                                                            const SizedBox(
-                                                                height: 5)
-                                                          ],
-                                                        )
-                                                      : body
-                                                              .getElementsByTagName(
-                                                                  "p")[index]
-                                                              .getElementsByTagName(
-                                                                  "a")
-                                                              .isNotEmpty
-                                                          ? Center(
-                                                              child: RichText(
-                                                                  textScaleFactor:
-                                                                      1.2,
-                                                                  text: TextSpan(
-                                                                      children: [
-                                                                        TextSpan(
-                                                                            style:
-                                                                                const TextStyle(color: Colors.blueAccent),
-                                                                            text: body.getElementsByTagName("p")[index].text,
-                                                                            recognizer: TapGestureRecognizer()
-                                                                              ..onTap = () async {
-                                                                                var url = body.getElementsByTagName("p")[index].getElementsByTagName("a")[0].attributes["href"]!;
-                                                                                if (await canLaunchUrlString(url)) {
-                                                                                  await launchUrlString(url);
-                                                                                } else {
-                                                                                  throw 'Could not launch $url';
-                                                                                }
-                                                                              }),
-                                                                        /*
-                                                                TextSpan(
-                                                                    style: linkText,
-                                                                    text: "Click here",
-
-                                                                ),
-
-                                                                 */
-                                                                      ])),
-                                                            )
-                                                          : Column(
-                                                              children: [
-                                                                Text(
-                                                                    body
-                                                                        .getElementsByTagName("p")[
-                                                                            index]
-                                                                        .text,
-                                                                    textScaleFactor:
-                                                                        1.2,
-                                                                    style: TextStyle(
-                                                                        color: Theme.of(context)
-                                                                            .primaryColorLight)),
-                                                                const SizedBox(
-                                                                    height: 5)
-                                                              ],
-                                                            );
-                                                },
-                                                shrinkWrap: true,
-                                                itemCount: length),
+                                            child: NotificationContent(notificationdata.content.html, notificationdata.images),
                                           )),
 
                                       const SizedBox(height: 4.0),
@@ -346,7 +254,7 @@ class _AppState extends State<App> {
   }
 
   addnotistorage(nid) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
       List<int> listViewerBuilderString = [nid];
@@ -361,7 +269,7 @@ class _AppState extends State<App> {
   }
 
   removenotistorage(nid) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
     } else {
@@ -780,21 +688,15 @@ class _AppState extends State<App> {
     return Consumer4<BodyStater, LoginPageProvider, HistorydataProvider,
             UserdataProvider>(
         builder: (builder, provider1, provider2, provider3, provider4, child) {
-      return WillPopScope(
-        onWillPop: () async {
-          final shouldPop;
-          shouldPop = false;
-          [
-            _bodyStater.bodystate == 1
-                ? _PopProvider.popon()
-                : _bodyStater.bodystate == 4
-                    ? _PopProvider.propopon()
-                    : _bodyStater.bodystate == 0
-                        ? _PopProvider.searchpopon()
-                        : null
-          ];
-
-          return shouldPop!;
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          switch (_bodyStater.bodystate) {
+            case 1: _PopProvider.popon(); break;
+            case 4: _PopProvider.propopon(); break;
+            case 0: _PopProvider.searchpopon(); break;
+          }
         },
         child: Scaffold(
             body: Stack(

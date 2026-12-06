@@ -1,0 +1,131 @@
+name: Supero U2 Android application compile
+on:
+  push:
+    branches: [agent/issue-7-supero-u2]
+    paths:
+      - '.github/workflows/supero-u2-product.yml'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_cancel.dart'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_device.sh'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/receiver.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh'
+      - 'flutter/**'
+      - 'third_party/flutter_secure_storage/**'
+permissions: {}
+jobs:
+  application:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Reuse public Maven artifacts for the isolated builds
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1
+          key: supero-u2-public-maven-v1-${{ runner.os }}-product-release
+          restore-keys: |
+            supero-u2-public-maven-v1-${{ runner.os }}-
+      - name: Select exact source and generate the synthetic provider configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/product-checkout"
+          cd "$RUNNER_TEMP/product-checkout"
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          file=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py
+          git show "$GITHUB_SHA:$file" > "$RUNNER_TEMP/prepare_product.py"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git restore --source="$GITHUB_SHA" --worktree -- "$lab/product_cancel.dart" "$lab/ProductCancelActivity.kt"
+          python3 "$RUNNER_TEMP/prepare_product.py" "$GITHUB_SHA"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git restore --source="$GITHUB_SHA" --worktree -- "$lab/gradle_retry.sh" "$lab/boot_guest.sh" "$lab/product_device.sh" "$lab/receiver.py" "$lab/verify_product.py"
+          python3 flutter/tool/verify_storage_source.py
+          git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+      - name: Resolve exact graph and run app regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter-sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          cd "$RUNNER_TEMP/product-checkout/flutter"
+          flutter --version
+          flutter pub get --enforce-lockfile
+          flutter test --no-pub --reporter expanded
+      - name: Compile actual Android release APK and app bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter-sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          cd "$RUNNER_TEMP/product-checkout/flutter"
+          java -version
+          android/gradlew -p android --version
+          grep 'id "com.android.application" version' android/settings.gradle
+          retry="$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh"
+          bash "$retry" android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt" || {
+            status=$?
+            tail -n 80 "$RUNNER_TEMP/u2-runtime.txt"
+            exit "$status"
+          }
+          for module in com.kakao.sdk:v2-user com.google.firebase:firebase-bom com.google.android.gms:play-services-ads androidx.work:work-runtime androidx.room:room-runtime; do
+            bash "$retry" android/gradlew -p android :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$module" --console=plain
+          done
+          grep -E 'com.kakao.sdk:|com.google.firebase:firebase-(bom|messaging|analytics)|com.google.android.gms:play-services-ads' "$RUNNER_TEMP/u2-runtime.txt"
+          bash "$retry" flutter build apk --release --no-pub --build-number 122
+          bash "$retry" flutter build appbundle --release --no-pub --build-number 122
+          # The builds above ran the release checks. Keep the exact lint task paths and reports.
+          android/gradlew -p android :app:lintVitalRelease --console=plain > "$RUNNER_TEMP/u2-lint-vital.txt"
+          grep -E '^> Task .*:lintVital|^BUILD SUCCESSFUL' "$RUNNER_TEMP/u2-lint-vital.txt"
+          find build -type f -name 'lint-results-release*' -exec sha256sum {} +
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          aab=build/app/outputs/bundle/release/app-release.aab
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$tools/apksigner" verify --print-certs "$apk"
+          "$tools/aapt" dump badging "$apk" | sed -n '1,7p'
+          sha256sum "$apk" "$aab" pubspec.lock
+      - name: Verify the emitted app bundle and its packaged application
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          cd "$RUNNER_TEMP/product-checkout"
+          aab=flutter/build/app/outputs/bundle/release/app-release.aab
+          apk=flutter/build/app/outputs/flutter-apk/app-release.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          # The default debug keystore was created for this disposable runner's release builds.
+          jarsigner -verify -strict -keystore "$HOME/.android/debug.keystore" -storepass android "$aab" androiddebugkey
+          bundle_cert=$(keytool -J-Duser.language=en -printcert -jarfile "$aab" | awk '/SHA256:/ {print $2}' | tr -d ':' | tr 'A-F' 'a-f')
+          apk_cert=$("$tools/apksigner" verify --print-certs "$apk" | awk '/certificate SHA-256 digest:/ {print $NF}' | sort -u)
+          [[ "$bundle_cert" =~ ^[0-9a-f]{64}$ && "$bundle_cert" == "$apk_cert" ]]
+          echo "Verified AAB signature and APK certificate SHA-256 $bundle_cert"
+          bundletool="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          curl --fail --location --retry 3 --output "$bundletool" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $bundletool" | sha256sum -c -
+          java -jar "$bundletool" validate --bundle="$aab"
+          java -jar "$bundletool" dump manifest --bundle="$aab" --module=base > "$RUNNER_TEMP/bundle-manifest.xml"
+          java -jar "$bundletool" build-apks --bundle="$aab" --output="$RUNNER_TEMP/bundle.apks" --mode=universal --aapt2="$tools/aapt2"
+          universal="$RUNNER_TEMP/bundle-universal.apk"
+          unzip -p "$RUNNER_TEMP/bundle.apks" universal.apk > "$universal"
+          "$tools/aapt" dump badging "$universal" > "$RUNNER_TEMP/bundle-badging.txt"
+          head -1 "$RUNNER_TEMP/bundle-badging.txt" | grep -F "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9'" | grep -F "compileSdkVersion='37'"
+          "$tools/aapt2" dump resources "$universal" > "$RUNNER_TEMP/bundle-resources.txt"
+          python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py "$universal" "$RUNNER_TEMP/bundle-manifest.xml" "$RUNNER_TEMP/bundle-resources.txt"
+          sha256sum "$aab" "$RUNNER_TEMP/bundle-manifest.xml" "$RUNNER_TEMP/bundle-resources.txt" "$universal"
+      - name: Inspect release identity and start the actual app on the isolated API 24 target
+        shell: bash
+        env:
+          U2_DEVICE_TEST: product
+          API: '24'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/product-checkout"
+          apk="$PWD/flutter/build/app/outputs/flutter-apk/app-release.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$apk" > "$RUNNER_TEMP/product-manifest.xml"
+          "$tools/aapt2" dump resources "$apk" > "$RUNNER_TEMP/product-resources.txt"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          python3 "$lab/verify_product.py" "$apk" "$RUNNER_TEMP/product-manifest.xml" "$RUNNER_TEMP/product-resources.txt"
+          sha256sum "$apk" > "$RUNNER_TEMP/u2-verified-product"
+          bash "$lab/boot_guest.sh"

@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -141,13 +141,11 @@ class ExerciseState extends State<Exercise> {
             return ReorderableListView.builder(
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
-                onReorder: (int oldIndex, int newIndex) {
+                onReorderItem: (int oldIndex, int newIndex) {
                   _routinetimeProvider.isstarted
                       ? showToast("운동중엔 순서변경이 불가능 해요")
                       : setState(() {
-                          if (oldIndex < newIndex) {
-                            newIndex -= 1;
-                          }
+
                           final item = routinelist.removeAt(oldIndex);
                           routinelist.insert(newIndex, item);
                           _editWorkoutCheck();

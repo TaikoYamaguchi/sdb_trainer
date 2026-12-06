@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/notification.dart';
 
 class RoutineTimeProvider extends ChangeNotifier {
@@ -53,7 +54,7 @@ class RoutineTimeProvider extends ChangeNotifier {
 
   getrest() async {
     _prefs = await SharedPreferences.getInstance();
-    _userest = _prefs.getBool('userest');
+    _userest = _prefs.getBool('userest') ?? false;
     notifyListeners();
   }
 
@@ -68,13 +69,13 @@ class RoutineTimeProvider extends ChangeNotifier {
             _userest = !_userest,
             setrest(),
             restbutton = 'Rest Timer off',
-            _restbuttoncolor = const Color(0xFF717171)
+            _restbuttoncolor = const Color(0xFF717171),
           ]
         : [
             _userest = !_userest,
             setrest(),
             restbutton = 'Rest Timer on',
-            _restbuttoncolor = Colors.white
+            _restbuttoncolor = Colors.white,
           ];
 
     notifyListeners();
@@ -109,7 +110,7 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   Future<void> routinecheck(rindex) async {
-    const storage = FlutterSecureStorage();
+    const storage = appStorage;
     _starttime = await getstarttime();
     if (_isstarted == false) {
       await storage.write(key: "sdb_isStart", value: "true");
@@ -119,11 +120,14 @@ class RoutineTimeProvider extends ChangeNotifier {
       int counter = 10001;
       timer1 = Timer.periodic(const Duration(seconds: 1), (timer) {
         _routineTime = DateTime.now().difference(_starttime).inSeconds;
-        _timeron = _timetosubstract -
+        _timeron =
+            _timetosubstract -
             DateTime.now().difference(_timerstarttime).inSeconds;
         if (_timeron == 0 && _userest) {
           Vibration.vibrate(
-              pattern: [500, 1000, 500, 2000], intensities: [1, 255]);
+            pattern: [500, 1000, 500, 2000],
+            intensities: [1, 255],
+          );
         }
         counter--;
         notifyListeners();
@@ -138,7 +142,7 @@ class RoutineTimeProvider extends ChangeNotifier {
       _buttoncolor = const Color(0xFffc60a8);
       _isstarted = !_isstarted;
       _nowonrindex = rindex;
-      showNotificationWithChronometer(_starttime);
+      await showNotificationWithChronometer(_starttime);
       notifyListeners();
     } else {
       await storage.write(key: "sdb_isStart", value: "false");
@@ -153,56 +157,58 @@ class RoutineTimeProvider extends ChangeNotifier {
       _nowonrindex = -1;
       _buttoncolor = const Color(0xff7a28cb);
       _isstarted = !_isstarted;
-      cancelNotificationWithChronometer();
+      await cancelNotificationWithChronometer();
       notifyListeners();
     }
   }
 
-  void routineInitialCheck() async {
-    const storage = FlutterSecureStorage();
-    try {
-      String? _isInitialStart = await storage.read(key: "sdb_isStart");
-      String? _isInitialTime = await storage.read(key: "sdb_startTime");
-      String? _initialRindex = await storage.read(key: "sdb_initialRindex");
+  Future<void> routineInitialCheck() async {
+    if (timer1?.isActive == true) return;
+    const storage = appStorage;
+    String? _isInitialStart = await storage.read(key: "sdb_isStart");
+    String? _isInitialTime = await storage.read(key: "sdb_startTime");
+    String? _initialRindex = await storage.read(key: "sdb_initialRindex");
 
-      if (_isInitialStart == "true") {
-        _starttime = await getstarttime();
-        _starttime = DateTime.parse(_isInitialTime!);
-        print(_starttime);
-        int counter = 10001;
-        resettimer(0);
-        timer1 = Timer.periodic(const Duration(seconds: 1), (timer) {
-          _routineTime = DateTime.now().difference(_starttime).inSeconds;
-          _timeron = _timetosubstract -
-              DateTime.now().difference(_timerstarttime).inSeconds;
-          if (_timeron == 0 && _userest) {
-            Vibration.vibrate(
-                pattern: [500, 1000, 500, 2000], intensities: [1, 255]);
-          }
-          counter--;
-          notifyListeners();
-          if (counter == 0) {
-            timer.cancel();
-            _routineTime = 0;
-          }
-        });
-        showNotificationWithChronometer(_starttime);
-        _routineButton = '운동 종료 하기';
-        _buttoncolor = const Color(0xFffc60a8);
-        _isstarted = !_isstarted;
-        _nowonrindex = int.parse(_initialRindex!);
-        notifyListeners();
+    if (_isInitialStart == "true") {
+      final started = DateTime.tryParse(_isInitialTime ?? '');
+      final index = int.tryParse(_initialRindex ?? '');
+      if (started == null || index == null) {
+        throw const FormatException('Incomplete routine');
       }
-    } catch (e) {
-      await storage.write(key: "sdb_isStart", value: "false");
-      await storage.write(key: "sdb_startTime", value: "");
-      await storage.write(key: "sdb_initialEx", value: "");
-      await storage.write(key: "sdb_initialRindex", value: "");
-
-      _nowoneindex = 0;
-      _nowonrindex = 0;
-      cancelNotificationWithChronometer();
-      null;
+      if (timer1?.isActive == true) return;
+      _starttime = started;
+      int counter = 10001;
+      resettimer(0);
+      timer1 = Timer.periodic(const Duration(seconds: 1), (timer) {
+        _routineTime = DateTime.now().difference(_starttime).inSeconds;
+        _timeron =
+            _timetosubstract -
+            DateTime.now().difference(_timerstarttime).inSeconds;
+        if (_timeron == 0 && _userest) {
+          Vibration.vibrate(
+            pattern: [500, 1000, 500, 2000],
+            intensities: [1, 255],
+          );
+        }
+        counter--;
+        notifyListeners();
+        if (counter == 0) {
+          timer.cancel();
+          _routineTime = 0;
+        }
+      });
+      await showNotificationWithChronometer(_starttime);
+      _routineButton = '운동 종료 하기';
+      _buttoncolor = const Color(0xFffc60a8);
+      _isstarted = true;
+      _nowonrindex = index;
+      notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    timer1?.cancel();
+    super.dispose();
   }
 }
