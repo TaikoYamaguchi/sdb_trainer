@@ -1,0 +1,7 @@
+{
+  "firebase_admin": "7.8.0",
+  "send_calls": 1,
+  "accepted_posts": 2,
+  "same_payload": true,
+  "response": "synthetic-acceptance-2"
+}

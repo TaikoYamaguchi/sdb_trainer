@@ -41,6 +41,14 @@ All four deliveries were redelivered and acknowledged. The legacy example task a
 
 **Decision required.** Preserve strict acceptance if an approved downstream interface provides caller-keyed, retry-safe acceptance or a definitive query by intent ID that covers in-flight requests. A durable inbox plus revised client presentation is a separate cross-layer design that changes what the guarantee measures and must cover existing installations. Alternatively, the owner can explicitly select a bounded ambiguity policy and state its user-visible consequence (possible missed push or possible duplicate). Until the delivery contract is decided, strict G6 and U5 publication remain blocked. U4's progression exception did not change this requirement.
 
+## Review findings and decision record
+
+The first independent review of `f43b5817` scored 75/100. B1 remains open. The expected count of one acceptance is fixed by the approved source. An explicit owner decision or a verified downstream reconciliation capability is needed to change the recovery design. The two test policies in the table describe a single transport attempt per worker invocation.
+
+**M1 — transport retries.** Firebase Admin 7.8.0's synchronous HTTP adapter can retry a POST after a read failure and on 500/503 responses. A separate loopback test with the pinned SDK's real messaging service made one `send` call. The receiver accepted the first POST and closed the connection before writing a response. It accepted an identical second POST, returned a synthetic message ID, and the SDK returned success. The worker never died in this scenario. Any proposed bounded policy must cover SDK and credential-layer resends as well as task redelivery. For a single-attempt policy, verify the supported transport configuration caps actual requests after uncertain acceptance. For a retrying policy, document the duplicate risk at both layers. Test a provable pre-accept failure as a separate case. The oracle is the receiver's per-intent count of accepted requests, including a timeout after accept and a worker crash after accept. A locally recorded success can hide duplicates. [SDK retry configuration](https://github.com/firebase/firebase-admin-python/blob/v7.8.0/firebase_admin/_http_client.py) · [Loopback probe](evidence/sdk_retry_probe.py) · [Measured requests](evidence/sdk-retry.json)
+
+**M2 — shared or reassigned installations.** `User.fcm_token` is nullable and nonunique. The authenticated update changes only the caller's user row. If the token is cleared, belongs to another account, or has multiple owners at dispatch, hold the intent durably with its intended recipient and a reason indicating missing or disputed ownership. A duplicate task must observe the hold and make zero provider calls. Resume delivery only for a still-eligible intent after authoritative registration confirms an exclusive current installation for the original recipient. The recovery path must serialize destination assignment/checks across competing registration updates, and avoid using a cached token from the queue. Tests must seed two committed user rows with the same synthetic token, and separately reassign it between enqueue and dispatch. Verify zero sends to the disputed installation, an intact hold on the original intent, and no retargeting to the other user. Recheck ordinary exclusive registration as a positive control. Old installations and ownership changes concurrent with provider acceptance remain part of the end-to-end qualification.
+
 ## Remaining qualification and rollback
 
 | Check on the implemented candidate | Required observation |
@@ -62,6 +70,7 @@ Commands used from the issue worktree follow. The harness generated the baseline
 python3 scripts/u0_negative.py
 docker --context colima pull --platform linux/arm64 redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
 python3 docs/features/supero-stack-upgrade-u5/evidence/probe.py
+docker --context colima run --rm --read-only --network none --tmpfs /tmp -i sha256:21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e python - < docs/features/supero-stack-upgrade-u5/evidence/sdk_retry_probe.py
 python3 scripts/u0_baseline.py prepare
 python3 scripts/u0_baseline.py run 163e2084db5c
 # Check local endpoint and all resource identities before executing in the runner.
