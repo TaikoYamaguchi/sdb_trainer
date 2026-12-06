@@ -88,6 +88,6 @@
 
 | Package | 현재 상태 | 최신 후보 | Python constraint | 정적 근거 | 처리 책임 |
 |---|---|---|---|---|---|
-| pandas | 관리 manifest/lock 없음 | 3.1.2 | >=3.11 | parse_history.py:1,3 및 dataparse.ipynb imports | U0: 사용 여부/소유자·독립 실행환경·합성 입력 회귀를 정하고 포함 또는 명시 제외 승인 전 종료 차단. [공식 metadata](https://pypi.org/pypi/pandas/json) |
+| pandas | 관리 manifest/lock 없음 | 3.1.2 | >=3.11 | parse_history.py:1,3 및 dataparse.ipynb imports | U0: 정적 inventory·앱/서버 결합 확인 및 UNKNOWN/근거/해소 조건을 U9에 인계. 결합이 없으면 보조 경로만 BLOCKED로 두고 앱·서버 U0/후속 검증은 진행. 보조 실행/완료 및 U9 전체 완료 전에는 실제 실행 계약·환경·pins·합성 회귀 또는 비사용 근거+명시적 제외 승인 필요. [공식 metadata](https://pypi.org/pypi/pandas/json) |
 
-json은 Python 표준 라이브러리로 별도 패키지 업그레이드 대상이 아니다. notebook 실행 도구/Jupyter의 실제 환경과 scripts/package-lock.json은 packages={}인 빈 lock이며 npm 직접 의존성은 발견되지 않았다. notebook 실행 도구의 사용 경로·소유자·실행환경은 미확인이다. U0 담당자가 정적으로 조사해 freeze 또는 명시적 제외 결정으로 기록해야 하며, 본 조사에서는 CSV/notebook 실행이나 npm install을 하지 않았다.
+json은 Python 표준 라이브러리로 별도 패키지 업그레이드 대상이 아니다. notebook 실행 도구/Jupyter의 실제 환경은 미확인이다. scripts/package-lock.json은 packages={}인 빈 lock이며 npm 직접 의존성은 발견되지 않았다. notebook 실행 도구의 사용 경로·소유자·실행환경은 미확인이다. U0 담당자가 정적으로 조사해 확인 사실 또는 UNKNOWN/근거/해소 조건으로 기록하고 U9에 인계한다. 앱·서버와 결합이 없으면 보조 미확인은 전역 U0 중단 사유가 아니며, 보조 실행과 U9 전체 완료 전에는 실제 환경·pins·합성 회귀 또는 명시적 제외 결정을 해소해야 한다. 이번 조사에서는 CSV/notebook 실행이나 npm install을 하지 않았다.
