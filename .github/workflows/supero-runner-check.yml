@@ -45,21 +45,40 @@ jobs:
             printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$ANDROID_AVD_HOME/supero_test.avd" "$API" > "$ANDROID_AVD_HOME/supero_test.ini"
           fi
           "$emu" -list-avds | grep -Fx supero_test
+          "$adb" start-server
+          echo "Starting API $API; test target has no application or data"
           "$emu" -avd supero_test -port 5554 -cores 2 -memory 1536 -skin 720x1280 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
           emu_pid=$!
           trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
+          echo "Boot monitor PID $emu_pid"
+          tail -n +1 -F "$RUNNER_TEMP/supero-emulator.log" &
+          log_pid=$!
+          trap 'kill "$emu_pid" "$log_pid" 2>/dev/null || true' EXIT
           free -h
           deadline=$((SECONDS+360))
           booted=""
           while (( SECONDS < deadline )); do
             if ! kill -0 "$emu_pid" 2>/dev/null; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
             booted=$("$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            echo "Boot sample $SECONDS; completed=$booted"
             if [[ "$booted" == 1 ]]; then break; fi
             sleep 5
           done
           if [[ "$booted" != 1 ]]; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
           actual=$("$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')
+          echo "Booted guest reports SDK $actual"
           test "$actual" = "$API"
-          "$adb" -s emulator-5554 shell svc wifi disable
-          "$adb" -s emulator-5554 shell svc data disable
+          echo "Disabling guest networking"
+          "$adb" -s emulator-5554 shell settings put global airplane_mode_on 1
+          "$adb" -s emulator-5554 shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+          "$adb" -s emulator-5554 emu gsm data off
+          "$adb" -s emulator-5554 shell svc wifi disable || echo "svc wifi returned $?"
+          "$adb" -s emulator-5554 shell svc data disable || echo "svc data returned $?"
+          "$adb" -s emulator-5554 shell settings get global airplane_mode_on | tr -d '\r' | grep -Fx 1
+          for attempt in {1..12}; do
+            routes=$("$adb" -s emulator-5554 shell ip route get 1.1.1.1 2>&1 | tr -d '\r' || true)
+            if [[ "$routes" == *unreachable* ]]; then break; fi
+            sleep 2
+          done
+          if [[ "$routes" != *unreachable* ]]; then echo "Guest routing isolation unconfirmed: $routes"; exit 1; fi
           echo "Disposable AOSP emulator booted on API $actual"
