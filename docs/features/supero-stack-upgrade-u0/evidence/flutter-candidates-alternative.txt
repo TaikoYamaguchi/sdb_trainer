@@ -1,0 +1,9 @@
+Resolving dependencies...
+Because html_editor_enhanced >=2.7.1 depends on file_picker ^10.2.0 which depends on win32 ^5.9.0, html_editor_enhanced >=2.7.1 requires win32 ^5.9.0.
+And because device_info_plus >=13.1.0 depends on win32 ^6.0.1, html_editor_enhanced >=2.7.1 is incompatible with device_info_plus >=13.1.0.
+So, because sdb_trainer depends on both device_info_plus 13.3.0 and html_editor_enhanced 2.7.1, version solving failed.
+
+
+You can try the following suggestion to make the pubspec resolve:
+* Consider downgrading your constraint on html_editor_enhanced: flutter pub add html_editor_enhanced:'^1.7.0+1'
+Failed to update packages.
