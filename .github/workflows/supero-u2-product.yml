@@ -85,6 +85,34 @@ jobs:
           "$tools/apksigner" verify --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" | sed -n '1,7p'
           sha256sum "$apk" "$aab" pubspec.lock
+      - name: Verify the emitted app bundle and its packaged application
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          cd "$RUNNER_TEMP/product-checkout"
+          aab=flutter/build/app/outputs/bundle/release/app-release.aab
+          apk=flutter/build/app/outputs/flutter-apk/app-release.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          # The default debug keystore was created for this disposable runner's release builds.
+          jarsigner -verify -strict -keystore "$HOME/.android/debug.keystore" -storepass android "$aab" androiddebugkey
+          bundle_cert=$(keytool -J-Duser.language=en -printcert -jarfile "$aab" | awk '/SHA256:/ {print $2}' | tr -d ':' | tr 'A-F' 'a-f')
+          apk_cert=$("$tools/apksigner" verify --print-certs "$apk" | awk '/certificate SHA-256 digest:/ {print $NF}' | sort -u)
+          [[ "$bundle_cert" =~ ^[0-9a-f]{64}$ && "$bundle_cert" == "$apk_cert" ]]
+          echo "Verified AAB signature and APK certificate SHA-256 $bundle_cert"
+          bundletool="$RUNNER_TEMP/bundletool-all-1.18.3.jar"
+          curl --fail --location --retry 3 --output "$bundletool" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $bundletool" | sha256sum -c -
+          java -jar "$bundletool" validate --bundle="$aab"
+          java -jar "$bundletool" dump manifest --bundle="$aab" --module=base > "$RUNNER_TEMP/bundle-manifest.xml"
+          java -jar "$bundletool" build-apks --bundle="$aab" --output="$RUNNER_TEMP/bundle.apks" --mode=universal --aapt2="$tools/aapt2"
+          universal="$RUNNER_TEMP/bundle-universal.apk"
+          unzip -p "$RUNNER_TEMP/bundle.apks" universal.apk > "$universal"
+          "$tools/aapt" dump badging "$universal" > "$RUNNER_TEMP/bundle-badging.txt"
+          head -1 "$RUNNER_TEMP/bundle-badging.txt" | grep -F "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9'" | grep -F "compileSdkVersion='37'"
+          "$tools/aapt2" dump resources "$universal" > "$RUNNER_TEMP/bundle-resources.txt"
+          python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py "$universal" "$RUNNER_TEMP/bundle-manifest.xml" "$RUNNER_TEMP/bundle-resources.txt"
+          sha256sum "$aab" "$RUNNER_TEMP/bundle-manifest.xml" "$RUNNER_TEMP/bundle-resources.txt" "$universal"
       - name: Inspect release identity and start the actual app on the isolated API 24 target
         shell: bash
         env:
