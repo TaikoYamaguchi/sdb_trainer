@@ -77,7 +77,11 @@ def walk_images(start, executable, arch, sdk_root, inherited_paths=()):
         image, inherited = pending.pop()
         if image in reached:
             continue
+        if arch not in tool("lipo", "-archs", str(image)).split():
+            raise ValueError(f"{image.name} has no {arch} slice")
         commands = tool("otool", "-arch", arch, "-l", str(image))
+        if not re.search(r"^\s*cmd LC_", commands, re.M):
+            raise ValueError(f"{image.name} has no load commands for {arch}")
         own_paths = re.findall(r"cmd LC_RPATH\s+cmdsize \d+\s+path (.+?) \(offset", commands)
         rpaths = tuple(dict.fromkeys([*(runtime_path(p, image, app) for p in own_paths), *inherited]))
         if image == start:

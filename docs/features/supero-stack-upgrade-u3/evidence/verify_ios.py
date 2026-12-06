@@ -108,11 +108,27 @@ expected_classes = {"FPPDeviceInfoPlusPlugin", "FirebaseAnalyticsPlugin", "Flutt
 require(expected_classes == set(classes) and len(classes) == len(set(classes)), "Generated plugin registration differs")
 runner_archs = set(run("xcrun", "lipo", "-archs", str(binaries[0])).split())
 require(bool(runner_archs), "Missing Runner architecture")
-for binary in binaries:
+require(sdk != "iphoneos" or "arm64" in runner_archs, "Release Runner lacks arm64")
+binary_archs = {binary: set(runner_archs) for binary in binaries}
+asset_manifest = app / "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json"
+asset_targets = json.loads(asset_manifest.read_bytes())["native-assets"]
+require(bool(asset_targets), "Empty native asset manifest")
+linkage = {}
+sdk_root = Path(run("xcrun", "--sdk", sdk, "--show-sdk-path").strip())
+for arch in runner_archs:
+    target = "ios_" + ("x64" if arch == "x86_64" else arch)
+    entry = asset_targets[target]["package:objective_c/objective_c.dylib"]
+    require(entry[0] == "absolute" and entry[1].startswith("@rpath/") and
+            app / "Frameworks" / entry[1].removeprefix("@rpath/") in binary_archs,
+            f"{target} Objective-C asset mapping has no packaged binary: {entry}")
+    linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1], sdk_root)
+    for name in set(linkage[arch]["loads"]) | set(linkage[arch]["asset_loads"]):
+        binary_archs.setdefault(app / name, set()).add(arch)
+for binary, required_archs in binary_archs.items():
     name = str(binary.relative_to(app))
     slices = run("xcrun", "lipo", "-archs", str(binary)).split()
-    require(runner_archs <= set(slices) and (sdk != "iphoneos" or "arm64" in slices),
-            f"Incompatible architectures for {name}: {slices}, Runner: {runner_archs}")
+    require(required_archs <= set(slices),
+            f"Incompatible architectures for {name}: {slices}, required: {required_archs}")
     builds = run("xcrun", "vtool", "-show-build", str(binary))
     platforms = re.findall(r'^\s*platform\s+(\S+)', builds, re.M)
     floors = re.findall(r'^\s*minos\s+([\d.]+)', builds, re.M)
@@ -123,18 +139,6 @@ for binary in binaries:
     mach[name] = {"archs": slices, "platform": platforms, "minos": floors, "sha256": digest(binary)}
 require({"Frameworks/App.framework/App", "Frameworks/Flutter.framework/Flutter"} <= set(mach),
         "App or Flutter engine framework missing")
-asset_manifest = app / "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json"
-asset_targets = json.loads(asset_manifest.read_bytes())["native-assets"]
-require(bool(asset_targets), "Empty native asset manifest")
-linkage = {}
-sdk_root = Path(run("xcrun", "--sdk", sdk, "--show-sdk-path").strip())
-for arch in runner_archs:
-    target = "ios_" + ("x64" if arch == "x86_64" else arch)
-    entry = asset_targets[target]["package:objective_c/objective_c.dylib"]
-    require(entry[0] == "absolute" and entry[1].startswith("@rpath/") and
-            "Frameworks/" + entry[1].removeprefix("@rpath/") in mach,
-            f"{target} Objective-C asset mapping has no packaged binary: {entry}")
-    linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1], sdk_root)
 require("MinimumOSVersion" not in plist(ios / "Flutter/AppFrameworkInfo.plist"), "Stale source framework floor")
 framework_minimum = plist(app / "Frameworks/App.framework/Info.plist").get("MinimumOSVersion")
 require(framework_minimum == "15.0", f"Packaged App.framework minimum is {framework_minimum}")
