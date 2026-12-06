@@ -2,75 +2,71 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u2",
   "phaseId": "tech_spec_validate",
-  "result": "needs_revision",
-  "score": 82,
-  "blockers": [
-    "BLOCKER · Storage. spec.md lines 32–34 and 54 require preserving unrelated state, but a bare FlutterSecureStorage() is constructed in 18 application files, including the sdb_HomeExList path in login.dart:585–621. Lock 10.0.0 → candidate 11.2.0. Candidate lib/options/android_options.dart:51–53 defaults resetOnError=true and migrateWithBackup=false; FlutterSecureStorage.java:1044–1045 and 1344 can erase the shared store on recovery errors. A fake throwing at the Dart call boundary will miss that mutation. Specify how every Android constructor receives the same storage file/key namespace and non-destructive recovery policy, require explicit deletion only of session keys, and exercise a failed/interrupted migration and retry with an unrelated sentinel retained.",
-    "BLOCKER · Native callback. spec.md:24 describes the old exported com.kakao.sdk.flutter.AuthCodeCustomTabsActivity but provides no migration to the 2.1.0 receiver. The application currently binds the OAuth intent filter to that class at flutter/android/app/src/main/AndroidManifest.xml:57. kakao_flutter_sdk_auth 2.1.0 instead declares com.kakao.sdk.flutter.auth.AuthCodeHandlerActivity; it inherits RedirectReceiverActivity, which forwards the URI to CustomTabsActivity. A compiled release may still contain a stale manifest target. Bind the matching scheme/host to the new class, preserve Talk/browser fallback, and require exact class/filter resolution in the merged release and a local synthetic intent/cancel test.",
-    "BLOCKER · Test project isolation. spec.md:28 describes test Google services configuration. main.dart:30 and :46 both pass explicit DefaultFirebaseOptions.currentPlatform, plus Kakao initialization in main(). The Android resources alone cannot redirect those inputs, and a restored startup path can reach FirebaseMessaging.getToken and Analytics. Specify consistent sandbox values for the native manifest, JSON and Dart configuration in both startup paths, fail before provider initialization on mismatch, and enforce a network-restricted test target before either APK is launched. Use test doubles for externally backed operations, with zero provider calls in negative checks."
-  ],
-  "summary": "Independent session /root/u2_spec_review reviewed author /root's commit 36f69a8e72f5afc942c6c030b26485de0bf670a3. BLOCKER · Storage. spec.md lines 32–34 and 54 require preserving unrelated state, but a bare FlutterSecureStorage() is constructed in 18 application files, including the sdb_HomeExList path in login.dart:585–621. Lock 10.0.0 → candidate 11.2.0. Candidate lib/options/android_options.dart:51–53 defaults resetOnError=true and migrateWithBackup=false; FlutterSecureStorage.java:1044–1045 and 1344 can erase the shared store on recovery errors. A fake throwing at the Dart call boundary will miss that mutation. Specify how every Android constructor receives the same storage file/key namespace and non-destructive recovery policy, require explicit deletion only of session keys, and exercise a failed/interrupted migration and retry with an unrelated sentinel retained. BLOCKER · Native callback. spec.md:24 describes the old exported com.kakao.sdk.flutter.AuthCodeCustomTabsActivity but provides no migration to the 2.1.0 receiver. The application currently binds the OAuth intent filter to that class at flutter/android/app/src/main/AndroidManifest.xml:57. kakao_flutter_sdk_auth 2.1.0 instead declares com.kakao.sdk.flutter.auth.AuthCodeHandlerActivity; it inherits RedirectReceiverActivity, which forwards the URI to CustomTabsActivity. A compiled release may still contain a stale manifest target. Bind the matching scheme/host to the new class, preserve Talk/browser fallback, and require exact class/filter resolution in the merged release and a local synthetic intent/cancel test. BLOCKER · Test project isolation. spec.md:28 describes test Google services configuration. main.dart:30 and :46 both pass explicit DefaultFirebaseOptions.currentPlatform, plus Kakao initialization in main(). The Android resources alone cannot redirect those inputs, and a restored startup path can reach FirebaseMessaging.getToken and Analytics. Specify consistent sandbox values for the native manifest, JSON and Dart configuration in both startup paths, fail before provider initialization on mismatch, and enforce a network-restricted test target before either APK is launched. Use test doubles for externally backed operations, with zero provider calls in negative checks. MEDIUM · Initialization. spec.md:26 requires awaiting initialization and testing failures. flutter_local_notifications 23.0.4 initialize returns Future<bool?> with null on a missing Android delegate. Awaiting without checking the result would still start the app on false or null. Require true, exercise false/null/throw with zero ready-state transitions, and retain the compile gate for missing registration/resources. Execution prerequisites remain open. U0 requires applicable Syncfusion rights or independent OSS equivalence before product implementation. Two gesture behaviors of the unadapted fl_chart candidate failed independently. The API 23 impact/disposition and previous test-build/device lineage remain unverified. These are separate from the artifact corrections. The frozen API fixture and preceding merged content were present. Source spec SHA-256 64651126abd221abe86b3679f30933beb73da1680ecaa36de9ac4a4e2f04dafa. Chart input hashes: investigation e04860d9fb38fdc06e000b2ea29fdd27bd48c0542a665e4162bb71a97a53da57; manifest 361dfe8daa47cbcb58484b721537bfcce5f3367dd3947cc96a9e8c7d96bbddc0; lock 3719da2feb533a1be62378d40005ac63c0a86b039b14f22e6938ea24b4fecc85; test 862e71ae6344ca8cb41155207368c13d7bee7d433e807a9832b6d42f72fc4180. Isolated clean cache in /Users/chanwook.lee/PJ/scratch/u2-independent-spec.Jks6Lr. flutter --version identified 3.50.2/3.14.2, flutter pub get --enforce-lockfile exited 0, flutter test --no-pub --reporter expanded exited 1 with 2 passing/2 failing. Touch and pinch passed. Both failing gestures kept scale at 1.0. test.log SHA-256 4765ece93a846b0ecce9121454dced5ad82685d4af20f37c335bf6906d4c32d5. Review used committed conditions and source, downloaded only the OSS chart probe graph. Full solver replay, app analysis/tests, release compilation, device/storage upgrade, real OAuth/FCM and commercial rights assessment were not executed. No task state or evaluated inputs changed. Re-review current hashes after author revisions.",
+  "result": "approved",
+  "score": 98,
+  "blockers": [],
+  "summary": "Independent reviewer /root/u2_spec_review, separate from author /root, evaluated revision 192403d82e658c7be7a79b875aea32fb26e66133, raw spec SHA-256 a02a4f1b6989ac892d590b88b544dc7c952263cacc19fb905bab2ed033b5a1f9. No blocking spec findings remain. All three blockers and the medium finding at 36f69a8e were resolved in the current text. Low implementation detail: distinguish cleanup of temporary migration bookkeeping from deletion of original values when instrumenting the recovery assertions. The monitored invariant is no lost original value/key under failure and retry. Low reproducibility detail: preserve the official Gradle distribution/JAR checksum retrieval provenance with the actual wrapper implementation. Confirmed the two unchanged outer source hashes and the native/Dart settings described in the evidence. The U0 chart rights-or-equivalence condition, Android API 23 impact/disposition and qualified old test build/device are open product prerequisites. Tech spec approval allows planning. It gives no authority to use Syncfusion, adopt the floor, start product changes before the operator's chart precondition, or claim release and device validation. No new chart test was run. All four chart input hashes matched the previous independent run; enforced pub resolution passed and the raw chart probe had two passes and two failures, matching test log SHA-256 4765ece93a846b0ecce9121454dced5ad82685d4af20f37c335bf6906d4c32d5. No Android compile, app suite, device migration, provider test, commercial entitlement verification or deployment was performed here. Reviewed artifacts were read-only.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 24,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "Outer U2 contract, U1 result, SDK template, compiled target scope and seven actual app verification commands are captured.",
-        "Candidate Kakao package manifest and RedirectReceiverActivity differ materially from the legacy callback; a passing compile would miss the defect."
+        "Spec lines 24 and 26 match kakao_flutter_sdk_auth 2.1.0 AndroidManifest.xml/AuthCodeHandlerActivity/RedirectReceiverActivity and flutter_local_notifications 23.0.4 initialize returning Future<bool?>. Classpath/merged release and unique filter checks catch stale receivers.",
+        "Native registration and release signing identity, SDK 3.50.2, AGP 9.3.1, compile 37/target 36, session exchange and time-of-clear constraints preserve the requested flow."
       ],
-      "deductions": "Six points for the unresolved native callback mapping and readiness failure return."
+      "deductions": "Full credit. Native callback, plugin registration and initialization outcome now have explicit accepted and failed paths."
     },
     {
       "name": "contracts",
-      "earned": 19,
+      "earned": 24,
       "max": 25,
       "evidence": [
-        "The spec traces account, editor and store contracts, exact IDs and chart interactions.",
-        "Session storage policy is unspecified at 18 call sites and test Google configuration omits explicit Dart options used in two isolates."
+        "Spec lines 28 and 34 designate one native/Dart sandbox identity across foreground/background, Firebase fallback, Kakao callback and ads, plus one non-destructive secure-storage configuration for 18 callers with legacy namespace/file/cipher identity.",
+        "Editor/keyboard/store boundaries, chart series/gesture/provider contract, U1 API fixture and SDK settings remain tied to existing files. Gradle bin and JAR digests are specified."
       ],
-      "deductions": "Six points for incomplete data-preservation and test provider configuration contracts."
+      "deductions": "One point for the absence of a recorded official checksum response/reference directly associated with the new wrapper hashes. Recheck them during wrapper generation."
     },
     {
       "name": "failure_handling",
-      "earned": 16,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "Cancellation, stale completion, failed exchange, undo/disposal and store fallback are specified.",
-        "Native automatic erase on storage migration failure, nullable initialization and provider config mismatch require explicit failure behavior."
+        "Spec lines 26–34 reject false/null/throw initialization, invalid provider configuration and stale session completion. The simulator must reject bad config before native init, deny egress and prove no provider methods were reached.",
+        "AndroidOptions resetOnError=false, migrateOnAlgorithmChange=true, migrateWithBackup=true correspond to the candidate plugin and prevent the default delete-on-error behavior. Existing account-only deletion, sentinel retention, retry, protected routing and cold start are exercised."
       ],
-      "deductions": "Four points for uncovered destructive or silent startup paths."
+      "deductions": "Full credit. The newly specified failure behaviors address the source-backed counterexamples."
     },
     {
       "name": "testability",
-      "earned": 13,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "Independent scratch test reproduces four synthetic assertions, including two failed chart requirements; app-level adapter tests and real release compilation are separately mandatory.",
-        "Update acceptance needs failed native migration, checked callback class/intent and isolated startup fixtures."
+        "Current spec defines merged receiver and DEX checks; synthetic positive/canceled callback; null/false/throw notification tests; provider mismatch in either startup isolate; actual interrupted old-to-new store migration plus fake adapter cases.",
+        "Actual app analysis, tests, release APK/AAB and same-signer update on disposable hardware/emulation remain required. Unchanged independent chart probe demonstrates that direct substitution loses two gestures."
       ],
-      "deductions": "Two points for missing objective checks for the three concrete failures."
+      "deductions": "One point because the migration test leaves the exact instrumentation boundary for destructive key operations to the implementer. The durable acceptance oracle is explicit."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "U2 owns Android releases, synthetic adapter tests and Android update; real provider verification and iOS remain at their declared gates.",
-        "The OSS scratch study avoids commercial evaluation and production services."
+        "The U0 operator license condition remains binding with independent OSS qualification as an alternative. The unsupported API 23 floor, device update fixture and Phase U3/U4/U9 duties remain explicit.",
+        "No source code, external service, PlaySpec task progression or app runtime was touched during this review."
       ],
-      "deductions": "Full credit. No scope expansion needed."
+      "deductions": "Full credit. Design, implementation and downstream device/provider validation have separate evidence requirements."
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "Published plugin and application source contradict implicit assumptions about the callback, storage defaults and test configuration. The phase prompt already requires checking these contracts."
+    "summary": "The revision corrects the earlier source-contract gaps. Remaining deductions apply to wrapper provenance and migration test instrumentation."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u2/spec.md",
-      "sha256": "64651126abd221abe86b3679f30933beb73da1680ecaa36de9ac4a4e2f04dafa"
+      "sha256": "a02a4f1b6989ac892d590b88b544dc7c952263cacc19fb905bab2ed033b5a1f9"
     }
   ]
 }
