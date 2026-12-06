@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -867,7 +867,7 @@ class _SignUpPageState extends State<SignUpPage> {
               ),
               padding: const EdgeInsets.all(8.0),
             ),
-            onPressed: () => _postExerciseCheck(context),
+            onPressed: () => _postExerciseCheck(),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -954,7 +954,7 @@ class _SignUpPageState extends State<SignUpPage> {
     }
   }
 
-  Future<void> _postExerciseCheck(BuildContext context) async {
+  Future<void> _postExerciseCheck() async {
     final epoch = AccountSessions.platform.epoch;
     try {
       final token = await appStorage.read(key: 'sdb_token');

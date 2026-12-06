@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -58,8 +58,9 @@ void main() {
       http.runWithClient(
         workout.getdata,
         () => MockClient((req) {
-          if (req.url.host != '127.0.0.1' || !req.url.path.endsWith(mailbox))
+          if (req.url.host != '127.0.0.1' || !req.url.path.endsWith(mailbox)) {
             throw StateError('unexpected mock route');
+          }
           requested = true;
           return response.future;
         }),

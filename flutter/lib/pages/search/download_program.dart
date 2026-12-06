@@ -1,5 +1,6 @@
+import 'package:sdb_trainer/src/widgets/program_panel_header.dart';
 import 'package:expandable/expandable.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:like_button/like_button.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
@@ -543,14 +544,10 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                             children: [
                               ExpandablePanel(
                                   controller: Controllerlist[index],
-                                  theme: ExpandableThemeData(
-                                    headerAlignment:
-                                        ExpandablePanelHeaderAlignment.center,
-                                    hasIcon: true,
-                                    iconColor:
-                                        Theme.of(context).primaryColorLight,
-                                  ),
-                                  header: Padding(
+                                  theme: const ExpandableThemeData(hasIcon: false, tapHeaderToExpand: false),
+                    header: ProgramPanelHeader(
+                      controller: Controllerlist[index],
+                      child: Padding(
                                     padding: const EdgeInsets.only(left: 10),
                                     child: Row(
                                       children: [
@@ -579,6 +576,8 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                                 .showTooltip();
                                           },
                                           child: JustTheTooltip(
+                                            backgroundColor: Theme.of(context).cardColor,
+                                            shadow: Shadow(color: Theme.of(context).shadowColor),
                                             controller:
                                                 tooltipController[index],
                                             content: Padding(
@@ -606,7 +605,8 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                       ],
                                     ),
                                   ),
-                                  collapsed:
+                                  ),
+                    collapsed:
                                       Container(), // body when the widget is Collapsed, I didnt need anything here.
                                   expanded: Row(
                                     mainAxisAlignment:

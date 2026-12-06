@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -51,15 +51,17 @@ void main() {
           // Stop before reading a bearer, touching a file or constructing a request.
           return stopBeforeCredentialRead.future;
         }
-        if (c.method == 'revokeSession')
+        if (c.method == 'revokeSession') {
           native = {'state': 'revoked', 'generation': 2};
-        if (c.method == 'activateSession')
+        }
+        if (c.method == 'activateSession') {
           native = {
             'state': 'active',
             'generation': 3,
             'email': c.arguments['email'],
             'token': c.arguments['token'],
           };
+        }
         return native;
       });
       final login = LoginPageProvider()..change(true);

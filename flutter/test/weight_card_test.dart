@@ -1,5 +1,5 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -7,12 +7,6 @@ import 'package:sdb_trainer/pages/mystat/weight_card.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:sdb_trainer/src/widgets/history_chart.dart';
-
-class _Profile {
-  _Profile(this.bodyStats);
-  final List<BodyStat> bodyStats;
-  String get weight_unit => 'kg';
-}
 
 void main() {
   testWidgets(
@@ -27,22 +21,46 @@ void main() {
       addTearDown(focus.dispose);
       final user = UserdataProvider()
         ..setUserdata(
-          _Profile([
-            BodyStat(
-              height: 170,
-              height_goal: 170,
-              date: '2026-01-01T10:00:00',
-              weight: 70,
-              weight_goal: 68,
-            ),
-            BodyStat(
-              height: 170,
-              height_goal: 170,
-              date: '2026-01-04T10:00:00',
-              weight: 69,
-              weight_goal: null,
-            ),
-          ]),
+          User(
+            id: 1,
+            email: 'weight@example.invalid',
+            username: 'weight',
+            nickname: 'weight',
+            height: 170,
+            weight: 69,
+            height_unit: 'cm',
+            weight_unit: 'kg',
+            is_active: true,
+            is_superuser: false,
+            isMan: false,
+            level: 1,
+            point: 0,
+            history_cnt: 0,
+            created_at: '2026-01-01',
+            image: '',
+            like: [],
+            liked: [],
+            dislike: [],
+            disliked: [],
+            selfIntroduce: '',
+            favor_exercise: [],
+            bodyStats: [
+              BodyStat(
+                height: 170,
+                height_goal: 170,
+                date: '2026-01-01T10:00:00',
+                weight: 70,
+                weight_goal: 68,
+              ),
+              BodyStat(
+                height: 170,
+                height_goal: 170,
+                date: '2026-01-04T10:00:00',
+                weight: 69,
+                weight_goal: null,
+              ),
+            ],
+          ),
         );
       await tester.pumpWidget(
         ChangeNotifierProvider.value(

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/widgets/notification_editor.dart';
 import 'package:sdb_trainer/src/model/notification_draft.dart';
 import 'package:sdb_trainer/providers/notification.dart';

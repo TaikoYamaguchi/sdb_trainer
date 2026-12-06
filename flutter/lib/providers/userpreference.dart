@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 
 class PrefsProvider extends ChangeNotifier {
   bool? _commentNotification = true;
@@ -34,58 +33,35 @@ class PrefsProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  getAlarmPrefs() async {
-    _prefs = await SharedPreferences.getInstance();
-    await _prefs.getBool('commentNotification') == null
-        ? [
-            await _prefs.setBool('commentNotification', true),
-            _commentNotification = _prefs.getBool('commentNotification'),
-          ]
-        : [
-            _commentNotification = _prefs.getBool('commentNotification'),
-          ];
-    if (_commentNotification!) {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-          alert: true, badge: true, sound: true);
-    } else {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-          alert: false, badge: false, sound: false);
+  Future<void> getAlarmPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    _commentNotification = prefs.getBool('commentNotification') ?? true;
+    if (!prefs.containsKey('commentNotification')) {
+      await prefs.setBool('commentNotification', true);
     }
     notifyListeners();
   }
 
-  setAlarmPrefs(value) async {
-    await _prefs.setBool('commentNotification', value);
-    _commentNotification = _prefs.getBool('commentNotification');
-    if (_commentNotification!) {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-          alert: true, badge: true, sound: true);
-    } else {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-          alert: false, badge: false, sound: false);
+  Future<void> setAlarmPrefs(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!await prefs.setBool('commentNotification', value)) {
+      throw StateError('Could not save notification preference');
     }
+    _commentNotification = value;
     notifyListeners();
   }
 
-  getSystemNotification() async {
-    PermissionStatus status = await Permission.notification.request();
-    // 결과 확인
+  Future<void> getSystemNotification() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('FCM_ENABLED') == false) return;
+    final status = await Permission.notification.request();
+    _systemNotification = status.isGranted;
     if (!status.isGranted) {
-      _systemNotification = false;
-      _commentNotification = false;
-      await _prefs.setBool('commentNotification', false);
-      if (_commentNotification!) {
-        FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-            alert: true, badge: true, sound: true);
-      } else {
-        FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-            alert: false, badge: false, sound: false);
-      }
-      // 허용이 안된 경우
+      await setAlarmPrefs(false);
+    } else {
+      notifyListeners();
     }
   }
-
-
 
   lastplan(value) async {
     _prefs = await SharedPreferences.getInstance();

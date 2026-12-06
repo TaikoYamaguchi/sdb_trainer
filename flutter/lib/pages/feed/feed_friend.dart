@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/feed/friendProfile.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend_edit.dart';

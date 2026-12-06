@@ -1,7 +1,8 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:sdb_trainer/src/widgets/program_panel_header.dart';
 import 'package:expandable/expandable.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:sdb_trainer/pages/exercise/exercise_done.dart';
 import 'package:sdb_trainer/pages/exercise/upload_program.dart';
@@ -21,7 +22,7 @@ import 'package:sdb_trainer/src/utils/change_name.dart';
 import 'package:sdb_trainer/src/utils/exercise_util.dart';
 import 'package:sdb_trainer/src/utils/firebaseAnalyticsService.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/repository/workout_repository.dart';
@@ -471,11 +472,10 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 ExpandablePanel(
                     key: UniqueKey(),
                     controller: _controllerList[index_],
-                    theme: ExpandableThemeData(
-                        headerAlignment: ExpandablePanelHeaderAlignment.center,
-                        hasIcon: true,
-                        iconColor: Theme.of(context).primaryColorLight),
-                    header: Padding(
+                    theme: const ExpandableThemeData(hasIcon: false, tapHeaderToExpand: false),
+                    header: ProgramPanelHeader(
+                      controller: _controllerList[index_],
+                      child: Padding(
                         padding: const EdgeInsets.only(left: 10),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -556,6 +556,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                     fontWeight: FontWeight.bold))
                           ],
                         )),
+                    ),
                     collapsed: Container(),
                     expanded: Column(children: [
                       Row(

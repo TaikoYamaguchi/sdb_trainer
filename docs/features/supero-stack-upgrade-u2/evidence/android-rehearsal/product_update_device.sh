@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-guest=("$ANDROID_HOME/platform-tools/adb" -s emulator-5554)
+guest=(timeout --kill-after=5s 90s "$ANDROID_HOME/platform-tools/adb" -s emulator-5554)
 pkg=com.tk_lck.supero
 lab="$PWD/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
 prior="$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
@@ -29,10 +29,11 @@ wait_marker() {
   return 1
 }
 launch() {
+  echo "Starting application check $1"
   printf '%s\n' "$1" > "$mode"
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
-  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  timeout 20 "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
 }
 channels() {
   "${guest[@]}" shell dumpsys notification --noredact > "$RUNNER_TEMP/channels.txt"
@@ -48,6 +49,7 @@ for scenario in normal expired; do
     if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
     sleep 1
   done
+  echo "Installing previous app for $scenario update"
   "${guest[@]}" install "$prior"
   launch seed
   wait_marker 'U2_LAB_PRIOR_PASS seed'
@@ -55,8 +57,9 @@ for scenario in normal expired; do
   wait_marker 'U2_LAB_PRIOR_PASS prior-cold'
   channels > "$RUNNER_TEMP/channels-initial.json"
   if [[ "$scenario" == normal ]]; then
+    echo "Opening channel settings on the disposable guest"
     "${guest[@]}" shell am start -W -a android.settings.CHANNEL_NOTIFICATION_SETTINGS --es android.provider.extra.APP_PACKAGE "$pkg" --es android.provider.extra.CHANNEL_ID high_importance_channel
-    "${guest[@]}" shell uiautomator dump /sdcard/u2-channel.xml
+    timeout 20 "${guest[@]}" shell uiautomator dump /sdcard/u2-channel.xml
     "${guest[@]}" shell cat /sdcard/u2-channel.xml > "$RUNNER_TEMP/ch-ui.xml"
     read -r x y < <(python3 "$lab/product_channels.py" switch "$RUNNER_TEMP/ch-ui.xml")
     "${guest[@]}" shell input tap "$x" "$y"

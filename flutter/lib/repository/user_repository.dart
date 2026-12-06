@@ -60,7 +60,7 @@ class UserLogin {
   UserLogin({required this.userEmail, required this.password});
 
   Future<User> loginUser(SessionAttempt attempt) async {
-    final url = Uri.parse(LocalHost.getLocalHost() + "/api/token");
+    final url = Uri.parse('${LocalHost.getLocalHost()}/api/token');
     final response = await http.post(url, body: {'username': userEmail, 'password': password});
     return _acceptLogin(response, userEmail, attempt);
   }
@@ -438,7 +438,7 @@ class UserImageEdit {
     try {
       dio.options.contentType = 'multipart/form-data';
       dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = "Bearer " + token;
+      dio.options.headers["Authorization"] = 'Bearer $token';
 
       var response = await dio.post(
         LocalHost.getLocalHost() + '/api/temp/images',
@@ -452,14 +452,8 @@ class UserImageEdit {
   }
 
   Future<User?> patchUserImage() async {
-    var jsonString = await _patchUserImageFromServer();
-    // ignore: unnecessary_null_comparison
-    if (jsonString == null) {
-      return null;
-    } else {
-      User user = User.fromJson(jsonString);
-      return (user);
-    }
+    final record = await _patchUserImageFromServer();
+    return User.fromJson(record);
   }
 }
 
@@ -508,7 +502,7 @@ class UserDelete {
     final epoch = sessions.epoch;
     final account = await sessions.active();
     if (!sessions.current(epoch)) throw StateError('Session changed');
-    final url = Uri.parse(LocalHost.getLocalHost() + "/api/userDelete");
+    final url = Uri.parse('${LocalHost.getLocalHost()}/api/userDelete');
     final response = await http.delete(url, headers: {
       HttpHeaders.authorizationHeader: 'Bearer ${account.token}',
     });

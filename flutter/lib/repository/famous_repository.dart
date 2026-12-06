@@ -231,12 +231,7 @@ class FamousImageEdit {
   }
 
   Future<Famous?> patchFamousImage() async {
-    var jsonString = await _patchFamousImageFromServer();
-    if (jsonString == null) {
-      return null;
-    } else {
-      Famous famousdata = Famous.fromJson(jsonString);
-      return (famousdata);
-    }
+    final record = await _patchFamousImageFromServer();
+    return Famous.fromJson(record);
   }
 }

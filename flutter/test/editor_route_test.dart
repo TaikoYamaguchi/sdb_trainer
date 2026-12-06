@@ -4,7 +4,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sdb_trainer/src/widgets/notification_editor.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
@@ -80,8 +80,9 @@ class _RefusingOs extends UrlLauncherPlatform {
   int calls = 0;
   @override
   Future<bool> launchUrl(String url, LaunchOptions options) async {
-    if (url != 'https://fixture.invalid/visible')
+    if (url != 'https://fixture.invalid/visible') {
       throw StateError('unexpected synthetic route');
+    }
     calls++;
     throw PlatformException(code: 'ACTIVITY_UNAVAILABLE');
   }
@@ -94,8 +95,9 @@ void main() {
       final platform = _Platform();
       final previous = WebViewPlatform.instance;
       WebViewPlatform.instance = platform;
-      if (previous != null)
+      if (previous != null) {
         addTearDown(() => WebViewPlatform.instance = previous);
+      }
       final key = GlobalKey<NotificationEditorState>();
       var ready = 0, picks = 0;
       var result = Completer<List<PlatformFile>>();
@@ -182,8 +184,9 @@ void main() {
     (tester) async {
       final web = _Platform(), previous = WebViewPlatform.instance;
       WebViewPlatform.instance = web;
-      if (previous != null)
+      if (previous != null) {
         addTearDown(() => WebViewPlatform.instance = previous);
+      }
       final os = _RefusingOs();
       final old = UrlLauncherPlatform.instance;
       UrlLauncherPlatform.instance = os;

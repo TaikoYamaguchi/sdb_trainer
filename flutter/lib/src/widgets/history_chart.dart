@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
 import 'package:intl/intl.dart';
 
@@ -213,8 +213,9 @@ class _HistoryChartState extends State<HistoryChart> {
                         y < y0 ||
                         y > y1 ||
                         xs[i] < x0 ||
-                        xs[i] > x1)
+                        xs[i] > x1) {
                       continue;
+                    }
                     final d = (pixel(i, y) - tap).distance;
                     if (d < distance) {
                       distance = d;
@@ -293,8 +294,9 @@ class _HistoryChartState extends State<HistoryChart> {
                   if (x >= x0 && x <= x1) tickDays.add(x);
                 }
               } else {
-                for (var n = (x0 / tick).ceil(); n <= (x1 / tick).floor(); n++)
+                for (var n = (x0 / tick).ceil(); n <= (x1 / tick).floor(); n++) {
                   tickDays.add(n * tick);
+                }
               }
               final tooltipDate = crossYear
                   ? DateFormat.yMMMd(locale)
@@ -366,29 +368,32 @@ class _HistoryChartState extends State<HistoryChart> {
                         rectStart = e.localPosition;
                       },
                       onLongPressMoveUpdate: (e) {
-                        if (rectStart != null)
+                        if (rectStart != null) {
                           setState(
                             () => selection = Rect.fromPoints(
                               rectStart!,
                               e.localPosition,
                             ).intersect(Offset.zero & size),
                           );
+                        }
                       },
                       onLongPressEnd: (e) => finishRect(size),
                       onLongPressCancel: () {
-                        if (rectStart != null)
+                        if (rectStart != null) {
                           setState(() {
                             rectStart = null;
                             selection = null;
                           });
+                        }
                       },
                       child: Listener(
                         onPointerCancel: (_) {
-                          if (rectStart != null)
+                          if (rectStart != null) {
                             setState(() {
                               rectStart = null;
                               selection = null;
                             });
+                          }
                         },
                         child: RawGestureDetector(
                           behavior: HitTestBehavior.opaque,

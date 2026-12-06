@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/search/exSearch.dart';
 
 class SearchNavigatorRoutes {
@@ -35,10 +35,8 @@ class SearchNavigatorState extends State<SearchNavigator> {
   @override
   Widget build(BuildContext context) {
     var routeBuilders = _routeBuilders(context);
-    return WillPopScope(
-      onWillPop: () async {
-        return true;
-      },
+    return PopScope(
+      canPop: true,
       child: Navigator(
           initialRoute: SearchNavigatorRoutes.root,
           onGenerateRoute: (routeSettings) {

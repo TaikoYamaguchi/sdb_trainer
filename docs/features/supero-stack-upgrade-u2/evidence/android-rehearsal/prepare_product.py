@@ -65,6 +65,10 @@ s = s.replace(anchor, 'navigatorObservers: const <NavigatorObserver>[],')
 # In the update variant use a separate observer and the same disposable signer as the prior.
 if os.environ.get('U2_PRODUCT_UPDATE') == '1':
     lab = root/'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal'
+    login = app/'lib/pages/login/login.dart'
+    analytics_call = 'await FirebaseAnalytics.instance.setUserId(id: user.email);'
+    if login.read_text().count(analytics_call) != 1: raise SystemExit('Unexpected analytics identity boundary')
+    login.write_text(login.read_text().replace(analytics_call, "if (user.email != 'prior7@example.invalid') throw StateError('Unexpected test identity');"))
     (app/'lib/u2_product_probe.dart').write_bytes((lab/'product_probe.dart').read_bytes())
     s = "import 'u2_product_probe.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n" + s
     start = '  runApp('

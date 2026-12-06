@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 
@@ -396,11 +396,6 @@ class DecimalTextInputFormatter extends TextInputFormatter {
     }
 
     final double value = double.parse(newValue.text);
-    if (value == null) {
-      // 입력이 올바르지 않은 경우 빈 값을 반환하여 입력을 거부합니다.
-      return TextEditingValue.empty;
-    }
-
     final String newText = value.toStringAsFixed(1);
     return newValue.copyWith(
       text: newText,

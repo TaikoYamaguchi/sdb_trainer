@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart' show PlatformException;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/userdata.dart' as model;
@@ -304,8 +304,10 @@ class LoginPageState extends State<LoginPage> {
     }
     final account = await UserApi.instance.me();
     final email = account.kakaoAccount?.email;
-    if (email != null) await _social(attempt, email, name: account.kakaoAccount?.name,
+    if (email != null) {
+      await _social(attempt, email, name: account.kakaoAccount?.name,
         photo: account.properties?['profile_image'], gender: account.kakaoAccount?.gender);
+    }
   });
 
   Future<void> _loginGooglePressed() => _runLogin((attempt) async {
@@ -453,14 +455,16 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   context.read<WorkoutdataProvider>().getdata();
   context.read<FamousdataProvider>().getdata();
   context.read<NotificationdataProvider>().getdata();
-  preferences.getprefs();
-  preferences.getAlarmPrefs();
-  preferences.getSystemNotification();
   onAuthorized?.call();
   body.change(1);
   login.changeSignup(false);
   login.change(true);
   try {
+    await preferences.getprefs();
+    await preferences.getAlarmPrefs();
+    if (!AccountSessions.platform.current(epoch)) return;
+    await preferences.getSystemNotification();
+    if (!AccountSessions.platform.current(epoch)) return;
     await FirebaseAnalytics.instance.setUserId(id: user.email);
     if (AccountSessions.platform.current(epoch)) await fcmSetting();
   } catch (_) {

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
@@ -142,7 +142,7 @@ class RoutineTimeProvider extends ChangeNotifier {
       _buttoncolor = const Color(0xFffc60a8);
       _isstarted = !_isstarted;
       _nowonrindex = rindex;
-      showNotificationWithChronometer(_starttime);
+      await showNotificationWithChronometer(_starttime);
       notifyListeners();
     } else {
       await storage.write(key: "sdb_isStart", value: "false");
@@ -157,7 +157,7 @@ class RoutineTimeProvider extends ChangeNotifier {
       _nowonrindex = -1;
       _buttoncolor = const Color(0xff7a28cb);
       _isstarted = !_isstarted;
-      cancelNotificationWithChronometer();
+      await cancelNotificationWithChronometer();
       notifyListeners();
     }
   }
@@ -172,8 +172,9 @@ class RoutineTimeProvider extends ChangeNotifier {
     if (_isInitialStart == "true") {
       final started = DateTime.tryParse(_isInitialTime ?? '');
       final index = int.tryParse(_initialRindex ?? '');
-      if (started == null || index == null)
+      if (started == null || index == null) {
         throw const FormatException('Incomplete routine');
+      }
       if (timer1?.isActive == true) return;
       _starttime = started;
       int counter = 10001;
@@ -196,7 +197,7 @@ class RoutineTimeProvider extends ChangeNotifier {
           _routineTime = 0;
         }
       });
-      showNotificationWithChronometer(_starttime);
+      await showNotificationWithChronometer(_starttime);
       _routineButton = '운동 종료 하기';
       _buttoncolor = const Color(0xFffc60a8);
       _isstarted = true;

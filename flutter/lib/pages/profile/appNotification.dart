@@ -1,5 +1,5 @@
 import 'package:sdb_trainer/src/widgets/notification_images.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/profile/htmlEditor_Notification.dart';
 import 'package:sdb_trainer/providers/notification.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';

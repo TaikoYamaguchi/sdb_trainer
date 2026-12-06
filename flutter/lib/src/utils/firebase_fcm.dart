@@ -9,16 +9,18 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 Future<String> registeredInstallationId(
   Stream<String> ids,
-  Future<void> Function() register,
-) async {
+  Future<void> Function() register, {
+  Duration timeout = const Duration(seconds: 30),
+}) async {
   final events = StreamIterator(ids);
   try {
     final results = await Future.wait([
-      events.moveNext().timeout(const Duration(seconds: 30)),
+      events.moveNext(),
       register().then((_) => true),
-    ], eagerError: true);
-    if (!results.first || events.current.isEmpty)
+    ], eagerError: true).timeout(timeout);
+    if (!results.first || events.current.isEmpty) {
       throw StateError('Missing installation registration');
+    }
     return events.current;
   } finally {
     await events.cancel();
@@ -28,18 +30,44 @@ Future<String> registeredInstallationId(
 Future<void> fcmSetting() async {
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('FCM_ENABLED') == false || !sessions.current(epoch)) return;
+  final enabled = prefs.getBool('commentNotification') ?? true;
   final account = await sessions.active();
   if (!sessions.current(epoch)) return;
+  Future<bool> sameAccount() async =>
+      sessions.current(epoch) &&
+      await sessions.active() == account &&
+      sessions.current(epoch);
 
-  await FirebaseMessaging.instance.requestPermission(
-    alert: true,
-    announcement: true,
-    badge: true,
-    carPlay: true,
-    criticalAlert: true,
-    provisional: true,
-    sound: true,
-  );
+  Future<void> updateRegistration(String id) async {
+    if (!await sameAccount()) return;
+    final user = await UserFCMTokenEdit(
+      fcmToken: id,
+      bearer: account.token!,
+    ).patchUserFCMToken();
+    if (user?.email != account.email) {
+      throw StateError('Push settings were not acknowledged');
+    }
+    if (!await sameAccount()) return;
+    if (id.isEmpty) {
+      await appStorage.delete(key: 'sdb_fcm_token');
+    } else {
+      await appStorage.write(key: 'sdb_fcm_token', value: id);
+    }
+  }
+
+  if (enabled) {
+    await FirebaseMessaging.instance.requestPermission(
+      alert: true,
+      announcement: true,
+      badge: true,
+      carPlay: true,
+      criticalAlert: true,
+      provisional: true,
+      sound: true,
+    );
+  }
 
   // foreground에서의 푸시 알림 표시를 위한 알림 중요도 설정
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -49,9 +77,9 @@ Future<void> fcmSetting() async {
     importance: Importance.max,
   );
   await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-    alert: true, // Required to display a heads up notification
-    badge: true,
-    sound: true,
+    alert: enabled,
+    badge: enabled,
+    sound: enabled,
   );
 
   // foreground에서의 푸시 알림 표시를 위한 local notifications 설정
@@ -65,38 +93,17 @@ Future<void> fcmSetting() async {
 
   _foregroundChannel = channel;
 
-  // 사용자가 푸시 알림을 허용했는지 확인 (optional)
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-
-  final isNotificationEnabled = await prefs.getBool('commentNotification');
-  if (isNotificationEnabled == false) {
-    FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-      alert: false,
-      badge: false,
-      sound: false,
-    );
-    if (sessions.current(epoch))
-      await UserFCMTokenEdit(
-        fcmToken: '',
-        bearer: account.token!,
-      ).patchUserFCMToken();
+  if (!enabled) {
+    await updateRegistration('');
     return;
   }
-  if (prefs.getBool('FCM_ENABLED') == false || !sessions.current(epoch)) return;
+  if (!await sameAccount()) return;
   final messaging = FirebaseMessaging.instance;
   final id = await registeredInstallationId(
     messaging.onRegistered,
     messaging.register,
   );
-  if (!sessions.current(epoch)) return;
-  final user = await UserFCMTokenEdit(
-    fcmToken: id,
-    bearer: account.token!,
-  ).patchUserFCMToken();
-  if (user?.email != account.email)
-    throw StateError('Push settings were not acknowledged');
-  if (sessions.current(epoch))
-    await appStorage.write(key: 'sdb_fcm_token', value: id);
+  await updateRegistration(id);
 }
 
 AndroidNotificationChannel? _foregroundChannel;

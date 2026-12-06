@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:ui';
 import 'package:sdb_trainer/src/widgets/notification_images.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:sdb_trainer/pages/mystat/my_stat.dart';
@@ -688,21 +688,15 @@ class _AppState extends State<App> {
     return Consumer4<BodyStater, LoginPageProvider, HistorydataProvider,
             UserdataProvider>(
         builder: (builder, provider1, provider2, provider3, provider4, child) {
-      return WillPopScope(
-        onWillPop: () async {
-          final shouldPop;
-          shouldPop = false;
-          [
-            _bodyStater.bodystate == 1
-                ? _PopProvider.popon()
-                : _bodyStater.bodystate == 4
-                    ? _PopProvider.propopon()
-                    : _bodyStater.bodystate == 0
-                        ? _PopProvider.searchpopon()
-                        : null
-          ];
-
-          return shouldPop!;
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) return;
+          switch (_bodyStater.bodystate) {
+            case 1: _PopProvider.popon(); break;
+            case 4: _PopProvider.propopon(); break;
+            case 0: _PopProvider.searchpopon(); break;
+          }
         },
         child: Scaffold(
             body: Stack(

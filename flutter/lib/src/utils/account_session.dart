@@ -164,8 +164,9 @@ class AccountSessions {
 
   Future<SessionSnapshot> active() => _serialized(() async {
     final session = await _read();
-    if (_revocationPending || session.state != 'active')
+    if (_revocationPending || session.state != 'active') {
       throw StateError('Login required');
+    }
     return session;
   });
 

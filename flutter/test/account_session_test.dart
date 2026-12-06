@@ -19,8 +19,9 @@ class MemoryStore {
   bool corruptAck = false;
   Future<SessionSnapshot> call(String method, Map<String, Object> args) async {
     if (method == 'sessionSnapshot') return snapshot;
-    if (failWrite || args['generation'] != snapshot.generation)
+    if (failWrite || args['generation'] != snapshot.generation) {
       throw StateError('Retry operation');
+    }
     final active = method == 'activateSession';
     snapshot = (
       generation: snapshot.generation + 1,

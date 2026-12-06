@@ -1,12 +1,13 @@
 // Compiled solely in the synthetic full-application build. Observe the real element/provider tree.
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/pages/app.dart';
 import 'package:sdb_trainer/pages/login/login.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
+import 'package:sdb_trainer/providers/routinetime.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/notification.dart';
@@ -74,8 +75,17 @@ Future<void> observeUpdate() async {
         final snapshot = await storageChannel.invokeMapMethod('sessionSnapshot', {});
         if (snapshot?['generation'] != 1 || snapshot?['state'] != 'active') throw StateError('Unconfirmed restored session');
         if (stage == 'product-logout') {
+          final timer = app.read<RoutineTimeProvider>();
+          if (timer.isstarted) throw StateError('Unexpected synthetic workout timer at start');
+          await timer.routinecheck(0);
+          if (!(await notifications.getActiveNotifications()).any((n) => n.id == 0)) {
+            throw StateError('Missing package timer before logout');
+          }
+          await timer.routinecheck(0);
+          if (timer.isstarted || (await notifications.getActiveNotifications()).any((n) => n.id == 0)) {
+            throw StateError('Timer notification survived the stop action');
+          }
           if (!app.mounted || !await userLogOut(app)) throw StateError('Product logout failed');
-          await cancelNotificationWithChronometer();
           stage = 'product-revoked';
           continue;
         }

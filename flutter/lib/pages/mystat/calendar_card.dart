@@ -1,7 +1,7 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/src/widgets/calendar_navigation.dart';
 import 'dart:ui' as ui;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
@@ -34,6 +34,7 @@ class _CalendarCardState extends State<CalendarCard> {
   late Map<DateTime, List<SDBdata>> selectedEvents;
   List<Exercises>? _sdbChartData = [];
   CalendarFormat _calendarFormat = CalendarFormat.month;
+  PageController? _calendarPages;
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
   DateFormat dateFormat = DateFormat("yyyy-MM-dd");
@@ -326,17 +327,20 @@ class _CalendarCardState extends State<CalendarCard> {
                   borderRadius: BorderRadius.circular(5.0),
                 ),
               ),
-              headerStyle: HeaderStyle(
-                  formatButtonVisible: false,
-                  titleTextStyle:
-                  TextStyle(color: Theme.of(context).primaryColorLight, fontWeight: FontWeight.bold ),
-                  titleCentered: true,
-                  leftChevronIcon: Icon(Icons.arrow_left,
-                      color: Theme.of(context).primaryColorLight),
-                  rightChevronIcon: Icon(Icons.arrow_right,
-                      color: Theme.of(context).primaryColorLight),
-                  headerPadding: const EdgeInsets.symmetric(
-                      horizontal: 5.0, vertical: 3.0)),
+              onCalendarCreated: (pages) => _calendarPages = pages,
+              calendarBuilders: CalendarBuilders(
+                headerTitleBuilder: (context, month) => CalendarNavigation(
+                  month: month,
+                  pages: () => _calendarPages,
+                  style: TextStyle(color: Theme.of(context).primaryColorLight, fontWeight: FontWeight.bold),
+                ),
+              ),
+              headerStyle: const HeaderStyle(
+                formatButtonVisible: false,
+                leftChevronVisible: false,
+                rightChevronVisible: false,
+                headerPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+              ),
             ),
           ]),
         ),

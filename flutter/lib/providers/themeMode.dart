@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ThemeProvider extends ChangeNotifier {

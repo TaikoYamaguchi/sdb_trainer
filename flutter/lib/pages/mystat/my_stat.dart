@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:sdb_trainer/pages/mystat/calendar_card.dart';
 import 'package:sdb_trainer/pages/mystat/weight_card.dart';
@@ -11,8 +10,6 @@ import '../../src/model/historydata.dart';
 import 'package:sdb_trainer/providers/chartIndexState.dart';
 import 'package:sdb_trainer/providers/staticPageState.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter/cupertino.dart';
-import 'dart:ui' as ui;
 
 class MyStat extends StatefulWidget {
   const MyStat({Key? key}) : super(key: key);

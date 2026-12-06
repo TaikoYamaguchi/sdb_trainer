@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -23,13 +23,14 @@ void main() {
         call,
       ) async {
         methods.add(call.method);
-        if (call.method == 'activateSession')
+        if (call.method == 'activateSession') {
           record = {
             'generation': 1,
             'state': 'active',
             'email': call.arguments['email'],
             'token': call.arguments['token'],
           };
+        }
         return record;
       });
       final login = LoginPageProvider();
@@ -55,8 +56,9 @@ void main() {
       http.runWithClient(
         action,
         () => MockClient((req) async {
-          if (req.url.toString() != 'http://127.0.0.1:19127/api/token')
+          if (req.url.toString() != 'http://127.0.0.1:19127/api/token') {
             throw StateError('unexpected mock route');
+          }
           requested = true;
           return reply.future;
         }),

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -32,8 +31,9 @@ class StoreListing {
     try {
       if (await openUrl(
         Uri(scheme: 'market', host: 'details', queryParameters: query),
-      ))
+      )) {
         return true;
+      }
     } on PlatformException {
       // Some Android URL handlers throw when no market activity is installed.
     }

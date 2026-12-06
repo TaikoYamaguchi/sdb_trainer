@@ -28,4 +28,22 @@ void main() {
     expect(events.hasListener, isFalse);
     await events.close();
   });
+
+  test(
+    'registration timeout covers the platform acknowledgement after an ID',
+    () async {
+      final events = StreamController<String>.broadcast(sync: true);
+      final pending = Completer<void>();
+      await expectLater(
+        registeredInstallationId(events.stream, () {
+          events.add('synthetic-installation');
+          return pending.future;
+        }, timeout: const Duration(milliseconds: 25)),
+        throwsA(isA<TimeoutException>()),
+      );
+      expect(events.hasListener, isFalse);
+      pending.complete();
+      await events.close();
+    },
+  );
 }

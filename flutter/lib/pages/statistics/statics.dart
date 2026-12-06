@@ -1,8 +1,8 @@
+import 'package:sdb_trainer/src/widgets/calendar_navigation.dart';
 import 'package:material_ui/material_ui.dart' as newer show Material, MaterialType;
 import 'package:sdb_trainer/src/widgets/history_chart.dart';
 import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:sdb_trainer/pages/feed/friendHistory.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
@@ -20,7 +20,7 @@ import 'package:sdb_trainer/providers/staticPageState.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 
 class Calendar extends StatefulWidget {
@@ -34,6 +34,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
   late Map<DateTime, List<SDBdata>> selectedEvents;
   List<Exercises>? _sdbChartData = [];
   CalendarFormat _calendarFormat = CalendarFormat.month;
+  PageController? _calendarPages;
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
   DateFormat dateFormat = DateFormat("yyyy-MM-dd");
@@ -508,6 +509,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     }
 
     showDialog(
+        barrierColor: Colors.black54,
         context: context,
         builder: (context) {
           return AlertDialog(
@@ -724,17 +726,20 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   borderRadius: BorderRadius.circular(5.0),
                 ),
               ),
-              headerStyle: HeaderStyle(
-                  formatButtonVisible: false,
-                  titleTextStyle:
-                      TextStyle(color: Theme.of(context).primaryColorLight),
-                  titleCentered: true,
-                  leftChevronIcon: Icon(Icons.arrow_left,
-                      color: Theme.of(context).primaryColorLight),
-                  rightChevronIcon: Icon(Icons.arrow_right,
-                      color: Theme.of(context).primaryColorLight),
-                  headerPadding: const EdgeInsets.symmetric(
-                      horizontal: 5.0, vertical: 3.0)),
+              onCalendarCreated: (pages) => _calendarPages = pages,
+              calendarBuilders: CalendarBuilders(
+                headerTitleBuilder: (context, month) => CalendarNavigation(
+                  month: month,
+                  pages: () => _calendarPages,
+                  style: TextStyle(color: Theme.of(context).primaryColorLight),
+                ),
+              ),
+              headerStyle: const HeaderStyle(
+                formatButtonVisible: false,
+                leftChevronVisible: false,
+                rightChevronVisible: false,
+                headerPadding: EdgeInsets.symmetric(horizontal: 5, vertical: 3),
+              ),
             ),
           ]),
         ),

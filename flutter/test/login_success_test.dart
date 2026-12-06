@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:firebase_analytics_platform_interface/firebase_analytics_platform_interface.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_core_platform_interface/test.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -23,40 +23,7 @@ import 'package:sdb_trainer/providers/userpreference.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const email = 'prior@example.invalid';
-final userJson = {
-  'id': 1,
-  'email': email,
-  'username': 'prior',
-  'nickname': 'prior',
-  'height': 170.0,
-  'weight': 65.0,
-  'height_unit': 'cm',
-  'weight_unit': 'kg',
-  'is_active': true,
-  'is_superuser': false,
-  'isMan': true,
-  'level': 0,
-  'point': 0,
-  'history_cnt': 0,
-  'created_at': '2026-01-01',
-  'like': [],
-  'liked': [],
-  'image': '',
-  'dislike': [],
-  'disliked': [],
-  'selfIntroduce': '',
-  'favor_exercise': [],
-  'body_stats': [
-    {
-      'date': '2026-01-01',
-      'weight': 65.0,
-      'height': 170.0,
-      'weight_goal': 65.0,
-      'height_goal': 170.0,
-    },
-  ],
-};
+import 'fixtures/synthetic_profile.dart';
 
 class SilentUser extends UserdataProvider {
   @override
@@ -150,8 +117,9 @@ void main() {
           return null;
         }
         if (c.method == 'activateSession') {
-          if (c.arguments['generation'] != 0)
+          if (c.arguments['generation'] != 0) {
             throw StateError('unexpected generation');
+          }
           record = {
             'generation': 1,
             'state': 'active',
@@ -194,7 +162,7 @@ void main() {
           ],
           child: MaterialApp(
             home: Consumer<LoginPageProvider>(
-              builder: (_, log, __) => log.isLogin
+              builder: (_, log, _) => log.isLogin
                   ? const Scaffold(body: Text('protected'))
                   : const LoginPage(isUpdateNeeded: false),
             ),
@@ -215,15 +183,18 @@ void main() {
       http.runWithClient(
         action,
         () => MockClient((req) async {
-          if (req.url.host != '127.0.0.1')
+          if (req.url.host != '127.0.0.1') {
             throw StateError('unexpected mock host');
+          }
           calls.add('${req.method} ${req.url.path}');
-          if (req.method == 'POST' && req.url.path == '/api/token')
+          if (req.method == 'POST' && req.url.path == '/api/token') {
             return http.Response(jsonEncode({'access_token': token}), 200);
+          }
           if (req.method == 'PATCH' &&
               req.url.path.endsWith(email) &&
-              req.headers['authorization'] == 'Bearer ' + token)
+              req.headers['authorization'] == 'Bearer $token') {
             return http.Response(jsonEncode(userJson), 200);
+          }
           throw StateError('unexpected mock request');
         }),
       );

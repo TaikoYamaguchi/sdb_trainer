@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:confetti/confetti.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sdb_trainer/src/utils/store_listing.dart';
@@ -35,8 +35,8 @@ Future<dynamic> showUpdateVersion(_appUpdateVersion, context) {
     barrierDismissible: false,
     context: context,
     builder: (BuildContext context) {
-      return WillPopScope(
-          onWillPop: () => Future.value(false),
+      return PopScope(
+          canPop: false,
           child: AlertDialog(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8.0),

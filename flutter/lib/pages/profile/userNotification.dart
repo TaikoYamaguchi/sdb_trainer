@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/userpreference.dart';
@@ -132,8 +132,10 @@ class _UserNotificationState extends State<UserNotification> {
                                     await provider.setAlarmPrefs(value);
                                     await fcmSetting();
                                   } catch (_) {
-                                    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(
-                                      const SnackBar(content: Text('알림 설정을 완료할 수 없습니다.')));
+                                    if (mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                          const SnackBar(content: Text('알림 설정을 완료할 수 없습니다.')));
+                                    }
                                   }
                                 }),
                           )

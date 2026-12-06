@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend_edit.dart';
@@ -12,7 +12,7 @@ import 'package:sdb_trainer/repository/history_repository.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend.dart';
 import 'package:sdb_trainer/src/utils/feedCard.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 class Feed extends StatefulWidget {
   const Feed({Key? key}) : super(key: key);

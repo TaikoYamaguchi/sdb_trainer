@@ -404,14 +404,8 @@ class HistoryImageEdit {
   }
 
   Future<SDBdata?> patchHistoryImage() async {
-    var jsonString = await _patchHistoryImageFromServer();
-    // ignore: unnecessary_null_comparison
-    if (jsonString == null) {
-      return null;
-    } else {
-      SDBdata user = SDBdata.fromJson(jsonString);
-      return (user);
-    }
+    final record = await _patchHistoryImageFromServer();
+    return SDBdata.fromJson(record);
   }
 }
 

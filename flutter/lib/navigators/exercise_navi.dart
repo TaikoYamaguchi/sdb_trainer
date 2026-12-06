@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/exercise/exercise.dart';
 
 class TabNavigatorRoutes {
@@ -35,10 +35,8 @@ class TabNavigatorState extends State<TabNavigator> {
   @override
   Widget build(BuildContext context) {
     var routeBuilders = _routeBuilders(context);
-    return WillPopScope(
-      onWillPop: () async {
-        return true;
-      },
+    return PopScope(
+      canPop: true,
       child: Navigator(
           initialRoute: TabNavigatorRoutes.root,
           onGenerateRoute: (routeSettings) {
