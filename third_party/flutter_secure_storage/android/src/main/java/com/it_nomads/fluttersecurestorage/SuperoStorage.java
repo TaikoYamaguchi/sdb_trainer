@@ -174,7 +174,23 @@ final class SuperoStorage {
         if (!editor.commit()) throw new IOException("Storage commit failed. Restart to retry.");
         PreferenceDisk.syncCommitted(context, PriorStorage.DATA);
         PreferenceDisk durable = PreferenceDisk.read(context, PriorStorage.DATA);
-        require(!durable.backup && durable.values.equals(after), "Unverified disk commit. Restart to retry.");
+        require(!durable.backup, "Backup remains after commit");
+        require(durable.values.keySet().equals(after.keySet()), "Record names changed during commit");
+        if (!durable.values.equals(after)) {
+            for (Map.Entry<String, Object> field : after.entrySet()) {
+                Object saved = durable.values.get(field.getKey());
+                if (field.getValue().equals(saved)) continue;
+                require(field.getValue().getClass().isInstance(saved), "Record type changed during commit");
+                if (saved instanceof String && field.getValue() instanceof String) {
+                    String expected = (String) field.getValue();
+                    String actual = (String) saved;
+                    require(!actual.trim().equals(expected.trim()), "Record boundary whitespace changed during commit");
+                    require(!actual.replaceAll("\\s", "").equals(expected.replaceAll("\\s", "")),
+                            "Record wrapping changed during commit");
+                }
+                require(false, "Record bytes changed during commit");
+            }
+        }
         disk = new HashMap<>(durable.values);
         needsColdOpen = false;
     }

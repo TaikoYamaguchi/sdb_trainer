@@ -31,14 +31,14 @@
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": {
       "upstream": null,
-      "local": "65801d64c9b930112321b3b902253fe038cf1b3790e2998ff861cfc0af27cb13"
+      "local": "0d1ce2e6c8280c8f577f1a8b12325b16fd303efddf7b1fe50181485a0da4ef8d"
     },
     "pubspec.yaml": {
       "upstream": "c759dcbd1c4ccd4cde81f6548b2f395a418896bb52c6ddd3494970a147645912",
       "local": "a400401770d0c55a42fa9fbcce3dcd4f8ab5d10f095b940808551add2ca4dbf1"
     }
   },
-  "delta_sha256": "96d07951c223081aed26f48eebaea571b178efafefcfc5a33f99d77e7590e0ed",
+  "delta_sha256": "0e8230d6c2dc187b418d0eb7e291e21d3fede6636b36f8d43a5757f09cf27ee4",
   "files": {
     "LICENSE": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
     "android/build.gradle": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
@@ -56,7 +56,7 @@
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java": "94fe5c8f1c6bb2e9d392d741c7585337bd2255b3d00f3daa0a66c0a0035d5cde",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": "bc482a9d7c992051e071ca1bdda8156777179a9c36154f3af0fab3051fa5a9ad",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SecurePreferencesCallback.java": "69eb5e1b4352cb8a95aaf21771dfd11dc61454318c5022d65ca06b0c9b44bfcd",
-    "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": "65801d64c9b930112321b3b902253fe038cf1b3790e2998ff861cfc0af27cb13",
+    "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": "0d1ce2e6c8280c8f577f1a8b12325b16fd303efddf7b1fe50181485a0da4ef8d",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/UpgradeInspector.java": "13729271b9541d59b17f56adc564fc7c6d13dbfe4bf4f0280bee3de3bf1f3fe1",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/ciphers/BiometricNamespaceKeyRecovery.java": "6677f96c9eb089827b1fa10597276a5b39ed0f46295ecbaefd31f7c3dfa6db35",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/ciphers/KeyCipher.java": "93bacae5ab581d30ee021f236b4d012a3a2a6f4d2bae57dd14959b3d0d0822e6",
