@@ -6,7 +6,14 @@ Issue [#9](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9) is registry p
 
 **U9 qualification.** The live G3/G4 rows below remain BLOCKED. U9 inherits the physical device and provider matrix, signed updates and Keychain checks, identity-assurance decision, default analyzer exit and Firebase Admin/HTTPX compatibility exception. Spec and plan reviews are recorded in [spec-validation.yaml](spec-validation.yaml) and [plan-validation.yaml](plan-validation.yaml).
 
-**Draft PR.** [PR #20](https://github.com/TaikoYamaguchi/sdb_trainer/pull/20) targets `master`. Its published body matches the [independently reviewed publication text](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466513901), SHA-256 `d5c386cd1c7a856c0299fdf55fdb8298b21444336074fb1284ad12b8b5d660e5`. The [PR text](pr.md) lists the changes, exact tests and U9 risks. The independent records cover [implementation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466397658), [focused tests](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466453146) and [refactor scope](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466480641). The U4 exception is specific to this decision and product revision. The existing repository guidance remains sufficient for subsequent tasks.
+**Draft PR.** [PR #20](https://github.com/TaikoYamaguchi/sdb_trainer/pull/20) targets `master`. Its original draft body matched the [independently reviewed publication text](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466513901), SHA-256 `d5c386cd1c7a856c0299fdf55fdb8298b21444336074fb1284ad12b8b5d660e5`. The [PR text](pr.md) lists the changes, exact tests and U9 risks. The independent records cover [implementation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466397658), [focused tests](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466453146) and [refactor scope](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466480641). The U4 exception is specific to this decision and product revision. The existing repository guidance remains sufficient for subsequent tasks.
+
+### U4 feed and timer qualification
+
+The [frozen-product progression decision](../supero-stack-upgrade/u4-progression-decision.md) permits U4 branch integration with the following [U9 obligations](https://github.com/TaikoYamaguchi/sdb_trainer/issues/14#issuecomment-7466455100).
+
+- When an edit response is lost, the feed editor blocks repeat submissions and requests a refresh. The user must leave the editor to inspect the saved entry. Plan B2’s automatic comparison of the draft text and attachments with the saved record remains outstanding. U9 must implement and verify that comparison or document an explicit final decision, and verify that an uncertain edit is never resent automatically.
+- The timer fixture retried the native display through a second provider call. Recovery from the visible sign-in flow in the same session still needs verification at U9.
 
 ## Changes on the issue branch
 
