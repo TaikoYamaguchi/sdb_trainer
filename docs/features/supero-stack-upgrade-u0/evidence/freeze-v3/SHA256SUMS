@@ -1,5 +1,7 @@
 19167591a8662a172511b50e7f09c4778042c29792ba6dd4b413550c54d5c62e  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/direct-registry.json
 7c48609ca6223e7773d5eedc458ad064e86eee8f3c6a9632679ac766d50c172c  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/editor_roundtrip.dart
+deb35ecaf4efa471abffb6b7204b633a6a2bf2650765e1aa7a4dd185facad7b3  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/focused-negative.json
+9906f455b55e5e8d85f1a498a5e7b62f179443030447aa3b3f9c32263edb6d30  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/focused-source-checks.json
 8d9ab8c3eec106df02577f3a7144de83cd6cc69e2109741971ab61b7726c0a63  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/keyboard-result.txt
 53813291e41f03de5b7c08debd487002f1bc6bd02f8fe791d3f614e9d6e1996c  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/keyboard.pubspec.yaml
 af2ffbe17d3cca1d1b0e9556dc2b2ff67de5bd95c4443e5adaddcfc7e8d90d1c  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/keyboard_probe_test.dart

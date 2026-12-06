@@ -1,0 +1,10 @@
+{
+  "changed_python_ast": 13,
+  "tracked_playspec_paths": 0,
+  "crlf_aware_diff_check": 0,
+  "negative_sha256": "deb35ecaf4efa471abffb6b7204b633a6a2bf2650765e1aa7a4dd185facad7b3",
+  "runtime_source_reuse": {
+    "manifest": ".u0-runtime/ca78730adefe/manifest.json",
+    "all_sources_match": true
+  }
+}
