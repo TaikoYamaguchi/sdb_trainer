@@ -38,6 +38,6 @@ for phase in seed prior-cold; do
   test "$done_flag" = 1
 done
 "${guest[@]}" shell dumpsys notification --noredact > "$RUNNER_TEMP/lab-channels"
-grep -F "mId='high_importance_channel'" "$RUNNER_TEMP/lab-channels" | head -1
-grep -F "mId='Supero'" "$RUNNER_TEMP/lab-channels" | head -1
+grep -m1 -F "mId='high_importance_channel'" "$RUNNER_TEMP/lab-channels"
+grep -m1 -F "mId='Supero'" "$RUNNER_TEMP/lab-channels"
 echo 'Prior same-package laboratory baseline passed on API 30.'

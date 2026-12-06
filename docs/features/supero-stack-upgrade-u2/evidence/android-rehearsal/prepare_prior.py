@@ -110,6 +110,9 @@ class _FixtureAccount {
 for path in ['android/app/src/main/res/drawable/launch_background.xml','android/app/src/main/res/drawable/ic_launcher.png',
              'android/app/src/main/res/drawable/ic_stat_supero.png']:
     put(path,read(path))
+put("android/app/src/main/res/raw/supero_notification_keep.xml",
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources xmlns:tools="http://schemas.android.com/tools"\n    tools:keep="@drawable/ic_stat_supero,@drawable/launch_background,@mipmap/ic_launcher" />\n',
+    "Retain notification icons referenced by Dart name in a shrunk release.")
 gradle=target/'android/app/build.gradle.kts'
 s=gradle.read_text().replace('compileOptions {','compileOptions {\n        isCoreLibraryDesugaringEnabled = true').replace('    buildTypes {','''    signingConfigs {
         create("rehearsal") {
