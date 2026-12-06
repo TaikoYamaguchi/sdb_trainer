@@ -2,68 +2,66 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u1",
   "phaseId": "implementation_plan_validate",
-  "result": "needs_revision",
-  "score": 94,
-  "blockers": [
-    "Define the outcome of a missing history author for Anonymous and missing/tokenless follower rows while moving notification payload preparation into the request transaction. Preserve successful history persistence and the eligible deliveries. Exercise those branches before qualification."
-  ],
-  "summary": "Independent reviewer /root/u1_plan_validation evaluated author /root's commit 3babe106afc500ab006bdcb2d3308f1ef6ec3622. One high-severity readiness finding. Step 5 moves nickname/recipient access from a detached task to the request transaction. POST /api/historycreate passes x-forwarded-for to create_history. That helper deliberately skips the User update for Anonymous, and can schedule its task with no User. Follower lookup can also return None. Dereferencing either during synchronous preparation can turn a successful history write into a failure and rollback. Specify an empty payload when the Anonymous author has no User and skip individual missing/tokenless recipients while preserving eligible deliveries. Keep failed DB work on the ordinary rollback path. Isolate provider delivery errors after commit. Verify the actual endpoint with a synthetic forwarded header, fresh-session readback and a recording provider substitute, covering Anonymous, mixed recipients and transaction failure. These are existing callback lifetime cases in the code this plan proposes moving. No other readiness blocker was found. Evidence included the registered phase prompt, current outer U1/G0–G2 contracts, approved U1 spec, current plan, base safety harness, stored baseline, API and ORM call sites, Flutter signup and repository test expectations. Static review only. Installation, new tests, runtime compatibility, callback execution and product-level gates remain unverified here. Dimensions sum to 94/100. Verdict needs_revision.",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/u1_plan_validation evaluated author /root's commit d7f05b39695e92ac2d525c1bf1bde9db6e77cd1d. Findings in severity order: no blockers. Low, test reproducibility: step 7 specifies installed-bearer compatibility and verification of persisted subjects, but leaves implicit how the target run identifies a still-valid bearer produced by the previous runtime. During implementation, transfer a synthetic predecessor-issued bearer through an ephemeral private test channel or recreate its deterministic signed bytes from a fixed synthetic fixture. Record issuer revision, verified claims and response status without recording token bytes. The history callback blocker is resolved in the plan. Step 5 explicitly saves Anonymous history without a User or notification, filters missing and tokenless followers individually, preserves eligible deliveries and transfers plain data after commit. Read/write failure propagates to the transaction owner. Delivery failure after commit preserves the API success and database state. It requires real route execution with a synthetic forwarded header, fresh-session reads and a recording substitute on the relevant branches. Static evidence covers both artifacts at the hashes below, the official gate, merged outer contracts, API/Flutter callers, committed baseline and guarded harness. No product code or test execution was part of this review. Runtime, persistence, generated OpenAPI and wire compatibility still require G0–G2 execution and independent assessment. Score 99/100. Verdict approved with zero unresolved blockers.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 28,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "Plan steps 2–4 and 6 identify digest/pins, the psycopg2 dialect, per-request transaction, regenerated schema and the two sqlakeyset consumers.",
-        "backend/app/db/crud_history.py:69–81 creates a history even when Anonymous has no corresponding account. Lines 36–46 run the current recipient lookup after scheduling."
+        "Steps 2–4 and 6 choose the pinned runtime, explicit dialect, guarded per-request owner and captured Pydantic/query semantics.",
+        "Step 5 handles the edge conditions in backend/app/db/crud_history.py:36–79 and the actual POST /api/historycreate in backend/app/api/api_v1/routers/history.py:13–19."
       ],
-      "deductions": "Two points for moving optional notification data reads into the synchronous save path without handling absent ORM results."
+      "deductions": "Full credit. The plan specifies each ownership, propagation and lifecycle decision relevant to the examined flows."
     },
     {
       "name": "contracts",
-      "earned": 24,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "Plan steps 6–8 and spec B1/B2 specify form 422/409, JSON registration, installed-app login, retired paths, profile update, workout JSON and validation errors.",
-        "backend/app/api/api_v1/routers/history.py:13–19 and backend/app/db/crud_history.py:18–46 establish the affected history request/notification boundary."
+        "Steps 6–8 apply spec B1/B2 to the form, Flutter JSON registration, list roles, retired paths and active profile operations. The exact baseline responses and OpenAPI are the comparison inputs.",
+        "Step 5 specifies successful anonymous persistence, stable notification eligibility and preservation of the installed history response on post-commit delivery failure."
       ],
-      "deductions": "One point because a successful history response for the Anonymous case is exposed to a new callback-preparation failure."
+      "deductions": "Full credit. Endpoint semantics, data shapes, statuses and lifecycle boundaries are decided."
     },
     {
       "name": "failure_handling",
-      "earned": 18,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "Steps 3–5 cover preconnection rejection, independent binds, commit error, rollback, close and the late account-delete fault after an earlier DELETE.",
-        "Step 5 clears pending notifications on rollback and transfers only plain data after commit."
+        "Steps 3–5 reject invalid DSNs and real binds, roll back on handler/response/cancellation/commit failure, close request sessions and cover the late account-delete fault after an earlier delete.",
+        "Notification payloads disappear on rollback. Missing optional rows cannot convert a successful save to a new failure. The post-commit delivery check confirms durable state."
       ],
-      "deductions": "Two points for unspecified handling when the author or follower row for notification payload preparation is absent."
+      "deductions": "Full credit. Failure outcomes and side effects are explicit."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Steps 1, 6–8 identify the baseline collector, exact raw diff, authenticated upload, pagination, old bcrypt, error/header assertions and unfiltered pytest.",
-        "Step 5 proposes a recording substitute for the notification provider, but its fixtures do not distinguish Anonymous or a missing follower from transaction failure."
+        "Steps 1 and 6–8 specify fixed/synthetic captures, raw path-level diffs, escalation of unexplained changes, actual multipart, pagination, real bcrypt and whole-suite tests after G0.",
+        "Steps 4–5 identify independent bind/concurrency checks, savepoint restoration, fresh-session checks and recording-provider outcomes on the real history route."
       ],
-      "deductions": "One point for the missing focused API/readback oracles for the newly synchronous cases."
+      "deductions": "One point because the exact provenance or transport of a predecessor-issued bearer in the target-runtime acceptance evidence remains implicit. The signed-token compatibility requirement itself is explicit."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Step 2 applies E-U0-HTTPX-001 to the 26-pin graph. The rollback section assigns HTTPX review, real providers, the proxy and DB major upgrade to their existing phases.",
-        "The plan retains the G0 allowlist, isolated local runtime and owner-specific cleanup; the reported initial run is separate from planned target qualification."
+        "The exact U0 intermediate HTTPX graph and rollback base are identified. PG major, real providers, real broker and proxy deployment remain in their designated phases.",
+        "The history callback changes are directly required to remove the escaping request session. G0 ownership constraints and staged independent reviews cover the planned work."
       ],
-      "deductions": "Full credit. The revised notification ownership is a consequence of changing request session lifetime and fits U1."
+      "deductions": "Full credit. No out-of-phase implementation decision is necessary."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u1/plan.md",
-      "sha256": "febc27122b87b52cf422ae54f9b1389d7f6b147e790f21ffc2d9bcde3f2d75c8"
+      "sha256": "cdcc007488120ed3220345790331a206b8dc29b897b5192efe8a87a95a4c5aee"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u1/spec.md",
@@ -73,6 +71,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The current plan leaves missing optional notification rows unspecified where its own change moves reads from asynchronous callback execution to the transactional request. The existing phase rubric already calls for checking propagation, callback lifetime and failure paths."
+    "summary": "The amended plan closes the prior artifact gap through explicit request outcomes, DB checks and provider-boundary cases. Only a low-level provenance detail remains for the cross-version bearer test."
   }
 }
