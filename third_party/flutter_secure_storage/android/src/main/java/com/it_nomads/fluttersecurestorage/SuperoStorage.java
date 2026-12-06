@@ -15,6 +15,7 @@ import static com.it_nomads.fluttersecurestorage.PriorStorage.require;
 /** One dispatcher for the app-owned namespace, shared by all Flutter engines in the default process. */
 final class SuperoStorage {
     static final String PACKAGE = "com.tk_lck.supero";
+    private static final String INVENTORY = "SuperoStorageInventoryV1";
     private static boolean needsColdOpen;
     private final Context context;
     private final KeyStore keys;
@@ -70,12 +71,19 @@ final class SuperoStorage {
             cipher = GenerationMigration.cipher(context, keys, descriptor);
             Map<String, Object> records = new HashMap<>(disk);
             records.remove(GenerationMigration.POINTER);
+            records.remove(INVENTORY);
+            verifyInventory();
             plain = cipher.readAll(records);
             AccountGeneration.read(plain);
         } else if (data.present || wrapped.present || config.present) {
             require(data.present && wrapped.present, "Incomplete historical storage");
-            cipher = PriorStorage.open(context, disk, wrapped.values, config.values, keys);
-            plain = cipher.readAll(disk);
+            Map<String, Object> records = new HashMap<>(disk);
+            records.remove(INVENTORY);
+            cipher = PriorStorage.open(context, records, wrapped.values, config.values, keys);
+            if (disk.containsKey(INVENTORY) || disk.containsKey(PriorStorage.PREFIX + AccountGeneration.RECORD)) {
+                verifyInventory();
+            }
+            plain = cipher.readAll(records);
             require(!plain.containsKey(AccountGeneration.RECORD) || cipher.usesGcm(),
                     "Unknown account metadata");
             AccountGeneration.read(plain);
@@ -99,6 +107,30 @@ final class SuperoStorage {
             }
         }
         if (pointer != null) migration.retireVerified(context, keys, pointer, plain, false);
+        else migration.verifyPendingSource(context, keys, disk, plain, cipher == null || !cipher.usesGcm());
+    }
+
+    // Authenticate the complete current write set, including key identities and
+    // the format pointer. This detects loss of a whole otherwise valid ciphertext.
+    private static String inventory(Map<String, Object> entries) throws Exception {
+        java.security.MessageDigest hash = java.security.MessageDigest.getInstance("SHA-256");
+        for (String key : new java.util.TreeSet<>(entries.keySet())) {
+            if (key.equals(INVENTORY)) continue;
+            Object value = entries.get(key);
+            require(value instanceof String, "Unexpected data preference type");
+            for (String field : new String[]{key, (String) value}) {
+                byte[] bytes = field.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                hash.update(java.nio.ByteBuffer.allocate(4).putInt(bytes.length).array());
+                hash.update(bytes);
+            }
+        }
+        return "supero-inventory-v1:" + android.util.Base64.encodeToString(hash.digest(), android.util.Base64.NO_WRAP);
+    }
+
+    private void verifyInventory() throws Exception {
+        Object encrypted = disk.get(INVENTORY);
+        require(encrypted instanceof String && inventory(disk).equals(cipher.decrypt((String) encrypted)),
+                "Incomplete stored generation");
     }
 
     private void writable() throws Exception {
@@ -108,11 +140,15 @@ final class SuperoStorage {
         JSONObject descriptor = stage.getJSONObject("descriptor");
         Map<String, Object> replacement = GenerationMigration.values(stage.getJSONObject("replacement"));
         replacement.put(GenerationMigration.POINTER, descriptor.toString());
+        PriorStorage target = GenerationMigration.cipher(context, keys, descriptor);
+        replacement.put(INVENTORY, target.seal(inventory(replacement)));
         commit(replacement);
         pointer = descriptor.toString();
-        cipher = GenerationMigration.cipher(context, keys, descriptor);
+        cipher = target;
+        verifyInventory();
         Map<String, Object> records = new HashMap<>(disk);
         records.remove(GenerationMigration.POINTER);
+        records.remove(INVENTORY);
         require(cipher.readAll(records).equals(plain), "Cold recovery required after migration");
     }
 
@@ -154,10 +190,13 @@ final class SuperoStorage {
                 encrypted.put(PriorStorage.PREFIX + entry.getKey(), cipher.seal(entry.getValue()));
             }
         }
+        encrypted.put(INVENTORY, cipher.seal(inventory(encrypted)));
         commit(encrypted);
         needsColdOpen = true;
         Map<String, Object> records = new HashMap<>(disk);
         records.remove(GenerationMigration.POINTER);
+        records.remove(INVENTORY);
+        verifyInventory();
         plain = cipher.readAll(records);
         require(plain.equals(next), "Account readback failed. Restart to retry.");
         AccountGeneration.read(plain);

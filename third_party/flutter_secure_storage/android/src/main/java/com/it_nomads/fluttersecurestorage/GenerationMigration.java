@@ -12,6 +12,8 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
+import java.io.FileInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.Key;
@@ -31,18 +33,17 @@ final class GenerationMigration {
     private static final String STAGE = "supero-storage-migration-v1.json";
     private static final String PROCESS = UUID.randomUUID().toString();
     private final File directory;
-    private final AtomicFile journal;
+    private final File journal;
+    private final AtomicFile staging;
 
     GenerationMigration(Context context) {
         directory = context.getNoBackupFilesDir();
-        journal = new AtomicFile(new File(directory, STAGE));
+        journal = new File(directory, STAGE);
+        staging = new AtomicFile(new File(directory, STAGE + ".tmp"));
     }
 
     boolean pending() throws Exception {
-        File path = journal.getBaseFile();
-        // An isolated .new precedes the first durable intent. No key can have
-        // been allocated for it. A later startWrite can replace it after reinspection.
-        return PreferenceDisk.exists(path) || PreferenceDisk.exists(new File(path + ".bak"));
+        return PreferenceDisk.exists(journal);
     }
 
     String pendingAlias(Context context) throws Exception {
@@ -51,28 +52,64 @@ final class GenerationMigration {
     }
 
     private void syncDirectory() throws Exception {
-        FileDescriptor fd = Os.open(directory.getPath(), OsConstants.O_RDONLY | OsConstants.O_DIRECTORY, 0);
-        try { Os.fsync(fd); } finally { Os.close(fd); }
+        FileDescriptor fd = Os.open(directory.getPath(), OsConstants.O_RDONLY, 0);
+        try {
+            PriorStorage.require(OsConstants.S_ISDIR(Os.fstat(fd).st_mode), "Invalid migration directory");
+            Os.fsync(fd);
+        } finally { Os.close(fd); }
+    }
+
+    private static byte[] readFile(File file) throws IOException {
+        try (FileInputStream in = new FileInputStream(file);
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[8192];
+            int count;
+            while ((count = in.read(buffer)) != -1) bytes.write(buffer, 0, count);
+            return bytes.toByteArray();
+        }
     }
 
     private JSONObject load() throws Exception {
         return new JSONObject(StandardCharsets.UTF_8.newDecoder()
-                .decode(java.nio.ByteBuffer.wrap(journal.readFully())).toString());
+                .decode(java.nio.ByteBuffer.wrap(readFile(journal))).toString());
     }
 
     private void persist(JSONObject object) throws Exception {
+        // API 24 AtomicFile writes the initial file in place. Its private temp
+        // can be partial after process death; only the renamed, synced journal is authoritative.
         byte[] bytes = object.toString().getBytes(StandardCharsets.UTF_8);
-        FileOutputStream out = journal.startWrite();
+        FileOutputStream out = staging.startWrite();
         try {
             out.write(bytes);
             out.getFD().sync();
         } catch (Exception failure) {
-            journal.failWrite(out);
+            staging.failWrite(out);
             throw failure;
         }
-        journal.finishWrite(out);
+        staging.finishWrite(out);
+        File temp = staging.getBaseFile();
+        PriorStorage.require(!PreferenceDisk.exists(new File(temp + ".bak"))
+                && !PreferenceDisk.exists(new File(temp + ".new"))
+                && java.util.Arrays.equals(bytes, readFile(temp)), "Incomplete migration stage");
+        Os.rename(temp.getPath(), journal.getPath());
         syncDirectory();
-        PriorStorage.require(java.util.Arrays.equals(bytes, journal.readFully()), "Incomplete migration journal");
+        PriorStorage.require(java.util.Arrays.equals(bytes, readFile(journal)), "Incomplete migration journal");
+    }
+
+    void verifyPendingSource(Context context, KeyStore keys, Map<String, Object> source,
+                             Map<String, String> clear, boolean needsMigration) throws Exception {
+        if (!pending()) return;
+        JSONObject state = load();
+        PriorStorage.require(needsMigration && source.equals(values(state.getJSONObject("original"))),
+                "Migration source changed");
+        String generation = alias(context, state.getString("id"));
+        if (state.length() == 2) return; // Durable intent can precede creation of its own key.
+        PriorStorage.require(state.length() == 5 && state.has("writer")
+                && keys.containsAlias(generation), "Incomplete migration journal");
+        JSONObject descriptor = state.getJSONObject("descriptor");
+        PriorStorage.require(state.getString("id").equals(descriptor.getString("id"))
+                && cipher(context, keys, descriptor).readAll(values(state.getJSONObject("replacement"))).equals(clear),
+                "Unverified staged values");
     }
 
     static String alias(Context context, String id) throws Exception {
@@ -169,7 +206,16 @@ final class GenerationMigration {
                 && descriptor.getString("id").equals(state.getString("id")), "Unrelated migration journal");
         PriorStorage target = cipher(context, store, descriptor);
         Map<String, Object> staged = values(state.getJSONObject("replacement"));
-        target.readAll(staged);
+        Map<String, String> saved = target.readAll(staged);
+        Map<String, Object> original = values(state.getJSONObject("original"));
+        if (original.isEmpty()) {
+            PriorStorage.require(saved.isEmpty(), "Unexpected fresh-store stage");
+        } else {
+            PriorStorage historical = PriorStorage.open(context, original,
+                    PreferenceDisk.read(context, PriorStorage.KEYS).values,
+                    PreferenceDisk.read(context, PriorStorage.CONFIG).values, store);
+            PriorStorage.require(historical.readAll(original).equals(saved), "Original comparison failed");
+        }
         // Keep the encrypted original until a cold process has verified the live store.
         // On immediate logout strip just its account fields before acknowledging the revocation.
         if (PROCESS.equals(state.getString("writer"))) {
@@ -186,7 +232,7 @@ final class GenerationMigration {
         }
         // At this point the caller has read every live encrypted value and checked the session.
         AccountGeneration.read(current);
-        journal.delete();
+        Os.unlink(journal.getPath());
         syncDirectory();
         if (pending()) throw new IOException("Migration cleanup is incomplete");
     }
