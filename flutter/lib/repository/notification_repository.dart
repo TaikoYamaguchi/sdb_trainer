@@ -35,7 +35,9 @@ class NotificationPost {
   final List<dynamic>? images;
   final bool ispopup;
   final String baseUrl;
+  final Future<void>? abort;
   NotificationPost({
+    this.abort,
     String? baseUrl,
     required this.title,
     required this.content,
@@ -51,12 +53,17 @@ class NotificationPost {
 
     var url = Uri.parse("$baseUrl/api/notificationcreate");
     final http.Response response;
+    final client = http.Client();
     try {
-      response = await http.post(url,
-          headers: {"Content-Type": "application/json"},
-          body: json.encode(formData)).timeout(const Duration(seconds: 30));
+      final request = http.AbortableRequest('POST', url, abortTrigger: abort)
+        ..followRedirects = false
+        ..headers['Content-Type'] = 'application/json'
+        ..body = jsonEncode(formData);
+      response = await client.send(request).then(http.Response.fromStream).timeout(const Duration(seconds: 30));
     } on Exception {
       throw const UnconfirmedNoticeWrite();
+    } finally {
+      client.close();
     }
     if (response.statusCode == 200) {
       try {

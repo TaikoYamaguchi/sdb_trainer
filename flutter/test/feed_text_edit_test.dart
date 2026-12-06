@@ -23,7 +23,7 @@ class FixtureUsers extends UserdataProvider {
 
 void main() {
   testWidgets(
-    'a definitive rejection permits editing but retry sends the superseded draft',
+    'retry after a rejected feed edit sends the corrected draft and preserves attachments',
     (tester) async {
       tester.view.physicalSize = const Size(1200, 2000);
       tester.view.devicePixelRatio = 1;

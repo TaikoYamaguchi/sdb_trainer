@@ -176,7 +176,7 @@ class HistorydataProvider extends AccountDataNotifier {
         records.addAll(collection.sdbdatas.where((record) => record.id == entry.id));
       }
     }
-    final values = List<dynamic>.of(likes);
+    final values = List<String>.from(likes);
     for (final record in records) {
       record.like..clear()..addAll(values);
     }

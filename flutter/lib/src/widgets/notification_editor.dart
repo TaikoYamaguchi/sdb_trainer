@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -59,7 +60,8 @@ class NotificationEditor extends StatefulWidget {
 class NotificationEditorState extends State<NotificationEditor> {
   late final WebViewController _web;
   bool _ready = false;
-  bool _picking = false;
+  Completer<void>? _pickerDone;
+  bool _frozen = false;
   String? _failure;
 
   @override
@@ -130,13 +132,25 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<String> html() => _read('superoEditor.html()');
+
+  Future<String> freezeDraft() async {
+    _frozen = true;
+    await _pickerDone?.future;
+    await _run('superoEditor.lock(true)');
+    return html();
+  }
+
+  Future<void> resumeEditing() async {
+    await _run('superoEditor.lock(false)');
+    _frozen = false;
+  }
   Future<void> _run(String code) async {
     if (mounted && _ready) await _web.runJavaScript(code);
   }
 
   Future<void> command(String name, [String? value]) =>
-      _run('superoEditor.command(${jsonEncode(name)},${jsonEncode(value)})');
-  Future<void> reset() => _run('superoEditor.reset()');
+      _frozen ? Future.value() : _run('superoEditor.command(${jsonEncode(name)},${jsonEncode(value)})');
+  Future<void> reset() => _frozen ? Future.value() : _run('superoEditor.reset()');
 
   void _message(String text) {
     if (mounted) {
@@ -172,8 +186,8 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<void> _pick() async {
-    if (_picking || !_ready) return;
-    _picking = true;
+    if (_pickerDone != null || _frozen || !_ready) return;
+    final done = _pickerDone = Completer<void>();
     try {
       await _run('superoEditor.save()');
       if (!mounted) return;
@@ -203,7 +217,8 @@ class NotificationEditorState extends State<NotificationEditor> {
     } catch (_) {
       _message('이미지를 불러올 수 없습니다.');
     } finally {
-      _picking = false;
+      _pickerDone = null;
+      done.complete();
     }
   }
 

@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/widgets/notification_images.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/widgets/notification_editor.dart';
 import 'package:sdb_trainer/src/model/notification_draft.dart';
@@ -23,6 +24,8 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
   bool _ready = false;
   bool _busy = false;
 
+  bool get _locked => _busy || _submission?.createdId != null || _submission?.needsInspection == true;
+
   Future<void> _inspect() async {
     if (_busy) return;
     final provider = context.read<NotificationdataProvider>();
@@ -31,12 +34,15 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
       await provider.getdata();
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       final record = _submission?.inspect(provider.notificationdata);
-      if (record != null) {
-        // The server returns generated URLs. Their count cannot identify the submitted files.
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
-            Text('공지 #${record.id}의 첨부 이미지 ${record.images?.length ?? 0}개를 확인해주세요.')));
-      }
-      Navigator.pop(context);
+      final records = record == null ? provider.notificationdata.notifications : [record];
+      await showModalBottomSheet<void>(context: context, builder: (_) => SafeArea(child: ListView(
+        children: [
+          for (final notice in records)
+            ExpansionTile(title: Text(notice.title), subtitle: Text('공지 #${notice.id} · 이미지 ${notice.images?.length ?? 0}개'),
+              children: [NotificationContent(notice.content.html, notice.images)]),
+          if (records.isEmpty) const ListTile(title: Text('등록된 공지가 없습니다.')),
+        ],
+      )));
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공지 목록을 불러올 수 없습니다.')));
     } finally {
@@ -53,7 +59,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
     setState(() => _busy = true);
     try {
       final draft = submission.createdId == null
-          ? NotificationDraft.fromHtml(_notiNameCtrl.text, await _editor.currentState!.html())
+          ? NotificationDraft.fromHtml(_notiNameCtrl.text, await _editor.currentState!.freezeDraft())
           : _draft!;
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       _draft = draft;
@@ -61,6 +67,10 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
       if (mounted && route?.isCurrent == true) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('등록완료')));
     } catch (_) {
       if (!mounted || route?.isCurrent != true) return;
+      if (!submission.needsInspection && submission.createdId == null) {
+        await _editor.currentState?.resumeEditing();
+        if (!mounted || route?.isCurrent != true) return;
+      }
       final message = submission.needsInspection ? '처리 결과를 확인할 수 없습니다. 공지 목록을 확인해주세요.' : submission.createdId == null ? '공지사항을 등록할 수 없습니다.' :
           '공지사항이 등록되었습니다. 이미지 업로드를 다시 시도해주세요.';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
@@ -128,7 +138,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
           color: Theme.of(context).primaryColorLight,
         ),
         textAlign: TextAlign.start,
-        enabled: !_busy && _submission?.createdId == null,
+        enabled: !_locked,
         controller: _notiNameCtrl,
         decoration: InputDecoration(
           filled: true,
@@ -180,7 +190,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
               height: 5,
             ),
             IgnorePointer(
-              ignoring: _busy || _submission?.createdId != null,
+              ignoring: _locked,
               child: NotificationEditor(key: _editor, dark: context.watch<ThemeProvider>().userThemeDark == 'dark',
                 onReady: () => setState(() => _ready = true)),
             ),
@@ -192,7 +202,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
                   TextButton(
                     style:
                         TextButton.styleFrom(backgroundColor: Colors.blueGrey),
-                    onPressed: () {
+                    onPressed: _locked ? null : () {
                       _editor.currentState?.command('undo');
                     },
                     child: Text('Undo', style: TextStyle(color: Colors.white)),
@@ -203,7 +213,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
                   TextButton(
                     style:
                         TextButton.styleFrom(backgroundColor: Colors.blueGrey),
-                    onPressed: () {
+                    onPressed: _locked ? null : () {
                       _editor.currentState?.reset();
                     },
                     child: Text('Reset', style: TextStyle(color: Colors.white)),
@@ -226,7 +236,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
                     style: TextButton.styleFrom(
                         backgroundColor:
                             Theme.of(context).colorScheme.secondary),
-                    onPressed: () {
+                    onPressed: _locked ? null : () {
                       _editor.currentState?.command('redo');
                     },
                     child: Text(

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
@@ -24,18 +25,22 @@ class NotificationdataProvider extends AccountDataNotifier {
   NotificationSubmission beginSubmission({ProgressCallback? onProgress}) {
     final epoch = sessionEpoch;
     final cancelToken = CancelToken();
+    final abort = Completer<void>();
     String? bearer;
     void requireOwner() {
       if (!accepts(epoch) || cancelToken.isCancelled) throw StateError('Submission closed');
     }
     return NotificationSubmission(
-      cancelUpload: () => cancelToken.cancel(),
+      cancelUpload: () {
+        if (!abort.isCompleted) abort.complete();
+        cancelToken.cancel();
+      },
       create: (noti) async {
         requireOwner();
         bearer = readToken == null ? (await AccountSessions.platform.active()).token : await readToken!();
         requireOwner();
         if (bearer == null || bearer!.isEmpty) throw StateError('Login required');
-        final result = await NotificationPost(baseUrl: baseUrl, title: noti.title, content: noti.content,
+        final result = await NotificationPost(baseUrl: baseUrl, abort: abort.future, title: noti.title, content: noti.content,
             images: noti.images, ispopup: noti.ispopup).postNotification();
         final id = result['id'];
         if (id is! int || id <= 0) throw const UnconfirmedNoticeWrite();

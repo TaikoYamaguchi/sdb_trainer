@@ -80,6 +80,7 @@
   document.addEventListener('drop', event => event.preventDefault(), true);
   window.superoEditor = Object.freeze({
     command, restore: () => { editor.summernote('focus'); editor.summernote('restoreRange'); }, save: () => editor.summernote('saveRange'), focus: () => editor.summernote('focus'),
+    lock: locked => editor.summernote(locked ? 'disable' : 'enable'),
     html: () => clean(editor.summernote('code')),
     setHtml: html => { selectedLink = null; selectionText = ''; editor.summernote('code', clean(html)); editor.summernote('saveRange'); },
     reset: () => { selectedLink = null; selectionText = ''; editor.summernote('reset'); },

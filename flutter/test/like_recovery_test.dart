@@ -42,13 +42,14 @@ void main() {
           expect(r.url.host, '127.0.0.1');
           calls.add(r.method);
           if (r.method == 'PATCH') return http.Response('{}', 500);
-          if (r.url.path == '/api/history/$email')
+          if (r.url.path == '/api/history/$email') {
             return http.Response(
               jsonEncode([
                 record(3, [email]),
               ]),
               200,
             );
+          }
           return http.Response(
             jsonEncode([for (var id = 75; id > 55; id--) record(id, [])]),
             200,
@@ -79,8 +80,9 @@ void main() {
       },
       () => MockClient((r) async {
         expect(r.url.host, '127.0.0.1');
-        if (r.method == 'GET')
+        if (r.method == 'GET') {
           return http.Response(jsonEncode([record(3, List.of(likes))]), 200);
+        }
         writes++;
         if (writes == 1) return http.Response('{}', 503);
         likes.add(email);
