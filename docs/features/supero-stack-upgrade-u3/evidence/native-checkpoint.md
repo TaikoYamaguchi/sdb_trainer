@@ -90,3 +90,14 @@ I rechecked the specification `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9
 | Generated lab analyzer options | `566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb` |
 
 I rechecked specification `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2`, plan `0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734`, Pods lock `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` and Dart lock `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca`.
+
+## Runtime-loaded dependencies and nested images
+
+Independent reviewer session `/root/u3_native_review` examined the operator's additional native-asset and SDK-stub findings against the same specification and plan. The review used independently compiled host Mach-O controls with both arm64 and x86_64 slices. No iOS product or device behavior was qualified by these controls.
+
+| Source revision | Findings, evidence and verdict |
+| --- | --- |
+| `1933848939580431f3f436d5a861b4caa9e63140` | Changes required, 3/4. On both architectures the asset walk followed the child and grandchild and rejected either missing library. A class present only in an asset child could no longer satisfy Runner registration. The SDK evidence correctly claimed only named-image or stub presence. One medium-severity finding remained. When the reviewer replaced an x86_64 child with an arm64-only image, otool returned exit 0 and empty load output. The graph accepted the child. Reviewed macho.py SHA-256 `14894b8955c010c4606019786c64c63da439102d320ef27352c51eaad855eb1b`, verify_ios.py `8fe79bb14262361ba9a858ba952c1165ccf43264f8492bebbae55d1f7620e3b7`. |
+| `e06de97f3af191dbeb33bf5fd9e102b93a07f70c` | Pass, 4/4 for these four checks. The reviewer exercised the committed graph and packaging checks. Valid nested child and grandchild images passed on both architectures. Missing children or grandchildren, a missing x86_64 slice, empty load commands, a different platform and a 15.5 minimum were rejected. A class found only through the asset stayed ineligible for Runner plugin registration. No remaining findings for the examined changes. Reviewed macho.py SHA-256 `8e4b4dc50f3d71d7f820ee2594a212267d3c6b827a7d74c9ce799617ed1116a1`, verify_ios.py `aabc4ca623bff30265d758d2a13429c71c6a32b85296fb250a451496344c269a`. |
+
+Both reviews checked specification SHA-256 `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2` and plan SHA-256 `0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734`. The iOS SDK-stub check leaves target architecture declarations and individual API availability untested. [Operator controls](https://github.com/TaikoYamaguchi/sdb_trainer/issues/8#issuecomment-7462941684)
