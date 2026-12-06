@@ -97,7 +97,7 @@
   },
   "read_workout": {
     "body": {
-      "date": "2026-12-06T20:04:23.382332",
+      "date": "2026-12-06T20:09:53.459222",
       "id": 1,
       "routinedatas": "[{\"sets\":[2,1]}]",
       "user_email": "u1-contract@example.invalid"

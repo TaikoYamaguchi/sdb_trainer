@@ -3,14 +3,14 @@ platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: /app
 configfile: pyproject.toml
 plugins: anyio-4.16.0
-collected 47 items
+collected 50 items
 
-app/api/api_v1/routers/tests/test_auth.py .............                  [ 27%]
-app/api/api_v1/routers/tests/test_users.py .....                         [ 38%]
-app/tests/test_main.py .                                                 [ 40%]
-app/tests/test_tasks.py .                                                [ 42%]
-app/tests/test_u0_safety.py ......                                       [ 55%]
-app/tests/test_u1_transactions.py .....................                  [100%]
+app/api/api_v1/routers/tests/test_auth.py .............                  [ 26%]
+app/api/api_v1/routers/tests/test_users.py .....                         [ 36%]
+app/tests/test_main.py .                                                 [ 38%]
+app/tests/test_tasks.py .                                                [ 40%]
+app/tests/test_u0_safety.py ......                                       [ 52%]
+app/tests/test_u1_transactions.py ........................               [100%]
 
 =============================== warnings summary ===============================
 ../usr/local/lib/python3.15/site-packages/fastapi/testclient.py:1
@@ -47,4 +47,4 @@ app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]
     message = messaging.Message(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 47 passed, 22 warnings in 4.37s ========================
+======================= 50 passed, 22 warnings in 4.33s ========================

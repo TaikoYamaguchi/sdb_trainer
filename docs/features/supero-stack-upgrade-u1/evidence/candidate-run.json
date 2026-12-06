@@ -1,8 +1,8 @@
 {
-  "candidate_revision": "d17b09d4d646c49d8f34f473b37c024807e99791",
-  "implementation_manifest_sha256": "251f230751f5d1df8c141e9dc0b0a1e4dda388ab2c2f72cdc5729d8934574671",
-  "project": "supero_u0_3fa5f3d1ee48",
-  "runner": "sha256:3f43b02029fea953a60eb18aac7a315893ec8bf16d0cb6c0e7e53c7328aac30b linux/arm64",
+  "candidate_revision": "324fd16d0ae7a1262d43bdc6a62ee662b4491158",
+  "implementation_manifest_sha256": "89c50d498b9526e59d284c77d2de7dd50bcd8c11c01ef49718d34f7921dbb709",
+  "project": "supero_u0_2fc8210a9556",
+  "runner": "sha256:25d9be74ba6928303978a44a2397198db82427d3e624f901ec53b8f2ee79792f linux/arm64",
   "python": "Python 3.15.2",
   "postgres": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
   "redis": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
@@ -120,28 +120,47 @@
       },
       "full_suite": "47 passed, 22 warnings in 4.37s",
       "suite_sha256": "cdac8f4973d73009002f9b8288578e15c12463d01ebfde03e2196e801df22dd5"
+    },
+    {
+      "token": "2fc8210a9556",
+      "source_revision": "324fd16d0ae7a1262d43bdc6a62ee662b4491158",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "full_suite": "50 passed, 22 warnings in 4.33s",
+      "suite_sha256": "c8c97de977ebd31820709a9842f76674cf968b25990cfc3574d2d1e5ef994308"
     }
   ],
   "raw_final_run_sha256": {
-    "build.log": "5908c7c713b78c3e04ea3895658715a2e55a7e2b7a4c8676fd210daf2f97d070",
-    "manifest.json": "86b5e932e24bc66132dfd79042a00e59d7098061797bc828da42d66d4a3270c6",
+    "build.log": "973875b346383563b52c1b13d48bbfa07154b7e3445c3b6f1a9767ca7ecc8fb5",
+    "manifest.json": "20f162abfb91a613684f9445722ccecb90fcdbd4206fa48025fd7c35810142e7",
     "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
     "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
     "g0-positive.log": "ad3df45cd9cd4e393a44c477d4221f1ac3905aa9885ae450b6467d8db63adf83",
     "pip-list.json": "f0bb8df534e2dde0ff3350fd7d4435d802d594946d1496eaf4b486a21c174c61",
     "pip-freeze.log": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
     "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
-    "baseline.log": "cdac8f4973d73009002f9b8288578e15c12463d01ebfde03e2196e801df22dd5",
+    "baseline.log": "c8c97de977ebd31820709a9842f76674cf968b25990cfc3574d2d1e5ef994308",
     "results.json": "1e924118d5f311511fe33f5dde243b8d22d96bd51196016c7efbb978ffdf6373",
-    "cleanup.json": "57a997ee0ca4ca832a79406cc43d139e86c30c24e1828d58eeba8e57238a925b"
+    "cleanup.json": "aa2837733f621095d76e914ee02e4e5d4e7b10d9bf3dfb6a068dcf0b5d4a9204"
   },
   "cleanup": {
     "status": "cleaned",
-    "token": "3fa5f3d1ee48",
+    "token": "2fc8210a9556",
     "confirmed_absent": {
       "containers": 3,
       "volumes": 2,
       "networks": 1
     }
+  },
+  "isolated_model_matrix": {
+    "count": 350,
+    "original_sha256": "435555db842b5806b3915b76f0f37daba3dfeec5f18cef0ce1c259a0182f0552",
+    "candidate_sha256": "435555db842b5806b3915b76f0f37daba3dfeec5f18cef0ce1c259a0182f0552"
   }
 }

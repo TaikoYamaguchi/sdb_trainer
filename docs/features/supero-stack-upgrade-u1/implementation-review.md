@@ -41,3 +41,11 @@ The medium-severity evidence finding is resolved in the comparator source. It no
 The previous candidate log at `.u0-runtime/bc731856f998/baseline.log` shows that pytest received the Passlib exception factory `NullPasswordError` as the expected exception type. The revised test expects `PasswordValueError` and checks the NUL-specific diagnostic. It retains the separate oversized-password check. No product source changed between these two targets.
 
 **Verdict for d17b09d4 — approved for the reviewed source, zero unresolved static blockers.** This review inspected the changed source, prior failure log and file hashes. Running the complete candidate suite and regenerating both raw diffs with the corrected tool remain part of independent runtime verification.
+
+## Review of 324fd16d
+
+Reviewer `/root/u1_implementation_review` checked the additional validation-error fix at `324fd16d0ae7a1262d43bdc6a62ee662b4491158`. All 37 implementation-manifest entries match the Git blobs at this target. Manifest SHA-256 is `89c50d498b9526e59d284c77d2de7dd50bcd8c11c01ef49718d34f7921dbb709`. The capture and comparison scripts retain the hashes recorded at d17b09d4.
+
+The focused review identified a legacy 422 error-code difference when an ordinary request model received a non-object body. The actual exercise router uses `ExercisesAll` for PUT /api/exercise/all. Its model validator raises `dict_type` when conversion fails. The exception handler derives the category `dict`, and the added mapping now emits `type_error.dict` with the v1 message. The parameterized HTTP test checks status, the single body location, message and type for a string, an integer and an invalid list. The earlier tests continue to cover the separate ORM-backed workout input behavior.
+
+**Verdict for 324fd16d — approved for the reviewed source, zero unresolved static blockers.** This assessment covers the one-line handler change and the three HTTP test cases. Separate runtime verification must use the current source and evidence. This reviewer did not run the suite or qualify the draft PR.
