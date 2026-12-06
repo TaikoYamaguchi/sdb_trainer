@@ -215,7 +215,7 @@ class FamousImageEdit {
   FamousImageEdit({required this.famous_id, required this.file, required this.owner,
       required this.cancellation, this.onProgress});
   Future<Map<String, dynamic>> _patchFamousImageFromServer() async {
-    final data = FormData.fromMap({'file': await MultipartFile.fromFile(file)});
+    final data = FormData.fromMap({'file': await accountImageFile(file)});
     final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/famousimages/$famous_id',
         data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
     if (record['id'] != famous_id || record['user_email'] != owner.email ||

@@ -4,7 +4,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as hisdata;
 import 'dart:io';
 
-GlobalKey<FeedCardState> globalKey = GlobalKey();
 
 // ignore: must_be_immutable
 class ExerciseDone extends StatefulWidget {
@@ -23,6 +22,7 @@ class ExerciseDone extends StatefulWidget {
 }
 
 class _ExerciseDoneState extends State<ExerciseDone> {
+  final _cardKey = GlobalKey<FeedCardState>();
   var _btnDisabled;
   final TextEditingController _exerciseCommentCtrl =
       TextEditingController(text: "");
@@ -193,7 +193,7 @@ class _ExerciseDoneState extends State<ExerciseDone> {
                 openUserDetail: true,
                 isExEdit: true,
                 ad: false,
-                key: globalKey),
+                key: _cardKey),
             const SizedBox(height: 8.0),
           ]),
         ));
@@ -201,7 +201,8 @@ class _ExerciseDoneState extends State<ExerciseDone> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return PopScope(onPopInvokedWithResult: (didPop, _) { if (didPop) _cardKey.currentState?.cancelEdit(); },
+      child: Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: _appbarWidget(),
       body: _exerciseDoneWidget(),
@@ -209,13 +210,13 @@ class _ExerciseDoneState extends State<ExerciseDone> {
         backgroundColor: Theme.of(context).primaryColor,
         foregroundColor: Theme.of(context).highlightColor,
         onPressed: () {
-          globalKey.currentState!.submitExChange();
+          _cardKey.currentState!.submitExChange();
           // Respond to button press
         },
         label: const Text("운동 제출 하기", textScaleFactor: 1.5),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
-    );
+    ));
   }
 
   @override

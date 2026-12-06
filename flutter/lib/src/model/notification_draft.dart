@@ -84,7 +84,7 @@ class NotificationSubmission {
           notice.content.html != draft.notification.content.html) continue;
       final images = notice.images;
       if (images != null && images.length == draft.files.length &&
-          images.every((image) => image is String && image.isNotEmpty)) {
+          images.toSet().length == images.length && images.every((image) => image is String && image.isNotEmpty)) {
         complete = true;
         needsInspection = false;
       }

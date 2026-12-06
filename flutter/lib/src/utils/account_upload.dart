@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 
@@ -5,6 +6,14 @@ class WriteRejected implements Exception {
   const WriteRejected();
   static bool confirmed(int? status) =>
       const {400, 401, 403, 404, 413, 415, 422}.contains(status);
+}
+
+Future<MultipartFile> accountImageFile(String path) async {
+  try {
+    return await MultipartFile.fromFile(path);
+  } on FileSystemException {
+    throw const WriteRejected();
+  }
 }
 
 Future<Map<String, dynamic>> sendAccountImages({

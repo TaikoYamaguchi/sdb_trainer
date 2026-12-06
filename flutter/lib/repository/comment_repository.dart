@@ -74,10 +74,11 @@ class CommentsAll {
 
 class CommentDelete {
   final int comment_id;
-  CommentDelete({required this.comment_id});
+  final String? bearer;
+  CommentDelete({required this.comment_id, this.bearer});
   Future<String> _deleteCommentServer() async {
     const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
+    String? token = bearer ?? await storage.read(key: "sdb_token");
     var formData = Map<String, dynamic>();
     formData["id"] = comment_id;
     var url = Uri.parse(

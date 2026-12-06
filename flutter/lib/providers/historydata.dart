@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as history;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
@@ -101,7 +102,9 @@ class HistorydataProvider extends AccountDataNotifier {
 
   Future<void> _deleteComment(int id, int historyId) async {
     final epoch = sessionEpoch;
-    final result = await CommentDelete(comment_id: id).deleteComment();
+    final owner = await AccountSessions.platform.active();
+    if (!accepts(epoch)) return;
+    final result = await CommentDelete(comment_id: id, bearer: owner.token).deleteComment();
     if (!accepts(epoch)) return;
     if (result.id != id || result.history_id != historyId) throw const FormatException('Unexpected comment');
     _commentAll?.comments.removeWhere((item) => item.id == id);

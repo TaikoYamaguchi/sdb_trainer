@@ -434,7 +434,7 @@ class UserImageEdit {
   UserImageEdit({required this.file, required this.owner, required this.cancellation, required this.onProgress});
 
   Future<User> patchUserImage() async {
-    final data = FormData.fromMap({'file': await MultipartFile.fromFile(file)});
+    final data = FormData.fromMap({'file': await accountImageFile(file)});
     final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/images',
         data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
     final user = User.fromJson(record);

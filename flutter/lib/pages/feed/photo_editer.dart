@@ -1,5 +1,4 @@
 import 'package:sdb_trainer/src/utils/account_session.dart';
-import 'dart:typed_data';
 import 'dart:ui';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/tempimagestorage.dart';
@@ -33,8 +32,9 @@ class _PhotoEditorState extends State<PhotoEditor> {
   PageController controller =
       PageController(viewportFraction: 0.93, keepPage: true);
   bool _picking = false;
+  bool _closed = false;
   final _ownerEpoch = AccountSessions.platform.epoch;
-  bool get _current => mounted && AccountSessions.platform.current(_ownerEpoch);
+  bool get _current => mounted && !_closed && AccountSessions.platform.current(_ownerEpoch);
   @override
   void initState() {
     super.initState();
@@ -96,45 +96,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
               iconSize: 30,
               icon: const Icon(Icons.check_rounded),
               color: Theme.of(context).primaryColorLight,
-              onPressed: () async {
-                if (_isabsorb || !_current) return;
-                setState(() {
-                  _isabsorb = true;
-                });
-                if (_image.isNotEmpty) {
-                  for (int i = 0; i < _image.length; i++) {
-                    await controller.animateToPage(i,
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.linear);
-
-                    if (!_current) return;
-                    RenderObject? renderObject =
-                        repaintkey[i].currentContext?.findRenderObject();
-                    RenderRepaintBoundary boundary =
-                        renderObject as RenderRepaintBoundary;
-                    var imageFinal = await boundary.toImage(pixelRatio: 5.0);
-                    ByteData? byteData = await imageFinal.toByteData(
-                        format: ImageByteFormat.png);
-                    final imageBytes = byteData?.buffer.asUint8List();
-                    final dir = Platform.isAndroid
-                        ? await getExternalStorageDirectory()
-                        : await getApplicationDocumentsDirectory();
-                    String? path = dir?.path;
-                    final file = createFile(
-                      '$path/stamp_image_${DateTime.now().toString()}.png',
-                      imageBytes,
-                    );
-
-                    _image[i] = (XFile(file.path));
-                    //_image = [];
-                  }
-                }
-
-                if (!mounted || !_current) return;
-                _tempImgStrage.setimg(_image);
-
-                Navigator.of(context).pop();
-              },
+              onPressed: _export,
             )
           ],
           title: Row(
@@ -148,6 +110,47 @@ class _PhotoEditorState extends State<PhotoEditor> {
           ),
           backgroundColor: Theme.of(context).canvasColor,
         ));
+  }
+
+  Future<void> _export() async {
+    if (_isabsorb || !_current || _image.isEmpty) return;
+    setState(() => _isabsorb = true);
+    final exported = <XFile>[];
+    try {
+      final dir = Platform.isAndroid ? await getExternalStorageDirectory() : await getApplicationDocumentsDirectory();
+      if (dir == null) throw StateError('Storage unavailable');
+      for (var i = 0; i < _image.length; i++) {
+        if (!_current) return;
+        await controller.animateToPage(i, duration: const Duration(milliseconds: 500), curve: Curves.linear);
+        if (!_current) return;
+        final boundary = repaintkey[i].currentContext?.findRenderObject() as RenderRepaintBoundary?;
+        if (boundary == null) throw StateError('Image unavailable');
+        final image = await boundary.toImage(pixelRatio: 5.0);
+        try {
+          final bytes = await image.toByteData(format: ImageByteFormat.png);
+          if (!_current) return;
+          if (bytes == null) throw StateError('Image could not be encoded');
+          final file = File('${dir.path}/stamp_image_${DateTime.now().microsecondsSinceEpoch}_$i.png');
+          exported.add(XFile(file.path));
+          await file.writeAsBytes(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
+        } finally {
+          image.dispose();
+        }
+      }
+      if (!mounted || !_current) return;
+      _tempImgStrage.setimg(List<XFile>.of(exported));
+      exported.clear();
+      Navigator.of(context).pop();
+    } catch (_) {
+      if (mounted && _current) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 저장할 수 없습니다.')));
+      }
+    } finally {
+      for (final image in exported) {
+        try { await File(image.path).delete(); } on FileSystemException { /* Already removed. */ }
+      }
+      if (mounted && _current) setState(() => _isabsorb = false);
+    }
   }
 
   Widget _watermarkTitle(index) {
@@ -580,22 +583,17 @@ class _PhotoEditorState extends State<PhotoEditor> {
         });
   }
 
-  File createFile(String? path, Uint8List? data) {
-    final file = File(path!);
-    file.create();
-    file.writeAsBytesSync(data!);
-    return file;
-  }
-
   @override
   Widget build(BuildContext context) {
     _tempImgStrage = Provider.of<TempImgStorage>(context, listen: false);
-    return Scaffold(appBar: _appbarWidget(), body: photoBox());
+    return PopScope(onPopInvokedWithResult: (didPop, _) { if (didPop) _closed = true; },
+      child: Scaffold(appBar: _appbarWidget(), body: photoBox()));
   }
 
   @override
   void dispose() {
-    print('dispose');
+    _closed = true;
+    controller.dispose();
     super.dispose();
   }
 

@@ -102,6 +102,32 @@ class FeedCardState extends State<FeedCard> {
           'android': 'ca-app-pub-3940256099942544/6300978111',
         };
   BannerAd? banner;
+  bool _bannerLoaded = false;
+
+  void _startBanner() {
+    final ad = BannerAd(size: AdSize.banner, adUnitId: UNIT_ID[Platform.isIOS ? 'ios' : 'android']!,
+      listener: BannerAdListener(
+        onAdLoaded: (loaded) { if (mounted && identical(loaded, banner)) setState(() => _bannerLoaded = true); },
+        onAdFailedToLoad: (failed, _) {
+          if (identical(failed, banner)) {
+            banner = null;
+            failed.dispose();
+          }
+        },
+      ), request: const AdRequest());
+    banner = ad;
+    ad.load();
+  }
+
+  @override
+  void didUpdateWidget(FeedCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.ad == oldWidget.ad) return;
+    banner?.dispose();
+    banner = null;
+    _bannerLoaded = false;
+    if (widget.ad) _startBanner();
+  }
 
   late var _photoInfo = {"feedList": widget.feedListCtrl, "feedVisible": true};
 
@@ -113,6 +139,7 @@ class FeedCardState extends State<FeedCard> {
     _exEditCommentCtrl.text = widget.sdbdata.comment ?? "";
     _initImage = List.of(widget.sdbdata.image ?? []);
     super.initState();
+    if (widget.ad) _startBanner();
   }
 
   @override
@@ -159,17 +186,7 @@ class FeedCardState extends State<FeedCard> {
                       child: Container(
                         color: Theme.of(context).canvasColor,
                         height: 50.0,
-                        child: AdWidget(
-                          ad: BannerAd(
-                            size: AdSize.banner,
-                            adUnitId: UNIT_ID[Platform.isIOS ? 'ios' : 'android']!,
-                            listener: BannerAdListener(
-                              onAdFailedToLoad: (Ad ad, LoadAdError error) {},
-                              onAdLoaded: (_) {},
-                            ),
-                            request: const AdRequest(),
-                          )..load(),
-                        ),
+                        child: _bannerLoaded && banner != null ? AdWidget(ad: banner!) : const SizedBox.shrink(),
                       ),
                     ),
                   ),
@@ -607,7 +624,13 @@ class FeedCardState extends State<FeedCard> {
     } catch (error) {
       if (!mounted || !current()) return;
       _inspectEdit = dispatched && error is! WriteRejected;
-      if (_inspectEdit) _historyProvider.getHistorydataAll();
+      if (_inspectEdit) {
+        _historyProvider.getHistorydataAll();
+      } else if (error is WriteRejected) {
+        if (_editStage <= 1) _submittedText = null;
+        if (_editStage == 0) _submittedImages = null;
+        _submittedFiles = null;
+      }
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_inspectEdit
           ? '저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.' : '저장하지 못했습니다. 다시 시도해주세요.')));
     } finally {
@@ -2046,6 +2069,9 @@ class FeedCardState extends State<FeedCard> {
   @override
   void dispose() {
     _cancelUpload.cancel();
+    banner?.dispose();
+    banner = null;
+    _commentScrollController.dispose();
     _controller.dispose();
     _feedEditcontroller.dispose();
     _commentInputCtrl.dispose();

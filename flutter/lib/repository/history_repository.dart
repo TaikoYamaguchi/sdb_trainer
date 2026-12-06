@@ -392,7 +392,7 @@ class HistoryImageEdit {
   Future<Map<String, dynamic>> _patchHistoryImageFromServer() async {
     final data = FormData();
     for (final image in file) {
-      data.files.add(MapEntry('files', await MultipartFile.fromFile(image.path)));
+      data.files.add(MapEntry('files', await accountImageFile(image.path)));
     }
     final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/historyimages/$history_id',
       data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
