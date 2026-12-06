@@ -7,8 +7,9 @@ from datetime import timedelta
 
 from app.db.session import get_db
 from app.core import security
-from app.core.auth import authenticate_user, get_current_active_superuser, get_current_active_user, sign_up_new_user,get_current_user
+from app.core.auth import authenticate_user, get_current_active_superuser, get_current_active_user, get_current_user
 import typing as t
+from pydantic.json_schema import SkipJsonSchema
 
 auth_router = r = APIRouter()
 
@@ -75,27 +76,15 @@ async def loginkakao(
 async def signup(
     db=Depends(get_db), form_data: OAuth2PasswordRequestForm = Depends()
 ):
-    user = sign_up_new_user(db, form_data.username, form_data.password, form_data.nickname, form_data.phone_number)
-    if not user:
+    if get_user_by_email(db, form_data.username):
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Account already exists",
+            status.HTTP_409_CONFLICT, detail="Account already exists",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    raise HTTPException(422, detail=[{
+        "loc": ["body"], "msg": "Submit a complete profile to /api/usercreate", "type": "value_error"
+    }])
 
-    access_token_expires = timedelta(
-        minutes=security.ACCESS_TOKEN_EXPIRE_MINUTES
-    )
-    if user.is_superuser:
-        permissions = "admin"
-    else:
-        permissions = "user"
-    access_token = security.create_access_token(
-        data={"sub": user.email, "permissions": permissions},
-        expires_delta=access_token_expires,
-    )
-
-    return {"access_token": access_token, "token_type": "bearer"}
 
 @r.post("/usercreate", response_model=User, response_model_exclude_none=True)
 async def user_create(
@@ -103,13 +92,12 @@ async def user_create(
     user: UserCreate,
     db=Depends(get_db),
 ):
-    print(user)
     return create_user(db, user)
 
 
 @r.get(
     "/create/{phone_number}",
-    response_model=t.Optional[User],
+    response_model=t.Union[User, SkipJsonSchema[None]],
     response_model_exclude_none=True,
 )
 async def user_phone_number(

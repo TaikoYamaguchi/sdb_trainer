@@ -26,7 +26,7 @@ def create_interview(db: Session, interview: schemas.InterviewCreate, ip:str):
     )
     print(interview.user_email)
     db.add(db_interview)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
@@ -59,14 +59,14 @@ def manage_like_by_interview_id(db: Session,likeContent:schemas.ManageLikeInterv
         if likeContent.status == "remove":
             db_interview.dislike.remove(likeContent.email)
         setattr(db_interview, "dislike", db_interview.dislike)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
 def manage_status_by_interview_id(db: Session,manageContent:schemas.ManageStatusInterview) -> schemas.InterviewOut:
     db_interview = db.query(models.Interview).filter(models.Interview.id == manageContent.interview_id).first()
     setattr(db_interview, "progress", manageContent.status)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
@@ -74,11 +74,11 @@ def delete_auth_interview(db: Session, interview_id: int, user:schemas.User):
     db_interview = db.query(models.Interview).filter(models.Interview.id == interview_id).first()
     if user.is_superuser == True :
         db.delete(db_interview)
-        db.commit()
+        db.flush()
     else :
         if user.email == db_interview.user_email:
                 db.delete(db_interview)
-                db.commit()
+                db.flush()
         else :
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

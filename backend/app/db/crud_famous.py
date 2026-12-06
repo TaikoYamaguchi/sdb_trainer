@@ -25,7 +25,7 @@ def create_famous(db: Session, famous: schemas.FamousCreate):
     )
     print(famous.user_email)
     db.add(db_famous)
-    db.commit()
+    db.flush()
     db.refresh(db_famous)
     return db_famous
 
@@ -48,13 +48,13 @@ def edit_famous(db: Session, famous: schemas.FamousCreate):
     db_famous = get_famouss_by_id(db, famous.id)
     if not db_famous:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
-    update_famous = famous.dict(exclude_unset=True)
+    update_famous = famous.model_dump(exclude_unset=True)
 
     for key,value in update_famous.items():
         setattr(db_famous, key, value)
 
     db.add(db_famous)
-    db.commit()
+    db.flush()
     db.refresh(db_famous)
     return db_famous
 
@@ -63,7 +63,7 @@ def subscribe_famous(db: Session, famous_id: int):
     db_famous = get_famouss_by_id(db, famous_id)
     setattr(db_famous, "subscribe", db_famous.subscribe+1)
     db.add(db_famous)
-    db.commit()
+    db.flush()
     db.refresh(db_famous)
     return db_famous
 
@@ -81,7 +81,7 @@ def manage_like_by_famous_id(db: Session,likeContent:schemas.ManageLikeFamous) -
         if likeContent.status == "remove":
             db_famous.dislike.remove(likeContent.email)
         setattr(db_famous, "dislike", db_famous.dislike)
-    db.commit()
+    db.flush()
     db.refresh(db_famous)
     return db_famous
 
@@ -90,7 +90,7 @@ def manage_like_by_famous_id(db: Session,likeContent:schemas.ManageLikeFamous) -
 def edit_image_by_famous_id(db: Session,user:schemas.User,famous_id:int, image_id : int) -> schemas.FamousOut:
     db_famous = get_famouss_by_id(db, famous_id)
     setattr(db_famous, "image", f"http://43.200.121.48:8000/api/images/{image_id}")
-    db.commit()
+    db.flush()
     db.refresh(db_famous)
     return db_famous
 
@@ -102,6 +102,6 @@ def delete_famous(db: Session, id: int):
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
 
     db.delete(db_famous)
-    db.commit()
+    db.flush()
     return db_famous
 

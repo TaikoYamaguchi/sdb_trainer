@@ -21,7 +21,7 @@ def create_notification(db: Session, notification: schemas.NotificationCreate):
     )
     print(notification.title)
     db.add(db_notification)
-    db.commit()
+    db.flush()
     db.refresh(db_notification)
     return db_notification
 
@@ -39,7 +39,7 @@ def get_notifications_by_id(db: Session, input_id: int) -> schemas.NotificationO
 
 def edit_notification(db: Session, notification: schemas.NotificationIn):
 
-    update_notification = notification.dict(exclude_unset=True)['notification']
+    update_notification = notification.model_dump(exclude_unset=True)['notification']
     update_notification = json.loads(update_notification)
     print(update_notification)
     db_notification = get_notifications_by_id(db, update_notification['id'])
@@ -51,7 +51,7 @@ def edit_notification(db: Session, notification: schemas.NotificationIn):
         setattr(db_notification, key, value)
 
     db.add(db_notification)
-    db.commit()
+    db.flush()
     db.refresh(db_notification)
     return db_notification
 
@@ -60,7 +60,7 @@ def edit_image_by_notification_id(db: Session,user:schemas.User,notification_id:
     db_notification = get_notifications_by_id(db, notification_id)
     db_notification.images.append(f"http://43.200.121.48:8000/api/images/{image_id}")
     setattr(db_notification, "images", db_notification.images)
-    db.commit()
+    db.flush()
     db.refresh(db_notification)
     return db_notification
 
@@ -72,6 +72,6 @@ def delete_notification(db: Session, id: int):
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
 
     db.delete(db_notification)
-    db.commit()
+    db.flush()
     return db_notification
 

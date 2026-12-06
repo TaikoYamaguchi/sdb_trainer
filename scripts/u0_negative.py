@@ -86,7 +86,8 @@ def main():
                 URL.replace('supero_upgrade_test_'+TOKEN, 'postgres'),
                 URL.replace(TOKEN, 'aaaaaaaaaaaa'), URL + '?host=localhost',
                 URL+'#fragment', URL.replace(':5432/', ':5433/'),
-                URL.replace('synthetic_only', 'unexpected')]
+                URL.replace('synthetic_only', 'unexpected'), URL.replace('postgresql:', 'postgresql+psycopg:'),
+                URL.replace('postgresql:', 'postgresql+psycopg2:')]
     for entry in ('conftest', 'config', 'session'):
         cases.extend((entry, '1', TOKEN, url) for url in bad_urls)
         cases.extend((entry, '1', token, URL) for token in ('', '../unsafe', 'ABCDEF123456'))

@@ -1,6 +1,7 @@
 import jwt
 from fastapi.security import OAuth2PasswordBearer
 from passlib.context import CryptContext
+from passlib.hash import bcrypt
 from datetime import datetime, timedelta
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/token")
@@ -17,7 +18,11 @@ def get_password_hash(password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        parsed = bcrypt.from_string(hashed_password)
+    except (ValueError, TypeError):
+        return False
+    return parsed.checksum is not None and pwd_context.verify(plain_password, hashed_password)
 
 
 def create_access_token(*, data: dict, expires_delta: timedelta = None):

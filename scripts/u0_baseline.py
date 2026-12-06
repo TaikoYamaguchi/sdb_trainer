@@ -125,7 +125,7 @@ def stage(target):
         else:
             shutil.copyfile(source, dest)
         included.append(name)
-    for name in ('requirements.txt', 'conftest.py', 'test_safety.py', 'u0_probe.py', 'Dockerfile.u0-test'):
+    for name in ('requirements.txt', 'conftest.py', 'test_safety.py', 'u0_probe.py', 'Dockerfile', 'pyproject.toml'):
         source = ROOT/'backend'/name
         if source.is_symlink():
             raise RuntimeError('source symlink prohibited')
@@ -198,9 +198,9 @@ def main():
         run.mkdir(parents=True, exist_ok=False)
         command([sys.executable, str(ROOT/'scripts/u0_negative.py')], logfile=run/'negative.json')
         included = stage(run/'context')
-        python_image = image_pin('python:3.11', run/'python-manifest.json')
-        dockerfile = run/'context/Dockerfile.u0-test'
-        dockerfile.write_text(dockerfile.read_text().replace('FROM python:3.11', 'FROM '+python_image))
+        python_image = image_pin('python:3.15.2', run/'python-manifest.json')
+        if (run/'context/Dockerfile').read_text().splitlines()[0] != 'FROM ' + python_image:
+            raise RuntimeError('runtime Dockerfile does not match the qualified Python image')
         env = dict(ENV, SUPERO_TEST_RUN_ID=token, SUPERO_TEST_PROJECT=project,
                    U0_BUILD_CONTEXT=str(run/'context'),
                    U0_POSTGRES_IMAGE=image_pin('postgres:12',run/'postgres-manifest.json'),
@@ -214,7 +214,7 @@ def main():
                         context_hashes={str(p.relative_to(run/'context')):digest(p) for p in (run/'context').rglob('*') if p.is_file()},
                         server=server, env={k:env[k] for k in ('SUPERO_TEST_RUN_ID','SUPERO_TEST_PROJECT','U0_BUILD_CONTEXT','U0_POSTGRES_IMAGE','U0_REDIS_IMAGE')})
         (run/'manifest.json').write_text(json.dumps(manifest,indent=2))
-        compose(env,'build', logfile=run/'build.log')
+        compose(env,'build','--no-cache', logfile=run/'build.log')
         print(json.dumps(dict(status='prepared',token=token,manifest=str(run/'manifest.json'))))
         return 0
     if not args.token:
@@ -254,7 +254,7 @@ def main():
         ('pip-check',['python','-m','pip','check']),
         ('g0-import-probe',['python','u0_probe.py']),
         ('g0-positive',['python','-m','pytest','-v','--tb=line','app/tests/test_u0_safety.py']),
-        ('baseline',['python','-m','pytest','-v','--tb=line'])):
+        ('baseline',['python','-m','pytest'])):
         resource_check(token, require_runner=True)
         result = command(DOCKER+['exec',containers[-1],*command_args],
                          logfile=run/(label+'.log'),check=False)

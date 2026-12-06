@@ -17,7 +17,7 @@ def create_exercise(db: Session, exercise: schemas.ExercisesCreate):
         modified_number=exercise.modified_number
     )
     db.add(db_exercise)
-    db.commit()
+    db.flush()
     db.refresh(db_exercise)
     return db_exercise
 
@@ -33,23 +33,20 @@ def get_exercise_by_email(db: Session, email: str) -> schemas.ExercisesOut:
     return exercise
 
 def delete_all_exercises_by_email(db: Session, email: str):
-    try:
-        exercise = db.query(models.Exercises).filter(models.Exercises.user_email == email).delete()
-        db.commit()
-    except:
-        db.rollback()
+    exercise = db.query(models.Exercises).filter(models.Exercises.user_email == email).delete()
+    db.flush()
 
 def edit_exercise(db:Session, exercise:schemas.ExercisesCreate):
     db_exercise = get_exercise_by_email(db, exercise.user_email)
     if not db_exercise:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
-    update_exercise = exercise.dict(exclude_unset=True)
+    update_exercise = exercise.model_dump(exclude_unset=True)
 
     for key,value in update_exercise.items():
         setattr(db_exercise, key, value)
 
     db.add(db_exercise)
-    db.commit()
+    db.flush()
     db.refresh(db_exercise)
     return db_exercise
 
@@ -58,7 +55,7 @@ def edit_exercise_all(db:Session, exercises: schemas.ExercisesAll):
     if not db_exercise:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
 
-    exercises = exercises.dict(exclude_unset=True)['exercisedatas']
+    exercises = exercises.model_dump(exclude_unset=True)['exercisedatas']
     exercises = json.loads(exercises)
 
     for x in exercises:
@@ -69,7 +66,7 @@ def edit_exercise_all(db:Session, exercises: schemas.ExercisesAll):
                     setattr(y, key, value)
 
     db.add_all(db_exercise)
-    db.commit()
+    db.flush()
     db.expire_all()
     return db_exercise
 

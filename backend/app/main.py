@@ -1,5 +1,7 @@
 from app.db import models
 from fastapi import FastAPI, Depends
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from starlette.requests import Request
 from app.db.session import engine
 import uvicorn
@@ -18,6 +20,7 @@ from app.api.api_v1.routers.interview import interview_router
 from app.api.api_v1.routers.notification import notification_router
 from app.core import config
 from app.db.session import SessionLocal
+from test_safety import assert_test_engine
 from app.core.auth import get_current_active_user
 from app.core.celery_app import celery_app
 from app import tasks
@@ -26,19 +29,90 @@ from fastapi.middleware.cors import CORSMiddleware
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title=config.PROJECT_NAME, docs_url="/api/cksdnr1/docs", openapi_url="/api"
+    title=config.PROJECT_NAME, docs_url="/api/cksdnr1/docs", openapi_url="/api",
+    separate_input_output_schemas=False
 )
+
+
+# Form encoding has no JSON null value. Retain the published v1 client schema
+# for FastAPI's generated OAuth forms and its legacy validation error envelope.
+generate_openapi = app.openapi
+
+
+def openapi():
+    schema = generate_openapi()
+    components = schema["components"]["schemas"]
+    for path in ("/api/signup", "/api/token"):
+        content = schema["paths"][path]["post"]["requestBody"]["content"]
+        form = content["application/x-www-form-urlencoded"]["schema"]["$ref"].split("/")[-1]
+        for prop in components[form]["properties"].values():
+            variants = prop.get("anyOf", [])
+            if len(variants) == 2 and {"type": "null"} in variants:
+                prop.update(next(variant for variant in variants if variant != {"type": "null"}))
+                del prop["anyOf"]
+    errors = components["ValidationError"]["properties"]
+    errors.pop("input", None)
+    errors.pop("ctx", None)
+    return schema
+
+
+app.openapi = openapi
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_error(request, exc):
+    errors = []
+    messages = {
+        "missing": ("field required", "value_error.missing"),
+        "int": ("value is not a valid integer", "type_error.integer"),
+        "float": ("value is not a valid float", "type_error.float"),
+        "bool": ("value could not be parsed to a boolean", "type_error.bool"),
+        "string": ("str type expected", "type_error.str"),
+        "list": ("value is not a valid list", "type_error.list"),
+        "model_attributes": ("value is not a valid dict", "type_error.dict"),
+    }
+    for error in exc.errors():
+        kind = error["type"]
+        category = kind.split("_")[0]
+        if kind != "missing" and "input" in error and error["input"] is None:
+            msg, code = "none is not an allowed value", "type_error.none.not_allowed"
+        elif kind == "value_error" and str(error.get("ctx", {}).get("error")) == messages["int"][0]:
+            msg, code = messages["int"]
+        elif kind == "string_pattern_mismatch":
+            pattern = error["ctx"]["pattern"]
+            errors.append(dict(loc=error["loc"], msg=f'string does not match regex "{pattern}"',
+                               type="value_error.str.regex", ctx={"pattern": pattern}))
+            continue
+        else:
+            msg, code = messages.get(kind, messages.get(category, (error["msg"], kind)))
+        errors.append(dict(loc=error["loc"], msg=msg, type=code))
+    return JSONResponse(status_code=422, content={"detail": errors})
+
+
+app.state.session_factory = SessionLocal
 
 
 @app.middleware("http")
 async def db_session_middleware(request: Request, call_next):
-    request.state.db = SessionLocal()
+    db = request.app.state.session_factory()
+    request.state.db = db
     try:
-        from test_safety import assert_test_engine
-        assert_test_engine(request.state.db.get_bind())
-        return await call_next(request)
+        assert_test_engine(db.get_bind())
+        response = await call_next(request)
+        if response.status_code < 400:
+            db.commit()
+            for deliver in db.info.pop("after_commit", []):
+                deliver()
+        else:
+            db.rollback()
+        return response
+    except BaseException:
+        db.rollback()
+        raise
     finally:
-        request.state.db.close()
+        db.info.pop("after_commit", None)
+        db.close()
+
 
 app.add_middleware(
     CORSMiddleware,

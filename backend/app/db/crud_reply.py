@@ -24,18 +24,18 @@ def create_reply(db: Session, reply: schemas.ReplyCreate, ip):
         ip=ip
     )
     db.add(db_reply)
-    db.commit()
+    db.flush()
     db.refresh(db_reply)
     db_post = db.query(models.Post).filter(models.Post.id == reply.post_id).first()
     setattr(db_post, "post_commented_at", datetime.datetime.utcnow() + datetime.timedelta(hours=9))
     setattr(db_post, "reply_length", db_post.reply_length+1)
     db.add(db_post)
-    db.commit()
+    db.flush()
     db.refresh(db_post)
     db_user = get_user_by_email(db, reply.writer_email)
     setattr(db_user, "reply_cnt", len(db.query(models.Reply).filter(models.Reply.writer_email == reply.writer_email).all()))
     db.add(db_user)
-    db.commit()
+    db.flush()
     db.refresh((db_user))
     return db_reply
 
@@ -53,23 +53,23 @@ def manage_like_by_reply_id(db: Session,likeContent:schemas.ManageLikeReply) -> 
         if likeContent.status == "remove":
             db_reply.dislikes.remove(likeContent.email)
         setattr(db_reply, "dislikes", db_reply.dislikes)
-    db.commit()
+    db.flush()
     db.refresh(db_reply)
     return db_reply
 
 def delete_reply(db: Session, reply_id: int):
     db_reply = db.query(models.Reply).filter(models.Reply.id == reply_id).first()
     db.delete(db_reply)
-    db.commit()
+    db.flush()
     db_post = db.query(models.Post).filter(models.Post.id == reply.post_id).first()
     setattr(db_post, "reply_length", db_post.reply_length-1)
     db.add(db_post)
-    db.commit()
+    db.flush()
     db.refresh(db_post)
     db_user = get_user_by_email(db, db_reply.writer_email)
     setattr(db_user, "reply_cnt", len(db.query(models.Reply).filter(models.Reply.writer_email == db_reply.writer_email).all()))
     db.add(db_user)
-    db.commit()
+    db.flush()
     db.refresh((db_user))
     return db_reply
 
