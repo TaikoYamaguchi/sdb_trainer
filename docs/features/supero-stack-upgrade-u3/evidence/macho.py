@@ -68,13 +68,11 @@ def stripped_objc_classes(image, arch):
     return names
 
 
-def load_graph(executable, arch, registered, native_asset, sdk_root):
-    app = executable.parent.resolve()
-    executable = executable.resolve()
-    pending = [(executable, ())]
+def walk_images(start, executable, arch, sdk_root, inherited_paths=()):
+    app = executable.parent
+    pending = [(start, inherited_paths)]
     reached = {}
-    owners = {}
-    root_rpaths = ()
+    start_rpaths = ()
     while pending:
         image, inherited = pending.pop()
         if image in reached:
@@ -82,8 +80,8 @@ def load_graph(executable, arch, registered, native_asset, sdk_root):
         commands = tool("otool", "-arch", arch, "-l", str(image))
         own_paths = re.findall(r"cmd LC_RPATH\s+cmdsize \d+\s+path (.+?) \(offset", commands)
         rpaths = tuple(dict.fromkeys([*(runtime_path(p, image, app) for p in own_paths), *inherited]))
-        if image == executable:
-            root_rpaths = rpaths
+        if image == start:
+            start_rpaths = rpaths
         refs = re.findall(r"cmd LC_(?:LOAD|LOAD_WEAK|REEXPORT|LOAD_UPWARD|LAZY_LOAD)_DYLIB\s+cmdsize \d+\s+name (.+?) \(offset", commands)
         if image == executable and "sectname __debug_dylib" in commands:
             # The Xcode debug stub may open this image explicitly (outside of LC_LOAD_DYLIB).
@@ -100,6 +98,15 @@ def load_graph(executable, arch, registered, native_asset, sdk_root):
             if dep:
                 pending.append((dep, rpaths))
         reached[image] = details
+    return reached, start_rpaths
+
+
+def load_graph(executable, arch, registered, native_asset, sdk_root):
+    executable = executable.resolve()
+    app = executable.parent
+    reached, root_rpaths = walk_images(executable, executable, arch, sdk_root)
+    owners = {}
+    for image in reached:
         for name in registered.intersection(objc_classes(image, arch)):
             owners[name] = str(image.relative_to(app))
 
@@ -118,5 +125,7 @@ def load_graph(executable, arch, registered, native_asset, sdk_root):
     asset = resolve(native_asset, executable, app, root_rpaths, sdk_root)
     if not asset or not asset.is_file():
         raise ValueError(f"{arch}: missing native asset {native_asset}")
+    asset_images, _ = walk_images(asset, executable, arch, sdk_root, root_rpaths)
     return {"loads": {str(k.relative_to(app)): v for k, v in reached.items()}, "classes": owners,
-            "asset": str(asset.relative_to(app))}
+            "asset": str(asset.relative_to(app)),
+            "asset_loads": {str(k.relative_to(app)): v for k, v in asset_images.items()}}

@@ -154,6 +154,8 @@ report = {"framework_minimum": framework_minimum, "lab_analyzer_migration": anal
           "bundle": expected, "floor": "15.0", "settings": build_settings, "binaries": mach,
           "registrant_classes": classes, "linkage": linkage, "pub_lock_sha256": digest(root / "flutter/pubspec.lock"),
           "pods_lock_sha256": digest(ios / "Podfile.lock"), "entitlements_sha256": entitlement,
+          "system_image_check": "Named image or linker stub exists in the selected platform SDK. "
+                                "Stub architecture declarations and individual API availability are untested.",
           "tracked_input_drift": drift}
 (receipt / f"{sdk}.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
 require(not drift, f"Build changed projected inputs: {drift}")
