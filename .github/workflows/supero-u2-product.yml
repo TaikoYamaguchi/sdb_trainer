@@ -64,7 +64,11 @@ jobs:
           android/gradlew -p android --version
           grep 'id "com.android.application" version' android/settings.gradle
           retry="$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh"
-          bash "$retry" android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt"
+          bash "$retry" android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt" || {
+            status=$?
+            tail -n 80 "$RUNNER_TEMP/u2-runtime.txt"
+            exit "$status"
+          }
           for module in com.kakao.sdk:v2-user com.google.firebase:firebase-bom com.google.android.gms:play-services-ads androidx.work:work-runtime androidx.room:room-runtime; do
             bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" android/gradlew -p android :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$module" --console=plain
           done

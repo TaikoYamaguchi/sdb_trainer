@@ -41,14 +41,33 @@ timeout --kill-after=5s 240s "$adb" -s emulator-5554 shell pm install "$remote_a
 "${guest[@]}" shell rm "$remote_apk"
 echo "API24 verifying installed package"
 "${guest[@]}" shell pm path "$pkg" | grep -F 'package:'
-for launch in first cold; do
-  echo "API24 starting $launch application process"
+current_pid=""
+start_process() {
+  local label="$1" previous="$current_pid"
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
   "${guest[@]}" shell am start -n "$pkg/.MainActivity"
+  for attempt in $(seq 1 50); do
+    current_pid=$("${guest[@]}" shell pidof "$pkg" | tr -d '\r' || true)
+    if [[ "$current_pid" =~ ^[0-9]+$ && "$current_pid" != "$previous" ]]; then
+      echo "U2_API24_PROCESS mode=$label previous=${previous:-none} pid=$current_pid"
+      return 0
+    fi
+    sleep 0.2
+  done
+  echo "No new main process for $label"
+  "${guest[@]}" logcat -d -s 'AndroidRuntime:E' | tail -40
+  return 1
+}
+app_log() {
+  "${guest[@]}" logcat -v threadtime -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' |
+    awk -v pid="$current_pid" '$3 == pid'
+}
+for launch in first cold; do
+  start_process "$launch"
   ready=0
   for attempt in $(seq 1 35); do
-    "${guest[@]}" logcat -d -s 'flutter:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-launch.log"
+    app_log > "$RUNNER_TEMP/product-launch.log"
     if grep -Eq 'FATAL EXCEPTION|Unhandled Exception' "$RUNNER_TEMP/product-launch.log"; then
       cat "$RUNNER_TEMP/product-launch.log"; exit 1
     fi
@@ -63,7 +82,8 @@ for launch in first cold; do
     "${guest[@]}" logcat -d -s 'ActivityManager:I' 'DEBUG:E' 'libc:E' 'linker:E' 'FlutterJNI:I' 'FirebaseApp:I' | tail -70
     exit 1
   fi
-  echo "U2_PRODUCT_LOGIN_READY $launch API24 PID=$("${guest[@]}" shell pidof "$pkg")"
+  grep -E 'U2_PROVIDER_REJECTIONS|U2_CALLBACK_RESOLVED' "$RUNNER_TEMP/product-launch.log"
+  echo "U2_PRODUCT_LOGIN_READY $launch API24 PID=$current_pid"
 done
 
 # On a fresh unauthenticated account exercise the real login button and native delegate.
@@ -72,12 +92,10 @@ done
 "${guest[@]}" shell pm set-app-link --user 0 "$pkg" always || true
 "${guest[@]}" shell pm resolve-activity --brief -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d https://supero-u2-auth.invalid/oauth/authorize || true
 printf '%s\n' kakao-cancel > "$RUNNER_TEMP/product-mode"
-"${guest[@]}" shell am force-stop "$pkg"
-"${guest[@]}" logcat -c
-"${guest[@]}" shell am start -n "$pkg/.MainActivity"
+start_process kakao-cancel
 host_denial=0
 for attempt in $(seq 1 45); do
-  "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-cancel.log"
+  app_log > "$RUNNER_TEMP/product-cancel.log"
   if grep -Eq 'FATAL EXCEPTION|U2_KAKAO_CANCEL_FAILED' "$RUNNER_TEMP/product-cancel.log"; then
     cat "$RUNNER_TEMP/product-cancel.log"
     "${guest[@]}" shell dumpsys activity activities | grep -E 'mResumedActivity|mFocusedActivity' || true
