@@ -1,0 +1,24 @@
+id: supero
+title: Supero 전체 스택 최신 안정 버전 업그레이드 명세와 검증 계획
+workflow: total-plan
+status: active
+workflowMode: linear
+currentPhase: null
+createdAt: 2026-12-06T04:11:01.218Z
+updatedAt: 2026-12-06T04:11:01.218Z
+paths:
+  taskRoot: .playspec/tasks/active/supero
+  projectDocRoot: docs/features/supero
+variables:
+  FEATURE_SLUG: supero-stack-upgrade
+  SOURCE_PROBLEM_FILE: .playspec/tasks/active/supero/sources/source_problem.md
+phaseHistory: []
+stateSync:
+  lastKnownGitHead: null
+  lastCompletedAt: null
+rollback:
+  lastSafePoint: null
+contextRefs:
+  - path: .playspec/tasks/active/supero/sources/source_problem.md
+    role: source-problem
+    source: mcp

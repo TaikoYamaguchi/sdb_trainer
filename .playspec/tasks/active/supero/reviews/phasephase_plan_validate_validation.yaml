@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "taskId": "supero",
+  "phaseId": "phase_plan_validate",
+  "result": "needs_revision",
+  "score": 93,
+  "blockers": [
+    "U2의 빌드 종료 조건이 후행 U4 컴파일 수정에 의존하는 순환 해소 필요"
+  ],
+  "summary": "동일 작성자 자체 검토. phase-plan-review-initial.md 참조.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 29,
+      "max": 30,
+      "evidence": [
+        "명세와 단계 매핑 및 후보 freeze"
+      ],
+      "deductions": "SDK exact freeze 미확정 1점"
+    },
+    {
+      "name": "contracts",
+      "earned": 19,
+      "max": 25,
+      "evidence": [
+        "단계별 entry/state/clear 명시"
+      ],
+      "deductions": "U2/U4 컴파일 소유권 순환 의존성으로 6점"
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "각 단계 rollback과 G0 allowlist"
+      ],
+      "deductions": "감점 없음"
+    },
+    {
+      "name": "testability",
+      "earned": 15,
+      "max": 15,
+      "evidence": [
+        "단계별 command/evidence와 G0–G7"
+      ],
+      "deductions": "감점 없음"
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "계획 전용, child task 없음"
+      ],
+      "deductions": "감점 없음"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md",
+      "sha256": "d84845a14b6b0937190cfeaaca585d72654e01e9754816c68fa77bdeac23c96a"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md",
+      "sha256": "9d57c054f0a98975950339becf707b327c54b252efe05958549230264396570c"
+    }
+  ]
+}

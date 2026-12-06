@@ -1,0 +1,138 @@
+id: supero
+title: Supero 전체 스택 최신 안정 버전 업그레이드 명세와 검증 계획
+workflow: total-plan
+status: completed
+workflowMode: linear
+currentPhase: null
+createdAt: 2026-12-06T04:11:01.218Z
+updatedAt: 2026-12-06T04:19:05.509Z
+paths:
+  taskRoot: .playspec/tasks/active/supero
+  projectDocRoot: docs/features/supero
+variables:
+  FEATURE_SLUG: supero-stack-upgrade
+  SOURCE_PROBLEM_FILE: .playspec/tasks/active/supero/sources/source_problem.md
+phaseHistory:
+  - phase: total_spec_draft
+    status: completed
+    completedAt: 2026-12-06T04:14:04.459Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_draft_git_status.txt
+      - evidence/phasetotal_spec_draft_git_diff_stat.txt
+      - evidence/phasetotal_spec_draft_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasetotal_spec_draft_before_complete.yaml
+      - snapshots/phasetotal_spec_draft_prompt.md
+  - phase: total_spec_validate
+    status: completed
+    completedAt: 2026-12-06T04:14:45.822Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_validate_git_status.txt
+      - evidence/phasetotal_spec_validate_git_diff_stat.txt
+      - evidence/phasetotal_spec_validate_changed_files.txt
+      - reviews/phasetotal_spec_validate_artifacts/0-supero-stack-upgrade_total_spec.md
+      - reviews/phasetotal_spec_validate_validation.yaml
+    snapshotFiles:
+      - snapshots/phasetotal_spec_validate_before_complete.yaml
+      - snapshots/phasetotal_spec_validate_prompt.md
+    result: needs_revision
+    visitCount: 1
+  - phase: total_spec_patch
+    status: completed
+    completedAt: 2026-12-06T04:15:04.201Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_patch_git_status.txt
+      - evidence/phasetotal_spec_patch_git_diff_stat.txt
+      - evidence/phasetotal_spec_patch_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasetotal_spec_patch_before_complete.yaml
+      - snapshots/phasetotal_spec_patch_prompt.md
+  - phase: total_spec_validate
+    status: completed
+    completedAt: 2026-12-06T04:15:28.726Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_validate_visit2_git_status.txt
+      - evidence/phasetotal_spec_validate_visit2_git_diff_stat.txt
+      - evidence/phasetotal_spec_validate_visit2_changed_files.txt
+      - reviews/phasetotal_spec_validate_visit2_artifacts/0-supero-stack-upgrade_total_spec.md
+      - reviews/phasetotal_spec_validate_visit2_validation.yaml
+    snapshotFiles:
+      - snapshots/phasetotal_spec_validate_visit2_before_complete.yaml
+      - snapshots/phasetotal_spec_validate_visit2_prompt.md
+    result: approved
+    visitCount: 2
+  - phase: phase_plan_create
+    status: completed
+    completedAt: 2026-12-06T04:17:24.978Z
+    evidenceFiles:
+      - evidence/phasephase_plan_create_git_status.txt
+      - evidence/phasephase_plan_create_git_diff_stat.txt
+      - evidence/phasephase_plan_create_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasephase_plan_create_before_complete.yaml
+      - snapshots/phasephase_plan_create_prompt.md
+  - phase: phase_plan_validate
+    status: completed
+    completedAt: 2026-12-06T04:17:50.790Z
+    evidenceFiles:
+      - evidence/phasephase_plan_validate_git_status.txt
+      - evidence/phasephase_plan_validate_git_diff_stat.txt
+      - evidence/phasephase_plan_validate_changed_files.txt
+      - reviews/phasephase_plan_validate_artifacts/0-supero-stack-upgrade_phase_plan.md
+      - reviews/phasephase_plan_validate_artifacts/1-supero-stack-upgrade_total_spec.md
+      - reviews/phasephase_plan_validate_validation.yaml
+    snapshotFiles:
+      - snapshots/phasephase_plan_validate_before_complete.yaml
+      - snapshots/phasephase_plan_validate_prompt.md
+    result: needs_revision
+    visitCount: 1
+  - phase: phase_plan_patch
+    status: completed
+    completedAt: 2026-12-06T04:18:03.067Z
+    evidenceFiles:
+      - evidence/phasephase_plan_patch_git_status.txt
+      - evidence/phasephase_plan_patch_git_diff_stat.txt
+      - evidence/phasephase_plan_patch_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasephase_plan_patch_before_complete.yaml
+      - snapshots/phasephase_plan_patch_prompt.md
+  - phase: phase_plan_validate
+    status: completed
+    completedAt: 2026-12-06T04:18:30.096Z
+    evidenceFiles:
+      - evidence/phasephase_plan_validate_visit2_git_status.txt
+      - evidence/phasephase_plan_validate_visit2_git_diff_stat.txt
+      - evidence/phasephase_plan_validate_visit2_changed_files.txt
+      - reviews/phasephase_plan_validate_visit2_artifacts/0-supero-stack-upgrade_phase_plan.md
+      - reviews/phasephase_plan_validate_visit2_artifacts/1-supero-stack-upgrade_total_spec.md
+      - reviews/phasephase_plan_validate_visit2_validation.yaml
+    snapshotFiles:
+      - snapshots/phasephase_plan_validate_visit2_before_complete.yaml
+      - snapshots/phasephase_plan_validate_visit2_prompt.md
+    result: approved
+    visitCount: 2
+  - phase: final_review
+    status: completed
+    completedAt: 2026-12-06T04:19:05.509Z
+    evidenceFiles:
+      - evidence/phasefinal_review_git_status.txt
+      - evidence/phasefinal_review_git_diff_stat.txt
+      - evidence/phasefinal_review_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasefinal_review_before_complete.yaml
+      - snapshots/phasefinal_review_prompt.md
+stateSync:
+  lastKnownGitHead: 25163b2aff3f72b7e3a2b1192f907b6a9ad5271c
+  lastCompletedAt: 2026-12-06T04:19:05.509Z
+rollback:
+  lastSafePoint:
+    id: phasefinal_review_2026-12-06T04-19-05-509Z
+    createdAt: 2026-12-06T04:19:05.509Z
+    phase: final_review
+    gitHead: 25163b2aff3f72b7e3a2b1192f907b6a9ad5271c
+    taskSnapshotFile: snapshots/phasefinal_review_before_complete.yaml
+    promptSnapshotFile: snapshots/phasefinal_review_prompt.md
+contextRefs:
+  - path: .playspec/tasks/active/supero/sources/source_problem.md
+    role: source-problem
+    source: mcp

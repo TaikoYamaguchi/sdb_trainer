@@ -1,0 +1,64 @@
+id: supero
+title: Supero 전체 스택 최신 안정 버전 업그레이드 명세와 검증 계획
+workflow: total-plan
+status: active
+workflowMode: linear
+currentPhase: total_spec_validate
+createdAt: 2026-12-06T04:11:01.218Z
+updatedAt: 2026-12-06T04:15:04.201Z
+paths:
+  taskRoot: .playspec/tasks/active/supero
+  projectDocRoot: docs/features/supero
+variables:
+  FEATURE_SLUG: supero-stack-upgrade
+  SOURCE_PROBLEM_FILE: .playspec/tasks/active/supero/sources/source_problem.md
+phaseHistory:
+  - phase: total_spec_draft
+    status: completed
+    completedAt: 2026-12-06T04:14:04.459Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_draft_git_status.txt
+      - evidence/phasetotal_spec_draft_git_diff_stat.txt
+      - evidence/phasetotal_spec_draft_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasetotal_spec_draft_before_complete.yaml
+      - snapshots/phasetotal_spec_draft_prompt.md
+  - phase: total_spec_validate
+    status: completed
+    completedAt: 2026-12-06T04:14:45.822Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_validate_git_status.txt
+      - evidence/phasetotal_spec_validate_git_diff_stat.txt
+      - evidence/phasetotal_spec_validate_changed_files.txt
+      - reviews/phasetotal_spec_validate_artifacts/0-supero-stack-upgrade_total_spec.md
+      - reviews/phasetotal_spec_validate_validation.yaml
+    snapshotFiles:
+      - snapshots/phasetotal_spec_validate_before_complete.yaml
+      - snapshots/phasetotal_spec_validate_prompt.md
+    result: needs_revision
+    visitCount: 1
+  - phase: total_spec_patch
+    status: completed
+    completedAt: 2026-12-06T04:15:04.201Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_patch_git_status.txt
+      - evidence/phasetotal_spec_patch_git_diff_stat.txt
+      - evidence/phasetotal_spec_patch_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasetotal_spec_patch_before_complete.yaml
+      - snapshots/phasetotal_spec_patch_prompt.md
+stateSync:
+  lastKnownGitHead: 25163b2aff3f72b7e3a2b1192f907b6a9ad5271c
+  lastCompletedAt: 2026-12-06T04:15:04.201Z
+rollback:
+  lastSafePoint:
+    id: phasetotal_spec_patch_2026-12-06T04-15-04-201Z
+    createdAt: 2026-12-06T04:15:04.201Z
+    phase: total_spec_patch
+    gitHead: 25163b2aff3f72b7e3a2b1192f907b6a9ad5271c
+    taskSnapshotFile: snapshots/phasetotal_spec_patch_before_complete.yaml
+    promptSnapshotFile: snapshots/phasetotal_spec_patch_prompt.md
+contextRefs:
+  - path: .playspec/tasks/active/supero/sources/source_problem.md
+    role: source-problem
+    source: mcp
