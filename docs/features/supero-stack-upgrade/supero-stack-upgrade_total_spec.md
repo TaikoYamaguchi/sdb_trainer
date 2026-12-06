@@ -50,7 +50,7 @@
 | Redis server | 8.12.0 GA 후보 | [공식 릴리스](https://github.com/redis/redis/releases), [업그레이드](https://redis.io/docs/latest/operate/oss_and_stack/install/upgrade/); redis-py 8.2.0과 별개, 실제 기존 버전 미확인 |
 | Elasticsearch / Logstash / Kibana | 동일 9.5.7 후보 | [릴리스](https://www.elastic.co/docs/release-notes), [준비 절차](https://www.elastic.co/docs/deploy-manage/upgrade/prepare-to-upgrade); 필수 경로 8.14.3 → 최신 8.19.x → 9.5.7; 8.19 exact patch/digest와 Upgrade Assistant 결과는 U0/U8에서 확인 |
 | pgAdmin / Compose | 최신 안정 패치 확정 필요 | [pgAdmin 릴리스](https://www.pgadmin.org/docs/pgadmin4/latest/release_notes.html), [Compose 릴리스](https://docs.docker.com/compose/releases/release-notes/); 런타임·이미지 manifest/digest 미확인으로 미확정 |
-| supero_data_hub / scripts/package-lock.json | pandas 직접 사용(manifest/lock 없음), json 표준 라이브러리; scripts lock packages={} | U0가 보조 경로 사용 여부/소유자·관리 환경·합성 입력 검증을 책임진다. 사용 시 pandas와 notebook 실행 도구의 exact pins/회귀 조건을 freeze에 포함한다. 비사용 판정은 근거와 사용자 제외 승인 전까지 범위에서 빠지지 않는다. 분석 데이터·notebook 실행 또는 npm install은 이 PR에서 금지 |
+| supero_data_hub / scripts/package-lock.json | pandas 직접 사용(manifest/lock 없음), json 표준 라이브러리; scripts lock packages={} | U0가 보조 경로를 정적으로 조사해 별도 미해결 항목으로 기록한다. 사용 여부/소유자·현재 환경이 미확인이면 보조 경로만 BLOCKED로 유지하고 앱·서버 G0 baseline과 U1–U8 작업을 막지 않는다. 보조 실행·완료 판정 전에는 해당 사실과 pandas/notebook pins·합성 회귀 검증이 필요하며, U9 전체 완료 전 해소 또는 근거 있는 명시적 제외 승인이 필요하다. 분석 데이터·notebook 실행 또는 npm install은 이 PR에서 금지 |
 
 후보가 설치 불가하면 최신 호환 안정 조합과 막힌 최신 목표를 함께 기록한다. 오래된 버전을 조용히 선택하고 전체 최신화 완료로 보고하지 않는다. 보안 advisory·라이선스·패키지 중단 여부는 후속 검증 대상으로 남긴다.
 
@@ -82,7 +82,9 @@
 
 supero_data_hub/parse_history.py:1,3 및 dataparse.ipynb code imports는 pandas와 pandas.json_normalize를 직접 사용한다. json은 표준 라이브러리다. 현재 관리 manifest/lock 및 실제 설치 pandas 버전은 없으므로 설치 버전을 추정하지 않는다. scripts/package-lock.json은 packages={}이고 package.json은 없어서 npm 패키지 후보를 만들지 않는다.
 
-U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사하고 보조 도구의 사용 여부/소유자/실행 방식·Python 환경을 기록한다. 사용 중이면 pandas 및 notebook 실행 도구의 exact 버전과 전이 의존성·라이선스를 auxiliary freeze에 추가하고 합성 CSV로 입력→JSON 변환→출력 schema/row count/실패 행 처리 회귀를 검증한다. 실제 사용자 CSV/notebook은 실행하지 않는다. 실행 환경/도구가 불명확하면 U0는 BLOCKED다. 사용하지 않는 경로를 제외하려면 비사용 근거와 명시적 사용자 제외 승인을 기록해야 하며 그 전까지 전체 범위에서 누락시키지 않는다. 보조 상태와 검증 결과는 앱/서버 79개와 구별해 보고한다.
+U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사하고 보조 도구의 사용 여부/소유자/실행 방식·Python 환경을 확인된 사실 또는 UNKNOWN으로 기록한다. 현재 환경을 추정하거나 새 시험 환경을 기존 사용 환경이라고 부르지 않는다. 보조 경로가 앱·서버 시작/검증 경로와 연결되지 않았음을 정적으로 확인한 경우, 보조 사실 미확인은 해당 경로만 BLOCKED로 유지하고 앱·서버의 G0 baseline 및 U1–U8의 독립된 검증·Draft PR 작성을 막지 않는다. 실제 결합이 발견되면 그 결합에 의존하는 작업만 중단하고 독립 검토한다.
+
+보조 도구는 전체 범위에 계속 포함한다. U0는 보조 미해결 항목·근거·해소 조건을 기록해 U9에 명시적으로 인계한다. 사용 중이면 실행 계약/소유자와 실제 Python/pandas/notebook 도구를 확인한 뒤 auxiliary freeze와 합성 CSV 입력→JSON 변환→출력 schema/row count/실패 행 처리 회귀를 수행한다. 그 전에는 보조 경로를 실행하거나 검증 완료로 표시하지 않는다. 실제 사용자 CSV/notebook 실행 금지는 유지한다. U9의 전체 최신화 완료·운영 준비 판정은 보조 사실 및 검증을 해소하거나 비사용 근거와 명시적 사용자 제외 승인을 기록하기 전까지 BLOCKED다. 중간 앱·서버 단계의 통과는 보조 도구 또는 전체 최신화 완료를 의미하지 않는다. 보조 상태와 검증 결과는 앱/서버 79개와 구별해 보고한다.
 
 ## G0 격리 선행 계약
 
@@ -139,7 +141,7 @@ U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사�
 ## Risks and Open Questions
 
 - 실제 배포 여부, 서버 버전/digests/CPU, DB 규모·extensions, Redis persistence/queue 상태, 검색 인덱스와 downtime/RPO/RTO는 확인하지 않았다. 운영 연결·배포 전에 소유자와 확인해야 한다.
-- Flutter exact stable patch/hash, pgAdmin/Compose exact stable 및 모든 이미지 digest 미확정. 스펙의 후보 버전은 구현 착수 시 공식 메타데이터로 재조회해 freeze한다. freeze 표에 빈칸이 있으면 구현 완료를 승인하지 않는다.
+- Flutter exact stable patch/hash, pgAdmin/Compose exact stable 및 모든 이미지 digest 미확정. 스펙의 후보 버전은 구현 착수 시 공식 메타데이터로 재조회해 freeze한다. 해당 단계의 필수 freeze 표에 빈칸이 있으면 그 단계 완료를 승인하지 않는다. 보조 경로 UNKNOWN은 위 별도 인계 계약에 따라 U9 전체 완료를 차단하며, 무관한 앱·서버 단계의 시작 조건으로 확대하지 않는다.
 - Python 3.15/native plugin 및 SDK 지원, iOS 최소 버전·지원 기기 정책, 폐기 패키지 대체, Syncfusion/Redis/Elastic 라이선스 적합성은 검증 대기다.
 - 추적된 .venv는 재현 환경으로 사용하지 않는다. 제거는 별도 명시된 구현 범위에서 다루며 이 PR에서는 보존한다. 데이터 hub CSV/notebook의 개인 데이터는 실행·업로드·fixture 재사용하지 않는다.
 - 이 조사에서는 SDK 설치, package install/upgrade, 앱 빌드, pytest, 컨테이너 실행, DB 접근을 하지 않았다. 문서 검증 통과는 위 G0–G7 통과나 업데이트 완료를 의미하지 않는다.
