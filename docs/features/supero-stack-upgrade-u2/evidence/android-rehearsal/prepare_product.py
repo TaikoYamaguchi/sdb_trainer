@@ -62,6 +62,27 @@ s = "import 'dart:ui' show PluginUtilities;\n"+s
 anchor = 'navigatorObservers: <NavigatorObserver>[MyApp.observer],'
 if s.count(anchor)!=1: raise SystemExit('Unexpected analytics observer')
 s = s.replace(anchor, 'navigatorObservers: const <NavigatorObserver>[],')
+# In the update variant use a separate observer and the same disposable signer as the prior.
+if os.environ.get('U2_PRODUCT_UPDATE') == '1':
+    lab = root/'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal'
+    (app/'lib/u2_product_probe.dart').write_bytes((lab/'product_probe.dart').read_bytes())
+    s = "import 'u2_product_probe.dart';\nimport 'package:shared_preferences/shared_preferences.dart';\n" + s
+    start = '  runApp('
+    if s.count(start) != 1: raise SystemExit('Unexpected application root')
+    s = s.replace(start, "  await (await SharedPreferences.getInstance()).setBool('FCM_ENABLED',false);\n  observeUpdate();\n"+start)
+    build = app/'android/app/build.gradle'
+    gradle = build.read_text()
+    if gradle.count('    buildTypes {') != 1: raise SystemExit('Unexpected application build types')
+    gradle = gradle.replace('    buildTypes {', """    signingConfigs {
+        rehearsal {
+            storeFile file(System.getenv('U2_TEST_KEYSTORE'))
+            storePassword 'u2-local-rehearsal'
+            keyAlias 'u2-rehearsal'
+            keyPassword 'u2-local-rehearsal'
+        }
+    }
+    buildTypes {""").replace('signingConfig signingConfigs.debug', 'signingConfig signingConfigs.rehearsal')
+    build.write_text(gradle)
 main.write_text(s)
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = app/'android/app/src/main/AndroidManifest.xml'

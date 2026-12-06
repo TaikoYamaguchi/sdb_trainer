@@ -426,18 +426,19 @@ class UserPhoneCheck {
 }
 
 class UserImageEdit {
-  final dynamic file;
-  UserImageEdit({required this.file});
+  final String file;
+  final String token;
+  final int epoch;
+  UserImageEdit({required this.file, required this.token, required this.epoch});
   Future<Map<String, dynamic>> _patchUserImageFromServer() async {
-    const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
     var formData =
         FormData.fromMap({'file': await MultipartFile.fromFile(file)});
+    if (!AccountSessions.platform.current(epoch)) throw StateError('Session changed during image selection');
     var dio = Dio();
     try {
       dio.options.contentType = 'multipart/form-data';
       dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = "Bearer " + token!;
+      dio.options.headers["Authorization"] = "Bearer " + token;
 
       var response = await dio.post(
         LocalHost.getLocalHost() + '/api/temp/images',

@@ -1,0 +1,103 @@
+name: Supero U2 full application update
+on:
+  push:
+    branches: [agent/issue-7-supero-u2]
+    paths:
+      - '.github/workflows/supero-u2-update.yml'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/*product*'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/receiver.py'
+      - 'flutter/lib/**'
+      - 'flutter/pubspec*'
+      - 'flutter/android/**'
+      - 'third_party/flutter_secure_storage/**'
+permissions: {}
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '9.2.2'
+            format: CBC
+            prior: 2fb329303f3863d2c5846e54b2985c52d2fe6ba1
+            sdk: '3.22.3'
+            revision: b0850beeb25f6d5b10426284f506557f66181b36
+          - version: '10.0.0'
+            format: GCM
+            prior: b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f
+            sdk: '3.50.2'
+            revision: 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      U2_PRODUCT_UPDATE: '1'
+      U2_DEVICE_TEST: update
+      API: '30'
+      PRIOR_FORMAT: ${{ matrix.format }}
+    steps:
+      - name: Select prior and updated application inputs and generate an ephemeral signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/product-checkout"
+          cd "$RUNNER_TEMP/product-checkout"
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA" "${{ matrix.prior }}"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git restore --source="$GITHUB_SHA" --worktree -- "$lab"
+          python3 "$lab/prepare_product.py" "$GITHUB_SHA"
+          python3 flutter/tool/verify_storage_source.py
+          git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
+          test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          keytool -genkeypair -keystore "$RUNNER_TEMP/pair.jks" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable Product Update'
+      - name: Build the coherent prior app with the locally issued synthetic credential
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/sdk"
+          if [[ "${{ matrix.sdk }}" != 3.50.2 ]]; then
+            sdk="$RUNNER_TEMP/old-sdk"
+            git clone --depth 1 --branch "${{ matrix.sdk }}" https://github.com/flutter/flutter.git "$sdk"
+          fi
+          test "$(git -C "$sdk" rev-parse HEAD)" = "${{ matrix.revision }}"
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/pair.jks"
+          cd "$RUNNER_TEMP/product-checkout"
+          lab="$PWD/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
+          flutter create --no-pub --platforms=android --org com.tk_lck --project-name supero "$RUNNER_TEMP/prior"
+          python3 "$lab/prepare_prior.py" "$PWD" "$RUNNER_TEMP/prior" --storage "${{ matrix.version }}"
+          cd "$RUNNER_TEMP/prior"
+          python3 "$lab/prepare_product_receipt.py" "$PWD"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
+      - name: Build the full updated product with the same signer and check package identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/pair.jks"
+          cd "$RUNNER_TEMP/product-checkout/flutter"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform=android-x64 --build-number=122 --no-pub
+          cd ..
+          apk="$PWD/flutter/build/app/outputs/flutter-apk/app-release.apk"
+          prior="$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          for file in "$prior" "$apk"; do
+            "$tools/apksigner" verify --print-certs "$file" | grep -F 'certificate SHA-256 digest:' > "$file.cert"
+            "$tools/aapt" dump badging "$file" | sed -n '1p' > "$file.identity"
+            cat "$file.identity" "$file.cert"
+          done
+          diff -u "$apk.cert" "$prior.cert"
+          grep -F "package: name='com.tk_lck.supero' versionCode='121'" "$prior.identity"
+          grep -F "package: name='com.tk_lck.supero' versionCode='122'" "$apk.identity"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$apk" > "$RUNNER_TEMP/product-manifest.xml"
+          "$tools/aapt2" dump resources "$apk" > "$RUNNER_TEMP/product-resources.txt"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          python3 "$lab/verify_product.py" "$apk" "$RUNNER_TEMP/product-manifest.xml" "$RUNNER_TEMP/product-resources.txt"
+          sha256sum "$prior" "$apk" | tee "$RUNNER_TEMP/u2-verified-product"
+      - name: Install over both prior account states and exercise the real protected routes
+        run: |
+          cd "$RUNNER_TEMP/product-checkout"
+          bash docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh

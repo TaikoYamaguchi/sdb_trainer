@@ -42,16 +42,17 @@ Future<bool> userLogOut(BuildContext context) async {
   }
 }
 
-Future _getUserImage(ImageSource imageSource, context) async {
-  final ImagePicker picker = ImagePicker();
-  var userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  final XFile? selectImage =
-      await picker.pickImage(source: imageSource, imageQuality: 30);
-  if (selectImage != null) {
-    dynamic sendData = selectImage.path;
-    UserImageEdit(file: sendData).patchUserImage().then((data) {
-      userProvider.setUserdata(data);
-    });
+Future<void> _getUserImage(ImageSource source, BuildContext context) async {
+  final sessions = AccountSessions.platform;
+  final epoch = sessions.epoch;
+  final user = context.read<UserdataProvider>();
+  final account = await sessions.active();
+  if (!context.mounted || !sessions.current(epoch)) return;
+  final file = await ImagePicker().pickImage(source: source);
+  if (file == null || !context.mounted || !sessions.current(epoch)) return;
+  final result = await UserImageEdit(file: file.path, token: account.token!, epoch: epoch).patchUserImage();
+  if (context.mounted && sessions.current(epoch) && result?.email == account.email) {
+    user.setUserdata(result);
   }
 }
 

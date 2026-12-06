@@ -5,7 +5,7 @@ import json
 import sys
 from urllib.parse import parse_qs, unquote
 
-mode = Path(sys.argv[1])
+mode = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 account = "prior7@example.invalid"
 stored = None
 
@@ -49,4 +49,5 @@ class Receiver(BaseHTTPRequestHandler):
         else:
             self.reply(404,{})
 
-HTTPServer(("127.0.0.1",19127),Receiver).serve_forever()
+if __name__ == "__main__":
+    HTTPServer(("127.0.0.1",19127),Receiver).serve_forever()
