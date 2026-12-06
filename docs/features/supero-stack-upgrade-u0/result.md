@@ -125,3 +125,7 @@ Focused-tests review is approved independently at6cdf9e43 with exactresult hash 
 The current safe_refactor/final branch review approved scope atc6994f4a; see final-branch-review.md for exact source/evidence hashes, findings and limits. No local code cleanup was needed. pr.md states U0 behavior, separate baselineFAIL, bounded HTTPX retention, conditional rights and downstream native/provider/auxiliary/U9 gates. A fresh actual PR/head review is required before completing pr_prepare. PR URL is appended after actual creation.
 
 No additional reusable agent guidance is needed: the existing independent-review and managed/direct ownership rules already apply. The project-specific compatibility decision and license/native gates belong in task/phase artifacts and the reviewed v4 operator packet, not global agent instructions. Canonical master is checked out in the separate original sdb_trainer worktree; return to that checkout after PR work while preserving the issue worktree branch (do not force-switch a branch already in use). No merge is authorized.
+
+## Created review artifact
+
+Draft PR: https://github.com/TaikoYamaguchi/sdb_trainer/pull/16, base master, head agent/issue-5-supero-u0. Created through the existing GitHub CLI writer authentication after the connector returned repository integration403. The actual PR/head independent review is required before pr_prepare completion and official registry linkage. This is U0's review artifact, not a merge or whole-stack latest completion.
