@@ -1,0 +1,2 @@
+ERROR: failed to copy: httpReadSeeker: failed open: unexpected status from GET request to https://registry-1.docker.io/v2/dpage/pgadmin4/manifests/sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8: 429 Too Many Requests
+toomanyrequests: You have reached your unauthenticated pull rate limit. Sign in for a higher limit: https://www.docker.com/increase-rate-limit

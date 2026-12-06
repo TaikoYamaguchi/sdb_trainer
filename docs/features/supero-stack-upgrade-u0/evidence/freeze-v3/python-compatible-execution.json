@@ -1,0 +1,32 @@
+{
+  "image": "sha256:d40394e423ba2d183c23c40d7d2e7b89a20f747ad7fb4b62abcd2c4ba240261e",
+  "build_exit": 0,
+  "runtime_exit": 0,
+  "build_command": "docker --context colima build --platform=linux/arm64 --progress=plain --no-cache --iidfile .u0-runtime/compatible-explicit/image-id.txt - < python-compatible.Dockerfile",
+  "runtime_command": [
+    "docker",
+    "--context",
+    "colima",
+    "run",
+    "--rm",
+    "--pull",
+    "never",
+    "--network",
+    "none",
+    "--read-only",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "-e",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "--entrypoint",
+    "python",
+    "sha256:d40394e423ba2d183c23c40d7d2e7b89a20f747ad7fb4b62abcd2c4ba240261e",
+    "-c",
+    "<script stored in record>"
+  ],
+  "runtime_script": "import json,sys,importlib.metadata as m,subprocess\nimport httpx, firebase_admin, fastapi, pydantic, sqlalchemy, redis, celery, PIL, psycopg2, bcrypt\np=subprocess.run([sys.executable,'-m','pip','check'],capture_output=True,text=True)\nprint(json.dumps({'python':sys.version,'packages':sorted([{'name':d.metadata['Name'],'version':d.version} for d in m.distributions()],key=lambda d:d['name'].lower()),'pip_check_exit':p.returncode,'pip_check_stdout':p.stdout,'pip_check_stderr':p.stderr,'imported':['httpx','firebase_admin','fastapi','pydantic','sqlalchemy','redis','celery','PIL','psycopg2','bcrypt'],'firebase_initialized_apps':len(firebase_admin._apps)}))\nraise SystemExit(p.returncode)\n",
+  "limits": "Fresh package-only container: no application source/host mounts/ports/network/provider initialization. Module imports/pipcheck only, no HTTP/API/provider/native/device qualification.",
+  "recipe_sha256": "1adfd54146f738f1d4ae831d0b39808805d80e09a215586e1850ee650722aa07"
+}

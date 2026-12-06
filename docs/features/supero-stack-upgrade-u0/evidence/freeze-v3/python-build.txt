@@ -1,0 +1,241 @@
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 736B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+#4 resolve docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d 0.0s done
+#4 sha256:ba07b0b6feff966e1e30c00cf62d8418b4cd219f73777c0d21d2678f26f11a01 0B / 248B 0.2s
+#4 sha256:ba07b0b6feff966e1e30c00cf62d8418b4cd219f73777c0d21d2678f26f11a01 248B / 248B 0.2s done
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 0B / 31.83MB 0.2s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 0B / 6.19MB 0.3s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 2.10MB / 31.83MB 0.8s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 5.24MB / 31.83MB 1.1s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 1.05MB / 6.19MB 1.1s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 8.39MB / 31.83MB 1.5s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 2.10MB / 6.19MB 1.4s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 10.49MB / 31.83MB 1.8s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 3.15MB / 6.19MB 1.7s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 4.19MB / 6.19MB 1.8s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 12.58MB / 31.83MB 2.1s
+#4 sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 6.19MB / 6.19MB 2.2s done
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 14.68MB / 31.83MB 2.4s
+#4 extracting sha256:9e9dd9323d5b789f1054f493f34ade160546867e7a3c5c95e70ee18d9d498070 0.1s done
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 16.78MB / 31.83MB 2.6s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 18.87MB / 31.83MB 2.7s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 22.02MB / 31.83MB 3.0s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 25.17MB / 31.83MB 3.3s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 27.26MB / 31.83MB 3.5s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 30.41MB / 31.83MB 3.8s
+#4 sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 31.83MB / 31.83MB 3.9s done
+#4 extracting sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791
+#4 extracting sha256:5b04c94f8c701f3f883065d2e555fdafefd670b749034e969bacc28ae1a2c791 0.3s done
+#4 DONE 4.2s
+
+#4 [1/4] FROM docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+#4 extracting sha256:ba07b0b6feff966e1e30c00cf62d8418b4cd219f73777c0d21d2678f26f11a01 done
+#4 DONE 4.2s
+
+#5 [2/4] RUN python -VV && python -m pip --version
+#5 0.074 Python 3.15.2 (main, Dec  4 2026, 22:34:51) [GCC 14.2.0]
+#5 0.563 pip 26.2.2 from /usr/local/lib/python3.15/site-packages/pip (python 3.15)
+#5 DONE 0.7s
+
+#6 [3/4] RUN python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 httpx==0.29.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0
+#6 0.698 Collecting alembic==1.20.1
+#6 0.745   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#6 0.786 Collecting Authlib==1.9.11
+#6 0.796   Downloading authlib-1.9.11-py2.py3-none-any.whl.metadata (10 kB)
+#6 0.833 Collecting fastapi==0.165.2
+#6 0.840   Downloading fastapi-0.165.2-py3-none-any.whl.metadata (27 kB)
+#6 0.915 Collecting pydantic==2.14.4
+#6 0.923   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#6 0.964 Collecting celery==5.7.0
+#6 0.972   Downloading celery-5.7.0-py3-none-any.whl.metadata (23 kB)
+#6 1.003 Collecting redis==8.2.0
+#6 1.010   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#6 1.029 Collecting httpx==0.29.0
+#6 1.038   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+#6 1.065 Collecting ipython==9.19.1
+#6 1.073   Downloading ipython-9.19.1-py3-none-any.whl.metadata (4.6 kB)
+#6 1.089 Collecting itsdangerous==2.2.0
+#6 1.098   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#6 1.112 Collecting Jinja2==3.1.6
+#6 1.119   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#6 1.142 Collecting pytest==9.2.0
+#6 1.151   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#6 1.172 Collecting requests==2.34.2
+#6 1.181   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#6 1.388 Collecting SQLAlchemy==2.1.10
+#6 1.582   Downloading sqlalchemy-2.1.10-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+#6 1.610 Collecting uvicorn==0.55.0
+#6 1.617   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#6 1.634 Collecting passlib==1.9.6
+#6 1.643   Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+#6 1.675 Collecting bcrypt==5.1.0
+#6 1.875   Downloading bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl.metadata (6.2 kB)
+#6 1.920 Collecting sqlalchemy-utils==0.43.0
+#6 1.929   Downloading sqlalchemy_utils-0.43.0-py3-none-any.whl.metadata (3.9 kB)
+#6 1.948 Collecting python-multipart==0.0.34
+#6 1.956   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#6 1.980 Collecting PyJWT==2.15.1
+#6 1.989   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#6 2.025 Collecting pytz==2026.6
+#6 2.035   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#6 2.051 Collecting aiofiles==25.1.0
+#6 2.060   Downloading aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)
+#6 2.170 Collecting Pillow==13.0.0
+#6 2.178   Downloading pillow-13.0.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)
+#6 2.212 Collecting psycopg2==2.9.13
+#6 2.221   Downloading psycopg2-2.9.13.tar.gz (378 kB)
+#6 2.294   Installing build dependencies: started
+#6 2.791   Installing build dependencies: finished with status 'done'
+#6 2.791   Getting requirements to build wheel: started
+#6 3.019   Getting requirements to build wheel: finished with status 'done'
+#6 3.020   Preparing metadata (pyproject.toml): started
+#6 3.137   Preparing metadata (pyproject.toml): finished with status 'done'
+#6 3.166 Collecting twilio==9.14.0
+#6 3.175   Downloading twilio-9.14.0-py2.py3-none-any.whl.metadata (13 kB)
+#6 3.193 Collecting sqlakeyset==2.0.1796008381
+#6 3.754   Downloading sqlakeyset-2.0.1796008381-py3-none-any.whl.metadata (9.1 kB)
+#6 3.785 Collecting firebase_admin==7.8.0
+#6 3.795   Downloading firebase_admin-7.8.0-py3-none-any.whl.metadata (1.7 kB)
+#6 3.824 Collecting Mako (from alembic==1.20.1)
+#6 3.833   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#6 3.856 Collecting typing-extensions>=4.12 (from alembic==1.20.1)
+#6 3.865   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#6 3.986 Collecting cryptography>=45.0.1 (from Authlib==1.9.11)
+#6 3.994   Downloading cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl.metadata (4.5 kB)
+#6 4.011 Collecting joserfc>=1.6.8 (from Authlib==1.9.11)
+#6 4.020   Downloading joserfc-1.8.0-py3-none-any.whl.metadata (3.1 kB)
+#6 4.041 Collecting starlette>=1.6.0 (from fastapi==0.165.2)
+#6 4.049   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#6 4.067 Collecting anyio>=4.1.0 (from fastapi==0.165.2)
+#6 4.076   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#6 4.092 Collecting typing-inspection>=0.4.2 (from fastapi==0.165.2)
+#6 4.100   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#6 4.113 Collecting annotated-doc>=0.0.2 (from fastapi==0.165.2)
+#6 4.122   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#6 4.139 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.165.2)
+#6 4.148   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#6 4.162 Collecting annotated-types>=0.6.0 (from pydantic==2.14.4)
+#6 4.170   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#6 4.630 Collecting pydantic-core==2.50.5 (from pydantic==2.14.4)
+#6 4.639   Downloading pydantic_core-2.50.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#6 4.658 Collecting billiard>=4.3.2 (from celery==5.7.0)
+#6 4.667   Downloading billiard-4.3.2-py3-none-any.whl.metadata (5.0 kB)
+#6 4.688 Collecting kombu>=5.7.0 (from celery==5.7.0)
+#6 4.697   Downloading kombu-5.7.0-py3-none-any.whl.metadata (17 kB)
+#6 4.712 Collecting vine<6.0,>=5.1.0 (from celery==5.7.0)
+#6 4.721   Downloading vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+#6 4.739 Collecting click<9.0,>=8.3.1 (from celery==5.7.0)
+#6 4.746   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#6 4.759 Collecting click-didyoumean>=0.3.1 (from celery==5.7.0)
+#6 4.766   Downloading click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+#6 4.780 Collecting click-repl>=0.4.1 (from celery==5.7.0)
+#6 4.788   Downloading click_repl-0.4.1-py3-none-any.whl.metadata (3.7 kB)
+#6 4.799 Collecting click-plugins>=1.1.1.2 (from celery==5.7.0)
+#6 4.807   Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+#6 4.822 Collecting python-dateutil==2.9.0.post0 (from celery==5.7.0)
+#6 4.830   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#6 4.846 Collecting tzlocal (from celery==5.7.0)
+#6 4.855   Downloading tzlocal-5.4.5-py3-none-any.whl.metadata (7.7 kB)
+#6 4.876 Collecting certifi (from httpx==0.29.0)
+#6 4.884   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#6 4.898 Collecting httpcore==1.* (from httpx==0.29.0)
+#6 4.908   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#6 4.925 Collecting idna (from httpx==0.29.0)
+#6 4.933   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#6 4.947 Collecting ipython-pygments-lexers>=1.0.0 (from ipython==9.19.1)
+#6 4.954   Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl.metadata (1.5 kB)
+#6 4.970 Collecting jedi>=0.18.2 (from ipython==9.19.1)
+#6 4.978   Downloading jedi-0.20.1-py2.py3-none-any.whl.metadata (23 kB)
+#6 4.995 Collecting matplotlib-inline>=0.1.6 (from ipython==9.19.1)
+#6 5.002   Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+#6 5.016 Collecting pexpect>4.6 (from ipython==9.19.1)
+#6 5.025   Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+#6 5.046 Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython==9.19.1)
+#6 5.055   Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+#6 5.104 Collecting psutil>=7 (from ipython==9.19.1)
+#6 5.113   Downloading psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (22 kB)
+#6 5.133 Collecting pygments>=2.14.0 (from ipython==9.19.1)
+#6 5.141   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#6 5.155 Collecting stack_data>=0.6.0 (from ipython==9.19.1)
+#6 5.163   Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+#6 5.179 Collecting traitlets>=5.13.0 (from ipython==9.19.1)
+#6 5.188   Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+#6 5.230 Collecting MarkupSafe>=2.0 (from Jinja2==3.1.6)
+#6 5.238   Downloading markupsafe-3.0.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#6 5.251 Collecting iniconfig>=2 (from pytest==9.2.0)
+#6 5.260   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#6 5.275 Collecting packaging>=24 (from pytest==9.2.0)
+#6 5.283   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#6 5.297 Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+#6 5.306   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#6 5.394 Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+#6 5.403   Downloading charset_normalizer-3.5.3-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#6 5.431 Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+#6 5.439   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#6 5.457 Collecting h11>=0.8 (from uvicorn==0.55.0)
+#6 5.464   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#6 5.778 Collecting aiohttp>=3.8.4 (from twilio==9.14.0)
+#6 5.788   Downloading aiohttp-3.14.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#6 5.804 Collecting aiohttp-retry>=2.8.3 (from twilio==9.14.0)
+#6 5.812   Downloading aiohttp_retry-2.9.1-py3-none-any.whl.metadata (8.8 kB)
+#6 5.829 Collecting cachecontrol>=0.14.4 (from firebase_admin==7.8.0)
+#6 5.839   Downloading cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+#6 5.863 Collecting google-api-core<3.0.0dev,>=2.44.0 (from google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.870   Downloading google_api_core-2.45.0-py3-none-any.whl.metadata (3.2 kB)
+#6 5.890 Collecting google-cloud-firestore>=2.34.1 (from firebase_admin==7.8.0)
+#6 5.897   Downloading google_cloud_firestore-2.34.2-py3-none-any.whl.metadata (9.5 kB)
+#6 5.918 Collecting google-cloud-storage>=3.17.1 (from firebase_admin==7.8.0)
+#6 5.926   Downloading google_cloud_storage-3.17.3-py3-none-any.whl.metadata (14 kB)
+#6 5.934 INFO: pip is looking at multiple versions of firebase-admin to determine which version is compatible with other requirements. This could take a while.
+#6 5.938 ERROR: Cannot install firebase-admin==7.8.0 and httpx==0.29.0 because these package versions have conflicting dependencies.
+#6 5.938 
+#6 5.938 The conflict is caused by:
+#6 5.938     The user requested httpx==0.29.0
+#6 5.938     firebase-admin 7.8.0 depends on httpx==0.28.1
+#6 5.938 
+#6 5.938 Additionally, some packages in these conflicts have no matching distributions available for your environment:
+#6 5.938     httpx
+#6 5.938 
+#6 5.938 To fix this you could try to:
+#6 5.938 1. loosen the range of package versions you've specified
+#6 5.938 2. remove package versions to allow pip to attempt to solve the dependency conflict
+#6 5.938 
+#6 5.938 
+#6 5.938 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#6 5.938 [notice] To update, run: pip install --upgrade pip
+#6 5.938 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+#6 ERROR: process "/bin/sh -c python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 httpx==0.29.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0" did not complete successfully: exit code: 1
+------
+ > [3/4] RUN python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 httpx==0.29.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0:
+5.938     httpx
+5.938 
+5.938 To fix this you could try to:
+5.938 1. loosen the range of package versions you've specified
+5.938 2. remove package versions to allow pip to attempt to solve the dependency conflict
+5.938 
+5.938 
+5.938 [notice] A new release of pip is available: 26.2.2 -> 26.3
+5.938 [notice] To update, run: pip install --upgrade pip
+5.938 ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+------
+Dockerfile:3
+--------------------
+   1 |     FROM python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+   2 |     RUN python -VV && python -m pip --version
+   3 | >>> RUN python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 httpx==0.29.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0
+   4 |     RUN python -m pip check
+   5 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 httpx==0.29.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0" did not complete successfully: exit code: 1

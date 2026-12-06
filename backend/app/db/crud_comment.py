@@ -8,18 +8,11 @@ from sqlalchemy.orm import Session
 import sqlalchemy
 import typing as t
 import asyncio
-import firebase_admin
-from firebase_admin import credentials
 from firebase_admin import messaging
 import os 
 import re
 
-# Firebase Admin SDK 초기화
-print(os.getcwd())
-cred = credentials.Certificate("./app/core/serviceAccountKey.json")
-firebase_admin.initialize_app(cred)
-
-
+from app.core.firebase import send_message
 
 from . import models, schemas
 
@@ -79,7 +72,7 @@ def create_comment(db: Session, comment: schemas.CommentCreate, ip):
                 token=history_user.fcm_token
             )
 
-            response = messaging.send(message)
+            response = send_message(message)
             print(response)
         else:
             print("fcm_token이 없어요")
@@ -103,7 +96,7 @@ def create_comment(db: Session, comment: schemas.CommentCreate, ip):
                 token=comment_reply_user.fcm_token
             )
 
-            response = messaging.send(message)
+            response = send_message(message)
             print(response)
         else:
             print("fcm_token이 없어요")

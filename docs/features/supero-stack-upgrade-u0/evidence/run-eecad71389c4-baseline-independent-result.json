@@ -1,0 +1,5 @@
+{
+  "command": "docker --context colima exec supero_u0_eecad71389c4_runner python -m pytest -v --tb=line",
+  "exit_code": 4,
+  "g0_positive": "BLOCKED"
+}

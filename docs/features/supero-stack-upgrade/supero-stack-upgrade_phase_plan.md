@@ -6,7 +6,7 @@
 
 | 단계 | 범위 | 선행 조건 | 종료 gate | 문제 |
 |---|---|---|---|---|
-| U0 | 격리 baseline·앱/서버 및 보조 도구 후보 freeze | 운영 대상·접근 경계 확인 | G0, G1의 후보 목록 | P3/P5 |
+| U0 | 격리 앱·서버 baseline/freeze, 보조 경로 정적 조사·미해결 인계 | 운영 대상·접근 경계 확인 | G0, G1의 후보 목록 | P3/P5 |
 | U1 | Python·FastAPI·Pydantic·ORM | U0 | G1/G2 | P2/P3 |
 | U2 | Flutter/Dart·Android toolchain | U0, API fixture 고정 | G1/부분 G3-Android | P1/P5 |
 | U3 | iOS toolchain/native 정합 | U2 SDK freeze | 부분 G3-iOS | P1 |
@@ -25,7 +25,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 
 모든 명령은 격리 실행 환경에서 수행한다. 실행 로그는 commit SHA, exact 버전, 플랫폼·CPU, 명령·exit code, 결과·비식별 증거, 실패 원인, 재현 절차를 남긴다. PASS/FAIL/BLOCKED/NOT RUN 표기는 보고서 상태이며 앱/DB 스키마 enum 변경이 아니다. block 상태를 pass로 치환하지 않는다. 전체 명세 G7의 p95 10%/오류율 0.1%p 기준을 재사용한다.
 
-아래 앱 내부 상태·clear 동작은 보존 목표다. 현재 완전 구현되거나 정상 작동한다는 주장이 아니다. 각 단계 완료는 관련 gate 통과를 뜻하며 전체 최신화 완료와 구분한다. 후보 freeze에는 앱/서버 79개 직접 의존성과 별도 보조 pandas 1개 및 사용 중인 notebook 도구, 전이 해석 결과, SDK patch/hash, Python patch, AGP/Gradle/JDK/Kotlin, iOS/Xcode/Pods, 모든 서비스 image tag/digest/CPU 및 라이선스·보안 판단을 기록한다. 빈 값 또는 안정/지원 여부 미확인은 U0 종료를 차단한다. 최신 불가 항목은 별도 blocker로 남기고 전체 최신화 성공으로 보고하지 않는다.
+아래 앱 내부 상태·clear 동작은 보존 목표다. 현재 완전 구현되거나 정상 작동한다는 주장이 아니다. 각 단계 완료는 관련 gate 통과를 뜻하며 전체 최신화 완료와 구분한다. 후보 freeze에는 앱/서버 79개 직접 의존성·전이 해석 결과, SDK patch/hash, Python patch, AGP/Gradle/JDK/Kotlin, iOS/Xcode/Pods, 서비스 image tag/digest/CPU 및 라이선스·보안 판단을 기록한다. 앱/서버의 필수 freeze 빈 값 또는 안정/지원 여부 미확인은 U0 종료를 차단한다. 별도 보조 pandas 1개와 notebook 도구는 U0에서 정적 조사해 확인된 값 또는 UNKNOWN, 미해결 근거와 해소 조건을 기록한다. 앱·서버와 결합이 없음을 확인하면 보조 환경 UNKNOWN은 U0 및 U1–U8을 막지 않으며, 보조 실행/완료 및 U9 전체 완료 전에는 사실·pins·합성 회귀를 해소해야 한다. 최신 불가 항목은 별도 blocker로 남기고 전체 최신화 성공으로 보고하지 않는다.
 
 ## U0 — 안전 baseline / 버전 확정
 
@@ -34,7 +34,8 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - clear/실패: 잘못된 DSN이면 첫 import/접속 전에 중단, 접속·create/drop 0회 증거 확보. 종료 cleanup도 실행 project allowlist 안에서만 수행. 미확인 대상은 보존하고 차단한다.
 - 사용자 결과: 기존 동작과 알려진 실패가 재현 가능한 baseline으로 남아 업그레이드 회귀와 구별된다.
 - 검증: 전체 명세 G0 negative test 선행 → disposable DB에서 backend pytest; test_main 기대값과 실제 응답 불일치, frontend 없는 legacy test script를 각각 분류. Flutter 테스트 없음은 NOT RUN 기록. SDK/이미지 레지스트리 확인과 native plugin 지원표로 freeze한다.
-- 보조 경로 책임/종료: U0가 supero_data_hub/parse_history.py와 dataparse.ipynb의 imports·호출 경로를 정적으로 조사하고 사용 여부/소유자/실행 방식·환경을 기록한다. pandas는 관리 manifest/lock이 없으므로 exact pin/전이 의존성/라이선스를 auxiliary freeze에 추가하고, notebook 실행 도구도 사용되는 경우 포함한다. 합성 CSV로 입력→JSON 변환→출력 schema/row count/잘못된 행 처리 회귀를 검증한다. 실제 CSV/notebook 실행은 금지한다. 실행 환경 미확인 시 U0는 BLOCKED이며, 비사용 제외는 근거와 명시적 사용자 승인 전까지 허용하지 않는다. scripts/package-lock.json은 packages={}이므로 npm 패키지를 추정하지 않는다. 보조 검증 결과는 앱/서버 79개와 별도 보고한다.
+- 보조 경로 책임/종료: U0가 supero_data_hub/parse_history.py와 dataparse.ipynb imports·호출 경로 및 앱·서버와의 결합을 정적으로 조사하고 사용 여부/소유자/실행 방식·환경을 확인 사실 또는 UNKNOWN으로 기록한다. 결합이 없으면 미확인은 보조 경로만 BLOCKED로 남기고 앱·서버 G0 baseline/freeze/후속 독립 작업은 계속한다. 미해결 항목·근거·해소 조건을 U9에 인계해야 U0의 조사 의무를 충족한다. 결합이 발견되면 그 결합에 의존하는 작업만 독립 검토 전 보류한다.
+- 보조 실행/전체 완료 조건: 실제 현재 사용 환경을 추정하지 않고, 해당 실행 계약·소유자·Python/pandas/notebook 도구를 확인한 뒤 auxiliary exact pin/전이 의존성/라이선스 및 합성 CSV 입력→JSON 변환→출력 schema/row count/잘못된 행 처리 회귀를 검증한다. 그 전에는 보조 실행이나 검증 완료를 주장하지 않는다. 실제 CSV/notebook 실행 금지와 비사용 근거+명시적 제외 승인 조건은 유지한다. scripts/package-lock.json은 packages={}이므로 npm 패키지를 추정하지 않는다. 보조 결과는 앱/서버 79개와 별도로 보고하고 미해결 상태는 U9 전체 완료를 차단한다.
 - 제외: 운영 접속·데이터 가져오기·전체 업그레이드·테스트 삭제. 기존 .venv 제거는 별도 보존/cleanup 범위 결정 없이 하지 않는다.
 - 롤백: baseline 변경 commit revert, 생성한 test project 자원만 확인 후 정리.
 
@@ -124,6 +125,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - 범위: 구현 변경들을 합친 검증 branch, CI gate, 결과/rollback/handoff 문서. 신규 기능 개발 제외.
 - 진입/상태/전파: 기존 앱과 신규 앱 각각→후보 Nginx/API→PG/Redis/worker→push와 UI 최종 상태까지 통합 검증한다. 모든 clear/logout/retry 경로를 다시 확인한다.
 - 검증: G0–G7 전체 실행, clean runner 재현, 두 플랫폼 실기기, 시험 OAuth/FCM, 백업 복구·worker crash·DB fail 복구. 같은 staging 부하에서 p95 10%/오류율 0.1%p 회귀 기준과 advisory 기준 적용. 빈/skip suite나 mock-only OAuth/FCM으로 완료 선언 금지.
+- 보조 인계 종료: U0가 넘긴 보조 UNKNOWN/BLOCKED 항목은 U9 전체 완료 전 실제 사용 계약·환경·auxiliary pins·합성 회귀 증거로 해소하거나 비사용 근거와 명시적 사용자 제외 승인을 기록한다. 미해결이면 전체 최신화/운영 준비 판정은 BLOCKED다. 중간 앱·서버 PR 통과로 이를 해소한 것처럼 표시하지 않는다.
 - 산출물: 모든 후보의 exact freeze와 적용 결과, 실패/예외 승인 근거, 데이터 무결성·복구 증거, 운영 RPO/RTO, 배포 전 확인 목록. 운영 정보 미확인·credential 미비·unsigned archive만 있으면 배포 준비 BLOCKED.
 - 롤백: 전체 명세의 단계별 복구를 리허설하고 신규 쓰기 이후 데이터 reconciliation 증거를 포함한다.
 - 제외: 운영 배포·스토어 제출·PR merge. 실제 전환은 명확한 대상과 별도 현재 승인이 있을 때만 진행한다.
@@ -133,3 +135,9 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 최신 안정 버전은 구현 시점에 변할 수 있다. [레지스트리 snapshot](registry-snapshot.json)은 조사 근거이며 install lock이 아니다. 전체 최신 후보 중 하나라도 지원/호환성 실패면 정확한 실패 항목과 대체 조합을 제시하고 전체 최신화 완료를 보류한다. G0 안전 계약과 API/data 계약을 약화해 진행하지 않는다.
 
 현재 완료 가능한 것은 계획 문서 검토와 PR 제출뿐이다. 구현 결과·성능·빌드 성공·DB 복구 성공은 이번 계획 PR의 완료 조건이 아니며 실행한 것처럼 표시하지 않는다.
+
+## U0 bootstrap 수리 보완 — 2026-12-06
+
+사용자의 현재 전체 업그레이드 진행 지시에 따라, 격리 baseline 기동을 막는 기존 오류를 U0에서 최소 수리한다. `backend/app/db/models.py`의 User.body_stats, Workout.routinedatas, History.exercises, Exercises.exercises, Famous.routinedata, Notification.content 6개 plain JSON 컬럼에서 불가능한 기본 B-tree `index=True`만 제거한다. JSON 타입·nullable·default·키·기타 인덱스·API는 유지한다. 운영 인덱스 DROP, DB 접속, Alembic 실행 또는 JSONB 변환은 포함하지 않는다. 기존 실패 원본을 보존하고, 수정 후 새 disposable project에서 DDL/import·양성 G0·기존 전체 pytest를 실행하여 수리된 baseline으로 분리 보고한다. 기존 migration의 JSONB와 모델 JSON 차이는 U1/U6 검증 의무로 남긴다. rollback은 이 6개 선언 변경의 revert이며 운영 schema 호환성을 주장하지 않는다.
+
+Flutter 후보 충돌은 사용자 선택 대기 대신 scratch에서 최신 upstream 및 동등 기능 대체안을 조사한다. HTML 입출력·편집·업로드·플랫폼·라이선스·native 지원을 비교하고, 적용 계획을 독립 검토하여 실제 교체는 U2/U4에서 수행한다. 임의 downgrade·dependency override·기능 삭제로 해결하지 않는다. 기존 필수 freeze 및 G0 종료 기준을 완화하지 않으며, 새 정확한 artifact hash의 독립 승인 전 구현을 진행하지 않는다.

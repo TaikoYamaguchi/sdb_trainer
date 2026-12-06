@@ -1,0 +1,46 @@
+ImportError while loading conftest '/app/conftest.py'.
+conftest.py:12: in <module>
+    from app.main import app
+app/main.py:26: in <module>
+    models.Base.metadata.create_all(bind=engine)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/schema.py:5925: in create_all
+    bind._run_ddl_visitor(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:3249: in _run_ddl_visitor
+    conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2456: in _run_ddl_visitor
+    visitorcallable(self.dialect, self, **kwargs).traverse_single(element)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py:664: in traverse_single
+    return meth(obj, **kw)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py:981: in visit_metadata
+    self.traverse_single(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py:664: in traverse_single
+    return meth(obj, **kw)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py:1023: in visit_table
+    self.traverse_single(index, create_ok=True)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py:664: in traverse_single
+    return meth(obj, **kw)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py:1060: in visit_index
+    CreateIndex(index)._invoke_with(self.connection)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py:321: in _invoke_with
+    return bind.execute(self)
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1416: in execute
+    return meth(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py:187: in _execute_on_connection
+    return connection._execute_ddl(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1527: in _execute_ddl
+    ret = self._execute_context(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1843: in _execute_context
+    return self._exec_single_context(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1983: in _exec_single_context
+    self._handle_dbapi_exception(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:2352: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py:1964: in _exec_single_context
+    self.dialect.do_execute(
+/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py:945: in do_execute
+    cursor.execute(statement, parameters)
+E   sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedObject) data type json has no default operator class for access method "btree"
+E   HINT:  You must specify an operator class for the index or define a default operator class for the data type.
+E
+E   [SQL: CREATE INDEX ix_user_body_stats ON "user" (body_stats)]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)

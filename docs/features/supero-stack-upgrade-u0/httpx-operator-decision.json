@@ -1,0 +1,41 @@
+{
+  "id": "E-U0-HTTPX-001",
+  "status": "EXPLICIT_OPERATOR_INTERMEDIATE_TARGET_DECISION",
+  "decisionMaker": "operator /root",
+  "ownerApprovalClaimed": false,
+  "scope": [
+    "U0 dependency candidate qualification",
+    "U1 intermediate implementation target"
+  ],
+  "versions": {
+    "python": "3.15.2",
+    "firebase_admin": "7.8.0",
+    "httpx": "0.28.1"
+  },
+  "blockedLatestTarget": {
+    "httpx": "0.29.0"
+  },
+  "reason": "Published Firebase Admin7.8.0 requires httpx[http2]==0.28.1; original repository already declares httpx0.28.1. Retain latest compatible published stable interim graph rather than use overrides or unreleased SDK. Latest exact graph failed; stable compatibility diagnostic passed pip check. Requires independent current evidence and artifact approval before use.",
+  "authority": "Current owner repeatedly directs active operator progress; total spec paragraph55 permits recording newest compatible stable plus blocked latest, G1 requires explicit exception decision without owner-only reservation. This is an operator intermediate target choice; no inferred owner waiver of latest goal.",
+  "conditions": [
+    "No overrides or metadata mutation, unpublished SDK adoption or app feature deletion.",
+    "Independently verify exact official metadata, installed graph, security/advisory and license evidence.",
+    "Python declared RequiresPython and observed successful installation/pipcheck are distinct from vendor explicit support and app/provider runtime qualification; U1 must verify actual functional compatibility.",
+    "Revalidate amended U0 spec/plan through official PlaySpec independent gates; record exact hashes and replace current operator packet only after active worker releases ownership.",
+    "Requery published Firebase/HTTPX metadata before U1, U4 FCM work and U9 final.",
+    "Keep all-latest resolution FAIL and latest0.29 target BLOCKED; do not claim overall latest or complete U9 until actual published compatibility verification or separate final scope decision.",
+    "Preserve G0/G2/provider/device/data/native/rollback gates and other blockers; this exception only covers exact HTTPX version choice.",
+    "No production, real CSV/notebook, credentials, merge or deployment authority added."
+  ],
+  "createdAt": "2026-12-06T08:24:18.280894+00:00",
+  "evidenceReview": "httpx-compat-review.md",
+  "evidenceReviewSha256": "f67244eaf615946c8fc497beef80e50346204d914e15acb47203f3aab6afe5f5",
+  "activationEvidence": {
+    "specSha256": "ba05de63ef24832b87ee0859b433bf35e5c70d949a6326c1233f86df2ad572f8",
+    "planSha256": "a6b5e785d05aa060cd92d266bbbbee736ef264b3a6ac4ff54662296a53e99e8f",
+    "specReport": "spec-validation.yaml",
+    "planReport": "plan-validation.yaml",
+    "independentScoreEach": 98,
+    "limits": "Spec/plan readiness only; actual qualification/final/PR review separate."
+  }
+}

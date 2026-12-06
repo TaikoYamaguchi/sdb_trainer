@@ -1,0 +1,42 @@
+# Standalone disposable baseline. Never combine with production overlays.
+services:
+  db:
+    image: ${U0_POSTGRES_IMAGE:?required}
+    container_name: ${SUPERO_TEST_PROJECT:?required}_db
+    environment:
+      POSTGRES_USER: supero_test
+      POSTGRES_PASSWORD: synthetic_only
+      POSTGRES_DB: supero_upgrade_test_${SUPERO_TEST_RUN_ID:?required}
+    volumes:
+      - db:/var/lib/postgresql/data
+    networks:
+      isolated:
+        aliases:
+          - supero-test-db-${SUPERO_TEST_RUN_ID}
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U supero_test -d supero_upgrade_test_${SUPERO_TEST_RUN_ID}']
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  redis:
+    image: ${U0_REDIS_IMAGE:?required}
+    container_name: ${SUPERO_TEST_PROJECT}_redis
+    volumes:
+      - redis:/data
+    networks: [isolated]
+  runner:
+    image: ${SUPERO_TEST_PROJECT}_runner
+    build:
+      context: ${U0_BUILD_CONTEXT:?required}
+      dockerfile: Dockerfile.u0-test
+    environment:
+      SUPERO_TEST_MODE: '1'
+      SUPERO_TEST_RUN_ID: ${SUPERO_TEST_RUN_ID}
+      DATABASE_URL: postgresql://supero_test:synthetic_only@supero-test-db-${SUPERO_TEST_RUN_ID}:5432/supero_upgrade_test_${SUPERO_TEST_RUN_ID}
+    networks: [isolated]
+networks:
+  isolated:
+    internal: true
+volumes:
+  db:
+  redis:

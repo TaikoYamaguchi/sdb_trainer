@@ -1,0 +1,85 @@
+[
+  {
+    "case": "bold",
+    "input": "<p><strong>공지</strong></p>",
+    "output": "<p><strong>공지</strong></p>",
+    "expected": [
+      "공지"
+    ],
+    "actual": [
+      "공지"
+    ],
+    "preserved": true
+  },
+  {
+    "case": "link",
+    "input": "<p><a href=\"https://example.invalid/doc\">link</a></p>",
+    "output": "<p><a href=\"https://example.invalid/doc\" target=\"_blank\">link</a></p>",
+    "expected": [
+      "https://example.invalid/doc"
+    ],
+    "actual": [
+      "https://example.invalid/doc"
+    ],
+    "preserved": true
+  },
+  {
+    "case": "table",
+    "input": "<table><tbody><tr><td>A</td><td>B</td></tr></tbody></table>",
+    "output": "<p>AB</p>",
+    "expected": [
+      "A",
+      "B"
+    ],
+    "actual": [],
+    "preserved": false
+  },
+  {
+    "case": "indexedImages",
+    "input": "<p><img src=\"0\"><img src=\"1\"></p>",
+    "output": "<p><img class=\"ql-image\" src=\"unsafe:0\"/><img class=\"ql-image\" src=\"unsafe:1\"/></p>",
+    "expected": [
+      "0",
+      "1"
+    ],
+    "actual": [
+      "unsafe:0",
+      "unsafe:1"
+    ],
+    "preserved": false
+  },
+  {
+    "case": "inlineImage",
+    "input": "<p><img src=\"data:image/png;base64,AA==\"></p>",
+    "output": "<p><img class=\"ql-image\" src=\"data:image/png;base64,AA==\"/></p>",
+    "expected": [
+      "data:image/png;base64,AA=="
+    ],
+    "actual": [
+      "data:image/png;base64,AA=="
+    ],
+    "preserved": true
+  },
+  {
+    "case": "video",
+    "input": "<video src=\"https://example.invalid/clip\"></video>",
+    "output": "<iframe class=\"ql-video\" frameborder=\"0\" allowfullscreen=\"true\" src=\"https://example.invalid/clip\"></iframe><p><br/></p>",
+    "expected": [
+      "https://example.invalid/clip"
+    ],
+    "actual": [],
+    "preserved": false
+  },
+  {
+    "case": "code",
+    "input": "<pre><code>example</code></pre>",
+    "output": "<pre>example</pre><p><br/></p>",
+    "expected": [
+      "example"
+    ],
+    "actual": [
+      "example"
+    ],
+    "preserved": true
+  }
+]

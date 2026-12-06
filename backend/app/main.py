@@ -33,9 +33,12 @@ app = FastAPI(
 @app.middleware("http")
 async def db_session_middleware(request: Request, call_next):
     request.state.db = SessionLocal()
-    response = await call_next(request)
-    request.state.db.close()
-    return response
+    try:
+        from test_safety import assert_test_engine
+        assert_test_engine(request.state.db.get_bind())
+        return await call_next(request)
+    finally:
+        request.state.db.close()
 
 app.add_middleware(
     CORSMiddleware,

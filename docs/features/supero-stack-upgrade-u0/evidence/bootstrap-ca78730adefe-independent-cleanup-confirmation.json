@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "absent": {
+    "supero_u0_ca78730adefe_db": true,
+    "supero_u0_ca78730adefe_redis": true,
+    "supero_u0_ca78730adefe_runner": true,
+    "supero_u0_ca78730adefe_isolated": true
+  }
+}

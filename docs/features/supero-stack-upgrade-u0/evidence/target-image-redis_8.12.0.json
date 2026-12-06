@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "digest": "sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed",
+  "size": 10213,
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:29f0fcb48d8fe958e80767ca3f92d30aae798f940f257764620be3eec1b2fce5",
+      "size": 2287,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "org.opencontainers.image.base.digest": "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:31:00Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:959231860e9a11c8cae85444deac13b089323711e4a5129533b35ce3c25a3969",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "vnd.docker.reference.digest": "sha256:29f0fcb48d8fe958e80767ca3f92d30aae798f940f257764620be3eec1b2fce5",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:e4ebe9b0bcbccca97a4c33d85e2091fc0a5b01a328c3d4a9abea51a540fd8dbd",
+      "size": 2289,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "org.opencontainers.image.base.digest": "sha256:a29fab1e053d4e212c5c22864d739a529d8dc2e2e5cc9b9c06f8d54a40e687cc",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:33:51Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:2b3eeb59be56085b0b8d2cfb4c1058e524b6f87f71735b12cd0729fd01c8b62d",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "vnd.docker.reference.digest": "sha256:e4ebe9b0bcbccca97a4c33d85e2091fc0a5b01a328c3d4a9abea51a540fd8dbd",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:0335446ee7de8e8de58b1a7840bf02e3d271b0a8b8db67e1ba36c03900a4807f",
+      "size": 2289,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "org.opencontainers.image.base.digest": "sha256:48eaa9c0eb1539be4b068b8239f1c938bd929066f4a7e62f912357f8bd4e915b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T05:12:49Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:140d9c4771f03843f32769be361c230123fc93f0995ebae17fe05441b91b1946",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "vnd.docker.reference.digest": "sha256:0335446ee7de8e8de58b1a7840bf02e3d271b0a8b8db67e1ba36c03900a4807f",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:458210a8e4face91f6f7be50a79b4ece54e093850b35185e610d6688e80149f2",
+      "size": 2289,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "org.opencontainers.image.base.digest": "sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:34:50Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:6005a6522d0a188fe69f4ee0ee7991fdedda45bf6fe60df0ac145c0837fea9e4",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "vnd.docker.reference.digest": "sha256:458210a8e4face91f6f7be50a79b4ece54e093850b35185e610d6688e80149f2",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:ed7b205f59de7a64e4be343024f64a9946d38fe8a8c7463e29352e923d9c1734",
+      "size": 2286,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "org.opencontainers.image.base.digest": "sha256:9f05730e97d2da57ce34a42f7c410db6bcb7b4823675d8452cbfc4eaca80c30a",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:38:29Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "386",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:af8dc742c4f06406f949f9057b0a6f51dacb5e8fba205e4f284c20f23b0c6b5a",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "vnd.docker.reference.digest": "sha256:ed7b205f59de7a64e4be343024f64a9946d38fe8a8c7463e29352e923d9c1734",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:f9ce27289fd9f4c0757fe68fb46a67305c80cbfffa789dc41208c4590d4bee5e",
+      "size": 2289,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "org.opencontainers.image.base.digest": "sha256:01ada93b3941d87b838c0fac715e9cf2d595592dc4fc670afcb12bcd535ad754",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T06:36:17Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "ppc64le",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:b7f121ea5190f6312ddad611d56a508b3131d0d0288c5158355d0b6f2da58287",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "vnd.docker.reference.digest": "sha256:f9ce27289fd9f4c0757fe68fb46a67305c80cbfffa789dc41208c4590d4bee5e",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:15f2ab0f1fb3d053b0ca0e214724066b9efc054f924542eb6faa17c13a629376",
+      "size": 2289,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "org.opencontainers.image.base.digest": "sha256:e296be1b9cc1fa073ec094134428168015eff4322980fe21c1f9b5577da06a7b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-26T21:47:48Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "riscv64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:0e412564fc6d764f88bf5dd3f70705df6e0022f829495b33c7f48858c8c85180",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "vnd.docker.reference.digest": "sha256:15f2ab0f1fb3d053b0ca0e214724066b9efc054f924542eb6faa17c13a629376",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:e94a29af72027ec48d8831065ae7ff74e74abcc4942309064c016df9d4cd8c14",
+      "size": 2287,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "org.opencontainers.image.base.digest": "sha256:19aafe9757698a4ee316a8aeaeeeb2a34bb553220b667ed484db3a18f536fe16",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:48:53Z",
+        "org.opencontainers.image.revision": "e41cf8112292226a063b81737c5478952488da76",
+        "org.opencontainers.image.source": "https://github.com/redis/docker-library-redis.git#e41cf8112292226a063b81737c5478952488da76:debian",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/redis",
+        "org.opencontainers.image.version": "8.12.0"
+      },
+      "platform": {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:be99cfa531e4d2e1dc5b06d353b74dc5ca32e1c75c05fce6ae7b4ba2927982eb",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "vnd.docker.reference.digest": "sha256:e94a29af72027ec48d8831065ae7ff74e74abcc4942309064c016df9d4cd8c14",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}

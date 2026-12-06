@@ -1,0 +1,1686 @@
+{
+  "generated": "2026-12-06T08:28:22.916664+00:00",
+  "selected_graph": "webview-store-deps.json",
+  "selected_graph_sha256": "d989b094017881738797fb9d7181552b36991f67249b63cec2869375ee2df53c",
+  "scope": "The 12 selected graph entries with empty traditional published_native_files; exact locked versions only. Static public cached source inspection, no plugin/app/native build executed.",
+  "wrappers": [
+    {
+      "wrapper": {
+        "package": "url_launcher",
+        "version": "6.3.3",
+        "pubspec_sha256": "6375a44b5ff5f06fa306dc0894ba89f82bd5490b55ac838d776502465edcdec1",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "url_launcher_android"
+            },
+            "ios": {
+              "default_package": "url_launcher_ios"
+            },
+            "linux": {
+              "default_package": "url_launcher_linux"
+            },
+            "macos": {
+              "default_package": "url_launcher_macos"
+            },
+            "web": {
+              "default_package": "url_launcher_web"
+            },
+            "windows": {
+              "default_package": "url_launcher_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "url_launcher_android": "^6.3.0",
+          "url_launcher_ios": "^6.2.4",
+          "url_launcher_linux": "^3.1.0",
+          "url_launcher_macos": "^3.1.0",
+          "url_launcher_platform_interface": "^2.3.0",
+          "url_launcher_web": "^2.2.0",
+          "url_launcher_windows": "^3.1.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "url_launcher_android",
+        "ios": "url_launcher_ios"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "file_picker",
+        "version": "13.4.1",
+        "pubspec_sha256": "e6643d9293d8b70bd18dd79c5d9959193d15dd085dd3df77a8e6da877cbe2931",
+        "environment": {
+          "sdk": ">=3.10.0 <4.0.0",
+          "flutter": ">=3.38.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "android_file_picker"
+            },
+            "ios": {
+              "default_package": "file_picker_darwin"
+            },
+            "linux": {
+              "default_package": "file_picker_linux"
+            },
+            "macos": {
+              "default_package": "file_picker_darwin"
+            },
+            "web": {
+              "default_package": "file_picker_web"
+            },
+            "windows": {
+              "default_package": "windows_file_picker"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "file_picker_platform_interface": "^4.3.0",
+          "android_file_picker": "^2.2.0",
+          "file_picker_darwin": "^2.4.2",
+          "file_picker_linux": "^2.0.5",
+          "windows_file_picker": "^2.0.2",
+          "file_picker_web": "^4.2.1",
+          "cross_file": "^0.3.5+4"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "android_file_picker",
+        "ios": "file_picker_darwin"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "sqflite",
+        "version": "2.4.6",
+        "pubspec_sha256": "10b3d4310f342dc8dbae72d824f167447e252b3d1f775f5abf8fae7f15a7e5f1",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "sqflite_android"
+            },
+            "ios": {
+              "default_package": "sqflite_darwin"
+            },
+            "macos": {
+              "default_package": "sqflite_darwin"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "sqflite_android": ">=2.4.6 <4.0.0",
+          "sqflite_darwin": ">=2.4.6 <4.0.0",
+          "sqflite_platform_interface": ">=2.4.4 <4.0.0",
+          "sqflite_common": ">=2.5.17 <4.0.0",
+          "path": ">=1.8.0 <3.0.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "sqflite_android",
+        "ios": "sqflite_darwin"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "path_provider",
+        "version": "2.1.6",
+        "pubspec_sha256": "653f8baad631cd8819b024f08b016bfb16820b460812460655d195a9b5d56a7d",
+        "environment": {
+          "sdk": "^3.10.0",
+          "flutter": ">=3.38.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "path_provider_android"
+            },
+            "ios": {
+              "default_package": "path_provider_foundation"
+            },
+            "linux": {
+              "default_package": "path_provider_linux"
+            },
+            "macos": {
+              "default_package": "path_provider_foundation"
+            },
+            "windows": {
+              "default_package": "path_provider_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "path_provider_android": "^2.2.5",
+          "path_provider_foundation": "^2.3.2",
+          "path_provider_linux": "^2.2.0",
+          "path_provider_platform_interface": "^2.1.0",
+          "path_provider_windows": "^2.2.0"
+        },
+        "evidence_files": [
+          {
+            "path": "lib/path_provider.dart",
+            "sha256": "b137d7d9225bfd4f81cc15ff360176e4acec143c2cc1ed3aafc59fe37876e50a",
+            "relevant_lines": [
+              "147: /// platform (for example, on iOS where it is not possible to access outside"
+            ]
+          }
+        ]
+      },
+      "delegates": {
+        "android": "path_provider_android",
+        "ios": "path_provider_foundation"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "path_provider_foundation",
+        "version": "2.6.0",
+        "pubspec_sha256": "2453954d9201ce4a90a5d26705c4b089c3997a9b943e1c7dc7a95893c262c75d",
+        "environment": {
+          "sdk": "^3.10.3",
+          "flutter": ">=3.38.4"
+        },
+        "plugin": {
+          "implements": "path_provider",
+          "platforms": {
+            "ios": {
+              "dartPluginClass": "PathProviderFoundation"
+            },
+            "macos": {
+              "dartPluginClass": "PathProviderFoundation"
+            }
+          }
+        },
+        "dependencies": {
+          "ffi": "^2.1.4",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "objective_c": "^9.2.1",
+          "path_provider_platform_interface": "^2.1.0"
+        },
+        "evidence_files": [
+          {
+            "path": "lib/path_provider_foundation.dart",
+            "sha256": "15e159fe40bd955cb6e40af68bd618840937c3e29bcce8525613c32f892b6bb7",
+            "relevant_lines": [
+              "9: if (dart.library.ffi) 'src/path_provider_foundation_real.dart';"
+            ]
+          },
+          {
+            "path": "lib/src/path_provider_foundation_stub.dart",
+            "sha256": "e48536efbd71cb161b2d84e65a7f661d379549d0dd1271c1201be61ad411e948",
+            "relevant_lines": [
+              "14: static void registerWith() {}"
+            ]
+          },
+          {
+            "path": "lib/src/path_provider_foundation_real.dart",
+            "sha256": "fdd62620b58a674823efb2e928ccc980bec55fde36cf28223ed998562e84ef6c",
+            "relevant_lines": [
+              "9: import 'package:objective_c/objective_c.dart';",
+              "35: static void registerWith() {",
+              "111: if (!_platformProvider.isIOS) {",
+              "159: /// Specifies whether the current platform is iOS.",
+              "160: bool get isIOS => Platform.isIOS;"
+            ]
+          }
+        ]
+      },
+      "delegates": {
+        "ios_ffi_objc": "objective_c"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "path_provider_android",
+        "version": "2.3.1",
+        "pubspec_sha256": "b80824aedcb8e0ea192403de0dc01c501b22dc2f627588dffb78093f5064dc89",
+        "environment": {
+          "sdk": "^3.9.0",
+          "flutter": ">=3.35.0"
+        },
+        "plugin": {
+          "implements": "path_provider",
+          "platforms": {
+            "android": {
+              "dartPluginClass": "PathProviderAndroid"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "jni": "^1.0.0",
+          "jni_flutter": "^1.0.1",
+          "path_provider_platform_interface": "^2.1.0"
+        },
+        "evidence_files": [
+          {
+            "path": "lib/path_provider_android.dart",
+            "sha256": "248b32cc892029ed2c853743d9bb222dfd463b0a1f45d5b1450510ad21e6cdac",
+            "relevant_lines": [
+              "9: if (dart.library.ffi) 'src/path_provider_android_real.dart';"
+            ]
+          },
+          {
+            "path": "lib/src/path_provider_android_stub.dart",
+            "sha256": "31a8e7a04f16d42674fe0c67962648661a02b26db45cd0282e2914b8a12eea55",
+            "relevant_lines": [
+              "14: static void registerWith() {}"
+            ]
+          },
+          {
+            "path": "lib/src/path_provider.g.dart",
+            "sha256": "ba59d44c14f5671d0d7be0edc22e204c99d06d631bb5ba23054740453ee8d19f",
+            "relevant_lines": [
+              "36: import 'package:jni/_internal.dart' as jni$_;",
+              "37: import 'package:jni/jni.dart' as jni$_;",
+              "4567: static final _id_get$wallpaperDesiredMinimumHeight = Context._class",
+              "4568: .instanceMethodId(r'getWallpaperDesiredMinimumHeight', r'()I');",
+              "4570: static final _get$wallpaperDesiredMinimumHeight =",
+              "4586: /// from: `public abstract int getWallpaperDesiredMinimumHeight()`",
+              "4587: core$_.int get wallpaperDesiredMinimumHeight {",
+              "4588: return _get$wallpaperDesiredMinimumHeight(",
+              "4590: _id_get$wallpaperDesiredMinimumHeight.pointer,",
+              "4594: static final _id_get$wallpaperDesiredMinimumWidth = Context._class",
+              "4595: .instanceMethodId(r'getWallpaperDesiredMinimumWidth', r'()I');",
+              "4597: static final _get$wallpaperDesiredMinimumWidth =",
+              "4613: /// from: `public abstract int getWallpaperDesiredMinimumWidth()`",
+              "4614: core$_.int get wallpaperDesiredMinimumWidth {",
+              "4615: return _get$wallpaperDesiredMinimumWidth(",
+              "4617: _id_get$wallpaperDesiredMinimumWidth.pointer,"
+            ]
+          },
+          {
+            "path": "lib/src/path_provider_android_real.dart",
+            "sha256": "dc9c949a415ce22f8237af4899bf32e85887c9634f53bd83c90fe1034911e043",
+            "relevant_lines": [
+              "5: import 'package:jni/jni.dart';",
+              "6: import 'package:jni_flutter/jni_flutter.dart';",
+              "18: static void registerWith() {"
+            ]
+          }
+        ]
+      },
+      "delegates": {
+        "android_ffi_jni": "jni",
+        "android_flutter_embedding": "jni_flutter"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "permission_handler",
+        "version": "13.0.2",
+        "pubspec_sha256": "0966702da73794879a4f1fc358632bdb1444d52f66ec2023dd4470f31d6ebfba",
+        "environment": {
+          "sdk": "^3.6.0",
+          "flutter": ">=3.24.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "permission_handler_android"
+            },
+            "ios": {
+              "default_package": "permission_handler_apple"
+            },
+            "web": {
+              "default_package": "permission_handler_html"
+            },
+            "windows": {
+              "default_package": "permission_handler_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "meta": "^1.7.0",
+          "permission_handler_android": "^14.1.0",
+          "permission_handler_apple": "^9.5.0",
+          "permission_handler_html": "^0.1.4+0",
+          "permission_handler_windows": "^0.2.2",
+          "permission_handler_platform_interface": "^4.4.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "permission_handler_android",
+        "ios": "permission_handler_apple"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "webview_flutter",
+        "version": "4.14.1",
+        "pubspec_sha256": "c0ef114f5d9404aa0e4b55502b974d68bc86b8be1f3510efefb3cbbaad1387ca",
+        "environment": {
+          "sdk": "^3.10.0",
+          "flutter": ">=3.38.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "webview_flutter_android"
+            },
+            "ios": {
+              "default_package": "webview_flutter_wkwebview"
+            },
+            "macos": {
+              "default_package": "webview_flutter_wkwebview"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "webview_flutter_android": "^4.12.0",
+          "webview_flutter_platform_interface": "^2.15.1",
+          "webview_flutter_wkwebview": "^3.25.1"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "webview_flutter_android",
+        "ios": "webview_flutter_wkwebview"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "flutter_email_sender",
+        "version": "11.2.0",
+        "pubspec_sha256": "5553f6b5ea45e8a299694097f9f0aef27474670b4f770835e92d1d160be3dac1",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "flutter_email_sender_method_channel"
+            },
+            "ios": {
+              "default_package": "flutter_email_sender_method_channel"
+            },
+            "linux": {
+              "default_package": "flutter_email_sender_linux"
+            },
+            "macos": {
+              "default_package": "flutter_email_sender_method_channel"
+            },
+            "web": {
+              "default_package": "flutter_email_sender_web"
+            },
+            "windows": {
+              "default_package": "flutter_email_sender_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flutter_email_sender_linux": "^1.0.0",
+          "flutter_email_sender_method_channel": "^2.0.1",
+          "flutter_email_sender_platform_interface": "^1.1.0",
+          "flutter_email_sender_web": "^1.0.1",
+          "flutter_email_sender_windows": "^1.0.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "flutter_email_sender_method_channel",
+        "ios": "flutter_email_sender_method_channel"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "image_picker",
+        "version": "1.2.4",
+        "pubspec_sha256": "17552de65e84b6f08d1224da4003071bdd2815f3765551adfc15c420caf30e90",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "image_picker_android"
+            },
+            "ios": {
+              "default_package": "image_picker_ios"
+            },
+            "linux": {
+              "default_package": "image_picker_linux"
+            },
+            "macos": {
+              "default_package": "image_picker_macos"
+            },
+            "web": {
+              "default_package": "image_picker_for_web"
+            },
+            "windows": {
+              "default_package": "image_picker_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "image_picker_android": "^0.8.13",
+          "image_picker_for_web": "^3.1.0",
+          "image_picker_ios": "^0.8.13",
+          "image_picker_linux": "^0.2.2",
+          "image_picker_macos": "^0.2.2",
+          "image_picker_platform_interface": "^2.11.0",
+          "image_picker_windows": "^0.2.2"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "image_picker_android",
+        "ios": "image_picker_ios"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "google_sign_in",
+        "version": "7.2.0",
+        "pubspec_sha256": "72eb936782978b13816a938163ed27b2727d794e3642e8a69bf8d7280ad937cb",
+        "environment": {
+          "sdk": "^3.7.0",
+          "flutter": ">=3.29.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "google_sign_in_android"
+            },
+            "ios": {
+              "default_package": "google_sign_in_ios"
+            },
+            "macos": {
+              "default_package": "google_sign_in_ios"
+            },
+            "web": {
+              "default_package": "google_sign_in_web"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "google_sign_in_android": "^7.1.0",
+          "google_sign_in_ios": "^6.2.0",
+          "google_sign_in_platform_interface": "^3.1.0",
+          "google_sign_in_web": "^1.1.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "google_sign_in_android",
+        "ios": "google_sign_in_ios"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    },
+    {
+      "wrapper": {
+        "package": "shared_preferences",
+        "version": "2.5.6",
+        "pubspec_sha256": "9526b0854e164a4dc042f8238939def76185cf95f45cc624ebaa3391e8fad793",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "plugin": {
+          "platforms": {
+            "android": {
+              "default_package": "shared_preferences_android"
+            },
+            "ios": {
+              "default_package": "shared_preferences_foundation"
+            },
+            "linux": {
+              "default_package": "shared_preferences_linux"
+            },
+            "macos": {
+              "default_package": "shared_preferences_foundation"
+            },
+            "web": {
+              "default_package": "shared_preferences_web"
+            },
+            "windows": {
+              "default_package": "shared_preferences_windows"
+            }
+          }
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "shared_preferences_android": "^2.3.4",
+          "shared_preferences_foundation": "^2.5.0",
+          "shared_preferences_linux": "^2.4.0",
+          "shared_preferences_platform_interface": "^2.4.0",
+          "shared_preferences_web": "^2.4.0",
+          "shared_preferences_windows": "^2.4.0"
+        },
+        "evidence_files": []
+      },
+      "delegates": {
+        "android": "shared_preferences_android",
+        "ios": "shared_preferences_foundation"
+      },
+      "disposition": "No traditional native declaration in this package is expected: exact pubspec delegates or Dart FFI/JNI/Objective-C implementation traced. Native build/function qualification remains U2/U3; absence is not an unsupported-platform finding."
+    }
+  ],
+  "implementations": [
+    {
+      "package": "url_launcher_android",
+      "version": "6.3.35",
+      "pubspec_sha256": "141e18030a3f5873a301a2ec37c9f0a9806c29f2a0872db7fff4a4c94fc3d1d9",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "url_launcher",
+        "platforms": {
+          "android": {
+            "package": "io.flutter.plugins.urllauncher",
+            "pluginClass": "UrlLauncherPlugin",
+            "dartPluginClass": "UrlLauncherAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.3.1"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "76cc034e266a879f864fe789d6c601d1e2e40b0a496ea5b979af5279d72628e3",
+          "relevant_lines": [
+            "30: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17",
+            "40: compileSdk = flutter.compileSdkVersion",
+            "43: minSdk = 24",
+            "48: sourceCompatibility = JavaVersion.VERSION_17",
+            "49: targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "url_launcher_ios",
+      "version": "6.4.2",
+      "pubspec_sha256": "62f0267d5a52a0243ca829b1735a4fe7758c6cbb2ac7e40f958c6fd975f6c6db",
+      "environment": {
+        "sdk": "^3.10.0",
+        "flutter": ">=3.38.0"
+      },
+      "plugin": {
+        "implements": "url_launcher",
+        "platforms": {
+          "ios": {
+            "pluginClass": "URLLauncherPlugin",
+            "dartPluginClass": "UrlLauncherIOS"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "meta": "^1.10.0",
+        "url_launcher_platform_interface": "^2.2.0"
+      },
+      "evidence_files": [
+        {
+          "path": "ios/url_launcher_ios.podspec",
+          "sha256": "0307afd17d3408d04e375872d6563bb76457ffb1f38027aa3271647332329e93",
+          "relevant_lines": [
+            "9: A Flutter plugin for making the underlying platform (Android or iOS) launch a URL.",
+            "23: s.platform = :ios, '13.0'"
+          ]
+        },
+        {
+          "path": "ios/url_launcher_ios/Package.swift",
+          "sha256": "a084c5f43a622fa55111da7a765002d43c312f601fcd232a0b03a673927f4660",
+          "relevant_lines": [
+            "2: // The swift-tools-version declares the minimum version of Swift required to build this package.",
+            "13: .iOS(\"13.0\")"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "android_file_picker",
+      "version": "2.2.2",
+      "pubspec_sha256": "39b7e5a322c80294626184aece7bbf2837e1594b1d02e95822d9961d955fdad4",
+      "environment": {
+        "sdk": ">=3.10.0 <4.0.0",
+        "flutter": ">=3.38.0"
+      },
+      "plugin": {
+        "implements": "file_picker",
+        "platforms": {
+          "android": {
+            "package": "com.mr.flutter.plugin.filepicker",
+            "pluginClass": "FilePickerPlugin",
+            "dartPluginClass": "FilePickerAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "file_picker_platform_interface": "^4.3.0",
+        "cross_file": "^0.3.5+4",
+        "path": "^1.9.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "8c5c86589f72546fd9ce1889df16cd15b748a50cd269c1d8e49d04f58a291376",
+          "relevant_lines": [
+            "60: val flutterCompileSdkVersion = flutterExtension.intProperty(\"compileSdkVersion\")",
+            "63: compileSdk = flutterCompileSdkVersion",
+            "67: minSdk = 21",
+            "77: sourceCompatibility = JavaVersion.VERSION_17",
+            "78: targetCompatibility = JavaVersion.VERSION_17",
+            "84: setProperty(\"jvmTarget\", JavaVersion.VERSION_17.toString())"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "file_picker_darwin",
+      "version": "2.5.2",
+      "pubspec_sha256": "edb540e71975d08adead6bb816db2ba70c90033d699989f785750d48b2024d80",
+      "environment": {
+        "sdk": ">=3.11.0 <4.0.0",
+        "flutter": ">=3.41.0"
+      },
+      "plugin": {
+        "implements": "file_picker",
+        "platforms": {
+          "ios": {
+            "pluginClass": "FilePickerPlugin",
+            "dartPluginClass": "FilePickerDarwin",
+            "sharedDarwinSource": true
+          },
+          "macos": {
+            "pluginClass": "FilePickerPlugin",
+            "dartPluginClass": "FilePickerDarwin",
+            "sharedDarwinSource": true
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "file_picker_platform_interface": "^4.2.0",
+        "cross_file": "^0.3.5+4",
+        "path": "^1.9.0"
+      },
+      "evidence_files": [
+        {
+          "path": "darwin/file_picker_darwin.podspec",
+          "sha256": "ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7",
+          "relevant_lines": [
+            "23: s.ios.deployment_target = '14.0'",
+            "24: s.osx.deployment_target = '10.13'"
+          ]
+        },
+        {
+          "path": "darwin/file_picker_darwin/Package.swift",
+          "sha256": "d21ac883b861b34e336ba4bd2fb5fb4048ba3b3c9b24c13986077e5c513304ec",
+          "relevant_lines": [
+            "2: // The swift-tools-version declares the minimum version of Swift required to build this package.",
+            "9: .iOS(\"14.0\"),"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "sqflite_android",
+      "version": "2.4.6",
+      "pubspec_sha256": "a6145a196ff78b780f59f6db938fd77d363917e98b1684e29ac89e3991b38cb4",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "platforms": {
+          "android": {
+            "package": "com.tekartik.sqflite",
+            "pluginClass": "SqflitePlugin",
+            "dartPluginClass": "SqfliteAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "sqflite_common": ">=2.5.9 <4.0.0",
+        "path": ">=1.8.0 <3.0.0",
+        "sqflite_platform_interface": ">=2.4.3 <4.0.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle",
+          "sha256": "221614566e9463dbfd529144cbab45a8d77f22bb591ee8f9ee7a8b00ba2334db",
+          "relevant_lines": [
+            "41: compileSdk = flutter.compileSdkVersion",
+            "44: sourceCompatibility = JavaVersion.VERSION_17",
+            "45: targetCompatibility = JavaVersion.VERSION_17",
+            "49: minSdk = 19"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "sqflite_darwin",
+      "version": "2.4.6",
+      "pubspec_sha256": "049da6b14ebeeb0a2da482993906e95594b71c3b092ddfe938571c6af4858604",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "platforms": {
+          "ios": {
+            "pluginClass": "SqflitePlugin",
+            "dartPluginClass": "SqfliteDarwin",
+            "sharedDarwinSource": true
+          },
+          "macos": {
+            "pluginClass": "SqflitePlugin",
+            "dartPluginClass": "SqfliteDarwin",
+            "sharedDarwinSource": true
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "sqflite_platform_interface": ">=2.4.1 <4.0.0",
+        "meta": ">=1.7.0 <3.0.0",
+        "sqflite_common": ">=2.5.11 <4.0.0",
+        "path": ">=1.8.0 <3.0.0"
+      },
+      "evidence_files": [
+        {
+          "path": "darwin/sqflite_darwin.podspec",
+          "sha256": "129d0f63c692cef848a74563b2bc8a8fdc676a65ba93802c7130462e33092605",
+          "relevant_lines": [
+            "20: s.ios.deployment_target = '12.0'",
+            "21: s.osx.deployment_target = '10.14'",
+            "22: s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }"
+          ]
+        },
+        {
+          "path": "darwin/sqflite_darwin/Package.swift",
+          "sha256": "4fb85181c3b455145523c5edd8470090615ee1ec29c434cc9552a2d39578e5df",
+          "relevant_lines": [
+            "2: // The swift-tools-version declares the minimum version of Swift required to build this package.",
+            "9: .iOS(\"12.0\"),"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "path_provider_android",
+      "version": "2.3.1",
+      "pubspec_sha256": "b80824aedcb8e0ea192403de0dc01c501b22dc2f627588dffb78093f5064dc89",
+      "environment": {
+        "sdk": "^3.9.0",
+        "flutter": ">=3.35.0"
+      },
+      "plugin": {
+        "implements": "path_provider",
+        "platforms": {
+          "android": {
+            "dartPluginClass": "PathProviderAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "jni": "^1.0.0",
+        "jni_flutter": "^1.0.1",
+        "path_provider_platform_interface": "^2.1.0"
+      },
+      "evidence_files": [
+        {
+          "path": "lib/path_provider_android.dart",
+          "sha256": "248b32cc892029ed2c853743d9bb222dfd463b0a1f45d5b1450510ad21e6cdac",
+          "relevant_lines": [
+            "9: if (dart.library.ffi) 'src/path_provider_android_real.dart';"
+          ]
+        },
+        {
+          "path": "lib/src/path_provider_android_stub.dart",
+          "sha256": "31a8e7a04f16d42674fe0c67962648661a02b26db45cd0282e2914b8a12eea55",
+          "relevant_lines": [
+            "14: static void registerWith() {}"
+          ]
+        },
+        {
+          "path": "lib/src/path_provider.g.dart",
+          "sha256": "ba59d44c14f5671d0d7be0edc22e204c99d06d631bb5ba23054740453ee8d19f",
+          "relevant_lines": [
+            "36: import 'package:jni/_internal.dart' as jni$_;",
+            "37: import 'package:jni/jni.dart' as jni$_;",
+            "4567: static final _id_get$wallpaperDesiredMinimumHeight = Context._class",
+            "4568: .instanceMethodId(r'getWallpaperDesiredMinimumHeight', r'()I');",
+            "4570: static final _get$wallpaperDesiredMinimumHeight =",
+            "4586: /// from: `public abstract int getWallpaperDesiredMinimumHeight()`",
+            "4587: core$_.int get wallpaperDesiredMinimumHeight {",
+            "4588: return _get$wallpaperDesiredMinimumHeight(",
+            "4590: _id_get$wallpaperDesiredMinimumHeight.pointer,",
+            "4594: static final _id_get$wallpaperDesiredMinimumWidth = Context._class",
+            "4595: .instanceMethodId(r'getWallpaperDesiredMinimumWidth', r'()I');",
+            "4597: static final _get$wallpaperDesiredMinimumWidth =",
+            "4613: /// from: `public abstract int getWallpaperDesiredMinimumWidth()`",
+            "4614: core$_.int get wallpaperDesiredMinimumWidth {",
+            "4615: return _get$wallpaperDesiredMinimumWidth(",
+            "4617: _id_get$wallpaperDesiredMinimumWidth.pointer,"
+          ]
+        },
+        {
+          "path": "lib/src/path_provider_android_real.dart",
+          "sha256": "dc9c949a415ce22f8237af4899bf32e85887c9634f53bd83c90fe1034911e043",
+          "relevant_lines": [
+            "5: import 'package:jni/jni.dart';",
+            "6: import 'package:jni_flutter/jni_flutter.dart';",
+            "18: static void registerWith() {"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "path_provider_foundation",
+      "version": "2.6.0",
+      "pubspec_sha256": "2453954d9201ce4a90a5d26705c4b089c3997a9b943e1c7dc7a95893c262c75d",
+      "environment": {
+        "sdk": "^3.10.3",
+        "flutter": ">=3.38.4"
+      },
+      "plugin": {
+        "implements": "path_provider",
+        "platforms": {
+          "ios": {
+            "dartPluginClass": "PathProviderFoundation"
+          },
+          "macos": {
+            "dartPluginClass": "PathProviderFoundation"
+          }
+        }
+      },
+      "dependencies": {
+        "ffi": "^2.1.4",
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "objective_c": "^9.2.1",
+        "path_provider_platform_interface": "^2.1.0"
+      },
+      "evidence_files": [
+        {
+          "path": "lib/path_provider_foundation.dart",
+          "sha256": "15e159fe40bd955cb6e40af68bd618840937c3e29bcce8525613c32f892b6bb7",
+          "relevant_lines": [
+            "9: if (dart.library.ffi) 'src/path_provider_foundation_real.dart';"
+          ]
+        },
+        {
+          "path": "lib/src/path_provider_foundation_stub.dart",
+          "sha256": "e48536efbd71cb161b2d84e65a7f661d379549d0dd1271c1201be61ad411e948",
+          "relevant_lines": [
+            "14: static void registerWith() {}"
+          ]
+        },
+        {
+          "path": "lib/src/path_provider_foundation_real.dart",
+          "sha256": "fdd62620b58a674823efb2e928ccc980bec55fde36cf28223ed998562e84ef6c",
+          "relevant_lines": [
+            "9: import 'package:objective_c/objective_c.dart';",
+            "35: static void registerWith() {",
+            "111: if (!_platformProvider.isIOS) {",
+            "159: /// Specifies whether the current platform is iOS.",
+            "160: bool get isIOS => Platform.isIOS;"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "objective_c",
+      "version": "9.6.4",
+      "pubspec_sha256": "7e6ea2180f2754109626e11a37edee195992e39b3952168a056baf81d20245bd",
+      "environment": {
+        "sdk": ">=3.10.0 <4.0.0"
+      },
+      "plugin": null,
+      "dependencies": {
+        "code_assets": "^2.2.0",
+        "collection": "^1.19.1",
+        "ffi": "^2.1.0",
+        "hooks": "^2.0.0",
+        "logging": "^1.3.0",
+        "meta": "^1.15.0",
+        "pub_semver": "^2.1.4"
+      },
+      "evidence_files": [
+        {
+          "path": "hook/build.dart",
+          "sha256": "8aa3018cbc51f28d8368819f86d3846ac5ddb972b738caa846ea7c47ba68b67a",
+          "relevant_lines": [
+            "176: if (codeConfig.iOS.targetSdk == IOSSdk.iPhoneOS) {",
+            "214: return appleClangIosTargetFlags[architecture]![codeConfig.iOS.targetSdk]!;"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "jni",
+      "version": "1.2.1",
+      "pubspec_sha256": "849d6d4ab0198d1ce95af73f83852da1e052c542552dfc7dfbc766b002a09ea5",
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0",
+        "flutter": ">=3.35.6"
+      },
+      "plugin": {
+        "platforms": {
+          "linux": {
+            "ffiPlugin": true
+          },
+          "windows": {
+            "ffiPlugin": true
+          },
+          "android": {
+            "ffiPlugin": true,
+            "package": "com.github.dart_lang.jni",
+            "pluginClass": "JniPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "args": "^2.5.0",
+        "collection": "^1.19.1",
+        "ffi": "^2.1.3",
+        "jni_util": "^1.0.0",
+        "meta": "^1.15.0",
+        "package_config": ">=2.1.0 <4.0.0",
+        "path": "^1.9.0",
+        "plugin_platform_interface": "^2.1.8"
+      },
+      "evidence_files": [
+        {
+          "path": "java/build.gradle.kts",
+          "sha256": "44ecacc407b58684f129069d590797ab5af97b8766b00527544c435543a1dad8",
+          "relevant_lines": [
+            "20: sourceCompatibility = JavaVersion.VERSION_11",
+            "21: targetCompatibility = JavaVersion.VERSION_11"
+          ]
+        },
+        {
+          "path": "linux/CMakeLists.txt",
+          "sha256": "16955aa17ec5514d8cd3b13711e763927a3ff9e8c9b4cdd9e1311487bd8664c1",
+          "relevant_lines": [
+            "4: cmake_minimum_required(VERSION 3.10)"
+          ]
+        },
+        {
+          "path": "android/build.gradle",
+          "sha256": "7a70fa8cb48b09cb272b7163e3268eaf82f0dd3dad4b6ca484fe6a9a9b135dc5",
+          "relevant_lines": [
+            "48: // Bumping the plugin compileSdk requires all clients of this plugin",
+            "50: compileSdk = 35",
+            "70: sourceCompatibility = JavaVersion.VERSION_11",
+            "71: targetCompatibility = JavaVersion.VERSION_11",
+            "75: minSdk = 21"
+          ]
+        },
+        {
+          "path": "windows/CMakeLists.txt",
+          "sha256": "3cae0b3c8091c70f409d4ba24481ce168243b67ddc191da36637f3f1bbe376c5",
+          "relevant_lines": [
+            "5: cmake_minimum_required(VERSION 3.14)"
+          ]
+        },
+        {
+          "path": "src/CMakeLists.txt",
+          "sha256": "14eb8b434dbd454ce0f9eec04875a49c28cdc501e1c74340bd9ea68fe7762063",
+          "relevant_lines": [
+            "6: cmake_minimum_required(VERSION 3.10)"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "jni_flutter",
+      "version": "1.1.0",
+      "pubspec_sha256": "2fdf7671e2396d08c73ec2763959c7212834bad2f575a7142e303f8e6e5079be",
+      "environment": {
+        "sdk": ">=3.3.0 <4.0.0",
+        "flutter": ">=3.35.6"
+      },
+      "plugin": {
+        "platforms": {
+          "android": {
+            "package": "com.github.dart_lang.jni_flutter",
+            "pluginClass": "JniFlutterPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "jni": "^1.2.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle",
+          "sha256": "efe6792295979b44a5112d66ea4797095f5ce54799564201b54d9b6aa8f37ce0",
+          "relevant_lines": [
+            "27: compileSdk = 35",
+            "30: minSdk = 21",
+            "41: sourceCompatibility = JavaVersion.VERSION_11",
+            "42: targetCompatibility = JavaVersion.VERSION_11"
+          ]
+        },
+        {
+          "path": "lib/jni_flutter.dart",
+          "sha256": "a77f2e8a8feb62419971ae3126218e2d0b2771304cad7706b0eb61771266fbde",
+          "relevant_lines": []
+        },
+        {
+          "path": "lib/src/jni_flutter.dart",
+          "sha256": "7fabd2ad78e788dfc2d52a274f30fc28e020f280764dcf227f83c86fb3ed46bd",
+          "relevant_lines": [
+            "5: import 'package:jni/jni.dart';"
+          ]
+        },
+        {
+          "path": "android_test_runner/android/build.gradle.kts",
+          "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba",
+          "relevant_lines": []
+        },
+        {
+          "path": "android_test_runner/android/app/build.gradle.kts",
+          "sha256": "4ac69ad196c2e645fac2e1fe1fbaaba852893db3bf3a9fc230f4cb12fc3ab38d",
+          "relevant_lines": [
+            "10: compileSdk = flutter.compileSdkVersion",
+            "14: sourceCompatibility = JavaVersion.VERSION_17",
+            "15: targetCompatibility = JavaVersion.VERSION_17",
+            "20: jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)",
+            "29: minSdk = flutter.minSdkVersion",
+            "30: targetSdk = flutter.targetSdkVersion"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "permission_handler_android",
+      "version": "14.1.1",
+      "pubspec_sha256": "18434fe1ab32568546519669d4035bbfc73b8a1b838b0f355c4fe15e306b0749",
+      "environment": {
+        "sdk": "^3.6.0",
+        "flutter": ">=3.24.0"
+      },
+      "plugin": {
+        "implements": "permission_handler",
+        "platforms": {
+          "android": {
+            "package": "com.baseflow.permissionhandler",
+            "pluginClass": "PermissionHandlerPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "permission_handler_platform_interface": "^4.4.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "5d303288bced221ceb3534eab8c83f0655ea781f26ee1e76de976a879442240f",
+          "relevant_lines": [
+            "31: compileSdk = 37",
+            "34: sourceCompatibility = JavaVersion.VERSION_17",
+            "35: targetCompatibility = JavaVersion.VERSION_17",
+            "48: minSdk = 24",
+            "70: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        },
+        {
+          "path": "android/jvm-tests/build.gradle.kts",
+          "sha256": "a8671b038fc13f87d6c3d7394cddcf2acc0e929082d5c1b36b12536ef9d17269",
+          "relevant_lines": [
+            "19: sourceCompatibility = JavaVersion.VERSION_17",
+            "20: targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "permission_handler_apple",
+      "version": "9.6.5",
+      "pubspec_sha256": "f48f4685c3d1b0e37d4e16427c6d059abb0a8d3a5698926defafcffce63780bf",
+      "environment": {
+        "sdk": "^3.6.0",
+        "flutter": ">=3.24.0"
+      },
+      "plugin": {
+        "implements": "permission_handler",
+        "platforms": {
+          "ios": {
+            "pluginClass": "PermissionHandlerPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "permission_handler_platform_interface": "^4.4.0",
+        "yaml": "^3.1.0"
+      },
+      "evidence_files": [
+        {
+          "path": "ios/permission_handler_apple.podspec",
+          "sha256": "79a59da810810053610dd7d9b361ed9b58f839a0825461e6fc3a4291c833b218",
+          "relevant_lines": [
+            "9: Permission plugin for Flutter. This plugin provides a cross-platform (iOS, Android) API to request and check permissions.",
+            "19: s.ios.deployment_target = '12.0'"
+          ]
+        },
+        {
+          "path": "ios/permission_handler_apple/Package.swift",
+          "sha256": "73415d4ddc462510cb3f1ff68c40e57ebe70cf94c7cd7b78664c8abc1320c48d",
+          "relevant_lines": [
+            "724: .iOS(\"12.0\"),"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "webview_flutter_android",
+      "version": "4.14.1",
+      "pubspec_sha256": "ff28123f710939a9c4058aa2ef59c45293e6448b914f7f294cd2537b6e33b4f6",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "webview_flutter",
+        "platforms": {
+          "android": {
+            "package": "io.flutter.plugins.webviewflutter",
+            "pluginClass": "WebViewFlutterPlugin",
+            "dartPluginClass": "AndroidWebViewPlatform"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "meta": "^1.10.0",
+        "webview_flutter_platform_interface": "^2.15.1"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "2d3b756ba8198a79018597171f8346cb71f1087c673b968f443d337de9ad6af7",
+          "relevant_lines": [
+            "30: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17",
+            "36: compileSdk = flutter.compileSdkVersion",
+            "39: sourceCompatibility = JavaVersion.VERSION_17",
+            "40: targetCompatibility = JavaVersion.VERSION_17",
+            "44: minSdk = 24"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "webview_flutter_wkwebview",
+      "version": "3.27.2",
+      "pubspec_sha256": "17cc1456bbdd861e280d8c6ed0f5659de11ccb4e6aa6a42abc89a60bb28d94ab",
+      "environment": {
+        "sdk": "^3.13.0",
+        "flutter": ">=3.47.0"
+      },
+      "plugin": {
+        "implements": "webview_flutter",
+        "platforms": {
+          "ios": {
+            "pluginClass": "WebViewFlutterPlugin",
+            "dartPluginClass": "WebKitWebViewPlatform",
+            "sharedDarwinSource": true
+          },
+          "macos": {
+            "pluginClass": "WebViewFlutterPlugin",
+            "dartPluginClass": "WebKitWebViewPlatform",
+            "sharedDarwinSource": true
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "meta": "^1.10.0",
+        "path": "^1.8.0",
+        "webview_flutter_platform_interface": "^2.15.1"
+      },
+      "evidence_files": [
+        {
+          "path": "darwin/webview_flutter_wkwebview.podspec",
+          "sha256": "417fab460b10de51dc9df5196bea368ed9e155da646ab90e3c28e58e5dfbac4a",
+          "relevant_lines": [
+            "20: s.ios.deployment_target = '13.0'",
+            "21: s.osx.deployment_target = '10.15'"
+          ]
+        },
+        {
+          "path": "darwin/webview_flutter_wkwebview/Package.swift",
+          "sha256": "29adf395eac8dca944f08b407ee2dfd610abf3e3f1f85f21c674def1e3585a1d",
+          "relevant_lines": [
+            "12: .iOS(\"13.0\"),"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "flutter_email_sender_method_channel",
+      "version": "2.0.1",
+      "pubspec_sha256": "09b11f0662f9d1251f1dffd36e3aa0a3c7ef7dddeb03bf80580f784047a1adbc",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "flutter_email_sender",
+        "platforms": {
+          "android": {
+            "package": "com.sidlatau.flutteremailsender",
+            "pluginClass": "FlutterEmailSenderPlugin",
+            "dartPluginClass": "MethodChannelFlutterEmailSender",
+            "dartFileName": "src/method_channel_flutter_email_sender.dart"
+          },
+          "ios": {
+            "pluginClass": "FlutterEmailSenderPlugin",
+            "dartPluginClass": "MethodChannelFlutterEmailSender",
+            "dartFileName": "src/method_channel_flutter_email_sender.dart"
+          },
+          "macos": {
+            "pluginClass": "FlutterEmailSenderPlugin",
+            "dartPluginClass": "MethodChannelFlutterEmailSender",
+            "dartFileName": "src/method_channel_flutter_email_sender.dart"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "flutter_email_sender_platform_interface": "^1.1.0"
+      },
+      "evidence_files": [
+        {
+          "path": "macos/flutter_email_sender_method_channel.podspec",
+          "sha256": "0d803b39f3c15d6c08269262fa8362b81df2e88baa70926b2a870d2e12ddc2b4",
+          "relevant_lines": []
+        },
+        {
+          "path": "ios/flutter_email_sender_method_channel.podspec",
+          "sha256": "50bdfe0ca311c17d12f33fc5d80d3c232e6286d5c50ac259a38019914d3ff4d7",
+          "relevant_lines": [
+            "15: s.platform = :ios, '13.0'"
+          ]
+        },
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "0e4e5c2bd9842b722e2ebdd338974d0a558c0c140ed66ccf484e06a407d2c36c",
+          "relevant_lines": [
+            "23: compileSdk = 36",
+            "26: sourceCompatibility = JavaVersion.VERSION_17",
+            "27: targetCompatibility = JavaVersion.VERSION_17",
+            "40: minSdk = 24",
+            "56: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17"
+          ]
+        },
+        {
+          "path": "ios/flutter_email_sender_method_channel/Package.swift",
+          "sha256": "cf134afdb1e565a52b8116ff78713030fd2871e104643dc492a37d92a3127284",
+          "relevant_lines": [
+            "2: // The swift-tools-version declares the minimum version of Swift required to build this package.",
+            "9: .iOS(\"13.0\"),"
+          ]
+        },
+        {
+          "path": "macos/flutter_email_sender_method_channel/Package.swift",
+          "sha256": "5e865582d4b5d0c15f0bbdb1826f7ba625e3fb986bbd6334b1706c92618e01a7",
+          "relevant_lines": [
+            "2: // The swift-tools-version declares the minimum version of Swift required to build this package."
+          ]
+        }
+      ]
+    },
+    {
+      "package": "image_picker_android",
+      "version": "0.8.13+25",
+      "pubspec_sha256": "93a36abeeb67fdb79b18dc89afae1d3a417d00aab7253329379e77998c2412ea",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "image_picker",
+        "platforms": {
+          "android": {
+            "package": "io.flutter.plugins.imagepicker",
+            "pluginClass": "ImagePickerPlugin",
+            "dartPluginClass": "ImagePickerAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "flutter_plugin_android_lifecycle": "^2.0.1",
+        "image_picker_platform_interface": "^2.11.0",
+        "meta": "^1.10.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "7a09e83dcddc5b23d0948173ba6b0ac2aaa3a9011994462c55af8e1d3caac111",
+          "relevant_lines": [
+            "30: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17",
+            "36: compileSdk = flutter.compileSdkVersion",
+            "39: minSdk = 24",
+            "62: sourceCompatibility = JavaVersion.VERSION_17",
+            "63: targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "image_picker_ios",
+      "version": "0.8.13+16",
+      "pubspec_sha256": "39490c9c34707d148a048ce176bb080e1ea76cb57072e471459539a94d34b634",
+      "environment": {
+        "sdk": "^3.13.0",
+        "flutter": ">=3.47.0"
+      },
+      "plugin": {
+        "implements": "image_picker",
+        "platforms": {
+          "ios": {
+            "dartPluginClass": "ImagePickerIOS",
+            "pluginClass": "ImagePickerPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "image_picker_platform_interface": "^2.11.0",
+        "meta": "^1.10.0"
+      },
+      "evidence_files": [
+        {
+          "path": "ios/image_picker_ios.podspec",
+          "sha256": "538a0fee797cfa65eba0885da9587b7cd6eb4d07c550c0b0ee2a8585c6984b2a",
+          "relevant_lines": [
+            "20: s.platform = :ios, '15.0'"
+          ]
+        },
+        {
+          "path": "ios/image_picker_ios/Package.swift",
+          "sha256": "6a5161b6c6aca4faa0c1191d3b1536651e3dd782c15a9af976deb0cf269658a2",
+          "relevant_lines": [
+            "12: .iOS(\"15.0\")"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "google_sign_in_android",
+      "version": "7.2.20",
+      "pubspec_sha256": "2d965123acb6b618766102e7056f21053156cce181a90cced2b2f0b6e3d92385",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "google_sign_in",
+        "platforms": {
+          "android": {
+            "dartPluginClass": "GoogleSignInAndroid",
+            "package": "io.flutter.plugins.googlesignin",
+            "pluginClass": "GoogleSignInPlugin"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "google_sign_in_platform_interface": "^3.1.0",
+        "meta": "^1.10.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "9584bfa8183c992c23555c32b537e739643129c951d800e2866d45d2e52dd637",
+          "relevant_lines": [
+            "30: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17",
+            "36: compileSdk = flutter.compileSdkVersion",
+            "39: minSdk = 24",
+            "44: sourceCompatibility = JavaVersion.VERSION_17",
+            "45: targetCompatibility = JavaVersion.VERSION_17"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "google_sign_in_ios",
+      "version": "6.4.0",
+      "pubspec_sha256": "a229bfa5e2a32ba92b22627e686d1f0757b4e597bbd882afe18c473911b04833",
+      "environment": {
+        "sdk": "^3.13.0",
+        "flutter": ">=3.47.0"
+      },
+      "plugin": {
+        "implements": "google_sign_in",
+        "platforms": {
+          "ios": {
+            "dartPluginClass": "GoogleSignInIOS",
+            "pluginClass": "GoogleSignInPlugin",
+            "sharedDarwinSource": true
+          },
+          "macos": {
+            "dartPluginClass": "GoogleSignInIOS",
+            "pluginClass": "GoogleSignInPlugin",
+            "sharedDarwinSource": true
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "google_sign_in_platform_interface": "^3.1.0",
+        "meta": "^1.10.0"
+      },
+      "evidence_files": [
+        {
+          "path": "darwin/google_sign_in_ios.podspec",
+          "sha256": "d0c81c680f01fea71c49ae8c84e26c82771ec3ada43d2ba9c6dd676867cf7223",
+          "relevant_lines": [
+            "29: s.ios.deployment_target = '15.0'",
+            "30: s.osx.deployment_target = '12.0'"
+          ]
+        },
+        {
+          "path": "darwin/google_sign_in_ios/Package.swift",
+          "sha256": "19639e84dfd57c4a7f088bf7bc6fb09a8eaf74ae699d0776000a16a482b6e4e5",
+          "relevant_lines": [
+            "12: .iOS(\"15.0\"),"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "shared_preferences_android",
+      "version": "2.5.5",
+      "pubspec_sha256": "fe35cf839ad682143b6c5803347bcb5bf1e6537ecd6c729faea2150f27a6d0b4",
+      "environment": {
+        "sdk": "^3.12.0",
+        "flutter": ">=3.44.0"
+      },
+      "plugin": {
+        "implements": "shared_preferences",
+        "platforms": {
+          "android": {
+            "package": "io.flutter.plugins.sharedpreferences",
+            "pluginClass": "SharedPreferencesPlugin",
+            "dartPluginClass": "SharedPreferencesAndroid"
+          }
+        }
+      },
+      "dependencies": {
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "jni": "^1.1.1",
+        "meta": "^1.10.0",
+        "shared_preferences_platform_interface": "^2.4.0"
+      },
+      "evidence_files": [
+        {
+          "path": "android/build.gradle.kts",
+          "sha256": "ac77fcc08a0cf86a9b123f806e215b1968c66c54e8aef742bcdead4577af2a19",
+          "relevant_lines": [
+            "36: jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17",
+            "42: compileSdk = flutter.compileSdkVersion",
+            "45: sourceCompatibility = JavaVersion.VERSION_17",
+            "46: targetCompatibility = JavaVersion.VERSION_17",
+            "50: minSdk = 24"
+          ]
+        }
+      ]
+    },
+    {
+      "package": "shared_preferences_foundation",
+      "version": "2.6.2",
+      "pubspec_sha256": "bd0d30744d5378c26876b0ca777b239ec9a567af7e821bfd5bae4baf04ff02e0",
+      "environment": {
+        "sdk": "^3.13.0",
+        "flutter": ">=3.47.0"
+      },
+      "plugin": {
+        "implements": "shared_preferences",
+        "platforms": {
+          "ios": {
+            "pluginClass": "SharedPreferencesPlugin",
+            "dartPluginClass": "SharedPreferencesFoundation",
+            "sharedDarwinSource": true
+          },
+          "macos": {
+            "pluginClass": "SharedPreferencesPlugin",
+            "dartPluginClass": "SharedPreferencesFoundation",
+            "sharedDarwinSource": true
+          }
+        }
+      },
+      "dependencies": {
+        "ffi": "^2.1.4",
+        "flutter": {
+          "sdk": "flutter"
+        },
+        "meta": "^1.10.0",
+        "objective_c": "^9.6.2",
+        "shared_preferences_platform_interface": "^2.4.0"
+      },
+      "evidence_files": [
+        {
+          "path": "darwin/shared_preferences_foundation.podspec",
+          "sha256": "9ac7465a3a57d6cc2bf0ff8829df55185869f437cda6243e356c9c2bcc921a29",
+          "relevant_lines": [
+            "18: s.ios.deployment_target = '13.0'",
+            "19: s.osx.deployment_target = '10.15'"
+          ]
+        },
+        {
+          "path": "darwin/shared_preferences_foundation/Package.swift",
+          "sha256": "e0aae125c494d061044a058c54e0e52e3f1cfcb63fa7c430eaa65792b9413269",
+          "relevant_lines": [
+            "12: .iOS(\"13.0\"),"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Plugin/native code, FFI hooks, Android min/compile and iOS Pod/SPM graph must actually compile and run in U2/U3/U4. Known Android24/iOS15 candidate floors and supported host/toolchain constraints remain in freeze-status.md. No absence of build files is treated as native support proof."
+}

@@ -1,0 +1,380 @@
+#0 building with "colima" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 758B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d
+#4 resolve docker.io/library/python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d done
+#4 CACHED
+
+#5 [2/4] RUN python -VV && python -m pip --version
+#5 0.085 Python 3.15.2 (main, Dec  4 2026, 22:34:51) [GCC 14.2.0]
+#5 0.578 pip 26.2.2 from /usr/local/lib/python3.15/site-packages/pip (python 3.15)
+#5 DONE 0.6s
+
+#6 [3/4] RUN python -m pip --isolated install --index-url https://pypi.org/simple --retries 2 --timeout 20 alembic==1.20.1 Authlib==1.9.11 fastapi==0.165.2 pydantic==2.14.4 celery==5.7.0 redis==8.2.0 ipython==9.19.1 itsdangerous==2.2.0 Jinja2==3.1.6 pytest==9.2.0 requests==2.34.2 SQLAlchemy==2.1.10 uvicorn==0.55.0 passlib==1.9.6 bcrypt==5.1.0 sqlalchemy-utils==0.43.0 python-multipart==0.0.34 PyJWT==2.15.1 pytz==2026.6 aiofiles==25.1.0 Pillow==13.0.0 psycopg2==2.9.13 twilio==9.14.0 sqlakeyset==2.0.1796008381 firebase_admin==7.8.0
+#6 0.689 Collecting alembic==1.20.1
+#6 0.733   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#6 0.779 Collecting Authlib==1.9.11
+#6 0.788   Downloading authlib-1.9.11-py2.py3-none-any.whl.metadata (10 kB)
+#6 0.827 Collecting fastapi==0.165.2
+#6 0.835   Downloading fastapi-0.165.2-py3-none-any.whl.metadata (27 kB)
+#6 0.914 Collecting pydantic==2.14.4
+#6 0.922   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#6 0.964 Collecting celery==5.7.0
+#6 0.972   Downloading celery-5.7.0-py3-none-any.whl.metadata (23 kB)
+#6 1.003 Collecting redis==8.2.0
+#6 1.011   Downloading redis-8.2.0-py3-none-any.whl.metadata (18 kB)
+#6 1.046 Collecting ipython==9.19.1
+#6 1.054   Downloading ipython-9.19.1-py3-none-any.whl.metadata (4.6 kB)
+#6 1.071 Collecting itsdangerous==2.2.0
+#6 1.078   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#6 1.095 Collecting Jinja2==3.1.6
+#6 1.103   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#6 1.125 Collecting pytest==9.2.0
+#6 1.132   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+#6 1.154 Collecting requests==2.34.2
+#6 1.161   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#6 1.374 Collecting SQLAlchemy==2.1.10
+#6 1.382   Downloading sqlalchemy-2.1.10-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (9.7 kB)
+#6 1.410 Collecting uvicorn==0.55.0
+#6 1.416   Downloading uvicorn-0.55.0-py3-none-any.whl.metadata (6.8 kB)
+#6 1.433 Collecting passlib==1.9.6
+#6 1.439   Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+#6 1.470 Collecting bcrypt==5.1.0
+#6 1.479   Downloading bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl.metadata (6.2 kB)
+#6 1.499 Collecting sqlalchemy-utils==0.43.0
+#6 1.508   Downloading sqlalchemy_utils-0.43.0-py3-none-any.whl.metadata (3.9 kB)
+#6 1.525 Collecting python-multipart==0.0.34
+#6 1.533   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#6 1.551 Collecting PyJWT==2.15.1
+#6 1.560   Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+#6 1.592 Collecting pytz==2026.6
+#6 1.600   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#6 1.617 Collecting aiofiles==25.1.0
+#6 1.625   Downloading aiofiles-25.1.0-py3-none-any.whl.metadata (6.3 kB)
+#6 1.735 Collecting Pillow==13.0.0
+#6 1.743   Downloading pillow-13.0.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.1 kB)
+#6 1.777 Collecting psycopg2==2.9.13
+#6 1.787   Downloading psycopg2-2.9.13.tar.gz (378 kB)
+#6 1.851   Installing build dependencies: started
+#6 2.352   Installing build dependencies: finished with status 'done'
+#6 2.353   Getting requirements to build wheel: started
+#6 2.574   Getting requirements to build wheel: finished with status 'done'
+#6 2.575   Preparing metadata (pyproject.toml): started
+#6 2.696   Preparing metadata (pyproject.toml): finished with status 'done'
+#6 2.924 Collecting twilio==9.14.0
+#6 2.934   Downloading twilio-9.14.0-py2.py3-none-any.whl.metadata (13 kB)
+#6 2.962 Collecting sqlakeyset==2.0.1796008381
+#6 2.972   Downloading sqlakeyset-2.0.1796008381-py3-none-any.whl.metadata (9.1 kB)
+#6 2.994 Collecting firebase_admin==7.8.0
+#6 3.003   Downloading firebase_admin-7.8.0-py3-none-any.whl.metadata (1.7 kB)
+#6 3.024 Collecting Mako (from alembic==1.20.1)
+#6 3.031   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#6 3.053 Collecting typing-extensions>=4.12 (from alembic==1.20.1)
+#6 3.062   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#6 3.189 Collecting cryptography>=45.0.1 (from Authlib==1.9.11)
+#6 3.196   Downloading cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl.metadata (4.5 kB)
+#6 3.213 Collecting joserfc>=1.6.8 (from Authlib==1.9.11)
+#6 3.220   Downloading joserfc-1.8.0-py3-none-any.whl.metadata (3.1 kB)
+#6 3.242 Collecting starlette>=1.6.0 (from fastapi==0.165.2)
+#6 3.250   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#6 3.269 Collecting anyio>=4.1.0 (from fastapi==0.165.2)
+#6 3.277   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#6 3.294 Collecting typing-inspection>=0.4.2 (from fastapi==0.165.2)
+#6 3.301   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#6 3.315 Collecting annotated-doc>=0.0.2 (from fastapi==0.165.2)
+#6 3.323   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#6 3.343 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.165.2)
+#6 3.350   Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+#6 3.366 Collecting annotated-types>=0.6.0 (from pydantic==2.14.4)
+#6 3.373   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#6 3.828 Collecting pydantic-core==2.50.5 (from pydantic==2.14.4)
+#6 3.837   Downloading pydantic_core-2.50.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#6 3.857 Collecting billiard>=4.3.2 (from celery==5.7.0)
+#6 3.864   Downloading billiard-4.3.2-py3-none-any.whl.metadata (5.0 kB)
+#6 3.887 Collecting kombu>=5.7.0 (from celery==5.7.0)
+#6 3.896   Downloading kombu-5.7.0-py3-none-any.whl.metadata (17 kB)
+#6 3.914 Collecting vine<6.0,>=5.1.0 (from celery==5.7.0)
+#6 3.922   Downloading vine-5.1.0-py3-none-any.whl.metadata (2.7 kB)
+#6 3.940 Collecting click<9.0,>=8.3.1 (from celery==5.7.0)
+#6 3.949   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#6 3.964 Collecting click-didyoumean>=0.3.1 (from celery==5.7.0)
+#6 3.972   Downloading click_didyoumean-0.3.1-py3-none-any.whl.metadata (3.9 kB)
+#6 3.987 Collecting click-repl>=0.4.1 (from celery==5.7.0)
+#6 3.994   Downloading click_repl-0.4.1-py3-none-any.whl.metadata (3.7 kB)
+#6 4.009 Collecting click-plugins>=1.1.1.2 (from celery==5.7.0)
+#6 4.016   Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl.metadata (6.5 kB)
+#6 4.032 Collecting python-dateutil==2.9.0.post0 (from celery==5.7.0)
+#6 4.039   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#6 4.056 Collecting tzlocal (from celery==5.7.0)
+#6 4.064   Downloading tzlocal-5.4.5-py3-none-any.whl.metadata (7.7 kB)
+#6 4.079 Collecting ipython-pygments-lexers>=1.0.0 (from ipython==9.19.1)
+#6 4.087   Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl.metadata (1.5 kB)
+#6 4.102 Collecting jedi>=0.18.2 (from ipython==9.19.1)
+#6 4.110   Downloading jedi-0.20.1-py2.py3-none-any.whl.metadata (23 kB)
+#6 4.128 Collecting matplotlib-inline>=0.1.6 (from ipython==9.19.1)
+#6 4.135   Downloading matplotlib_inline-0.2.2-py3-none-any.whl.metadata (2.4 kB)
+#6 4.148 Collecting pexpect>4.6 (from ipython==9.19.1)
+#6 4.156   Downloading pexpect-4.9.0-py2.py3-none-any.whl.metadata (2.5 kB)
+#6 4.179 Collecting prompt_toolkit<3.1.0,>=3.0.41 (from ipython==9.19.1)
+#6 4.186   Downloading prompt_toolkit-3.0.53-py3-none-any.whl.metadata (6.4 kB)
+#6 4.237 Collecting psutil>=7 (from ipython==9.19.1)
+#6 4.246   Downloading psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (22 kB)
+#6 4.267 Collecting pygments>=2.14.0 (from ipython==9.19.1)
+#6 4.275   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#6 4.290 Collecting stack_data>=0.6.0 (from ipython==9.19.1)
+#6 4.298   Downloading stack_data-0.6.3-py3-none-any.whl.metadata (18 kB)
+#6 4.316 Collecting traitlets>=5.13.0 (from ipython==9.19.1)
+#6 4.323   Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+#6 4.366 Collecting MarkupSafe>=2.0 (from Jinja2==3.1.6)
+#6 4.375   Downloading markupsafe-3.0.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#6 4.388 Collecting iniconfig>=2 (from pytest==9.2.0)
+#6 4.396   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#6 4.413 Collecting packaging>=24 (from pytest==9.2.0)
+#6 4.420   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#6 4.436 Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+#6 4.443   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#6 4.533 Collecting charset_normalizer<4,>=2 (from requests==2.34.2)
+#6 4.541   Downloading charset_normalizer-3.5.3-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (43 kB)
+#6 4.563 Collecting idna<4,>=2.5 (from requests==2.34.2)
+#6 4.571   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#6 4.592 Collecting urllib3<3,>=1.26 (from requests==2.34.2)
+#6 4.600   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#6 4.619 Collecting certifi>=2023.5.7 (from requests==2.34.2)
+#6 4.627   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#6 4.642 Collecting h11>=0.8 (from uvicorn==0.55.0)
+#6 4.649   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#6 4.962 Collecting aiohttp>=3.8.4 (from twilio==9.14.0)
+#6 4.971   Downloading aiohttp-3.14.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#6 4.989 Collecting aiohttp-retry>=2.8.3 (from twilio==9.14.0)
+#6 4.997   Downloading aiohttp_retry-2.9.1-py3-none-any.whl.metadata (8.8 kB)
+#6 5.017 Collecting cachecontrol>=0.14.4 (from firebase_admin==7.8.0)
+#6 5.024   Downloading cachecontrol-0.15.0-py3-none-any.whl.metadata (2.5 kB)
+#6 5.049 Collecting google-api-core<3.0.0dev,>=2.44.0 (from google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.058   Downloading google_api_core-2.45.0-py3-none-any.whl.metadata (3.2 kB)
+#6 5.080 Collecting google-cloud-firestore>=2.34.1 (from firebase_admin==7.8.0)
+#6 5.088   Downloading google_cloud_firestore-2.34.2-py3-none-any.whl.metadata (9.5 kB)
+#6 5.110 Collecting google-cloud-storage>=3.17.1 (from firebase_admin==7.8.0)
+#6 5.116   Downloading google_cloud_storage-3.17.3-py3-none-any.whl.metadata (14 kB)
+#6 5.140 Collecting httpx==0.28.1 (from httpx[http2]==0.28.1->firebase_admin==7.8.0)
+#6 5.147   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#6 5.165 Collecting httpcore==1.* (from httpx==0.28.1->httpx[http2]==0.28.1->firebase_admin==7.8.0)
+#6 5.174   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#6 5.195 Collecting h2<5,>=3 (from httpx[http2]==0.28.1->firebase_admin==7.8.0)
+#6 5.205   Downloading h2-4.4.1-py3-none-any.whl.metadata (3.8 kB)
+#6 5.220 Collecting six>=1.5 (from python-dateutil==2.9.0.post0->celery==5.7.0)
+#6 5.228   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#6 5.249 Collecting googleapis-common-protos<2.0.0,>=1.69.2 (from google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.258   Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+#6 5.351 Collecting protobuf<8.0.0,>=6.33.5 (from google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.357   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl.metadata (595 bytes)
+#6 5.377 Collecting proto-plus<2.0.0,>=1.26.1 (from google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.384   Downloading proto_plus-1.29.0-py3-none-any.whl.metadata (2.2 kB)
+#6 5.413 Collecting google-auth<3.0.0,>=2.14.1 (from google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.420   Downloading google_auth-2.63.3-py3-none-any.whl.metadata (6.0 kB)
+#6 5.781 Collecting grpcio<2.0.0,>=1.59.0 (from google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.790   Downloading grpcio-1.86.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (3.8 kB)
+#6 5.818 Collecting grpcio-status<2.0.0,>=1.59.0 (from google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.827   Downloading grpcio_status-1.86.0-py3-none-any.whl.metadata (1.3 kB)
+#6 5.849 Collecting pyasn1-modules>=0.2.1 (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 5.856   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#6 5.877 Collecting hyperframe<7,>=6.1 (from h2<5,>=3->httpx[http2]==0.28.1->firebase_admin==7.8.0)
+#6 5.885   Downloading hyperframe-6.1.0-py3-none-any.whl.metadata (4.3 kB)
+#6 5.899 Collecting hpack<5,>=4.2 (from h2<5,>=3->httpx[http2]==0.28.1->firebase_admin==7.8.0)
+#6 5.906   Downloading hpack-4.2.0-py3-none-any.whl.metadata (3.3 kB)
+#6 5.933 Collecting wcwidth>=0.1.4 (from prompt_toolkit<3.1.0,>=3.0.41->ipython==9.19.1)
+#6 5.942   Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (26 kB)
+#6 5.962 Collecting aiohappyeyeballs>=2.5.0 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 5.970   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#6 5.984 Collecting aiosignal>=1.4.0 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 5.992   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#6 6.010 Collecting attrs>=17.3.0 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 6.018   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#6 6.063 Collecting frozenlist>=1.1.1 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 6.070   Downloading frozenlist-1.8.0-py3-none-any.whl.metadata (20 kB)
+#6 6.244 Collecting multidict<8.0,>=4.5 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 6.252   Downloading multidict-7.2.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (6.1 kB)
+#6 6.304 Collecting propcache>=0.2.0 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 6.313   Downloading propcache-0.5.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (25 kB)
+#6 6.486 Collecting yarl<2.0,>=1.25.1 (from aiohttp>=3.8.4->twilio==9.14.0)
+#6 6.495   Downloading yarl-1.25.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (111 kB)
+#6 6.589 Collecting msgpack<2.0.0,>=0.5.2 (from cachecontrol>=0.14.4->firebase_admin==7.8.0)
+#6 6.598   Downloading msgpack-1.2.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (8.3 kB)
+#6 6.673 Collecting cffi>=2.0.0 (from cryptography>=45.0.1->Authlib==1.9.11)
+#6 6.682   Downloading cffi-2.1.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.5 kB)
+#6 6.697 Collecting pycparser (from cffi>=2.0.0->cryptography>=45.0.1->Authlib==1.9.11)
+#6 6.705   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#6 6.726 Collecting google-cloud-core<3.0.0,>=2.0.0 (from google-cloud-firestore>=2.34.1->firebase_admin==7.8.0)
+#6 6.735   Downloading google_cloud_core-2.8.0-py3-none-any.whl.metadata (2.9 kB)
+#6 6.756 Collecting google-resumable-media<3.0.0,>=2.7.2 (from google-cloud-storage>=3.17.1->firebase_admin==7.8.0)
+#6 6.762   Downloading google_resumable_media-2.11.0-py3-none-any.whl.metadata (2.3 kB)
+#6 6.802 Collecting google-crc32c<2.0.0,>=1.6.0 (from google-cloud-storage>=3.17.1->firebase_admin==7.8.0)
+#6 6.991   Downloading google_crc32c-1.9.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (2.2 kB)
+#6 7.014 Collecting parso<0.9.0,>=0.8.7 (from jedi>=0.18.2->ipython==9.19.1)
+#6 7.022   Downloading parso-0.8.7-py2.py3-none-any.whl.metadata (8.2 kB)
+#6 7.043 Collecting amqp>=5.4.2 (from kombu>=5.7.0->celery==5.7.0)
+#6 7.051   Downloading amqp-5.4.2-py3-none-any.whl.metadata (9.4 kB)
+#6 7.068 Collecting ptyprocess>=0.5 (from pexpect>4.6->ipython==9.19.1)
+#6 7.076   Downloading ptyprocess-0.7.0-py2.py3-none-any.whl.metadata (1.3 kB)
+#6 7.099 Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0dev,>=2.44.0->google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != "PyPy"->firebase_admin==7.8.0)
+#6 7.108   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#6 7.127 Collecting executing>=1.2.0 (from stack_data>=0.6.0->ipython==9.19.1)
+#6 7.135   Downloading executing-2.3.0-py3-none-any.whl.metadata (9.1 kB)
+#6 7.152 Collecting asttokens>=2.1.0 (from stack_data>=0.6.0->ipython==9.19.1)
+#6 7.159   Downloading asttokens-3.0.2-py3-none-any.whl.metadata (5.7 kB)
+#6 7.173 Collecting pure-eval (from stack_data>=0.6.0->ipython==9.19.1)
+#6 7.181   Downloading pure_eval-0.2.4-py3-none-any.whl.metadata (6.4 kB)
+#6 7.199 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#6 7.233 Downloading authlib-1.9.11-py2.py3-none-any.whl (267 kB)
+#6 7.266 Downloading fastapi-0.165.2-py3-none-any.whl (160 kB)
+#6 7.290 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#6 7.343 Downloading celery-5.7.0-py3-none-any.whl (519 kB)
+#6 7.398 Downloading redis-8.2.0-py3-none-any.whl (732 kB)
+#6 7.474    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 732.9/732.9 kB 9.7 MB/s  0:00:00
+#6 7.482 Downloading ipython-9.19.1-py3-none-any.whl (649 kB)
+#6 7.546    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 649.9/649.9 kB 10.3 MB/s  0:00:00
+#6 7.554 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#6 7.565 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#6 7.588 Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+#6 7.635 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#6 7.655 Downloading sqlalchemy-2.1.10-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (4.6 MB)
+#6 8.067    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 11.3 MB/s  0:00:00
+#6 8.075 Downloading uvicorn-0.55.0-py3-none-any.whl (87 kB)
+#6 8.094 Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+#6 8.132 Downloading bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl (257 kB)
+#6 8.163 Downloading sqlalchemy_utils-0.43.0-py3-none-any.whl (90 kB)
+#6 8.181 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#6 8.192 Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+#6 8.205 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#6 8.262 Downloading aiofiles-25.1.0-py3-none-any.whl (14 kB)
+#6 8.273 Downloading pillow-13.0.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (6.5 MB)
+#6 8.872    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 10.9 MB/s  0:00:00
+#6 8.881 Downloading twilio-9.14.0-py2.py3-none-any.whl (2.5 MB)
+#6 9.109    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 11.1 MB/s  0:00:00
+#6 9.117 Downloading sqlakeyset-2.0.1796008381-py3-none-any.whl (27 kB)
+#6 9.129 Downloading firebase_admin-7.8.0-py3-none-any.whl (145 kB)
+#6 9.151 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#6 9.168 Downloading pydantic_core-2.50.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#6 9.357    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 11.3 MB/s  0:00:00
+#6 9.365 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#6 9.395 Downloading charset_normalizer-3.5.3-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (241 kB)
+#6 9.426 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#6 9.449 Downloading google_api_core-2.45.0-py3-none-any.whl (235 kB)
+#6 9.479 Downloading google_auth-2.63.3-py3-none-any.whl (275 kB)
+#6 9.515 Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+#6 9.552 Downloading grpcio-1.86.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (7.2 MB)
+#6 10.19    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 11.5 MB/s  0:00:00
+#6 10.19 Downloading grpcio_status-1.86.0-py3-none-any.whl (15 kB)
+#6 10.20 Downloading h2-4.4.1-py3-none-any.whl (62 kB)
+#6 10.22 Downloading hpack-4.2.0-py3-none-any.whl (34 kB)
+#6 10.23 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#6 10.25 Downloading hyperframe-6.1.0-py3-none-any.whl (13 kB)
+#6 10.26 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#6 10.27 Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+#6 10.29 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#6 10.30 Downloading prompt_toolkit-3.0.53-py3-none-any.whl (392 kB)
+#6 10.34 Downloading proto_plus-1.29.0-py3-none-any.whl (50 kB)
+#6 10.36 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_aarch64.whl (344 kB)
+#6 10.40 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#6 10.42 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#6 10.44 Downloading vine-5.1.0-py3-none-any.whl (9.6 kB)
+#6 10.45 Downloading aiohttp-3.14.5-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (1.9 MB)
+#6 10.61    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 11.4 MB/s  0:00:00
+#6 10.62 Downloading multidict-7.2.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (502 kB)
+#6 10.68 Downloading yarl-1.25.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (116 kB)
+#6 10.70 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#6 10.71 Downloading aiohttp_retry-2.9.1-py3-none-any.whl (10.0 kB)
+#6 10.72 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#6 10.73 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#6 10.74 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#6 10.75 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#6 10.78 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#6 10.79 Downloading billiard-4.3.2-py3-none-any.whl (90 kB)
+#6 10.81 Downloading cachecontrol-0.15.0-py3-none-any.whl (22 kB)
+#6 10.82 Downloading msgpack-1.2.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (455 kB)
+#6 10.88 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#6 10.90 Downloading click_didyoumean-0.3.1-py3-none-any.whl (3.6 kB)
+#6 10.91 Downloading click_plugins-1.1.1.2-py2.py3-none-any.whl (11 kB)
+#6 10.92 Downloading click_repl-0.4.1-py3-none-any.whl (14 kB)
+#6 10.93 Downloading cryptography-51.0.1-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl (5.1 MB)
+#6 11.38    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 11.3 MB/s  0:00:00
+#6 11.39 Downloading cffi-2.1.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (222 kB)
+#6 11.42 Downloading frozenlist-1.8.0-py3-none-any.whl (13 kB)
+#6 11.43 Downloading google_cloud_firestore-2.34.2-py3-none-any.whl (445 kB)
+#6 11.48 Downloading google_cloud_core-2.8.0-py3-none-any.whl (31 kB)
+#6 11.49 Downloading google_cloud_storage-3.17.3-py3-none-any.whl (349 kB)
+#6 11.54 Downloading google_crc32c-1.9.1-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (40 kB)
+#6 11.55 Downloading google_resumable_media-2.11.0-py3-none-any.whl (81 kB)
+#6 11.57 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#6 11.58 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#6 11.59 Downloading ipython_pygments_lexers-1.2.0-py3-none-any.whl (8.7 kB)
+#6 11.60 Downloading jedi-0.20.1-py2.py3-none-any.whl (4.9 MB)
+#6 12.03    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 11.4 MB/s  0:00:00
+#6 12.04 Downloading parso-0.8.7-py2.py3-none-any.whl (107 kB)
+#6 12.06 Downloading joserfc-1.8.0-py3-none-any.whl (73 kB)
+#6 12.07 Downloading kombu-5.7.0-py3-none-any.whl (266 kB)
+#6 12.10 Downloading amqp-5.4.2-py3-none-any.whl (51 kB)
+#6 12.12 Downloading markupsafe-3.0.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#6 12.13 Downloading matplotlib_inline-0.2.2-py3-none-any.whl (9.5 kB)
+#6 12.14 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#6 12.16 Downloading pexpect-4.9.0-py2.py3-none-any.whl (63 kB)
+#6 12.18 Downloading propcache-0.5.4-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (232 kB)
+#6 12.21 Downloading psutil-7.2.2-cp36-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (156 kB)
+#6 12.23 Downloading ptyprocess-0.7.0-py2.py3-none-any.whl (13 kB)
+#6 12.24 Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#6 12.27 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#6 12.29 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#6 12.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 11.1 MB/s  0:00:00
+#6 12.40 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#6 12.42 Downloading stack_data-0.6.3-py3-none-any.whl (24 kB)
+#6 12.43 Downloading asttokens-3.0.2-py3-none-any.whl (28 kB)
+#6 12.44 Downloading executing-2.3.0-py3-none-any.whl (29 kB)
+#6 12.45 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#6 12.47 Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+#6 12.49 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#6 12.50 Downloading wcwidth-0.9.6-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (830 kB)
+#6 12.58    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 830.3/830.3 kB 11.2 MB/s  0:00:00
+#6 12.58 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#6 12.60 Downloading pure_eval-0.2.4-py3-none-any.whl (11 kB)
+#6 12.61 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#6 12.63 Downloading tzlocal-5.4.5-py3-none-any.whl (18 kB)
+#6 12.81 Building wheels for collected packages: psycopg2
+#6 12.81   Building wheel for psycopg2 (pyproject.toml): started
+#6 17.04   Building wheel for psycopg2 (pyproject.toml): finished with status 'done'
+#6 17.04   Created wheel for psycopg2: filename=psycopg2-2.9.13-cp315-cp315-linux_aarch64.whl size=531522 sha256=54b2089ba71acdab636b79dc2eb08aece123676f60673c79e6605cfcb979eae9
+#6 17.04   Stored in directory: /root/.cache/pip/wheels/79/f1/b7/c97862afd3abcdc1e95cc682dcd1c2dedcfbc8ea7860c18e8b
+#6 17.05 Successfully built psycopg2
+#6 17.15 Installing collected packages: pytz, pure-eval, ptyprocess, wcwidth, vine, urllib3, tzlocal, typing-extensions, traitlets, six, redis, python-multipart, PyJWT, pygments, pycparser, pyasn1, psycopg2, psutil, protobuf, propcache, pluggy, Pillow, pexpect, passlib, parso, packaging, multidict, msgpack, MarkupSafe, itsdangerous, iniconfig, idna, hyperframe, hpack, h11, google-crc32c, frozenlist, executing, click, charset_normalizer, certifi, billiard, bcrypt, attrs, asttokens, annotated-types, annotated-doc, aiohappyeyeballs, aiofiles, yarl, uvicorn, typing-inspection, stack_data, SQLAlchemy, requests, python-dateutil, pytest, pydantic-core, pyasn1-modules, proto-plus, prompt_toolkit, opentelemetry-api, matplotlib-inline, Mako, Jinja2, jedi, ipython-pygments-lexers, httpcore, h2, grpcio, googleapis-common-protos, google-resumable-media, click-plugins, click-didyoumean, cffi, anyio, amqp, aiosignal, starlette, sqlalchemy-utils, sqlakeyset, pydantic, kombu, ipython, httpx, grpcio-status, cryptography, click-repl, cachecontrol, alembic, aiohttp, joserfc, google-auth, fastapi, celery, aiohttp-retry, twilio, google-api-core, Authlib, google-cloud-core, google-cloud-storage, google-cloud-firestore, firebase_admin
+#6 25.05 
+#6 25.05 Successfully installed Authlib-1.9.11 Jinja2-3.1.6 Mako-1.4.3 MarkupSafe-3.0.4 Pillow-13.0.0 PyJWT-2.15.1 SQLAlchemy-2.1.10 aiofiles-25.1.0 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiohttp-retry-2.9.1 aiosignal-1.4.0 alembic-1.20.1 amqp-5.4.2 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 asttokens-3.0.2 attrs-26.1.0 bcrypt-5.1.0 billiard-4.3.2 cachecontrol-0.15.0 celery-5.7.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 click-didyoumean-0.3.1 click-plugins-1.1.1.2 click-repl-0.4.1 cryptography-51.0.1 executing-2.3.0 fastapi-0.165.2 firebase_admin-7.8.0 frozenlist-1.8.0 google-api-core-2.45.0 google-auth-2.63.3 google-cloud-core-2.8.0 google-cloud-firestore-2.34.2 google-cloud-storage-3.17.3 google-crc32c-1.9.1 google-resumable-media-2.11.0 googleapis-common-protos-1.76.0 grpcio-1.86.0 grpcio-status-1.86.0 h11-0.16.0 h2-4.4.1 hpack-4.2.0 httpcore-1.0.9 httpx-0.28.1 hyperframe-6.1.0 idna-3.21 iniconfig-2.3.1 ipython-9.19.1 ipython-pygments-lexers-1.2.0 itsdangerous-2.2.0 jedi-0.20.1 joserfc-1.8.0 kombu-5.7.0 matplotlib-inline-0.2.2 msgpack-1.2.4 multidict-7.2.1 opentelemetry-api-1.46.1 packaging-26.4 parso-0.8.7 passlib-1.9.6 pexpect-4.9.0 pluggy-1.7.0 prompt_toolkit-3.0.53 propcache-0.5.4 proto-plus-1.29.0 protobuf-7.36.2 psutil-7.2.2 psycopg2-2.9.13 ptyprocess-0.7.0 pure-eval-0.2.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-9.2.0 python-dateutil-2.9.0.post0 python-multipart-0.0.34 pytz-2026.6 redis-8.2.0 requests-2.34.2 six-1.17.0 sqlakeyset-2.0.1796008381 sqlalchemy-utils-0.43.0 stack_data-0.6.3 starlette-1.10.0 traitlets-5.16.1 twilio-9.14.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzlocal-5.4.5 urllib3-2.8.0 uvicorn-0.55.0 vine-5.1.0 wcwidth-0.9.6 yarl-1.25.1
+#6 25.05 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#6 25.05 
+#6 25.05 [notice] A new release of pip is available: 26.2.2 -> 26.3
+#6 25.05 [notice] To update, run: pip install --upgrade pip
+#6 DONE 25.4s
+
+#7 [4/4] RUN python -m pip check && python -m pip list --format=json
+#7 0.322 No broken requirements found.
+#7 0.456 [{"name": "aiofiles", "version": "25.1.0"}, {"name": "aiohappyeyeballs", "version": "2.7.1"}, {"name": "aiohttp", "version": "3.14.5"}, {"name": "aiohttp-retry", "version": "2.9.1"}, {"name": "aiosignal", "version": "1.4.0"}, {"name": "alembic", "version": "1.20.1"}, {"name": "amqp", "version": "5.4.2"}, {"name": "annotated-doc", "version": "0.0.7"}, {"name": "annotated-types", "version": "0.8.0"}, {"name": "anyio", "version": "4.16.0"}, {"name": "asttokens", "version": "3.0.2"}, {"name": "attrs", "version": "26.1.0"}, {"name": "Authlib", "version": "1.9.11"}, {"name": "bcrypt", "version": "5.1.0"}, {"name": "billiard", "version": "4.3.2"}, {"name": "CacheControl", "version": "0.15.0"}, {"name": "celery", "version": "5.7.0"}, {"name": "certifi", "version": "2026.11.20"}, {"name": "cffi", "version": "2.1.1"}, {"name": "charset-normalizer", "version": "3.5.3"}, {"name": "click", "version": "8.5.1"}, {"name": "click-didyoumean", "version": "0.3.1"}, {"name": "click-plugins", "version": "1.1.1.2"}, {"name": "click-repl", "version": "0.4.1"}, {"name": "cryptography", "version": "51.0.1"}, {"name": "executing", "version": "2.3.0"}, {"name": "fastapi", "version": "0.165.2"}, {"name": "firebase_admin", "version": "7.8.0"}, {"name": "frozenlist", "version": "1.8.0"}, {"name": "google-api-core", "version": "2.45.0"}, {"name": "google-auth", "version": "2.63.3"}, {"name": "google-cloud-core", "version": "2.8.0"}, {"name": "google-cloud-firestore", "version": "2.34.2"}, {"name": "google-cloud-storage", "version": "3.17.3"}, {"name": "google-crc32c", "version": "1.9.1"}, {"name": "google-resumable-media", "version": "2.11.0"}, {"name": "googleapis-common-protos", "version": "1.76.0"}, {"name": "grpcio", "version": "1.86.0"}, {"name": "grpcio-status", "version": "1.86.0"}, {"name": "h11", "version": "0.16.0"}, {"name": "h2", "version": "4.4.1"}, {"name": "hpack", "version": "4.2.0"}, {"name": "httpcore", "version": "1.0.9"}, {"name": "httpx", "version": "0.28.1"}, {"name": "hyperframe", "version": "6.1.0"}, {"name": "idna", "version": "3.21"}, {"name": "iniconfig", "version": "2.3.1"}, {"name": "ipython", "version": "9.19.1"}, {"name": "ipython_pygments_lexers", "version": "1.2.0"}, {"name": "itsdangerous", "version": "2.2.0"}, {"name": "jedi", "version": "0.20.1"}, {"name": "Jinja2", "version": "3.1.6"}, {"name": "joserfc", "version": "1.8.0"}, {"name": "kombu", "version": "5.7.0"}, {"name": "Mako", "version": "1.4.3"}, {"name": "MarkupSafe", "version": "3.0.4"}, {"name": "matplotlib-inline", "version": "0.2.2"}, {"name": "msgpack", "version": "1.2.4"}, {"name": "multidict", "version": "7.2.1"}, {"name": "opentelemetry-api", "version": "1.46.1"}, {"name": "packaging", "version": "26.4"}, {"name": "parso", "version": "0.8.7"}, {"name": "passlib", "version": "1.9.6"}, {"name": "pexpect", "version": "4.9.0"}, {"name": "pillow", "version": "13.0.0"}, {"name": "pip", "version": "26.2.2"}, {"name": "pluggy", "version": "1.7.0"}, {"name": "prompt_toolkit", "version": "3.0.53"}, {"name": "propcache", "version": "0.5.4"}, {"name": "proto-plus", "version": "1.29.0"}, {"name": "protobuf", "version": "7.36.2"}, {"name": "psutil", "version": "7.2.2"}, {"name": "psycopg2", "version": "2.9.13"}, {"name": "ptyprocess", "version": "0.7.0"}, {"name": "pure_eval", "version": "0.2.4"}, {"name": "pyasn1", "version": "0.6.5"}, {"name": "pyasn1_modules", "version": "0.4.2"}, {"name": "pycparser", "version": "3.12"}, {"name": "pydantic", "version": "2.14.4"}, {"name": "pydantic_core", "version": "2.50.5"}, {"name": "Pygments", "version": "2.21.0"}, {"name": "PyJWT", "version": "2.15.1"}, {"name": "pytest", "version": "9.2.0"}, {"name": "python-dateutil", "version": "2.9.0.post0"}, {"name": "python-multipart", "version": "0.0.34"}, {"name": "pytz", "version": "2026.6"}, {"name": "redis", "version": "8.2.0"}, {"name": "requests", "version": "2.34.2"}, {"name": "six", "version": "1.17.0"}, {"name": "sqlakeyset", "version": "2.0.1796008381"}, {"name": "SQLAlchemy", "version": "2.1.10"}, {"name": "SQLAlchemy-Utils", "version": "0.43.0"}, {"name": "stack-data", "version": "0.6.3"}, {"name": "starlette", "version": "1.10.0"}, {"name": "traitlets", "version": "5.16.1"}, {"name": "twilio", "version": "9.14.0"}, {"name": "typing_extensions", "version": "4.16.0"}, {"name": "typing-inspection", "version": "0.4.5"}, {"name": "tzlocal", "version": "5.4.5"}, {"name": "urllib3", "version": "2.8.0"}, {"name": "uvicorn", "version": "0.55.0"}, {"name": "vine", "version": "5.1.0"}, {"name": "wcwidth", "version": "0.9.6"}, {"name": "yarl", "version": "1.25.1"}]
+#7 DONE 0.6s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 7.7s done
+#8 exporting manifest sha256:e237ebe196f58af803c6f0a0113432b13cc3425c80e35ab645593213121bb1f4 0.0s done
+#8 exporting config sha256:0f0e1a7319c1cc06ff7da57b8bd47b7ed65d1b069738fcc8574be9b7fe1c2505 done
+#8 exporting attestation manifest sha256:3c014474cf1ca0adb6145c098f73efa519af5e2098ab034f1e6f1e66a584fdd7 0.0s done
+#8 exporting manifest list sha256:1c7176c84d950ecb41cad590b91ec8287a3c46c0ad96d9bbfa7610177497dbeb done
+#8 naming to moby-dangling@sha256:1c7176c84d950ecb41cad590b91ec8287a3c46c0ad96d9bbfa7610177497dbeb done
+#8 unpacking to moby-dangling@sha256:1c7176c84d950ecb41cad590b91ec8287a3c46c0ad96d9bbfa7610177497dbeb
+#8 unpacking to moby-dangling@sha256:1c7176c84d950ecb41cad590b91ec8287a3c46c0ad96d9bbfa7610177497dbeb 2.0s done
+#8 DONE 9.7s

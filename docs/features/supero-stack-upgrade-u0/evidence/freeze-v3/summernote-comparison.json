@@ -1,0 +1,98 @@
+{
+  "fetched": "2026-12-06T08:16:31.413575+00:00",
+  "chrome": "Google Chrome 158.0.8127.108",
+  "cases": {
+    "legacy": {
+      "browser_exit": 0,
+      "checks": {
+        "html": true,
+        "focus": true,
+        "undo": true,
+        "redo": true,
+        "clear": true,
+        "insertTable": true,
+        "toolbar": true,
+        "sourceView": true,
+        "uploadCallback": true,
+        "dispose": true
+      },
+      "asset_hashes": {
+        "jquery.min.js": "f36844906ad2309877aae3121b87fb15b9e09803cb4c333adc7e1e35ac92e14b",
+        "summernote-lite.min.js": "5d2cfdaf54ba609ce1c186629618e6faf476c0c043b0ffaf8008fad91b197de5",
+        "summernote-lite.min.css": "116125d00ac7d9c2ee2de09d381c5f678b81cf29474b58d4387890962d46cf4e"
+      },
+      "registry": {}
+    },
+    "candidate": {
+      "browser_exit": 0,
+      "checks": {
+        "error": "TypeError: r(...).now is not a function"
+      },
+      "asset_hashes": {
+        "jquery.min.js": "86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339",
+        "summernote-lite.min.js": "584d79169efb7ab0b91acaa00b34e83aaa2fedbcaf912a48b73da4a947c97a47",
+        "summernote-lite.min.css": "de26528812c62b0cd48fd776a22905acbe7de8cf02e993da8542c5e45e310010"
+      },
+      "registry": {
+        "jquery": {
+          "url": "https://registry.npmjs.org/jquery/4.1.0",
+          "version": "4.1.0",
+          "license": "MIT",
+          "tarball": "https://registry.npmjs.org/jquery/-/jquery-4.1.0.tgz",
+          "integrity": "sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw=="
+        },
+        "summernote": {
+          "url": "https://registry.npmjs.org/summernote/0.9.1",
+          "version": "0.9.1",
+          "license": "MIT",
+          "tarball": "https://registry.npmjs.org/summernote/-/summernote-0.9.1.tgz",
+          "integrity": "sha512-5Hfuey6+N0XIbk8ZpkGEVDmrkRVRHZWKBhw/072i9/TJLaWUKboB+KOyyd6AzDP2CQs1O6or4zRTU8HY30kt4w=="
+        }
+      }
+    },
+    "candidate-with-migrate": {
+      "browser_exit": 0,
+      "checks": {
+        "html": true,
+        "focus": true,
+        "undo": true,
+        "redo": true,
+        "clear": true,
+        "insertTable": true,
+        "toolbar": true,
+        "sourceView": true,
+        "uploadCallback": true,
+        "dispose": true
+      },
+      "asset_hashes": {
+        "jquery.min.js": "86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339",
+        "summernote-lite.min.js": "584d79169efb7ab0b91acaa00b34e83aaa2fedbcaf912a48b73da4a947c97a47",
+        "summernote-lite.min.css": "de26528812c62b0cd48fd776a22905acbe7de8cf02e993da8542c5e45e310010",
+        "jquery-migrate.min.js": "3bf3d2b2fd7dd169fe1897f0e5eb18aff602e6d75b0318ad6dc598d98c07c7b8"
+      },
+      "registry": {
+        "jquery": {
+          "url": "https://registry.npmjs.org/jquery/4.1.0",
+          "version": "4.1.0",
+          "license": "MIT",
+          "tarball": "https://registry.npmjs.org/jquery/-/jquery-4.1.0.tgz",
+          "integrity": "sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw=="
+        },
+        "summernote": {
+          "url": "https://registry.npmjs.org/summernote/0.9.1",
+          "version": "0.9.1",
+          "license": "MIT",
+          "tarball": "https://registry.npmjs.org/summernote/-/summernote-0.9.1.tgz",
+          "integrity": "sha512-5Hfuey6+N0XIbk8ZpkGEVDmrkRVRHZWKBhw/072i9/TJLaWUKboB+KOyyd6AzDP2CQs1O6or4zRTU8HY30kt4w=="
+        },
+        "jquery-migrate": {
+          "url": "https://registry.npmjs.org/jquery-migrate/4.0.2",
+          "version": "4.0.2",
+          "license": "MIT",
+          "tarball": "https://registry.npmjs.org/jquery-migrate/-/jquery-migrate-4.0.2.tgz",
+          "integrity": "sha512-J15ilpECoAsObLv2robklj0qf1qt9QCnZwwNcJAXkM7dIiOgcac2dqC3HgDtUF0fmRwKZa/ggTkxTj9S4Vk+HQ=="
+        }
+      }
+    }
+  }
+}

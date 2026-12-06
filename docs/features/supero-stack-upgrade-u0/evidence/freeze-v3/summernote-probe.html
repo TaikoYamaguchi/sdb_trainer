@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'">
+<link rel="stylesheet" href="summernote-lite.min.css">
+<script src="jquery.min.js"></script><script src="summernote-lite.min.js"></script>
+<div id="editor"></div><pre id="result">PENDING</pre>
+<script>
+const results = {};
+try {
+  const editor = $('#editor');
+  const picked = [];
+  editor.summernote({height: 200, callbacks: {
+    onImageUpload: files => picked.push(...Array.from(files, f => f.name))
+  }});
+  const command = (name, ...args) => editor.summernote(name, ...args);
+  const content = '<p><b>공지</b><a href="#notice">link</a></p><table><tbody><tr><td>A</td><td>B</td></tr></tbody></table><img src="0"><img src="1"><video src="#clip"></video><pre><code>sample</code></pre>';
+  command('code', content);
+  const doc = new DOMParser().parseFromString(command('code'), 'text/html');
+  const values = (selector, attr) => [...doc.querySelectorAll(selector)].map(e => attr ? e.getAttribute(attr) : e.textContent);
+  results.html = values('b,strong').join() === '공지' && values('a','href').join() === '#notice' &&
+      values('td').join() === 'A,B' && values('img','src').join() === '0,1' &&
+      values('video','src').join() === '#clip' && values('pre code').join() === 'sample';
+  command('focus');
+  results.focus = document.activeElement.classList.contains('note-editable');
+  command('insertText','seed');
+  const initial = command('code');
+  command('insertText','테스트');
+  const inserted = command('code');
+  command('undo');
+  results.undo = initial !== inserted && command('code') === initial;
+  command('redo');
+  results.redo = command('code') === inserted;
+  command('reset');
+  results.clear = command('isEmpty') === true;
+  command('focus');
+  command('insertTable', '2x2');
+  const grid = new DOMParser().parseFromString(command('code'), 'text/html');
+  results.insertTable = grid.querySelectorAll('tr').length === 2 && grid.querySelectorAll('td').length === 4;
+  results.toolbar = !!document.querySelector('.note-toolbar') && !!document.querySelector('.note-btn');
+  command('codeview.toggle');
+  results.sourceView = command('codeview.isActivated') === true;
+  command('codeview.toggle');
+  const files = ['one.png','two.png'].map(n => new File(['synthetic'], n, {type: 'image/png'}));
+  command('insertImagesOrCallback', files);
+  results.uploadCallback = picked.join() === 'one.png,two.png';
+  command('destroy');
+  results.dispose = !document.querySelector('.note-editable');
+} catch (e) {
+  results.error = String(e);
+}
+document.querySelector('#result').textContent = JSON.stringify(results);
+</script>

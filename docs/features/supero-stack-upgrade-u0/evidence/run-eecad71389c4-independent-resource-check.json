@@ -1,0 +1,44 @@
+[
+  {
+    "name": "supero_u0_eecad71389c4_db",
+    "id": "aadcebf3d8c9044a3624f67cd654d4d86e3fbc8fed9120c51f4ac871486552a0",
+    "project": "supero_u0_eecad71389c4",
+    "networks": [
+      "supero_u0_eecad71389c4_isolated"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "supero_u0_eecad71389c4_db",
+        "destination": "/var/lib/postgresql/data"
+      }
+    ],
+    "ports": {}
+  },
+  {
+    "name": "supero_u0_eecad71389c4_redis",
+    "id": "af541ea48309ddf93a84e4fdb906c1b757b80c70bdfb05aea66fa7f22ee0b0ec",
+    "project": "supero_u0_eecad71389c4",
+    "networks": [
+      "supero_u0_eecad71389c4_isolated"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "supero_u0_eecad71389c4_redis",
+        "destination": "/data"
+      }
+    ],
+    "ports": {}
+  },
+  {
+    "name": "supero_u0_eecad71389c4_runner",
+    "id": "dda622a71fd0bc9e961e37fa4f822479c709dc4f9c5f33f66ef3848aacee3c2a",
+    "project": "supero_u0_eecad71389c4",
+    "networks": [
+      "supero_u0_eecad71389c4_isolated"
+    ],
+    "mounts": [],
+    "ports": {}
+  }
+]

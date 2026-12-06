@@ -1,0 +1,56 @@
+{
+  "negative": {
+    "command": [
+      "python3",
+      "scripts/u0_negative.py"
+    ],
+    "exit": 0,
+    "stdout_sha256": "deb35ecaf4efa471abffb6b7204b633a6a2bf2650765e1aa7a4dd185facad7b3"
+  },
+  "probe": {
+    "command": [
+      "docker",
+      "--context",
+      "colima",
+      "exec",
+      "supero_u0_ca78730adefe_runner",
+      "python",
+      "u0_probe.py"
+    ],
+    "exit": 0,
+    "stdout_sha256": "b6e349c1a3ad76a04f2c9414a15d8b842ab470c0463fd50801b197715f66c3a2"
+  },
+  "positive": {
+    "command": [
+      "docker",
+      "--context",
+      "colima",
+      "exec",
+      "supero_u0_ca78730adefe_runner",
+      "python",
+      "-m",
+      "pytest",
+      "-v",
+      "--tb=line",
+      "app/tests/test_u0_safety.py"
+    ],
+    "exit": 0,
+    "stdout_sha256": "a0728c5d8ed8711020ded5c3fd93f19f960770360eb1076e8cc1c951f4ebb975"
+  },
+  "baseline": {
+    "command": [
+      "docker",
+      "--context",
+      "colima",
+      "exec",
+      "supero_u0_ca78730adefe_runner",
+      "python",
+      "-m",
+      "pytest",
+      "-v",
+      "--tb=line"
+    ],
+    "exit": 1,
+    "stdout_sha256": "71dfa7128b09564095ac17240ffe3863e4f616034b16d6dd5a18ef32ad8c9343"
+  }
+}

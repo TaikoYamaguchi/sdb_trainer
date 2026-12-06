@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "digest": "sha256:9392c19067a0fc7e64ba20f7f35edf14a9002ede2a2b23e121bdba49e3252601",
+  "size": 10317,
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:57c361ccc8996f15402e76e29b5cc97665ef2a628b78a8df3923857d2f5612b0",
+      "size": 2319,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "org.opencontainers.image.base.digest": "sha256:418d00adcc0e5ec7b817bf01ce5f1395e38699d13276b22a09f1f704c17ba7bb",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T22:27:21Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:72b7445efafe3da23a2d1a347ac6d93964384d40a40352beb80f13de1da7dadf",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "vnd.docker.reference.digest": "sha256:57c361ccc8996f15402e76e29b5cc97665ef2a628b78a8df3923857d2f5612b0",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:94b74176e4dc0f5426076ac6a3fe4d13bdd73b68c30bd8b90b885ca4ac46ecd4",
+      "size": 2321,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "org.opencontainers.image.base.digest": "sha256:0213bacb950cc9dd80807817d00cfc12b59272204a4b57835eda888b9a60a517",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T22:32:37Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:870017260765f003309377352fdf75ffcb768d8421ef013e34c430dec0918aaa",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "vnd.docker.reference.digest": "sha256:94b74176e4dc0f5426076ac6a3fe4d13bdd73b68c30bd8b90b885ca4ac46ecd4",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:1b13bb7e97c2817be5a8708cbd73ce695785043fde641a946592a548b53a7005",
+      "size": 2321,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "org.opencontainers.image.base.digest": "sha256:2d48473f4fcecc224fadef0cea6e46ae52d8d16c21a53eae7e18f35b5863a8ef",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T22:59:45Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:b698dd8dc7e44931fd430dc455552383d1da57dce347bbfa0e34e333b4b9034b",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "vnd.docker.reference.digest": "sha256:1b13bb7e97c2817be5a8708cbd73ce695785043fde641a946592a548b53a7005",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:5dcb5ceb8f0cc6d7d4c7b07e03e435337deed9ade7f6e4bc6df2358cbd0d084b",
+      "size": 2321,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "org.opencontainers.image.base.digest": "sha256:cb75479612f6f2ebf45e2bd9de018bb36a8ba9642a8cb4b4703f8ab5a2a9f03a",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T22:37:47Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:e847af70b6bccf0da1ac4e10ad606fec6d4c323f784d8eff5614f8496d177c4c",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "vnd.docker.reference.digest": "sha256:5dcb5ceb8f0cc6d7d4c7b07e03e435337deed9ade7f6e4bc6df2358cbd0d084b",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:a7631cbb51b59bb45a1f6e98543fd5069adff9738fd6f295f8c0b15261fde33c",
+      "size": 2318,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "org.opencontainers.image.base.digest": "sha256:a2e4d3cdc1041dc41ee8f2d5b7178536b41afdcd3bbb86288551db3a260ff929",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T22:20:24Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "386",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:3c59ab7b9b78b8e132303a8fb293cafb3b002843f1ba6fe449569de349c076db",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "vnd.docker.reference.digest": "sha256:a7631cbb51b59bb45a1f6e98543fd5069adff9738fd6f295f8c0b15261fde33c",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:0f4fce329eaea5f7ebb2da05078f9cec6b219474ca27476f564484f691fed25f",
+      "size": 2321,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "org.opencontainers.image.base.digest": "sha256:2824b12b64ba5266223f3953ee9a9291ce229eea8a05e0dc3248939cf548f6d5",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-05T02:32:34Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "ppc64le",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:fa246c7aeecd944330068ecfb740824c609a66052c5c872b9c390debc799aa71",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "vnd.docker.reference.digest": "sha256:0f4fce329eaea5f7ebb2da05078f9cec6b219474ca27476f564484f691fed25f",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:93a58d3fadb97d865fec26afc024cac2ef36c204a8fe562e9ae1d91a2052c1f4",
+      "size": 2322,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "org.opencontainers.image.base.digest": "sha256:192cc5625816c0af1a2565c1828d53b3e54a1e165c1a030c4968ab54a23913f0",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-02T15:25:21Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "riscv64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:4bf2682e9b62e047553e171a08c7ce305cad4e4e1db78ea9ed084af3dc1e08e7",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "vnd.docker.reference.digest": "sha256:93a58d3fadb97d865fec26afc024cac2ef36c204a8fe562e9ae1d91a2052c1f4",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:647e7a31e4e568fdd7933654a79899f9bb5f359269a8c8fcccafd7ea6809e692",
+      "size": 2319,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "org.opencontainers.image.base.digest": "sha256:700bb520ccb28daa5bdddc070a6f81dba474ba7e567f96946cf4f37c8528b132",
+        "org.opencontainers.image.base.name": "buildpack-deps:trixie",
+        "org.opencontainers.image.created": "2026-12-04T23:01:19Z",
+        "org.opencontainers.image.revision": "83054588043b3a7ac1ce8324c9242164b632beb9",
+        "org.opencontainers.image.source": "https://github.com/docker-library/python.git#83054588043b3a7ac1ce8324c9242164b632beb9:3.11/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+        "org.opencontainers.image.version": "3.11.18-trixie"
+      },
+      "platform": {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:dd61f8bbfc5eda2c42577ac53fda668c76302ce3ab495fa166a9fea0cd750bf4",
+      "size": 842,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "vnd.docker.reference.digest": "sha256:647e7a31e4e568fdd7933654a79899f9bb5f359269a8c8fcccafd7ea6809e692",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}

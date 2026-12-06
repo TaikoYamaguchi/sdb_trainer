@@ -1,0 +1,89 @@
+{
+  "name": "supero_u0_eecad71389c4",
+  "networks": {
+    "isolated": {
+      "name": "supero_u0_eecad71389c4_isolated",
+      "ipam": {},
+      "internal": true
+    }
+  },
+  "services": {
+    "db": {
+      "command": null,
+      "container_name": "supero_u0_eecad71389c4_db",
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "supero_upgrade_test_eecad71389c4",
+        "POSTGRES_PASSWORD": "synthetic_only",
+        "POSTGRES_USER": "supero_test"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U supero_test -d supero_upgrade_test_eecad71389c4"
+        ],
+        "timeout": "2s",
+        "interval": "2s",
+        "retries": 30
+      },
+      "image": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+      "networks": {
+        "isolated": {
+          "aliases": [
+            "supero-test-db-eecad71389c4"
+          ]
+        }
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "db",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        }
+      ]
+    },
+    "redis": {
+      "command": null,
+      "container_name": "supero_u0_eecad71389c4_redis",
+      "entrypoint": null,
+      "image": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+      "networks": {
+        "isolated": null
+      },
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis",
+          "target": "/data",
+          "volume": {}
+        }
+      ]
+    },
+    "runner": {
+      "build": {
+        "context": "/Users/chanwook.lee/PJ/sdb_trainer-issue-5/.u0-runtime/eecad71389c4/context",
+        "dockerfile": "Dockerfile.u0-test"
+      },
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DATABASE_URL": "postgresql://supero_test:synthetic_only@supero-test-db-eecad71389c4:5432/supero_upgrade_test_eecad71389c4",
+        "SUPERO_TEST_MODE": "1",
+        "SUPERO_TEST_RUN_ID": "eecad71389c4"
+      },
+      "image": "supero_u0_eecad71389c4_runner",
+      "networks": {
+        "isolated": null
+      }
+    }
+  },
+  "volumes": {
+    "db": {
+      "name": "supero_u0_eecad71389c4_db"
+    },
+    "redis": {
+      "name": "supero_u0_eecad71389c4_redis"
+    }
+  }
+}

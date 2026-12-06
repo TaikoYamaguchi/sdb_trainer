@@ -33,21 +33,21 @@ class User(Base):
     history_cnt = Column(Integer, nullable=False)
     comment_cnt = Column(Integer, nullable=False)
     fcm_token= Column(String, nullable=True)
-    body_stats = Column(JSON, index=True, nullable=True)
+    body_stats = Column(JSON, nullable=True)
     
     
 class Workout(Base):
     __tablename__ = "workout"
     id = Column(Integer, primary_key=True, index=True)
     user_email = Column(String, unique=True, index=True, nullable=False)
-    routinedatas = Column(JSON, index=True, nullable=False)
+    routinedatas = Column(JSON, nullable=False)
     date = Column(DateTime, nullable=False)
 
 class History(Base):
     __tablename__ = "history"
     id = Column(Integer, primary_key=True, index=True)
     user_email = Column(String, unique=True, index=True, nullable=False)
-    exercises = Column(JSON, index=True, nullable=False)
+    exercises = Column(JSON, nullable=False)
     date = Column(DateTime, nullable=False)
     new_record = Column(Integer, nullable=False)
     workout_time = Column(Integer, nullable=False)
@@ -64,7 +64,7 @@ class Exercises(Base):
     __tablename__ = "exercises"
     id = Column(Integer, primary_key=True, index=True)
     user_email = Column(String, unique=True, index=True, nullable=False)
-    exercises = Column(JSON, index=True, nullable=False)
+    exercises = Column(JSON, nullable=False)
     date = Column(DateTime, nullable=False)
     modified_number = Column(Integer, nullable=False)
 
@@ -105,7 +105,7 @@ class Famous(Base):
     type = Column(Integer, nullable=False)
     user_email = Column(String, unique=True, index=True, nullable=False)
     image = Column(String, nullable=True)
-    routinedata = Column(JSON, index=True, nullable=False)
+    routinedata = Column(JSON, nullable=False)
     date = Column(DateTime, nullable=False)
     like = Column(MutableList.as_mutable(ARRAY(String)))
     dislike = Column(MutableList.as_mutable(ARRAY(String)))
@@ -132,7 +132,7 @@ class Notification(Base):
     __tablename__ = "notification"
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
-    content = Column(JSON, index=True, nullable=False)
+    content = Column(JSON, nullable=False)
     images = Column(MutableList.as_mutable(ARRAY(String)))
     ispopup = Column(Boolean, nullable=False, default=False)
     date = Column(DateTime, nullable=False)
