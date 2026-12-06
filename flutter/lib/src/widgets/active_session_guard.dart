@@ -159,7 +159,7 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
       textDirection: TextDirection.ltr,
       child: Stack(
         children: [
-          Offstage(offstage: _locked, child: widget.child),
+          Offstage(offstage: _locked, child: ExcludeFocus(excluding: _locked, child: widget.child)),
           if (_signedIn && (_locked || _retry))
             Align(
               alignment: _locked ? Alignment.center : Alignment.bottomCenter,
