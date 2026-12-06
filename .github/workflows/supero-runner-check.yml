@@ -1,0 +1,38 @@
+name: Supero toolchain availability
+on:
+  push:
+    branches: [ci/supero-ee6e6869-runner-check]
+permissions: {}
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect Android build and emulator tools
+        run: |
+          set -eu
+          printf 'image=%s version=%s\n' "$ImageOS" "$ImageVersion"
+          "$JAVA_HOME_17_X64/bin/java" -version
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          "$ANDROID_HOME/platform-tools/adb" version
+          "$ANDROID_HOME/emulator/emulator" -version | head -5
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk"
+          if [ -d "$ANDROID_HOME/system-images" ]; then find "$ANDROID_HOME/system-images" -name source.properties; fi
+          if [ -c /dev/kvm ]; then ls -l /dev/kvm; else echo "KVM device absent"; fi
+          df -h "$ANDROID_HOME"
+  apple:
+    runs-on: xcode-27
+    timeout-minutes: 5
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - name: Inspect Xcode and installed runtimes
+        run: |
+          set -eu
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun --sdk iphonesimulator --show-sdk-version
+          xcrun simctl list runtimes
+          pod --version
+          df -h /Applications
