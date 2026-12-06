@@ -8,11 +8,27 @@ on:
 permissions: {}
 jobs:
   prior:
-    name: Prior app-owned update paths (API 30)
+    name: Prior app-owned paths (${{ matrix.storage }}, API 30)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - storage: '9.2.2'
+            source: '2fb329303f3863d2c5846e54b2985c52d2fe6ba1'
+            sdk: '3.22.3'
+            revision: 'b0850beeb25f6d5b10426284f506557f66181b36'
+          - storage: '10.0.0'
+            source: 'b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f'
+            sdk: '3.50.2'
+            revision: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
       API: '30'
+      PRIOR_STORAGE: ${{ matrix.storage }}
+      PRIOR_SOURCE: ${{ matrix.source }}
+      PRIOR_SDK: ${{ matrix.sdk }}
+      PRIOR_REVISION: ${{ matrix.revision }}
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
     steps:
       - name: Prepare the pinned Flutter SDK and allowlisted fixture
@@ -22,16 +38,16 @@ jobs:
           git init "$RUNNER_TEMP/reviewed"
           cd "$RUNNER_TEMP/reviewed"
           git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
-          git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" "$PRIOR_SOURCE"
           git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
-          git clone --branch 3.50.2 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          git clone --branch "$PRIOR_SDK" --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$PRIOR_REVISION"
           export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"
           flutter --version
           flutter precache --android
           LAB="$PWD/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
           flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/prior"
-          python3 "$LAB/prepare_prior.py" "$PWD" "$RUNNER_TEMP/prior"
+          python3 "$LAB/prepare_prior.py" "$PWD" "$RUNNER_TEMP/prior" --storage "$PRIOR_STORAGE"
           export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
           keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Synthetic U2 Rehearsal"
           cd "$RUNNER_TEMP/prior"

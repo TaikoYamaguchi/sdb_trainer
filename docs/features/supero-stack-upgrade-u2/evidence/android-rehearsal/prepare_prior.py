@@ -1,14 +1,22 @@
 """Build the isolated old application paths from named blobs of the U1 merge."""
+import argparse
 from pathlib import Path
 import hashlib
 import json
 import re
 import subprocess
-import sys
 
-BASE = "b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f"
-repo, target = (Path(s).resolve() for s in sys.argv[1:])
-if (target / "lib/main.dart").exists() and not (target / "android/app/build.gradle.kts").is_file():
+parser = argparse.ArgumentParser()
+parser.add_argument('repo', type=Path)
+parser.add_argument('target', type=Path)
+parser.add_argument('--storage', choices=['9.2.2', '10.0.0'], default='10.0.0')
+args = parser.parse_args()
+repo, target = args.repo.resolve(), args.target.resolve()
+older = args.storage == '9.2.2'
+BASE = ('2fb329303f3863d2c5846e54b2985c52d2fe6ba1' if older else
+        'b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f')
+gradle = target / ('android/app/build.gradle' if older else 'android/app/build.gradle.kts')
+if target == repo or repo in target.parents or not gradle.is_file() or (target / 'prior-inputs.json').exists():
     raise SystemExit("Expected an isolated Flutter template")
 inputs = {}
 deltas = {}
@@ -34,13 +42,15 @@ lock=read('pubspec.lock').decode()
 def version(package):
     return re.search(r'^  '+package+r':\n(?:(?:    .*|      .*)\n)*?    version: "([^"]+)"',lock,re.M)[1]
 direct=['flutter_secure_storage','flutter_local_notifications','http','just_the_tooltip']
-assert version('flutter_secure_storage') == '10.0.0'
-assert version('flutter_local_notifications') == '21.0.0'
-manifest="""name: sdb_trainer
+app_version = '1.5.8+121' if older else '1.5.9+121'
+assert f'version: {app_version}' in read('pubspec.yaml').decode().splitlines()
+assert version('flutter_secure_storage') == args.storage
+assert version('flutter_local_notifications') == ('17.2.1' if older else '21.0.0')
+manifest=f"""name: sdb_trainer
 publish_to: none
-version: 1.5.9+121
+version: {app_version}
 environment:
-  sdk: '>=3.10.0 <4.0.0'
+  sdk: '>={"3.4.0" if older else "3.10.0"} <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
@@ -49,7 +59,7 @@ for dep in direct:
     manifest+=f'  {dep}: {version(dep)}\n'
 put('pubspec.yaml',manifest+'flutter:\n  uses-material-design: true\n')
 # Reproduce the isolated, resolved prior native graph without consulting the legacy chart declaration.
-put('pubspec.lock', Path(__file__).with_name('prior.pubspec.lock').read_bytes())
+put('pubspec.lock', Path(__file__).with_name('prior-9.2.2.pubspec.lock' if older else 'prior.pubspec.lock').read_bytes())
 for path in ['lib/src/model/workoutdata.dart','lib/repository/workout_repository.dart',
              'lib/providers/workoutdata.dart','lib/providers/themeMode.dart','lib/providers/loginState.dart','lib/providers/bodystate.dart']:
     put(path,read(path))
@@ -64,8 +74,10 @@ put('lib/localhost.dart',"""class LocalHost {
   static String getLocalHost() => 'http://127.0.0.1:19127';
 }
 """)
-notification=read('lib/src/utils/notification.dart').decode().replace('notifications.initialize(initializationSettings)','notifications.initialize(settings: initializationSettings)').replace("0, '운동이 진행 중 이에요', \"알림은 운동 종료시 사라져요!\", platformChannelSpecifics,","id: 0, title: '운동이 진행 중 이에요', body: \"알림은 운동 종료시 사라져요!\", notificationDetails: platformChannelSpecifics,").replace('Plugin.cancel(0)','Plugin.cancel(id: 0)')
-put('lib/src/utils/notification.dart',notification,'Use named parameters required by the actual locked 21.0.0 plugin. Preserve channel, details, timer ID and icon.')
+notification=read('lib/src/utils/notification.dart').decode()
+if not older:
+    notification=notification.replace('notifications.initialize(initializationSettings)','notifications.initialize(settings: initializationSettings)').replace("0, '운동이 진행 중 이에요', \"알림은 운동 종료시 사라져요!\", platformChannelSpecifics,","id: 0, title: '운동이 진행 중 이에요', body: \"알림은 운동 종료시 사라져요!\", notificationDetails: platformChannelSpecifics,").replace('Plugin.cancel(0)','Plugin.cancel(id: 0)')
+put('lib/src/utils/notification.dart',notification,None if older else 'Use named parameters required by the actual locked 21.0.0 plugin. Preserve channel, details, timer ID and icon.')
 fcm=read('lib/src/utils/firebase_fcm.dart').decode()
 constants=section(fcm,'  const AndroidNotificationChannel channel','  await FirebaseMessaging.instance.setForeground')
 create=section(fcm,'  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin','  await flutterLocalNotificationsPlugin.initialize')
@@ -113,8 +125,27 @@ for path in ['android/app/src/main/res/drawable/launch_background.xml','android/
 put("android/app/src/main/res/raw/supero_notification_keep.xml",
     '<?xml version="1.0" encoding="utf-8"?>\n<resources xmlns:tools="http://schemas.android.com/tools"\n    tools:keep="@drawable/ic_stat_supero,@drawable/launch_background,@mipmap/ic_launcher" />\n',
     "Retain notification icons referenced by Dart name in a shrunk release.")
-gradle=target/'android/app/build.gradle.kts'
-s=gradle.read_text().replace('compileOptions {','compileOptions {\n        isCoreLibraryDesugaringEnabled = true').replace('    buildTypes {','''    signingConfigs {
+if older:
+    settings = target / 'android/settings.gradle'
+    settings_text = settings.read_text()
+    settings.write_text(re.sub(r'(id "com.android.application" version )"[^"]+"',
+                               r'\1"8.3.2"', settings_text))
+    wrapper = target / 'android/gradle/wrapper/gradle-wrapper.properties'
+    wrapper.write_text(re.sub(r'gradle-[0-9.]+-all.zip', 'gradle-8.4-all.zip', wrapper.read_text()))
+    s = gradle.read_text().replace('compileOptions {', 'compileOptions {\n        coreLibraryDesugaringEnabled true')
+    s = s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 23')
+    s = s.replace('    buildTypes {', """    signingConfigs {
+        rehearsal {
+            storeFile file(System.getenv('U2_TEST_KEYSTORE'))
+            storePassword 'u2-local-rehearsal'
+            keyAlias 'u2-rehearsal'
+            keyPassword 'u2-local-rehearsal'
+        }
+    }
+    buildTypes {""").replace('signingConfig = signingConfigs.debug','signingConfig = signingConfigs.rehearsal')
+    gradle.write_text(s + '\ndependencies { coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4" }\n')
+else:
+    s=gradle.read_text().replace('compileOptions {','compileOptions {\n        isCoreLibraryDesugaringEnabled = true').replace('    buildTypes {','''    signingConfigs {
         create("rehearsal") {
             storeFile = file(requireNotNull(System.getenv("U2_TEST_KEYSTORE")))
             storePassword = "u2-local-rehearsal"
@@ -124,7 +155,7 @@ s=gradle.read_text().replace('compileOptions {','compileOptions {\n        isCor
     }
 
     buildTypes {''').replace('signingConfigs.getByName("debug")','signingConfigs.getByName("rehearsal")')
-gradle.write_text(s+'\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\n')
+    gradle.write_text(s+'\ndependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\n')
 manifest_path=target/'android/app/src/main/AndroidManifest.xml'
 s=manifest_path.read_text().replace('<application','<uses-permission android:name="android.permission.INTERNET" />\n    <application android:allowBackup="false" android:fullBackupContent="false" android:networkSecurityConfig="@xml/rehearsal_network"')
 manifest_path.write_text(s)
