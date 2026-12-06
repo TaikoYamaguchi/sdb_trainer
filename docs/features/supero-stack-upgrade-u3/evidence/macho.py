@@ -1,0 +1,118 @@
+"""Inspect reachable Mach-O images and their defined Objective-C plugin classes."""
+import re
+import subprocess
+from pathlib import Path
+
+
+def tool(*args):
+    return subprocess.check_output(["xcrun", *args], text=True)
+
+
+def runtime_path(name, loader, app):
+    prefix, _, rest = name.partition("/")
+    if prefix == "@loader_path":
+        return loader.parent / rest
+    if prefix == "@executable_path":
+        return app / rest
+    if name.startswith("/"):
+        return Path(name)
+    raise ValueError(f"Unexpected runtime path {name} in {loader.name}")
+
+
+def resolve(name, loader, app, rpaths):
+    paths = ([directory / name.removeprefix("@rpath/") for directory in rpaths]
+             if name.startswith("@rpath/") else [runtime_path(name, loader, app)])
+    for path in paths:
+        # Apple supplies these libraries in the OS dyld cache.
+        if str(path).startswith(("/usr/lib/", "/System/Library/")):
+            return None
+        if path.is_file() and path.resolve().is_relative_to(app.resolve()):
+            return path.resolve()
+    raise ValueError(f"{loader.name} cannot resolve {name} using {rpaths}")
+
+
+def class_name(symbol):
+    # Swift class exports use the length-prefixed ObjC runtime name.
+    if symbol.startswith("_TtC"):
+        rest = symbol[4:]
+        for _ in range(2):
+            match = re.match(r"(\d+)", rest)
+            if not match:
+                return None
+            start = match.end()
+            size = int(match[0])
+            name, rest = rest[start:start + size], rest[start + size:]
+        return name if not rest else None
+    return symbol
+
+
+def objc_classes(image, arch):
+    names = tool("nm", "-arch", arch, "-jU", str(image)).splitlines()
+    return {class_name(name.removeprefix("_OBJC_CLASS_$_")) for name in names
+            if name.startswith("_OBJC_CLASS_$_")}
+
+
+def stripped_objc_classes(image, arch):
+    # Release links may strip symbol-table names. Read definitions in the actual class list.
+    dump = tool("otool", "-arch", arch, "-ov", str(image))
+    names = set()
+    for section in dump.split("Contents of "):
+        if "__objc_classlist) section" not in section.partition("\n")[0]:
+            continue
+        for name in re.findall(r"^\s*ivarLayout\s+[^\n]+\n\s*name\s+0x[0-9a-fA-F]+ (\S+)", section, re.M):
+            names.add(class_name(name))
+    return names
+
+
+def load_graph(executable, arch, registered, native_asset):
+    app = executable.parent.resolve()
+    executable = executable.resolve()
+    pending = [(executable, ())]
+    reached = {}
+    owners = {}
+    root_rpaths = ()
+    while pending:
+        image, inherited = pending.pop()
+        if image in reached:
+            continue
+        commands = tool("otool", "-arch", arch, "-l", str(image))
+        own_paths = re.findall(r"cmd LC_RPATH\s+cmdsize \d+\s+path (.+?) \(offset", commands)
+        rpaths = tuple(dict.fromkeys([*(runtime_path(p, image, app) for p in own_paths), *inherited]))
+        if image == executable:
+            root_rpaths = rpaths
+        refs = re.findall(r"cmd LC_(?:LOAD|LOAD_WEAK|REEXPORT|LOAD_UPWARD|LAZY_LOAD)_DYLIB\s+cmdsize \d+\s+name (.+?) \(offset", commands)
+        if image == executable and "sectname __debug_dylib" in commands:
+            # The Xcode debug stub may open this image explicitly (outside of LC_LOAD_DYLIB).
+            label = executable.name + ".debug.dylib"
+            strings = tool("strings", "-arch", arch, str(image)).splitlines()
+            if "@rpath/" + label in strings:
+                refs.append("@rpath/" + label)
+            elif label in strings:
+                refs.append("@executable_path/" + label)
+        details = {}
+        for name in refs:
+            dep = resolve(name, image, app, rpaths)
+            details[name] = str(dep.relative_to(app)) if dep else "system"
+            if dep:
+                pending.append((dep, rpaths))
+        reached[image] = details
+        for name in registered.intersection(objc_classes(image, arch)):
+            owners[name] = str(image.relative_to(app))
+
+    missing = registered - set(owners)
+    if missing:
+        for image in reached:
+            if not missing:
+                break
+            for name in missing.intersection(stripped_objc_classes(image, arch)):
+                owners[name] = str(image.relative_to(app))
+                missing.remove(name)
+    if missing:
+        raise ValueError(f"{arch}: missing registered class definitions in loaded images: {sorted(missing)}")
+
+    # Flutter loads native assets through its runtime bundle mapping.
+    asset = resolve(native_asset, executable, app, root_rpaths)
+    if not asset or not asset.is_file():
+        raise ValueError(f"{arch}: missing native asset {native_asset}")
+    return {"loads": {str(k.relative_to(app)): v for k, v in reached.items()}, "classes": owners,
+            "asset": str(asset.relative_to(app))}

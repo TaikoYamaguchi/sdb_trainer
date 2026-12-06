@@ -8,6 +8,8 @@ import re
 import subprocess
 import sys
 
+from macho import load_graph
+
 root = Path.cwd()
 ios = root / "flutter/ios"
 receipt = Path(os.environ["RUNNER_TEMP"]) / "receipt"
@@ -106,7 +108,6 @@ expected_classes = {"FPPDeviceInfoPlusPlugin", "FirebaseAnalyticsPlugin", "Flutt
 require(expected_classes == set(classes) and len(classes) == len(set(classes)), "Generated plugin registration differs")
 runner_archs = set(run("xcrun", "lipo", "-archs", str(binaries[0])).split())
 require(bool(runner_archs), "Missing Runner architecture")
-missing = {arch: set(classes) for arch in runner_archs}
 for binary in binaries:
     name = str(binary.relative_to(app))
     slices = run("xcrun", "lipo", "-archs", str(binary)).split()
@@ -119,49 +120,26 @@ for binary in binaries:
             f"{name}: platform {platforms}, minOS {floors}, slices {slices}")
     require(all(tuple(int(n) for n in (v.split(".") + ["0", "0"])[:3]) <= (15, 0, 0) for v in floors),
             f"{name} needs a higher iOS minimum: {floors}")
-    dependencies = set()
-    for arch in runner_archs:
-        libraries = run("xcrun", "otool", "-arch", arch, "-L", str(binary))
-        for library in re.findall(r'^\s+(.+?) \(compatibility version', libraries, re.M):
-            dependencies.add(library)
-            if library.startswith(("/System/Library/", "/usr/lib/")) or re.fullmatch(r"@rpath/libswift\w+\.dylib", library):
-                continue
-            if library.startswith("@rpath/"):
-                target = app / "Frameworks" / library.removeprefix("@rpath/")
-                if not target.exists():
-                    target = app / library.removeprefix("@rpath/")
-            elif library.startswith("@loader_path/"):
-                target = binary.parent / library.removeprefix("@loader_path/")
-            elif library.startswith("@executable_path/"):
-                target = app / library.removeprefix("@executable_path/")
-            else:
-                raise SystemExit(f"Unexpected dylib dependency for {name}: {library}")
-            require(target.is_file() and target.resolve().is_relative_to(app.resolve()), f"{name} missing {library}")
-        if missing[arch]:
-            # Defined class symbols distinguish an implementation from the name literal in the registrant.
-            symbols = run("xcrun", "nm", "-arch", arch, "-jU", str(binary)).splitlines()
-            defined = [line for line in symbols if line.startswith("_OBJC_CLASS_$_")]
-            missing[arch] = {cls for cls in missing[arch] if not any(sym.endswith(cls) for sym in defined)}
-    mach[name] = {"archs": slices, "platform": platforms, "minos": floors, "sha256": digest(binary),
-                  "dependencies": sorted(dependencies)}
-require(all(not names for names in missing.values()), f"Undefined registered plugin classes: {missing}")
+    mach[name] = {"archs": slices, "platform": platforms, "minos": floors, "sha256": digest(binary)}
 require({"Frameworks/App.framework/App", "Frameworks/Flutter.framework/Flutter"} <= set(mach),
         "App or Flutter engine framework missing")
 asset_manifest = app / "Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json"
 asset_targets = json.loads(asset_manifest.read_bytes())["native-assets"]
 require(bool(asset_targets), "Empty native asset manifest")
+linkage = {}
 for arch in runner_archs:
     target = "ios_" + ("x64" if arch == "x86_64" else arch)
     entry = asset_targets[target]["package:objective_c/objective_c.dylib"]
     require(entry[0] == "absolute" and entry[1].startswith("@rpath/") and
             "Frameworks/" + entry[1].removeprefix("@rpath/") in mach,
             f"{target} Objective-C asset mapping has no packaged binary: {entry}")
+    linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1])
 require(plist(ios / "Flutter/AppFrameworkInfo.plist")["MinimumOSVersion"] == "15.0", "Framework configuration drift")
 inputs = json.loads((root / "projection-hashes.json").read_text())
 drift = [name for name, sha in inputs.items() if not Path(name).is_file() or digest(Path(name)) != sha]
 report = {"revision": os.environ["GITHUB_SHA"], "sdk": sdk, "configuration": configuration,
           "bundle": expected, "floor": "15.0", "settings": build_settings, "binaries": mach,
-          "registrant_classes": classes, "pub_lock_sha256": digest(root / "flutter/pubspec.lock"),
+          "registrant_classes": classes, "linkage": linkage, "pub_lock_sha256": digest(root / "flutter/pubspec.lock"),
           "pods_lock_sha256": digest(ios / "Podfile.lock"), "entitlements_sha256": entitlement,
           "tracked_input_drift": drift}
 (receipt / f"{sdk}.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")

@@ -71,6 +71,8 @@ if len(google) != 1 or len(talk) != 1:
 google[0][0] = reversed_client
 talk[0][0] = "kakao" + kakao
 info["KAKAO_APP_KEY"] = kakao
+if not re.fullmatch(r"ca-app-pub-\d{16}~\d+", info.get("GADApplicationIdentifier", "")):
+    raise SystemExit("Missing or invalid source ad application identifier")
 info["GADApplicationIdentifier"] = "ca-app-pub-3940256099942544~1458002511"
 info_file.write_bytes(plistlib.dumps(info, sort_keys=False))
 main = app / "lib/main.dart"
