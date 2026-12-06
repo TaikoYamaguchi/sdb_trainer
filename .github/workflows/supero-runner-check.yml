@@ -1,38 +1,51 @@
-name: Supero toolchain availability
+name: Supero Android emulator availability
 on:
   push:
     branches: [ci/supero-ee6e6869-runner-check]
 permissions: {}
 jobs:
   android:
+    name: Android API ${{ matrix.api }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - name: Inspect Android build and emulator tools
-        run: |
-          set -eu
-          printf 'image=%s version=%s\n' "$ImageOS" "$ImageVersion"
-          "$JAVA_HOME_17_X64/bin/java" -version
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
-          "$ANDROID_HOME/platform-tools/adb" version
-          "$ANDROID_HOME/emulator/emulator" -version | head -5
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" "$ANDROID_HOME/ndk"
-          if [ -d "$ANDROID_HOME/system-images" ]; then find "$ANDROID_HOME/system-images" -name source.properties; fi
-          if [ -c /dev/kvm ]; then ls -l /dev/kvm; else echo "KVM device absent"; fi
-          df -h "$ANDROID_HOME"
-  apple:
-    runs-on: xcode-27
-    timeout-minutes: 5
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 30]
     env:
-      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      API: ${{ matrix.api }}
     steps:
-      - name: Inspect Xcode and installed runtimes
+      - name: Install and boot a disposable AOSP emulator
+        shell: bash
         run: |
-          set -eu
-          sw_vers
-          xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
-          xcrun --sdk iphonesimulator --show-sdk-version
-          xcrun simctl list runtimes
-          pod --version
-          df -h /Applications
+          set -euo pipefail
+          image="system-images;android-${API};default;x86_64"
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          emu="$ANDROID_HOME/emulator/emulator"
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          "$manager/sdkmanager" "emulator" "$image" </dev/null
+          test -x "$emu"
+          test -d "$ANDROID_HOME/system-images/android-${API}/default/x86_64"
+          "$emu" -version
+          "$emu" -accel-check
+          printf 'no\n' | "$manager/avdmanager" create avd -n supero_test -k "$image" --device pixel
+          "$emu" -avd supero_test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
+          emu_pid=$!
+          trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
+          deadline=$((SECONDS+360))
+          booted=""
+          while (( SECONDS < deadline )); do
+            if ! kill -0 "$emu_pid" 2>/dev/null; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
+            booted=$("$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            if [[ "$booted" == 1 ]]; then break; fi
+            sleep 5
+          done
+          if [[ "$booted" != 1 ]]; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
+          actual=$("$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')
+          test "$actual" = "$API"
+          "$adb" -s emulator-5554 shell svc wifi disable
+          "$adb" -s emulator-5554 shell svc data disable
+          echo "Disposable AOSP emulator booted on API $actual"
