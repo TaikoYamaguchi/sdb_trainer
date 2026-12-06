@@ -44,3 +44,27 @@ This checkpoint covers source, the existing synthetic projection and the candida
 | Pods lock | `a87fd517fe36050949abb67d21daa2a06b8f8d15f5125f389cd5139376e84fe2` | `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` |
 
 Both checkpoints use Dart lock `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca`, entitlement file `194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e`, Podfile `43a1e80e76fe835c25ce61928a187f6b4ea200171af3a9a19a7003ab7eafde3e`, AppDelegate `2c7e270b0108521f16e9adae8f641429d66391f0a714b3f40bd32ee00975f7b6` and Xcode project `feaf624d9a3883dfbf6067e86e9acf6f713cdb46450c651732006ed26a377c7c`. The revised local synthetic input manifest has SHA-256 `612845108aac54c7ccb8963480ce21bf18c447c0aee10f8f965a504d8c6814bb` and its drift baseline has SHA-256 `194f61d311c2c40807470e45912181b3e9cdecb833ba4e7665226289858fe227`.
+
+## 2026-12-07 follow-up on run paths and the ad-ID fixture
+
+**Verdict — the ad-ID finding is resolved. One medium-severity run-path finding remains.** Independent reviewer session `/root/u3_native_review` inspected `425471fd59fccbb736bdf83fa3d26cf09a7108e0` against the same merged U2 baseline and revised U3 requirements. The previous report at that commit has SHA-256 `e83fbf5f424c58178659dc71c54a86674107155f3070ece77c27ed1923c3fb64`.
+
+1. **Medium — system run-path candidates are accepted without checking the install name.** The new traversal starts from Runner, reads each image's load commands per slice and follows its own and inherited run paths. The unconditional app-root fallback is gone. However, `resolve()` returns the system marker as soon as any candidate's expanded path starts with `/usr/lib/` or `/System/Library/`. Appending a framework name to `/usr/lib/swift` does not establish that Apple supplies that framework. I exercised the checked-in function against the saved Receipt bundle. With `/usr/lib/swift` before the real Frameworks directory it classified the real `Probe.framework/Probe` as system. With the Frameworks directory first and `/usr/lib/swift` second, it classified the absent `ReceiptMissing.framework/ReceiptMissing` as system. The former can produce missing-class errors for a valid app. The latter can conceal a missing required dependency that has no registered class. Verify candidate install names against the platform's SDK library stubs or a bounded, verified set of system install names. Continue searching subsequent run paths when a system-directory candidate has no corresponding library. [Resolver](macho.py#L22)
+2. **Original low-severity ad-ID finding — resolved.** Preparation now checks the source field before it substitutes the sample ID or records a receipt. I executed the reviewed condition against the saved missing-key projection, an empty string, an invalid prefix, a non-string and the Google sample. All four negative controls stopped, and the sample passed. A non-string raises a Python type error, which also stops preparation. This check covers local format and presence. [Fixture validation](prepare_ios.py#L74)
+
+The positive arm64 macOS control linked `ReceiptProbe` to `Frameworks/Probe.framework/Probe` through its executable's recorded `@executable_path/Frameworks`. The separate `ReceiptGhost` definition in an unloaded root dylib, the suffix-only class name `Probe`, and an app-root dylib requested through the framework-only search path all failed their checks. I independently read the Objective-C metadata fallback and observed the exact `ReceiptProbe` class. These results resolve the earlier orphan-image, suffix and unconditional root-path cases.
+
+The frozen Objective-C native asset hook links Foundation. The verifier checks the manifest entry and asks the same resolver to locate its image. An actual simulator or device product's load commands, SDK install names and native-asset dependencies were outside this follow-up. This review exercised local inspection code without launching the fixture or calling a service. Full hosted build, replay, G3 and U4 verdicts remain outside its scope.
+
+| SHA-256 input | Digest |
+| --- | --- |
+| Mach-O helper | `07b88454a88d124dbe329ba9e3651a9555e907f5ad517f3d5952d20d455b3858` |
+| Verification script | `7183eab6986fe651a67c61141549312acdab6c2890168340a5797821d21a22f8` |
+| Preparation script | `ffd620882b948aefbc8deba78cf6691ec5d2cdd4d49c6ca6689945b26bcaee80` |
+| Workflow | `8cdf81692fc6b573641ffa13b809c57ae191807250dbd4ca177a28bd0b5efffe` |
+| Control executable | `29f4586baca1d099648826bb76fdd5f58b4a895aac0903bc9c883b228ae86c89` |
+| Linked control framework | `83844f04e6ccf29ea8f2e79f4691c6fd47b1e2b793c6ce3607face8703bd7caa` |
+| Unloaded control dylib | `4f67969a9c47679fb60a6b8901756f9af3fbd3c0306d5754c29df5e5ec434e65` |
+| Missing-key projection's Runner plist | `3dd93ae033ec49d49b156f0d2ee13f53d582f8717c885a1b9242392600b2c2ab` |
+
+I rechecked the specification `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2`, plan `0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734`, Pods lock `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` and Dart lock `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca`.

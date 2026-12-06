@@ -19,13 +19,17 @@ def runtime_path(name, loader, app):
     raise ValueError(f"Unexpected runtime path {name} in {loader.name}")
 
 
-def resolve(name, loader, app, rpaths):
+def resolve(name, loader, app, rpaths, sdk_root):
     paths = ([directory / name.removeprefix("@rpath/") for directory in rpaths]
              if name.startswith("@rpath/") else [runtime_path(name, loader, app)])
     for path in paths:
-        # Apple supplies these libraries in the OS dyld cache.
         if str(path).startswith(("/usr/lib/", "/System/Library/")):
-            return None
+            # SDK stubs describe OS-provided dyld cache entries. A system search
+            # directory alone does not establish that a particular image exists.
+            sdk_path = sdk_root / path.relative_to("/")
+            if any(candidate.is_file() for candidate in (sdk_path, sdk_path.with_suffix(".tbd"))):
+                return None
+            continue
         if path.is_file() and path.resolve().is_relative_to(app.resolve()):
             return path.resolve()
     raise ValueError(f"{loader.name} cannot resolve {name} using {rpaths}")
@@ -64,7 +68,7 @@ def stripped_objc_classes(image, arch):
     return names
 
 
-def load_graph(executable, arch, registered, native_asset):
+def load_graph(executable, arch, registered, native_asset, sdk_root):
     app = executable.parent.resolve()
     executable = executable.resolve()
     pending = [(executable, ())]
@@ -91,7 +95,7 @@ def load_graph(executable, arch, registered, native_asset):
                 refs.append("@executable_path/" + label)
         details = {}
         for name in refs:
-            dep = resolve(name, image, app, rpaths)
+            dep = resolve(name, image, app, rpaths, sdk_root)
             details[name] = str(dep.relative_to(app)) if dep else "system"
             if dep:
                 pending.append((dep, rpaths))
@@ -111,7 +115,7 @@ def load_graph(executable, arch, registered, native_asset):
         raise ValueError(f"{arch}: missing registered class definitions in loaded images: {sorted(missing)}")
 
     # Flutter loads native assets through its runtime bundle mapping.
-    asset = resolve(native_asset, executable, app, root_rpaths)
+    asset = resolve(native_asset, executable, app, root_rpaths, sdk_root)
     if not asset or not asset.is_file():
         raise ValueError(f"{arch}: missing native asset {native_asset}")
     return {"loads": {str(k.relative_to(app)): v for k, v in reached.items()}, "classes": owners,

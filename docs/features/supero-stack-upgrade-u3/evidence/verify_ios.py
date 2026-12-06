@@ -127,13 +127,14 @@ asset_manifest = app / "Frameworks/App.framework/flutter_assets/NativeAssetsMani
 asset_targets = json.loads(asset_manifest.read_bytes())["native-assets"]
 require(bool(asset_targets), "Empty native asset manifest")
 linkage = {}
+sdk_root = Path(run("xcrun", "--sdk", sdk, "--show-sdk-path").strip())
 for arch in runner_archs:
     target = "ios_" + ("x64" if arch == "x86_64" else arch)
     entry = asset_targets[target]["package:objective_c/objective_c.dylib"]
     require(entry[0] == "absolute" and entry[1].startswith("@rpath/") and
             "Frameworks/" + entry[1].removeprefix("@rpath/") in mach,
             f"{target} Objective-C asset mapping has no packaged binary: {entry}")
-    linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1])
+    linkage[arch] = load_graph(binaries[0], arch, set(classes), entry[1], sdk_root)
 require(plist(ios / "Flutter/AppFrameworkInfo.plist")["MinimumOSVersion"] == "15.0", "Framework configuration drift")
 inputs = json.loads((root / "projection-hashes.json").read_text())
 drift = [name for name, sha in inputs.items() if not Path(name).is_file() or digest(Path(name)) != sha]
