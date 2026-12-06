@@ -67,7 +67,8 @@
       "asset_hashes": {
         "jquery.min.js": "86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339",
         "summernote-lite.min.js": "584d79169efb7ab0b91acaa00b34e83aaa2fedbcaf912a48b73da4a947c97a47",
-        "summernote-lite.min.css": "de26528812c62b0cd48fd776a22905acbe7de8cf02e993da8542c5e45e310010"
+        "summernote-lite.min.css": "de26528812c62b0cd48fd776a22905acbe7de8cf02e993da8542c5e45e310010",
+        "jquery-migrate.min.js": "3bf3d2b2fd7dd169fe1897f0e5eb18aff602e6d75b0318ad6dc598d98c07c7b8"
       },
       "registry": {
         "jquery": {
