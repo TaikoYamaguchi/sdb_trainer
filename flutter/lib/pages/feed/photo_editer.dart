@@ -2,7 +2,6 @@ import 'dart:typed_data';
 import 'dart:ui';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/tempimagestorage.dart';
-import 'package:typicons_flutter/typicons_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:image_picker/image_picker.dart';
@@ -175,7 +174,8 @@ class _PhotoEditorState extends State<PhotoEditor> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            Typicons.input_checked,
+            // The package's TypIconData subclasses IconData, now final in Flutter.
+            const IconData(0xe095, fontFamily: 'Typicons', fontPackage: 'typicons_flutter'),
             color: _settings[index].a ? Colors.white : Colors.black,
           ),
           Text(
