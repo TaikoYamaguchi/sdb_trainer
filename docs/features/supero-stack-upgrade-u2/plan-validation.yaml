@@ -2,68 +2,70 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u2",
   "phaseId": "implementation_plan_validate",
-  "result": "needs_revision",
-  "score": 91,
-  "blockers": [
-    "BLOCKER • Plan line 43 describes an ordered image PATCH. NotificationImageEdit.patchHistoryImage() calls Dio.post on /api/temp/notificationimages/{notification_id} with ordered multipart files and Bearer authorization (flutter/lib/repository/notification_repository.dart:126–153). backend/app/api/api_v1/routers/images.py:159 and the U1 candidate-openapi.json define POST only. Implementing PATCH would break uploads even after a valid create. Specify POST /api/notificationcreate, then POST multipart /api/temp/notificationimages/{id} only with a valid response ID and at least one file. Have the synthetic request capture assert methods, paths, ordered files, auth, distinct failure handling, and zero uploads for absent ID or empty list."
-  ],
-  "summary": "BLOCKER • Plan line 43 describes an ordered image PATCH. NotificationImageEdit.patchHistoryImage() calls Dio.post on /api/temp/notificationimages/{notification_id} with ordered multipart files and Bearer authorization (flutter/lib/repository/notification_repository.dart:126–153). backend/app/api/api_v1/routers/images.py:159 and the U1 candidate-openapi.json define POST only. Implementing PATCH would break uploads even after a valid create. Specify POST /api/notificationcreate, then POST multipart /api/temp/notificationimages/{id} only with a valid response ID and at least one file. Have the synthetic request capture assert methods, paths, ordered files, auth, distinct failure handling, and zero uploads for absent ID or empty list. MEDIUM • Plan line 33 covers release boot and late notification events. The actual top-level background handler at flutter/lib/main.dart:29 lacks @pragma('vm:entry-point'). The selected firebase_messaging 17.1.0 example/lib/main.dart:46–47 prescribes that annotation and the selected platform interface obtains a VM user callback handle at method_channel_messaging.dart:303. Compilation alone would miss a stripped callback. Specify entry-point retention and an offline release-mode callback handle lookup/registration check on the handler used by onBackgroundMessage. Real delivery belongs to U4. Reviewer /root/u2_plan_review independent of author/editor /root, commit f2ee08ffc3f31823871c34f1857059245fd239f8. Revision, both evaluated hashes below and adapted test hash 298f7da0425769aff6790c8c52e706ef9b9ed802b219bcf11cebda411a870bb7 verified from the registered worktree. The executable evidence was replayed in PJ/scratch/u2-independent-plan.9KZVCW, fresh PUB_CACHE. Flutter --version returned 3.50.2/Dart 3.14.2. In the OSS probe, flutter pub get --enforce-lockfile exited 0, flutter test --no-pub --reporter expanded test/chart_probe_test.dart exited 1 with two passed and the two expected gesture failures, and flutter test --no-pub --reporter expanded test/adapted_gestures_test.dart exited 0 with five passed. Raw test log SHA-256 affcf36ca04cd177d89536bbfb1bfd9ecb92be4fa340ead3fed40375d8c1b25e and 8dcd719e7c0ab9404deb9f57c6aca832ef16c2460a84fa437957234983e93a13. Independently generated full OSS graph manifest 55127a1119ebf28a0e07c79abdfd441463f9adc4abc998cc459db6f0791be7ec, lock 081967cb813291582be82dd9f286803787df61e879e6a76e3d6d2442ee82d057. flutter pub get, flutter pub get --enforce-lockfile, flutter pub outdated --json all exited 0. 239 packages, seven transitive gaps, zero Syncfusion packages in cache. The five cases establish gesture capability only. Chart oracle/equivalence or owner entitlement, disposition of API 23 affected installations, and authorized comparable Android APK/device remain execution gates. App pub resolution, app analysis/tests, native compile/update, real providers, any commercial package and deployment were outside this independent review.",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "No unresolved plan findings. Reviewer /root/u2_plan_review, independent of author /root, reviewed exact commit 79312dc63e0a7fee57c31a1cb8928eebe87d3bf0. The two material findings on f2ee08ff are resolved in the current plan. Step 4 specifies both POSTs, ordered files with bearer authentication and recovery from an upload failure after creation. It agrees with the repository, backend and U1 fixture. Step 3 now retains the top-level background handler and calls for an offline release-mode handle/registration check plus synthetic success/failure. It matches the selected SDK example and platform-interface dispatch. The revised chart matrix identifies its fixture cap and requires a permitted prior reference for the product zoom endpoints, selected detail and date labels. The independent earlier fresh-cache check remains applicable. The probe code, manifests, expected lock and reviewed spec are byte-identical across revisions. Confirmed raw scratch evidence at PJ/scratch/u2-independent-plan.9KZVCW: graph lock 081967cb813291582be82dd9f286803787df61e879e6a76e3d6d2442ee82d057, original test log affcf36ca04cd177d89536bbfb1bfd9ecb92be4fa340ead3fed40375d8c1b25e, adapted log 8dcd719e7c0ab9404deb9f57c6aca832ef16c2460a84fa437957234983e93a13. Baseline 2 passed / 2 failed, adapted 5 passed, current solver 239 packages, enforced lock exit 0 and seven transitive outdated entries. These tests were not rerun for a prose-only change. Execution still needs rights or independently qualified complete chart equivalence, API 23 support impact/disposition, and a confirmed disposable update fixture with comparable authorized prior build and test identity. Full app pub/analyze/test, APK/AAB, device update, actual VM callback check and real providers remain unexecuted here. Scope is plan readiness.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 26,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "U0 template and Gradle files, revised spec, mobile handoff and U1 merge support the proposed toolchain and graph. The notification operation in step 4 contradicts the implemented route and frozen API."
+        "Both client calls use POST and the server route and frozen /api/temp/notificationimages/{notification_id} operations agree. Callback entry-point retention and runtime lookup now match firebase_messaging 17.1.0.",
+        "SDK pin and compatible native tuple, clean wrapper bootstrap, release artifacts and app transitions remain concrete."
       ],
-      "deductions": "Four points for a method that the backend rejects."
+      "deductions": "Full credit. Both observed correctness defects have current patches."
     },
     {
       "name": "contracts",
-      "earned": 22,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "Chart matrix, version/floor separation, package/signing identity, both wrapper paths, OAuth receiver, storage defaults and retry/clear obligations are concrete. U1 notification image upload is multipart POST."
+        "Notification create and image upload are distinct ordered operations with tested wire shape, error behavior and ownership.",
+        "The plan preserves package identity, sandbox native/Dart consistency, account keys and provider clears, chart and editor behavior and explicit fallback gates."
       ],
-      "deductions": "Three points for the image method and missing wire-level assertion."
+      "deductions": "Full credit. No undecided implementation contract was found."
     },
     {
       "name": "failure_handling",
-      "earned": 19,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "Typed cancellation, stale writes, failed/interrupted storage migration, missing IDs, channel preservation and pre-initialization fixture rejection have explicit treatment."
+        "No image upload for absent ID or empty files, preserve created ID after failed upload, no duplicate create.",
+        "Release startup null/false/throw and callback resolution, migration interruption/retry and cancellation/disposal tests are explicit."
       ],
-      "deductions": "One point for the unaddressed release-only background callback retention failure."
+      "deductions": "Full credit. Recovery and isolation have observable outcomes."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Independent scratch replay matched native-independent gesture outcomes and graph bytes. App release compile, adapter tests and actual update are properly distinguished."
+        "Clean scratch graph and gesture outcomes independently reproduced prior to this prose revision; actual staged app tests, real native migration and in-place update remain separate acceptance work.",
+        "Points in payload, current SDK and degree of remaining chart equivalence are distinguished from the historical artifact."
       ],
-      "deductions": "One point for absent AOT callback lookup check."
+      "deductions": "One point because the test-only native migration fault is described by required outcome but its exact injection location is left to fixture construction."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Bounded U2 work, conditional chart route, Android support decision and U3/U4/U9 ownership match the operator contract."
+        "U2, U3, U4 and U9 responsibilities, restricted rights and device prerequisites, and independent reviews are explicit."
       ],
-      "deductions": "Full credit."
+      "deductions": "Full credit. No extra product decisions or scope changes are required to follow the plan."
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan adopted a helper name as an HTTP verb and omitted a documented release-mode callback requirement. Current source and the pinned SDK identify both patches."
+    "summary": "The earlier artifact defect arose from confusing a method name with its actual HTTP verb. The current version fixes that error and names the AOT callback check."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u2/plan.md",
-      "sha256": "93ece48b59d73ee1ef9e345a99966f7018d1924454de0e9233aaac6f4b2c317c"
+      "sha256": "f8e086dfa92b6e8447a0cbf199c9a072640ee7632f2051080a3c7133a31f5965"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u2/spec.md",
