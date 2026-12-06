@@ -6,8 +6,6 @@ from sqlalchemy.orm import Session
 import typing as t
 from sqlakeyset import get_page
 
-import firebase_admin
-from firebase_admin import credentials
 from firebase_admin import messaging
 from firebase_admin import exceptions as firebase_exceptions
 import json

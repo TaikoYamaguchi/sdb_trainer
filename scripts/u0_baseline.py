@@ -114,9 +114,18 @@ def stage(target):
             raise RuntimeError('source symlink prohibited')
         dest = target/path.relative_to('backend')
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, dest)
+        if name == 'backend/app/core/security.py':
+            # Replace the assignment without exposing or using the original value.
+            sanitized, count = re.subn(r'^SECRET_KEY\s*=.*$',
+                'SECRET_KEY = "u0_synthetic_jwt_key_not_for_real_accounts"',
+                source.read_text(), flags=re.MULTILINE)
+            if count != 1:
+                raise RuntimeError('JWT key assignment changed; refuse unsafe staging')
+            dest.write_text(sanitized)
+        else:
+            shutil.copyfile(source, dest)
         included.append(name)
-    for name in ('requirements.txt', 'conftest.py', 'test_safety.py', 'Dockerfile.u0-test'):
+    for name in ('requirements.txt', 'conftest.py', 'test_safety.py', 'u0_probe.py', 'Dockerfile.u0-test'):
         source = ROOT/'backend'/name
         if source.is_symlink():
             raise RuntimeError('source symlink prohibited')
@@ -139,7 +148,7 @@ def image_pin(tag, log):
     return tag + '@' + data['digest']
 
 
-def resource_check(token):
+def resource_check(token, require_runner=False):
     project, containers, volumes, network = identities(token)
     net = inspect('network', network)
     if net is None or not net.get('Internal') or net.get('Labels',{}).get('com.docker.compose.project') != project:
@@ -152,7 +161,7 @@ def resource_check(token):
     for name in containers:
         container = inspect('container', name)
         if container is None:
-            if name != containers[-1]:
+            if name != containers[-1] or require_runner:
                 raise RuntimeError('service identity missing; preserve')
             continue
         expected_live.add(container['Id'])
@@ -236,18 +245,21 @@ def main():
     command([sys.executable,str(ROOT/'scripts/u0_negative.py')],logfile=run/'negative-before-start.json')
     compose(env,'up','-d','--wait','db','redis',logfile=run/'startup.log')
     resource_check(token)
+    compose(env,'run','-d','--no-deps','--name',containers[-1],'runner','sleep','infinity',logfile=run/'runner-start.log')
+    resource_check(token, require_runner=True)
     results = {}
     for label, command_args in (
         ('runtime', ['python','--version']),
         ('pip-freeze',['python','-m','pip','freeze']),
         ('pip-check',['python','-m','pip','check']),
+        ('g0-import-probe',['python','u0_probe.py']),
         ('g0-positive',['python','-m','pytest','-v','--tb=line','app/tests/test_u0_safety.py']),
         ('baseline',['python','-m','pytest','-v','--tb=line'])):
-        resource_check(token)
-        result = compose(env,'run','--rm','--no-deps','--name',containers[-1], 'runner', *command_args,
+        resource_check(token, require_runner=True)
+        result = command(DOCKER+['exec',containers[-1],*command_args],
                          logfile=run/(label+'.log'),check=False)
         results[label] = result.returncode
-        if label == 'g0-positive' and result.returncode:
+        if label in ('g0-import-probe','g0-positive') and result.returncode:
             break
     resource_check(token)
     (run/'results.json').write_text(json.dumps(results,indent=2))

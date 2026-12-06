@@ -8,8 +8,6 @@ from sqlalchemy.orm import Session
 import sqlalchemy
 import typing as t
 import asyncio
-import firebase_admin
-from firebase_admin import credentials
 from firebase_admin import messaging
 import os 
 import re
