@@ -54,6 +54,10 @@ The qualifying source revision was `e06de97f3af191dbeb33bf5fd9e102b93a07f70c`. T
 | Original and final hosted Podfile.lock / tracked Podfile.lock | `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` |
 | Job log from `gh run view --job 146209483296 --log` | `17c290c1ec098db88b0ddd6f60684d3e7f1ccddd44d440f0e8ed3a4d887d5147` |
 
+## Focused tests
+
+Phase 8 repeated `flutter pub get --offline --enforce-lockfile` and `flutter test --no-pub --reporter expanded` on a fresh local synthetic projection of the qualifying revision. All 43 tests passed and the original pub lock digest was preserved. The expanded local test log had SHA-256 `82e70161b7796872324db82016daef421b8bd96547b63a0211601de668d429ef`. No Dart tests changed. The existing suite exercises the account state and logout paths with test adapters. The new native checks exercise the changed build entry points and inspect their actual iOS products. The remaining runtime behaviors require the device and provider evidence below.
+
 ## Device handoff and recovery
 
 | U4 check | Status and required evidence |
