@@ -42,7 +42,7 @@ grep -m1 -F "mId='high_importance_channel'" "$RUNNER_TEMP/lab-channels"
 grep -m1 -F "mId='Supero'" "$RUNNER_TEMP/lab-channels"
 echo 'Prior same-package laboratory baseline passed on API 30.'
 
-candidate="$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+candidate="$RUNNER_TEMP/unmodified-candidate.apk"
 "${guest[@]}" shell am force-stop "$pkg"
 "${guest[@]}" install -r "$candidate"
 for phase in candidate-import candidate-revoke candidate-cold; do
@@ -61,3 +61,53 @@ for phase in candidate-import candidate-revoke candidate-cold; do
   test "$passed" = 1
 done
 echo 'Same-signer storage adapter update passed.'
+
+# The previous sequence verified the uninstrumented binary. Reset only between the two
+# independent lab installs, never between the prior and its corresponding update.
+"${guest[@]}" uninstall "$pkg"
+kill "$fixture_pid"
+wait "$fixture_pid" || true
+printf '%s\n' seed > "$mode"
+python3 "$lab/receiver.py" "$mode" > "$RUNNER_TEMP/fault-receiver.log" 2>&1 &
+fixture_pid=$!
+for i in $(seq 1 30); do
+  if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
+  sleep 1
+done
+"${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+run_phase() {
+  local scenario="$1" marker="$2"
+  printf '%s\n' "$scenario" > "$mode"
+  "${guest[@]}" shell am force-stop "$pkg"
+  "${guest[@]}" logcat -c
+  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  for i in $(seq 1 40); do
+    "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/fault-trace"
+    if grep -Eq 'U2_LAB_(FAULT|PRIOR)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
+    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -F "$marker" "$RUNNER_TEMP/fault-trace"; return 0; fi
+    sleep 1
+  done
+  cat "$RUNNER_TEMP/fault-trace"
+  return 1
+}
+run_phase seed 'U2_LAB_PRIOR_PASS seed'
+run_phase prior-cold 'U2_LAB_PRIOR_PASS prior-cold'
+"${guest[@]}" install -r "$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+if [[ "$PRIOR_FORMAT" == CBC ]]; then
+  for site in before-stage before-pointer after-pointer; do run_phase "$site/activate/legacy" "U2_LAB_HIT $site"; done
+  run_phase before-cleanup/inspect/legacy 'U2_LAB_HIT before-cleanup'
+fi
+for site in before-account before-token before-session-commit; do
+  run_phase "$site/activate/legacy" "U2_LAB_HIT $site"
+  run_phase none/inspect/legacy 'U2_LAB_FAULT_PASS none/inspect/legacy'
+done
+run_phase disk-full/activate/legacy 'U2_LAB_FAULT_PASS disk-full/activate/legacy'
+run_phase none/inspect/legacy 'U2_LAB_FAULT_PASS none/inspect/legacy'
+run_phase after-session-commit/activate/legacy 'U2_LAB_HIT after-session-commit'
+run_phase none/inspect/active 'U2_LAB_FAULT_PASS none/inspect/active'
+for site in before-account before-session-commit; do
+  run_phase "$site/revoke/active" "U2_LAB_HIT $site"
+  run_phase none/inspect/active 'U2_LAB_FAULT_PASS none/inspect/active'
+done
+run_phase after-session-commit/revoke/active 'U2_LAB_HIT after-session-commit'
+run_phase none/inspect/revoked 'U2_LAB_FAULT_PASS none/inspect/revoked'

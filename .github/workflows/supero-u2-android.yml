@@ -98,6 +98,26 @@ jobs:
           grep -F 'certificate SHA-256 digest:' "$candidate.certs" > "$RUNNER_TEMP/candidate-cert"
           diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/candidate-cert"
           cat "$RUNNER_TEMP/candidate-cert"
+      - name: Build the separately identified fault-instrumented update
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="$RUNNER_TEMP/flutter"
+          if [[ "$PRIOR_SDK" != 3.50.2 ]]; then sdk="$RUNNER_TEMP/flutter-candidate"; fi
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          cd "$RUNNER_TEMP/candidate"
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/unmodified-candidate.apk"
+          lab="$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
+          python3 "$lab/prepare_faults.py" "$PWD"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform=android-x64 --build-number=123 --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$tools/apksigner" verify --print-certs "$apk" | grep -F 'certificate SHA-256 digest:' > "$RUNNER_TEMP/fault-cert"
+          diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/fault-cert"
+          "$tools/aapt" dump badging "$apk" | sed -n '1p' | grep -F "package: name='com.tk_lck.supero' versionCode='123'"
+          sha256sum "$apk"
       - name: Install and boot a disposable AOSP emulator
         shell: bash
         run: |
@@ -169,5 +189,5 @@ jobs:
           bash docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/device.sh
 
           OFFLINE_BOOT
-          sudo ip netns exec supero-offline sudo -u "$(id -un)" env HOME="$HOME" PATH="$PATH" ANDROID_HOME="$ANDROID_HOME" ANDROID_USER_HOME="$ANDROID_USER_HOME" ANDROID_EMULATOR_HOME="$ANDROID_EMULATOR_HOME" ANDROID_AVD_HOME="$ANDROID_AVD_HOME" RUNNER_TEMP="$RUNNER_TEMP" API="$API" bash "$RUNNER_TEMP/supero-offline-boot.sh"
+          sudo ip netns exec supero-offline sudo -u "$(id -un)" env HOME="$HOME" PATH="$PATH" ANDROID_HOME="$ANDROID_HOME" ANDROID_USER_HOME="$ANDROID_USER_HOME" ANDROID_EMULATOR_HOME="$ANDROID_EMULATOR_HOME" ANDROID_AVD_HOME="$ANDROID_AVD_HOME" RUNNER_TEMP="$RUNNER_TEMP" API="$API" PRIOR_FORMAT="$PRIOR_FORMAT" bash "$RUNNER_TEMP/supero-offline-boot.sh"
           sudo ip netns delete supero-offline
