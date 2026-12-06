@@ -1,3 +1,0 @@
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_before_complete.yaml
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_prompt.md
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_prompt.md.meta.yaml

@@ -1,5 +1,0 @@
- .../completions/index.yaml                         | 21 +++++++++++++++
- .../active/supero-independent-validation/task.yaml | 30 ++++++++++++++--------
- .../supero-stack-upgrade/independent-review.md     |  9 +++++++
- .../phase-plan-validation.yaml                     | 27 +++++++++++--------
- 4 files changed, 66 insertions(+), 21 deletions(-)

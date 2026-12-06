@@ -32,3 +32,8 @@
 ## 최종 별도 세션 판정
 
 독립 reviewer가 commit `9a38dbca85d969480d3c958a055ad5693293d814`의 result/검증 보고서/PlaySpec snapshot/PR 전체 diff를 확인하고 **final_review: ready for phase execution, PR 전체 검토: approved, blocker 0**으로 판정했다. 승인 명세/계획 hash는 불변이다. 이 판정은 GitHub UI의 승인 리뷰 게시나 제품 실행·배포 승인이 아니다. 이후 task 완료로 생성되는 metadata는 별도 최종 diff 확인한다.
+
+
+## 로컬 PlaySpec 상태 보존
+
+사용자 지시에 따라 `.playspec/`를 `.gitignore`에 추가하고 Git index에서 제외했다. 로컬 task·completion·snapshot 파일은 삭제하지 않고 보존했다. 이 PR의 공유 검증 근거는 docs/features/supero-stack-upgrade의 명세·계획·독립 검토/validation reports이며, `.playspec` 실행 상태는 커밋 대상이 아니다.

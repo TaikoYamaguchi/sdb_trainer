@@ -1,5 +1,0 @@
-docs/features/supero-stack-upgrade/independent-review.md
-docs/features/supero-stack-upgrade/result.md
-.playspec/tasks/active/supero-independent-validation/snapshots/phasefinal_review_before_complete.yaml
-.playspec/tasks/active/supero-independent-validation/snapshots/phasefinal_review_prompt.md
-.playspec/tasks/active/supero-independent-validation/snapshots/phasefinal_review_prompt.md.meta.yaml

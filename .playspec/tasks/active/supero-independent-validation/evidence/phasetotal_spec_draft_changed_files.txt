@@ -1,9 +1,0 @@
-.playspec/HEAD
-.playspec/sessions/supero-independent-20261206.yaml
-.playspec/tasks/active/supero-independent-validation/memory.yaml
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_draft_before_complete.yaml
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_draft_prompt.md
-.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_draft_prompt.md.meta.yaml
-.playspec/tasks/active/supero-independent-validation/sources/source_problem.md
-.playspec/tasks/active/supero-independent-validation/task.yaml
-docs/features/supero-stack-upgrade/independent-review-initial.md
