@@ -1,0 +1,9 @@
+Resolving dependencies...
+Because flutter_quill >=10.8.1 depends on flutter_keyboard_visibility_temp_fork ^0.1.1 which depends on flutter_keyboard_visibility_windows ^1.0.0, flutter_quill >=10.8.1 requires flutter_keyboard_visibility_windows ^1.0.0.
+And because flutter_keyboard_visibility >=7.0.0 depends on flutter_keyboard_visibility_windows ^2.0.0, flutter_quill >=10.8.1 is incompatible with flutter_keyboard_visibility >=7.0.0.
+So, because sdb_trainer depends on both flutter_keyboard_visibility 7.0.1 and flutter_quill 11.6.0, version solving failed.
+
+
+You can try the following suggestion to make the pubspec resolve:
+* Consider downgrading your constraint on flutter_keyboard_visibility: flutter pub add flutter_keyboard_visibility:^6.0.0
+Failed to update packages.
