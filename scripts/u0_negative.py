@@ -80,11 +80,11 @@ def child(entry, mode, token, url):
             guarded_connect(bind, types.SimpleNamespace(connect=counted_connect), args, kwargs)
         elif entry == 'bind':
             from test_safety import assert_test_engine
-            class URL:
+            class UnexpectedURL:
                 def render_as_string(self, **kwargs):
                     return 'postgresql://unexpected/production'
             class Engine:
-                url = URL()
+                url = UnexpectedURL()
             assert_test_engine(Engine())
     except RuntimeError as exc:
         from test_safety import UnsafeTestTarget
