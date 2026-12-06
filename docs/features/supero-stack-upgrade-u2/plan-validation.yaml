@@ -2,74 +2,84 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u2",
   "phaseId": "implementation_plan_validate",
-  "result": "approved",
-  "score": 99,
-  "blockers": [],
-  "summary": "No unresolved plan findings. Reviewer /root/u2_plan_review, independent of author /root, reviewed exact commit 79312dc63e0a7fee57c31a1cb8928eebe87d3bf0. The two material findings on f2ee08ff are resolved in the current plan. Step 4 specifies both POSTs, ordered files with bearer authentication and recovery from an upload failure after creation. It agrees with the repository, backend and U1 fixture. Step 3 now retains the top-level background handler and calls for an offline release-mode handle/registration check plus synthetic success/failure. It matches the selected SDK example and platform-interface dispatch. The revised chart matrix identifies its fixture cap and requires a permitted prior reference for the product zoom endpoints, selected detail and date labels. The independent earlier fresh-cache check remains applicable. The probe code, manifests, expected lock and reviewed spec are byte-identical across revisions. Confirmed raw scratch evidence at PJ/scratch/u2-independent-plan.9KZVCW: graph lock 081967cb813291582be82dd9f286803787df61e879e6a76e3d6d2442ee82d057, original test log affcf36ca04cd177d89536bbfb1bfd9ecb92be4fa340ead3fed40375d8c1b25e, adapted log 8dcd719e7c0ab9404deb9f57c6aca832ef16c2460a84fa437957234983e93a13. Baseline 2 passed / 2 failed, adapted 5 passed, current solver 239 packages, enforced lock exit 0 and seven transitive outdated entries. These tests were not rerun for a prose-only change. Execution still needs rights or independently qualified complete chart equivalence, API 23 support impact/disposition, and a confirmed disposable update fixture with comparable authorized prior build and test identity. Full app pub/analyze/test, APK/AAB, device update, actual VM callback check and real providers remain unexecuted here. Scope is plan readiness.",
+  "result": "needs_revision",
+  "score": 92,
+  "blockers": [
+    "B1 (P1): plan.md:45 requires every legacy record to be authenticated before conversion, but verified9.2.2 StorageCipher18Implementation uses AES/CBC/PKCS7 without an authentication tag/MAC. Correct the format-specific validation contract without claiming authentication of historical CBC data; preserve originals, validate every decoded record structurally and verify account/token identity separately before durable authenticated destination readback.",
+    "B2 (P1): plan.md:47-49 leaves the crash-atomic persistence mechanism and generation recovery/serialization write-set undecided. Specify which durable store/commit primitive contains compatibility pair plus authoritative session record, how committed migration generation is selected after process death, and the cross-engine serialization/generation compare boundary before implementation. Merely requiring a transaction and complete generation does not select a realizable protocol."
+  ],
+  "summary": "Independent reviewer /root/supero_independent_review; author/editor /root. Fixed commit221985419caf5a36e620a7aa6732c1fb02bc90d1. Severity-ordered findings B1/P1 and B2/P1 remain; result needs_revision,92/100. B1 concrete source: exact official9.2.2 archive165164745e6afb5c0e3e3fcc72a012fb9e58496fb26ffb92cf22e16a821e85d0, android/.../StorageCipher18Implementation.java raw027cc72595ba41176e60e7500676f1f2eed67e63955dca6db1853a4e3c324048 has CBC/PKCS7 ciphertext without authentication tag. Successful decrypt/PKCS7 padding cannot establish historical ciphertext authenticity. The fix must distinguish authenticated AEAD verification where present, structural/semantic checking of legacy CBC, independently validated account identity and fully verified destination readback; unknown/corrupt/partial inputs stay untouched and closed. B2 minimal patch is an explicit persistence design, not implementation code or a demand for a specific database: identify durable commit primitive, record/compatibility-pair write-set, authoritative completion selection, failed/unknown commit handling, and generation-CAS/serialization across engines. Example counterexample: separately committed pair, session record and migration marker can each be durable but expose mixed generations or lose acknowledged revocation after a crash. Current tests would detect such a bad implementation but do not decide the architecture before coding. Positive evidence: known9.2.2/10.0.0 source identities, local patch provenance, unsupported lineage keeping update gate open, real app entry coverage, prior-only fixture limits and full release/update gates are preserved. Official PlaySpec phase/rendered schema and actual CI47649638169 were inspected: COMPLETED/success at0b3aa8df93791b80ac2421acd661ee90a2d41983, prior API30 fixture only, not candidate or migration success. Current artifact hashes independently verified; no prior scores used. Limits: static read-only plan/spec/current source/review evidence/archive inspection and live CI metadata; no app/device/DB/container execution or error/security reproduction. Evaluated artifacts/task/queue/GitHub unchanged; only this requested report written. No U2/partialG3/release/merge approval.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 30,
+      "earned": 27,
       "max": 30,
       "evidence": [
-        "Both client calls use POST and the server route and frozen /api/temp/notificationimages/{notification_id} operations agree. Callback entry-point retention and runtime lookup now match firebase_messaging 17.1.0.",
-        "SDK pin and compatible native tuple, clean wrapper bootstrap, release artifacts and app transitions remain concrete."
+        "plan.md:39 exact9.2.2 and10.0.0 lineages distinguish stale intermediate lock from actual shipped-source evidence. Verified9.2.2 archive hash matches declared source.",
+        "plan.md:45 authentication requirement conflicts with9.2.2 StorageCipher18Implementation.java:getCipher/encrypt/decrypt; no tag or MAC is encoded or verified.",
+        "Actual CI47649638169 success belongs to prior fixture only; plan correctly separates candidate update and fault/retry."
       ],
-      "deductions": "Full credit. Both observed correctness defects have current patches."
+      "deductions": "-3 for impossible unqualified legacy-authentication requirement B1. Source lineage, source-pinned patch and evidence limits otherwise accurate."
     },
     {
       "name": "contracts",
-      "earned": 25,
+      "earned": 22,
       "max": 25,
       "evidence": [
-        "Notification create and image upload are distinct ordered operations with tested wire shape, error behavior and ownership.",
-        "The plan preserves package identity, sandbox native/Dart consistency, account keys and provider clears, chart and editor behavior and explicit fallback gates."
+        "plan.md:49 specifies authoritative versioned encrypted session plus compatibility pair, durable ack/readback, stale-generation fencing and revocation, matching spec intent.",
+        "plan.md:47-49 does not choose atomic persistence write-set/primitive or authority/serialization protocol; those correctness-critical choices remain for coding (B2).",
+        "All18 readers, protected navigation, incomplete legacy pair, preserved native/provider/editor/chart acceptance and no data reset are retained."
       ],
-      "deductions": "Full credit. No undecided implementation contract was found."
+      "deductions": "-3 for undecided storage/transaction ownership protocol B2. Requires a bounded protocol decision rather than a particular implementation technology."
     },
     {
       "name": "failure_handling",
-      "earned": 20,
+      "earned": 18,
       "max": 20,
       "evidence": [
-        "No image upload for absent ID or empty files, preserve created ID after failed upload, no duplicate create.",
-        "Release startup null/false/throw and callback resolution, migration interruption/retry and cancellation/disposal tests are explicit."
+        "Failed opens must preserve keys/ciphertext/markers; positively-new-only key creation, storagefull/readback/commit failures, processdeath/retry and concurrent firstaccess are explicit.",
+        "Unknown results stay closed; acknowledged logout stays revoked; original generations retained until verified commit; destructive cache/reset shortcuts prohibited.",
+        "Without chosen generation commit/recovery ordering (B2), these remain acceptance goals rather than a sufficiently decided loss-prevention procedure."
       ],
-      "deductions": "Full credit. Recovery and isolation have observable outcomes."
+      "deductions": "-2 for unresolved crash/recovery commit boundary B2; fault matrix and rollback scope otherwise concrete."
     },
     {
       "name": "testability",
-      "earned": 14,
+      "earned": 15,
       "max": 15,
       "evidence": [
-        "Clean scratch graph and gesture outcomes independently reproduced prior to this prose revision; actual staged app tests, real native migration and in-place update remain separate acceptance work.",
-        "Points in payload, current SDK and degree of remaining chart equivalence are distinguished from the historical artifact."
+        "Plan.md:51-53 tests account-field preparation, precommit/postcommit/precallback, process death, disk failure, reopened generations, stale completions and preserved unrelated bytes.",
+        "Real app repository/provider/navigation, callback AOT, channels, editor/upload ordering,4chart paths, old9.2.2 and10.0.0 same-signer updates, API24 launch, analyze/tests/APK/AAB remain mandatory.",
+        "Prior checkpoint6test/20analyzererror and CI prior-only limitations are explicit; no scratch evidence is substituted for app/native/release pass."
       ],
-      "deductions": "One point because the test-only native migration fault is described by required outcome but its exact injection location is left to fixture construction."
+      "deductions": "None: meaningful tests and independent exact-source acceptance boundaries are well specified; future execution is not itself a plan defect."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "U2, U3, U4 and U9 responsibilities, restricted rights and device prerequisites, and independent reviews are explicit."
+        "Repair remains exact official11.2 archive-derived repo-local source with notices/manifests and immutable identity; publicDart/nonAndroid interfaces preserved, no shared cache mutation.",
+        "Full update compatibility for known lineages stays open until verified; provider live behavior/iOS work remain U3/U4, no production devices/data/signing/deploy.",
+        "Recorded API24 decision and conditional-license/OSS adapter acceptance preserved; no automatic full-stack success."
       ],
-      "deductions": "Full credit. No extra product decisions or scope changes are required to follow the plan."
+      "deductions": "None: source scope and gates are retained without unrelated work or permission expansion."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/plan.md",
+      "sha256": "a2f03557cb851178d45aa1caa999d23af9734652be7e9124a707620e37109be0"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
+      "sha256": "c6ad8f9f88fbd12519a8485b21b0c9c17b4239c177ca0b51381837ba2763e753"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The earlier artifact defect arose from confusing a method name with its actual HTTP verb. The current version fixes that error and names the AOT callback check."
+    "summary": "The plan preserves broad acceptance and realistic evidence limits, but overstates what CBC legacy authentication can prove and leaves the durable atomic-write/generation-recovery primitive undecided. These are current artifact readiness issues, not failed future tests or lack of owner approval."
   },
-  "artifacts": [
-    {
-      "path": "docs/features/supero-stack-upgrade-u2/plan.md",
-      "sha256": "f8e086dfa92b6e8447a0cbf199c9a072640ee7632f2051080a3c7133a31f5965"
-    },
-    {
-      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
-      "sha256": "a02a4f1b6989ac892d590b88b544dc7c952263cacc19fb905bab2ed033b5a1f9"
-    }
-  ]
+  "evolutionTargetPhaseId": "implementation_plan_create"
 }
