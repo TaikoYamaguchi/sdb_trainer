@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/model/notification.dart' as model;
 import 'dart:convert';
 import 'dart:io';
 
@@ -134,6 +135,24 @@ void main() {
     expect(submission.createdId, 42);
     expect(submission.needsInspection, isTrue);
     expect(calls, 1);
+  });
+
+  test('inspection of opaque server URLs preserves the held upload and original order', () async {
+    var creates = 0;
+    var uploads = 0;
+    final session = NotificationSubmission(create: (_) async { creates++; return 47; },
+      upload: (_, _) async { uploads++; throw const UnconfirmedNoticeWrite(); });
+    await expectLater(session.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    for (final images in [<String>[], ['a'], ['a','a'], ['b','a'], ['unrelated1','unrelated2']]) {
+      final record = model.Notification(id: 47, title: draft.notification.title,
+          content: draft.notification.content, images: images, ispopup: true);
+      expect(session.inspect(model.NotificationList(notifications: [record])), same(record));
+      expect(session.needsInspection, isTrue);
+      expect(session.complete, isFalse);
+      await expectLater(session.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    }
+    expect(session.inspect(model.NotificationList(notifications: [])), isNull);
+    expect([creates, uploads], [1, 1]);
   });
 
   test('missing or refused create never attempts an upload', () async {

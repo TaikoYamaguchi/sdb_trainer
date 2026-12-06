@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:http/io_client.dart';
 import 'package:provider/provider.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -95,7 +98,89 @@ class _RefusingOs extends UrlLauncherPlatform {
   }
 }
 
+class _LoopbackSockets extends HttpOverrides {}
+
+class _NoticeClient extends http.BaseClient {
+  _NoticeClient(this.port);
+  final int port;
+  final _io = IOClient(_LoopbackSockets().createHttpClient(null));
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) {
+    if (request.url.host != '127.0.0.1' || request.url.port != port) {
+      throw StateError('Unexpected fixture origin');
+    }
+    return _io.send(request);
+  }
+  @override
+  void close() => _io.close();
+}
+
 void main() {
+  testWidgets('dropped create response permits list inspection without losing or reposting the editor draft', (tester) async {
+    final server = (await tester.runAsync(() => HttpServer.bind(InternetAddress.loopbackIPv4, 0)))!;
+    addTearDown(() => server.close(force: true));
+    final methods = <String>[];
+    final saved = <Map<String, dynamic>>[];
+    server.listen((request) async {
+      methods.add(request.method);
+      if (request.method == 'POST') {
+        final body = jsonDecode(await utf8.decodeStream(request)) as Map<String, dynamic>;
+        saved.add({...body, 'id': 31});
+        final socket = await request.response.detachSocket(writeHeaders: false);
+        socket.destroy();
+      } else {
+        await request.drain<void>();
+        request.response.headers.contentType = ContentType.json;
+        request.response.write(jsonEncode(saved));
+        await request.response.close();
+      }
+    });
+    final web = _Platform();
+    WebViewPlatform.instance = web;
+    tester.view.physicalSize = const Size(1250, 1600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MultiProvider(providers: [
+      ChangeNotifierProvider(create: (_) => NotificationdataProvider(baseUrl: 'http://127.0.0.1:${server.port}', readToken: () async => 'fixture')),
+      ChangeNotifierProvider(create: (_) => PopProvider()),
+      ChangeNotifierProvider(create: (_) => ThemeProvider()),
+    ], child: MaterialApp(home: NotificationHtmlEditor())));
+    await tester.pump();
+    web.delegate.finished(editorOrigin);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'fixture notice');
+    web.controller.response = '{"value":"<p>retained text</p>"}';
+    final submit = find.widgetWithText(TextButton, 'Submit');
+    final action = tester.widget<TextButton>(submit).onPressed! as Future<void> Function();
+    await tester.runAsync(() => http.runWithClient(() async {
+      final first = action();
+      await action();
+      await first.timeout(const Duration(seconds: 6));
+    }, () => _NoticeClient(server.port)));
+    await tester.pumpAndSettle();
+    expect(methods, ['POST']);
+    expect(tester.widget<TextButton>(submit).onPressed, isNull);
+    expect(tester.widget<TextButton>(find.widgetWithText(TextButton, 'Undo')).onPressed, isNull);
+    final inspect = tester.widget<TextButton>(find.widgetWithText(TextButton, '공지 목록 확인')).onPressed!;
+    late Future<void> inspected;
+    await tester.runAsync(() => http.runWithClient(() async {
+      inspected = (inspect as Future<void> Function())();
+      for (var i = 0; methods.length < 2 && i < 100; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+    }, () => _NoticeClient(server.port)));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExpansionTile), findsOneWidget);
+    Navigator.pop(tester.element(find.byType(ExpansionTile)));
+    await tester.pumpAndSettle();
+    await inspected;
+    expect(tester.widget<TextField>(find.byType(TextField).first).controller!.text, 'fixture notice');
+    expect(tester.widget<TextButton>(submit).onPressed, isNull);
+    expect(methods, ['POST', 'GET']);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   for (final status in [200, 503]) {
     testWidgets('editor holds a second submission after an uncertain HTTP $status response', (tester) async {
       final platform = _Platform();
