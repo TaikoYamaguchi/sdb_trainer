@@ -1,0 +1,24 @@
+00:00 +0: loading /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_refresh_retry_test.dart
+00:00 +0: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_refresh_retry_test.dart: saved feed reports failed refresh and a retry performs only reads for the same athlete
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_refresh_retry_test.dart: saved feed reports failed refresh and a retry performs only reads for the same athlete
+inserted 0
+inserted 0
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads returns to the original screen
+inserted 0
+inserted 0
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_refresh_retry_test.dart: saved feed reports failed refresh and a retry performs only reads for the same athlete
+deactivate
+deactivate
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads returns to the original screen
+deactivate
+deactivate
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_refresh_retry_test.dart: saved feed reports failed refresh and a retry performs only reads for the same athlete
+dispose
+FEED CALLS [PATCH /api/history/comment/edit, GET /api/history/prior@example.invalid, GET /api/history]
+FEED TEXT [fixture original screen, 저장되었습니다. 피드를 불러올 수 없습니다., 다시 불러오기]
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads returns to the original screen
+dispose
+FEED CALLS [PATCH /api/history/comment/edit, GET /api/history/prior@example.invalid, GET /api/history]
+FEED TEXT [fixture original screen]
+00:00 +2: /Users/chanwook.lee/PJ/scratch/u4-feed-review-2a69a3d1.60x8wur1/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads returns to the original screen
+00:00 +3: All tests passed!
