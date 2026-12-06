@@ -2,123 +2,75 @@ version: 1
 taskId: supero-stack-upgrade-u5
 phaseId: tech_spec_validate
 summary: |
-  B1 (blocker). A committed, eligible notification can have an unknown
-  external outcome when the worker restarts. After the first attempt, zero
-  provider accepts and one provider accept leave the identical durable sender
-  state and unacknowledged task. Suppressing the next call permits zero
-  accepts. Sending again permits two. The real Redis/worker probe makes both
-  counterexamples observable, with a final ACK in every case. The pinned SDK
-  can also resend a POST inside one successful send call. FCM assigns the
-  message name and documents no caller-keyed send or definitive lookup
-  covering in-flight requests. The current Flutter tap handling cannot undo
-  background display. No bounded sender-only recovery can satisfy the
-  approved zero-loss, zero-duplicate requirement on this interface. Evidence
-  is in spec.md lines 24–48, worker-probe.json, sdk-retry.json and the
-  provider/receiver sources in the rubric below.
+  B1 (blocker) — final notification acceptance. The current sender can persist a committed intent, but it cannot tell whether the downstream accepted an in-flight send whose reply was lost. Retrying can produce two accepts. Suppressing another send can produce zero. One SDK call can itself repeat an accepted POST. The actual sender supplies a token and notification, with no caller-controlled acceptance key or authoritative outcome query in the wired interface. Device tap filtering cannot retract an already displayed push. The four worker-probe.json histories and sdk-retry.json agree with the producer and Flutter sources. Smallest resolution requires owner input: identify an authorized final interface with retry-safe acceptance or definitive in-flight reconciliation, or explicitly revise the product guarantee and specify the permitted uncertain outcome, transport retries and observable acceptance tests. Reassess affected installed clients if the guarantee moves to presentation.
 
-  Smallest remaining decision: identify and authorize a real final-effect
-  interface with atomic caller-keyed acceptance or definitive reconciliation
-  covering in-flight attempts. Alternatively the owner can authorize an
-  explicit change to the observable guarantee, including the allowed
-  user-visible failure after an ambiguous send. If the guarantee moves into
-  client presentation, account for already-installed clients and automatic
-  background display. Record the chosen contract, sender recovery rules,
-  transport-level retry bounds, per-intent effect-count oracle and authority
-  for the change in the revised specification before another independent
-  review. An unkeyed final FCM send behind a new local service leaves B1 open.
+  B2 (blocker for implementation readiness) — worker recovery ownership. Spec.md lines 59 and 77 describe a same-parent reconnect observation and leave the supported replacement configuration for future selection. The candidate's original parent failed during connection cleanup and still existed beyond the fixture visibility timeout. The test harness explicitly killed the group. Docker restarted the separate short-job worker only after its process exited. The development overlay supplies no restart policy. If the consumer ceases processing while the process is still alive, the spec gives an implementer no assigned detector, fencing rule or supported restoration path. A persisted reservation and a healthy Redis cannot make that worker consume again. Smallest spec patch: choose the supported recovery contract per overlay, name who detects loss of consumption and fences/replaces the original worker, and give an observable recovery bound or explicit blocked/manual disposition. For an isolated test, specify the health/consumption signal, original-ID versus reconciled-intent expectations, and how to verify progress with a non-exiting parent as well as an exited container. Keep the failed native result and the measured Docker duplicate. The contract can be written while B1 is pending. A repeat of these unchanged experiments is unnecessary.
 
-  The transport finding is resolved as a specification issue. I reran the
-  current sdk_retry_probe.py on the pinned package image. A loopback receiver
-  accepted two equal HTTP bodies for one Firebase Admin 7.8.0 service.send
-  invocation, dropped the first reply, and returned the second acceptance
-  identifier. The observed receipt matched sdk-retry.json. The probe uses
-  anonymous synthetic credentials and a local HTTP adapter. The tagged SDK
-  configures the same retry policy on the production FCM HTTPS adapter.
-  Spec.md line 48 now requires counting accepted requests across transport
-  and task retries, testing proven pre-accept failures separately, and
-  verifying any claimed single-attempt policy on the actual transport.
+  M1 (medium) — the positive integration test for the pop-before-reservation loss is underspecified. Spec.md line 73 requires the relay to revisit already-published unfinished intents, but the implemented-candidate checklist at lines 84–85 explicitly calls out reconciliation of committed unpublished work. An implementation that scans only unpublished rows can pass that check and the ordinary worker-loss/redelivery cases. The measured lost legacy ID has no broker reservation to redeliver. Add one acceptance case that starts with a committed, already-published notification intent, injects this exact gap, lets the scanner republish the same logical intent, and observes one terminal completion/eligible external effect and empty pending indices. The first delivery in this scenario never entered the task. No real provider or new product behavior is required to specify this test.
 
-  The ownership finding is resolved as a specification issue. The current
-  token column is nullable and nonunique, and the authenticated update writes
-  one account row. Spec.md line 50 requires a durable hold on the intended
-  recipient, zero disputed sends on duplicates, exclusive confirmed ownership
-  before resumption and serialized checks against registration changes.
-  The two-account collision and post-enqueue reassignment have explicit
-  expected outcomes and an exclusive-owner control. These are future
-  implementation checks. No other material validation findings remain.
+  Independent reviewer session /root/u5_broker_review, runtime thread 01a24db5-bdf1-7173-adbf-fe54aa60556d. Reviewed clean issue worktree HEAD bae6a1aa690c58a5dee7fbbb2624fbe27b772eba. Compared spec and receipt bytes with git show at that revision. The spec SHA-256 is ca305d84ed485b9606d7d1ed23dc2137808f4e5bd70fc3ea6cfde8eec117a4a6. The issue-bound approved total spec and phase plan hash to 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. The local task's older source snapshot agrees on the U5 behavior. I used issue #10's current handoff and its current source hashes. The declared mono-spec tech_spec_validate rubric was rendered with playspec prompt --task supero-stack-upgrade-u5 --no-copy.
 
-  Independent reviewer /root/u5_spec_review. I rendered the current
-  tech_spec_validate prompt and reviewed clean starting HEAD
-  ecb994e419152a39d0bda6dc95b86c08de741ae6. The working spec matched the
-  commit blob, SHA-256 0c6f2804c1ecde601ed7f5667d637d2efa3c262d32a210f8b5b67547419887b5.
-  I verified the current total spec 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa
-  and phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac
-  against the review binding. The linked original issue source agrees on the
-  U5 behavior. I verified sdk_retry_probe.py 17c8b2fa69f7d65834cdf75752d55d663ac3ef6bc89f0aa8b6f2faa3759fffee,
-  sdk-retry.json 44ebb787ab43655598052b290fe3e215afd870b8643c4e84d8d3e936cd2d1389,
-  worker-probe.json bf89f964304c91730621f428745eeb35d2f9268a7ebb426b91de829b76a55b06,
-  http.json 536c24b42477f435682fda401aa1213dd648f7f1a528f69f5146822c864e1609
-  and backend-baseline.json 1d0682533b2ef3971a691296641545689a13eefba8267fa6f69650d252f8bfc5.
+  Broker evidence disposition: accepted as a bounded pre-implementation measurement, including the failed cases. I independently ran broker_qualification.py at this revision, then checked the resulting fields, IDs, event counts and hashes. Reviewed submitted broker-qualification.json ec2d74ef78583d957dd84438665e13a345f97e2ba27697434102343e017dc7d8, broker-http.json 6554b58e98794c77f72b9ee758731678a7fd0a128b5a5e726512288b861c6d47 and broker-unassisted.json 4990456f65e978d0fdbf05ca508eda01beb9199554e8528769b7eec54271ef1c. The operator's preliminary unassisted digest e30d65b15a8f112d6b5015400e6d8e632dc27ebf4472b3ce9c9dd70516da5efe identifies an earlier record. For the finalized record I matched the underlying log's SHA-256 aca64f931dd4ce6d923855d74df78807bfa63ce6d8f4f77aa52b73416c7a81d9, its two journal entries for ID 856a7e51-c21f-4977-904a-49d2fd01db5f and the 160-second harness timeout. Exit 1 belongs to the qualification command. Contents of GitHub issue comments 7466833601, 7466975568 and 7467040496 were checked against the relevant evidence and Compose source.
 
-  Verification limits: my replay used the confirmed local Colima endpoint,
-  exact arm64 image 21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e,
-  no network attachment, no host mount, a read-only root and a loopback
-  listener. It exited 0 and the labeled container was removed. This verifies
-  one connection-loss path. It does not exercise live FCM, credential refresh
-  or device displays. I inspected the unchanged HTTP/prefork, worker-kill and
-  U1 evidence without rerunning those suites. Actual notification producers,
-  disputed-owner holds, candidate prefork failure cases, Redis recovery,
-  expiry and rollback rehearsals remain unqualified until implementation.
-  No operational work or phase completion is part of this review.
+  Independent replay: .u0-runtime/u5-independent-bae6a1aa.pADj4at1/broker-qualification.json
+  SHA-256 0514180ec5f30d532e2ca635829d784180f39472ff7e77cf1de323e8bd543b35
+  Project supero-u5-broker-e235dabadbb2c6471a640973. Guarded launcher fe83e004e78ce0643820de1ee39edf050e88a06f8ef22a5da5be926baed1025e ran the 58 preflight negatives with all forbidden counters zero. G0 output f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d. Local Colima-only socket check, two pinned worker IDs, two Redis digests, internal network, unique labeled volumes and cleanup by owned identity were inspected. Exit 0, empty stderr, all labeled resources verified absent. Candidate Linux arm64, Python 3.15.2, Redis server 8.12.1, redis-py 8.2.0, Celery/Kombu 5.7.0. The visibility timeout was 12 seconds with late ACKs, prefetch one and cancellation on connection loss enabled for the outage fixture.
+
+  Independent dispositions by experiment:
+  - Ready queue and old-format backup: issue comment 7466833601 records independently replayed ready-ID restart (receipt 4c516300ae79f035d28596af5421176b53ef7e7f9cb933495921cb8a1e2f9b66) and restore to Redis 8/7 (0953db49ea175a30c262bd4ef4a3f3de153a52bd4754f517c94b580e47e06f21). This session independently exercised a drained old snapshot plus a distinct preserved post-cutover envelope.
+  - In-flight persistence passed. Redis retained ID f98049d8-e294-43eb-9ef8-965ea8b1515e at tag d5392a54-e131-4b64-8d76-cfab8202d35e and index count 1 after graceful stop/start with AOF. Same-parent reconnect failed with a fatal AttributeError. Parent PID 31 still existed when the harness fenced its process group (exit -9). The replacement received the original ID, redelivered=true; two attempts, one successful return, one observed ACK and 0/0/0 ready/unacked/index.
+  - Docker restart policy worked for the short supervised task. For ID 846fa89e-436a-4bed-9507-c2c2ad85adb9, the worker restart count went 0 to 1, both starts logged readiness and the second attempt was redelivered 109.61 s after the first. Both attempts returned successfully and the independent volume recorded two fsynced synthetic effects. Final ready/unacked/index 0/0/0. Only the broker was manually stopped/started, and its Docker restart counter stayed 0. This violates single-effect delivery for the fixture. No direct worker ACK instrumentation ran in this scenario. The submitted ID af613f5b-ebce-441f-86ba-606fb0e04997 showed the same outcome.
+  - Pre-reservation loss reproduced: one Redis LPUSH and one completed BRPOP for d87852e1-8145-4a58-bcfc-f273066c3544. No reservation, attempt, return or observed ACK survived. After 13 seconds, replacement control be8c8e81-08f0-4cbd-bade-014903277bf9 returned and ACKed, with empty indices. Native transport was used at injection.
+  - Retry 95f8348f-aecb-4157-8c70-8f64c32f161e: retry counters 0,1,2, delays 1.011 s and 2.006 s, two RETRY outcomes, one SUCCESS and three ACKs. Expired ID ecbad1b1-17da-4543-ae8a-c97323724875: one revoke and ACK, zero body entries, and positive control 023a7885-914a-4807-83d2-2cc4f3885bc5 succeeded. Child loss 804d0f3b-aa26-4d4a-81ab-b08795a28abd: reject/requeue, two attempts, one redelivered, one SUCCESS and one ACK. Hard timeout 9fd3ca6b-1117-4f6a-9832-feae1d94d2cd: one attempt, two-second limit, one ACK and zero successful returns. Each case ended with empty indices.
+  - Candidate drain: three IDs 733ad85a-b2c9-4cd0-887a-370b84d5111e, 5507b9d1-399f-4eda-a381-c6cbd0eab872, aba86710-fbd5-409b-a2af-0600ee5a1ba6. Three initially ready, 3 observed in flight during drain, each completed and ACKed once, including the ETA case, then all indices emptied. Old-format RDB before and after restore matched 2fc34b6289675a85bd2dc88a913f6b22ba417f8a6502a458388d8e9b9bffefca. Candidate-generated legacy JSON envelope 2e7ed675-4ed6-4882-8c39-8620a8459ecf matched SHA-256 4f47433d5a7027af94d3ae42f7f2c1ec742961b0a1fe9f9710534c5f79a973c9 on both sides. Redis 7.4.12 and the old Python 3.11.18/Celery 5.5.1/redis-py 5.2.1 worker consumed it with one return and one ACK. Unknown ID 10f68507-b625-4b31-91fa-9c6c013cfbb5 was rejected without requeue or task entry. These results require fencing incompatible consumers and the old source of the preserved envelope.
+  - HTTP compatibility: receipt ID 59bc2658-7c02-4b74-8c97-cbf9bbdfd8c3 correlates the HTTP 200 success body, legacy task name and positional argument, JSON main-queue envelope, expected prefork return and final zero ready/unacked. I rehashed all eight retained HTTP run files for project supero_u0_18b90e60ce21. The manifest's 84 source digests and 82 context digests matched. Its pip check, six G0 tests and 50 backend tests passed at 97a4cfa5 with unchanged underlying code and fixtures. This was receipt verification; the HTTP/pytest suite was not rerun in this session.
+
+  Limits: test-owned single-consumer fixtures, graceful broker stop/start, synthetic delayed tasks and observable non-idempotent effects. The test's short explicit visibility, cancellation, fsync, worker options and restart-policy projection differ from a full rendered stack. Actual notification/outbox integration, current installation ownership, cross-version notification payloads, abrupt host/storage loss, production topology, Firebase acceptance, user devices and other G6 infrastructure were outside this replay. The prior isolated worker/SDK records were read at their unchanged hashes, bf89f964304c91730621f428745eeb35d2f9268a7ebb426b91de829b76a55b06 and 44ebb787ab43655598052b290fe3e215afd870b8643c4e84d8d3e936cd2d1389. No production, Firebase, deployment or phase changes were made. Full U5, G6, publication and U6 remain blocked.
 dimensions:
   - name: correctness
-    earned: 20
+    earned: 21
     max: 30
     evidence:
-      - 'backend/app/main.py lines 134–153 and 170–174, backend/app/api/api_v1/routers/history.py and comment.py, backend/app/db/crud_history.py lines 57–73 and crud_comment.py lines 54–101. The three real effects and the legacy HTTP task are identified. Atomic intent, rollback and distinct comment/mention keys match the requested paths.'
-      - 'spec.md lines 27–42, evidence/probe_task.py lines 13–24, evidence/probe_runner.py lines 58–77, evidence/worker-probe.json. The same sender input admits a missing or a duplicate notification under recovery.'
-    deductions: '10 points for B1. The delivery algorithm cannot satisfy the central one-accept guarantee across the required worker failure.'
+      - 'backend/app/main.py lines 134–153,170–174; backend/app/db/crud_history.py lines 57–73 and crud_comment.py lines 54–101. Committed-only intent, distinct comment/mention keys, rollback and existing HTTP semantics are specified.'
+      - 'spec.md lines 24–42,59,71–77; evidence/worker-probe.json, sdk-retry.json and independent restart_always and receive_gap receipts.'
+    deductions: '8 points for B1, which permits zero or repeated external acceptances. 1 point for B2, under which a stuck consumer can strand recoverable work.'
   - name: contracts
-    earned: 21
+    earned: 20
     max: 25
     evidence:
-      - 'backend/app/core/celery_app.py, backend/app/tasks.py, docker-compose.yml lines 15–18 and 33–44, evidence/http.json. Legacy task name, args, result, queue and JSON align, and client/server pins are distinct.'
-      - 'spec.md line 50, backend/app/db/models.py line 35, backend/app/api/api_v1/routers/users.py lines 52–62 and backend/app/db/crud.py lines 184–189. The revised dispatch contract covers nonunique stored registrations and competing updates.'
-      - 'backend/app/core/firebase.py line 16, flutter/lib/main.dart lines 35–49 and 215–257, flutter/lib/src/utils/firebase_fcm.dart lines 239–275. The sender uses FCM-assigned identity, tap/session filtering is later than remote acceptance and background display.'
-      - 'FCM send body, output name, pending-message collapse and background display are documented at https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages/send , https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages , https://firebase.google.com/docs/cloud-messaging/customize-messages/collapsible-message-types and https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type'
-    deductions: '4 points for the missing approved downstream or changed user-visible contract at B1. The local recipient contract and JSON wire contract are defined.'
+      - 'backend/app/core/celery_app.py and tasks.py; backend/app/db/models.py line 35; db/crud.py lines 184–189; api/api_v1/routers/users.py lines 52–62; spec.md lines 24–27,48–50. Existing wire encoding, task, route and recipient hold semantics are identified.'
+      - 'backend/app/core/firebase.py line 16, flutter/lib/main.dart lines 215–257, docker-compose.yml worker command, docker-compose.dev.yml and docker-compose.prod.yml lines 10–21.'
+    deductions: '3 points for the missing final-effect interface or authorized alternative at B1. 2 points for the unassigned healthy-consumer recovery responsibility at B2.'
   - name: failure_handling
     earned: 15
     max: 20
     evidence:
-      - 'spec.md lines 24–26 and 48–59 cover retry ownership, known pre-accept versus lost reply, expiry, visibility, ACK, child/whole-worker loss, Redis interruption, backup restore and mixed-version drain/preservation.'
-      - 'evidence/worker-probe.json records final redelivery and ACK with counts 0 or 2 in the two failing histories. The independent sdk_retry_probe.py replay observed two accepts and an SDK success without worker death.'
-      - 'Tagged Firebase Admin send adapter and method policy: https://github.com/firebase/firebase-admin-python/blob/v7.8.0/firebase_admin/messaging.py#L479-L505 and https://github.com/firebase/firebase-admin-python/blob/v7.8.0/firebase_admin/_http_client.py#L31-L40'
-    deductions: '5 points for B1. Once an accepted request loses its reply, no authorized procedure resolves the durable uncertain state to a final state that satisfies both delivery bounds.'
+      - 'evidence/broker_cases.py, broker_supervision.py, broker_tasks.py and supervised_task.py; independent persisted_unacked_after_start, broker_restart, restart_always, receive_gap, retry, expired, child_loss, hard_timeout, drain and rollback records.'
+      - 'spec.md lines 29–50,59–77; two indistinguishable sender outcomes and surviving nonconsuming parent. Positive fenced restore and expected unknown-name rejection preserve separate rollback obligations.'
+    deductions: '3 points for undefined recovery from ambiguous acceptance. 2 points for undefined recovery from a nonconsuming live worker in supported configurations.'
   - name: testability
-    earned: 15
+    earned: 14
     max: 15
     evidence:
-      - 'spec.md lines 48–59 require observable request/effect counts, durable recipient holds, actual producer integration, independent ACK inspection, fault injection, old/new payload tests and recovery checks.'
-      - 'evidence/sdk_retry_probe.py lines 16–44 and sdk-retry.json distinguish the local receiver count from the SDK return. evidence/http_probe.py and probe_runner.py correlate the HTTP envelope, task ID, kill, redelivery, result and ACK.'
-      - 'backend/app/tests/test_u1_transactions.py lines 238–311 and evidence/backend-baseline.json cover historical API/transaction behavior. A candidate must also cover the new producer routes, recipient collisions, candidate broker and worker. Receipt-only results were not recorded as reruns.'
-    deductions: 'Full credit. Both the claimed delivery property and its counterexamples have an independent observable oracle. The revised fault and ownership cases are verifiable.'
+      - 'spec.md lines 58–86; effect count from an independent volume, original task ID, attempt flags, process lifecycle, queue and unacked hash/index are observable. The HTTP and SDK evidence have distinct oracles.'
+      - 'evidence/broker_cases.py receive_gap and candidate; spec.md lines 73,84–85. A positive control after the lost legacy ID checks worker operation; the published-intent reconciliation needs a product-path acceptance case.'
+    deductions: '1 point for M1. A scanner limited to unpublished rows passes the expressly named reconciliation case.'
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - 'U5 phase plan lines 83–91 and total spec lines 100, 127, 132 and 139 limit G1/G6 to the async change and require independent server/client freeze, fault tests and rollback.'
-      - 'spec.md lines 11–20 and 56–65, backend/requirements.txt, U1 candidate-pip-freeze.txt, U5 registry.json, backend-baseline.json and worker-probe.json qualify the Linux arm64 Python 3.15.2 observations and keep production state, distribution suitability and deployment separate.'
-      - 'Celery release notes and Linux CI include Python 3.15 at https://github.com/celery/celery/blob/v5.7.0/docs/history/whatsnew-5.7.rst and https://github.com/celery/celery/blob/v5.7.0/.github/workflows/python-package.yml'
-    deductions: 'Full credit. The spec preserves scope, distinguishes the Redis 7 prefork baseline from the Redis 8.12.1 solo experiment, and requires explicit approval for a changed guarantee.'
-score: 81
+      - 'Issue #10 handoff and operator comment 7467040496; approved phase plan lines 83–91; total specification G0/G1/G6. U5 evidence uses only isolated fixtures, checks server and client independently and keeps U6 gated.'
+      - 'Git diff 5052a8a1..bae6a1aa contains only docs/features/supero-stack-upgrade-u5. No product, rollout or production changes were needed for this assessment.'
+    deductions: 'Full credit. The scoped broker observations, remaining implementation and external owner decision are explicitly identified.'
+score: 80
 result: needs_revision
 blockers:
-  - 'B1. The production FCM send interface lacks definitive recovery for an ambiguous external acceptance. Exactly one effect for an eligible committed intent is not achievable under the current authorized contract.'
+  - 'B1. The approved no-loss/no-duplicate guarantee has no implementable final acceptance/reconciliation rule in the currently authorized sender interface.'
+  - 'B2. The specification leaves the supported worker-restoration owner, trigger and bounded recovery or blocked/manual disposition undecided after the demonstrated reconnect failure.'
 artifacts:
   - path: docs/features/supero-stack-upgrade-u5/spec.md
-    sha256: 0c6f2804c1ecde601ed7f5667d637d2efa3c262d32a210f8b5b67547419887b5
+    sha256: ca305d84ed485b9606d7d1ed23dc2137808f4e5bd70fc3ea6cfde8eec117a4a6
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: 'The revised artifact accurately specifies the transport and ownership checks, but the final-effect contract still has no implementable recovery rule. Technical review cannot authorize a weaker outcome, and the prompt already identifies unresolved delivery decisions as blockers.'
+  summary: '21 + 20 + 15 + 14 + 10 = 80/100. The broker experiments satisfy the operator’s measurement handoff. The artifact lacks an authorized final-effect contract and the supported worker-recovery lifecycle needed for implementation. M1 is an additional, patchable acceptance-test gap. The declared rubric already covers all three.'

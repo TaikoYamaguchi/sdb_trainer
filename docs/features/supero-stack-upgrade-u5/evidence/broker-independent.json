@@ -1,0 +1,800 @@
+{
+  "owned_cleanup_verified": true,
+  "project": "supero-u5-broker-e235dabadbb2c6471a640973",
+  "images": {
+    "sha256:21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e": "sha256:21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e linux/arm64",
+    "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7 linux/arm64",
+    "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96 linux/arm64",
+    "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738": "sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738 linux/arm64"
+  },
+  "g0_cases": 58,
+  "g0_output_sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+  "pre_cutover": {
+    "python": "3.11.18",
+    "arch": "aarch64",
+    "packages": {
+      "celery": "5.5.1",
+      "redis": "5.2.1",
+      "kombu": "5.5.4",
+      "billiard": "4.3.2"
+    },
+    "redis_server": "7.4.12",
+    "seed": [
+      {
+        "event": "reserved",
+        "id": "73fd8ec7-6fef-454d-9639-fa2f5b6445e6",
+        "time": 10948350.383846411,
+        "pid": 19,
+        "tag": "185605a3-86ef-46bf-9615-bf8a907f46e2",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "73fd8ec7-6fef-454d-9639-fa2f5b6445e6",
+        "time": 10948350.38802012,
+        "pid": 21,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "73fd8ec7-6fef-454d-9639-fa2f5b6445e6",
+        "time": 10948350.388327075,
+        "pid": 21,
+        "state": "SUCCESS",
+        "result": "test task returns before cutover"
+      },
+      {
+        "event": "ack",
+        "id": "73fd8ec7-6fef-454d-9639-fa2f5b6445e6",
+        "time": 10948350.388710372,
+        "pid": 19,
+        "tag": "185605a3-86ef-46bf-9615-bf8a907f46e2"
+      }
+    ],
+    "saved": {
+      "ready": [],
+      "unacked": {},
+      "index": 0
+    }
+  },
+  "pre_cutover_rdb_sha256": "2fc34b6289675a85bd2dc88a913f6b22ba417f8a6502a458388d8e9b9bffefca",
+  "persisted_unacked_after_start": {
+    "tag": "d5392a54-e131-4b64-8d76-cfab8202d35e",
+    "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+    "index": 1
+  },
+  "candidate": {
+    "python": "3.15.2",
+    "arch": "aarch64",
+    "packages": {
+      "celery": "5.7.0",
+      "redis": "8.2.0",
+      "kombu": "5.7.0",
+      "billiard": "4.3.2"
+    },
+    "redis_server": "8.12.1",
+    "control_worker_pid": 27,
+    "visibility_seconds": 12,
+    "positive_control": [
+      {
+        "event": "reserved",
+        "id": "023a7885-914a-4807-83d2-2cc4f3885bc5",
+        "time": 10948354.491779411,
+        "pid": 27,
+        "tag": "4fa85586-1438-4ff4-8ed6-5aaf6c4ff2ff",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "023a7885-914a-4807-83d2-2cc4f3885bc5",
+        "time": 10948354.492264384,
+        "pid": 29,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "023a7885-914a-4807-83d2-2cc4f3885bc5",
+        "time": 10948354.492549043,
+        "pid": 29,
+        "state": "SUCCESS",
+        "result": "test task returns positive control"
+      },
+      {
+        "event": "ack",
+        "id": "023a7885-914a-4807-83d2-2cc4f3885bc5",
+        "time": 10948354.493283683,
+        "pid": 27,
+        "tag": "4fa85586-1438-4ff4-8ed6-5aaf6c4ff2ff"
+      }
+    ],
+    "expired": [
+      {
+        "event": "reserved",
+        "id": "ecbad1b1-17da-4543-ae8a-c97323724875",
+        "time": 10948354.48944178,
+        "pid": 27,
+        "tag": "c4919191-b275-4302-98ac-7477622afa55",
+        "type": "application/json"
+      },
+      {
+        "event": "revoked",
+        "id": "ecbad1b1-17da-4543-ae8a-c97323724875",
+        "time": 10948354.48986448,
+        "pid": 27,
+        "expired": true
+      },
+      {
+        "event": "ack",
+        "id": "ecbad1b1-17da-4543-ae8a-c97323724875",
+        "time": 10948354.49055097,
+        "pid": 27,
+        "tag": "c4919191-b275-4302-98ac-7477622afa55"
+      }
+    ],
+    "after_expiry_and_control": {
+      "ready": [],
+      "unacked": {},
+      "index": 0
+    },
+    "broker_restart": {
+      "before": {
+        "ready": [],
+        "unacked": {
+          "d5392a54-e131-4b64-8d76-cfab8202d35e": "f98049d8-e294-43eb-9ef8-965ea8b1515e"
+        },
+        "index": 1
+      },
+      "recovery": {
+        "original_worker": 31,
+        "automatic_reconnect": "FAIL",
+        "exit_before_supervision": null,
+        "fenced_process_group": true,
+        "exit_after_fence": -9,
+        "before_replacement": {
+          "ready": [],
+          "unacked": {
+            "d5392a54-e131-4b64-8d76-cfab8202d35e": "f98049d8-e294-43eb-9ef8-965ea8b1515e"
+          },
+          "index": 1
+        }
+      },
+      "reconnect_log": [
+        "[2026-12-06 23:35:26,341: INFO/MainProcess] Connected to redis://:**@redis:6379/0",
+        "[2026-12-06 23:35:29,262: INFO/MainProcess] Connected to redis://:**@redis:6379/0",
+        "[2026-12-06 23:35:29,877: WARNING/MainProcess] consumer: Connection to broker lost. Trying to re-establish the connection... (network:ConnectionError)",
+        "[2026-12-06 23:35:29,879: INFO/MainProcess] Restoring 1 unacknowledged message(s)",
+        "[2026-12-06 23:35:29,879: CRITICAL/MainProcess] Unrecoverable error: AttributeError(\"'NoneType' object has no attribute 'hostname'\")",
+        "[2026-12-06 23:35:43,737: INFO/MainProcess] Connected to redis://:**@redis:6379/0"
+      ],
+      "events": [
+        {
+          "event": "attempt",
+          "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+          "time": 10948357.434065787,
+          "pid": 33,
+          "retries": 0,
+          "redelivered": false,
+          "eta": null
+        },
+        {
+          "event": "reserved",
+          "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+          "time": 10948371.88542754,
+          "pid": 58,
+          "tag": "d5392a54-e131-4b64-8d76-cfab8202d35e",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+          "time": 10948371.886042718,
+          "pid": 60,
+          "retries": 0,
+          "redelivered": true,
+          "eta": null
+        },
+        {
+          "event": "outcome",
+          "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+          "time": 10948371.886330139,
+          "pid": 60,
+          "state": "SUCCESS",
+          "result": "completed outage"
+        },
+        {
+          "event": "ack",
+          "id": "f98049d8-e294-43eb-9ef8-965ea8b1515e",
+          "time": 10948371.887139557,
+          "pid": 58,
+          "tag": "d5392a54-e131-4b64-8d76-cfab8202d35e"
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "retry": {
+      "delays_seconds": [
+        1.011153431609273,
+        2.0056358128786087
+      ],
+      "events": [
+        {
+          "event": "reserved",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948371.994380992,
+          "pid": 58,
+          "tag": "5c3345ac-a3bf-40eb-ae33-38d0e6a49e1f",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948371.994935287,
+          "pid": 60,
+          "retries": 0,
+          "redelivered": false,
+          "eta": null
+        },
+        {
+          "event": "reserved",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948372.006276049,
+          "pid": 58,
+          "tag": "b7eff2d7-b12a-4f02-b717-8f604a269814",
+          "type": "application/json"
+        },
+        {
+          "event": "outcome",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948372.020776883,
+          "pid": 60,
+          "state": "RETRY",
+          "result": "Retry in 1s: BeforeEffect('synthetic pre-effect failure')"
+        },
+        {
+          "event": "ack",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948372.02294476,
+          "pid": 58,
+          "tag": "5c3345ac-a3bf-40eb-ae33-38d0e6a49e1f"
+        },
+        {
+          "event": "attempt",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948373.006088719,
+          "pid": 60,
+          "retries": 1,
+          "redelivered": false,
+          "eta": "2026-12-06T23:35:44.853874+00:00"
+        },
+        {
+          "event": "reserved",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948373.01943082,
+          "pid": 58,
+          "tag": "7fc2a0ba-87fe-4188-9441-b183dde8fed8",
+          "type": "application/json"
+        },
+        {
+          "event": "outcome",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948373.020484248,
+          "pid": 60,
+          "state": "RETRY",
+          "result": "Retry in 2s: BeforeEffect('synthetic pre-effect failure')"
+        },
+        {
+          "event": "ack",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948373.026900964,
+          "pid": 58,
+          "tag": "b7eff2d7-b12a-4f02-b717-8f604a269814"
+        },
+        {
+          "event": "attempt",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948375.011724532,
+          "pid": 60,
+          "retries": 2,
+          "redelivered": false,
+          "eta": "2026-12-06T23:35:46.865278+00:00"
+        },
+        {
+          "event": "outcome",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948375.013222285,
+          "pid": 60,
+          "state": "SUCCESS",
+          "result": "completed retry"
+        },
+        {
+          "event": "ack",
+          "id": "95f8348f-aecb-4157-8c70-8f64c32f161e",
+          "time": 10948375.02250428,
+          "pid": 58,
+          "tag": "7fc2a0ba-87fe-4188-9441-b183dde8fed8"
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "child_loss": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.087758005,
+          "pid": 58,
+          "tag": "cbf6b7fb-3d62-4294-8af7-48e1ba6c73b0",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.089635624,
+          "pid": 60,
+          "retries": 0,
+          "redelivered": false,
+          "eta": null
+        },
+        {
+          "event": "reject",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.178963527,
+          "pid": 58,
+          "tag": "cbf6b7fb-3d62-4294-8af7-48e1ba6c73b0",
+          "requeue": true
+        },
+        {
+          "event": "reserved",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.180192078,
+          "pid": 58,
+          "tag": "cbf6b7fb-3d62-4294-8af7-48e1ba6c73b0",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.189561203,
+          "pid": 61,
+          "retries": 0,
+          "redelivered": true,
+          "eta": null
+        },
+        {
+          "event": "outcome",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.189803671,
+          "pid": 61,
+          "state": "SUCCESS",
+          "result": "completed child-loss"
+        },
+        {
+          "event": "ack",
+          "id": "804d0f3b-aa26-4d4a-81ab-b08795a28abd",
+          "time": 10948375.190786753,
+          "pid": 58,
+          "tag": "cbf6b7fb-3d62-4294-8af7-48e1ba6c73b0"
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "hard_timeout": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "9fd3ca6b-1117-4f6a-9832-feae1d94d2cd",
+          "time": 10948375.294199713,
+          "pid": 58,
+          "tag": "18aedb9e-300f-4335-9e96-23cf9d692ebd",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "9fd3ca6b-1117-4f6a-9832-feae1d94d2cd",
+          "time": 10948375.294801172,
+          "pid": 61,
+          "retries": 0,
+          "redelivered": false,
+          "eta": null
+        },
+        {
+          "event": "outcome",
+          "id": "9fd3ca6b-1117-4f6a-9832-feae1d94d2cd",
+          "time": 10948377.310317649,
+          "pid": 61,
+          "state": null,
+          "result": "None"
+        },
+        {
+          "event": "ack",
+          "id": "9fd3ca6b-1117-4f6a-9832-feae1d94d2cd",
+          "time": 10948377.418256031,
+          "pid": 58,
+          "tag": "18aedb9e-300f-4335-9e96-23cf9d692ebd"
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      },
+      "log": [
+        "[2026-12-06 23:35:49,165: ERROR/MainProcess] Hard time limit (2s) exceeded for app.tasks.broker_fixture[9fd3ca6b-1117-4f6a-9832-feae1d94d2cd]"
+      ]
+    },
+    "drain": {
+      "before": {
+        "ready": [
+          "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+          "5507b9d1-399f-4eda-a381-c6cbd0eab872",
+          "733ad85a-b2c9-4cd0-887a-370b84d5111e"
+        ],
+        "unacked": {},
+        "index": 0
+      },
+      "in_flight": {
+        "ready": [],
+        "unacked": {
+          "bad3057d-e1ec-4f50-9fa0-4cb8a9caab16": "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+          "f9c02134-f8c3-4e3a-a49d-819bd308ced2": "733ad85a-b2c9-4cd0-887a-370b84d5111e",
+          "10227e84-2502-4425-b575-57725d46fd28": "5507b9d1-399f-4eda-a381-c6cbd0eab872"
+        },
+        "index": 3
+      },
+      "events": [
+        [
+          {
+            "event": "reserved",
+            "id": "733ad85a-b2c9-4cd0-887a-370b84d5111e",
+            "time": 10948379.4248656,
+            "pid": 64,
+            "tag": "f9c02134-f8c3-4e3a-a49d-819bd308ced2",
+            "type": "application/json"
+          },
+          {
+            "event": "attempt",
+            "id": "733ad85a-b2c9-4cd0-887a-370b84d5111e",
+            "time": 10948379.425499324,
+            "pid": 66,
+            "retries": 0,
+            "redelivered": false,
+            "eta": null
+          },
+          {
+            "event": "outcome",
+            "id": "733ad85a-b2c9-4cd0-887a-370b84d5111e",
+            "time": 10948379.53705103,
+            "pid": 66,
+            "state": "SUCCESS",
+            "result": "completed hold"
+          },
+          {
+            "event": "ack",
+            "id": "733ad85a-b2c9-4cd0-887a-370b84d5111e",
+            "time": 10948379.538922507,
+            "pid": 64,
+            "tag": "f9c02134-f8c3-4e3a-a49d-819bd308ced2"
+          }
+        ],
+        [
+          {
+            "event": "reserved",
+            "id": "5507b9d1-399f-4eda-a381-c6cbd0eab872",
+            "time": 10948379.427487792,
+            "pid": 64,
+            "tag": "10227e84-2502-4425-b575-57725d46fd28",
+            "type": "application/json"
+          },
+          {
+            "event": "attempt",
+            "id": "5507b9d1-399f-4eda-a381-c6cbd0eab872",
+            "time": 10948384.140318416,
+            "pid": 66,
+            "retries": 0,
+            "redelivered": false,
+            "eta": "2026-12-06T23:35:55.890962+00:00"
+          },
+          {
+            "event": "outcome",
+            "id": "5507b9d1-399f-4eda-a381-c6cbd0eab872",
+            "time": 10948384.141656,
+            "pid": 66,
+            "state": "SUCCESS",
+            "result": "completed delayed"
+          },
+          {
+            "event": "ack",
+            "id": "5507b9d1-399f-4eda-a381-c6cbd0eab872",
+            "time": 10948384.149647797,
+            "pid": 64,
+            "tag": "10227e84-2502-4425-b575-57725d46fd28"
+          }
+        ],
+        [
+          {
+            "event": "reserved",
+            "id": "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+            "time": 10948379.429008633,
+            "pid": 64,
+            "tag": "bad3057d-e1ec-4f50-9fa0-4cb8a9caab16",
+            "type": "application/json"
+          },
+          {
+            "event": "attempt",
+            "id": "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+            "time": 10948379.53927466,
+            "pid": 66,
+            "retries": 0,
+            "redelivered": false,
+            "eta": null
+          },
+          {
+            "event": "outcome",
+            "id": "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+            "time": 10948379.53946358,
+            "pid": 66,
+            "state": "SUCCESS",
+            "result": "test task returns drained"
+          },
+          {
+            "event": "ack",
+            "id": "aba86710-fbd5-409b-a2af-0600ee5a1ba6",
+            "time": 10948379.540814033,
+            "pid": 64,
+            "tag": "bad3057d-e1ec-4f50-9fa0-4cb8a9caab16"
+          }
+        ]
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "receive_gap": {
+      "published_id": "d87852e1-8145-4a58-bcfc-f273066c3544",
+      "native_transport": true,
+      "command_delta": {
+        "brpop": 1,
+        "lpush": 1
+      },
+      "events_after_replacement": [],
+      "wait_seconds": 13,
+      "positive_control": [
+        {
+          "event": "reserved",
+          "id": "be8c8e81-08f0-4cbd-bade-014903277bf9",
+          "time": 10948399.806849273,
+          "pid": 71,
+          "tag": "8c1cd348-4948-442a-a61a-ae6fc2a2fffd",
+          "type": "application/json"
+        },
+        {
+          "event": "attempt",
+          "id": "be8c8e81-08f0-4cbd-bade-014903277bf9",
+          "time": 10948399.807729792,
+          "pid": 73,
+          "retries": 0,
+          "redelivered": false,
+          "eta": null
+        },
+        {
+          "event": "outcome",
+          "id": "be8c8e81-08f0-4cbd-bade-014903277bf9",
+          "time": 10948399.808152052,
+          "pid": 73,
+          "state": "SUCCESS",
+          "result": "test task returns after receive gap"
+        },
+        {
+          "event": "ack",
+          "id": "be8c8e81-08f0-4cbd-bade-014903277bf9",
+          "time": 10948399.809218671,
+          "pid": 71,
+          "tag": "8c1cd348-4948-442a-a61a-ae6fc2a2fffd"
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "preserved": {
+      "id": "2e7ed675-4ed6-4882-8c39-8620a8459ecf",
+      "sha256": "4f47433d5a7027af94d3ae42f7f2c1ec742961b0a1fe9f9710534c5f79a973c9",
+      "before": {
+        "ready": [
+          "2e7ed675-4ed6-4882-8c39-8620a8459ecf"
+        ],
+        "unacked": {},
+        "index": 0
+      }
+    }
+  },
+  "restored_rdb_sha256": "2fc34b6289675a85bd2dc88a913f6b22ba417f8a6502a458388d8e9b9bffefca",
+  "rollback": {
+    "python": "3.11.18",
+    "arch": "aarch64",
+    "packages": {
+      "celery": "5.5.1",
+      "redis": "5.2.1",
+      "kombu": "5.5.4",
+      "billiard": "4.3.2"
+    },
+    "redis_server": "7.4.12",
+    "restored": {
+      "ready": [
+        "2e7ed675-4ed6-4882-8c39-8620a8459ecf"
+      ],
+      "unacked": {},
+      "index": 0
+    },
+    "sha256": "4f47433d5a7027af94d3ae42f7f2c1ec742961b0a1fe9f9710534c5f79a973c9",
+    "events": [
+      {
+        "event": "reserved",
+        "id": "2e7ed675-4ed6-4882-8c39-8620a8459ecf",
+        "time": 10948403.571344117,
+        "pid": 34,
+        "tag": "c7fc5c3c-3473-4b78-b73e-c29cd34c6f0f",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "2e7ed675-4ed6-4882-8c39-8620a8459ecf",
+        "time": 10948403.575189797,
+        "pid": 36,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "2e7ed675-4ed6-4882-8c39-8620a8459ecf",
+        "time": 10948403.575486485,
+        "pid": 36,
+        "state": "SUCCESS",
+        "result": "test task returns preserved after cutover"
+      },
+      {
+        "event": "ack",
+        "id": "2e7ed675-4ed6-4882-8c39-8620a8459ecf",
+        "time": 10948403.575876383,
+        "pid": 34,
+        "tag": "c7fc5c3c-3473-4b78-b73e-c29cd34c6f0f"
+      }
+    ],
+    "after": {
+      "ready": [],
+      "unacked": {},
+      "index": 0
+    }
+  },
+  "unsafe_mixed_consumer": {
+    "python": "3.11.18",
+    "arch": "aarch64",
+    "packages": {
+      "celery": "5.5.1",
+      "redis": "5.2.1",
+      "kombu": "5.5.4",
+      "billiard": "4.3.2"
+    },
+    "redis_server": "7.4.12",
+    "events": [
+      {
+        "event": "reserved",
+        "id": "10f68507-b625-4b31-91fa-9c6c013cfbb5",
+        "time": 10948406.932554498,
+        "pid": 43,
+        "tag": "89cfce76-5f35-43f3-8c83-469268533c70",
+        "type": "application/json"
+      },
+      {
+        "event": "reject",
+        "id": "10f68507-b625-4b31-91fa-9c6c013cfbb5",
+        "time": 10948406.933258587,
+        "pid": 43,
+        "tag": "89cfce76-5f35-43f3-8c83-469268533c70",
+        "requeue": false
+      }
+    ],
+    "after": {
+      "ready": [],
+      "unacked": {},
+      "index": 0
+    }
+  },
+  "restart_always": {
+    "task_id": "846fa89e-436a-4bed-9507-c2c2ad85adb9",
+    "initial": {
+      "restarts": 0,
+      "started": "2026-12-06T23:36:22.036900745Z",
+      "policy": "always",
+      "running": true
+    },
+    "final": {
+      "restarts": 1,
+      "started": "2026-12-06T23:36:42.366209707Z",
+      "policy": "always",
+      "running": true
+    },
+    "broker": {
+      "restarts": 0,
+      "started": "2026-12-06T23:36:33.513879923Z",
+      "policy": "always",
+      "running": true
+    },
+    "before": {
+      "ready": [],
+      "unacked": {
+        "81ae37aa-70ce-4270-be45-e3306aa35f59": "846fa89e-436a-4bed-9507-c2c2ad85adb9"
+      },
+      "index": 1
+    },
+    "after": {
+      "ready": [],
+      "unacked": {},
+      "index": 0
+    },
+    "events": [
+      {
+        "id": "846fa89e-436a-4bed-9507-c2c2ad85adb9",
+        "event": "attempt",
+        "redelivered": false,
+        "time": 1796600192.9913242,
+        "pid": 7
+      },
+      {
+        "id": "846fa89e-436a-4bed-9507-c2c2ad85adb9",
+        "event": "effect",
+        "redelivered": false,
+        "time": 1796600200.9945917,
+        "pid": 7
+      },
+      {
+        "id": "846fa89e-436a-4bed-9507-c2c2ad85adb9",
+        "event": "attempt",
+        "redelivered": true,
+        "time": 1796600302.599249,
+        "pid": 8
+      },
+      {
+        "id": "846fa89e-436a-4bed-9507-c2c2ad85adb9",
+        "event": "effect",
+        "redelivered": true,
+        "time": 1796600302.600169,
+        "pid": 8
+      }
+    ],
+    "effect_count": 2,
+    "worker_log": [
+      "[2026-12-06 23:36:22,397: INFO/MainProcess] Connected to redis://:**@redis:6379/0",
+      "[2026-12-06 23:36:22,402: INFO/MainProcess] celery@ad3befd85c8c ready.",
+      "[2026-12-06 23:36:32,990: INFO/MainProcess] Task app.tasks.supervision_probe[846fa89e-436a-4bed-9507-c2c2ad85adb9] received",
+      "[2026-12-06 23:36:33,401: WARNING/MainProcess] consumer: Connection to broker lost. Trying to re-establish the connection... (network:ConnectionError)",
+      "[2026-12-06 23:36:33,402: CRITICAL/MainProcess] Unrecoverable error: AttributeError(\"'NoneType' object has no attribute 'hostname'\")",
+      "[2026-12-06 23:36:40,999: INFO/ForkPoolWorker-1] Task app.tasks.supervision_probe[846fa89e-436a-4bed-9507-c2c2ad85adb9] succeeded in 8.008123446255922s: 'recorded'",
+      "[2026-12-06 23:36:42,720: INFO/MainProcess] Connected to redis://:**@redis:6379/0",
+      "[2026-12-06 23:36:42,724: INFO/MainProcess] celery@ad3befd85c8c ready.",
+      "[2026-12-06 23:38:22,598: INFO/MainProcess] Task app.tasks.supervision_probe[846fa89e-436a-4bed-9507-c2c2ad85adb9] received",
+      "[2026-12-06 23:38:22,601: INFO/ForkPoolWorker-1] Task app.tasks.supervision_probe[846fa89e-436a-4bed-9507-c2c2ad85adb9] succeeded in 0.002152359113097191s: 'recorded'"
+    ]
+  }
+}
