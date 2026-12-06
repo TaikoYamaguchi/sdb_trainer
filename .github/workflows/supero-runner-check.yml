@@ -30,11 +30,21 @@ jobs:
           test -x "$emu"
           sudo apt-get -qq update
           sudo apt-get -qy install --no-install-recommends libpulse0
-          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64" | grep 'not found' || true
           test -d "$ANDROID_HOME/system-images/android-${API}/default/x86_64"
           "$emu" -version
           "$emu" -accel-check
-          printf 'no\n' | "$manager/avdmanager" create avd -n supero_test -k "$image" --device pixel
+          export ANDROID_USER_HOME="$RUNNER_TEMP/supero-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$manager/avdmanager" create avd -n supero_test -k "$image" --device pixel --path "$ANDROID_AVD_HOME/supero_test.avd"
+          "$manager/avdmanager" list avd
+          ls -la "$ANDROID_AVD_HOME"
+          if [[ ! -e "$ANDROID_AVD_HOME/supero_test.ini" ]]; then
+            test -s "$ANDROID_AVD_HOME/supero_test.avd/config.ini"
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$ANDROID_AVD_HOME/supero_test.avd" "$API" > "$ANDROID_AVD_HOME/supero_test.ini"
+          fi
+          "$emu" -list-avds | grep -Fx supero_test
           "$emu" -avd supero_test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
           emu_pid=$!
           trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
