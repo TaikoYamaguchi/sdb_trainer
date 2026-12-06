@@ -229,6 +229,14 @@ class _HistoryChartState extends State<HistoryChart> {
               final desired =
                   (x1 - x0) / math.max(2, (size.width / 90).floor());
               const intervals = [
+                1 / 86400,
+                5 / 86400,
+                15 / 86400,
+                30 / 86400,
+                1 / 1440,
+                5 / 1440,
+                15 / 1440,
+                30 / 1440,
                 1 / 24,
                 1 / 12,
                 0.25,
@@ -247,27 +255,63 @@ class _HistoryChartState extends State<HistoryChart> {
                 (n) => n >= desired,
                 orElse: () => 365.0 * (desired / 365).ceil(),
               );
-              final formatter = tick < 1
-                  ? DateFormat.Md(locale).add_Hm()
+              final crossYear =
+                  date(x0.clamp(0.0, topX)).year !=
+                  date(x1.clamp(0.0, topX)).year;
+              final DateFormat formatter;
+              if (tick >= 365) {
+                formatter = DateFormat.y(locale);
+              } else if (crossYear) {
+                formatter = DateFormat.yMMMd(locale);
+              } else if (tick < 1 / 1440) {
+                formatter = DateFormat.Hms(locale);
+              } else if (tick < 1 && x1 - x0 <= 1) {
+                formatter = DateFormat.Hm(locale);
+              } else if (tick < 1) {
+                formatter = DateFormat.Md(locale).add_Hm();
+              } else {
+                formatter = DateFormat.MMMd(locale);
+              }
+              // Align long intervals to civil years rather than accumulating
+              // leap-day offsets in fixed blocks of 365 elapsed days.
+              final tickDays = <double>[];
+              if (tick >= 365) {
+                final years = (tick / 365).round();
+                for (var year = date(x0).year; year <= date(x1).year; year++) {
+                  if (year % years != 0) continue;
+                  final january = base.isUtc
+                      ? DateTime.utc(year)
+                      : DateTime(year);
+                  final x = day(january);
+                  if (x >= x0 && x <= x1) tickDays.add(x);
+                }
+              } else {
+                for (var n = (x0 / tick).ceil(); n <= (x1 / tick).floor(); n++)
+                  tickDays.add(n * tick);
+              }
+              final tooltipDate = crossYear
+                  ? DateFormat.yMMMd(locale)
                   : DateFormat.MMMd(locale);
+              if (tick < 1) {
+                if (tick < 1 / 1440) {
+                  tooltipDate.add_Hms();
+                } else {
+                  tooltipDate.add_Hm();
+                }
+              }
               final picked = selected;
               return Stack(
                 clipBehavior: Clip.hardEdge,
                 children: [
-                  for (
-                    var n = (x0 / tick).ceil();
-                    n <= (x1 / tick).floor();
-                    n++
-                  )
+                  for (final x in tickDays)
                     Positioned(
-                      left:
-                          (left + (n * tick - x0) / (x1 - x0) * size.width - 44)
-                              .clamp(0.0, math.max(0.0, box.maxWidth - 88)),
+                      left: (left + (x - x0) / (x1 - x0) * size.width - 44)
+                          .clamp(0.0, math.max(0.0, box.maxWidth - 88)),
                       top: size.height + edge,
                       width: 88,
                       child: Text(
-                        formatter.format(date(n * tick)),
-                        key: ValueKey('date-tick-${n * tick}'),
+                        formatter.format(date(x)),
+                        key: ValueKey('date-tick-$x'),
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         style: TextStyle(
@@ -417,8 +461,11 @@ class _HistoryChartState extends State<HistoryChart> {
                                         child: Material(
                                           color: theme.cardColor,
                                           child: Text(
-                                            '${formatter.format(row.date)} · ${picked.$2 ? actualName : goalName} ${NumberFormat.decimalPattern(locale).format(value)}',
+                                            '${tooltipDate.format(row.date)} · ${picked.$2 ? actualName : goalName} ${NumberFormat.decimalPattern(locale).format(value)}',
                                             key: const Key('history-tooltip'),
+                                            style: TextStyle(
+                                              color: theme.primaryColorLight,
+                                            ),
                                             textAlign: TextAlign.center,
                                           ),
                                         ),

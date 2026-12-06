@@ -1,4 +1,29 @@
 {
+  "multi-year": {
+    "ticks": [
+      "2022년",
+      "2024년",
+      "2026년"
+    ],
+    "tooltip": "2027년 1월 1일 · 1rm 77"
+  },
+  "sub-hour": {
+    "ticks": [
+      "10:05",
+      "10:20"
+    ],
+    "tooltip": "1월 1일 10:26 · 1rm 77"
+  },
+  "tooltip-light": {
+    "foreground": 4278190080,
+    "background": 4294112245,
+    "contrast": 18.914200381089323
+  },
+  "tooltip-dark": {
+    "foreground": 4294967295,
+    "background": 4280624940,
+    "contrast": 14.944062588448215
+  },
   "weight-light": {
     "plot": "Rect.fromLTRB(73.2, 171.0, 438.8, 365.0)",
     "domain": [
@@ -968,7 +993,7 @@
     "sourceIndex": null
   },
   "compact-light": {
-    "plot": "Rect.fromLTRB(122.0, 387.0, 390.0, 531.0)",
+    "plot": "Rect.fromLTRB(122.0, 381.5, 390.0, 525.5)",
     "domain": [
       -0.35000000000000003,
       10.35,
@@ -988,10 +1013,10 @@
       }
     ],
     "points": [
-      "Offset(130.8, 423.0)",
-      "Offset(180.9, 495.0)",
-      "Offset(180.9, 459.0)",
-      "Offset(381.2, 531.0)"
+      "Offset(130.8, 417.5)",
+      "Offset(180.9, 489.5)",
+      "Offset(180.9, 453.5)",
+      "Offset(381.2, 525.5)"
     ],
     "lineWidth": 5.0,
     "goalColor": 4278190080,
@@ -1004,12 +1029,12 @@
     "markerSize": "Size(6.0, 6.0)",
     "markerBorder": 3.0,
     "legendCenters": [
-      "Offset(216.2, 566.0)",
-      "Offset(276.6, 566.0)"
+      "Offset(216.2, 560.5)",
+      "Offset(276.6, 560.5)"
     ]
   },
   "compact-dark": {
-    "plot": "Rect.fromLTRB(122.0, 387.0, 390.0, 531.0)",
+    "plot": "Rect.fromLTRB(122.0, 381.5, 390.0, 525.5)",
     "domain": [
       -0.35000000000000003,
       10.35,
@@ -1029,10 +1054,10 @@
       }
     ],
     "points": [
-      "Offset(130.8, 423.0)",
-      "Offset(180.9, 495.0)",
-      "Offset(180.9, 459.0)",
-      "Offset(381.2, 531.0)"
+      "Offset(130.8, 417.5)",
+      "Offset(180.9, 489.5)",
+      "Offset(180.9, 453.5)",
+      "Offset(381.2, 525.5)"
     ],
     "lineWidth": 5.0,
     "goalColor": 4294967295,
@@ -1045,8 +1070,8 @@
     "markerSize": "Size(6.0, 6.0)",
     "markerBorder": 3.0,
     "legendCenters": [
-      "Offset(216.2, 566.0)",
-      "Offset(276.6, 566.0)"
+      "Offset(216.2, 560.5)",
+      "Offset(276.6, 560.5)"
     ]
   },
   "compact-pinch": {
@@ -1129,7 +1154,7 @@
         78.0
       ]
     ],
-    "postZoomHitPixel": "Offset(206.1, 489.9)",
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
     "tooltip": "1월 3일 · 몸무게 76",
     "sourceIndex": null
   },
@@ -1213,7 +1238,7 @@
         78.0
       ]
     ],
-    "postZoomHitPixel": "Offset(206.1, 489.9)",
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
     "tooltip": "1월 3일 · 몸무게 76",
     "sourceIndex": null
   },
@@ -1297,7 +1322,7 @@
         78.0
       ]
     ],
-    "postZoomHitPixel": "Offset(206.1, 489.9)",
+    "postZoomHitPixel": "Offset(206.1, 484.4)",
     "tooltip": "1월 3일 · 몸무게 76",
     "sourceIndex": null
   },

@@ -106,6 +106,8 @@ class Mount {
             textTheme: Typography.material2021().englishLike.apply(
               fontSizeFactor: 0.8,
               fontFamily: 'Noto_Sans_KR',
+              bodyColor: dark ? Colors.white : Colors.black,
+              displayColor: dark ? Colors.white : Colors.black,
             ),
             scaffoldBackgroundColor: dark ? Colors.black : Colors.white,
             canvasColor: dark ? const Color(0xff101012) : Colors.white,
@@ -121,8 +123,13 @@ class Mount {
             cardColor: Color(dark ? 0xff25272c : 0xfff2f3f5),
             fontFamily: 'Noto_Sans_KR',
           ),
-          builder: (context, child) =>
-              RepaintBoundary(key: const Key('capture'), child: child!),
+          builder: (context, child) => RepaintBoundary(
+            key: const Key('capture'),
+            child: ColoredBox(
+              color: Theme.of(context).canvasColor,
+              child: child!,
+            ),
+          ),
           home: const Scaffold(body: Text('start')),
         ),
       ),
@@ -198,6 +205,9 @@ void main() {
     final font = FontLoader('Noto_Sans_KR')
       ..addFont(rootBundle.load('fonts/NotoSansKR-Regular.otf'));
     await font.load();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
   });
   tearDownAll(() {
     Directory('traces').createSync(recursive: true);
@@ -205,6 +215,70 @@ void main() {
       '${const JsonEncoder.withIndent('  ').convert(trace)}\n',
     );
   });
+  for (final c in [
+    (['2021-01-01', '2027-01-01'], true),
+    (['2026-01-01T10:05:00', '2026-01-01T10:26:00'], false),
+  ]) {
+    testWidgets('adaptive distinct labels for ${c.$1}', (t) async {
+      final m = Mount('exercise', [
+        [c.$1.first, 75, 80],
+        [c.$1.last, 77, 82],
+      ]);
+      await m.start(t);
+      final labels = ticks(t).map((e) => e['text'] as String).toList();
+      expect(labels.length, greaterThan(1));
+      expect(labels.toSet(), hasLength(labels.length));
+      expect(
+        labels.every(
+          (s) => c.$2 ? s.contains(RegExp(r'20[12][0-9]')) : s.contains(':'),
+        ),
+        true,
+      );
+      await t.tapAt(position(t, 1));
+      await t.pump(const Duration(milliseconds: 350));
+      await t.pumpAndSettle();
+      final text = t
+          .widget<Text>(find.byKey(const Key('history-tooltip')))
+          .data!;
+      expect(text, contains(c.$2 ? '2027' : '10:26'));
+      trace[c.$2 ? 'multi-year' : 'sub-hour'] = {
+        'ticks': labels,
+        'tooltip': text,
+      };
+    });
+  }
+  for (final dark in [false, true]) {
+    testWidgets(
+      'selected tooltip is legible in ${dark ? 'dark' : 'light'} theme',
+      (t) async {
+        await Mount(
+          'exercise',
+          reference['fixtures'][5]['rows'],
+          dark: dark,
+        ).start(t);
+        await t.tapAt(position(t, 2));
+        await t.pump(const Duration(milliseconds: 350));
+        await t.pumpAndSettle();
+        final target = find.byKey(const Key('history-tooltip'));
+        final fg = t.widget<Text>(target).style!.color!;
+        final bg = t
+            .widget<Material>(
+              find.ancestor(of: target, matching: find.byType(Material)).first,
+            )
+            .color!;
+        final luminance = [fg.computeLuminance(), bg.computeLuminance()]
+          ..sort();
+        final ratio = (luminance.last + .05) / (luminance.first + .05);
+        expect(ratio, greaterThanOrEqualTo(4.5));
+        trace['tooltip-${dark ? 'dark' : 'light'}'] = {
+          'foreground': fg.toARGB32(),
+          'background': bg.toARGB32(),
+          'contrast': ratio,
+        };
+        await capture(t, 'exercise-${dark ? 'dark' : 'light'}-tooltip');
+      },
+    );
+  }
   for (final placement in ['weight', 'statistics', 'compact', 'exercise']) {
     final ex = placement == 'exercise';
     final cases = (reference['fixtures'] as List)
@@ -356,6 +430,28 @@ void main() {
       expect(find.byKey(const Key('selection')), findsNothing);
       expect(domain(data(t)), before);
     });
+    if (ex)
+      testWidgets(
+        'replacement of only set content immediately clears pending selection and tooltip',
+        (t) async {
+          final m = Mount('exercise', cases.last['rows']);
+          await m.start(t);
+          await t.tapAt(position(t, 2));
+          await t.pump(const Duration(milliseconds: 350));
+          await t.pumpAndSettle();
+          expect(m.provider.staticChartPointIndex, 2);
+          expect(find.byKey(const Key('history-tooltip')), findsOneWidget);
+          final updated = exerciseRows(cases.last['rows']);
+          updated[2].sets[0].weight = 52;
+          m.updates.value = updated;
+          await t.pump();
+          expect(find.textContaining('1RM: '), findsNWidgets(4));
+          expect(find.byKey(const Key('history-tooltip')), findsNothing);
+          await t.pumpAndSettle();
+          expect(m.provider.staticChartPointIndex, -1);
+          expect(find.text('52.0'), findsOneWidget);
+        },
+      );
     for (final gesture in ['pinch', 'double', 'rectangle']) {
       testWidgets(
         '$placement $gesture actual viewport, pan bounds and source hit',

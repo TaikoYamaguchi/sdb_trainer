@@ -31,7 +31,8 @@ my = 'flutter/lib/pages/mystat/my_stat.dart'
 # Retain the original first-party chart parents, toggles, gradient values, exercise
 # list/row/set consumption and post-frame provider. The scratch entry supplies kg,
 # synthetic data and no app services. Omit controls unrelated to chart observations.
-imports = """import 'dart:ui' as ui;
+imports = """import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:material_ui/material_ui.dart' as newer show Material, MaterialType;
@@ -61,12 +62,18 @@ class _FixtureState extends State<FixtureScreen> {
   List<Exercises> get _sdbChartData => widget.exercises;
   void _showMyDialog_NewWeight() {}
   Widget _bodyWeightListWidget(Object _) => const SizedBox.shrink();
-  @override
-  void didUpdateWidget(FixtureScreen old) {
-    super.didUpdateWidget(old);
-    if (old.exercises != widget.exercises && widget.placement=='exercise') {
+  String? _content;
+  bool _resetting=false;
+  void _bindHistory() {
+    final snapshot=jsonEncode(_sdbChartData);
+    if (_content!=null && snapshot!=_content) {
+      _resetting=true;
       _chartIndexProvider.initStaticChartPointIndex(-1);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _content==snapshot) setState(()=>_resetting=false);
+      });
     }
+    _content=snapshot;
   }
   @override
   void dispose() {
@@ -77,6 +84,7 @@ class _FixtureState extends State<FixtureScreen> {
   Widget build(BuildContext context) {
     _chartIndexProvider=context.read<ChartIndexProvider>();
     _userProvider=context.watch<UserdataProvider>();
+    if(widget.placement=='exercise') _bindHistory();
     return switch(widget.placement) {
       'weight' => _myStat(),
       'statistics' => Scaffold(body:PageView(controller:_chartIndexProvider.isPageController,
@@ -93,7 +101,7 @@ def replace_chart(s, exercise=False):
     end=s.index('])',first)+2
     series = ('[for(final r in _sdbChartData) (date:DateTime.parse(r.date!),actual:r.onerm!,goal:r.goal)]'
         if exercise else '[for(final r in _userProvider.userdata.bodyStats) (date:DateTime.parse(r.date!),actual:r.weight!,goal:r.weight_goal)]')
-    expr = 'HistoryChart(rows:'+series+', exercise:'+str(exercise).lower()+', gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops)'
+    expr = 'HistoryChart('+('key:ValueKey(_content),' if exercise else '')+'rows:'+series+', exercise:'+str(exercise).lower()+', gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops)'
     if exercise:
         expr+=', onPoint:(index)=>_chartIndexProvider.changeStaticChartPointIndex(index)'
     return s[:first]+expr+')'+s[end:]
@@ -107,15 +115,17 @@ weight_card = replace_chart(lines(weight,70,327))
 statistics = replace_chart(lines(stats,286,503)).replace('Widget _weightWidget()', 'Widget _statsWeightWidget()')
 compact = replace_chart(lines(stats,645,724))
 dialog = "void _displayBodyWeightPushDialog(double weight, double goal) {\nconst weightChange='체중 기록'; const weightSuccess='합성 기록';\n"+lines(stats,588,643)
+dialog = dialog.replace("child: Text('닫기',", "child: Text('닫기',").replace('color: Theme.of(context).primaryColorLight)),', "fontFamily:'Noto_Sans_KR',color: Theme.of(context).primaryColorLight)),")
 guide = replace_chart(lines(exercise,771,1121),True)
 guide = guide.replace('chartProvider.staticChartPointIndex == -1',
-    'chartProvider.staticChartPointIndex < 0 || chartProvider.staticChartPointIndex >= exercises.length')
+    '_resetting || chartProvider.staticChartPointIndex < 0 || chartProvider.staticChartPointIndex >= exercises.length')
 guide = guide.replace('exuniq.goal.toStringAsFixed(1)', "exuniq.goal?.toStringAsFixed(1) ?? '—'")
 
 # This upgraded segmented control uses extracted material_ui, even under the
 # legacy Flutter MaterialApp. Supply its own transparent ink surface.
 def segmented_surface(s):
-    s=s.replace('child: CustomSlidingSegmentedControl(', 'child: newer.Material(type:newer.MaterialType.transparency, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,')
+    s=s.replace('style: TextStyle(\n                                      color: _bodyWeightChartIsOpen', "style: TextStyle(fontFamily:'Noto_Sans_KR',\n                                      color: _bodyWeightChartIsOpen")
+    s=s.replace('child: CustomSlidingSegmentedControl(', 'child: newer.Material(type:newer.MaterialType.transparency, textStyle:DefaultTextStyle.of(context).style, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,')
     return s.replace('                            }),','                            })),',1)
 weight_card=segmented_surface(weight_card)
 statistics=segmented_surface(statistics)
