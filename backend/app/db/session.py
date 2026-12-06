@@ -1,4 +1,9 @@
-from test_safety import assert_test_engine, guarded_connect, require_test_target, test_mode
+from test_safety import (
+    assert_test_engine,
+    guarded_connect,
+    require_test_target,
+    test_mode,
+)
 
 if test_mode():
     require_test_target()

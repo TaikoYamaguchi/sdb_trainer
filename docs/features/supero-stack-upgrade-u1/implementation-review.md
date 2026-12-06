@@ -1,0 +1,23 @@
+# Independent U1 implementation review
+
+Issue #6, PlaySpec task `supero-stack-upgrade-u1`, implementation phase. Reviewer session `/root/u1_implementation_review` reviewed the edits by `/root`. The reviewer used read-only Git and PlaySpec queries and wrote this report. Both revisions have the same reviewed U1 spec and plan, with SHA-256 `6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0` and `cdcc007488120ed3220345790331a206b8dc29b897b5192efe8a87a95a4c5aee` respectively.
+
+## Findings in severity order
+
+The first review requested changes at `3a2c8538b0c1ab19652e38a3243bddf6af2ac6dc`. All three findings were resolved in the implementation and test source at `f0167b9e9e6c3463d016ceafabcdd2c8726b92c6`.
+
+1. **High — integer route parameters.** Direct integer path and query declarations bypassed the model-field compatibility parser. A decimal-form identifier could reach workout deletion after the old parser would have returned 422. The revised routers apply the same integer parser to their typed parameters. The unchanged old-runtime probe recorded a 422 for the decimal identifier. The new real workout test submits the invalid delete and checks the exact path error and surviving row through a fresh session, then exercises valid deletion. Relevant files include `backend/app/api/api_v1/routers/workout.py`, `history.py`, `backend/app/db/schemas.py` and `backend/app/tests/test_u1_transactions.py`.
+2. **Medium — validation error payloads.** The initial handler lost the JSON decoder's context and mapped the wrong Pydantic error name for a non-object input. The revised handler preserves the decoder reason, position and fixed empty input placeholder. Model validation now distinguishes the previous ORM and dictionary input behavior. The old-runtime probe records missing user_email and id errors on non-object workout submissions. The candidate regression checks those ordered errors against four non-object inputs and checks the exact malformed-JSON payload.
+3. **Medium — non-request transaction ownership.** The first revision lacked the planned standalone caller check. The new test invokes `initial_data.init` with synthetic population code performing a real workout CRUD write and checks commit and rollback through a separate session. The legacy seed has an existing argument mismatch between its two-argument history calls and the callee's required IP. This review did not run the seed or qualify its dataset.
+
+## Duplicate email and scope
+
+The merged server used a nonexistent status constant on JSON registration with a duplicate email and a different nickname. The baseline capture records HTTP 500. B1 explicitly prescribes 403 with the existing Korean message for that exact case, and plan step 7 repeats it. The corrected constant implements the selected draft-branch behavior. Record the actual 500→403 change alongside the two form changes in the PR. The specified draft behavior needs no further owner decision during implementation. Merge remains subject to specific owner authorization.
+
+## Evidence and limits
+
+The reviewer compared the raw SHA-256 entries with Git blobs at each target. The first 32-file manifest has digest `c773c4d95e50663048d95ce245db16204ee25d4e4953a1869ba4a6dddaa01a37`. The revised 39-file manifest has digest `5f29682fd5269d93181f3f40c7ae65c4bd382cfd474b062e38e96a78800d5cf2`. The old-runtime input probe and six-result capture have digests `774bfe87abd1170b600b58d772965a04cee8b8a40fe081c3f6fa98c951165316` and `6241eeb7c2bed73670f3b16a13b649a5e66482803689a66e5bcb036a3ed21372`. The stored baseline wire capture has digest `fbde16ec0d09d3395c259e774923ba05220f1f43b65b6b3b148ff128c667781b`.
+
+Static checks covered the runtime pins, PostgreSQL URL and final DBAPI arguments, single request session ownership, rollback and close paths, nested cleanup error propagation, deferred notification payloads, old-format bcrypt verification and signup, current and retired account routes, generated OpenAPI handling, and both keyset consumers. The pagination queries retain descending ID order and cursor direction and extract the ORM entity from each result row. Test source includes separate session/connection checks, staged cleanup failures, multipart data and rollback after response-model failure.
+
+**Verdict — approved for the reviewed implementation source, zero unresolved static blockers.** The reviewer did not run app imports, database commands, pytest, the clean build or provider calls. Runtime gate results, final comparison evidence and the actual draft PR require their own independent reviews. This review grants no release or merge approval.

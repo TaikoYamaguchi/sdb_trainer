@@ -29,8 +29,10 @@ from fastapi.middleware.cors import CORSMiddleware
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title=config.PROJECT_NAME, docs_url="/api/cksdnr1/docs", openapi_url="/api",
-    separate_input_output_schemas=False
+    title=config.PROJECT_NAME,
+    docs_url="/api/cksdnr1/docs",
+    openapi_url="/api",
+    separate_input_output_schemas=False,
 )
 
 
@@ -44,11 +46,19 @@ def openapi():
     components = schema["components"]["schemas"]
     for path in ("/api/signup", "/api/token"):
         content = schema["paths"][path]["post"]["requestBody"]["content"]
-        form = content["application/x-www-form-urlencoded"]["schema"]["$ref"].split("/")[-1]
+        form = content["application/x-www-form-urlencoded"]["schema"][
+            "$ref"
+        ].split("/")[-1]
         for prop in components[form]["properties"].values():
             variants = prop.get("anyOf", [])
             if len(variants) == 2 and {"type": "null"} in variants:
-                prop.update(next(variant for variant in variants if variant != {"type": "null"}))
+                prop.update(
+                    next(
+                        variant
+                        for variant in variants
+                        if variant != {"type": "null"}
+                    )
+                )
                 del prop["anyOf"]
     errors = components["ValidationError"]["properties"]
     errors.pop("input", None)
@@ -69,26 +79,50 @@ async def request_validation_error(request, exc):
         "bool": ("value could not be parsed to a boolean", "type_error.bool"),
         "string": ("str type expected", "type_error.str"),
         "list": ("value is not a valid list", "type_error.list"),
-        "model_attributes_type": ("value is not a valid dict", "type_error.dict"),
+        "model_attributes_type": (
+            "value is not a valid dict",
+            "type_error.dict",
+        ),
     }
     for error in exc.errors():
         kind = error["type"]
         category = kind.split("_")[0]
         if kind == "json_invalid":
-            errors.append({"type": kind, "loc": error["loc"], "msg": error["msg"],
-                           "input": {}, "ctx": {"error": error["ctx"]["error"]}})
+            errors.append(
+                {
+                    "type": kind,
+                    "loc": error["loc"],
+                    "msg": error["msg"],
+                    "input": {},
+                    "ctx": {"error": error["ctx"]["error"]},
+                }
+            )
             continue
         if kind != "missing" and "input" in error and error["input"] is None:
-            msg, code = "none is not an allowed value", "type_error.none.not_allowed"
-        elif kind == "value_error" and str(error.get("ctx", {}).get("error")) == messages["int"][0]:
+            msg, code = (
+                "none is not an allowed value",
+                "type_error.none.not_allowed",
+            )
+        elif (
+            kind == "value_error"
+            and str(error.get("ctx", {}).get("error")) == messages["int"][0]
+        ):
             msg, code = messages["int"]
         elif kind == "string_pattern_mismatch":
             pattern = error["ctx"]["pattern"]
-            errors.append(dict(loc=error["loc"], msg=f'string does not match regex "{pattern}"',
-                               type="value_error.str.regex", ctx={"pattern": pattern}))
+            errors.append(
+                dict(
+                    loc=error["loc"],
+                    msg=f'string does not match regex "{pattern}"',
+                    type="value_error.str.regex",
+                    ctx={"pattern": pattern},
+                )
+            )
             continue
         else:
-            msg, code = messages.get(kind, messages.get(category, (error["msg"], kind)))
+            msg, code = messages.get(
+                kind, messages.get(category, (error["msg"], kind))
+            )
         errors.append(dict(loc=error["loc"], msg=msg, type=code))
     return JSONResponse(status_code=422, content={"detail": errors})
 

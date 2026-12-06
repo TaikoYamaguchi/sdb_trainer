@@ -1,4 +1,5 @@
 from test_safety import require_test_target, assert_test_engine
+
 require_test_target()
 
 from datetime import datetime
@@ -32,19 +33,24 @@ def test_db(create_test_db):
     assert_test_engine(engine)
     with engine.connect() as connection:
         transaction = connection.begin()
-        with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
-            try:
+        try:
+            with Session(
+                bind=connection,
+                join_transaction_mode="create_savepoint",
+                expire_on_commit=False,
+            ) as session:
                 yield session
-            finally:
-                session.close()
-                transaction.rollback()
+        finally:
+            transaction.rollback()
 
 
 @pytest.fixture
 def client(test_db):
     bind = test_db.get_bind()
     assert_test_engine(bind)
-    factory = sessionmaker(bind=bind, autoflush=False, join_transaction_mode="create_savepoint")
+    factory = sessionmaker(
+        bind=bind, autoflush=False, join_transaction_mode="create_savepoint"
+    )
     original_factory = app.state.session_factory
     original = dict(app.dependency_overrides)
 
@@ -71,12 +77,32 @@ def test_password():
 
 def make_user(test_db, email, admin=False):
     name = email.split("@")[0]
-    user = models.User(email=email, hashed_password=LEGACY_HASH, username=name,
-                       nickname=name, height=165, weight=65, height_unit="cm", weight_unit="kg",
-                       level=1, point=0, created_at=datetime(2026,1,2,3,4,5), image="",
-                       is_active=True,is_superuser=admin, isMan=True, like=[], dislike=[],
-                       liked=[], disliked=[], favor_exercise=[], selfIntroduce="", body_stats={},
-                       history_cnt=0, comment_cnt=0)
+    user = models.User(
+        email=email,
+        hashed_password=LEGACY_HASH,
+        username=name,
+        nickname=name,
+        height=165,
+        weight=65,
+        height_unit="cm",
+        weight_unit="kg",
+        level=1,
+        point=0,
+        created_at=datetime(2026, 1, 2, 3, 4, 5),
+        image="",
+        is_active=True,
+        is_superuser=admin,
+        isMan=True,
+        like=[],
+        dislike=[],
+        liked=[],
+        disliked=[],
+        favor_exercise=[],
+        selfIntroduce="",
+        body_stats={},
+        history_cnt=0,
+        comment_cnt=0,
+    )
     test_db.add(user)
     test_db.commit()
     return user
@@ -84,25 +110,27 @@ def make_user(test_db, email, admin=False):
 
 @pytest.fixture
 def test_user(test_db):
-    return make_user(test_db,"user@example.invalid")
+    return make_user(test_db, "user@example.invalid")
 
 
 @pytest.fixture
 def test_superuser(test_db):
-    return make_user(test_db,"admin@example.invalid",True)
+    return make_user(test_db, "admin@example.invalid", True)
 
 
 def login_headers(client, user, password):
-    response = client.post("/api/token",data={"username":user.email,"password":password})
+    response = client.post(
+        "/api/token", data={"username": user.email, "password": password}
+    )
     assert response.status_code == 200
-    return {"Authorization":"Bearer "+response.json()["access_token"]}
+    return {"Authorization": "Bearer " + response.json()["access_token"]}
 
 
 @pytest.fixture
 def user_token_headers(client, test_user, test_password):
-    return login_headers(client,test_user,test_password)
+    return login_headers(client, test_user, test_password)
 
 
 @pytest.fixture
 def superuser_token_headers(client, test_superuser, test_password):
-    return login_headers(client,test_superuser,test_password)
+    return login_headers(client, test_superuser, test_password)
