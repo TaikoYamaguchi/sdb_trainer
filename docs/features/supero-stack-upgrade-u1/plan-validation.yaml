@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u1",
+  "phaseId": "implementation_plan_validate",
+  "result": "needs_revision",
+  "score": 94,
+  "blockers": [
+    "Define the outcome of a missing history author for Anonymous and missing/tokenless follower rows while moving notification payload preparation into the request transaction. Preserve successful history persistence and the eligible deliveries. Exercise those branches before qualification."
+  ],
+  "summary": "Independent reviewer /root/u1_plan_validation evaluated author /root's commit 3babe106afc500ab006bdcb2d3308f1ef6ec3622. One high-severity readiness finding. Step 5 moves nickname/recipient access from a detached task to the request transaction. POST /api/historycreate passes x-forwarded-for to create_history. That helper deliberately skips the User update for Anonymous, and can schedule its task with no User. Follower lookup can also return None. Dereferencing either during synchronous preparation can turn a successful history write into a failure and rollback. Specify an empty payload when the Anonymous author has no User and skip individual missing/tokenless recipients while preserving eligible deliveries. Keep failed DB work on the ordinary rollback path. Isolate provider delivery errors after commit. Verify the actual endpoint with a synthetic forwarded header, fresh-session readback and a recording provider substitute, covering Anonymous, mixed recipients and transaction failure. These are existing callback lifetime cases in the code this plan proposes moving. No other readiness blocker was found. Evidence included the registered phase prompt, current outer U1/G0–G2 contracts, approved U1 spec, current plan, base safety harness, stored baseline, API and ORM call sites, Flutter signup and repository test expectations. Static review only. Installation, new tests, runtime compatibility, callback execution and product-level gates remain unverified here. Dimensions sum to 94/100. Verdict needs_revision.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 28,
+      "max": 30,
+      "evidence": [
+        "Plan steps 2–4 and 6 identify digest/pins, the psycopg2 dialect, per-request transaction, regenerated schema and the two sqlakeyset consumers.",
+        "backend/app/db/crud_history.py:69–81 creates a history even when Anonymous has no corresponding account. Lines 36–46 run the current recipient lookup after scheduling."
+      ],
+      "deductions": "Two points for moving optional notification data reads into the synchronous save path without handling absent ORM results."
+    },
+    {
+      "name": "contracts",
+      "earned": 24,
+      "max": 25,
+      "evidence": [
+        "Plan steps 6–8 and spec B1/B2 specify form 422/409, JSON registration, installed-app login, retired paths, profile update, workout JSON and validation errors.",
+        "backend/app/api/api_v1/routers/history.py:13–19 and backend/app/db/crud_history.py:18–46 establish the affected history request/notification boundary."
+      ],
+      "deductions": "One point because a successful history response for the Anonymous case is exposed to a new callback-preparation failure."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 18,
+      "max": 20,
+      "evidence": [
+        "Steps 3–5 cover preconnection rejection, independent binds, commit error, rollback, close and the late account-delete fault after an earlier DELETE.",
+        "Step 5 clears pending notifications on rollback and transfers only plain data after commit."
+      ],
+      "deductions": "Two points for unspecified handling when the author or follower row for notification payload preparation is absent."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Steps 1, 6–8 identify the baseline collector, exact raw diff, authenticated upload, pagination, old bcrypt, error/header assertions and unfiltered pytest.",
+        "Step 5 proposes a recording substitute for the notification provider, but its fixtures do not distinguish Anonymous or a missing follower from transaction failure."
+      ],
+      "deductions": "One point for the missing focused API/readback oracles for the newly synchronous cases."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Step 2 applies E-U0-HTTPX-001 to the 26-pin graph. The rollback section assigns HTTPX review, real providers, the proxy and DB major upgrade to their existing phases.",
+        "The plan retains the G0 allowlist, isolated local runtime and owner-specific cleanup; the reported initial run is separate from planned target qualification."
+      ],
+      "deductions": "Full credit. The revised notification ownership is a consequence of changing request session lifetime and fits U1."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u1/plan.md",
+      "sha256": "febc27122b87b52cf422ae54f9b1389d7f6b147e790f21ffc2d9bcde3f2d75c8"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u1/spec.md",
+      "sha256": "6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The current plan leaves missing optional notification rows unspecified where its own change moves reads from asynchronous callback execution to the transactional request. The existing phase rubric already calls for checking propagation, callback lifetime and failure paths."
+  }
+}
