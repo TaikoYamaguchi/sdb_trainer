@@ -15,7 +15,7 @@
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStoragePlugin.java": {
       "upstream": "bcf44e85c3f4cca0a26a23b11152c198db1c9d8f2fda70c29ed531b7dc8923ae",
-      "local": "a166cb68c8e94786e35911f81b17738d8450513b54ea1b577672cb15cadc35b1"
+      "local": "6e3c59722b8d519799c70d9358b63930188709e146aed30dde574b11553ffc0c"
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/GenerationMigration.java": {
       "upstream": null,
@@ -27,7 +27,7 @@
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": {
       "upstream": null,
-      "local": "ae58d806a7482cbc2d56557fcef641ca1f8d01b16b6c56b5063d80aeb2a654d4"
+      "local": "bc482a9d7c992051e071ca1bdda8156777179a9c36154f3af0fab3051fa5a9ad"
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": {
       "upstream": null,
@@ -38,7 +38,7 @@
       "local": "a400401770d0c55a42fa9fbcce3dcd4f8ab5d10f095b940808551add2ca4dbf1"
     }
   },
-  "delta_sha256": "a5f453fd56392ef700dce087739f2ce86d89d8cea32e6287b71a2c9a539ad33f",
+  "delta_sha256": "96d07951c223081aed26f48eebaea571b178efafefcfc5a33f99d77e7590e0ed",
   "files": {
     "LICENSE": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
     "android/build.gradle": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
@@ -49,12 +49,12 @@
     "android/src/main/java/com/it_nomads/fluttersecurestorage/AccountGeneration.java": "2f6f59e4ed3ecbe62944b832e7f786078a3e5ade30809abe580df09b4b59a935",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStorage.java": "fe83c8fe978f0bc4e66a8cfe33d020b484683fe837a3e53fd6945a2cba758ed3",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStorageConfig.java": "0ae8ff90d2a7d20605b989e970d9d5908099ec6729a5224785e5499a6cec55e0",
-    "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStoragePlugin.java": "a166cb68c8e94786e35911f81b17738d8450513b54ea1b577672cb15cadc35b1",
+    "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStoragePlugin.java": "6e3c59722b8d519799c70d9358b63930188709e146aed30dde574b11553ffc0c",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/GenerationMigration.java": "91fc974dd7f72fc05b81e3eeaa93e75c5e38ef50ce1a1dd6f960aa934eaa4c08",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/MigrationBackup.java": "4056700281183d57526c4fe5e0c3c1fa0ebe23bdc56f055b5dec5025de177b0a",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/NamespacedConfigSource.java": "efee7d10515b89c4818b675a6fc53dc9fc13a2f702f4c6988e6e5a92e33d40e6",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java": "94fe5c8f1c6bb2e9d392d741c7585337bd2255b3d00f3daa0a66c0a0035d5cde",
-    "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": "ae58d806a7482cbc2d56557fcef641ca1f8d01b16b6c56b5063d80aeb2a654d4",
+    "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": "bc482a9d7c992051e071ca1bdda8156777179a9c36154f3af0fab3051fa5a9ad",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SecurePreferencesCallback.java": "69eb5e1b4352cb8a95aaf21771dfd11dc61454318c5022d65ca06b0c9b44bfcd",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": "65801d64c9b930112321b3b902253fe038cf1b3790e2998ff861cfc0af27cb13",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/UpgradeInspector.java": "13729271b9541d59b17f56adc564fc7c6d13dbfe4bf4f0280bee3de3bf1f3fe1",

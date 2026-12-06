@@ -11,6 +11,7 @@ const expectedEmail = 'prior7@example.invalid';
 const expectedToken = 'synthetic-session-7';
 
 Future<Map> session(String operation, [Map<String, Object> arguments = const {}]) async {
+  print('U2_LAB_OPERATION $operation');
   final result = await channel.invokeMapMethod(operation, arguments);
   if (result == null) throw StateError('Missing native session result');
   return result;
@@ -30,6 +31,7 @@ Future<void> main() async {
     expect(control['isolation'] == 'u2-api30-loopback', 'Unexpected receiver');
     final mode = control['mode'];
     final previous = await session('sessionSnapshot');
+    print('U2_LAB_OPERATION read-sentinels');
     expect(await storage.read(key: 'sdb_theme') == 'dark', 'Theme changed');
     expect(await storage.read(key: 'sdb_fontSize') == '0.9', 'Font size changed');
     expect(await storage.read(key: 'sdb_HomeExList') == '["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]', 'Exercise list changed');

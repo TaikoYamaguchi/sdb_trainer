@@ -171,7 +171,13 @@ public class FlutterSecureStoragePlugin implements MethodCallHandler, FlutterPlu
                     try {
                         result.success(SuperoStorage.handle(applicationContext, config, call.method, args));
                     } catch (Exception failure) {
-                        result.error("storage_unavailable", "Storage could not be verified. Retry or restart.", null);
+                        // Invariant messages are static source labels. Never send a preference value,
+                        // alias, raw system exception message or authentication material to Dart.
+                        String category = failure instanceof PriorStorage.InvalidStore ? failure.getMessage()
+                                : failure instanceof android.system.ErrnoException
+                                    ? "errno-" + ((android.system.ErrnoException) failure).errno
+                                    : failure.getClass().getSimpleName();
+                        result.error("storage_unavailable", "Storage could not be verified. Retry or restart.", category);
                     }
                     return;
                 }

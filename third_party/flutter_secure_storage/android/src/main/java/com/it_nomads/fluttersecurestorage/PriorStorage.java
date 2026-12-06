@@ -45,8 +45,12 @@ final class PriorStorage {
         this.valueKey = valueKey;
     }
 
+    static final class InvalidStore extends GeneralSecurityException {
+        InvalidStore(String invariant) { super(invariant); }
+    }
+
     static void require(boolean condition, String reason) throws GeneralSecurityException {
-        if (!condition) throw new GeneralSecurityException(reason);
+        if (!condition) throw new InvalidStore(reason);
     }
 
     static byte[] bytes(String encoded) throws Exception {
