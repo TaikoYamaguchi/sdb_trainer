@@ -1,0 +1,1462 @@
+{
+  "binaries": {
+    "Frameworks/App.framework/App": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "676dbf4aeebe3b4fec5bb3a53dab383f21606f28a29b4a55547471a300e03c8b"
+    },
+    "Frameworks/AppAuth.framework/AppAuth": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "9e7278b42a376d2502c42a2681247e227510b2a8a28cee8d40a3cb6447bb05cc"
+    },
+    "Frameworks/AppCheckCore.framework/AppCheckCore": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "5e8eee15e900a483bc2fa9f4c75f3018cd5f473118a0367fc8216fed43b36673"
+    },
+    "Frameworks/FBLPromises.framework/FBLPromises": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "026c90425b3be18aeb9e6cd51412868a57485733fc1eb5b089d53257ae949551"
+    },
+    "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "3e846f1a7a5c59a728c343073cb38ac02eddf52679c6125a965fa99f642fe09a"
+    },
+    "Frameworks/FirebaseAuth.framework/FirebaseAuth": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "bf8a55a80a9a045ca28fe2f237c20b36b36fddd7c9dc82d208b069b04e0a8369"
+    },
+    "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "99de376c8f7664a62259fc7de3ad182f1052237944b976457c9791f84e0c03a5"
+    },
+    "Frameworks/FirebaseCore.framework/FirebaseCore": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "76d5b4916e80de3a2d5bde0388872b38e62d3157ad7dc18c031ad9e04f473a61"
+    },
+    "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "dfc5a2d901104f3081c42b74d99d3cf9e801b4f1849603582f7cf348e14a68e6"
+    },
+    "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "8d8fb81516d8e78ff5c7713968589ede12ba7727b7e6254c8cdf7d0c8754ee30"
+    },
+    "Frameworks/FirebaseInstallations.framework/FirebaseInstallations": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "74611f14a4ac1849ea6069e923ebd519c2b567885714ed5fd500a9f0927a0060"
+    },
+    "Frameworks/FirebaseMessaging.framework/FirebaseMessaging": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "680a14512fce44fee207806ad65749d3b90eb4d27d3a1a48a3dfdcec20c0ab67"
+    },
+    "Frameworks/Flutter.framework/Flutter": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "bd1c58f4aba4795965d0cd1c05cae83c97c2806d40373b146dc6c620213d80bb"
+    },
+    "Frameworks/GTMAppAuth.framework/GTMAppAuth": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "261d04b7f2ecaf00111bd1da805e048a82bd223f78ac6c3699a8c265d5dab601"
+    },
+    "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "dda7cc5fb75dc48203a7425ba244c8a67b2bdc40271e09ba7228b072ac7e7d3a"
+    },
+    "Frameworks/GoogleDataTransport.framework/GoogleDataTransport": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "cd89639141c75bb2ad4d7696fd56ea7ef3455722236f0af9a872dd75fabc3048"
+    },
+    "Frameworks/GoogleSignIn.framework/GoogleSignIn": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "73e922706480ea7a390fc394840991f965c6ed238f035aff2d9ff8613c7433d1"
+    },
+    "Frameworks/GoogleUtilities.framework/GoogleUtilities": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "39488489841d2e3a8fc20d6d847dfca65ba34ccb1046779f60cbfba3a6df59cc"
+    },
+    "Frameworks/Promises.framework/Promises": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "e8215496752beb99ada52f8d3e14f583faa1713a1884dc9a37a71c293703017f"
+    },
+    "Frameworks/RecaptchaInterop.framework/RecaptchaInterop": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "24042960c71b995ee81bc4e9d2d8d557bd355ac0d92a2e750bcd7d53a0831bd3"
+    },
+    "Frameworks/device_info_plus.framework/device_info_plus": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "201f263b7722f5204842ed58531f2910ac861a24a214e81bf14501d93b513f83"
+    },
+    "Frameworks/file_picker_darwin.framework/file_picker_darwin": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "f64767d2a492a67add2f17769a3494b4cdf8102e7cd9f52a305b54a1cd864e66"
+    },
+    "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "1622e779a8db171e8501a7f76254ade1ea3da721a9c6d4e8ea514f3139ecae7d"
+    },
+    "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "9f9d5fffa565c9aac943167cb3ee4c579af6613afeb94a5ad5d8747ce0b84df9"
+    },
+    "Frameworks/flutter_local_notifications.framework/flutter_local_notifications": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "194d147412daca6682b969dadcd659defb3c0b24361cb71a3eb5eb90534ac00e"
+    },
+    "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "2c0ea9cfd86a9d1ac64eece8708717c60887893cfe0fe9434cac010e2ab65f93"
+    },
+    "Frameworks/fluttertoast.framework/fluttertoast": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "2df8fccf8a2740e75b10fda5304ac6a11c1e9d239e8c89f68c044ef46a009286"
+    },
+    "Frameworks/image_picker_ios.framework/image_picker_ios": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "8e188edb84d934395b37f8212dd3f828557ef9706deadff7f33eda6861d6c5c4"
+    },
+    "Frameworks/in_app_review.framework/in_app_review": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "a7c8f965cf1446e62789fc252c40054a797e40d1d83cf0745e8e5ad1342b66a6"
+    },
+    "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "d1e9a1178989093276b8f8b2356b8bb280fed11ffb4381bd3f96dda1f50cd9fe"
+    },
+    "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "38cb526b435e9874c65627214a5c8c154db260943fea08982adc79a3abbcb9e4"
+    },
+    "Frameworks/nanopb.framework/nanopb": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "19b5bd128ff203e1d4ec4ada49e1a4ab61c0e83503ad475115ff4ac5a4f67be2"
+    },
+    "Frameworks/objective_c.framework/objective_c": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "b4c1ea5312483ce2c89d90eaaa6d5ba7a3639bb0bc0cea9b7f272ecb41c8a466"
+    },
+    "Frameworks/package_info_plus.framework/package_info_plus": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "98ed67a2ed4e9104df2625be5331fadacff7de35d96b2e1692babff5b4fff2dc"
+    },
+    "Frameworks/share_plus.framework/share_plus": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "ea52cab0c1662fc7808c72994113260f36361f9c4c56bb085b36db81b176c5b2"
+    },
+    "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "1702386f342061958878012f6318154a02120ae93a1d767d9c41cddf7bb85539"
+    },
+    "Frameworks/sign_in_with_apple.framework/sign_in_with_apple": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "55529e58bec189d7d2b54375bafc4cb7608fce98062fbbf229e5f38661c358e4"
+    },
+    "Frameworks/sqflite_darwin.framework/sqflite_darwin": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "8d34b57e2179942c404664e2058719c80de0cd03ca8a8bbc048579e30548fef9"
+    },
+    "Frameworks/url_launcher_ios.framework/url_launcher_ios": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "df6bacfedb60555c31e93205b49307fb966b59229caddf07e52a56f7716f49fa"
+    },
+    "Frameworks/vibration.framework/vibration": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "6c33a831a5c1e1a2617302ee735a7ceebea1b58e5b4a7c5c72a521be3a14a3c6"
+    },
+    "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "835c03096d661a5faa60cf08b923e43b3bcb7825a90e40e7df3f538d5c4d4ceb"
+    },
+    "Runner": {
+      "archs": [
+        "arm64"
+      ],
+      "minos": [
+        "15.0"
+      ],
+      "platform": [
+        "IOS"
+      ],
+      "sha256": "a69b05fdd60252ad00841aaf276f8ab48a98820c64fb24ef51c7e86f551c2334"
+    }
+  },
+  "bundle": "com.tklck.sdbTrainer",
+  "configuration": "Release",
+  "entitlements_sha256": "194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e",
+  "floor": "15.0",
+  "framework_minimum": "15.0",
+  "lab_analyzer_migration": {
+    "added_exclusions": [
+      "build/**",
+      "ios/**"
+    ],
+    "generated_sha256": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+    "source_sha256": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+  },
+  "linkage": {
+    "arm64": {
+      "asset": "Frameworks/objective_c.framework/objective_c",
+      "asset_loads": {
+        "Frameworks/objective_c.framework/objective_c": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        }
+      },
+      "classes": {
+        "FLTFirebaseAuthPlugin": "Runner",
+        "FLTFirebaseCorePlugin": "Runner",
+        "FLTFirebaseMessagingPlugin": "Runner",
+        "FLTGoogleMobileAdsPlugin": "Runner",
+        "FPPDeviceInfoPlusPlugin": "Frameworks/device_info_plus.framework/device_info_plus",
+        "FPPPackageInfoPlusPlugin": "Frameworks/package_info_plus.framework/package_info_plus",
+        "FPPSharePlusPlugin": "Frameworks/share_plus.framework/share_plus",
+        "FilePickerPlugin": "Frameworks/file_picker_darwin.framework/file_picker_darwin",
+        "FirebaseAnalyticsPlugin": "Runner",
+        "FlutterEmailSenderPlugin": "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel",
+        "FlutterKeyboardVisibilityPlugin": "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility",
+        "FlutterLocalNotificationsPlugin": "Frameworks/flutter_local_notifications.framework/flutter_local_notifications",
+        "FlutterSecureStorageDarwinPlugin": "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin",
+        "FluttertoastPlugin": "Frameworks/fluttertoast.framework/fluttertoast",
+        "GoogleSignInPlugin": "Runner",
+        "ImagePickerPlugin": "Frameworks/image_picker_ios.framework/image_picker_ios",
+        "InAppReviewPlugin": "Frameworks/in_app_review.framework/in_app_review",
+        "KakaoFlutterSdkAuthPlugin": "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth",
+        "KakaoFlutterSdkCommonPlugin": "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common",
+        "PermissionHandlerPlugin": "Runner",
+        "SharedPreferencesPlugin": "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation",
+        "SignInWithApplePlugin": "Frameworks/sign_in_with_apple.framework/sign_in_with_apple",
+        "SqflitePlugin": "Frameworks/sqflite_darwin.framework/sqflite_darwin",
+        "URLLauncherPlugin": "Frameworks/url_launcher_ios.framework/url_launcher_ios",
+        "VibrationPlugin": "Frameworks/vibration.framework/vibration",
+        "WebViewFlutterPlugin": "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview"
+      },
+      "loads": {
+        "Frameworks/AppAuth.framework/AppAuth": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/AppCheckCore.framework/AppCheckCore": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/DeviceCheck.framework/DeviceCheck": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/FBLPromises.framework/FBLPromises": "Frameworks/FBLPromises.framework/FBLPromises",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities",
+          "@rpath/Promises.framework/Promises": "Frameworks/Promises.framework/Promises",
+          "@rpath/RecaptchaInterop.framework/RecaptchaInterop": "Frameworks/RecaptchaInterop.framework/RecaptchaInterop"
+        },
+        "Frameworks/FBLPromises.framework/FBLPromises": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/FirebaseAuth.framework/FirebaseAuth": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/GameKit.framework/GameKit": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/WebKit.framework/WebKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftGLKit.dylib": "system",
+          "/usr/lib/swift/libswiftGameplayKit.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftMetalKit.dylib": "system",
+          "/usr/lib/swift/libswiftModelIO.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSceneKit.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftSpriteKit.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswift_Concurrency.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop",
+          "@rpath/FirebaseAuthInterop.framework/FirebaseAuthInterop": "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop",
+          "@rpath/FirebaseCore.framework/FirebaseCore": "Frameworks/FirebaseCore.framework/FirebaseCore",
+          "@rpath/FirebaseCoreExtension.framework/FirebaseCoreExtension": "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension",
+          "@rpath/FirebaseCoreInternal.framework/FirebaseCoreInternal": "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal",
+          "@rpath/GTMSessionFetcher.framework/GTMSessionFetcher": "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities",
+          "@rpath/RecaptchaInterop.framework/RecaptchaInterop": "Frameworks/RecaptchaInterop.framework/RecaptchaInterop"
+        },
+        "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/FirebaseCore.framework/FirebaseCore": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/FirebaseCoreInternal.framework/FirebaseCoreInternal": "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities"
+        },
+        "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/FirebaseCore.framework/FirebaseCore": "Frameworks/FirebaseCore.framework/FirebaseCore"
+        },
+        "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities"
+        },
+        "Frameworks/FirebaseInstallations.framework/FirebaseInstallations": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/FBLPromises.framework/FBLPromises": "Frameworks/FBLPromises.framework/FBLPromises",
+          "@rpath/FirebaseCore.framework/FirebaseCore": "Frameworks/FirebaseCore.framework/FirebaseCore",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities"
+        },
+        "Frameworks/FirebaseMessaging.framework/FirebaseMessaging": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/UserNotifications.framework/UserNotifications": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/libsqlite3.dylib": "system",
+          "@rpath/FirebaseCore.framework/FirebaseCore": "Frameworks/FirebaseCore.framework/FirebaseCore",
+          "@rpath/FirebaseInstallations.framework/FirebaseInstallations": "Frameworks/FirebaseInstallations.framework/FirebaseInstallations",
+          "@rpath/GoogleDataTransport.framework/GoogleDataTransport": "Frameworks/GoogleDataTransport.framework/GoogleDataTransport",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities",
+          "@rpath/nanopb.framework/nanopb": "Frameworks/nanopb.framework/nanopb"
+        },
+        "Frameworks/Flutter.framework/Flutter": {
+          "/System/Library/Frameworks/Accessibility.framework/Accessibility": "system",
+          "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/CoreMedia.framework/CoreMedia": "system",
+          "/System/Library/Frameworks/CoreServices.framework/CoreServices": "system",
+          "/System/Library/Frameworks/CoreText.framework/CoreText": "system",
+          "/System/Library/Frameworks/CoreVideo.framework/CoreVideo": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/IOSurface.framework/IOSurface": "system",
+          "/System/Library/Frameworks/ImageIO.framework/ImageIO": "system",
+          "/System/Library/Frameworks/Metal.framework/Metal": "system",
+          "/System/Library/Frameworks/MetalPerformanceShaders.framework/MetalPerformanceShaders": "system",
+          "/System/Library/Frameworks/MobileCoreServices.framework/MobileCoreServices": "system",
+          "/System/Library/Frameworks/QuartzCore.framework/QuartzCore": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SwiftUI.framework/SwiftUI": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/WebKit.framework/WebKit": "system",
+          "/System/Library/Frameworks/_Translation_SwiftUI.framework/_Translation_SwiftUI": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libc++abi.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreGraphics.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreMedia.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswift_Concurrency.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system"
+        },
+        "Frameworks/GTMAppAuth.framework/GTMAppAuth": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/AppAuth.framework/AppAuth": "Frameworks/AppAuth.framework/AppAuth",
+          "@rpath/GTMSessionFetcher.framework/GTMSessionFetcher": "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher"
+        },
+        "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/GoogleDataTransport.framework/GoogleDataTransport": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/libz.1.dylib": "system",
+          "@rpath/FBLPromises.framework/FBLPromises": "Frameworks/FBLPromises.framework/FBLPromises",
+          "@rpath/nanopb.framework/nanopb": "Frameworks/nanopb.framework/nanopb"
+        },
+        "Frameworks/GoogleSignIn.framework/GoogleSignIn": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/CoreText.framework/CoreText": "system",
+          "/System/Library/Frameworks/DeviceCheck.framework/DeviceCheck": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication": "system",
+          "/System/Library/Frameworks/QuartzCore.framework/QuartzCore": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/AppAuth.framework/AppAuth": "Frameworks/AppAuth.framework/AppAuth",
+          "@rpath/AppCheckCore.framework/AppCheckCore": "Frameworks/AppCheckCore.framework/AppCheckCore",
+          "@rpath/GTMAppAuth.framework/GTMAppAuth": "Frameworks/GTMAppAuth.framework/GTMAppAuth",
+          "@rpath/GTMSessionFetcher.framework/GTMSessionFetcher": "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher"
+        },
+        "Frameworks/GoogleUtilities.framework/GoogleUtilities": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/libz.1.dylib": "system"
+        },
+        "Frameworks/Promises.framework/Promises": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/FBLPromises.framework/FBLPromises": "Frameworks/FBLPromises.framework/FBLPromises"
+        },
+        "Frameworks/RecaptchaInterop.framework/RecaptchaInterop": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/device_info_plus.framework/device_info_plus": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/file_picker_darwin.framework/file_picker_darwin": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Photos.framework/Photos": "system",
+          "/System/Library/Frameworks/PhotosUI.framework/PhotosUI": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftAVFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftPhotosUI.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/MessageUI.framework/MessageUI": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/flutter_local_notifications.framework/flutter_local_notifications": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/UserNotifications.framework/UserNotifications": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin": {
+          "/System/Library/Frameworks/CryptoKit.framework/CryptoKit": "system",
+          "/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/fluttertoast.framework/fluttertoast": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/image_picker_ios.framework/image_picker_ios": {
+          "/System/Library/Frameworks/AVFoundation.framework/AVFoundation": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/ImageIO.framework/ImageIO": "system",
+          "/System/Library/Frameworks/Photos.framework/Photos": "system",
+          "/System/Library/Frameworks/PhotosUI.framework/PhotosUI": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftAVFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreGraphics.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftPhotosUI.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/in_app_review.framework/in_app_review": {
+          "/System/Library/Frameworks/StoreKit.framework/StoreKit": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/nanopb.framework/nanopb": {
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system"
+        },
+        "Frameworks/package_info_plus.framework/package_info_plus": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/share_plus.framework/share_plus": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/LinkPresentation.framework/LinkPresentation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/sign_in_with_apple.framework/sign_in_with_apple": {
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/sqflite_darwin.framework/sqflite_darwin": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/libsqlite3.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/url_launcher_ios.framework/url_launcher_ios": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/vibration.framework/vibration": {
+          "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox": "system",
+          "/System/Library/Frameworks/CoreHaptics.framework/CoreHaptics": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreMIDI.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview": {
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/WebKit.framework/WebKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter"
+        },
+        "Runner": {
+          "/System/Library/Frameworks/AVFAudio.framework/AVFAudio": "system",
+          "/System/Library/Frameworks/AVFoundation.framework/AVFoundation": "system",
+          "/System/Library/Frameworks/AdSupport.framework/AdSupport": "system",
+          "/System/Library/Frameworks/AudioToolbox.framework/AudioToolbox": "system",
+          "/System/Library/Frameworks/AuthenticationServices.framework/AuthenticationServices": "system",
+          "/System/Library/Frameworks/CFNetwork.framework/CFNetwork": "system",
+          "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation": "system",
+          "/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics": "system",
+          "/System/Library/Frameworks/CoreMedia.framework/CoreMedia": "system",
+          "/System/Library/Frameworks/CoreMotion.framework/CoreMotion": "system",
+          "/System/Library/Frameworks/CoreServices.framework/CoreServices": "system",
+          "/System/Library/Frameworks/CoreTelephony.framework/CoreTelephony": "system",
+          "/System/Library/Frameworks/CoreText.framework/CoreText": "system",
+          "/System/Library/Frameworks/CoreVideo.framework/CoreVideo": "system",
+          "/System/Library/Frameworks/DeviceCheck.framework/DeviceCheck": "system",
+          "/System/Library/Frameworks/Foundation.framework/Foundation": "system",
+          "/System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore": "system",
+          "/System/Library/Frameworks/LinkPresentation.framework/LinkPresentation": "system",
+          "/System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication": "system",
+          "/System/Library/Frameworks/MarketplaceKit.framework/MarketplaceKit": "system",
+          "/System/Library/Frameworks/MediaPlayer.framework/MediaPlayer": "system",
+          "/System/Library/Frameworks/MessageUI.framework/MessageUI": "system",
+          "/System/Library/Frameworks/MobileCoreServices.framework/MobileCoreServices": "system",
+          "/System/Library/Frameworks/Network.framework/Network": "system",
+          "/System/Library/Frameworks/QuartzCore.framework/QuartzCore": "system",
+          "/System/Library/Frameworks/SafariServices.framework/SafariServices": "system",
+          "/System/Library/Frameworks/Security.framework/Security": "system",
+          "/System/Library/Frameworks/StoreKit.framework/StoreKit": "system",
+          "/System/Library/Frameworks/SwiftUI.framework/SwiftUI": "system",
+          "/System/Library/Frameworks/SystemConfiguration.framework/SystemConfiguration": "system",
+          "/System/Library/Frameworks/UIKit.framework/UIKit": "system",
+          "/System/Library/Frameworks/UserNotifications.framework/UserNotifications": "system",
+          "/System/Library/Frameworks/WebKit.framework/WebKit": "system",
+          "/usr/lib/libSystem.B.dylib": "system",
+          "/usr/lib/libc++.1.dylib": "system",
+          "/usr/lib/libcompression.dylib": "system",
+          "/usr/lib/libobjc.A.dylib": "system",
+          "/usr/lib/libsqlite3.dylib": "system",
+          "/usr/lib/libz.1.dylib": "system",
+          "/usr/lib/swift/libswiftCore.dylib": "system",
+          "/usr/lib/swift/libswiftCoreAudio.dylib": "system",
+          "/usr/lib/swift/libswiftCoreFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftCoreImage.dylib": "system",
+          "/usr/lib/swift/libswiftCoreLocation.dylib": "system",
+          "/usr/lib/swift/libswiftDarwin.dylib": "system",
+          "/usr/lib/swift/libswiftDispatch.dylib": "system",
+          "/usr/lib/swift/libswiftFoundation.dylib": "system",
+          "/usr/lib/swift/libswiftGLKit.dylib": "system",
+          "/usr/lib/swift/libswiftGameplayKit.dylib": "system",
+          "/usr/lib/swift/libswiftMetal.dylib": "system",
+          "/usr/lib/swift/libswiftMetalKit.dylib": "system",
+          "/usr/lib/swift/libswiftModelIO.dylib": "system",
+          "/usr/lib/swift/libswiftOSLog.dylib": "system",
+          "/usr/lib/swift/libswiftObjectiveC.dylib": "system",
+          "/usr/lib/swift/libswiftQuartzCore.dylib": "system",
+          "/usr/lib/swift/libswiftSceneKit.dylib": "system",
+          "/usr/lib/swift/libswiftSpatial.dylib": "system",
+          "/usr/lib/swift/libswiftSpriteKit.dylib": "system",
+          "/usr/lib/swift/libswiftUIKit.dylib": "system",
+          "/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib": "system",
+          "/usr/lib/swift/libswiftXPC.dylib": "system",
+          "/usr/lib/swift/libswift_Concurrency.dylib": "system",
+          "/usr/lib/swift/libswiftos.dylib": "system",
+          "/usr/lib/swift/libswiftsimd.dylib": "system",
+          "@rpath/AppAuth.framework/AppAuth": "Frameworks/AppAuth.framework/AppAuth",
+          "@rpath/AppCheckCore.framework/AppCheckCore": "Frameworks/AppCheckCore.framework/AppCheckCore",
+          "@rpath/FBLPromises.framework/FBLPromises": "Frameworks/FBLPromises.framework/FBLPromises",
+          "@rpath/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop",
+          "@rpath/FirebaseAuth.framework/FirebaseAuth": "Frameworks/FirebaseAuth.framework/FirebaseAuth",
+          "@rpath/FirebaseAuthInterop.framework/FirebaseAuthInterop": "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop",
+          "@rpath/FirebaseCore.framework/FirebaseCore": "Frameworks/FirebaseCore.framework/FirebaseCore",
+          "@rpath/FirebaseCoreExtension.framework/FirebaseCoreExtension": "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension",
+          "@rpath/FirebaseCoreInternal.framework/FirebaseCoreInternal": "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal",
+          "@rpath/FirebaseInstallations.framework/FirebaseInstallations": "Frameworks/FirebaseInstallations.framework/FirebaseInstallations",
+          "@rpath/FirebaseMessaging.framework/FirebaseMessaging": "Frameworks/FirebaseMessaging.framework/FirebaseMessaging",
+          "@rpath/Flutter.framework/Flutter": "Frameworks/Flutter.framework/Flutter",
+          "@rpath/GTMAppAuth.framework/GTMAppAuth": "Frameworks/GTMAppAuth.framework/GTMAppAuth",
+          "@rpath/GTMSessionFetcher.framework/GTMSessionFetcher": "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher",
+          "@rpath/GoogleDataTransport.framework/GoogleDataTransport": "Frameworks/GoogleDataTransport.framework/GoogleDataTransport",
+          "@rpath/GoogleSignIn.framework/GoogleSignIn": "Frameworks/GoogleSignIn.framework/GoogleSignIn",
+          "@rpath/GoogleUtilities.framework/GoogleUtilities": "Frameworks/GoogleUtilities.framework/GoogleUtilities",
+          "@rpath/Promises.framework/Promises": "Frameworks/Promises.framework/Promises",
+          "@rpath/RecaptchaInterop.framework/RecaptchaInterop": "Frameworks/RecaptchaInterop.framework/RecaptchaInterop",
+          "@rpath/device_info_plus.framework/device_info_plus": "Frameworks/device_info_plus.framework/device_info_plus",
+          "@rpath/file_picker_darwin.framework/file_picker_darwin": "Frameworks/file_picker_darwin.framework/file_picker_darwin",
+          "@rpath/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel": "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel",
+          "@rpath/flutter_keyboard_visibility.framework/flutter_keyboard_visibility": "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility",
+          "@rpath/flutter_local_notifications.framework/flutter_local_notifications": "Frameworks/flutter_local_notifications.framework/flutter_local_notifications",
+          "@rpath/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin": "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin",
+          "@rpath/fluttertoast.framework/fluttertoast": "Frameworks/fluttertoast.framework/fluttertoast",
+          "@rpath/image_picker_ios.framework/image_picker_ios": "Frameworks/image_picker_ios.framework/image_picker_ios",
+          "@rpath/in_app_review.framework/in_app_review": "Frameworks/in_app_review.framework/in_app_review",
+          "@rpath/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth": "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth",
+          "@rpath/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common": "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common",
+          "@rpath/nanopb.framework/nanopb": "Frameworks/nanopb.framework/nanopb",
+          "@rpath/package_info_plus.framework/package_info_plus": "Frameworks/package_info_plus.framework/package_info_plus",
+          "@rpath/share_plus.framework/share_plus": "Frameworks/share_plus.framework/share_plus",
+          "@rpath/shared_preferences_foundation.framework/shared_preferences_foundation": "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation",
+          "@rpath/sign_in_with_apple.framework/sign_in_with_apple": "Frameworks/sign_in_with_apple.framework/sign_in_with_apple",
+          "@rpath/sqflite_darwin.framework/sqflite_darwin": "Frameworks/sqflite_darwin.framework/sqflite_darwin",
+          "@rpath/url_launcher_ios.framework/url_launcher_ios": "Frameworks/url_launcher_ios.framework/url_launcher_ios",
+          "@rpath/vibration.framework/vibration": "Frameworks/vibration.framework/vibration",
+          "@rpath/webview_flutter_wkwebview.framework/webview_flutter_wkwebview": "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview"
+        }
+      }
+    }
+  },
+  "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+  "pub_lock_sha256": "b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca",
+  "registrant_classes": [
+    "FPPDeviceInfoPlusPlugin",
+    "FilePickerPlugin",
+    "FLTFirebaseCorePlugin",
+    "FirebaseAnalyticsPlugin",
+    "FLTFirebaseAuthPlugin",
+    "FLTFirebaseMessagingPlugin",
+    "FlutterEmailSenderPlugin",
+    "FlutterKeyboardVisibilityPlugin",
+    "FlutterLocalNotificationsPlugin",
+    "FlutterSecureStorageDarwinPlugin",
+    "FluttertoastPlugin",
+    "GoogleSignInPlugin",
+    "ImagePickerPlugin",
+    "InAppReviewPlugin",
+    "KakaoFlutterSdkCommonPlugin",
+    "KakaoFlutterSdkAuthPlugin",
+    "FPPPackageInfoPlusPlugin",
+    "PermissionHandlerPlugin",
+    "FPPSharePlusPlugin",
+    "SharedPreferencesPlugin",
+    "SignInWithApplePlugin",
+    "SqflitePlugin",
+    "URLLauncherPlugin",
+    "VibrationPlugin",
+    "WebViewFlutterPlugin",
+    "FLTGoogleMobileAdsPlugin"
+  ],
+  "revision": "e06de97f3af191dbeb33bf5fd9e102b93a07f70c",
+  "sdk": "iphoneos",
+  "settings": {
+    "Debug": [
+      "15.0",
+      "1,2",
+      "Runner/Runner.entitlements",
+      "PERMISSION_NOTIFICATIONS=1"
+    ],
+    "Profile": [
+      "15.0",
+      "1,2",
+      "Runner/Runner.entitlements",
+      "PERMISSION_NOTIFICATIONS=1"
+    ],
+    "Release": [
+      "15.0",
+      "1,2",
+      "Runner/Runner.entitlements",
+      "PERMISSION_NOTIFICATIONS=1"
+    ]
+  },
+  "system_image_check": "Named image or linker stub exists in the selected platform SDK. Stub architecture declarations and individual API availability are untested.",
+  "tracked_input_drift": []
+}
