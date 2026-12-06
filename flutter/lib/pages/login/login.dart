@@ -460,6 +460,10 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   body.change(1);
   login.changeSignup(false);
   login.change(true);
-  await FirebaseAnalytics.instance.setUserId(id: user.email);
-  if (AccountSessions.platform.current(epoch)) await fcmSetting();
+  try {
+    await FirebaseAnalytics.instance.setUserId(id: user.email);
+    if (AccountSessions.platform.current(epoch)) await fcmSetting();
+  } catch (_) {
+    if (AccountSessions.platform.current(epoch)) showToast('알림 설정을 완료할 수 없습니다.');
+  }
 }

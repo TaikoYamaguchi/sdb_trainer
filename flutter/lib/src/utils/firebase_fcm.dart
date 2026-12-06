@@ -1,19 +1,45 @@
+import 'dart:async';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+Future<String> registeredInstallationId(
+  Stream<String> ids,
+  Future<void> Function() register,
+) async {
+  final events = StreamIterator(ids);
+  try {
+    final results = await Future.wait([
+      events.moveNext().timeout(const Duration(seconds: 30)),
+      register().then((_) => true),
+    ], eagerError: true);
+    if (!results.first || events.current.isEmpty)
+      throw StateError('Missing installation registration');
+    return events.current;
+  } finally {
+    await events.cancel();
+  }
+}
+
 Future<void> fcmSetting() async {
+  final sessions = AccountSessions.platform;
+  final epoch = sessions.epoch;
+  final account = await sessions.active();
+  if (!sessions.current(epoch)) return;
 
   await FirebaseMessaging.instance.requestPermission(
-      alert: true,
-      announcement: true,
-      badge: true,
-      carPlay: true,
-      criticalAlert: true,
-      provisional: true,
-      sound: true);
+    alert: true,
+    announcement: true,
+    badge: true,
+    carPlay: true,
+    criticalAlert: true,
+    provisional: true,
+    sound: true,
+  );
 
   // foreground에서의 푸시 알림 표시를 위한 알림 중요도 설정
   const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -33,7 +59,8 @@ Future<void> fcmSetting() async {
       FlutterLocalNotificationsPlugin();
   await flutterLocalNotificationsPlugin
       .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+        AndroidFlutterLocalNotificationsPlugin
+      >()
       ?.createNotificationChannel(channel);
 
   _foregroundChannel = channel;
@@ -44,35 +71,32 @@ Future<void> fcmSetting() async {
   final isNotificationEnabled = await prefs.getBool('commentNotification');
   if (isNotificationEnabled == false) {
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-        alert: false, badge: false, sound: false);
-    UserFCMTokenEdit(fcmToken: "").patchUserFCMToken();
-  } else {
-    final isFCMEnabled = await prefs.getBool('FCM_ENABLED');
-    if (isFCMEnabled == null || isFCMEnabled) {
-      // firebase token 발급
-      String? firebaseToken = await FirebaseMessaging.instance.getToken();
-      const storage = appStorage;
-
-      if (firebaseToken != null) {
-        try {
-          String? stored_fcm_token = await storage.read(key: "sdb_fcm_token");
-          if (stored_fcm_token == firebaseToken) {
-            null;
-            UserFCMTokenEdit(fcmToken: firebaseToken).patchUserFCMToken();
-            await storage.write(key: "sdb_fcm_token", value: firebaseToken);
-          } else {
-            UserFCMTokenEdit(fcmToken: firebaseToken).patchUserFCMToken();
-            await storage.write(key: "sdb_fcm_token", value: firebaseToken);
-          }
-        } catch (e) {
-          UserFCMTokenEdit(fcmToken: firebaseToken).patchUserFCMToken();
-          await storage.write(key: "sdb_fcm_token", value: firebaseToken);
-        }
-
-        // 서버로 firebase token 갱신
-      }
-    }
+      alert: false,
+      badge: false,
+      sound: false,
+    );
+    if (sessions.current(epoch))
+      await UserFCMTokenEdit(
+        fcmToken: '',
+        bearer: account.token!,
+      ).patchUserFCMToken();
+    return;
   }
+  if (prefs.getBool('FCM_ENABLED') == false || !sessions.current(epoch)) return;
+  final messaging = FirebaseMessaging.instance;
+  final id = await registeredInstallationId(
+    messaging.onRegistered,
+    messaging.register,
+  );
+  if (!sessions.current(epoch)) return;
+  final user = await UserFCMTokenEdit(
+    fcmToken: id,
+    bearer: account.token!,
+  ).patchUserFCMToken();
+  if (user?.email != account.email)
+    throw StateError('Push settings were not acknowledged');
+  if (sessions.current(epoch))
+    await appStorage.write(key: 'sdb_fcm_token', value: id);
 }
 
 AndroidNotificationChannel? _foregroundChannel;
@@ -87,8 +111,12 @@ Future<void> presentForegroundMessage(RemoteMessage message) async {
     title: notification.title,
     body: notification.body,
     notificationDetails: NotificationDetails(
-      android: AndroidNotificationDetails(channel.id, channel.name,
-          channelDescription: channel.description, icon: android.smallIcon),
+      android: AndroidNotificationDetails(
+        channel.id,
+        channel.name,
+        channelDescription: channel.description,
+        icon: android.smallIcon,
+      ),
     ),
   );
 }

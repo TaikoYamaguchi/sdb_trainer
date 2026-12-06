@@ -278,11 +278,9 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         return Column(children: [
           ReorderableListView.builder(
               physics: scrollable ? const NeverScrollableScrollPhysics() : null,
-              onReorder: (int oldIndex, int newIndex) {
+              onReorderItem: (int oldIndex, int newIndex) {
                 setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
+
                   final item = exlist.removeAt(oldIndex);
                   exlist.insert(newIndex, item);
                   if (oldIndex == _routinetimeProvider.nowoneindex &&

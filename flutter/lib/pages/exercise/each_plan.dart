@@ -434,11 +434,9 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
       else
         ReorderableListView.builder(
             buildDefaultDragHandles: false,
-            onReorder: (int oldIndex, int newIndex) {
+            onReorderItem: (int oldIndex, int newIndex) {
               setState(() {
-                if (oldIndex < newIndex) {
-                  newIndex -= 1;
-                }
+
                 final item = planExercises.removeAt(oldIndex);
                 planExercises.insert(newIndex, item);
               });

@@ -465,19 +465,18 @@ class UserImageEdit {
 
 class UserFCMTokenEdit {
   final String fcmToken;
-  UserFCMTokenEdit({required this.fcmToken});
+  final String bearer;
+  UserFCMTokenEdit({required this.fcmToken, required this.bearer});
   Future<String> _patchUserFCMTokenFromServer() async {
     var formData = Map<String, dynamic>();
     formData["fcm_token"] = fcmToken;
-    const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/v1/user/fcm_token");
     var response = await http.patch(
       url,
       body: json.encode(formData),
       headers: {
         "Content-Type": "application/json",
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $bearer',
       },
     );
     if (response.statusCode == 200) {

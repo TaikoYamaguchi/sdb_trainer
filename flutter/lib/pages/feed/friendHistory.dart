@@ -125,12 +125,10 @@ class _FriendHistoryState extends State<FriendHistory>
         ReorderableListView.builder(
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
-            onReorder: (int oldIndex, int newIndex) {
+            onReorderItem: (int oldIndex, int newIndex) {
               if (_isEdited) {
                 setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
+
                   final item = widget.sdbdata.exercises.removeAt(oldIndex);
                   widget.sdbdata.exercises.insert(newIndex, item);
                 });
