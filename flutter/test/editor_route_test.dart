@@ -176,8 +176,10 @@ void main() {
     expect(methods, ['POST', 'GET']);
     expect(find.byType(ExpansionTile), findsOneWidget);
     Navigator.pop(tester.element(find.byType(ExpansionTile)));
-    await tester.pumpAndSettle();
-    await inspected;
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.runAsync(() => inspected.timeout(const Duration(seconds: 4)));
+    await tester.pump();
     expect(tester.widget<TextField>(find.byType(TextField).first).controller!.text, 'fixture notice');
     expect(tester.widget<TextButton>(submit).onPressed, isNull);
     expect(methods, ['POST', 'GET']);

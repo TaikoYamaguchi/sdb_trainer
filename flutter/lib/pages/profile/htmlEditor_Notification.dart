@@ -33,6 +33,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
     try {
       await provider.getdata();
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      setState(() => _busy = false);
       final record = _submission?.inspect(provider.notificationdata);
       final records = record == null ? provider.notificationdata.notifications : [record];
       await showModalBottomSheet<void>(context: context, builder: (_) => SafeArea(child: ListView(
