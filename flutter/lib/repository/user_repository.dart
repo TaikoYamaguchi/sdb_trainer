@@ -25,11 +25,12 @@ class UserService {
     // The authenticated route returns the requested profile. Also bind the subject of
     // the exact bearer accepted by that route before authorizing its compatibility pair.
     final parts = token.split('.');
-    if (parts.length != 3) return null;
+    if (parts.length != 3) throw const FormatException('Unverified session token');
     final claims = jsonDecode(utf8.decode(base64Url.decode(base64Url.normalize(parts[1]))));
-    if (claims is! Map || claims['sub'] != email) return null;
+    if (claims is! Map || claims['sub'] != email) throw StateError('Unverified session subject');
     final user = User.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
-    return user.email == email && user.is_active ? user : null;
+    if (user.email != email) throw StateError('Unverified session profile');
+    return user.is_active ? user : null;
   }
 
   Future<User> loadUserdata() async {
@@ -41,72 +42,39 @@ class UserService {
   }
 }
 
+Future<User> _acceptLogin(http.Response response, String email, SessionAttempt attempt) async {
+  final sessions = AccountSessions.platform;
+  if (!sessions.current(attempt.epoch)) throw StateError('Login no longer active');
+  if (response.statusCode != 200) throw StateError('Login rejected');
+  final token = jsonDecode(utf8.decode(response.bodyBytes))['access_token'];
+  if (token is! String || token.isEmpty) throw const FormatException('Missing login token');
+  final user = await UserService.verifySession(email, token);
+  if (user == null) throw StateError('Account unavailable');
+  await sessions.activate(attempt, email, token);
+  return user;
+}
+
 class UserLogin {
   final String userEmail;
   final String password;
-
   UserLogin({required this.userEmail, required this.password});
 
-  Future<String> _userLoginFromServer(SessionAttempt attempt) async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/token");
-    var response = await http
-        .post(url, body: {'username': userEmail, 'password': password});
-    if (response.statusCode == 200) {
-      // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
-      String jsonString = utf8.decode(response.bodyBytes);
-      final jsonResponse = json.decode(jsonString);
-
-      final token = jsonResponse['access_token'];
-      if (token is! String || token.isEmpty) throw const FormatException('Missing login token');
-      await AccountSessions.platform.activate(attempt, userEmail, token);
-
-      return utf8.decode(response.bodyBytes);
-    } else {
-      // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('로그인에 실패했습니다');
-    }
-    //API통신
-    //await Future.delayed(Duration(milliseconds: 1000));
-  }
-
-  Future<Map<String, dynamic>> loginUser([SessionAttempt? attempt]) async {
-    String jsonString = await _userLoginFromServer(attempt ?? await AccountSessions.platform.begin());
-    final jsonResponse = json.decode(jsonString);
-    return (jsonResponse);
+  Future<User> loginUser(SessionAttempt attempt) async {
+    final url = Uri.parse(LocalHost.getLocalHost() + "/api/token");
+    final response = await http.post(url, body: {'username': userEmail, 'password': password});
+    return _acceptLogin(response, userEmail, attempt);
   }
 }
 
 class UserLoginKakao {
   final String userEmail;
   UserLoginKakao({required this.userEmail});
-  Future<String> _userLoginFromServer(SessionAttempt attempt) async {
-    var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/tokenkakao/" + userEmail);
-    var response =
-        await http.post(url, headers: {"Content-Type": "application/json"});
-    if (response.statusCode == 200) {
-      // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
-      String jsonString = utf8.decode(response.bodyBytes);
-      final jsonResponse = json.decode(jsonString);
 
-      final token = jsonResponse['access_token'];
-      if (token is! String || token.isEmpty) throw const FormatException('Missing login token');
-      await AccountSessions.platform.activate(attempt, userEmail, token);
-
-      return utf8.decode(response.bodyBytes);
-    } else {
-      // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      if (response.statusCode == 401) throw const SocialAccountMissing();
-      throw StateError('Social login unavailable');
-    }
-    //API통신
-    //await Future.delayed(Duration(milliseconds: 1000));
-  }
-
-  Future<Map<String, dynamic>> loginKakaoUser([SessionAttempt? attempt]) async {
-    String jsonString = await _userLoginFromServer(attempt ?? await AccountSessions.platform.begin());
-    final jsonResponse = json.decode(jsonString);
-    return (jsonResponse);
+  Future<User> loginKakaoUser(SessionAttempt attempt) async {
+    final url = Uri.parse(LocalHost.getLocalHost()).replace(pathSegments: ['api', 'tokenkakao', userEmail]);
+    final response = await http.post(url, headers: {"Content-Type": "application/json"});
+    if (response.statusCode == 401) throw const SocialAccountMissing();
+    return _acceptLogin(response, userEmail, attempt);
   }
 }
 

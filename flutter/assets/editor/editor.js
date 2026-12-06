@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const editor = $('#editor');
-  const tags = new Set('p br div span b strong i em u s strike sup sub font h1 h2 h3 h4 h5 h6 pre code blockquote ul ol li table thead tbody tfoot tr td th a img figure figcaption video source hr'.split(' '));
+  const tags = new Set('p br div span b strong i em u s strike sup sub font h1 h2 h3 h4 h5 h6 pre code blockquote ul ol li table thead tbody tfoot tr td th a img figure figcaption video audio source hr'.split(' '));
   const allowedStyles = ['color', 'background-color', 'font-family', 'font-size', 'font-style',
     'font-weight', 'text-align', 'text-decoration', 'vertical-align', 'line-height', 'margin-left'];
   function httpUrl(value) {
@@ -23,12 +23,12 @@
           .filter(([,v]) => v && !/[()\\]/.test(v));
       for (const {name, value} of Array.from(node.attributes)) {
         const safe = (tag === 'a' && name === 'href' && httpUrl(value))
-          || (['img','video','source'].includes(tag) && name === 'src' &&
+          || (['img','video','audio','source'].includes(tag) && name === 'src' &&
             (httpUrl(value) || (tag === 'img' && /^data:image\/(png|jpeg|gif|webp);base64,[a-z\d+/=\s]+$/i.test(value))))
           || (tag === 'img' && name === 'alt')
           || (['td','th'].includes(tag) && ['colspan','rowspan'].includes(name) && /^\d+$/.test(value))
           || (tag === 'font' && ['color','size','face'].includes(name))
-          || (name === 'title') || (tag === 'video' && name === 'controls');
+          || (name === 'title') || (['video','audio'].includes(tag) && name === 'controls');
         if (!safe) node.removeAttribute(name);
       }
       for (const [k,v] of styles) node.style.setProperty(k,v);
@@ -51,6 +51,7 @@
   });
   const editable = document.querySelector('.note-editable');
   let selectedLink = '';
+  let selectionText = '';
   const commands = new Set(['bold','italic','underline','strikethrough','superscript','subscript',
     'undo','redo','insertUnorderedList','insertOrderedList','justifyLeft','justifyCenter',
     'justifyRight','justifyFull','indent','outdent','formatBlock','fontName','fontSize','foreColor','backColor','insertTable']);
@@ -60,20 +61,23 @@
     editor.summernote(action, value);
     editor.summernote('saveRange');
   }
-  editable.addEventListener('keyup', () => editor.summernote('saveRange'));
-  editable.addEventListener('mouseup', () => editor.summernote('saveRange'));
-  editable.addEventListener('touchend', () => editor.summernote('saveRange'));
+  function rememberSelection() {
+    const selection = window.getSelection();
+    if (selection?.rangeCount && editable.contains(selection.anchorNode)) selectionText = selection.toString();
+    editor.summernote('saveRange');
+  }
+  for (const event of ['keyup','mouseup','touchend']) editable.addEventListener(event, rememberSelection);
   editable.addEventListener('click', event => {
-    const link = event.target.closest('a[href]');
+    const link = event.target.closest('a[href],img[src],video[src],video,audio[src],audio');
     if (link) {
-      event.preventDefault(); selectedLink = link.getAttribute('href');
+      event.preventDefault(); selectedLink = link.getAttribute('href') || link.getAttribute('src') || link.querySelector('source')?.getAttribute('src') || '';
       editor.summernote('saveRange');
     }
   });
   document.addEventListener('submit', event => event.preventDefault(), true);
   document.addEventListener('drop', event => event.preventDefault(), true);
   window.superoEditor = Object.freeze({
-    command, save: () => editor.summernote('saveRange'), focus: () => editor.summernote('focus'),
+    command, restore: () => { editor.summernote('focus'); editor.summernote('restoreRange'); }, save: () => editor.summernote('saveRange'), focus: () => editor.summernote('focus'),
     html: () => clean(editor.summernote('code')),
     setHtml: html => { editor.summernote('code', clean(html)); editor.summernote('saveRange'); },
     reset: () => editor.summernote('reset'),
@@ -82,7 +86,7 @@
       editor.summernote('pasteHTML', clean(html));
       editor.summernote('saveRange');
     },
-    link: () => selectedLink,
+    link: () => selectedLink, selection: () => selectionText,
     theme: dark => document.documentElement.classList.toggle('dark', dark)
   });
 })();

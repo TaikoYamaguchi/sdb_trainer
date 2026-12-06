@@ -1,21 +1,25 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/workout_repository.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
 
-class WorkoutdataProvider extends ChangeNotifier {
+class WorkoutdataProvider extends AccountDataNotifier {
   var _workoutdata;
   List<Exercises>? backupdata;
   get workoutdata => _workoutdata;
 
   getdata() {
+    final epoch = sessionEpoch;
     RoutineRepository.loadRoutinedata().then((value) {
+      if (!accepts(epoch)) return;
       _workoutdata = value;
       notifyListeners();
     });
   }
 
   getdatawbu() {
+    final epoch = sessionEpoch;
     RoutineRepository.loadRoutinedata().then((value) {
+      if (!accepts(epoch)) return;
       _workoutdata = value;
       notifyListeners();
     });

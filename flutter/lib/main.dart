@@ -48,14 +48,23 @@ void main() async {
 
   await initLocalNotificationPlugin();
 
-  runApp(MultiProvider(providers: [
+  runApp(ChangeNotifierProvider(create: (_) => LoginPageProvider(),
+      child: const AccountProviders(child: MyApp())));
+}
+
+class AccountProviders extends StatelessWidget {
+  const AccountProviders({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = context.select<LoginPageProvider, int>((login) => login.accountScope);
+    return MultiProvider(key: ValueKey(scope), providers: [
     ChangeNotifierProvider(create: (BuildContext context) => BodyStater()),
     ChangeNotifierProvider(
         create: (BuildContext context) => ChartIndexProvider()),
     ChangeNotifierProvider(
         create: (BuildContext context) => StaticPageProvider()),
-    ChangeNotifierProvider(
-        create: (BuildContext context) => LoginPageProvider()),
     ChangeNotifierProvider(
         create: (BuildContext context) => ExercisesdataProvider()),
     ChangeNotifierProvider(
@@ -78,7 +87,8 @@ void main() async {
         create: (BuildContext context) => NotificationdataProvider()),
     ChangeNotifierProvider(create: (BuildContext context) => ThemeProvider()),
     ChangeNotifierProvider(create: (BuildContext context) => TempImgStorage()),
-  ], child: const MyApp()));
+  ], child: child);
+  }
 }
 
 class MyApp extends StatefulWidget {

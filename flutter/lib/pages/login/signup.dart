@@ -30,6 +30,7 @@ class SignUpPage extends StatefulWidget {
 
 class _SignUpPageState extends State<SignUpPage> {
   var _loginState;
+  SessionAttempt? _signupAttempt;
   var _userProvider;
   var _PrefProvider;
   var _themeProvider;
@@ -907,11 +908,15 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   void _signUpCheck() async {
+    if (isLoading) return;
+    setState(() => isLoading = true);
     showToast("회원가입이 완료 중이니 기다려주세요");
     DateTime _toDay = DateTime.now();
+    try {
     final attempt = await AccountSessions.platform.begin();
-    if (!mounted) return;
-    UserSignUp(
+    if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
+    _signupAttempt = attempt;
+    final created = await UserSignUp(
             userEmail: _userEmailCtrl.text,
             userName: _userNameCtrl.text,
             userNickname: _userNicknameCtrl.text,
@@ -931,28 +936,22 @@ class _SignUpPageState extends State<SignUpPage> {
                   height_goal: double.parse(_userHeightCtrl.text))
             ],
             password: _userPasswordCtrl.text)
-        .signUpUser()
-        .then((data) => mounted && AccountSessions.platform.current(attempt.epoch) && data["username"] != null
-            ? {
-                _initialGoalCheck(),
-                UserLogin(
-                        userEmail: _userEmailCtrl.text,
-                        password: _userPasswordCtrl.text)
-                    .loginUser(attempt)
-                    .then((token) {
-                  if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
-                  token["access_token"] != null
-                      ? {
-                          _userProvider.getdata(token["access_token"]),
-                          _postWorkoutCheck(),
-                          setState(() {
-                            _isSignupIndex = 3;
-                          }),
-                        }
-                      : showToast("아이디와 비밀번호를 확인해주세요");
-                }),
-              }
-            : showToast("회원가입을 할 수 없습니다"));
+        .signUpUser();
+    if (created['email'] != _userEmailCtrl.text || created['username'] != _userNameCtrl.text) {
+      throw StateError('Signup was not confirmed');
+    }
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    _initialGoalCheck();
+    final user = await UserLogin(userEmail: _userEmailCtrl.text, password: _userPasswordCtrl.text).loginUser(attempt);
+    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
+    _userProvider.setUserdata(user);
+    _postWorkoutCheck();
+    setState(() => _isSignupIndex = 3);
+    } catch (_) {
+      if (mounted) showToast('회원가입을 완료할 수 없습니다. 다시 시도해주세요.');
+    } finally {
+      if (mounted) setState(() => isLoading = false);
+    }
   }
 
   Future<void> _postExerciseCheck(BuildContext context) async {
@@ -966,7 +965,7 @@ class _SignUpPageState extends State<SignUpPage> {
       final result = await ExercisePost(user_email: email, exercises: exerciseList).postExercise();
       if (!mounted || !AccountSessions.platform.current(epoch)) return;
       if (result['user_email'] == null) throw StateError('Incomplete exercise setup');
-      await initializeAccountProviders(context, user, epoch);
+      await initializeAccountProviders(context, user, epoch, onAuthorized: () { final attempt = _signupAttempt; if (attempt != null) AccountSessions.platform.acknowledge(attempt); _signupAttempt = null; });
     } catch (_) {
       if (mounted) showToast('입력을 확인해주세요');
     }
@@ -1174,7 +1173,8 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   void dispose() {
-    print('dispose');
+    final attempt = _signupAttempt;
+    if (attempt != null) AccountSessions.platform.cancel(attempt);
     super.dispose();
   }
 

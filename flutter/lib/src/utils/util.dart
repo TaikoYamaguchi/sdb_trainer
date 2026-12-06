@@ -31,9 +31,8 @@ Future<bool> userLogOut(BuildContext context) async {
   final login = context.read<LoginPageProvider>();
   final user = context.read<UserdataProvider>();
   final clearing = AccountSessions.platform.revoke();
-  login.changeSignup(false);
-  login.change(false);
   user.clearAccount();
+  login.closeAccount();
   try {
     await clearing;
     return true;

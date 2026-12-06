@@ -1,8 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/notification_repository.dart';
 import 'package:sdb_trainer/src/model/notification_draft.dart';
 
-class NotificationdataProvider extends ChangeNotifier {
+class NotificationdataProvider extends AccountDataNotifier {
   NotificationdataProvider({this.baseUrl, this.readToken});
   final String? baseUrl;
   final Future<String?> Function()? readToken;
@@ -11,7 +11,9 @@ class NotificationdataProvider extends ChangeNotifier {
 
 
   getdata() async {
+    final epoch = sessionEpoch;
     await NotificationRepository.loadNotificationdataAll().then((value) {
+      if (!accepts(epoch)) return;
       _notificationdata = value;
       notifyListeners();
     });

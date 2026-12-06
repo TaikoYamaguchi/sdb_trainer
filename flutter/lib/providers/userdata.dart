@@ -1,10 +1,10 @@
-import 'package:flutter/cupertino.dart';
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 
-class UserdataProvider extends ChangeNotifier {
+class UserdataProvider extends AccountDataNotifier {
   var _userdata;
   var _userKakaoEmail;
   var _userKakaoName;

@@ -1,36 +1,67 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
-typedef SessionSnapshot = ({int generation, String state, String? email, String? token});
+typedef SessionSnapshot = ({
+  int generation,
+  String state,
+  String? email,
+  String? token,
+});
 typedef SessionAttempt = ({int epoch, int generation});
-typedef AccountOperation = Future<SessionSnapshot> Function(String method, Map<String, Object> arguments);
+typedef AccountOperation = Future<SessionSnapshot> Function(
+  String method,
+  Map<String, Object> arguments,
+);
 
 SessionSnapshot _snapshot(Map<Object?, Object?> value) {
   final generation = value['generation'];
   final state = value['state'];
   final email = value['email'];
   final token = value['token'];
-  if (generation is! int || generation < 0 ||
-      !{'empty','legacy','incomplete','active','revoked'}.contains(state)) {
+  if (generation is! int ||
+      generation < 0 ||
+      !{'empty', 'legacy', 'incomplete', 'active', 'revoked'}.contains(state)) {
     throw const FormatException('Invalid session record');
   }
   if (state == 'legacy' || state == 'active') {
-    if (email is! String || email.isEmpty || token is! String || token.isEmpty) {
+    if (email is! String ||
+        email.isEmpty ||
+        token is! String ||
+        token.isEmpty) {
       throw const FormatException('Incomplete account pair');
     }
-    return (generation: generation, state: state as String, email: email, token: token);
+    return (
+      generation: generation,
+      state: state as String,
+      email: email,
+      token: token,
+    );
   }
-  if (email != null || token != null) throw const FormatException('Unexpected account fields');
-  return (generation: generation, state: state as String, email: null, token: null);
+  if (email != null || token != null) {
+    throw const FormatException('Unexpected account fields');
+  }
+  return (
+    generation: generation,
+    state: state as String,
+    email: null,
+    token: null,
+  );
 }
 
 const _channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 const _record = '_supero_account_v1';
-Future<SessionSnapshot> _platform(String method, Map<String, Object> args) async {
+Future<SessionSnapshot> _platform(
+  String method,
+  Map<String, Object> args,
+) async {
   if (defaultTargetPlatform == TargetPlatform.android) {
-    final reply = await _channel.invokeMapMethod<Object?, Object?>(method, args);
+    final reply = await _channel.invokeMapMethod<Object?, Object?>(
+      method,
+      args,
+    );
     if (reply == null) throw StateError('Missing storage acknowledgement');
     return _snapshot(reply);
   }
@@ -42,23 +73,39 @@ Future<SessionSnapshot> _platform(String method, Map<String, Object> args) async
     if (raw != null) {
       final record = _snapshot(jsonDecode(raw) as Map<String, dynamic>);
       if (record.state == 'revoked') return record;
-      if (record.state != 'active' || record.email != email || record.token != token) {
+      if (record.state != 'active' ||
+          record.email != email ||
+          record.token != token) {
         throw StateError('Unconfirmed account record');
       }
       return record;
     }
-    final state = email == null && token == null ? 'empty'
-        : email != null && email.isNotEmpty && token != null && token.isNotEmpty ? 'legacy' : 'incomplete';
-    return _snapshot({'generation': 0, 'state': state,
-      if (state == 'legacy') 'email': email, if (state == 'legacy') 'token': token});
+    final state = email == null && token == null
+        ? 'empty'
+        : email != null && email.isNotEmpty && token != null && token.isNotEmpty
+        ? 'legacy'
+        : 'incomplete';
+    return _snapshot({
+      'generation': 0,
+      'state': state,
+      if (state == 'legacy') 'email': email,
+      if (state == 'legacy') 'token': token,
+    });
   }
+
   final before = await inspect();
   if (method == 'sessionSnapshot') return before;
-  if (args['generation'] != before.generation) throw StateError('Session changed');
+  if (args['generation'] != before.generation) {
+    throw StateError('Session changed');
+  }
   final activate = method == 'activateSession';
   if (!activate && method != 'revokeSession') throw UnsupportedError(method);
-  final record = {'generation': before.generation + 1, 'state': activate ? 'active' : 'revoked',
-    if (activate) 'email': args['email']!, if (activate) 'token': args['token']!};
+  final record = {
+    'generation': before.generation + 1,
+    'state': activate ? 'active' : 'revoked',
+    if (activate) 'email': args['email']!,
+    if (activate) 'token': args['token']!,
+  };
   final next = _snapshot(record);
   if (activate) {
     await appStorage.write(key: 'sdb_email', value: next.email);
@@ -68,7 +115,8 @@ Future<SessionSnapshot> _platform(String method, Map<String, Object> args) async
   if (!activate) {
     await appStorage.delete(key: 'sdb_email');
     await appStorage.delete(key: 'sdb_token');
-    if (await appStorage.read(key: 'sdb_email') != null || await appStorage.read(key: 'sdb_token') != null) {
+    if (await appStorage.read(key: 'sdb_email') != null ||
+        await appStorage.read(key: 'sdb_token') != null) {
       throw StateError('Incomplete sign-out');
     }
   }
@@ -82,6 +130,23 @@ class AccountSessions {
   Future<void> _tail = Future.value();
   int _epoch = 0;
   bool _revocationPending = false;
+  int? _expectedRevoke;
+  Future<void>? _revoking;
+  SessionAttempt? _provisional;
+  void acknowledge(SessionAttempt attempt) {
+    if (_provisional == attempt) _provisional = null;
+  }
+
+  // A route can disappear between the provider prompt, the exchange and its commit.
+  void cancel(SessionAttempt attempt) {
+    if (!current(attempt.epoch)) return;
+    ++_epoch;
+    if (_provisional == attempt) {
+      _provisional = null;
+      // A failed clear stays pending and is surfaced by the next restore/retry.
+      revoke(expected: attempt.generation + 1).catchError((Object _) {});
+    }
+  }
 
   bool current(int epoch) => !_revocationPending && epoch == _epoch;
   int get epoch => _epoch;
@@ -108,20 +173,57 @@ class AccountSessions {
     });
   }
 
-  Future<SessionSnapshot> activate(SessionAttempt attempt, String email, String token) =>
-    _serialized(() async {
-      _check(attempt.epoch);
-      if (email.isEmpty || token.isEmpty) throw const FormatException('Incomplete login');
-      final reply = await _operation('activateSession',
-          {'generation': attempt.generation, 'email': email, 'token': token});
-      final durable = await _read();
-      _check(attempt.epoch);
-      if (reply != durable || durable.state != 'active' || durable.generation != attempt.generation + 1 ||
-          durable.email != email || durable.token != token) throw StateError('Unconfirmed login');
-      return durable;
+  Future<SessionSnapshot> activate(
+    SessionAttempt attempt,
+    String email,
+    String token,
+  ) => _serialized(() async {
+    _check(attempt.epoch);
+    if (email.isEmpty || token.isEmpty) {
+      throw const FormatException('Incomplete login');
+    }
+    final reply = await _operation('activateSession', {
+      'generation': attempt.generation,
+      'email': email,
+      'token': token,
     });
+    final durable = await _read();
+    if (reply != durable ||
+        durable.state != 'active' ||
+        durable.generation != attempt.generation + 1 ||
+        durable.email != email ||
+        durable.token != token) {
+      throw StateError('Unconfirmed login');
+    }
+    if (!current(attempt.epoch)) {
+      if (!_revocationPending) {
+        // No subsequent local operation can begin until this serialized action ends.
+        // The native generation check also protects a newer login from another engine.
+        try {
+          final cleared = await _operation('revokeSession', {
+            'generation': durable.generation,
+          });
+          if (cleared != await _read() ||
+              cleared.state != 'revoked' ||
+              cleared.generation != durable.generation + 1) {
+            throw StateError('Canceled login clear was not confirmed');
+          }
+        } catch (_) {
+          _revocationPending = true;
+          _expectedRevoke = durable.generation;
+          rethrow;
+        }
+      }
+      throw StateError('Session attempt superseded');
+    }
+    _provisional = attempt;
+    return durable;
+  });
 
-  Future<T?> restore<T extends Object>(Future<T?> Function(String, String) verify) async {
+  Future<T?> restore<T extends Object>(
+    Future<T?> Function(String, String) verify, {
+    void Function(SessionAttempt)? onAttempt,
+  }) async {
     if (_revocationPending) {
       await revoke();
       return null;
@@ -129,10 +231,11 @@ class AccountSessions {
     final epoch = ++_epoch;
     final before = await _serialized(_read);
     _check(epoch);
+    onAttempt?.call((epoch: epoch, generation: before.generation));
+    _check(epoch);
     if (before.state == 'revoked' || before.state == 'empty') return null;
     if (before.state == 'incomplete') {
-      await revoke(expected: before.generation);
-      return null;
+      throw StateError('Incomplete historical pair requires recovery');
     }
     final profile = await verify(before.email!, before.token!);
     _check(epoch);
@@ -141,7 +244,11 @@ class AccountSessions {
       return null;
     }
     if (before.state == 'legacy') {
-      await activate((epoch: epoch, generation: before.generation), before.email!, before.token!);
+      await activate(
+        (epoch: epoch, generation: before.generation),
+        before.email!,
+        before.token!,
+      );
     } else if (await _serialized(_read) != before) {
       throw StateError('Session changed during restore');
     }
@@ -150,17 +257,39 @@ class AccountSessions {
   }
 
   Future<void> revoke({int? expected}) {
+    final pending = _revoking;
+    if (pending != null) return pending;
+    _provisional = null;
     final epoch = ++_epoch;
+    if (!_revocationPending) _expectedRevoke = expected;
     _revocationPending = true;
-    return _serialized(() async {
-      final before = await _read();
-      if (expected != null && expected != before.generation) throw StateError('Session changed before sign-out');
-      final after = await _operation('revokeSession', {'generation': before.generation});
-      final durable = await _read();
-      if (after != durable || after.state != 'revoked' || after.generation != before.generation + 1) {
-        throw StateError('Unconfirmed sign-out');
-      }
-      if (_epoch == epoch) _revocationPending = false;
-    });
+    return _revoking =
+        _serialized(() async {
+          final before = await _read();
+          final generation = _expectedRevoke ??= before.generation;
+          if (generation != before.generation &&
+              !(before.generation == generation + 1 &&
+                  before.state == 'revoked')) {
+            // Another engine owns this generation. An old expiry or logout may never clear it.
+            _revocationPending = false;
+            _expectedRevoke = null;
+            throw StateError('Session changed before sign-out');
+          }
+          final after = before.generation == generation
+              ? await _operation('revokeSession', {'generation': generation})
+              : before;
+          final durable = await _read();
+          if (after != durable ||
+              after.state != 'revoked' ||
+              after.generation != generation + 1) {
+            throw StateError('Unconfirmed sign-out');
+          }
+          if (_epoch == epoch) {
+            _revocationPending = false;
+            _expectedRevoke = null;
+          }
+        }).whenComplete(() {
+          _revoking = null;
+        });
   }
 }

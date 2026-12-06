@@ -9,80 +9,131 @@ import 'package:sdb_trainer/src/widgets/notification_images.dart';
 
 void main() {
   const linked = 'https://images.invalid/picture';
-  final draft = NotificationDraft.fromHtml('Synthetic title',
-      '<p><img src="data:image/png;base64,AQID"><img src="$linked"><img src="data:image/gif;base64,BAUG"></p><table><tr><td>사과</td></tr></table><video controls src="https://video.invalid/7"></video>');
+  final draft = NotificationDraft.fromHtml(
+    'Synthetic title',
+    '<p><img src="data:image/png;base64,AQID"><img src="$linked"><img src="data:image/gif;base64,BAUG"></p><table><tr><td>사과</td></tr></table><video controls src="https://video.invalid/7"></video>',
+  );
 
-  test('create and retry a failed ordered multipart upload on loopback', () async {
-    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(() => server.close(force: true));
-    final paths = <String>[];
-    final uploads = <String>[];
-    final authorizations = <String?>[];
-    final types = <String?>[];
-    Map<String, dynamic>? created;
-    server.listen((request) async {
-      paths.add('${request.method} ${request.uri.path}');
-      request.response.headers.contentType = ContentType.json;
-      if (request.uri.path == '/api/notificationcreate') {
-        created = jsonDecode(await utf8.decodeStream(request)) as Map<String, dynamic>;
-        request.response.write('{"id":42}');
-      } else {
-        final body = await request.fold<List<int>>([], (bytes, chunk) => bytes..addAll(chunk));
-        uploads.add(latin1.decode(body));
-        authorizations.add(request.headers.value(HttpHeaders.authorizationHeader));
-        types.add(request.headers.value(HttpHeaders.contentTypeHeader));
-        if (uploads.length == 1) {
-          request.response.statusCode = 503;
-          request.response.write('{}');
+  test(
+    'create and retry a failed ordered multipart upload on loopback',
+    () async {
+      final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+      addTearDown(() => server.close(force: true));
+      final paths = <String>[];
+      final uploads = <String>[];
+      final authorizations = <String?>[];
+      final types = <String?>[];
+      Map<String, dynamic>? created;
+      server.listen((request) async {
+        paths.add('${request.method} ${request.uri.path}');
+        request.response.headers.contentType = ContentType.json;
+        if (request.uri.path == '/api/notificationcreate') {
+          created = jsonDecode(
+            await utf8.decodeStream(request),
+          ) as Map<String, dynamic>;
+          request.response.write('{"id":42}');
         } else {
-          request.response.write(jsonEncode({...created!, 'id': 42, 'images': ['https://uploads.invalid/0','https://uploads.invalid/1']}));
+          final body = await request.fold<List<int>>(
+            [],
+            (bytes, chunk) => bytes..addAll(chunk),
+          );
+          uploads.add(latin1.decode(body));
+          authorizations.add(
+            request.headers.value(HttpHeaders.authorizationHeader),
+          );
+          types.add(request.headers.value(HttpHeaders.contentTypeHeader));
+          if (uploads.length == 1) {
+            request.response.statusCode = 503;
+            request.response.write('{}');
+          } else {
+            request.response.write(
+              jsonEncode({
+                ...created!,
+                'id': 42,
+                'images': [
+                  'https://uploads.invalid/0',
+                  'https://uploads.invalid/1',
+                ],
+              }),
+            );
+          }
         }
+        await request.response.close();
+      });
+      final submission = NotificationdataProvider(
+        baseUrl: 'http://127.0.0.1:${server.port}',
+        readToken: () async => 'synthetic-7',
+      ).beginSubmission();
+      await expectLater(submission.submit(draft), throwsA(anything));
+      expect(submission.createdId, 42);
+      expect(submission.complete, isFalse);
+      await Future.wait([submission.submit(draft), submission.submit(draft)]);
+      expect(submission.complete, isTrue);
+      expect(paths, [
+        'POST /api/notificationcreate',
+        'POST /api/temp/notificationimages/42',
+        'POST /api/temp/notificationimages/42',
+      ]);
+      expect(created!['title'], 'Synthetic title');
+      expect(created!['ispopup'], isTrue);
+      expect(created!['images'], isEmpty);
+      final html = parse(created!['content']['html'] as String);
+      expect(html.querySelectorAll('img').map((e) => e.attributes['src']), [
+        '0',
+        linked,
+        '1',
+      ]);
+      expect(html.querySelector('td')!.text, '사과');
+      expect(
+        html.querySelector('video')!.attributes['src'],
+        'https://video.invalid/7',
+      );
+      for (final body in uploads) {
+        expect(RegExp('name="files"').allMatches(body), hasLength(2));
+        expect(
+          body.indexOf('image-0.png'),
+          lessThan(body.indexOf('image-1.gif')),
+        );
+        expect(body, contains(String.fromCharCodes([1, 2, 3])));
+        expect(body, contains(String.fromCharCodes([4, 5, 6])));
       }
-      await request.response.close();
-    });
-    final submission = NotificationdataProvider(baseUrl: 'http://127.0.0.1:${server.port}', readToken: () async => 'synthetic-7').beginSubmission();
-    await expectLater(submission.submit(draft), throwsA(anything));
-    expect(submission.createdId, 42);
-    expect(submission.complete, isFalse);
-    await Future.wait([submission.submit(draft), submission.submit(draft)]);
-    expect(submission.complete, isTrue);
-    expect(paths, ['POST /api/notificationcreate', 'POST /api/temp/notificationimages/42','POST /api/temp/notificationimages/42']);
-    expect(created!['title'], 'Synthetic title');
-    expect(created!['ispopup'], isTrue);
-    expect(created!['images'], isEmpty);
-    final html = parse(created!['content']['html'] as String);
-    expect(html.querySelectorAll('img').map((e) => e.attributes['src']), ['0', linked, '1']);
-    expect(html.querySelector('td')!.text, '사과');
-    expect(html.querySelector('video')!.attributes['src'], 'https://video.invalid/7');
-    for (final body in uploads) {
-      expect(RegExp('name="files"').allMatches(body), hasLength(2));
-      expect(body.indexOf('image-0.png'), lessThan(body.indexOf('image-1.gif')));
-      expect(body, contains(String.fromCharCodes([1,2,3])));
-      expect(body, contains(String.fromCharCodes([4,5,6])));
-    }
-    expect(authorizations, everyElement('Bearer synthetic-7'));
-    expect(types, everyElement(startsWith('multipart/form-data')));
-  });
+      expect(authorizations, everyElement('Bearer synthetic-7'));
+      expect(types, everyElement(startsWith('multipart/form-data')));
+    },
+  );
 
   test('missing or refused create never attempts an upload', () async {
-    for (final create in [() async => 0, () async => throw StateError('refused')]) {
+    for (final create in [
+      () async => 0,
+      () async => throw StateError('refused'),
+    ]) {
       var uploads = 0;
-      final session = NotificationSubmission(create: (_) => create(), upload: (_, _) async { uploads++; });
+      final session = NotificationSubmission(
+        create: (_) => create(),
+        upload: (_, _) async {
+          uploads++;
+        },
+      );
       await expectLater(session.submit(draft), throwsA(anything));
       expect(uploads, 0);
       expect(session.createdId, isNull);
     }
   });
 
-  test('editor with no chosen image creates once and performs no upload', () async {
-    var creates = 0;
-    final submission = NotificationSubmission(create: (_) async => ++creates,
-        upload: (_, _) async => fail('Unexpected upload'));
-    final empty = NotificationDraft.fromHtml('Text only', '<p>Only text</p>');
-    await submission.submit(empty);
-    await submission.submit(empty);
-    expect(creates, 1);
-  });
+  test(
+    'editor with no chosen image creates once and performs no upload',
+    () async {
+      var creates = 0;
+      final submission = NotificationSubmission(
+        create: (_) async => ++creates,
+        upload: (_, _) async => fail('Unexpected upload'),
+      );
+      final empty = NotificationDraft.fromHtml('Text only', '<p>Only text</p>');
+      await submission.submit(empty);
+      await submission.submit(empty);
+      expect(creates, 1);
+    },
+  );
 
   test('reopened details resolve indexed and linked media and tolerate missing images', () {
     expect(notificationImageUrl('0', [linked]), linked);
@@ -90,6 +141,12 @@ void main() {
     expect(notificationImageUrl('1', [linked]), isNull);
     expect(notificationImageUrl(null, []), isNull);
     expect(notificationImageUrl('javascript:invalid', null), isNull);
-    expect(() => NotificationDraft.fromHtml('Invalid', '<img src="data:text/plain;base64,QQ==">'), throwsFormatException);
+    expect(
+      () => NotificationDraft.fromHtml(
+        'Invalid',
+        '<img src="data:text/plain;base64,QQ==">',
+      ),
+      throwsFormatException,
+    );
   });
 }

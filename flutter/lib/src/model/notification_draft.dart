@@ -24,18 +24,30 @@ class NotificationDraft {
       if (!src.startsWith('data:')) continue;
       final data = UriData.parse(src);
       if (!data.isBase64 ||
-          !const {'image/jpeg', 'image/png', 'image/gif', 'image/webp'}.contains(data.mimeType)) {
+          !const {
+            'image/jpeg',
+            'image/png',
+            'image/gif',
+            'image/webp',
+          }.contains(data.mimeType)) {
         throw const FormatException('Unsupported inline image');
       }
       final number = files.length;
       final bytes = data.contentAsBytes();
       if (bytes.isEmpty) throw const FormatException('Empty inline image');
       final extension = data.mimeType.split('/').last;
-      files.add(NotificationImage('image-$number.$extension', data.mimeType, bytes));
+      files.add(
+        NotificationImage('image-$number.$extension', data.mimeType, bytes),
+      );
       image.attributes['src'] = number.toString();
     }
     return NotificationDraft._(
-      Notification(title: title, content: Content(html: document.outerHtml), images: [], ispopup: true),
+      Notification(
+        title: title,
+        content: Content(html: document.outerHtml),
+        images: [],
+        ispopup: true,
+      ),
       List.unmodifiable(files),
     );
   }
@@ -52,7 +64,9 @@ class NotificationSubmission {
 
   Future<void> submit(NotificationDraft draft) {
     if (complete) return Future.value();
-    return _operation ??= _send(_draft ?? draft).whenComplete(() { _operation = null; });
+    return _operation ??= _send(_draft ?? draft).whenComplete(() {
+      _operation = null;
+    });
   }
 
   Future<void> _send(NotificationDraft draft) async {

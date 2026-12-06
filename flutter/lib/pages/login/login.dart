@@ -41,6 +41,7 @@ class LoginPageState extends State<LoginPage> {
   var _userProvider;
   bool isLoading = false;
   bool _retryRestore = false;
+  SessionAttempt? _attempt;
   bool _isEmailLogin = false;
   bool _isiOS = false;
   TextEditingController _userEmailCtrl = TextEditingController(text: "");
@@ -250,10 +251,15 @@ class LoginPageState extends State<LoginPage> {
     setState(() => isLoading = true);
     try {
       final attempt = await AccountSessions.platform.begin();
-      if (mounted) await operation(attempt);
+      if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
+      _attempt = attempt;
+      await operation(attempt);
     } catch (_) {
       if (mounted) showToast('로그인할 수 없습니다. 다시 시도해주세요.');
     } finally {
+      final unfinished = _attempt;
+      if (unfinished != null) AccountSessions.platform.cancel(unfinished);
+      _attempt = null;
       if (mounted) setState(() => isLoading = false);
     }
   }
@@ -263,7 +269,7 @@ class LoginPageState extends State<LoginPage> {
     if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
     try {
       final result = await UserLoginKakao(userEmail: email).loginKakaoUser(attempt);
-      await _finishLogin(attempt, email, result['access_token']);
+      await _finishLogin(attempt, result);
     } on SocialAccountMissing {
       if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
       _userProvider.setUserKakaoEmail(email);
@@ -359,28 +365,32 @@ class LoginPageState extends State<LoginPage> {
   Future<void> _loginCheck(BuildContext context) => _runLogin((attempt) async {
     final email = _userEmailCtrl.text;
     final result = await UserLogin(userEmail: email, password: _userPasswordCtrl.text).loginUser(attempt);
-    await _finishLogin(attempt, email, result['access_token']);
+    await _finishLogin(attempt, result);
   });
 
-  Future<void> _finishLogin(SessionAttempt attempt, String email, String token) async {
+  Future<void> _finishLogin(SessionAttempt attempt, model.User user) async {
     if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
-    final user = await UserService.verifySession(email, token);
-    if (!mounted || !AccountSessions.platform.current(attempt.epoch)) return;
-    if (user == null) {
-      await userLogOut(context);
-      return;
-    }
-    await initializeAccountProviders(context, user, attempt.epoch);
+    await initializeAccountProviders(context, user, attempt.epoch, onAuthorized: () { AccountSessions.platform.acknowledge(attempt); _attempt = null; });
   }
 
   Future<void> _storageLoginCheck() async {
     if (isLoading) return;
     setState(() { isLoading = true; _retryRestore = false; });
     try {
-      final user = await AccountSessions.platform.restore(UserService.verifySession);
+      final user = await AccountSessions.platform.restore(UserService.verifySession, onAttempt: (attempt) {
+        if (mounted) {
+          _attempt = attempt;
+        } else {
+          AccountSessions.platform.cancel(attempt);
+        }
+      });
       if (!mounted) return;
       if (user != null) {
-        await initializeAccountProviders(context, user, AccountSessions.platform.epoch);
+        await initializeAccountProviders(context, user, AccountSessions.platform.epoch, onAuthorized: () {
+          final attempt = _attempt;
+          if (attempt != null) AccountSessions.platform.acknowledge(attempt);
+          _attempt = null;
+        });
       } else {
         _userProvider.clearAccount();
         _loginState.change(false);
@@ -399,6 +409,8 @@ class LoginPageState extends State<LoginPage> {
 
   @override
   void dispose() {
+    final attempt = _attempt;
+    if (attempt != null) AccountSessions.platform.cancel(attempt);
     _userEmailCtrl.dispose();
     _userPasswordCtrl.dispose();
     super.dispose();
@@ -411,7 +423,7 @@ class LoginPageState extends State<LoginPage> {
   }
 }
 
-Future<void> initializeAccountProviders(BuildContext context, model.User user, int epoch) async {
+Future<void> initializeAccountProviders(BuildContext context, model.User user, int epoch, {VoidCallback? onAuthorized}) async {
   final exercises = context.read<ExercisesdataProvider>();
   final raw = await appStorage.read(key: 'sdb_HomeExList');
   final home = raw == null || raw.isEmpty ? ['바벨 스쿼트', '바벨 데드리프트', '바벨 벤치 프레스']
@@ -443,6 +455,7 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   preferences.getSystemNotification();
   timer.routineInitialCheck();
   timer.getrest();
+  onAuthorized?.call();
   body.change(1);
   login.changeSignup(false);
   login.change(true);

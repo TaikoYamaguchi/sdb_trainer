@@ -1,7 +1,5 @@
 import 'package:sdb_trainer/src/widgets/notification_images.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:html/parser.dart';
 import 'package:sdb_trainer/pages/profile/htmlEditor_Notification.dart';
 import 'package:sdb_trainer/providers/notification.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
@@ -11,7 +9,6 @@ import 'package:sdb_trainer/src/model/notification.dart' as mnoti;
 import 'dart:async';
 
 import 'package:transition/transition.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class AppNotification extends StatefulWidget {
   AppNotification({Key? key}) : super(key: key);
@@ -277,10 +274,6 @@ class _AppNotificationState extends State<AppNotification> {
       shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (BuildContext context) {
-        int length;
-        var afterparse = parse(notificationdata.content.html);
-        var body = afterparse.getElementsByTagName("body")[0];
-        length = body.getElementsByTagName("p").length;
         return GestureDetector(onTap: () {
           FocusScope.of(context).unfocus();
         }, child: StatefulBuilder(builder: (BuildContext context,
@@ -361,77 +354,7 @@ class _AppNotificationState extends State<AppNotification> {
                             width: MediaQuery.of(context).size.width,
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
-                              child: ListView.builder(
-                                  physics: const ScrollPhysics(),
-                                  itemBuilder:
-                                      (BuildContext _context, int index) {
-                                    return body
-                                                .getElementsByTagName(
-                                                    "p")[index]
-                                                .getElementsByTagName("img")
-                                                .length !=
-                                            0
-                                        ? NotificationImages(body.getElementsByTagName('p')[index], notificationdata.images)
-                                        : body
-                                                    .getElementsByTagName(
-                                                        "p")[index]
-                                                    .getElementsByTagName("a")
-                                                    .length !=
-                                                0
-                                            ? RichText(
-                                                text: TextSpan(children: [
-                                                TextSpan(
-                                                    style: TextStyle(
-                                                        color:
-                                                            Colors.blueAccent),
-                                                    text: body
-                                                        .getElementsByTagName(
-                                                            "p")[index]
-                                                        .text,
-                                                    recognizer:
-                                                        TapGestureRecognizer()
-                                                          ..onTap = () async {
-                                                            var url = body
-                                                                .getElementsByTagName(
-                                                                    "p")[index]
-                                                                .getElementsByTagName(
-                                                                    "a")[0]
-                                                                .attributes["href"]!;
-                                                            if (await canLaunchUrlString(
-                                                                url)) {
-                                                              await launchUrlString(
-                                                                  url);
-                                                            } else {
-                                                              throw 'Could not launch $url';
-                                                            }
-                                                          }),
-                                                /*
-                                                              TextSpan(
-                                                                  style: linkText,
-                                                                  text: "Click here",
-
-                                                              ),
-
-                                                               */
-                                              ]))
-                                            : Column(
-                                                children: [
-                                                  Text(
-                                                      body
-                                                          .getElementsByTagName(
-                                                              "p")[index]
-                                                          .text,
-                                                      textScaleFactor: 1.5,
-                                                      style: TextStyle(
-                                                          color: Theme.of(
-                                                                  context)
-                                                              .primaryColorLight)),
-                                                  SizedBox(height: 5)
-                                                ],
-                                              );
-                                  },
-                                  shrinkWrap: true,
-                                  itemCount: length),
+                              child: NotificationContent(notificationdata.content.html, notificationdata.images),
                             )),
 
                         const SizedBox(height: 4.0),

@@ -1,9 +1,10 @@
+import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:sdb_trainer/repository/history_repository.dart';
 import 'package:sdb_trainer/repository/comment_repository.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
-class HistorydataProvider extends ChangeNotifier {
+class HistorydataProvider extends AccountDataNotifier {
   var _historydata;
   var _historydataAll;
   var _historydataAllforChange;
@@ -26,7 +27,9 @@ class HistorydataProvider extends ChangeNotifier {
   }
 
   getdata() async {
+    final epoch = sessionEpoch;
     await ExerciseService.loadSDBdata().then((value) {
+      if (!accepts(epoch)) return;
       _historydata = value;
 
       notifyListeners();
@@ -35,10 +38,13 @@ class HistorydataProvider extends ChangeNotifier {
   }
 
   getHistorydataAll() {
+    final epoch = sessionEpoch;
     final binding = WidgetsFlutterBinding.ensureInitialized();
     HistorydataAll.loadSDBdataAll().then((value) {
+      if (!accepts(epoch)) return;
       _historydataAll = value;
       binding.addPostFrameCallback((_) async {
+        if (!isAttached) return;
         BuildContext context = binding.rootElement!;
         for (var history in value.sdbdatas) {
           if (history.image!.isEmpty != true) {
@@ -53,7 +59,9 @@ class HistorydataProvider extends ChangeNotifier {
   }
 
   getHistorydataAllforChange() async {
+    final epoch = sessionEpoch;
     await HistorydataAllGetforChange.loadSDBdataAllchange().then((value) {
+      if (!accepts(epoch)) return;
       _historydataAllforChange = value;
 
       notifyListeners();
@@ -67,7 +75,9 @@ class HistorydataProvider extends ChangeNotifier {
   }
 
   getCommentAll() {
+    final epoch = sessionEpoch;
     CommentsAll.getCommentsAll().then((value) {
+      if (!accepts(epoch)) return;
       _commentAll = value;
       notifyListeners();
     });
@@ -90,17 +100,21 @@ class HistorydataProvider extends ChangeNotifier {
   }
 
   getFriendsHistorydata() {
+    final epoch = sessionEpoch;
     HistorydataFriends().loadSDBdataFriends().then((value) {
+      if (!accepts(epoch)) return;
       _historydataFriends = value;
       notifyListeners();
     });
   }
 
   getUserEmailHistorydata(user_email) {
+    final epoch = sessionEpoch;
     _historydataUserEmail = [];
     HistorydataUserEmail(user_email: user_email)
         .loadSDBdataUserEmail()
         .then((value) {
+      if (!accepts(epoch)) return;
       _historydataUserEmail = value;
       notifyListeners();
     });
