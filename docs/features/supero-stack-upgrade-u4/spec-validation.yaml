@@ -1,0 +1,62 @@
+version: 1
+taskId: supero-stack-upgrade-u4
+phaseId: tech_spec_validate
+summary: |
+  Findings, low severity only.
+  L1. Spec lines 28,38–39 define the sole useful remote action as refreshing the current account's generic Feed. An untagged remote message sent during B's registration interval can have been addressed using an older server association for A. The shipped sender includes no account identity. The spec already makes the outcome determinate: apply the receipt/clock checks and perform at most the generic action with B's session. Qualifying evidence should identify the zero-action A case as a stale tagged generation or a pre-interval timestamp. For an indistinguishable post-interval message, record only B's generic refresh, with zero A-specific reads. This wording would prevent overstating recipient assurance. The source requirement is tap-to-screen refresh and does not require a recipient-specific deep link or a changed server trust contract.
+  L2. Line 5 refers to the two issue hashes beside the merged base revision. Those hashes match the source documents at ee6e6869d031b11dfc5d9ef20dfc5cbb108e1020. The amended files in the starting tree have different hashes. Add the issue source revision to that sentence. Both original and amended texts assign the same U4 responsibilities.
+  Evidence. At target 4815fa88f2d24b9d60cffb8b218e0f62ebf2d926 the raw spec SHA-256 is 30d1d787fb599d9c0eb148aa71e0d9a0a973485e4c266717437e3b0689a51273. Independent reviewer session /root/u4_spec_validation. Compared the issue-bound source, amended total specification and phase plan, U1/U2/U3 results and relevant app/server contracts. The shipped history/comment messages carry display text and installation destination. Feed is the third IndexedStack child. The proposed receipt, snapshot and local payload checks are client-side changes with fail-closed rules for missing metadata and duplicate callbacks.
+  The active-session verifier is reachable from resume, the JWT expiry timer and a refused authenticated request, with exact profile/invalid/transient responses and guarded UI/storage clear. Unacknowledged notification creates have a suspended draft and no automatic resend. The confirmed ID confines image retries, and inconclusive attachment state holds a retry. Disposed and cold SDK returns now have signed-out, app-scoped state observations and an explicit fresh user gesture. The known application paths and existing fixture coverage are sufficient starting points for the implementation plan.
+  Verification limits. This review verified specification readiness from tracked source and evidence. No U4 app or backend execution, provider call, account access, signed build, installed update, or G2/G3/G4 qualification was performed. Provider SDK cleanup, delivery metadata on iOS, actual notification suppression, native UI and signed updates require candidate-specific observations. Credential and provider prerequisites can block the implementation qualification. The social backend decision stays open and unchanged. Production rollout and server trust redesign are outside the task.
+dimensions:
+  - name: correctness
+    earned: 29
+    max: 30
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:19–30,38–42"
+      - "flutter/lib/pages/app.dart:735–750; flutter/lib/main.dart:196–235; backend/app/db/crud_comment.py:66–73,90–97; backend/app/db/crud_history.py:19–29"
+      - "flutter/lib/pages/login/login.dart:376–407,437–478; flutter/lib/repository/user_repository.dart:17–54"
+    deductions: "1 point for the stale-A shorthand that can overstate the reach of timestamp-based screening (L1). Login ordering, verified-account navigation, active expiry and the generic Feed destination match source contracts."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:11,19–23,38–42,57"
+      - "flutter/lib/src/utils/account_session.dart:165–177,239–273,276–309; flutter/lib/providers/loginState.dart:3–11"
+      - "flutter/lib/src/utils/firebase_fcm.dart:63–77,123–133,144–174; flutter/lib/src/model/notification_draft.dart:56–80"
+    deductions: "Full credit. Persistent snapshot/receipt ownership, registration intervals, eligibility, account-scope revocation, unknown create outcome and owner-bound upload retries have explicit contracts. The projected changes preserve the current social backend."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:23,27–30,39–42"
+      - "flutter/lib/pages/profile/htmlEditor_Notification.dart:25–44; backend/app/db/crud_notification.py:13–26; backend/app/api/api_v1/routers/images.py:159–185"
+      - "flutter/lib/repository/comment_repository.dart:75–94; flutter/lib/pages/login/login.dart:283–336; docs/features/supero-stack-upgrade-u3/result.md:22,63–67"
+    deductions: "Full credit. The revised spec differentiates invalid from transient, current from stale callbacks, pre-dispatch rejection from an unknown commit, and known-ID from ambiguous upload retries. Native cleanup and a fresh attempt are observable."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:38–55; docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md:128–130"
+      - "flutter/test/notification_routes_test.dart:59–73; flutter/test/notification_submission_test.dart:28–48,65–76; flutter/test/messaging_opt_out_test.dart:109–132"
+      - "docs/features/supero-stack-upgrade-u2/result.md:25–28; docs/features/supero-stack-upgrade-u3/result.md:63–67"
+    deductions: "1 point for source-revision ambiguity in the issue hash reference (L2). Product-entry fixture tests, scope observations and write counts, both platform device matrices, same-signer update and independent review have concrete acceptance criteria."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - ".playspec/tasks/active/supero-stack-upgrade-u4/sources/source_problem.md:12–20,28–32"
+      - "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md:73–81; docs/features/supero-stack-upgrade-u4/spec.md:5,15,21,46–57"
+      - "docs/features/supero-stack-upgrade-u1/result.md:47,57; docs/features/supero-stack-upgrade-u0/editor-handoff.md:18–27"
+    deductions: "Full credit. Mobile behavior, G2 compatibility, Flutter diagnostics and signed-device evidence retain their assigned owners. Live rows require authorized environments and do not inherit a pass from fixtures or native compilation."
+score: 98
+result: approved
+blockers: []
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u4/spec.md
+    sha256: 30d1d787fb599d9c0eb148aa71e0d9a0a973485e4c266717437e3b0689a51273
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "Two low-severity wording issues affect the precision of evidence claims. The required implementation decisions and verification paths are specified. The readiness score is 29 + 25 + 20 + 14 + 10 = 98/100, with zero unresolved specification blockers."
+evolutionTargetPhaseId: tech_spec_draft

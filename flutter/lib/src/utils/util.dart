@@ -1,3 +1,5 @@
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -46,24 +48,85 @@ Future<void> _getUserImage(ImageSource source, BuildContext context) async {
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
   final user = context.read<UserdataProvider>();
+  final route = ModalRoute.of(context);
   try {
     final account = await sessions.active();
-    if (!context.mounted || !sessions.current(epoch)) return;
+    if (!context.mounted || route?.isCurrent != true || !sessions.current(epoch)) return;
     final file = await ImagePicker().pickImage(source: source, imageQuality: 30);
-    if (file == null || !context.mounted || !sessions.current(epoch)) return;
-    final result = await UserImageEdit(file: file.path, token: account.token!, epoch: epoch).patchUserImage();
-    if (context.mounted && sessions.current(epoch) && result?.email == account.email) {
-      user.setUserdata(result);
+    if (file == null || !context.mounted || route?.isCurrent != true || !sessions.current(epoch)) return;
+    final result = await showDialog<User>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _ProfileUpload(file: file.path, owner: account, epoch: epoch),
+    );
+    if (result != null && context.mounted && sessions.current(epoch) && await sessions.stillActive(account)) {
+      if (context.mounted && route?.isCurrent == true && sessions.current(epoch)) user.setUserdata(result);
     }
   } catch (_) {
-    if (context.mounted && sessions.current(epoch)) {
+    if (context.mounted && route?.isCurrent == true && sessions.current(epoch)) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
     }
   }
 }
 
-void displayPhotoDialog(BuildContext owner) {
-  showDialog(
+class _ProfileUpload extends StatefulWidget {
+  const _ProfileUpload({required this.file, required this.owner, required this.epoch});
+  final String file;
+  final SessionSnapshot owner;
+  final int epoch;
+
+  @override
+  State<_ProfileUpload> createState() => _ProfileUploadState();
+}
+
+class _ProfileUploadState extends State<_ProfileUpload> {
+  final _cancellation = CancelToken();
+  double? _progress;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _send();
+  }
+
+  Future<void> _send() async {
+    bool current() => mounted && !_cancellation.isCancelled && AccountSessions.platform.current(widget.epoch);
+    try {
+      final user = await UserImageEdit(file: widget.file, owner: widget.owner, cancellation: _cancellation,
+        onProgress: (sent, total) {
+          if (current() && total > 0) setState(() => _progress = sent / total);
+        }).patchUserImage();
+      if (mounted && current() && ModalRoute.of(context)?.isCurrent == true) Navigator.pop(context, user);
+    } catch (_) {
+      if (current()) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => PopScope(
+    onPopInvokedWithResult: (didPop, _) { if (didPop) _cancellation.cancel(); },
+    child: AlertDialog(
+      content: _failed ? const Text('사진 저장 결과를 확인할 수 없습니다. 프로필을 확인해주세요.') :
+          LinearProgressIndicator(value: _progress),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(_failed ? '닫기' : '취소'))],
+    ),
+  );
+
+  @override
+  void dispose() {
+    _cancellation.cancel();
+    super.dispose();
+  }
+}
+
+final _photoGestures = Expando<bool>();
+
+Future<void> displayPhotoDialog(BuildContext owner) async {
+  if (_photoGestures[owner] == true) return;
+  _photoGestures[owner] = true;
+  try {
+    final source = await showDialog<ImageSource>(
       context: owner,
       builder: (context) {
         return AlertDialog(
@@ -106,8 +169,7 @@ void displayPhotoDialog(BuildContext owner) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.camera, owner);
-                                Navigator.pop(context);
+                                Navigator.pop(context, ImageSource.camera);
                               },
                               child: Column(
                                 children: [
@@ -139,8 +201,7 @@ void displayPhotoDialog(BuildContext owner) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.gallery, owner);
-                                Navigator.pop(context);
+                                Navigator.pop(context, ImageSource.gallery);
                               },
                               child: Column(
                                 children: [
@@ -164,6 +225,10 @@ void displayPhotoDialog(BuildContext owner) {
           ],
         );
       });
+    if (source != null && owner.mounted) await _getUserImage(source, owner);
+  } finally {
+    _photoGestures[owner] = false;
+  }
 }
 
 void displayErrorAlert(context, title, message) {
@@ -244,15 +309,22 @@ void displayShareAlert(context, title, message) {
             ],
           ),
           actions: <Widget>[
-            Builder(builder: (BuildContext context) {
-              return _shareConfirmButton(context);
-            })
+            const _ShareConfirmButton()
           ],
         );
       });
 }
 
-Widget _shareConfirmButton(context) {
+class _ShareConfirmButton extends StatefulWidget {
+  const _ShareConfirmButton();
+  @override
+  State<_ShareConfirmButton> createState() => _ShareConfirmButtonState();
+}
+
+class _ShareConfirmButtonState extends State<_ShareConfirmButton> {
+  bool sharing = false;
+  @override
+  Widget build(BuildContext context) {
   return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: TextButton(
@@ -269,7 +341,10 @@ Widget _shareConfirmButton(context) {
             padding: const EdgeInsets.all(12.0),
           ),
           onPressed: () async {
-// _onShare method:
+            if (sharing) return;
+            final route = ModalRoute.of(context);
+            sharing = true;
+            try {
             final box = context.findRenderObject() as RenderBox?;
 
             const appStoreURL =
@@ -280,11 +355,19 @@ Widget _shareConfirmButton(context) {
                 "Supero에서 같이 운동해요💪\n\n운동과 기록도 하고 무게도 올리고 공유 할 수 있어요😁\n\n아래 눌러서 설치해요\n\n- PlayStore : $playStoreURL\n\n- AppStore : $appStoreURL",
                 sharePositionOrigin:
                     box!.localToGlobal(Offset.zero) & box.size);
-            Navigator.of(context, rootNavigator: true).pop();
+            if (context.mounted && route?.isCurrent == true) Navigator.of(context, rootNavigator: true).pop();
+            } catch (_) {
+              if (context.mounted && route?.isCurrent == true) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공유할 수 없습니다.')));
+              }
+            } finally {
+              sharing = false;
+            }
           },
           child: Text("공유하기",
               style: TextStyle(
                   fontSize: 20.0, color: Theme.of(context).highlightColor))));
+}
 }
 
 Future<Map<String, dynamic>> getDeviceInfo() async {

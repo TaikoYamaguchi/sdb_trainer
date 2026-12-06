@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -127,6 +128,22 @@ class AccountSessions {
   AccountSessions(this._operation);
   static final platform = AccountSessions(_platform);
   final AccountOperation _operation;
+  Future<void> Function(SessionSnapshot, bool deleted)? beforeRevoke;
+
+  Future<bool> get isNewInstallation => _serialized(() async {
+    final snapshot = await _read();
+    return snapshot.state == 'empty' && snapshot.generation == 0;
+  });
+
+  final _refusals = StreamController<String>.broadcast();
+  Stream<String> get refusedBearers => _refusals.stream;
+
+  void observeResponse(int? status, String? bearer) {
+    if (status == 401 && bearer != null && bearer.isNotEmpty) {
+      _refusals.add(bearer);
+    }
+  }
+
   Future<void> _tail = Future.value();
   int _epoch = 0;
   bool _revocationPending = false;
@@ -273,7 +290,7 @@ class AccountSessions {
     return profile;
   }
 
-  Future<void> revoke({int? expected}) {
+  Future<void> revoke({int? expected, bool deleted = false}) {
     final pending = _revoking;
     if (pending != null) return pending;
     _provisional = null;
@@ -291,6 +308,13 @@ class AccountSessions {
             _revocationPending = false;
             _expectedRevoke = null;
             throw StateError('Session changed before sign-out');
+          }
+          if (before.generation == generation && before.state == 'active') {
+            // A durable registration already identifies its owner. Its cleanup
+            // can continue after logout; a plugin or network failure must never
+            // keep the account bearer alive on a subsequent cold start.
+            final cleaning = beforeRevoke?.call(before, deleted);
+            if (cleaning != null) unawaited(cleaning.catchError((Object _) {}));
           }
           final after = before.generation == generation
               ? await _operation('revokeSession', {'generation': generation})

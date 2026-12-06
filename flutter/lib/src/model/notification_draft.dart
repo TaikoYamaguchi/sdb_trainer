@@ -53,18 +53,45 @@ class NotificationDraft {
   }
 }
 
+/// The server may have committed a dispatched write without returning a usable result.
+class UnconfirmedNoticeWrite implements Exception {
+  const UnconfirmedNoticeWrite();
+}
+
 class NotificationSubmission {
-  NotificationSubmission({required this.create, required this.upload});
+  NotificationSubmission({required this.create, required this.upload, this.cancelUpload});
   final Future<int> Function(Notification) create;
   final Future<void> Function(int, List<NotificationImage>) upload;
+  final void Function()? cancelUpload;
+  bool needsInspection = false;
+  bool _canceled = false;
   int? createdId;
+
+  void cancel() {
+    _canceled = true;
+    cancelUpload?.call();
+  }
+
   NotificationDraft? _draft;
   Future<void>? _operation;
   bool complete = false;
 
+  Notification? inspect(NotificationList records) {
+    final id = createdId;
+    if (!needsInspection || id == null || _canceled) return null;
+    for (final notice in records.notifications) {
+      if (notice.id == id) return notice;
+    }
+    return null;
+  }
+
   Future<void> submit(NotificationDraft draft) {
+    if (_canceled || needsInspection) return Future.error(const UnconfirmedNoticeWrite());
     if (complete) return Future.value();
-    return _operation ??= _send(_draft ?? draft).whenComplete(() {
+    return _operation ??= _send(_draft ?? draft).onError<UnconfirmedNoticeWrite>((error, stack) {
+      needsInspection = true;
+      Error.throwWithStackTrace(error, stack);
+    }).whenComplete(() {
       _operation = null;
     });
   }
@@ -72,11 +99,13 @@ class NotificationSubmission {
   Future<void> _send(NotificationDraft draft) async {
     if (createdId == null) {
       final id = await create(draft.notification);
-      if (id <= 0) throw const FormatException('Notification ID is missing');
+      if (id <= 0) throw const UnconfirmedNoticeWrite();
       createdId = id;
       _draft = draft;
     }
+    if (_canceled) throw const UnconfirmedNoticeWrite();
     if (draft.files.isNotEmpty) await upload(createdId!, draft.files);
+    if (_canceled) throw const UnconfirmedNoticeWrite();
     complete = true;
   }
 }

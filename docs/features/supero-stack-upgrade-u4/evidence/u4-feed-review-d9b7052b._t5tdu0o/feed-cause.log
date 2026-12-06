@@ -1,0 +1,12 @@
+00:00 +0: loading /Users/chanwook.lee/PJ/scratch/u4-feed-review-d9b7052b._t5tdu0o/work/flutter/test/independent_feed_success_test.dart
+00:00 +0: /Users/chanwook.lee/PJ/scratch/u4-feed-review-d9b7052b._t5tdu0o/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads still enters the ambiguous-write state
+00:00 +0: /Users/chanwook.lee/PJ/scratch/u4-feed-review-d9b7052b._t5tdu0o/work/flutter/test/independent_feed_future_type_test.dart: runtime result supplied by getdata to the production typed Future.value wrapper
+getdata runtime Future<dynamic>, getHistorydataAll runtime Future<bool>
+getdata Future<bool?>.value cause: type 'Future<dynamic>' is not a subtype of type 'FutureOr<bool?>'
+00:00 +1: /Users/chanwook.lee/PJ/scratch/u4-feed-review-d9b7052b._t5tdu0o/work/flutter/test/independent_feed_success_test.dart: acknowledged text edit with successful reads still enters the ambiguous-write state
+FEED CALLS [PATCH /api/history/comment/edit, GET /api/history/prior@example.invalid, GET /api/history]
+FEED TEXT [prior, 6시간 전, 운동 제출, 운동에 관해 기록해보세요, 운동, 세트, 1rm, 0, 0, 0, 피드 수정, 저장 결과를 확인할 수 없습니다. 피드를 확인해주세요., 운동 제출 하기]
+deactivate
+deactivate
+dispose
+00:00 +2: All tests passed!

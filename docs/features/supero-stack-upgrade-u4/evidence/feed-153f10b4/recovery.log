@@ -1,0 +1,25 @@
+00:00 +0: loading work/flutter/test/independent_deadline_test.dart
+00:00 +0: work/flutter/test/independent_history_mutation_test.dart: a lost response for a paginated history recovers via the author history
+00:00 +1: work/flutter/test/independent_deadline_test.dart: 20 second query/write deadlines settle across user journeys without repeat mutations
+00:00 +2: work/flutter/test/independent_deadline_test.dart: 20 second query/write deadlines settle across user journeys without repeat mutations
+00:04 +3: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+00:04 +4: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+00:04 +5: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+00:05 +5: work/flutter/test/independent_picker_return_test.dart: late camera cancellation while photo editor closes preserves its parent route
+deactivate
+00:05 +6: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+00:05 +6: work/flutter/test/independent_feed_edit_test.dart: a text-only submit preserves existing images when the personal history cache is absent
+deactivate
+deactivate
+dispose
+00:05 +6: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+inserted 0
+00:05 +7: work/flutter/test/independent_feed_abandon_test.dart: a feed editor that was popped prevents its next write during reverse transition
+deactivate
+deactivate
+dispose
+00:05 +8: work/flutter/test/independent_rejected_edit_test.dart: a definitive rejection permits editing but retry sends the corrected draft
+deactivate
+deactivate
+dispose
+00:05 +9: All tests passed!

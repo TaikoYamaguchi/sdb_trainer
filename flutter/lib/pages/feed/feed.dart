@@ -1,8 +1,5 @@
-import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend_edit.dart';
 import 'package:sdb_trainer/providers/bodystate.dart';
@@ -33,17 +30,6 @@ class _FeedState extends State<Feed> {
   final _isPageController = PageController(initialPage: 4242, keepPage: true);
 
   final binding = WidgetsFlutterBinding.ensureInitialized();
-  Map<String, String> UNIT_ID = kReleaseMode
-      ? {
-          'ios': 'ca-app-pub-1921739371491657/3676809918',
-          'android': 'ca-app-pub-1921739371491657/2555299930',
-        }
-      : {
-          'ios': 'ca-app-pub-3940256099942544/2934735716',
-          'android': 'ca-app-pub-3940256099942544/6300978111',
-        };
-  BannerAd? banner;
-
   @override
   void initState() {
     super.initState();
@@ -56,15 +42,6 @@ class _FeedState extends State<Feed> {
         }
       });
     });
-    banner = BannerAd(
-      size: AdSize.banner,
-      adUnitId: UNIT_ID[Platform.isIOS ? 'ios' : 'android']!,
-      listener: BannerAdListener(
-        onAdFailedToLoad: (Ad ad, LoadAdError error) {},
-        onAdLoaded: (_) {},
-      ),
-      request: const AdRequest(),
-    )..load();
   }
 
   Future _fetchHistoryPage(context) async {

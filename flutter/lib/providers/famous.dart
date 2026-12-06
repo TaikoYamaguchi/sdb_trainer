@@ -50,11 +50,12 @@ class FamousdataProvider extends AccountDataNotifier {
 
   getdata() {
     final epoch = sessionEpoch;
-    FamousRepository.loadFamousdata().then((value) {
-      if (!accepts(epoch)) return;
+    return FamousRepository.loadFamousdata().then((value) {
+      if (!accepts(epoch)) return false;
       _famousdata = value;
       notifyListeners();
-    });
+      return true;
+    }, onError: (Object _) => false);
   }
 
   patchFamousLikedata(Fdata, email, status) {

@@ -1,0 +1,25 @@
+{
+  "fixture_sha256": {
+    "flutter/ios/GoogleService-Info.plist": "cf68e58db5023b7733521772ae9fd275b8fb1ae14563a700db15e5b5e53a4d67",
+    "flutter/ios/Runner/Info.plist": "5eccb50b0ace14a387a8521ac760271d4c2552a864716591479aeafddfc0f842",
+    "flutter/lib/firebase_options.dart": "d81e8d56a8666952bfb059c8fb6ead34f5dd697e323ac79d45cf4d05e4221bc9",
+    "flutter/lib/localhost.dart": "db64d12f159eff002eb6ce56677fbbe040e7ead4f398feee4e2a4d1021e6a889",
+    "flutter/lib/main.dart": "7f514fb3ee8bccab3f305dfddaaf9f1c8a94d528e1768c4c85790f4676f599d2",
+    "flutter/lib/pages/app.dart": "7b8b9c72061cae1799147dea62c226163da78577a8d8685dc25bff77a5aedfe8",
+    "flutter/lib/pages/exercise/exercise.dart": "d68288090740deede35327f0c5efc81d5ed6b73fee885a5d4512631dd8103218",
+    "flutter/lib/src/utils/feedCard.dart": "e6f7b915c29ab74f9e1441c4ea0651210f50795d2398961b9e124034bbd96bae"
+  },
+  "generated": [
+    "flutter/ios/GoogleService-Info.plist",
+    "flutter/lib/localhost.dart",
+    "flutter/lib/firebase_options.dart"
+  ],
+  "revision": "52656cef94607db3ada629ba80b375451135558d",
+  "substitution_counts": {
+    "flutter/ios/Runner/Info.plist": 4,
+    "flutter/lib/main.dart": 1,
+    "flutter/lib/pages/app.dart": 2,
+    "flutter/lib/pages/exercise/exercise.dart": 4,
+    "flutter/lib/src/utils/feedCard.dart": 4
+  }
+}

@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
+import 'package:sdb_trainer/src/utils/push_registration.dart';
 
 import 'fixtures/synthetic_profile.dart';
 
@@ -27,11 +28,16 @@ void main() {
       FirebaseMessagingPlatform.instance = messaging;
       SharedPreferences.setMockInitialValues({'commentNotification': true});
       var generation = 3;
+      final store = <String, String>{PushRegistration.key: '{"state":"released"}'};
       final notices = <String>[];
       binding.defaultBinaryMessenger.setMockMethodCallHandler(
         const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
         (m) async {
-          if (m.method == 'write') return null;
+          if (m.method == 'read') return store[m.arguments['key']];
+          if (m.method == 'write') {
+            store[m.arguments['key']] = m.arguments['value'];
+            return null;
+          }
           expect(m.method, 'sessionSnapshot');
           return {
             'generation': generation,
@@ -55,8 +61,8 @@ void main() {
           await messaging.started.future.timeout(const Duration(seconds: 3));
           messaging.ids.add('lab-installation');
           await setup;
-          const message = RemoteMessage(
-            notification: RemoteNotification(
+          final message = RemoteMessage(messageId: 'fixture', sentTime: DateTime.now(),
+            notification: const RemoteNotification(
               title: 'synthetic',
               android: AndroidNotification(),
             ),

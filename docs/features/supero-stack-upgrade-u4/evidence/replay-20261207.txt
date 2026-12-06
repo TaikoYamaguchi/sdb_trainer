@@ -1,0 +1,80 @@
+Frozen product: 52656cef94607db3ada629ba80b375451135558d
+Queue job: job_20261206T223911Z_2fe4813c433d
+Expanded reporter progress records only. The synthetic checkout prefix is rendered as flutter/.
+The SHA-256 values refer to the complete original command output before filtering or path substitution.
+
+flutter test --no-pub --reporter expanded
+Exit: 0
+Raw SHA-256: a03836553620881470ca1d70ac14dbeddb2d133122acc1d40bea539486ebb209
+00:00 +0: loading flutter/test/saved_history_test.dart
+00:00 +0: flutter/test/saved_history_test.dart: completed workout is recovered by a fresh account history provider
+00:00 +1: flutter/test/notification_detail_test.dart: reopening mixed content preserves text around media, table cells and explicit link actions
+00:03 +2: flutter/test/login_success_test.dart: real email button publishes the verified account before FCM
+00:04 +3: flutter/test/login_success_test.dart: real email button publishes the verified account before FCM
+00:04 +4: flutter/test/login_success_test.dart: real email button publishes the verified account before FCM
+00:04 +5: flutter/test/editor_route_test.dart: dropped create response permits list inspection without losing or reposting the editor draft
+00:04 +6: flutter/test/editor_route_test.dart: dropped create response permits list inspection without losing or reposting the editor draft
+00:04 +7: flutter/test/editor_route_test.dart: dropped create response permits list inspection without losing or reposting the editor draft
+00:05 +8: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +9: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +10: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +11: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +12: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +13: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +14: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +15: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +16: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +17: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +18: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +19: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=false
+00:05 +20: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=true, dark=false
+00:06 +21: flutter/test/program_controls_test.dart: program header ink, arrow and nested exercise action in dark=false
+00:06 +22: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=false, dark=true
+00:06 +23: flutter/test/program_controls_test.dart: calendar month and buttons in statistics=true, dark=true
+00:06 +24: flutter/test/program_controls_test.dart: program header ink, arrow and nested exercise action in dark=true
+00:07 +25: flutter/test/messaging_registration_test.dart: waits for registration and its installation ID, including a synchronous callback
+00:07 +26: flutter/test/messaging_registration_test.dart: registration failure propagates and releases the listener
+00:07 +27: flutter/test/messaging_registration_test.dart: registration timeout covers the platform acknowledgement after an ID
+00:07 +28: flutter/test/messaging_registration_test.dart: registration timeout covers the platform acknowledgement after an ID
+00:07 +29: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +30: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +31: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +32: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +33: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +34: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +35: flutter/test/notification_routes_test.dart: initial and opened copies route once, foreground refreshes, disposal cancels listeners
+00:07 +36: flutter/test/weight_card_test.dart: weight card keeps actual data with a missing goal and releases its keyboard listener
+00:08 +37: flutter/test/active_session_guard_test.dart: a refused action rechecks its bearer before closing the active account
+00:08 +38: flutter/test/active_session_guard_test.dart: a refused action rechecks its bearer before closing the active account
+00:08 +39: flutter/test/google_login_handoff_test.dart: real Google button coalesces gestures and publishes the verified account before FCM
+00:09 +40: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +41: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +42: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +43: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +44: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +45: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +46: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +47: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +48: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +49: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +50: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +51: flutter/test/profile_image_lifetime_test.dart: a selection from a signed-out account cannot read another account or upload
+00:09 +52: flutter/test/timer_handoff_test.dart: two pending starts share one ticker and a refused cancellation is recovered at restart
+00:09 +53: flutter/test/login_disposal_test.dart: an accepted exchange after LoginPage disposal cannot activate the account
+00:09 +54: flutter/test/login_disposal_test.dart: an accepted exchange after LoginPage disposal cannot activate the account
+00:10 +55: flutter/test/logout_workout_test.dart: shared logout discards a late workout response and closes login
+00:10 +56: flutter/test/feed_text_edit_test.dart: retry after a rejected feed edit sends the corrected draft and preserves attachments
+00:11 +57: All tests passed!
+
+flutter test --no-pub --concurrency=1 --reporter expanded test/apple_handoff_test.dart test/kakao_handoff_test.dart test/denied_permission_test.dart test/permission_transition_test.dart
+Exit: 0
+Raw SHA-256: ad3d05401c05f4b9d2b097a634f267a888bb18e39492d424ff8588b32287e3bb
+00:00 +0: loading flutter/test/apple_handoff_test.dart
+00:00 +0: flutter/test/apple_handoff_test.dart: Apple button receives a completed fixture credential from the provider before Firebase and local account handoff
+00:00 +1: loading flutter/test/kakao_handoff_test.dart
+00:01 +1: flutter/test/kakao_handoff_test.dart: Kakao button waits for the SDK to confirm a returning fixture account before publishing the verified profile
+00:01 +2: loading flutter/test/denied_permission_test.dart
+00:02 +2: flutter/test/denied_permission_test.dart: duplicate setting checks with denied permission release one existing association and suppress foreground notification
+00:02 +3: loading flutter/test/permission_transition_test.dart
+00:02 +3: flutter/test/permission_transition_test.dart: duplicate setting checks with denied permission release one existing association and suppress foreground notification
+00:03 +4: All tests passed!

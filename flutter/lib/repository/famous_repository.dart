@@ -1,16 +1,17 @@
+import 'package:sdb_trainer/src/utils/account_upload.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 // ignore_for_file: unnecessary_null_comparison
 
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:sdb_trainer/localhost.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
-import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:dio/dio.dart';
 
 class FamousRepository {
   static Future<String> _loadFamousdataFromServer() async {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/famous");
-    var response = await http.get(url);
+    var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -127,13 +128,14 @@ class ProgramPost {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/famouscreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (WriteRejected.confirmed(response.statusCode)) throw const WriteRejected();
+      throw StateError('Program creation was not acknowledged');
     }
   }
 
@@ -207,27 +209,20 @@ class WorkoutDelete {
 class FamousImageEdit {
   final int famous_id;
   final dynamic file;
-  FamousImageEdit({required this.famous_id, required this.file});
+  final SessionSnapshot owner;
+  final CancelToken cancellation;
+  final ProgressCallback? onProgress;
+  FamousImageEdit({required this.famous_id, required this.file, required this.owner,
+      required this.cancellation, this.onProgress});
   Future<Map<String, dynamic>> _patchFamousImageFromServer() async {
-    final storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
-    var formData =
-        FormData.fromMap({'file': await MultipartFile.fromFile(file)});
-    var dio = new Dio();
-    try {
-      dio.options.contentType = 'multipart/form-data';
-      dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = "Bearer " + token!;
-
-      var response = await dio.post(
-        LocalHost.getLocalHost() + '/api/temp/famousimages/${famous_id}',
-        data: formData,
-      );
-      return response.data;
-    } catch (e) {
-      print(e);
-      throw Exception('Failed to load post');
+    final data = FormData.fromMap({'file': await accountImageFile(file)});
+    final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/famousimages/$famous_id',
+        data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
+    if (record['id'] != famous_id || record['user_email'] != owner.email ||
+        record['image'] is! String || (record['image'] as String).isEmpty) {
+      throw const FormatException('Unconfirmed program image');
     }
+    return record;
   }
 
   Future<Famous?> patchFamousImage() async {

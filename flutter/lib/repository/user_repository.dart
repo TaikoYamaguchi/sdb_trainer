@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'dart:async' show Future;
 import 'dart:convert';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -427,33 +428,18 @@ class UserPhoneCheck {
 
 class UserImageEdit {
   final String file;
-  final String token;
-  final int epoch;
-  UserImageEdit({required this.file, required this.token, required this.epoch});
-  Future<Map<String, dynamic>> _patchUserImageFromServer() async {
-    var formData =
-        FormData.fromMap({'file': await MultipartFile.fromFile(file)});
-    if (!AccountSessions.platform.current(epoch)) throw StateError('Session changed during image selection');
-    var dio = Dio();
-    try {
-      dio.options.contentType = 'multipart/form-data';
-      dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = 'Bearer $token';
+  final SessionSnapshot owner;
+  final CancelToken cancellation;
+  final ProgressCallback onProgress;
+  UserImageEdit({required this.file, required this.owner, required this.cancellation, required this.onProgress});
 
-      var response = await dio.post(
-        LocalHost.getLocalHost() + '/api/temp/images',
-        data: formData,
-      );
-      return response.data;
-    } catch (e) {
-      print(e);
-      throw Exception('Failed to load post');
-    }
-  }
-
-  Future<User?> patchUserImage() async {
-    final record = await _patchUserImageFromServer();
-    return User.fromJson(record);
+  Future<User> patchUserImage() async {
+    final data = FormData.fromMap({'file': await accountImageFile(file)});
+    final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/images',
+        data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
+    final user = User.fromJson(record);
+    if (user.email != owner.email || user.image.isEmpty) throw const FormatException('Unconfirmed profile image');
+    return user;
   }
 }
 
@@ -473,6 +459,7 @@ class UserFCMTokenEdit {
         HttpHeaders.authorizationHeader: 'Bearer $bearer',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, bearer);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
 
@@ -506,12 +493,13 @@ class UserDelete {
     final response = await http.delete(url, headers: {
       HttpHeaders.authorizationHeader: 'Bearer ${account.token}',
     });
+    AccountSessions.platform.observeResponse(response.statusCode, account.token);
     if (response.statusCode != 200) throw StateError('Deletion unavailable');
     final deleted = User.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
     if (deleted.email != account.email) throw StateError('Unexpected deletion result');
     if (!sessions.current(epoch)) return;
     // The route may have been dismissed while the authenticated request was in flight.
-    final clearing = sessions.revoke(expected: account.generation);
+    final clearing = sessions.revoke(expected: account.generation, deleted: true);
     closeAccount();
     await clearing;
   }
@@ -603,6 +591,7 @@ class UserBodyStatEdit {
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
 

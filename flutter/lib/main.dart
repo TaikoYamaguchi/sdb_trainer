@@ -1,4 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:sdb_trainer/src/utils/account_session.dart';
+import 'package:sdb_trainer/src/utils/push_registration.dart';
+import 'package:sdb_trainer/src/widgets/active_session_guard.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,6 +50,11 @@ Future<void> initializeAppServices() async {
   }
 
   await initLocalNotificationPlugin();
+  try {
+    await setUpPushLifecycle();
+  } catch (_) {
+    // The account can still open offline. Push requires a confirmed receipt.
+  }
 }
 
 void main() async {
@@ -55,7 +64,7 @@ void main() async {
     ChangeNotifierProvider(create: (_) => LoginPageProvider()),
     ChangeNotifierProvider(create: (_) => ThemeProvider()),
     ChangeNotifierProvider(create: (_) => RoutineTimeProvider()),
-  ], child: const AccountProviders(child: NotificationRoutes(child: MyApp()))));
+  ], child: const AccountProviders(child: ActiveSessionGuard(child: NotificationRoutes(child: MyApp())))));
 }
 
 class AccountProviders extends StatelessWidget {
@@ -194,31 +203,103 @@ class NotificationRoutes extends StatefulWidget {
 }
 
 class _NotificationRoutesState extends State<NotificationRoutes> {
+  static bool _launchConsumed = false;
   late final StreamSubscription<RemoteMessage> _opened;
   late final StreamSubscription<RemoteMessage> _foreground;
+  late final StreamSubscription<String> _local;
+  final _recentTaps = <String>{};
+  final _pending = <String, SessionSnapshot>{};
+  final _handling = <String>{};
 
   @override
   void initState() {
     super.initState();
-    _opened = FirebaseMessaging.onMessageOpenedApp.listen(_onTap);
+    _opened = FirebaseMessaging.onMessageOpenedApp.listen(_onRemote);
+    _local = localNotificationResponses.listen(_onLocal);
     _foreground = FirebaseMessaging.onMessage.listen((message) async {
+      final current = await _enabledOwner();
+      if (current == null || !current.receipt.covers(message.sentTime) ||
+          !mounted || !context.read<LoginPageProvider>().isLogin) {
+        return;
+      }
       _refresh(openHistory: false);
       await presentForegroundMessage(message);
     });
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      if (message != null && mounted) _onTap(message);
-    });
+    if (!_launchConsumed) {
+      _launchConsumed = true;
+      FirebaseMessaging.instance.getInitialMessage().then((message) {
+        if (message != null && mounted) _onRemote(message);
+      }).catchError((Object _) {});
+      localLaunchPayload().then((payload) {
+        if (payload != null && mounted) _onLocal(payload);
+      }).catchError((Object _) {});
+    }
   }
 
-  // Initial delivery and the tap stream can describe the same notification.
-  final _recentTaps = <String>{};
-  void _onTap(RemoteMessage message) {
-    final id = message.messageId;
-    if (id != null) {
-      if (!_recentTaps.add(id)) return;
-      if (_recentTaps.length > 64) _recentTaps.remove(_recentTaps.first);
+  Future<({SessionSnapshot owner, PushRegistration receipt})?> _enabledOwner() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('FCM_ENABLED') == false || prefs.getBool('commentNotification') == false) return null;
+      final receipt = await PushRegistration.read();
+      final owner = await AccountSessions.platform.active();
+      if (receipt == null || receipt.state != PushState.active || !receipt.matches(owner)) return null;
+      return (owner: owner, receipt: receipt);
+    } catch (_) {
+      return null;
     }
-    _refresh(openHistory: true);
+  }
+
+  void _onRemote(RemoteMessage message) {
+    final id = message.messageId;
+    final sent = message.sentTime;
+    if (id != null && id.isNotEmpty && sent != null) {
+      _capture(id, (receipt) => receipt.covers(sent));
+    }
+  }
+
+  void _onLocal(String payload) {
+    try {
+      final value = jsonDecode(payload);
+      if (value is! Map || value['type'] != 'feed' || value['generation'] is! int) return;
+      final id = value['id'];
+      if (id is String && id.isNotEmpty) _capture(id, (r) => r.generation == value['generation']);
+    } on FormatException {
+      return;
+    }
+  }
+
+  Future<void> _capture(String id, bool Function(PushRegistration) eligible) async {
+    final registration = await _enabledOwner();
+    if (!mounted || registration == null || !eligible(registration.receipt) || _recentTaps.contains(id)) return;
+    _pending[id] = registration.owner;
+    if (_pending.length > 64) _pending.remove(_pending.keys.first);
+    await _route(id);
+  }
+
+  Future<void> _route(String id) async {
+    final expected = _pending[id];
+    if (!mounted || expected == null || !context.read<LoginPageProvider>().isLogin || !_handling.add(id)) return;
+    try {
+      final current = await _enabledOwner();
+      if (!mounted || current?.owner != expected || !context.read<LoginPageProvider>().isLogin) return;
+      if (_recentTaps.add(id)) {
+        if (_recentTaps.length > 64) _recentTaps.remove(_recentTaps.first);
+        _refresh(openHistory: true);
+      }
+    } finally {
+      _pending.remove(id);
+      _handling.remove(id);
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (context.watch<LoginPageProvider>().isLogin && _pending.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        for (final id in _pending.keys.toList()) { _route(id); }
+      });
+    }
   }
 
   void _refresh({required bool openHistory}) {
@@ -231,6 +312,7 @@ class _NotificationRoutesState extends State<NotificationRoutes> {
 
   @override
   void dispose() {
+    _local.cancel();
     _opened.cancel();
     _foreground.cancel();
     super.dispose();

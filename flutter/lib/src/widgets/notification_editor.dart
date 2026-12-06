@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
@@ -59,7 +60,8 @@ class NotificationEditor extends StatefulWidget {
 class NotificationEditorState extends State<NotificationEditor> {
   late final WebViewController _web;
   bool _ready = false;
-  bool _picking = false;
+  Completer<void>? _pickerDone;
+  bool _frozen = false;
   String? _failure;
 
   @override
@@ -130,13 +132,25 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<String> html() => _read('superoEditor.html()');
-  Future<void> _run(String code) async {
-    if (mounted && _ready) await _web.runJavaScript(code);
+
+  Future<String> freezeDraft() async {
+    setState(() => _frozen = true);
+    await _pickerDone?.future;
+    await _run('superoEditor.lock(true)', allowFrozen: true);
+    return html();
+  }
+
+  Future<void> resumeEditing() async {
+    await _run('superoEditor.lock(false)', allowFrozen: true);
+    if (mounted) setState(() => _frozen = false);
+  }
+  Future<void> _run(String code, {bool allowFrozen = false}) async {
+    if (mounted && _ready && (!_frozen || allowFrozen)) await _web.runJavaScript(code);
   }
 
   Future<void> command(String name, [String? value]) =>
-      _run('superoEditor.command(${jsonEncode(name)},${jsonEncode(value)})');
-  Future<void> reset() => _run('superoEditor.reset()');
+      _frozen ? Future.value() : _run('superoEditor.command(${jsonEncode(name)},${jsonEncode(value)})');
+  Future<void> reset() => _frozen ? Future.value() : _run('superoEditor.reset()');
 
   void _message(String text) {
     if (mounted) {
@@ -145,8 +159,9 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<String?> _input(String label, [String initial = '']) async {
+    if (_frozen) return null;
     await _run('superoEditor.save()');
-    if (!mounted) return null;
+    if (!mounted || _frozen) return null;
     var value = initial;
     return showDialog<String>(
       context: context,
@@ -172,8 +187,8 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<void> _pick() async {
-    if (_picking || !_ready) return;
-    _picking = true;
+    if (_pickerDone != null || _frozen || !_ready) return;
+    final done = _pickerDone = Completer<void>();
     try {
       await _run('superoEditor.save()');
       if (!mounted) return;
@@ -198,12 +213,13 @@ class NotificationEditorState extends State<NotificationEditor> {
         );
       }
       if (mounted && images.isNotEmpty) {
-        await _run('superoEditor.insert(${jsonEncode(images.toString())})');
+        await _run('superoEditor.insert(${jsonEncode(images.toString())})', allowFrozen: true);
       }
     } catch (_) {
       _message('이미지를 불러올 수 없습니다.');
     } finally {
-      _picking = false;
+      _pickerDone = null;
+      done.complete();
     }
   }
 
@@ -254,12 +270,12 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Widget _button(String label, VoidCallback action) =>
-      TextButton(onPressed: _ready ? action : null, child: Text(label));
+      TextButton(onPressed: _ready && !_frozen ? action : null, child: Text(label));
   Widget _menu(String label, Map<String, VoidCallback> actions) =>
       PopupMenuButton<String>(
-        enabled: _ready,
+        enabled: _ready && !_frozen,
         tooltip: label,
-        onSelected: (key) => actions[key]?.call(),
+        onSelected: (key) { if (!_frozen) actions[key]?.call(); },
         itemBuilder: (_) => [
           for (final text in actions.keys)
             PopupMenuItem(value: text, child: Text(text)),
