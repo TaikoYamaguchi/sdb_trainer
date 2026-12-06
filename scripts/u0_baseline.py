@@ -139,13 +139,25 @@ def verification_user(*args, **kwargs):
     return included
 
 
-def image_pin(tag, log):
-    data = json.loads(command(DOCKER+['buildx','imagetools','inspect',tag,'--format','{{json .Manifest}}'], logfile=log).stdout)
-    if not re.fullmatch('sha256:[a-f0-9]{64}', data.get('digest','')):
-        raise RuntimeError('image digest unresolved')
-    if not any(m.get('platform',{}).get('architecture') == 'arm64' for m in data.get('manifests',[])):
-        raise RuntimeError('ARM64 manifest unavailable')
-    return tag + '@' + data['digest']
+# U1 runs on the exact U0 baseline PostgreSQL and Redis images.
+PYTHON_IMAGE = 'python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d'
+POSTGRES_IMAGE = 'postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c'
+REDIS_IMAGE = 'redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738'
+
+
+def local_service_image(reference, log):
+    inspect_image = DOCKER + ['image', 'inspect', reference, '--format',
+                              '{{.Os}}/{{.Architecture}} {{json .RepoDigests}}']
+    inspected = command(inspect_image, check=False)
+    if inspected.returncode:
+        command(DOCKER + ['pull', '--platform', 'linux/arm64', reference])
+        inspected = command(inspect_image)
+    platform, digests = inspected.stdout.strip().split(' ', 1)
+    repository, digest = reference.split('@')
+    if platform != 'linux/arm64' or repository.split(':')[0] + '@' + digest not in json.loads(digests):
+        raise RuntimeError('local service image differs from the qualified platform/digest')
+    log.write_text(inspected.stdout)
+    return reference
 
 
 def resource_check(token, require_runner=False):
@@ -198,13 +210,12 @@ def main():
         run.mkdir(parents=True, exist_ok=False)
         command([sys.executable, str(ROOT/'scripts/u0_negative.py')], logfile=run/'negative.json')
         included = stage(run/'context')
-        python_image = image_pin('python:3.15.2', run/'python-manifest.json')
-        if (run/'context/Dockerfile').read_text().splitlines()[0] != 'FROM ' + python_image:
+        if (run/'context/Dockerfile').read_text().splitlines()[0] != 'FROM ' + PYTHON_IMAGE:
             raise RuntimeError('runtime Dockerfile does not match the qualified Python image')
         env = dict(ENV, SUPERO_TEST_RUN_ID=token, SUPERO_TEST_PROJECT=project,
                    U0_BUILD_CONTEXT=str(run/'context'),
-                   U0_POSTGRES_IMAGE=image_pin('postgres:12',run/'postgres-manifest.json'),
-                   U0_REDIS_IMAGE=image_pin('redis:7',run/'redis-manifest.json'))
+                   U0_POSTGRES_IMAGE=local_service_image(POSTGRES_IMAGE,run/'postgres-image.log'),
+                   U0_REDIS_IMAGE=local_service_image(REDIS_IMAGE,run/'redis-image.log'))
         config = validate_config(env)
         (run/'compose-config.json').write_text(json.dumps(config,indent=2))
         files = included + ['scripts/u0_baseline.py','scripts/u0_negative.py','compose.u0-test.yml']
