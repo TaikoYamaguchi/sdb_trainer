@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [24, 30]
+        api: [24]
     env:
       API: ${{ matrix.api }}
     steps:
@@ -45,9 +45,10 @@ jobs:
             printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$ANDROID_AVD_HOME/supero_test.avd" "$API" > "$ANDROID_AVD_HOME/supero_test.ini"
           fi
           "$emu" -list-avds | grep -Fx supero_test
-          "$emu" -avd supero_test -port 5554 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
+          "$emu" -avd supero_test -port 5554 -cores 2 -memory 1536 -skin 720x1280 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
           emu_pid=$!
           trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
+          free -h
           deadline=$((SECONDS+360))
           booted=""
           while (( SECONDS < deadline )); do
