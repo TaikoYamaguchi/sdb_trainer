@@ -1,4 +1,18 @@
-# U0 execution result — needs_human
+# U0 execution result — operator recovery in progress
+
+Current author /root; task `supero-stack-upgrade-u0`, phase implementation. Same run/item/worktree as historical record below. Prior queue job is historical needs-human; reviewed v3 payload is being registered for a new retry. No Draft PR or U0 completion yet.
+
+The owner instructed active technical assistance. Amended outer source/spec and plan were independently reviewed by /root/supero_independent_review (98 each, no blockers); actual reports bind current hashes. Bounded JSON metadata repair is commit f48368e3b2240518f26ccc583e5c7d75b9c8b539. /root/playspec_independent_review approved exact code and independently re-executed the repaired baseline. See bootstrap-code-review.md and bootstrap-runtime-review.md for commands/hashes/findings/limits. No self-approval was substituted.
+
+- New disposable token ca78730adefe: prepare0, runtime/pip-check0, import/DDL probe0, positive safety pytest0 (5passed). Independently repeated negative44 with zero effects and probe with credential/provider0; app engine/fixture/get_db/middleware bindings and DDL target checks passed under this test boundary.
+- Full unchanged backend pytest independently reproduced exit1: 3failed,6passed,13errors. Thirteen setup errors arise from legacy user fixtures omitting required username; failures are signup form missing nickname, unauthorized route404vs401, and root message mismatch. Tests/assertions were preserved. Existing defects belong in U1 API/fixture/contract work, not evidence of overall backend success.
+- Guarded exact-token cleanup exit0; reviewer confirmed3containers/2volumes/1network absent. Original import-DDL failure evidence remains historical. Repaired baseline is separate, not a pristine original PASS. Alembic JSONB/model JSON drift remains U1/U6 work.
+- Flutter candidate replacement graph resolves in scratch. Latest app manifests/lock/UI unchanged; HTML/editor/table/media/upload/keyboard feature equivalence still unverified. operator-recovery.md and editor-alternative evidence describe candidate and limits; actual replacement is U2/U4 after independent concrete-plan approval.
+- Remaining U0 work: compatible candidate/replacement plan validation, exact target Python/transitives, native toolchain/plugin matrix, license/advisory and remaining image freeze. Mandatory freeze gaps still block U0 exit; these are active investigation tasks, not a new request for routine owner version-selection approval. No production facts, missing hardware results or exception approval inferred.
+
+The following preserved report describes the earlier attempt and its then-current blockers; resolved schema/G0 claims in it are historical, not current status.
+
+# Historical U0 execution result — prior needs_human attempt
 
 Issue #5; registry phase1 → U0; queue job `job_20261206T063355Z_dd3cc62d2d1b`; run `run_supero_stack_upgrade_ee6e6869`; item `item_run_supero_stack_upgrade_ee6e6869_phase_1`. Existing worktree `/Users/chanwook.lee/PJ/sdb_trainer-issue-5`, branch `agent/issue-5-supero-u0`, exact task `supero-stack-upgrade-u0`, workflow `mono-spec`. No duplicate issue/task or OpenClaw session tools used.
 

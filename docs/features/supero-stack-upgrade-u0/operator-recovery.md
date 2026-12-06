@@ -4,7 +4,7 @@ Owner explicitly requested active assistance rather than routine technical block
 
 ## Bootstrap repair
 
-Commit f48368e3b2240518f26ccc583e5c7d75b9c8b539 removes only index=True from six specified plain JSON model declarations. Other model bytes preserved. New independent pre-runtime review and fresh disposable run required. Original baseline remains FAIL; repaired baseline and positive G0 remain pending until actual execution. Alembic JSONB/model JSON drift remains U1/U6.
+Commit f48368e3b2240518f26ccc583e5c7d75b9c8b539 removes only index=True from six specified plain JSON model declarations. Other model bytes preserved. Independent pre-runtime review approved unchanged guarded safety code and exact model patch. Fresh disposable ca78730adefe was author-executed and independently re-executed: import/DDL probe0, positive5passed, unchanged fullbaseline3failed6passed13errors. Original baseline remains FAIL; repaired baseline is separately classified; G0 passes only within this synthetic test boundary. Guarded cleanup and actual resource absence were independently confirmed. See bootstrap-runtime-review.md; no full backend or U0 success claimed. Alembic JSONB/model JSON drift remains U1/U6.
 
 ## Flutter scratch investigation
 
