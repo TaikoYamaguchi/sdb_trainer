@@ -26,9 +26,23 @@ for attempt in $(seq 1 30); do
   sleep 1
 done
 python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["mode"]=="new-product"' "$RUNNER_TEMP/product-target.json"
-"${guest[@]}" reverse tcp:19127 tcp:19127
-"${guest[@]}" install "$apk"
+echo "API24 verifying the guest loopback forward"
+for attempt in 1 2 3; do
+  if timeout 15 "${guest[@]}" reverse tcp:19127 tcp:19127 &&
+     timeout 10 "${guest[@]}" reverse --list | grep -E 'tcp:19127 tcp:19127$'; then break; fi
+  if [[ "$attempt" = 3 ]]; then exit 1; fi
+  timeout 15 "${guest[@]}" wait-for-device
+done
+echo "API24 transferring the verified release APK"
+remote_apk=/data/local/tmp/supero-u2-release.apk
+"${guest[@]}" push "$apk" "$remote_apk"
+echo "API24 installing the transferred APK"
+timeout --kill-after=5s 240s "$adb" -s emulator-5554 shell pm install "$remote_apk" | tr -d '\r' | grep -Fx Success
+"${guest[@]}" shell rm "$remote_apk"
+echo "API24 verifying installed package"
+"${guest[@]}" shell pm path "$pkg" | grep -F 'package:'
 for launch in first cold; do
+  echo "API24 starting $launch application process"
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
   "${guest[@]}" shell am start -n "$pkg/.MainActivity"
@@ -65,6 +79,11 @@ for attempt in $(seq 1 45); do
   if grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then break; fi
   sleep 1
 done
+if ! grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then
+  cat "$RUNNER_TEMP/product-cancel.log"
+  "${guest[@]}" shell dumpsys activity activities | grep -E 'mResumedActivity|mFocusedActivity' || true
+  exit 1
+fi
 test "$(grep -c U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log")" = 1
 test "$(grep -c U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log")" = 1
 grep -E 'U2_KAKAO_(TEST_DENIAL|CANCEL_PASS)' "$RUNNER_TEMP/product-cancel.log"
