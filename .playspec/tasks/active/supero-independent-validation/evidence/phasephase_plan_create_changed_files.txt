@@ -1,0 +1,3 @@
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_before_complete.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_prompt.md
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_prompt.md.meta.yaml

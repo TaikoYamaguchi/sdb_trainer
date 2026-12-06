@@ -1,28 +1,30 @@
 # 최종 계획 검토
 
-판정: **ready for phase execution** — 이는 후속 U0 조사·검증을 시작할 수 있는 계획 준비 상태다. 현재 사용자 요청은 **스펙만 PR 제출**이므로 구현 태스크·자동화 queue·업데이트·배포는 시작하지 않는다. 전체 최신 버전 조합의 실행 호환성이나 운영 배포 준비를 승인한 것이 아니다.
+계획 상태: **ready for phase execution**. 이는 후속 U0 조사·검증 착수에 필요한 계획이며 실제 구현·배포 준비가 완료되었다는 뜻이 아니다. 사용자 요청은 **스펙만 PR 제출**이므로 구현 태스크·자동화 queue·업데이트·DB 변경·배포·병합을 시작하지 않는다.
 
-## 검토 파일과 결과
+## 독립 검증과 이력
 
-- supero-stack-upgrade_total_spec.md: 실제 Flutter/FastAPI/Compose 구조, manifest/lock/native 버전 차이, 79개 직접 의존성 조사, 데이터·API 계약과 G0–G7 검증 조건.
-- supero-stack-upgrade_phase_plan.md: U0–U9 범위·선행 조건·상태 전파·clear·사용자 결과·검증·롤백·제외 항목. Android 최소 API compile 대응은 U2 소유, 사용자 기능 검증은 U4 소유로 순환 제거.
-- dependency-inventory.md / registry-snapshot.json: 공식 pub.dev/PyPI의 79개 metadata 조회, SDK JSON 조회 실패 포함. 설치·빌드 결과와 구별.
-- total-spec-review-initial.md / total-spec-review.md 및 해당 validation reports: import 전 DB 격리 계약 누락을 지적하고 수정 확인. 최종 자체 검토 97/100, unresolved planning blocker 0.
-- phase-plan-review-initial.md / phase-plan-review.md 및 해당 validation reports: U2/U4 순환 의존성을 지적하고 수정 확인. 최종 자체 검토 98/100, unresolved planning blocker 0.
-- .playspec task supero: total-plan phase 진행/재검토 기록과 artifact snapshot 보관. 구현 workflow 사용하지 않음.
+작성/수정 세션 `/root`와 분리된 `/root/supero_independent_review`가 검토했다(fork_turns=none). reviewer는 검토 artifact/PR/task를 수정하지 않았다. 기존 자체 평가 97/98은 독립 gate 근거에서 제외했다. 앞으로 모든 PlaySpec validation과 PR review는 별도 세션에서 수행하며 수정된 artifact를 다시 독립 검토해야 한다.
 
-검토는 작성과 동일 에이전트가 수행했다. 별도 독립 검토는 수행하지 않았다. PlaySpec gate는 평가 점수/필수 필드/현재 artifact SHA-256 일치를 검사하며, 점수 자체는 검토자의 판단이다. 이 기록은 실행 호환성의 증명이 아니다.
+- 1차 독립 검토: commit `50193fdf10a4436c4b55cd517895773297859a9a`, changes_requested. U2 최소 테스트 책임/부분 G3, 보조 pandas 누락, ELK 필수 8.19.x 경유 등 3건을 지적했다. [원검토](independent-review-initial.md) 보존.
+- 전체 명세 재검토: commit `9e0ab24fa062ba8e4a0b11dd517f290eb0528da7`, approved 98/100, blocker 0. SHA-256 `cf0161534b986113d4732346f952f9b30c55b34a811bb4fd0cc79ff53d65ade9`.
+- 단계 계획 재검토: commit `fcd6f02e80aaada8158f22a38dc14655cc0e0342`, approved 98/100, blocker 0. 계획 SHA-256 `525e4c71e6214637b877c58b27d357727c1b839fcefb3a20538d16d073773273`, 기준 명세는 위 승인본과 일치.
+- 독립 세부 rubric/근거/감점/한계는 [독립 검토 기록](independent-review.md), [명세 gate](total-spec-validation.yaml), [계획 gate](phase-plan-validation.yaml)에 기록했다. 점수는 reviewer 판단이며 실행 호환성 증명이 아니다.
 
-## 호환성 결론과 잔여 경고
+기존 completed task `supero`는 engine의 공식 recovery API에서 재개가 거절됐다. 내부 파일을 고치지 않고 공식 create-task API로 후속 `total-plan` task `supero-independent-validation`을 `afterTaskId=supero`로 생성했다. 원래 자체 검토 기록은 삭제하지 않았고 `self-review-*.yaml`에도 보존했다. 후속 task의 명세 gate는 독립 반려→수정→독립 승인, 계획 gate는 독립 승인 결과로 진행했다. 이력상 이전 자기 승인과 현재 독립 검증을 혼동하지 않는다.
 
-업그레이드 경로는 설계 가능하다. 최신 Flutter/native plugin, Python/FastAPI/Pydantic/SQLAlchemy, PG/Redis/ELK 전환은 각각 실제 검증을 거쳐야 한다. Next.js package.json은 없으며 보조 데이터 디렉터리를 웹 앱으로 잘못 취급하지 않았다.
+## 범위·근거·호환성 결론
 
-Flutter exact patch/hash, pgAdmin/Compose exact stable, 이미지 digests/CPU, 실제 운영 버전·DB 규모·extensions·RPO/RTO, 시험 OAuth/FCM·실기기·서명 접근은 미확인이다. 후보 freeze 빈칸은 U0 종료를 차단하고, 데이터/실기기/복구 증거 부재는 후속 gate와 운영 배포를 차단한다. 최신 후보 불가 항목은 별도 blocker로 남기며 전체 최신화 완료를 선언하지 않는다.
+[전체 명세](supero-stack-upgrade_total_spec.md)와 [U0–U9 계획](supero-stack-upgrade_phase_plan.md)은 실제 Flutter/FastAPI/Compose 구성을 기준으로 한다. Next.js package.json은 없고 데이터 보조 경로를 웹 앱으로 취급하지 않았다.
 
-기존 테스트의 응답 기대값 불일치, 없는 frontend 테스트 명령, Flutter test/CI 부재, import-time DB 접속 및 추적 .venv를 baseline 문제로 기록했다. 실행에 앞서 G0 DSN allowlist와 잘못된 대상에서 DB 접속/생성/삭제 0회 검증이 필요하다.
+[의존성 표](dependency-inventory.md)와 [snapshot](registry-snapshot.json)에 앱/서버 79개 직접 선언과 별도 보조 pandas 1개를 구분했다. 독립 reviewer가 공식 registry GET으로 80개 latest 값과 snapshot 일치를 확인했다. 이는 dependency resolution·실행 호환성·보안 승인 결과가 아니다.
 
-## 이번 PR 검증 경계
+업그레이드 경로는 설계 가능하나 전체 최신 버전 조합의 실제 성공은 미검증이다. Flutter exact patch/hash, 일부 도구 pins/digests/CPU, 실제 운영 버전·DB 규모·extensions·RPO/RTO, 시험 OAuth/FCM·실기기·서명 접근은 미확인이다. U0 freeze 빈칸과 보조 도구 사용/제외 결정은 U0 종료를 차단하고 실기기/복구 증거 부재는 후속 gate·배포를 차단한다. 최신 후보 실패 항목은 blocker로 남기며 전체 최신화 완료를 선언하지 않는다.
 
-수행: Git 기준·원격·worktree 확인, 관련 manifests/native 설정/엔트리 및 테스트 정적 조사, 79개 공식 registry 조회, 두 PlaySpec 계획 gate의 수정 전 실패→수정→재검토, artifact hash/로컬 링크/문서 전용 diff 검사.
+기존 API 응답 기대값 불일치, 없는 frontend 테스트 명령, Flutter test/CI 부재, import-time DB 접속 및 추적 .venv는 baseline 문제로 남겼다. G0 DSN allowlist와 잘못된 대상에서 DB 접속/생성/삭제 0회 검증을 먼저 수행해야 한다.
 
-미수행: 패키지 설치·업그레이드, Flutter SDK 설치, analyze/test/build, pytest/collect-only, Docker 서비스 기동, DB 접속/복구/마이그레이션, 외부 인증/알림 실행, 성능·보안 스캔, 배포·병합. 이러한 실행은 G0–G7의 후속 조건으로 남긴다.
+## 검증 한계
+
+수행: Git/diff/원본 설정·엔트리·테스트 정적 대조, 공식 metadata 조회와 독립 대조, 두 독립 계획 gate, artifact SHA-256/로컬 링크/문서 전용 변경 범위/whitespace 검사.
+
+미수행: 패키지 설치·업그레이드, Flutter SDK 설치, analyze/test/build, pytest/collect-only, Docker 서비스 기동, DB 접속/복구/마이그레이션, 외부 인증/알림 실행, 성능·보안 스캔, 운영 배포·병합. 후속 G0–G7의 조건으로 명시했다.

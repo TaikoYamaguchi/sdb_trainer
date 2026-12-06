@@ -1,0 +1,14 @@
+.playspec/tasks/active/supero-independent-validation/completions/index.yaml
+.playspec/tasks/active/supero-independent-validation/task.yaml
+docs/features/supero-stack-upgrade/independent-review.md
+docs/features/supero-stack-upgrade/phase-plan-validation.yaml
+.playspec/tasks/active/supero-independent-validation/completions/0005-phase_plan_create.md
+.playspec/tasks/active/supero-independent-validation/evidence/phasephase_plan_create_changed_files.txt
+.playspec/tasks/active/supero-independent-validation/evidence/phasephase_plan_create_git_diff_stat.txt
+.playspec/tasks/active/supero-independent-validation/evidence/phasephase_plan_create_git_status.txt
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_before_complete.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_prompt.md
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_create_prompt.md.meta.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_validate_before_complete.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_validate_prompt.md
+.playspec/tasks/active/supero-independent-validation/snapshots/phasephase_plan_validate_prompt.md.meta.yaml
