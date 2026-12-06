@@ -54,6 +54,10 @@ Job `job_20261206T223911Z_2fe4813c433d` created a fresh U3 synthetic projection 
 
 Before adding the four supplemental files to the projection, `flutter analyze --no-pub` exited 1. The comparison with the U3 baseline found zero new diagnostics and 41 removed infos, with 26 warnings, 2,474 infos and zero errors remaining. Raw analyzer output SHA-256 was `a1368d26d7798889b5556d19e4309ff09b90dd5aeeb7dfdd1d962d5496013f15`. Both hosted run records still report success at the frozen product commit. The published Android and iOS checks above supply the native build evidence for this job. The physical and provider rows below require U9 qualification.
 
+## Refactor review against master
+
+The comparison with fetched master `ce06857314eb302ea4adf6f0f0883cc69a17cdcf` covers 32 Dart application files, one editor asset, 12 test files, two hosted workflows and their documentation and projection evidence. Login through provider publication, notification opt-out through cleanup, and the timer and feed failure paths are covered to the boundaries described above. The December 7 decision freezes the product, so this phase made no source refactor. Git comparison with `52656cef` found identical application, test, workflow and build-preparation bytes. The 57+4 test results and hosted builds apply to those inputs. `git diff --check origin/master...HEAD` passed. The original handoff remains accessible by commit and the archived review manifest retains all 53 entries.
+
 ## Remaining Android and iOS requirements
 
 | Journey | Local or hosted observation | Android live status | iOS live status |
