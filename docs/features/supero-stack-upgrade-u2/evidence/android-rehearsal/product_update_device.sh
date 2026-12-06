@@ -14,14 +14,23 @@ sha256sum -c "$RUNNER_TEMP/u2-verified-product"
 "${guest[@]}" shell svc data disable
 mode="$RUNNER_TEMP/product-mode"
 "${guest[@]}" reverse tcp:19127 tcp:19127
+current_pid=
 wait_marker() {
   local marker="$1"
   for i in $(seq 1 90); do
-    "${guest[@]}" logcat -d -s 'flutter:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/route.log"
+    "${guest[@]}" logcat -v threadtime -d -s 'flutter:I' 'AndroidRuntime:E' |
+      awk -v pid="$current_pid" '$3 == pid' > "$RUNNER_TEMP/route.log"
     if grep -Eq 'U2_.*FAILED|FATAL EXCEPTION|Unhandled Exception' "$RUNNER_TEMP/route.log"; then
       cat "$RUNNER_TEMP/route.log"; return 1
     fi
-    if grep -Fq "$marker" "$RUNNER_TEMP/route.log"; then grep -F "$marker" "$RUNNER_TEMP/route.log"; return 0; fi
+    if grep -Fq "$marker" "$RUNNER_TEMP/route.log"; then
+      grep -F "$marker" "$RUNNER_TEMP/route.log"
+      if [[ "$marker" = 'U2_PRODUCT_UPDATE_PASS product-revoked' ]] && [[ "$launch_mode" = product-logout ]]; then
+        grep -F 'U2_TIMER_OBSERVED id=0 present=true' "$RUNNER_TEMP/route.log"
+        grep -F 'U2_TIMER_OBSERVED id=0 present=false' "$RUNNER_TEMP/route.log"
+      fi
+      return 0
+    fi
     sleep 1
   done
   cat "$RUNNER_TEMP/route.log"
@@ -29,11 +38,25 @@ wait_marker() {
   return 1
 }
 launch() {
-  echo "Starting application check $1"
+  local last_pid="$current_pid"
+  launch_mode="$1"
+  echo "Starting application check $launch_mode"
   printf '%s\n' "$1" > "$mode"
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
   timeout 20 "${guest[@]}" shell am start -n "$pkg/.MainActivity"
+  current_pid=""
+  for i in $(seq 1 50); do
+    current_pid=$("${guest[@]}" shell pidof "$pkg" | tr -d '\r' || true)
+    if [[ "$current_pid" =~ ^[0-9]+$ && "$current_pid" != "$last_pid" ]]; then
+      echo "U2_DEVICE_PROCESS mode=$launch_mode previous=${last_pid:-none} pid=$current_pid"
+      return 0
+    fi
+    sleep 0.2
+  done
+  echo "No new main process for $launch_mode"
+  "${guest[@]}" logcat -d -s 'AndroidRuntime:E' | tail -40
+  return 1
 }
 channels() {
   "${guest[@]}" shell dumpsys notification --noredact > "$RUNNER_TEMP/channels.txt"

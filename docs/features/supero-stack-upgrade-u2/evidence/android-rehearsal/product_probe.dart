@@ -32,7 +32,9 @@ Future<void> verifyTimerNotification({required bool present}) async {
   var consecutive = 0;
   var samples = 0;
   while (elapsed.elapsed < const Duration(seconds: 5)) {
-    final active = await notifications.getActiveNotifications();
+    final remaining = const Duration(seconds: 5) - elapsed.elapsed;
+    final active = await notifications.getActiveNotifications().timeout(remaining);
+    if (elapsed.elapsed >= const Duration(seconds: 5)) break;
     final timer = active.where((notice) => notice.id == 0).toList();
     if (timer.any((notice) => notice.channelId != 'Supero' || notice.tag != null)) {
       throw StateError('Unexpected channel or tag for timer ID 0');
