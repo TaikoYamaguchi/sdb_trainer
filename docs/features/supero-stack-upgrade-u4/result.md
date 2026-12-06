@@ -48,6 +48,12 @@ The Apple callback reached a recording Firebase Auth platform after the simulate
 
 The permission-transition fixture registered a synthetic FID, then called the app’s foreground handler with a timely message. The recording Android notification channel observed one display. Two overlapping settings checks then observed a denied permission and issued one native unregister and one server clear. A later check and another message with the same eligible timestamp produced no further local display. Both event streams had zero remaining listeners. These observations cover app presentation and registration cleanup; native notification-tray delivery still requires the device matrix. [Persisted-association review](evidence/denied-52656cef.md) and [foreground positive control](evidence/permission-transition-52656cef.md)
 
+## December 7 test replay
+
+Job `job_20261206T223911Z_2fe4813c433d` created a fresh U3 synthetic projection of the frozen product and restricted outbound test connections to loopback. Its input manifest matched the recorded SHA-256 `5016986e19ec74d3d7e2025aa5adfd86b8e2cdf808c19a44f7651fc3b8e55ace`. Locked offline resolution exited 0. The complete existing suite passed 57/57, including session expiry, duplicate gestures, failed writes and timer restoration. The four archived provider/permission fixtures passed 4/4 in a separate serial run. The [test receipt](evidence/replay-20261207.txt) lists both commands, reporter progress and raw log digests. The product freeze and the live-device requirements call for reusing these fixtures.
+
+Before adding the four supplemental files to the projection, `flutter analyze --no-pub` exited 1. The comparison with the U3 baseline found zero new diagnostics and 41 removed infos, with 26 warnings, 2,474 infos and zero errors remaining. Raw analyzer output SHA-256 was `a1368d26d7798889b5556d19e4309ff09b90dd5aeeb7dfdd1d962d5496013f15`. Both hosted run records still report success at the frozen product commit. The published Android and iOS checks above supply the native build evidence for this job. The physical and provider rows below require U9 qualification.
+
 ## Remaining Android and iOS requirements
 
 | Journey | Local or hosted observation | Android live status | iOS live status |
