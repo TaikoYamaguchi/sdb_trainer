@@ -60,11 +60,12 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
         utf8.decode(base64Url.decode(base64Url.normalize(segments[1]))),
       );
       final seconds = payload is Map ? payload['exp'] : null;
-      if (seconds is num)
+      if (seconds is num) {
         return DateTime.fromMillisecondsSinceEpoch(
           (seconds * 1000).round(),
           isUtc: true,
         );
+      }
     } on FormatException {
       return null;
     } on RangeError {
@@ -85,11 +86,12 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
       final wait = expiry.difference(DateTime.now());
       _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _verify());
     } catch (_) {
-      if (_current(epoch))
+      if (_current(epoch)) {
         setState(() {
           _locked = true;
           _retry = true;
         });
+      }
     }
   }
 
@@ -100,8 +102,9 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
       final owner = await sessions.active();
       if (!_current(epoch) ||
           (bearer != null && bearer != owner.token) ||
-          _checking == epoch)
+          _checking == epoch) {
         return;
+      }
       _checking = epoch;
       final expiry = _expires(owner.token!);
       if (expiry != null && !expiry.isAfter(DateTime.now())) {
@@ -114,8 +117,9 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
         ).timeout(const Duration(seconds: 15));
         if (!_current(epoch) ||
             !await sessions.stillActive(owner) ||
-            !_current(epoch))
+            !_current(epoch) || !mounted) {
           return;
+        }
         if (user == null) {
           final login = context.read<LoginPageProvider>();
           final profile = context.read<UserdataProvider>();

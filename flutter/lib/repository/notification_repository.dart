@@ -50,20 +50,30 @@ class NotificationPost {
     formData["ispopup"] = ispopup;
 
     var url = Uri.parse("$baseUrl/api/notificationcreate");
-    var response = await http.post(url,
-        headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
-    if (response.statusCode == 200) {
-      return utf8.decode(response.bodyBytes);
-    } else {
-      throw Exception('Failed to load post');
+    final http.Response response;
+    try {
+      response = await http.post(url,
+          headers: {"Content-Type": "application/json"},
+          body: json.encode(formData)).timeout(const Duration(seconds: 30));
+    } on Exception {
+      throw const UnconfirmedNoticeWrite();
     }
+    if (response.statusCode == 200) return utf8.decode(response.bodyBytes);
+    if ({400, 401, 403, 404, 413, 415, 422}.contains(response.statusCode)) {
+      throw StateError('Notice rejected');
+    }
+    throw const UnconfirmedNoticeWrite();
   }
 
   Future<Map<String, dynamic>> postNotification() async {
     String jsonString = await _notificationPostFromServer();
-    final jsonResponse = json.decode(jsonString);
-    return (jsonResponse);
+    try {
+      final value = jsonDecode(jsonString);
+      if (value is Map<String, dynamic>) return value;
+    } on FormatException {
+      throw const UnconfirmedNoticeWrite();
+    }
+    throw const UnconfirmedNoticeWrite();
   }
 }
 
@@ -127,7 +137,9 @@ class NotificationImageEdit {
   final List<NotificationImage> file;
   final String baseUrl;
   final Future<String?> Function() readToken;
-  NotificationImageEdit({required this.notification_id, required this.file,
+  final CancelToken? cancelToken;
+  final ProgressCallback? onProgress;
+  NotificationImageEdit({required this.notification_id, required this.file, this.cancelToken, this.onProgress,
       String? baseUrl, Future<String?> Function()? readToken})
       : baseUrl = baseUrl ?? LocalHost.getLocalHost(),
         readToken = readToken ?? _storedToken;
@@ -146,13 +158,17 @@ class NotificationImageEdit {
       final response = await dio.post<Map<String, dynamic>>(
         '$baseUrl/api/temp/notificationimages/$notification_id',
         data: formData,
+        cancelToken: cancelToken,
+        onSendProgress: onProgress,
         options: Options(headers: {'Authorization': 'Bearer $token'}),
       );
-      if (response.data == null) throw const FormatException('Missing updated notification');
+      if (response.data?['id'] != notification_id) throw const UnconfirmedNoticeWrite();
       return response.data!;
     } on DioException catch (error) {
-      AccountSessions.platform.observeResponse(error.response?.statusCode, token);
-      rethrow;
+      final status = error.response?.statusCode;
+      AccountSessions.platform.observeResponse(status, token);
+      if ({400, 401, 403, 404, 413, 415, 422}.contains(status)) rethrow;
+      throw const UnconfirmedNoticeWrite();
     } finally {
       dio.close();
     }

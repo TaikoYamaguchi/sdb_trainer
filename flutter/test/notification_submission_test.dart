@@ -43,7 +43,7 @@ void main() {
           );
           types.add(request.headers.value(HttpHeaders.contentTypeHeader));
           if (uploads.length == 1) {
-            request.response.statusCode = 503;
+            request.response.statusCode = 422;
             request.response.write('{}');
           } else {
             request.response.write(
@@ -101,6 +101,40 @@ void main() {
       expect(types, everyElement(startsWith('multipart/form-data')));
     },
   );
+
+  test('a lost create acknowledgement holds the same draft without a second POST', () async {
+    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    addTearDown(() => server.close(force: true));
+    var creates = 0;
+    server.listen((request) async {
+      await request.drain<void>();
+      creates++;
+      // This receiver has consumed the write. It cannot return a usable record ID.
+      request.response.write('{');
+      await request.response.close();
+    });
+    final submission = NotificationdataProvider(
+      baseUrl: 'http://127.0.0.1:${server.port}', readToken: () async => 'synthetic-7',
+    ).beginSubmission();
+    await expectLater(submission.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    expect(submission.needsInspection, isTrue);
+    await expectLater(submission.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    expect(creates, 1);
+    expect(submission.complete, isFalse);
+  });
+
+  test('an uncertain uploaded image requires inspection without replay', () async {
+    var calls = 0;
+    final submission = NotificationSubmission(create: (_) async => 42, upload: (_, _) async {
+      calls++;
+      throw const UnconfirmedNoticeWrite();
+    });
+    await expectLater(submission.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    await expectLater(submission.submit(draft), throwsA(isA<UnconfirmedNoticeWrite>()));
+    expect(submission.createdId, 42);
+    expect(submission.needsInspection, isTrue);
+    expect(calls, 1);
+  });
 
   test('missing or refused create never attempts an upload', () async {
     for (final create in [

@@ -19,12 +19,15 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
   final _notiNameCtrl = TextEditingController();
   NotificationSubmission? _submission;
   NotificationDraft? _draft;
+  double? _progress;
   bool _ready = false;
   bool _busy = false;
 
   Future<void> _submit() async {
     if (_busy || !_ready) return;
-    final submission = _submission ??= context.read<NotificationdataProvider>().beginSubmission();
+    final submission = _submission ??= context.read<NotificationdataProvider>().beginSubmission(onProgress: (sent, total) {
+      if (mounted && total > 0) setState(() => _progress = (sent / total).clamp(0.0, 1.0));
+    });
     setState(() => _busy = true);
     try {
       final draft = submission.createdId == null
@@ -36,7 +39,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('등록완료')));
     } catch (_) {
       if (!mounted) return;
-      final message = submission.createdId == null ? '공지사항을 등록할 수 없습니다.' :
+      final message = submission.needsInspection ? '처리 결과를 확인할 수 없습니다. 공지 목록을 확인해주세요.' : submission.createdId == null ? '공지사항을 등록할 수 없습니다.' :
           '공지사항이 등록되었습니다. 이미지 업로드를 다시 시도해주세요.';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
     } finally {
@@ -124,6 +127,12 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
+            if (_busy) LinearProgressIndicator(value: _progress),
+            if (_submission?.needsInspection == true)
+              TextButton(onPressed: () {
+                context.read<NotificationdataProvider>().getdata();
+                Navigator.of(context).pop();
+              }, child: const Text('공지 목록 확인')),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -185,7 +194,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
                     style: TextButton.styleFrom(
                         backgroundColor:
                             Theme.of(context).colorScheme.secondary),
-                    onPressed: !_ready || _busy || _submission?.complete == true ? null : _submit,
+                    onPressed: !_ready || _busy || _submission?.needsInspection == true || _submission?.complete == true ? null : _submit,
                     child: Text(_submission?.createdId != null && _submission?.complete == false
                         ? '이미지 업로드 재시도' : 'Submit', style: const TextStyle(color: Colors.white)),
                   ),
@@ -222,6 +231,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
 
   @override
   void dispose() {
+    _submission?.cancel();
     _notiNameCtrl.dispose();
     super.dispose();
   }
