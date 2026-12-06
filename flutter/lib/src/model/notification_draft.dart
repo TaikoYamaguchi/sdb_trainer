@@ -81,7 +81,9 @@ class NotificationSubmission {
     if (!needsInspection || draft == null || createdId == null || _canceled) return;
     for (final notice in records.notifications) {
       if (notice.id != createdId || notice.title != draft.notification.title ||
-          notice.content.html != draft.notification.content.html) continue;
+          notice.content.html != draft.notification.content.html) {
+        continue;
+      }
       final images = notice.images;
       if (images != null && images.length == draft.files.length &&
           images.toSet().length == images.length && images.every((image) => image is String && image.isNotEmpty)) {

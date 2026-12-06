@@ -88,8 +88,13 @@ for path in (app / "lib").rglob("*.dart"):
     if count:
         ad_replacements[str(path)] = count
         path.write_text(rewritten)
-if ad_replacements != {"flutter/lib/pages/exercise/exercise.dart": 4, "flutter/lib/pages/app.dart": 2,
-                       "flutter/lib/pages/feed/feed.dart": 4, "flutter/lib/src/utils/feedCard.dart": 4}:
+expected_ads = {"flutter/lib/pages/exercise/exercise.dart": 4, "flutter/lib/pages/app.dart": 2,
+                "flutter/lib/src/utils/feedCard.dart": 4}
+feed_page = app / "lib/pages/feed/feed.dart"
+if "google_mobile_ads" in feed_page.read_text():
+    # Earlier revisions also allocated an unrendered banner from the parent feed.
+    expected_ads[str(feed_page)] = 4
+if ad_replacements != expected_ads:
     raise SystemExit("Unexpected ad configuration locations or counts")
 generated = [str(service_file), "flutter/lib/localhost.dart", "flutter/lib/firebase_options.dart"]
 substitutions = {**ad_replacements, str(main): 1, str(info_file): 4}
