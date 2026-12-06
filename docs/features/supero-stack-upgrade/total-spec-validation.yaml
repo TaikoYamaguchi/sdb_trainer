@@ -2,41 +2,38 @@
   "version": 1,
   "taskId": "supero-independent-validation",
   "phaseId": "total_spec_validate",
-  "result": "needs_revision",
-  "score": 95,
-  "blockers": [
-    "알려진 보조 pandas 의존성 범위와 소유 단계/검증 계약 누락",
-    "공식적으로 필요한 최신 8.19.x 경유 경로 미명시"
-  ],
-  "summary": "독립 세션 /root/supero_independent_review: commit 50193fdf, independent-review-initial.md 참조. 기존 자체 평가 사용 안 함.",
+  "result": "approved",
+  "score": 98,
+  "blockers": [],
+  "summary": "독립 reviewer /root/supero_independent_review, commit 9e0ab24fa062ba8e4a0b11dd517f290eb0528da7; 전체 명세만 승인. 계획/PR은 재검토 대기.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 27,
+      "earned": 29,
       "max": 30,
       "evidence": [
-        "주요 구조·후보 구분 정확",
-        "docs/features/supero-stack-upgrade/independent-review-initial.md"
+        "독립 reviewer가 공식 registry GET으로 앱/서버 79+보조 pandas 1개 snapshot latest 일치 확인; ELK8.19.x 경유 명시",
+        "docs/features/supero-stack-upgrade/independent-review.md"
       ],
-      "deductions": "보조 의존성 및 공식 ELK 경로 조사 미완료 −3"
+      "deductions": "SDK exact patch/hash 및 일부 도구 미확정 −1"
     },
     {
       "name": "contracts",
-      "earned": 24,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "API·데이터·격리 계약 상세",
-        "docs/features/supero-stack-upgrade/independent-review-initial.md"
+        "보조 소유/포함·제외/환경/합성CSV 계약 및 G3 U2/U3/U4/U9 책임 구분",
+        "docs/features/supero-stack-upgrade/independent-review.md"
       ],
-      "deductions": "전체 범위의 보조 경로 처리 계약 부족 −1"
+      "deductions": "감점 없음"
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "import 이전 차단·접속 0회·DB/ELK 별도 volume·쓰기 reconciliation",
-        "docs/features/supero-stack-upgrade/independent-review-initial.md"
+        "import 이전 DSN guard, 접속0회 negative, cleanup 제한, 신규volume/reconciliation",
+        "docs/features/supero-stack-upgrade/independent-review.md"
       ],
       "deductions": "감점 없음"
     },
@@ -45,18 +42,18 @@
       "earned": 14,
       "max": 15,
       "evidence": [
-        "G0–G7 관측·증거 조건",
-        "docs/features/supero-stack-upgrade/independent-review-initial.md"
+        "U2 성공·취소·오류·token/provider clear와 빈 suite 금지",
+        "docs/features/supero-stack-upgrade/independent-review.md"
       ],
-      "deductions": "모바일 부분 gate 책임 불명확 −1"
+      "deductions": "장비·서명·시험 자격/실행 환경 미확인 −1"
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "문서/계획/증거만 변경",
-        "docs/features/supero-stack-upgrade/independent-review-initial.md"
+        "스펙 전용 및 구현/서비스/DB/배포 금지",
+        "docs/features/supero-stack-upgrade/independent-review.md"
       ],
       "deductions": "감점 없음"
     }
@@ -64,7 +61,7 @@
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md",
-      "sha256": "9d57c054f0a98975950339becf707b327c54b252efe05958549230264396570c"
+      "sha256": "cf0161534b986113d4732346f952f9b30c55b34a811bb4fd0cc79ff53d65ade9"
     }
   ]
 }

@@ -1,15 +1,15 @@
 # Supero 업그레이드 단계 계획
 
-기준: [승인된 전체 명세](supero-stack-upgrade_total_spec.md), PlaySpec task `supero`, workflow `total-plan`, commit `25163b2a`. 이 문서는 후속 구현을 위한 계획이며 **이번 PR에서는 어느 단계도 실행하지 않는다**. child task/자동 큐/배포를 생성하지 않는다. 전체 명세의 P1–P5와 G0–G7 용어를 그대로 사용한다.
+기준: [승인된 전체 명세](supero-stack-upgrade_total_spec.md), PlaySpec task `supero` 및 독립 검증 후속 task `supero-independent-validation`, workflow `total-plan`, commit `25163b2a`. 이 문서는 후속 구현을 위한 계획이며 **이번 PR에서는 어느 단계도 실행하지 않는다**. child task/자동 큐/배포를 생성하지 않는다. 전체 명세의 P1–P5와 G0–G7 용어를 그대로 사용한다.
 
 ## 단계 요약과 의존성
 
 | 단계 | 범위 | 선행 조건 | 종료 gate | 문제 |
 |---|---|---|---|---|
-| U0 | 격리 baseline 및 후보 freeze | 운영 대상·접근 경계 확인 | G0, G1의 후보 목록 | P3/P5 |
+| U0 | 격리 baseline·앱/서버 및 보조 도구 후보 freeze | 운영 대상·접근 경계 확인 | G0, G1의 후보 목록 | P3/P5 |
 | U1 | Python·FastAPI·Pydantic·ORM | U0 | G1/G2 | P2/P3 |
-| U2 | Flutter/Dart·Android toolchain | U0, API fixture 고정 | G1/G3 Android | P1/P5 |
-| U3 | iOS toolchain/native 정합 | U2 SDK freeze | G3 iOS | P1 |
+| U2 | Flutter/Dart·Android toolchain | U0, API fixture 고정 | G1/부분 G3-Android | P1/P5 |
+| U3 | iOS toolchain/native 정합 | U2 SDK freeze | 부분 G3-iOS | P1 |
 | U4 | 모바일 plugin API 및 사용자 흐름 | U1/U2/U3 | G2/G3/G4 | P1/P2 |
 | U5 | Celery·Redis client/server | U1 | G1/G6 async | P2/P4 |
 | U6 | PostgreSQL major 복구 리허설 | U1, 비식별 DB·접근 정책 | G2/G5 | P3/P4 |
@@ -25,7 +25,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 
 모든 명령은 격리 실행 환경에서 수행한다. 실행 로그는 commit SHA, exact 버전, 플랫폼·CPU, 명령·exit code, 결과·비식별 증거, 실패 원인, 재현 절차를 남긴다. PASS/FAIL/BLOCKED/NOT RUN 표기는 보고서 상태이며 앱/DB 스키마 enum 변경이 아니다. block 상태를 pass로 치환하지 않는다. 전체 명세 G7의 p95 10%/오류율 0.1%p 기준을 재사용한다.
 
-아래 앱 내부 상태·clear 동작은 보존 목표다. 현재 완전 구현되거나 정상 작동한다는 주장이 아니다. 각 단계 완료는 관련 gate 통과를 뜻하며 전체 최신화 완료와 구분한다. 후보 freeze에는 모든 79개 직접 의존성, 전이 해석 결과, SDK patch/hash, Python patch, AGP/Gradle/JDK/Kotlin, iOS/Xcode/Pods, 모든 서비스 image tag/digest/CPU 및 라이선스·보안 판단을 기록한다. 빈 값 또는 안정/지원 여부 미확인은 U0 종료를 차단한다. 최신 불가 항목은 별도 blocker로 남기고 전체 최신화 성공으로 보고하지 않는다.
+아래 앱 내부 상태·clear 동작은 보존 목표다. 현재 완전 구현되거나 정상 작동한다는 주장이 아니다. 각 단계 완료는 관련 gate 통과를 뜻하며 전체 최신화 완료와 구분한다. 후보 freeze에는 앱/서버 79개 직접 의존성과 별도 보조 pandas 1개 및 사용 중인 notebook 도구, 전이 해석 결과, SDK patch/hash, Python patch, AGP/Gradle/JDK/Kotlin, iOS/Xcode/Pods, 모든 서비스 image tag/digest/CPU 및 라이선스·보안 판단을 기록한다. 빈 값 또는 안정/지원 여부 미확인은 U0 종료를 차단한다. 최신 불가 항목은 별도 blocker로 남기고 전체 최신화 성공으로 보고하지 않는다.
 
 ## U0 — 안전 baseline / 버전 확정
 
@@ -34,6 +34,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - clear/실패: 잘못된 DSN이면 첫 import/접속 전에 중단, 접속·create/drop 0회 증거 확보. 종료 cleanup도 실행 project allowlist 안에서만 수행. 미확인 대상은 보존하고 차단한다.
 - 사용자 결과: 기존 동작과 알려진 실패가 재현 가능한 baseline으로 남아 업그레이드 회귀와 구별된다.
 - 검증: 전체 명세 G0 negative test 선행 → disposable DB에서 backend pytest; test_main 기대값과 실제 응답 불일치, frontend 없는 legacy test script를 각각 분류. Flutter 테스트 없음은 NOT RUN 기록. SDK/이미지 레지스트리 확인과 native plugin 지원표로 freeze한다.
+- 보조 경로 책임/종료: U0가 supero_data_hub/parse_history.py와 dataparse.ipynb의 imports·호출 경로를 정적으로 조사하고 사용 여부/소유자/실행 방식·환경을 기록한다. pandas는 관리 manifest/lock이 없으므로 exact pin/전이 의존성/라이선스를 auxiliary freeze에 추가하고, notebook 실행 도구도 사용되는 경우 포함한다. 합성 CSV로 입력→JSON 변환→출력 schema/row count/잘못된 행 처리 회귀를 검증한다. 실제 CSV/notebook 실행은 금지한다. 실행 환경 미확인 시 U0는 BLOCKED이며, 비사용 제외는 근거와 명시적 사용자 승인 전까지 허용하지 않는다. scripts/package-lock.json은 packages={}이므로 npm 패키지를 추정하지 않는다. 보조 검증 결과는 앱/서버 79개와 별도 보고한다.
 - 제외: 운영 접속·데이터 가져오기·전체 업그레이드·테스트 삭제. 기존 .venv 제거는 별도 보존/cleanup 범위 결정 없이 하지 않는다.
 - 롤백: baseline 변경 commit revert, 생성한 test project 자원만 확인 후 정리.
 
@@ -53,7 +54,8 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - 진입/상태/전파: 선택 Flutter stable template/공식 compatibility matrix를 기준으로 AGP/Gradle/JDK/Kotlin/compileSdk/targetSdk를 묶는다. legacy apply와 jcenter 경로를 migration하고 직접 Kakao native 의존성 중복을 확인한다. 플러그인 등록→Activity→Dart callback 연결이 유지돼야 한다.
 - clear/실패: plugin 초기화 오류를 조용히 무시하지 않고 빌드를 차단한다. app reinstall만 테스트하지 말고 기존 앱 update에서 secure storage·알림 채널 유지/clear를 확인한다.
 - 사용자 결과: Android 앱의 실행과 기존 데이터 접근이 보존된다.
-- 검증: `flutter --version`, `flutter pub get`, `flutter pub outdated`, `flutter analyze`, `flutter test` 및 `flutter build apk --release`, `flutter build appbundle --release`. 최신 plugin API 컴파일 대응은 U2가 직접 소유하며 후행 U4에 넘기지 않는다. U2 종료에는 최소 호출 대응을 포함한 실제 Android release 컴파일 통과가 필수다. 이 단계의 build 통과는 OAuth/FCM 사용자 흐름 통과를 의미하지 않으며 실제 동작은 U4가 검증한다.
+- 최소 테스트 소유권: U2가 최신 SDK/plugin 경계에 대한 의미 있는 Dart/widget 회귀를 작성한다. 최소 SDK/plugin adapter 성공·취소·오류와 token/provider clear 결과를 fake/mock으로 검증하며 외부 네트워크를 호출하지 않는다. 빈 suite, 단순 앱 골격 smoke 또는 U4의 후행 테스트를 기다리는 방식으로 U2를 완료할 수 없다. 실제 OAuth/FCM·사용자 전체 흐름은 U4 책임이다.
+- 검증: `flutter --version`, `flutter pub get`, `flutter pub outdated`, `flutter analyze`, `flutter test` 및 `flutter build apk --release`, `flutter build appbundle --release`. 최신 plugin API 컴파일 대응은 U2가 직접 소유하며 후행 U4에 넘기지 않는다. U2 종료에는 최소 호출 대응을 포함한 실제 Android release 컴파일 통과가 필수다. 부분 G3-Android 종료는 위 최소 회귀 tests + analyze + Android release APK/AAB compile 통과이며 전체 G3 통과가 아니다. 실제 iOS·OAuth/FCM·사용자 기능은 각각 U3/U4에서 검증하고 U9에서 전체 G3를 통합 확인한다.
 - 제외: 앱 ID 변경·UI 리뉴얼·release signing 배포. debug signing으로 성공한 빌드는 배포 승인 증거가 아니다.
 - 롤백: SDK/lock/native toolchain commit을 하나의 호환 단위로 복구.
 
@@ -63,13 +65,13 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - 진입/상태/전파: Podfile 13.0과 project 일부 12.0을 선택 SDK·plugin 최소 요구조건에 맞춘다. app start→Firebase/OAuth plugin 등록→URL callback→Dart state 전달을 유지한다.
 - clear/실패: login cancel/error 및 로그아웃 keychain clear 후 재시작을 검증한다. entitlement/signing 접근이 없으면 device 항목은 BLOCKED다.
 - 사용자 결과: 기존 iOS 설치에서 로그인 상태·운동 기록이 보존되고 알림이 수신된다.
-- 검증: Pods clean resolution 재현, `flutter build ios --simulator`, `flutter build ios --release --no-codesign`은 컴파일 증거만 사용. 실제 서명 archive 및 시험 기기 update/launch/OAuth/FCM은 별도 필수 G3/G4 증거. 지원 기기 축소는 영향 결정 전 차단한다.
+- 검증: Pods clean resolution 재현, `flutter build ios --simulator`, `flutter build ios --release --no-codesign`은 컴파일 증거만 사용. U3 부분 G3-iOS 종료는 simulator·no-codesign release compile 및 native 설정 정합 검사다. 실제 서명 archive/시험 기기 update/launch/OAuth/FCM은 U4의 전체 G3/G4 필수 증거이고 U9가 통합 확인한다. 지원 기기 축소는 영향 결정 전 차단한다.
 - 제외: bundle ID/entitlement 무단 변경·App Store 제출.
 - 롤백: 이전 SDK/Pods/project 조합 복구. 기기 앱 downgrade를 복구 수단으로 가정하지 않는다.
 
 ## U4 — 플러그인 API / 사용자 동작
 
-- 범위/파일: lib/main.dart, pages/login, repository/providers, src/utils 알림·인증·미디어 경로; 기능 회귀 테스트. U2가 이미 최소 API 컴파일 대응과 Android build를 완료한 뒤 시작한다. U4는 컴파일 대응을 선행 단계에 공급하지 않으며 실제 상태 전파·취소·clear 및 외부 공급자 동작 회귀를 소유한다. 최종 전체 G3/G4는 이 단계 책임이다.
+- 범위/파일: lib/main.dart, pages/login, repository/providers, src/utils 알림·인증·미디어 경로; 기능 회귀 테스트. U2가 이미 최소 API 컴파일 대응과 Android build를 완료한 뒤 시작한다. U4는 컴파일 대응을 선행 단계에 공급하지 않으며 실제 상태 전파·취소·clear 및 외부 공급자 동작 회귀를 소유한다. 전체 기능 G3/G4는 이 단계 책임이고 U9가 통합 검증을 최종 확인한다.
 - 진입/상태/전파: google_sign_in 7 선언과 구형 생성자/signIn/currentUser 호출을 최신 API로 대응; Google/Kakao/Apple/Firebase/email 결과→서버 JWT→secure storage→provider→navigation 순서를 fixture/실기기로 검증한다. FCM foreground/background/terminated callback과 notification tap→화면 갱신, upload progress/error/cancel도 추적한다.
 - clear/실패: logout/토큰 만료시 저장 토큰과 provider 상태 제거, 재진입 차단; 권한 거절·네트워크 실패·중복 tap에 중복 요청/저장이 없어야 한다. push 취소/구독 해제도 확인한다.
 - 사용자 결과: 운동 저장 후 앱 재시작 복원, 통계/피드/좋아요/댓글, 이미지 업로드, 알림·timer, share/review/ads 및 이메일 동작을 보존한다.
@@ -110,7 +112,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 ## U8 — Elasticsearch / Logstash / Kibana
 
 - 범위/파일: Compose ELK 이미지와 logstash pipeline, 관련 로그 검증 fixture.
-- 진입/상태/전파: 공식 호환 매트릭스에 따라 8.14.3부터 필요한 중간 8.x를 확정하고 Upgrade Assistant/reindex/snapshot을 거쳐 9.5.7 후보로 이동한다. Nginx log→Logstash→index→Kibana search가 동일 필드/시간을 유지해야 한다.
+- 진입/상태/전파: 공식 필수 경로 **8.14.3 → 최신 8.19.x → 9.5.7**로 이동한다. U0가 8.19 exact patch/digest를 freeze하며 임의의 다른 중간 8.x로 대체하지 않는다. 각 지원 경로·세 구성요소 호환 매트릭스와 Upgrade Assistant/reindex/snapshot을 검증한다. Nginx log→Logstash→index→Kibana search가 동일 필드/시간을 유지해야 한다.
 - clear/실패: 인증/TLS 실패, pipeline reject, 재기동 중 replay/중복 처리와 index 오류를 확인한다. 폐기 index·retention 변경은 별도 정책 결정 없이 하지 않는다.
 - 사용자 결과: 오류 조사에 필요한 로그를 계속 조회할 수 있다.
 - 검증: 세 이미지의 같은 version, ARM64/AMD64 manifest/digest, snapshot restore, 모든 critical deprecation 해결, fixture log 유입 count/query 비교. 지원 중간 경로 미확정 또는 snapshot 복구 실패면 G6 차단.
@@ -128,6 +130,6 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 
 ## 위험과 종료 조건
 
-최신 안정 버전은 구현 시점에 변할 수 있다. [레지스트리 snapshot](registry-snapshot.json)은 조사 근거이며 install lock이 아니다. 전체 최신 후보 중 하나라도 지원/호환성 실패면 정확한 실패 항목과 대체 조합을 제시하고 전체 최신화 완료를 보류한다. P0 안전 계약과 API/data 계약을 약화해 진행하지 않는다.
+최신 안정 버전은 구현 시점에 변할 수 있다. [레지스트리 snapshot](registry-snapshot.json)은 조사 근거이며 install lock이 아니다. 전체 최신 후보 중 하나라도 지원/호환성 실패면 정확한 실패 항목과 대체 조합을 제시하고 전체 최신화 완료를 보류한다. G0 안전 계약과 API/data 계약을 약화해 진행하지 않는다.
 
 현재 완료 가능한 것은 계획 문서 검토와 PR 제출뿐이다. 구현 결과·성능·빌드 성공·DB 복구 성공은 이번 계획 PR의 완료 조건이 아니며 실행한 것처럼 표시하지 않는다.

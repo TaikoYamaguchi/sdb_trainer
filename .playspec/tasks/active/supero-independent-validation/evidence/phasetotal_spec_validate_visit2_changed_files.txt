@@ -1,0 +1,14 @@
+.playspec/tasks/active/supero-independent-validation/completions/index.yaml
+.playspec/tasks/active/supero-independent-validation/task.yaml
+docs/features/supero-stack-upgrade/total-spec-validation.yaml
+.playspec/tasks/active/supero-independent-validation/completions/0003-total_spec_patch.md
+.playspec/tasks/active/supero-independent-validation/evidence/phasetotal_spec_patch_changed_files.txt
+.playspec/tasks/active/supero-independent-validation/evidence/phasetotal_spec_patch_git_diff_stat.txt
+.playspec/tasks/active/supero-independent-validation/evidence/phasetotal_spec_patch_git_status.txt
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_before_complete.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_prompt.md
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_patch_prompt.md.meta.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_validate_visit2_before_complete.yaml
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_validate_visit2_prompt.md
+.playspec/tasks/active/supero-independent-validation/snapshots/phasetotal_spec_validate_visit2_prompt.md.meta.yaml
+docs/features/supero-stack-upgrade/independent-review.md

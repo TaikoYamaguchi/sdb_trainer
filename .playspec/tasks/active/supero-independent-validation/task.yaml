@@ -3,9 +3,9 @@ title: Supero PR4 별도 세션 독립 검토 및 스펙 보완
 workflow: total-plan
 status: active
 workflowMode: linear
-currentPhase: total_spec_patch
+currentPhase: phase_plan_create
 createdAt: 2026-12-06T04:50:03.680Z
-updatedAt: 2026-12-06T04:50:21.603Z
+updatedAt: 2026-12-06T04:52:43.407Z
 paths:
   taskRoot: .playspec/tasks/active/supero-independent-validation
   projectDocRoot: docs/features/supero-independent-validation
@@ -37,17 +37,41 @@ phaseHistory:
       - snapshots/phasetotal_spec_validate_prompt.md
     result: needs_revision
     visitCount: 1
+  - phase: total_spec_patch
+    status: completed
+    completedAt: 2026-12-06T04:51:10.245Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_patch_git_status.txt
+      - evidence/phasetotal_spec_patch_git_diff_stat.txt
+      - evidence/phasetotal_spec_patch_changed_files.txt
+    snapshotFiles:
+      - snapshots/phasetotal_spec_patch_before_complete.yaml
+      - snapshots/phasetotal_spec_patch_prompt.md
+  - phase: total_spec_validate
+    status: completed
+    completedAt: 2026-12-06T04:52:43.407Z
+    evidenceFiles:
+      - evidence/phasetotal_spec_validate_visit2_git_status.txt
+      - evidence/phasetotal_spec_validate_visit2_git_diff_stat.txt
+      - evidence/phasetotal_spec_validate_visit2_changed_files.txt
+      - reviews/phasetotal_spec_validate_visit2_artifacts/0-supero-stack-upgrade_total_spec.md
+      - reviews/phasetotal_spec_validate_visit2_validation.yaml
+    snapshotFiles:
+      - snapshots/phasetotal_spec_validate_visit2_before_complete.yaml
+      - snapshots/phasetotal_spec_validate_visit2_prompt.md
+    result: approved
+    visitCount: 2
 stateSync:
-  lastKnownGitHead: 50193fdf10a4436c4b55cd517895773297859a9a
-  lastCompletedAt: 2026-12-06T04:50:21.603Z
+  lastKnownGitHead: 9e0ab24fa062ba8e4a0b11dd517f290eb0528da7
+  lastCompletedAt: 2026-12-06T04:52:43.407Z
 rollback:
   lastSafePoint:
-    id: phasetotal_spec_validate_2026-12-06T04-50-21-603Z
-    createdAt: 2026-12-06T04:50:21.603Z
+    id: phasetotal_spec_validate_2026-12-06T04-52-43-407Z
+    createdAt: 2026-12-06T04:52:43.407Z
     phase: total_spec_validate
-    gitHead: 50193fdf10a4436c4b55cd517895773297859a9a
-    taskSnapshotFile: snapshots/phasetotal_spec_validate_before_complete.yaml
-    promptSnapshotFile: snapshots/phasetotal_spec_validate_prompt.md
+    gitHead: 9e0ab24fa062ba8e4a0b11dd517f290eb0528da7
+    taskSnapshotFile: snapshots/phasetotal_spec_validate_visit2_before_complete.yaml
+    promptSnapshotFile: snapshots/phasetotal_spec_validate_visit2_prompt.md
 contextRefs:
   - path: .playspec/tasks/active/supero-independent-validation/sources/source_problem.md
     role: source-problem

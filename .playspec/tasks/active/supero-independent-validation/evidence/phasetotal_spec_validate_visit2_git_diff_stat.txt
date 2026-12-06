@@ -1,0 +1,4 @@
+ .../completions/index.yaml                         | 21 +++++++++++
+ .../active/supero-independent-validation/task.yaml | 30 ++++++++++-----
+ .../total-spec-validation.yaml                     | 43 ++++++++++------------
+ 3 files changed, 61 insertions(+), 33 deletions(-)
