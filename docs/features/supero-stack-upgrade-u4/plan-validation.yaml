@@ -1,0 +1,66 @@
+version: 1
+taskId: supero-stack-upgrade-u4
+phaseId: implementation_plan_validate
+summary: |-
+  Independent reviewer session /root/u4_plan_validation reviewed commit 56cbf8f342f50d5c1e0ca2f4c1ad3ea464923319. The plan and specification hashes below match the working tree. The merged U3 baseline ce06857314eb302ea4adf6f0f0883cc69a17cdcf is an ancestor.
+
+  B1 · Blocker. Step 3 allows delivery again after a freshly acknowledged binding. A failed or unconfirmed clear for account A followed by account B registering the same installation ID satisfies that rule while A's server binding can still exist. The frozen API updates only the authenticated user's row (backend/app/db/crud.py:184–189). The history/comment senders use the saved installation target and OS-displayable notification text (backend/app/db/crud_history.py:20–27 and crud_comment.py:63–75). The Firebase Messaging 17.1.0 public API documents that register and unregister callbacks return installation IDs and offers no guarantee that the next registration yields a different ID (lib/src/messaging.dart:179–212). Rejecting a tap or filtering foreground Dart events cannot suppress a background OS notification. Patch step 3 to persist unresolved delivery cleanup before erasing the local association, define convergence across restart with the same or a different installation ID, and keep the affected registration disabled until a safe release condition is established. Specify what happens if native unregister is unconfirmed or the old ID reappears after register, including temporary native exposure. Separate intended suppression from confirmed suppression. Keep the real-device row blocked where native behavior cannot be established. Exercise failed server clear, process restart and the second account with a reused ID and no replay of A's bearer.
+
+  B2 · Blocker. Step 5 gives notice uploads a route owner and cancelable transfer, but specifies only picker/gesture guards for other routes. The actual feed submit starts an image-list edit, comment edit and optional multipart upload independently, clears staged input and immediately pops (flutter/lib/src/utils/feedCard.dart:548–578). Program submission creates a program, starts the later poster upload inside its callback and immediately pops (flutter/lib/pages/exercise/upload_program.dart:446–480). The profile dialog invokes its own transfer through util.dart:45–55. A blanket cancel-on-pop would cancel successful user submissions or permit a partially saved edit. Guarding the picker alone leaves requests running after user abandonment. Patch step 5 to name these submit owners and the request ordering, distinguish normal completion from explicit abandonment/disposal, bind each transfer to its captured account, define what a definite or uncertain partial write permits next, and verify actual cancellation/stale publication at each affected submit boundary. A retained owner or delaying the programmatic pop until acknowledgement are both feasible within the existing screens.
+
+  B3 · Blocker. Step 6 specifies rapid-tap counts and successful UI observation but leaves error and mutation ownership for feed writes to the implementer. The like button sends an unawaited write and immediately changes local lists (flutter/lib/src/utils/feedCard.dart:1638–1658). The comment button appends locally and clears the draft before its create reply (same file:1804–1824). The server's append and comment create/count increment are separate non-idempotent operations (backend/app/db/crud_history.py:108–121 and crud_comment.py:30–52). A dropped reply can leave a real comment plus an apparently retryable draft or an incorrect visible count. Patch step 6 to identify the single in-flight owner for a feed gesture, decide acknowledgement and refresh behavior for rejection versus an unknown write, and guard disposal/account changes. Define when the user can make a second legitimate gesture without blindly resending a possibly committed comment or like. Drive the real controls against delayed, rejected and committed-with-lost-reply fixtures and assert final content, count and wire operations.
+
+  Evidence and limits. The original issue source points to total and phase plan at ee6e6869d031b11dfc5d9ef20dfc5cbb108e1020. Their SHA-256 values match the linked source. The current phase plan lines 73–81 and total specification lines 129–130 retain U4 ownership of full G3/G4. The review traced login, deletion, account restoration, foreground/tap registration, notice submission, feed and program mutations, inspected predecessor result records, and read the pinned Firebase Messaging API locally. The proposed account generation/epoch checks, ambiguous notice-create handling, locked build matrix and fixture versus sandbox reporting have concrete expected outcomes. Plan review used static evidence. New product tests, device delivery, signer/provisioning and runtime acceptance were not executed or established here. Live rows remain independently required for release. Backend schema or provider trust-contract changes are outside scope.
+
+  Correctness 24/30, contracts 20/25, failure handling 15/20, testability 13/15, scope 10/10. Score 82/100. Verdict needs_revision. B1, B2 and B3 remain open against these exact plan bytes.
+dimensions:
+  - name: correctness
+    earned: 24
+    max: 30
+    evidence:
+      - 'plan.md:8–12 and spec.md:19–30,38–42 specify owner checks for auth, eligible notification taps and a notice create/upload sequence.'
+      - 'backend/app/db/crud.py:184–189, flutter/lib/src/utils/feedCard.dart:548–578, flutter/lib/pages/exercise/upload_program.dart:446–480 and flutter/lib/src/utils/feedCard.dart:1638–1658,1804–1824 establish divergent effects in the three cases above.'
+    deductions: 'Six points for enabling a potentially shared delivery target and failing to identify normal completion and reconciled publication at the media and feed submit paths.'
+  - name: contracts
+    earned: 20
+    max: 25
+    evidence:
+      - 'plan.md:8–11 specifies the active session, bearer, receipt and acknowledged notice ID boundaries; spec.md:38–41 defines the legacy generic Feed and notice reconciliation limits.'
+      - 'Firebase Messaging 17.1.0 lib/src/messaging.dart:179–212, backend/app/db/models.py:35 and crud.py:184–189 identify the native installation and per-user server binding as separate contracts.'
+      - 'flutter/lib/src/utils/feedCard.dart:548–578,1804–1824 and flutter/lib/pages/exercise/upload_program.dart:446–480 identify the active media and feed owners.'
+    deductions: 'Five points for missing durable ownership/release conditions after an unresolved clear and missing transfer or gesture ownership across actual submit boundaries.'
+  - name: failure_handling
+    earned: 15
+    max: 20
+    evidence:
+      - 'plan.md:8–11 distinguishes expiry from network loss and a notice rejection from an uncertain upload; spec.md:39–42 requires fail-closed delivery, scoped revocation and ambiguous-write handling.'
+      - 'backend/app/db/crud_history.py:108–121, crud_comment.py:30–52 and flutter/lib/src/utils/feedCard.dart:548–578,1638–1658,1804–1824 establish partial-write and dropped-response cases.'
+    deductions: 'Five points for the same-installation cleanup failure across restart, partial non-notice submissions and the absence of a disposition for ambiguous feed writes.'
+  - name: testability
+    earned: 13
+    max: 15
+    evidence:
+      - 'plan.md:7–13 and spec.md:44–55 cover before/after diagnostics, release targets, command and product evidence, a loopback receiver for notices, and distinct per-platform fixture/device observations.'
+      - 'Steps 3, 5 and 6 lack explicit expected outcomes for an unresolved A binding followed by B on the same installation, route-pop versus abandonment for actual multipart callers, and uncertain feed acknowledgements.'
+    deductions: 'Two points for these missing scenario-specific assertions. Build and device evidence is appropriately scheduled for implementation.'
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - 'plan.md:13–19, spec.md:44–57, total specification G3/G4, phase-plan U4, and U1/U2/U3 results assign the two release builds, full runtime matrix, sandbox restrictions and rollback correctly.'
+    deductions: 'Full credit. Actual device and signed archive rows remain required, and public trust, deployment and backend schema remain outside the proposed implementation.'
+score: 82
+blockers:
+  - 'B1: Define durable recovery and native suppression when an old server binding may survive and the installation ID may be reused.'
+  - 'B2: Decide actual feed, program and profile transfer ownership, normal completion versus cancellation, and partial-result handling.'
+  - 'B3: Decide gesture ownership and rejection/ambiguous-write recovery for real feed like and comment callers.'
+result: needs_revision
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: 'The current plan leaves decisions about delivery identity, multipart submit lifetimes and non-idempotent feed mutations open despite concrete frozen repository contracts and explicit U4 failure-path requirements.'
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u4/plan.md
+    sha256: 2852326be097331b9e1804a4c8c148fc3b033d03e6334571b9000b505512e9ee
+  - path: docs/features/supero-stack-upgrade-u4/spec.md
+    sha256: 30d1d787fb599d9c0eb148aa71e0d9a0a973485e4c266717437e3b0689a51273
