@@ -57,3 +57,9 @@ The first independent full run reproduced 47 passing tests and the saved schema 
 The live PyPI recheck on December 6 confirmed that Firebase Admin 7.8.0 pins HTTPX 0.28.1 and HTTPX 0.29.0 remains the latest. U1 uses E-U0-HTTPX-001. U4/U9 retain the published-pair recheck and full-latest gate. The suite reports framework, UTC helper and FCM token deprecations. Real provider delivery, devices, Nginx, broker processing, production data, migrations and deployment belong to other phases and were not exercised. The real initial_data seed was not executed. Its pre-existing create_history argument mismatch is outside this test, which uses a synthetic population function to verify the standalone transaction. There is no applicable npm script in this backend.
 
 Rollback restores the server sources and original dependency pins at the merged U0 revision together. The reference baseline Python image digest is `sha256:9392c19067a0fc7e64ba20f7f35edf14a9002ede2a2b23e121bdba49e3252601`. No database migration accompanies this change.
+
+## Final branch check
+
+Independent focused review reproduced the 50-test pass, all 104 package versions, the negative and positive G0 checks, raw captures and the corrected error envelope on the real route. The reviewer verified the refreshed evidence at `33ce73be` and confirmed resource cleanup. See `focused-tests-review.md`.
+
+The final comparison against fetched origin/master passed the whitespace and ancestry checks. The server, test and harness bytes match the independently exercised `324fd16d` revision. The earlier fixes already addressed the identified transaction, validation and fixture defects. Additional refactoring would expand the reviewed changes without closing a finding. Issue #6’s registered worktree remains on its issue branch, and the primary checkout is on master.
