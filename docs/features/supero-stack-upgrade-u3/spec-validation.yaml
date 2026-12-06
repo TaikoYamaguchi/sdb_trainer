@@ -2,61 +2,61 @@ version: 1
 taskId: supero-stack-upgrade-u3
 phaseId: tech_spec_validate
 summary: |
-  Independent re-review by /root/u3_spec_review for issue #8 and queue job job_20261206T180146Z_e521691d31a2. Evaluated commit 45c9a191f3f2ab76007bb2e304ca96034ea28e34, spec raw SHA-256 69b1a2399fc124cf14ee21b1c0757fd1050341646b02e77a12e0d41cf3f4a6c0.
+  Independent technical-spec review by /root/u3_spec_review, issue #8, job job_20261206T180146Z_e521691d31a2. Reviewed commit 20c1597839ecd76e6f32e34a1f4e86e28b4f322b and raw spec SHA-256 963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2.
 
-  Low — Line 19 says to configure the scene manifest and storyboard to use “that class.” The immediately following sentence selects the built-in FlutterSceneDelegate and Main storyboard. In the pinned SDK the manifest selects those two independently. The storyboard's root is FlutterViewController, while AppDelegate's didInitializeImplicitFlutterEngine registers plugins on engineBridge.pluginRegistry. Optional clarification is to name the two manifest fields and registration method separately and retain Main's existing root controller. The selected classes, existing storyboard and pinned SDK migration determine the implementation. No blocker remains.
+  Findings, highest severity first. No blocker or medium finding remains.
+  1. Low — Line 19 says Kakao exchanges and saves the token “before returning to Dart.” Its Swift delegate returns a callback URL. The SDK's Dart UserApi performs the exchange and awaits its token manager before the Supero login method resumes. “Before the awaited Kakao login returns to the Supero app” would identify the precise boundary. The assigned state ownership, stale-attempt outcome and verification obligations are correct.
+  2. Low — The same paragraph could distinguish the manifest's scene-delegate class from the storyboard's root controller explicitly. The pinned migrator selects FlutterSceneDelegate and Main through separate fields, and Main instantiates FlutterViewController. Both implementation choices already follow from the specified migrator and existing storyboard. Read “Today” in that paragraph as the merged U2 input named at line 7; the reviewed U3 revision already carries an updated AppDelegate.
 
-  Confirmed from the revised bytes that the app selects CocoaPods with the nested flutter.config.enable-swift-package-manager setting, binds Firebase 12.19.3 and excludes the SwiftPM integration/alternate 13.2.0 graph. Plugin podspecs own the native Google products. Darwin path_provider uses Dart FFI and the objective_c build hook, whose packaging must be checked separately. Missing required pod support or a different Firebase version reopens the decision. The candidate lock is replayed in a second clean Pods installation; the normal Flutter build commands must preserve the reviewed graph.
+  Disposal trace. In the frozen 2.1.0 packages, KakaoFlutterSdkAuthPlugin.swift:24–32,40–47,63–76 forwards an OAuth URL to a stored completion. The Dart SDK also implements web-account authorization. user_api.dart:69–88,121–143 obtains a code and calls issueAccessToken and TokenManagerProvider.instance.manager.setToken before returning. token_manager.dart:11–20,46–55,99–112 uses its own preferences-backed encrypted token store. Disposing Supero's login widget invalidates its epoch. The Dart calls already in flight can still succeed, invoke a fallback, or call UserApi.me before _social sees the disposal. The spec explicitly assigns this provider state, related cleanup and fresh retry to U4.
 
-  Confirmed that a return to a current attempt may complete, whereas a callback after disposal or process death cannot start a user exchange, write an authorized session or open a protected route. Existing-session restore and fresh retry are specified independently. U3 traces the delegate, plugin registration, source guards and compiled wiring. U4 owns provider/device warm, cold, orphaned callback and retry tests. The logout record, physical Keychain pair and server-side workout paths have explicit same-signer update, retention and restart checks. The U3 built-plist checks now require remote-notification in each product and effective PERMISSION_NOTIFICATIONS=1 for the permission plugin.
+  Supero authorization trace. login.dart:267–279 checks both mounted and the attempt epoch before starting the app exchange. user_repository.dart:45–54,69–77 checks the epoch after the response and verifies the returned account before activation. AccountSessions.activate uses a generation check and confirms the durable record, with compensating revocation if the epoch changes mid-operation. _finishLogin and initializeAccountProviders guard app state and navigation. userLogOut initiates Supero revocation and closes its protected UI. A return after process death has no surviving Kakao completion or Supero attempt. A valid pre-existing Supero session has a separate verified restore path. The spec makes no claim that Supero logout revoked a Kakao token or recalled a request that had already been sent.
 
-  The current issue #8 record, including operator comment 7462218904, and the checkout agree on the iOS 15.0 candidate, impact on iOS 13–14 users, unknown population, U3 PR and U9 handoff, and a new decision if resolution requires a higher minimum. The merged U2 commit dd2eb13269ec1338ed272758a3819ef19e3a7ba3 is an ancestor. The total specification and phase plan have raw SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. The issue body supersedes the earlier outer hashes in the cached source_problem.md; the U3 requirements agree. The reviewed lock has SHA-256 b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca and Runner.entitlements has SHA-256 194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e.
+  Requirement checks. The checkout descends from merged U2 dd2eb13269ec1338ed272758a3819ef19e3a7ba3 and retains its login/session sources. Outer total spec raw SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac match the current issue. Flutter SDK HEAD 7ba05ddf9b7af365a5d690bd7c42718d74a17a75, pub lock b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca and entitlements 194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e match the declared inputs. The app selects CocoaPods and the checked-in Podfile.lock (842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92) records Firebase/CoreOnly 12.19.3. Issue comment 7462218904 covers the 15.0 candidate only; the spec carries iOS 13–14 impact/unknown counts to the PR and U9 and escalates a higher effective minimum. The two unsigned build gates, repeated clean Pods replay, artifact checks, iPhone/iPad identity, notification and workout contracts agree with the approved outer U3 scope.
 
-  Verification limits. This review checked requirements, current repository source and configuration references, cached locked plugin sources, and the Flutter SDK at 7ba05ddf9b7af365a5d690bd7c42718d74a17a75. Job 146069771816 recorded host tool availability only. Native resolution, binary minima, clean replay and both compilations remain U3 implementation evidence. Signed update, launch, provider outcomes and workout/notification retention remain U4/U9 evidence. No protected production configuration was inspected and no app, device or provider was contacted. Database, infrastructure and release changes are outside U3.
+  Verification limits. This was a review of specification readiness against source and the current operator record. It did not execute the native builds or independently attest a hosted result, authenticate to a provider, inspect production configuration, or use a device. This verdict does not advance partial G3-iOS. Native evidence needs its own independent evaluation. Signed same-signer update, launch, provider cleanup/retry, workout retention and actual push/tap outcomes remain U4/U9 gates. Server, infrastructure and release operations are outside U3.
 
-  Score 99/100 (30 + 24 + 20 + 15 + 10). Verdict approved for technical-spec readiness. Unresolved blockers: none.
+  Score 98/100 (29 + 24 + 20 + 15 + 10). Verdict approved. Unresolved blockers: none.
 dimensions:
   - name: correctness
-    earned: 30
+    earned: 29
     max: 30
     evidence:
-      - "spec.md:7–15,27–31; https://github.com/TaikoYamaguchi/sdb_trainer/issues/8#issuecomment-7462218904; flutter/.flutter-version, flutter/pubspec.lock, flutter/ios/Podfile:2,40–44, Runner.xcodeproj/project.pbxproj and Flutter/AppFrameworkInfo.plist."
-      - "Frozen firebase_core 5.2.0, google_sign_in_ios 6.4.0 and image_picker_ios 0.8.13+16 podspecs specify iOS 15.0; Flutter SDK packages/flutter_tools/lib/src/ios/migrations/ios_deployment_target_migration.dart."
-    deductions: "Full credit. The floor, its support impact, escalation, tool and application identities and qualified gate match the sources."
+      - "spec.md:7–15,19,27–31; https://github.com/TaikoYamaguchi/sdb_trainer/issues/8#issuecomment-7462218904; flutter/pubspec.lock; Kakao 2.1.0 user_api.dart:69–88,121–143 and KakaoFlutterSdkAuthPlugin.swift:24–32."
+    deductions: "1 point for locating the return at the Dart boundary. Both the Kakao SDK logic that persists the token and the Supero code awaiting it are Dart. The specified app-state outcomes remain accurate."
   - name: contracts
     earned: 24
     max: 25
     evidence:
-      - "spec.md:14–15,19–23,30–32; firebase_core 5.2.0 ios/firebase_sdk_version.rb:6 and ios/firebase_core/Package.swift:11; google_mobile_ads 9.2.0 podspec:18 and google_sign_in_ios 6.4.0 podspec:25; path_provider_foundation 2.6.0 pubspec.yaml and objective_c 9.6.4 hook/build.dart."
-      - "Flutter SDK packages/flutter_tools/lib/src/flutter_manifest.dart:614–616, src/migrations/uiscene_migration.dart:182–183,282–286; flutter/ios/Runner/Base.lproj/Main.storyboard:13 and Runner/AppDelegate.swift."
-    deductions: "1 point for the ambiguous storyboard/scene class reference in line 19. The named SDK migration and existing root controller resolve it. Dependency ownership, engine lifecycle, registration, storage and signing boundaries are fixed."
+      - "spec.md:14–15,19–23,30–32; flutter/ios/Runner/AppDelegate.swift:5–16 and Runner/Base.lproj/Main.storyboard:13; pinned Flutter packages/flutter_tools/lib/src/migrations/uiscene_migration.dart:182–183,282–286."
+      - "flutter/pubspec.yaml:122 and ios/Podfile.lock:22,105–114,146; locked firebase_core 5.2.0 ios/firebase_sdk_version.rb:6 and ios/firebase_core/Package.swift:11; path_provider_foundation 2.6.0 pubspec.yaml and objective_c 9.6.4 hook/build.dart."
+    deductions: "1 point for the scene-class/storyboard wording. Registration, runtime forwarding, choice of manager, native-asset ownership, app storage and entitlement contracts are determinate."
   - name: failure_handling
     earned: 20
     max: 20
     evidence:
-      - "spec.md:14,19–23,27,31–32; flutter/lib/pages/login/login.dart:249–279,382–399,424; flutter/lib/src/utils/account_session.dart:68–124,239–270."
-      - "Locked KakaoFlutterSdkAuthPlugin.swift:6,24–28,76 and GoogleSignInPlugin.swift:118,448; pinned FlutterSceneLifeCycle.mm:212–240 and FlutterPluginAppLifeCycleDelegate.mm:156–189."
-    deductions: "Full credit. The spec defines the stale, orphaned, canceled, unauthorized, failed-restore and successful-clear outcomes; a higher minimum, missing native prerequisites and failed compile have explicit dispositions."
+      - "spec.md:19–23,27–32; flutter/lib/pages/login/login.dart:249–336,382–415,422–424,437–471; flutter/lib/repository/user_repository.dart:45–54,69–77; flutter/lib/src/utils/account_session.dart:68–124,141–154,191–233,239–270,276–305; flutter/lib/src/utils/util.dart:30–42."
+      - "Locked kakao_flutter_sdk_auth 2.1.0 token_manager.dart:11–20,46–55,99–112 and KakaoFlutterSdkAuthPlugin.swift:6,24–47,63–76,113–129; kakao_flutter_sdk_user 2.1.0 user_api.dart:69–88,121–143,253–267."
+    deductions: "Full credit. The revised contract covers active, disposed, canceled and orphaned returns for the app, independently owned SDK effects, failed account restoration, successful logout and a fresh attempt."
   - name: testability
     earned: 15
     max: 15
     evidence:
-      - "spec.md:19,27–32; firebase_messaging 17.1.0 example/ios/Runner/Info.plist:27–31, iOS FLTFirebaseMessagingPlugin.m:946–965; permission_handler_apple 9.6.5 PermissionHandlerEnums.h:73–74; flutter/lib/main.dart:31–45,203–212."
-      - "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47645624786/job/146069771816; approved phase plan U3/U4 and total spec G3/G4."
-    deductions: "Full credit. Two normal build commands, clean-install replay, per-bundle and actual compile-flag assertions, artifact digests and separate signed-device tests yield observable pass conditions."
+      - "spec.md:19,23,27–32; docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md:63–79; frozen firebase_messaging 17.1.0 example/ios/Runner/Info.plist:27–31; permission_handler_apple 9.6.5 PermissionHandlerEnums.h:73–74."
+    deductions: "Full credit. Two platform products, effective settings, deployment lock replay, exact runtime ownership and built-plist checks are observable. U4 has distinct disposal, post-termination, stale URL, retry, signed-update and notification cases."
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - "spec.md:3,23,27–32; docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md:63–79; docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md:125–133; merged PR #18."
-    deductions: "Full credit. U3 owns unsigned native configuration and compilation. U4 owns signed devices and actual providers; U9 integrates the full results. The isolation and rollback requirements preserve those limits."
-score: 99
+      - "spec.md:3,19–23,27–32; approved phase plan U3/U4/U9 and total spec G0–G7; https://github.com/TaikoYamaguchi/sdb_trainer/issues/8."
+    deductions: "Full credit. Native integration and compile evidence remain in U3. Runtime provider behavior, device updates and full integration retain their assigned U4/U9 ownership."
+score: 98
 blockers: []
 result: approved
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "One low wording ambiguity remains about which component names the scene delegate. Concrete SDK migration values and the selected built-in delegate establish the intended behavior."
+  summary: "Two low-level wording issues remain about the SDK-to-application return and the identification of the scene delegate. Neither leaves an ownership or acceptance decision open."
 artifacts:
   - path: docs/features/supero-stack-upgrade-u3/spec.md
-    sha256: 69b1a2399fc124cf14ee21b1c0757fd1050341646b02e77a12e0d41cf3f4a6c0
+    sha256: 963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2
