@@ -38,6 +38,10 @@ The tests exercise the app's login and logout pages, restored workout, notificat
 
 Phase 9 compared the branch to the freshly fetched master at `b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f`. In the release workflow, three commands now use the `retry` variable that the same shell step already sets for Gradle dependency inspection. The dependency, APK and AAB invocations use the same absolute helper path, arguments and error handling. After expanding that variable, the before/after workflow text was byte-identical. YAML parsing, Bash syntax and the equivalence check passed at `ae2e41bd31127eb76eb8f027eb4b687fa8aac3de`. The Flutter and vendored Android storage trees match the verified release. The session, editor, notification and migration paths keep their separate lifecycle and retry rules. A shared implementation across these paths would change their behavior or ownership.
 
+## Draft PR preparation
+
+The implementation, focused tests and safe-refactor reports identify their exact reviewed source revisions. The independent reviewer exercised six shell cases for the final verification command change, including throttle recovery, quoted paths and failure propagation. The branch descends from the merged U1 source on master. The planned review base is `master`. The phase-specific findings and recipes are recorded with the corresponding U2 artifacts. Existing repository instructions already cover independent review, so this phase does not add reusable agent guidance. [Implementation](evidence/implementation-final-review-6f64b6e9.md) · [Focused tests](evidence/focused-tests-review-39171d44.md) · [Safe refactor](evidence/safe-refactor-review-d1493d73.md)
+
 ## Handoff and rollback
 
 JDK 17 verified the AAB through its file-based JAR reader. Its diagnostic also reported POSIX attributes and a ZIP layout in which the streaming JarInputStream reader could not find the manifest or recognize 858 signed entries seen by the file-based reader. Android SDK tools reported an XML v3 reader encountering v4 metadata. Bundle validation, bundle-derived application inspection and the API 24 run succeeded. No store upload was performed.
