@@ -512,8 +512,16 @@ class _ProgramUploadState extends State<ProgramUpload> {
         }).patchFamousImage();
       }
       if (!mounted || !current()) return;
-      _famousdataProvider.getdata();
-      _famousdataProvider.emptytags();
+      final programs = context.read<FamousdataProvider>();
+      final refreshed = await programs.getdata();
+      if (!mounted || !current()) return;
+      if (refreshed == false) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text('등록되었습니다. 프로그램 목록을 불러올 수 없습니다.'),
+          action: SnackBarAction(label: '다시 불러오기', onPressed: () {
+            if (AccountSessions.platform.current(epoch)) programs.getdata();
+          })));
+      }
+      programs.emptytags();
       Navigator.of(context).popUntil((route) => route.isFirst);
     } catch (error) {
       if (!mounted || !current()) return;

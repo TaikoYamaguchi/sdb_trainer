@@ -612,8 +612,18 @@ class FeedCardState extends State<FeedCard> {
           onProgress: (sent, total) { if (current() && total > 0) setState(() => _uploadProgress = sent / total); }).patchHistoryImage();
       }
       if (!mounted || !current()) return;
-      _historyProvider.getdata();
-      _historyProvider.getHistorydataAll();
+      final history = context.read<HistorydataProvider>();
+      Future<bool> refresh() async {
+        if (!AccountSessions.platform.current(epoch)) return false;
+        final results = await Future.wait([Future<bool?>.value(history.getdata()), Future<bool?>.value(history.getHistorydataAll())]);
+        return !results.contains(false);
+      }
+      final refreshed = await refresh();
+      if (!mounted || !current()) return;
+      if (!refreshed) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text('저장되었습니다. 피드를 불러올 수 없습니다.'),
+          action: SnackBarAction(label: '다시 불러오기', onPressed: refresh)));
+      }
       _tempImgStrage.resetimg();
       _popProvider.gotoonlast();
       final navigation = _popProvider;
