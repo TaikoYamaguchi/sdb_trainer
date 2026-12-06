@@ -1,0 +1,201 @@
+{
+  "purpose": "Independent comparison inputs for the OSS-only scratch implementation. Expected values are derived from tracked app code and versioned public API contracts. Candidate screen observations are still required.",
+  "pre_upgrade_commit": "b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f",
+  "flutter_tree": "129248e528cf65e4872217c70f43d1a9a1ad9390",
+  "source_sha256": {
+    "flutter/lib/pages/mystat/weight_card.dart": "9d7816197a9bf2e839bc84ec7994f511e41b0d01b40d2cb4c14104bceba2e0c5",
+    "flutter/lib/pages/mystat/my_stat.dart": "680ce633e796f34abd49e723c9927d2e70e1bfdbfae95e7fb7c3aa44d7548082",
+    "flutter/lib/pages/statistics/statics.dart": "d7246631eebcf915d86f702856390d94c8b3929297132cd543acd9a6993a594c",
+    "flutter/lib/pages/search/exercise_guide.dart": "e7c8ac571cfbc9f5b89f7d8f523e4eb446cffe1bceaf5cd724bc518d196f86ae",
+    "flutter/lib/providers/chartIndexState.dart": "0fe1d654df5711764adb9d8e21ba13b9e16bef74e687b879047a53c3c5bfe290",
+    "flutter/pubspec.lock": "622077722f4bea41a8fe798d371151a636cf3cd69bae355ca0d1c28a72353783"
+  },
+  "public_api_documents": [
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/ZoomPanBehavior/maximumZoomLevel.html",
+      "sha256": "d1287a39523ae3eb989e1f6c371fa7ef472008c68aa4cd00aa2c6e713174c60d",
+      "meaning": "0 to 1 bound on zoom."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/ChartAxis/initialZoomFactor.html",
+      "sha256": "a98e192d2a648df73d7cacc888819be9cf0ee21953d35bb28f16842ece3775d7",
+      "meaning": "Fraction of total axis range visible. The documented controller example also changes this value after load."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/ZoomPanBehavior/zoomByFactor.html",
+      "sha256": "893ba544f5c53df46671b20be0bc5c5e5c18fe959387cb0af6b86bcc8744ea61",
+      "meaning": "The public method clamps the requested axis zoom factor at maximumZoomLevel before assigning it to eligible axes."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/ZoomPanBehavior/zoomMode.html",
+      "sha256": "0cf9bd15e03553d80e380b632e53e12ac3d66bc2a2a4d2eda1d4f3373fb313dc",
+      "meaning": "Default eligible axes are x and y."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/DateTimeAxis/intervalType.html",
+      "sha256": "91354d403f361ee3f2a3518e7d84736baa0e78492b05e62575581fecb283a110",
+      "meaning": "The default automatic interval depends on the data."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/DateTimeAxis/dateFormat.html",
+      "sha256": "ba9c85681cd3cf5ed858d88a0057b568c96d76bf8f46c5ceaea11d523508ffb4",
+      "meaning": "Date axis labels use a date/time formatter."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/ChartAxis/enableAutoIntervalOnZooming.html",
+      "sha256": "ce9b3187abf228c3f050941fb60e4028b31b80c549bb61353fecd4307722c193",
+      "meaning": "Automatic intervals on zoom are enabled by default."
+    },
+    {
+      "url": "https://pub.dev/documentation/syncfusion_flutter_charts/32.2.9/charts/Legend/toggleSeriesVisibility.html",
+      "sha256": "c4b0576a5d10f990ba9445f20fd834ef47215e00b9cbfb505c528dfcd514383d",
+      "meaning": "Legend taps toggle visibility by default."
+    }
+  ],
+  "observations_required": {
+    "screens": [
+      "my_stat / WeightCard",
+      "statistics body card",
+      "statistics compact body chart",
+      "exercise guide chart and detail consumer"
+    ],
+    "axes": "Use elapsed dates for relative point separation. Inspect localized, adaptive date-axis labels in light and dark themes. Record the actual tick positions/text and visible interval before and after interaction.",
+    "zoom": "Use the measured full plotted axis range as denominator, including any axis padding. After repeated pinch/double tap/rectangle interactions, compare both eligible axes with the 0.7 visible-range lower bound from the API contract. Verify panning stays within the full domain and an independent post-zoom hit selects the expected source point. Report any gesture-specific exceptions or unresolved behavior. A synthetic 2.5 scale cap is insufficient.",
+    "style": "Measure bottom legend placement, goal switching, actual-line gradient and color stops, 5-unit line, 6-by-6 markers, 3-unit marker borders and theme values against each tracked widget. Inspect the grey body / white exercise selection fill with the red 2-unit border.",
+    "lifecycle": "Drive the exercise guide tooltip callback, original point index, post-frame ChartIndexProvider, displayed date and sets/1RM, reset to the complete list on route disposal or changed data. Verify actual visible state after each interaction."
+  },
+  "fixtures": [
+    {
+      "kind": "body",
+      "rows": [],
+      "expected_y_min": 0
+    },
+    {
+      "kind": "body",
+      "rows": [
+        [
+          "2026-01-01",
+          77,
+          75
+        ]
+      ],
+      "columns": [
+        "date",
+        "weight",
+        "weight_goal"
+      ],
+      "expected_y_min": 77
+    },
+    {
+      "kind": "body",
+      "columns": [
+        "date",
+        "weight",
+        "weight_goal"
+      ],
+      "rows": [
+        [
+          "2026-01-01",
+          77,
+          75
+        ],
+        [
+          "2026-01-03",
+          75,
+          74
+        ],
+        [
+          "2026-01-03",
+          76,
+          73
+        ],
+        [
+          "2026-01-11",
+          74,
+          72
+        ]
+      ],
+      "elapsed_days": [
+        0,
+        2,
+        2,
+        10
+      ],
+      "expected_y_min": 74,
+      "legend": [
+        "목표",
+        "몸무게"
+      ]
+    },
+    {
+      "kind": "exercise",
+      "rows": [],
+      "expected_y_min": 0
+    },
+    {
+      "kind": "exercise",
+      "columns": [
+        "date",
+        "onerm",
+        "goal"
+      ],
+      "rows": [
+        [
+          "2026-01-01",
+          90,
+          100
+        ]
+      ],
+      "expected_y_min": 90
+    },
+    {
+      "kind": "exercise",
+      "columns": [
+        "date",
+        "onerm",
+        "goal"
+      ],
+      "rows": [
+        [
+          "2026-01-01",
+          90,
+          100
+        ],
+        [
+          "2026-01-03",
+          80,
+          90
+        ],
+        [
+          "2026-01-03",
+          110,
+          120
+        ],
+        [
+          "2026-01-11",
+          100,
+          105
+        ]
+      ],
+      "elapsed_days": [
+        0,
+        2,
+        2,
+        10
+      ],
+      "expected_y_min": 72,
+      "legend": [
+        "goal",
+        "1rm"
+      ],
+      "select_original_index": 2,
+      "expected_detail": "1RM: 110.0/120.0kg",
+      "after_reset_count": 4
+    },
+    {
+      "kind": "missing_optional_goal",
+      "required": "Exercise the approved robustness case with a missing optional goal. The body mapper force-unwraps weight_goal and exercise detail formats goal. Record this limit of the old code independently from the proposed null-safe result."
+    }
+  ],
+  "limits": "These input rows are synthetic. There is no screenshot captured from a running historical chart. Candidate output and independently verified behavioral equivalence have not yet been recorded."
+}
