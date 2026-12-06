@@ -1,0 +1,133 @@
+version: 1
+taskId: supero-stack-upgrade-u1
+phaseId: tech_spec_validate
+summary: |-
+  Independent technical review by /root/u1_spec_review, separate from author /root.
+  Branch agent/issue-6-supero-u1, exact reviewed revision 8698175f360acea1e5ee400ba12e8dfc23f439ba.
+  Baseline 0568da14efab0c96c48b194e28f2eca9259cf93d and reviewed U0 PR #16 head
+  7e2c990a34779c28ee76bd59a97d67ccacdcd6d6 have identical tree 4f6dde741f34db3d42b54a3bc3aed49d51faf644.
+  GitHub reported PR #16 merged to master. The U1 diff at this revision contains only the spec and its five evidence files.
+
+  Findings in severity order
+
+  B1 [blocker] Two-field signup has no decided persisted outcome. The generated schema for POST /api/signup
+  requires username and password. The existing tests require 200 for a new user and 409 for a duplicate
+  (backend/app/api/api_v1/routers/tests/test_auth.py:19–43). The handler reads attributes absent from the form
+  before duplicate lookup (routers/auth.py:74–84; core/auth.py:65–80). The account table requires a unique
+  nickname and non-null height, weight and units (db/models.py:13–20). Flutter supplies actual entered
+  measurements to a separate JSON route (flutter/lib/pages/login/signup.dart:914–933 and
+  flutter/lib/repository/user_repository.dart:169). The issue and U0 handoff authorize repairing signup.
+  They establish the form, success intent and duplicate response. They do not define how an account
+  with unknown measurements is stored or exposed. Spec line 35 proposes a client error without an exact
+  status, response or approved change to the success contract. Changing only the fixture or signing a token
+  without a retrievable account cannot satisfy the intent.
+  Smallest patch: cite the authorized persistence/response policy for credentials-only signup or obtain a
+  narrow product decision on this conflict. Specify fresh-session readback, real login, duplicate 409 with
+  no extra row and unchanged full-profile JSON signup. If registration now requires a profile, state the
+  approved form/error contract and corresponding approved change to the old positive test.
+
+  B2 [blocker] No settled disposition for retired user routes and their positive/permission tests. The
+  capture has exactly GET /api/v1/users under that prefix. Both anonymous GET probes to item and me returned
+  404. Source confirms router registration (backend/app/main.py:65–71, routers/users.py:19–35).
+  The tests require authenticated self lookup, a superuser reading another user, successful edit/delete
+  and denied access with role-specific statuses (routers/tests/test_users.py:17–110). PUT also expects
+  first_name, last_name, email and role flags. Those two name fields have no current backend storage or
+  schema mapping. The active /api/user/{email} edit accepts a different model and the delete path acts on
+  the authenticated subject (routers/auth.py:239–251,267–275; db/schemas.py:7–21). Commit c18deab9
+  removed earlier routes and the tested positive guarantees exceed the merged API. Rerouting positives
+  to self-service cannot demonstrate admin behavior. Recording 404 alone loses the tested 401/403 checks.
+  No examined approval identifies a replacement authorization matrix or an exception to the G2 diff.
+  Smallest patch: record the authorized disposition of the item/me methods and each affected positive and
+  denied case. For restoration, define ID lookup, response fields, name persistence/mapping, target versus
+  caller, allowed writes and denied statuses. For retirement, cite specific approval for the lost
+  guarantees and identify retained actual-route assertions. Handle each as an explicit API/test delta.
+
+  M1 [medium] Spec line 24 covers atomic rollback, including nested helpers, but its failure scenarios
+  do not identify a helper that consumes its own database exception and lets the parent report success.
+  In account deletion, db/crud.py:198–214 invokes bulk cleanup functions. db/crud_workout.py:28–33,
+  db/crud_exercise.py:35–40 and db/crud_history.py:92–97 catch errors, roll back and return. A
+  middleware check for exceptions or error responses can miss this path and commit later writes.
+  Smallest patch: specify that a failed nested DB write in this flow propagates to the transaction owner
+  or marks the request rollback-only. Force a nested failure after an earlier successful write, assert
+  the client receives a failure before any success response, and inspect the account and related rows
+  in a fresh session. This repair follows the existing rollback requirement.
+
+  Evidence and limits
+
+  Reviewed current GitHub issue #6 and its merged planning sources, total spec G0–G2, phase plan U1,
+  the dependency amendment and E-U0-HTTPX-001, U0 bootstrap-runtime-review.md and the committed independent
+  baseline output. The linked local task source_problem.md has older planning hashes. The live issue pins
+  the following merged source bytes and retains the same U1 acceptance language.
+  total spec SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa
+  phase plan SHA-256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac
+
+  Measured raw SHA-256 for each U1 evidence file, under docs/features/supero-stack-upgrade-u1/evidence/
+  baseline-openapi.json a9e4565c564c21bd3fd816a9ad77d96fedf054517be966239363f33c6f709a0f
+  baseline-responses.json 1ae349fced7e4aac5fd3bc1dc1f0bda241c2af00967060a3a396cb5e330f86d1
+  capture.py d3a967962f9b3eadf649ff592af86d4c75fcf5d5dcd6ce3f753045d9682742ee
+  entry-checks.json ed09e056c6b8a1cdb431563d996a70d08f25b395e8be3695307ece0331d37a22
+  pypi-entry.json 579104d6fe1255e42e8489ed955827f27ed74b242ac2769bdebe74e4e3e094e8
+
+  Independently counted 70 paths, 76 operations and 45 component schemas. The captured root literal,
+  24-field populated admin-list response, current model and fixture source settle fixture completion,
+  exact root equality and exact list projection. Preserve all four old list fields. U0 evidence records
+  6 passed, 3 failed, 13 errors. The U1 entry records 44 negative cases and 5 positive passes on the
+  original runtime. The candidate package evidence lists 26 pins, the sole retained HTTPX exception,
+  successful clean build/pip check and the SQLAlchemy default-driver discrepancy. Candidate app G0/G2,
+  provider behavior, legacy hash/token compatibility and a green full suite still require execution in
+  the implementation phases. This review inspected source, git history, issue/PR metadata and committed
+  evidence. No app or DB imports, pytest, network registry recheck, container or service operations
+  were performed. The frozen wire captures do not cover every planned G2 fixture. Unperformed
+  candidate acceptance is a verification limit, separate from decisions B1/B2.
+
+  Verdict: needs_revision, 82/100 (25 + 17 + 18 + 12 + 10). B1 and B2 block approval.
+  The separate reviewer issued this report only. Any changed specification requires independent
+  validation of its exact revision and bytes.
+dimensions:
+  - name: correctness
+    earned: 25
+    max: 30
+    evidence:
+      - "Spec lines 11–26 cover generated schema comparison, actual Flutter workout transport, v2 coercion and the SQLAlchemy 2.1 psycopg2 binding."
+      - "routers/auth.py:74–84; core/auth.py:65–80; db/models.py:13–20."
+    deductions: "5 points. B1 leaves new-account success with an unusable or unspecified representation for required profile data."
+  - name: contracts
+    earned: 17
+    max: 25
+    evidence:
+      - "Generated POST /api/signup form schema, current /api/v1/users path set and the 14 captured responses."
+      - "Spec lines 32–37 and both routers/tests/test_auth.py and routers/tests/test_users.py."
+    deductions: "8 points. Signup success versus rejection is unresolved (3). Admin/self permissions, mutation target and the name-field contract remain unresolved (5)."
+  - name: failure_handling
+    earned: 18
+    max: 20
+    evidence:
+      - "Spec lines 22–26 specify JWT/hash denial, DBAPI allowlisting, rollback and close on validation/commit failure and cancellation."
+      - "db/crud.py:198–214 and nested delete helpers implement the M1 counterexample."
+    deductions: "2 points. A consumed nested write failure can bypass the outward exception/status checks."
+  - name: testability
+    earned: 12
+    max: 15
+    evidence:
+      - "Spec lines 21–30 require synthetic real-hash login, generated OpenAPI, full backend pytest, fresh-session verification, multipart and page-boundary coverage."
+      - "tests/test_users.py:17–110 and tests/test_auth.py:19–43 contain positive assertions the two suggested substitutions cannot preserve."
+    deductions: "3 points. Until B1 and B2 have dispositions, there is no acceptance oracle for those conflicting positive and role-specific tests."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - "Issue #6, outer phase plan U1 and spec lines 23–26,39 preserve PG12, G0 guards, six JSON declarations, a pinned server rollback and later-phase ownership."
+    deductions: "Full credit. The spec identifies which proposed contract changes require a decision and bounds the implementation."
+score: 82
+result: needs_revision
+blockers:
+  - "B1. Decide and authorize the persisted two-field signup contract or the specific form/positive-test change."
+  - "B2. Decide and authorize the exact retired-route/test disposition and associated field and privilege behavior."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u1/spec.md
+    sha256: 0e1f95f80f93d98efca3e1f7823b170756372c9422b475072ccba5084fd935f3
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The evaluated spec presents competing API and persistence choices. The live issue and reviewed sources authorize repairs but leave the two product dispositions open. Re-review exact revised bytes before advancing."
+evolutionTargetPhaseId: tech_spec_draft
