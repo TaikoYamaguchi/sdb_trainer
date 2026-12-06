@@ -121,6 +121,8 @@ void main() {
     addTearDown(() => server.close(force: true));
     final methods = <String>[];
     final saved = <Map<String, dynamic>>[];
+    final listed = Completer<void>();
+    await tester.runAsync(() async {
     server.listen((request) async {
       methods.add(request.method);
       if (request.method == 'POST') {
@@ -133,7 +135,9 @@ void main() {
         request.response.headers.contentType = ContentType.json;
         request.response.write(jsonEncode(saved));
         await request.response.close();
+        listed.complete();
       }
+    });
     });
     final web = _Platform();
     WebViewPlatform.instance = web;
@@ -165,10 +169,7 @@ void main() {
     late Future<void> inspected;
     await tester.runAsync(() => http.runWithClient(() async {
       inspected = (inspect as Future<void> Function())();
-      for (var i = 0; methods.length < 2 && i < 100; i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 10));
-      }
-      await Future<void>.delayed(const Duration(milliseconds: 30));
+      await listed.future.timeout(const Duration(seconds: 6));
     }, () => _NoticeClient(server.port)));
     await tester.pumpAndSettle();
     expect(find.byType(ExpansionTile), findsOneWidget);
