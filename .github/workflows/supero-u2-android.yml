@@ -1,0 +1,116 @@
+name: Supero U2 Android rehearsal
+on:
+  push:
+    branches: [agent/issue-7-supero-u2]
+    paths:
+      - '.github/workflows/supero-u2-android.yml'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
+permissions: {}
+jobs:
+  prior:
+    name: Prior app-owned update paths (API 30)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      API: '30'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - name: Prepare the pinned Flutter SDK and allowlisted fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init "$RUNNER_TEMP/reviewed"
+          cd "$RUNNER_TEMP/reviewed"
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f
+          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git clone --branch 3.50.2 --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          flutter --version
+          flutter precache --android
+          LAB="$PWD/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal"
+          flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/prior"
+          python3 "$LAB/prepare_prior.py" "$PWD" "$RUNNER_TEMP/prior"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Synthetic U2 Rehearsal"
+          cd "$RUNNER_TEMP/prior"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform=android-x64 --build-number=121 --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs "$apk"
+          sha256sum "$apk" pubspec.lock prior-inputs.json
+      - name: Install and boot a disposable AOSP emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="system-images;android-${API};default;x86_64"
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin"
+          adb="$ANDROID_HOME/platform-tools/adb"
+          emu="$ANDROID_HOME/emulator/emulator"
+          test -c /dev/kvm
+          sudo setfacl -m "u:$(id -un):rw" /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+          "$manager/sdkmanager" "emulator" "$image" </dev/null
+          test -x "$emu"
+          sudo apt-get -qq update
+          sudo apt-get -qy install --no-install-recommends libpulse0
+          test -d "$ANDROID_HOME/system-images/android-${API}/default/x86_64"
+          "$emu" -version
+          "$emu" -accel-check
+          export ANDROID_USER_HOME="$RUNNER_TEMP/supero-android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          printf 'no\n' | "$manager/avdmanager" create avd -n supero_test -k "$image" --device pixel --path "$ANDROID_AVD_HOME/supero_test.avd"
+          "$manager/avdmanager" list avd
+          ls -la "$ANDROID_AVD_HOME"
+          if [[ ! -e "$ANDROID_AVD_HOME/supero_test.ini" ]]; then
+            test -s "$ANDROID_AVD_HOME/supero_test.avd/config.ini"
+            printf 'avd.ini.encoding=UTF-8\npath=%s\ntarget=android-%s\n' "$ANDROID_AVD_HOME/supero_test.avd" "$API" > "$ANDROID_AVD_HOME/supero_test.ini"
+          fi
+          "$emu" -list-avds | grep -Fx supero_test
+          sudo ip netns add supero-offline
+          sudo ip -n supero-offline link set lo up
+          cat > "$RUNNER_TEMP/supero-offline-boot.sh" <<'OFFLINE_BOOT'
+          set -euo pipefail
+          adb="$ANDROID_HOME/platform-tools/adb"
+          emu="$ANDROID_HOME/emulator/emulator"
+          ip -br link
+          test "$(ls /sys/class/net | wc -l)" -ge 1
+          test "$(ip -o link show | wc -l)" -eq 1
+          ip -o link show dev lo >/dev/null
+          if ip -4 route get 192.0.2.1; then exit 1; fi
+          if ip -6 route get 2001:db8::1; then exit 1; fi
+          "$adb" start-server
+          echo "Starting API $API; test target has no application or data"
+          "$emu" -avd supero_test -port 5554 -cores 2 -memory 1536 -skin 720x1280 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -accel on >"$RUNNER_TEMP/supero-emulator.log" 2>&1 &
+          emu_pid=$!
+          trap 'kill "$emu_pid" 2>/dev/null || true' EXIT
+          echo "Boot monitor PID $emu_pid"
+          tail -n +1 -F "$RUNNER_TEMP/supero-emulator.log" &
+          log_pid=$!
+          trap 'kill "$emu_pid" "$log_pid" 2>/dev/null || true' EXIT
+          free -h
+          deadline=$((SECONDS+360))
+          booted=""
+          while (( SECONDS < deadline )); do
+            if ! kill -0 "$emu_pid" 2>/dev/null; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
+            booted=$("$adb" -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            echo "Boot sample $SECONDS; completed=$booted"
+            if [[ "$booted" == 1 ]]; then break; fi
+            sleep 5
+          done
+          if [[ "$booted" != 1 ]]; then tail -35 "$RUNNER_TEMP/supero-emulator.log"; exit 1; fi
+          actual=$("$adb" -s emulator-5554 shell getprop ro.build.version.sdk | tr -d '\r')
+          echo "Booted guest reports SDK $actual"
+          test "$actual" = "$API"
+          "$adb" -s emulator-5554 shell getprop ro.product.cpu.abi
+          echo "Boot verified on Android API $actual in a loopback-only network namespace"
+          cd "$RUNNER_TEMP/reviewed"
+          bash docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/device.sh
+
+          OFFLINE_BOOT
+          sudo ip netns exec supero-offline sudo -u "$(id -un)" env HOME="$HOME" PATH="$PATH" ANDROID_HOME="$ANDROID_HOME" ANDROID_USER_HOME="$ANDROID_USER_HOME" ANDROID_EMULATOR_HOME="$ANDROID_EMULATOR_HOME" ANDROID_AVD_HOME="$ANDROID_AVD_HOME" RUNNER_TEMP="$RUNNER_TEMP" API="$API" bash "$RUNNER_TEMP/supero-offline-boot.sh"
+          sudo ip netns delete supero-offline
