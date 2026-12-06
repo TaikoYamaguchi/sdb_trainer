@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:async' show Future;
 import 'dart:convert';
 import 'package:sdb_trainer/localhost.dart';
@@ -85,6 +86,7 @@ class CommentDelete {
           HttpHeaders.authorizationHeader: 'Bearer ${token}',
         },
         body: json.encode(formData));
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);

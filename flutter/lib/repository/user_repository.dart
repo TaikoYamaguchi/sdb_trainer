@@ -445,7 +445,8 @@ class UserImageEdit {
         data: formData,
       );
       return response.data;
-    } catch (e) {
+    } on DioException catch (e) {
+      AccountSessions.platform.observeResponse(e.response?.statusCode, token);
       print(e);
       throw Exception('Failed to load post');
     }
@@ -473,6 +474,7 @@ class UserFCMTokenEdit {
         HttpHeaders.authorizationHeader: 'Bearer $bearer',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, bearer);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
 
@@ -506,6 +508,7 @@ class UserDelete {
     final response = await http.delete(url, headers: {
       HttpHeaders.authorizationHeader: 'Bearer ${account.token}',
     });
+    AccountSessions.platform.observeResponse(response.statusCode, account.token);
     if (response.statusCode != 200) throw StateError('Deletion unavailable');
     final deleted = User.fromJson(jsonDecode(utf8.decode(response.bodyBytes)));
     if (deleted.email != account.email) throw StateError('Unexpected deletion result');
@@ -603,6 +606,7 @@ class UserBodyStatEdit {
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
 

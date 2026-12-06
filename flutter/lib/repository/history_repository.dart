@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:async' show Future;
 import 'package:image_picker/image_picker.dart';
 import 'dart:convert';
@@ -324,6 +325,7 @@ class HistoryVisibleEdit {
           HttpHeaders.authorizationHeader: 'Bearer ${token}',
         },
         body: json.encode(formData));
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -357,6 +359,7 @@ class HistoryDelete {
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -397,7 +400,8 @@ class HistoryImageEdit {
         data: formData,
       );
       return response.data;
-    } catch (e) {
+    } on DioException catch (e) {
+      AccountSessions.platform.observeResponse(e.response?.statusCode, token);
       print(e);
       throw Exception('Failed to load post');
     }
@@ -432,6 +436,7 @@ class HistoryImagePut {
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -465,6 +470,7 @@ class HistoryImageDelete {
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
     );
+    AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);

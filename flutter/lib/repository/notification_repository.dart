@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
@@ -149,6 +150,9 @@ class NotificationImageEdit {
       );
       if (response.data == null) throw const FormatException('Missing updated notification');
       return response.data!;
+    } on DioException catch (error) {
+      AccountSessions.platform.observeResponse(error.response?.statusCode, token);
+      rethrow;
     } finally {
       dio.close();
     }

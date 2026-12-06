@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:sdb_trainer/src/widgets/active_session_guard.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,7 +56,7 @@ void main() async {
     ChangeNotifierProvider(create: (_) => LoginPageProvider()),
     ChangeNotifierProvider(create: (_) => ThemeProvider()),
     ChangeNotifierProvider(create: (_) => RoutineTimeProvider()),
-  ], child: const AccountProviders(child: NotificationRoutes(child: MyApp()))));
+  ], child: const AccountProviders(child: ActiveSessionGuard(child: NotificationRoutes(child: MyApp())))));
 }
 
 class AccountProviders extends StatelessWidget {

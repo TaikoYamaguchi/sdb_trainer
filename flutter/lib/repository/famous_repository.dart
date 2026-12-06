@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 // ignore_for_file: unnecessary_null_comparison
 
 import 'dart:convert';
@@ -224,7 +225,8 @@ class FamousImageEdit {
         data: formData,
       );
       return response.data;
-    } catch (e) {
+    } on DioException catch (e) {
+      AccountSessions.platform.observeResponse(e.response?.statusCode, token);
       print(e);
       throw Exception('Failed to load post');
     }

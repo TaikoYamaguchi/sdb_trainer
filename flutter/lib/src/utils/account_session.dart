@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -127,6 +128,15 @@ class AccountSessions {
   AccountSessions(this._operation);
   static final platform = AccountSessions(_platform);
   final AccountOperation _operation;
+  final _refusals = StreamController<String>.broadcast();
+  Stream<String> get refusedBearers => _refusals.stream;
+
+  void observeResponse(int? status, String? bearer) {
+    if (status == 401 && bearer != null && bearer.isNotEmpty) {
+      _refusals.add(bearer);
+    }
+  }
+
   Future<void> _tail = Future.value();
   int _epoch = 0;
   bool _revocationPending = false;
