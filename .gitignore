@@ -49,3 +49,6 @@ app.*.map.json
 
 # Local PlaySpec workflow state
 .playspec/
+
+# Disposable U0 source staging and local evidence
+.u0-runtime/

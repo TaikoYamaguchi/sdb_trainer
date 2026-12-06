@@ -1,3 +1,4 @@
+from app.core.firebase import send_message
 import datetime
 from pytz import timezone
 from fastapi import HTTPException, status
@@ -26,7 +27,7 @@ async def send_fcm_message(fcm_user, db_user):
             token=fcm_user.fcm_token
         )
         try:
-            response = await messaging.send(message)
+            response = await send_message(message)
             print(response)
         except firebase_exceptions.FirebaseError:
             print("FCM 전송 중 에러 발생 - 무시됨")

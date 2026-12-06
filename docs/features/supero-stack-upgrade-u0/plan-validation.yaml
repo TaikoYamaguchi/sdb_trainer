@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u0",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 100,
+  "blockers": [],
+  "summary": "Independent reviewer session /root/u0_spec_review; author/editor /root. Reviewed commit 9f5773fef89564464c51801efa272216a7612a0f with raw current plan/spec hashes in artifacts. Findings, severity order: no unresolved findings. Evidence checked: current plan and spec, current user requirements, amended total-spec/phase-plan and dependency amendment; actual config/session/conftest/main eager DB paths, Firebase import/send bypasses and SMS call sites, current requirements and existing nested/app tests. Plan defines implementation units, safe order, bootstrap/identity validation, resource mutation/cleanup boundaries, no-credential staging/provider adapters, negative-before-positive evidence and independent pre-execution review. Mandatory freeze gaps and existing failures cannot be silently converted to success. Verdict approved for implementation readiness only. Verification limits: static read-only input review; no runtime app import, pytest discovery, DB/Docker services, dependency install, registry re-freeze, credential files, real CSV or notebook execution. No G0/G1/U0 completion approval. Runtime/SDK/native support and exact versions remain mandatory future evidence. The reviewed artifacts were not edited; only this report was written. Distinct spawned reviewer session is recorded without claiming automatically certified provider independence.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "plan steps 1\u20133 map observed conftest eager imports/_test DB, config DSN and app engine/get_db/middleware bypasses into pre-import validation, single target, connection-bound savepoints and finally cleanup. Firebase initialization/send and SMS staged stub cover observed provider paths without production credential use."
+      ],
+      "deductions": "None. Plan follows the current spec and repository paths without claiming implementation already exists."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "plan steps 1,5\u20138 reuse spec exact token/project/host/database contract; standalone internal Compose, fresh staged context, selected local context, preflight absence, post-start inspection and repeated ownership validation define mutation boundaries. Source and spec hash bindings are explicit."
+      ],
+      "deductions": "None. Remaining code details are bounded by decided entry, target, isolation and cleanup contracts."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "plan steps 1\u20134 fail before unsafe imports/engines/provider effects; steps 6\u20138 preserve unidentified resources, reject endpoint/resource drift and avoid broad prune/production overlays. Fixture/override/middleware cleanup use finally; rollback only code and verified new resources. Required freeze failures remain blockers."
+      ],
+      "deductions": "None. Startup, rejected DSNs, import bypasses, transaction/session exceptions and teardown uncertainty have explicit fail-closed behavior."
+    },
+    {
+      "name": "testability",
+      "earned": 15,
+      "max": 15,
+      "evidence": [
+        "plan step 4 specifies fresh-process sentinels, zero DB/import/credential/provider counters and invalid/mismatched cases before service startup/collection. Step 7 specifies actual bind and middleware-with-override assertions, DDL targeting, transaction/exception/override cleanup and separate safety then unchanged full pytest including nested tests. Step 9 and result evidence specify exact commands/exits/hashes/resolution and matrix validation."
+      ],
+      "deductions": "None. Independent evidence review is required before runtime and at later gates; existing failures, Flutter absence and real provider NOT RUN remain distinct."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "plan steps 9\u201310 preserve mandatory app/server candidate/transitive/native/image freeze without applying the stack upgrade; auxiliary UNKNOWN remains an evidenced U9 handoff and does not stop unrelated G0 work. Completion requires verified Draft PR against master, required ancestry and no merge/deploy. Tracked venv is preserved."
+      ],
+      "deductions": "None. No unrelated redesign, actual CSV/notebook or operating environment access is included."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u0/plan.md",
+      "sha256": "7550e2ca7ce66299bbe40fde955c6eeedaf5e9239bcf4f97b8953ed6534fc4d4"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u0/spec.md",
+      "sha256": "7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "No current artifact-quality blocker found. Plan concretizes the approved spec safety/validation contracts and keeps unverified freeze/runtime conditions as mandatory future exit evidence."
+  }
+}
