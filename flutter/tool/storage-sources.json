@@ -27,7 +27,7 @@
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": {
       "upstream": null,
-      "local": "bc482a9d7c992051e071ca1bdda8156777179a9c36154f3af0fab3051fa5a9ad"
+      "local": "9a4686a52ae7a9537fc0dce849f54301468d415dab7a078e2b1ed855cb80e4f1"
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": {
       "upstream": null,
@@ -38,7 +38,7 @@
       "local": "a400401770d0c55a42fa9fbcce3dcd4f8ab5d10f095b940808551add2ca4dbf1"
     }
   },
-  "delta_sha256": "0e8230d6c2dc187b418d0eb7e291e21d3fede6636b36f8d43a5757f09cf27ee4",
+  "delta_sha256": "ee6676e92fb5ec41499e278914d6ad89933c8a7586b88f011a0a314b02d0a5e1",
   "files": {
     "LICENSE": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
     "android/build.gradle": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
@@ -54,7 +54,7 @@
     "android/src/main/java/com/it_nomads/fluttersecurestorage/MigrationBackup.java": "4056700281183d57526c4fe5e0c3c1fa0ebe23bdc56f055b5dec5025de177b0a",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/NamespacedConfigSource.java": "efee7d10515b89c4818b675a6fc53dc9fc13a2f702f4c6988e6e5a92e33d40e6",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java": "94fe5c8f1c6bb2e9d392d741c7585337bd2255b3d00f3daa0a66c0a0035d5cde",
-    "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": "bc482a9d7c992051e071ca1bdda8156777179a9c36154f3af0fab3051fa5a9ad",
+    "android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java": "9a4686a52ae7a9537fc0dce849f54301468d415dab7a078e2b1ed855cb80e4f1",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SecurePreferencesCallback.java": "69eb5e1b4352cb8a95aaf21771dfd11dc61454318c5022d65ca06b0c9b44bfcd",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/SuperoStorage.java": "0d1ce2e6c8280c8f577f1a8b12325b16fd303efddf7b1fe50181485a0da4ef8d",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/UpgradeInspector.java": "13729271b9541d59b17f56adc564fc7c6d13dbfe4bf4f0280bee3de3bf1f3fe1",

@@ -124,8 +124,10 @@ final class PriorStorage {
         byte[] iv = cipher.getIV();
         require(iv.length == 12, "Unexpected authenticated IV");
         byte[] payload = cipher.doFinal(plain.getBytes(StandardCharsets.UTF_8));
+        // AOSP's indented SharedPreferences XML serializer appends spaces after text
+        // ending in LF. New envelopes need a stable byte representation on durable readback.
         return Base64.encodeToString(ByteBuffer.allocate(iv.length + payload.length)
-                .put(iv).put(payload).array(), Base64.DEFAULT);
+                .put(iv).put(payload).array(), Base64.NO_WRAP);
     }
 
     boolean usesGcm() { return gcm; }
