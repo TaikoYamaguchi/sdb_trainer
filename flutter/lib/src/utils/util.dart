@@ -309,16 +309,22 @@ void displayShareAlert(context, title, message) {
             ],
           ),
           actions: <Widget>[
-            Builder(builder: (BuildContext context) {
-              return _shareConfirmButton(context);
-            })
+            const _ShareConfirmButton()
           ],
         );
       });
 }
 
-Widget _shareConfirmButton(BuildContext context) {
-  var sharing = false;
+class _ShareConfirmButton extends StatefulWidget {
+  const _ShareConfirmButton();
+  @override
+  State<_ShareConfirmButton> createState() => _ShareConfirmButtonState();
+}
+
+class _ShareConfirmButtonState extends State<_ShareConfirmButton> {
+  bool sharing = false;
+  @override
+  Widget build(BuildContext context) {
   return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: TextButton(
@@ -361,6 +367,7 @@ Widget _shareConfirmButton(BuildContext context) {
           child: Text("공유하기",
               style: TextStyle(
                   fontSize: 20.0, color: Theme.of(context).highlightColor))));
+}
 }
 
 Future<Map<String, dynamic>> getDeviceInfo() async {

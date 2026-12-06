@@ -1,3 +1,4 @@
+import 'package:google_sign_in_platform_interface/google_sign_in_platform_interface.dart' as google;
 import 'dart:async';
 import 'dart:convert';
 
@@ -87,11 +88,38 @@ class BoundaryAnalytics extends FirebaseAnalyticsPlatform {
   }
 }
 
+class FixtureGoogle extends google.GoogleSignInPlatform {
+  final selected = Completer<google.AuthenticationResults>();
+  var prompts = 0;
+  var initialized = false;
+  @override
+  Future<void> init(google.InitParameters parameters) async { initialized = true; }
+  @override
+  Stream<google.AuthenticationEvent>? get authenticationEvents => null;
+  @override
+  Future<google.AuthenticationResults> authenticate(google.AuthenticateParameters parameters) {
+    if (!initialized) throw StateError('prompt before initialization');
+    prompts++;
+    return selected.future;
+  }
+  @override
+  Future<void> signOut(google.SignOutParams params) async {}
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  for (final useGoogle in [false, true]) {
   testWidgets(
-    'real email button and repository publish verified account and protected tab before FCM',
+    'real ${useGoogle ? "Google" : "email"} button publishes the verified account before FCM',
     (tester) async {
+      final sdk = FixtureGoogle();
+      if (useGoogle) {
+        final original = google.GoogleSignInPlatform.instance;
+        google.GoogleSignInPlatform.instance = sdk;
+        addTearDown(() => google.GoogleSignInPlatform.instance = original);
+      }
       setupFirebaseCoreMocks();
       await Firebase.initializeApp();
       final analytics = BoundaryAnalytics();
@@ -112,6 +140,7 @@ void main() {
       ) async {
         methods.add(c.method);
         if (c.method == 'read') return store[c.arguments['key']];
+        if (c.method == 'delete') { store.remove(c.arguments['key']); return null; }
         if (c.method == 'write') {
           store[c.arguments['key']] = c.arguments['value'];
           return null;
@@ -170,24 +199,44 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      late final VoidCallback action;
+      if (useGoogle) {
+        final button = find.ancestor(of: find.byWidgetPredicate((widget) =>
+            widget is Image && widget.image is AssetImage && (widget.image as AssetImage).assetName.contains('google_')),
+            matching: find.byType(IconButton));
+        action = tester.widget<IconButton>(button).onPressed!;
+      } else {
       await tester.tap(find.text('이메일로 로그인 하기'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField).first, email);
       await tester.enterText(find.byType(TextFormField).last, 'synthetic');
+        action = tester.widget<TextButton>(find.widgetWithText(TextButton, '로그인')).onPressed!;
+      }
       final calls = <String>[];
       final token =
           'test.${base64Url.encode(utf8.encode(jsonEncode({'sub': email})))}.test';
-      final action = tester
-          .widget<TextButton>(find.widgetWithText(TextButton, '로그인'))
-          .onPressed!;
-      http.runWithClient(
-        action,
+      await http.runWithClient(() async {
+        action();
+        action();
+        if (useGoogle) {
+          await tester.pump();
+          await tester.pump();
+          expect(sdk.prompts, 1);
+          expect(calls, isEmpty);
+          expect(record['state'], 'empty');
+          sdk.selected.complete(const google.AuthenticationResults(
+            user: google.GoogleSignInUserData(id: 'fixture-user', email: email),
+            authenticationTokens: google.AuthenticationTokenData(idToken: 'fixture-identity'),
+          ));
+        }
+        await tester.pumpAndSettle();
+      },
         () => MockClient((req) async {
           if (req.url.host != '127.0.0.1') {
             throw StateError('unexpected mock host');
           }
           calls.add('${req.method} ${req.url.path}');
-          if (req.method == 'POST' && req.url.path == '/api/token') {
+          if (req.method == 'POST' && (useGoogle ? sdk.prompts == 1 && sdk.selected.isCompleted : req.url.path == '/api/token')) {
             return http.Response(jsonEncode({'access_token': token}), 200);
           }
           if (req.method == 'PATCH' &&
@@ -199,7 +248,13 @@ void main() {
         }),
       );
       await tester.pumpAndSettle();
-      expect(calls, ['POST /api/token', 'PATCH /api/user/$email']);
+      expect(calls, hasLength(2));
+      if (useGoogle) {
+        expect(calls.first, startsWith('POST '));
+      } else {
+        expect(calls.first, 'POST /api/token');
+      }
+      expect(calls.last, 'PATCH /api/user/$email');
       expect(methods.where((m) => m == 'activateSession').length, 1);
       expect(record['state'], 'active');
       expect(store['sdb_token'], token);
@@ -213,4 +268,5 @@ void main() {
       expect(find.byType(LoginPage), findsNothing);
     },
   );
+  }
 }

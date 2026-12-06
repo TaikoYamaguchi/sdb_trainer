@@ -109,14 +109,21 @@ class RoutineTimeProvider extends ChangeNotifier {
     await _prefs.setString('lastroutine', value);
   }
 
-  Future<void> routinecheck(rindex) async {
+  Future<void>? _change;
+  Future<void>? _restore;
+
+  Future<void> routinecheck(rindex) => _change ??= _changeRoutine(rindex)
+      .whenComplete(() { _change = null; });
+
+  Future<void> _changeRoutine(rindex) async {
+    await _restore;
     const storage = appStorage;
-    _starttime = await getstarttime();
-    if (_isstarted == false) {
-      await storage.write(key: "sdb_isStart", value: "true");
+    if (!_isstarted) {
+      _starttime = DateTime.now();
       await storage.write(key: "sdb_startTime", value: _starttime.toString());
       await storage.write(key: "sdb_initialEx", value: "");
       await storage.write(key: "sdb_initialRindex", value: rindex.toString());
+      await storage.write(key: "sdb_isStart", value: "true");
       int counter = 10001;
       timer1 = Timer.periodic(const Duration(seconds: 1), (timer) {
         _routineTime = DateTime.now().difference(_starttime).inSeconds;
@@ -140,7 +147,7 @@ class RoutineTimeProvider extends ChangeNotifier {
       _nowoneindex = 0;
       _routineButton = '운동 종료 하기';
       _buttoncolor = const Color(0xFffc60a8);
-      _isstarted = !_isstarted;
+      _isstarted = true;
       _nowonrindex = rindex;
       await showNotificationWithChronometer(_starttime);
       notifyListeners();
@@ -156,13 +163,19 @@ class RoutineTimeProvider extends ChangeNotifier {
       _nowoneindex = -1;
       _nowonrindex = -1;
       _buttoncolor = const Color(0xff7a28cb);
-      _isstarted = !_isstarted;
+      _isstarted = false;
       await cancelNotificationWithChronometer();
       notifyListeners();
     }
   }
 
-  Future<void> routineInitialCheck() async {
+  Future<void> routineInitialCheck() {
+    final changing = _change;
+    if (changing != null) return changing;
+    return _restore ??= _restoreRoutine().whenComplete(() { _restore = null; });
+  }
+
+  Future<void> _restoreRoutine() async {
     if (timer1?.isActive == true) return;
     const storage = appStorage;
     String? _isInitialStart = await storage.read(key: "sdb_isStart");
