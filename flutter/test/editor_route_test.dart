@@ -1,3 +1,6 @@
+import 'package:flutter/services.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
+
 import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
@@ -69,6 +72,19 @@ class _View extends PlatformWebViewWidget {
   _View(super.params) : super.implementation();
   @override
   Widget build(BuildContext context) => const SizedBox();
+}
+
+class _RefusingOs extends UrlLauncherPlatform {
+  @override
+  Null get linkDelegate => null;
+  int calls = 0;
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    if (url != 'https://fixture.invalid/visible')
+      throw StateError('unexpected synthetic route');
+    calls++;
+    throw PlatformException(code: 'ACTIVITY_UNAVAILABLE');
+  }
 }
 
 void main() {
@@ -159,6 +175,35 @@ void main() {
         isEmpty,
       );
       expect(picks, 3);
+    },
+  );
+  testWidgets(
+    'a failed external launch restores the editor selection',
+    (tester) async {
+      final web = _Platform(), previous = WebViewPlatform.instance;
+      WebViewPlatform.instance = web;
+      if (previous != null)
+        addTearDown(() => WebViewPlatform.instance = previous);
+      final os = _RefusingOs();
+      final old = UrlLauncherPlatform.instance;
+      UrlLauncherPlatform.instance = os;
+      addTearDown(() => UrlLauncherPlatform.instance = old);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: NotificationEditor(dark: false, onReady: () {})),
+        ),
+      );
+      await tester.pump();
+      web.delegate.finished(editorOrigin);
+      await tester.pumpAndSettle();
+      web.controller.response = '{"value":"https://fixture.invalid/visible"}';
+      final dynamic button = tester
+          .widget<TextButton>(find.widgetWithText(TextButton, '링크 열기'))
+          .onPressed;
+      await button();
+      expect(os.calls, 1);
+      expect(web.controller.scripts, contains('superoEditor.save()'));
+      expect(web.controller.scripts, contains('superoEditor.restore()'));
     },
   );
 }

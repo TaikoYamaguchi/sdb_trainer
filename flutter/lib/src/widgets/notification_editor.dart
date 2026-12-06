@@ -242,10 +242,15 @@ class NotificationEditorState extends State<NotificationEditor> {
     }
     await _run('superoEditor.save()');
     if (!mounted) return;
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+    try {
+      if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+        _message('링크를 열 수 없습니다.');
+      }
+    } on Exception {
       _message('링크를 열 수 없습니다.');
+    } finally {
+      if (mounted) await _run('superoEditor.restore()');
     }
-    if (mounted) await _run('superoEditor.restore()');
   }
 
   Widget _button(String label, VoidCallback action) =>

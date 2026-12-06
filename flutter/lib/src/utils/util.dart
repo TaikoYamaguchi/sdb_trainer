@@ -56,9 +56,9 @@ Future<void> _getUserImage(ImageSource source, BuildContext context) async {
   }
 }
 
-void displayPhotoDialog(context) {
+void displayPhotoDialog(BuildContext owner) {
   showDialog(
-      context: context,
+      context: owner,
       builder: (context) {
         return AlertDialog(
           backgroundColor: Theme.of(context).cardColor,
@@ -100,7 +100,7 @@ void displayPhotoDialog(context) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.camera, context);
+                                _getUserImage(ImageSource.camera, owner);
                                 Navigator.pop(context);
                               },
                               child: Column(
@@ -133,7 +133,7 @@ void displayPhotoDialog(context) {
                                 padding: const EdgeInsets.all(12.0),
                               ),
                               onPressed: () {
-                                _getUserImage(ImageSource.gallery, context);
+                                _getUserImage(ImageSource.gallery, owner);
                                 Navigator.pop(context);
                               },
                               child: Column(

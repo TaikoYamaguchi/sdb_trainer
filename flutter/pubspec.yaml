@@ -95,6 +95,10 @@ dependencies:
   carousel_slider: 5.1.2
 
 dev_dependencies:
+  url_launcher_platform_interface: 2.3.2
+  firebase_analytics_platform_interface: 6.1.0
+  firebase_core_platform_interface: 8.2.0
+  image_picker_platform_interface: 2.11.2
   webview_flutter_platform_interface: 2.15.1
   flutter_test:
     sdk: flutter
