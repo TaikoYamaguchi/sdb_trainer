@@ -16,10 +16,12 @@ The runner used the existing exact synthetic Flutter projection, Flutter 3.50.2 
 
 | Artifact | SHA-256 |
 | --- | --- |
-| [Executed fixture](/Users/chanwook.lee/PJ/scratch/u4-timer-final-52656cef.P58Y8q/work/flutter/reviewer_checks/denied_permission_test.dart) | `162f602dc4c71fef10eabba8308a5912e7a8961753fa05b705d75d35122e0d21` |
-| [Raw runner log](/Users/chanwook.lee/PJ/scratch/u4-denied-review-52656cef.uZbr9x/run.log) | `5f428965637a70b96e7a8b70bfb97ba39880d35db12bc8505a4fe7a2cb479415` |
-| [Input hashes](/Users/chanwook.lee/PJ/scratch/u4-denied-review-52656cef.uZbr9x/inputs.sha256) | `27bf7a967dd40c048467dff820442675e0589af9c9a1220ab3e7471144d30f7a` |
+| [Executed fixture](denied_permission_test.dart) | `162f602dc4c71fef10eabba8308a5912e7a8961753fa05b705d75d35122e0d21` |
+| [Raw runner log](denied-52656cef/run.log) | `5f428965637a70b96e7a8b70bfb97ba39880d35db12bc8505a4fe7a2cb479415` |
+| [Input hashes](denied-52656cef/inputs.sha256) | `27bf7a967dd40c048467dff820442675e0589af9c9a1220ab3e7471144d30f7a` |
 | Synthetic profile fixture | `cd165632382472a4c3c57daaf0a597cd847c530ac038e3e24329439bba0efec7` |
 | firebase_fcm.dart, identical to target Git bytes | `dc3f2e6018bd9ca26b48c31b17cade8848858a21e5e1992590bd15c8415c5d7a` |
 | push_registration.dart, identical to target Git bytes | `251ed59f5cdb5556fe181578ba46ec4a034bb3e4e9e06dc1bcb80378358b42e3` |
 | Dependency lock | `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca` |
+
+The runner log uses paths relative to the review directory. Its table entry records the original capture hash.

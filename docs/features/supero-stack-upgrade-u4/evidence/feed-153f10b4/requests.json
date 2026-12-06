@@ -1,0 +1,26 @@
+{
+  "expected_replacement_sha256": "14fbd0754bb8aa08eaaf4e8fa8d72e001441c32441c3147e50487004c3b6f2a8",
+  "events": [
+    {
+      "method": "POST",
+      "path": "/api/famouscreate"
+    },
+    {
+      "method": "POST",
+      "path": "/api/temp/famousimages/71",
+      "parts": [
+        {
+          "field": "file",
+          "filename": "replacement-poster.png",
+          "mime": "image/png",
+          "sha256": "14fbd0754bb8aa08eaaf4e8fa8d72e001441c32441c3147e50487004c3b6f2a8"
+        }
+      ],
+      "bearer_matches_synthetic_owner": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/famous"
+    }
+  ]
+}

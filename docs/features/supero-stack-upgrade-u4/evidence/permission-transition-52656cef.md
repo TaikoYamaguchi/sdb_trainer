@@ -13,6 +13,8 @@ The independently executed file was byte-identical to the supplied companion. It
 
 | Evidence | SHA-256 |
 | --- | --- |
-| [Executed fixture](/Users/chanwook.lee/PJ/scratch/u4-timer-final-52656cef.P58Y8q/work/flutter/reviewer_checks/permission_transition_test.dart) | `eaf284a2fdd4cb594859bffc5e17b17ed5bb3b6d8337f290e463fd45c2e13859` |
-| [Raw runner log](/Users/chanwook.lee/PJ/scratch/u4-permission-transition-52656cef.KKSt43/run.log) | `ac51c41f7081713798ebfbedaf99589c52c1c50aca1c3a9493d1b1a54ee7a0e0` |
-| [Input hashes](/Users/chanwook.lee/PJ/scratch/u4-permission-transition-52656cef.KKSt43/inputs.sha256) | `a45ce34e0f2cfd1b638d01ecee4166d477074c0fb97c3d799ba8e71792c636ee` |
+| [Executed fixture](permission_transition_test.dart) | `eaf284a2fdd4cb594859bffc5e17b17ed5bb3b6d8337f290e463fd45c2e13859` |
+| [Raw runner log](permission-transition-52656cef/run.log) | `ac51c41f7081713798ebfbedaf99589c52c1c50aca1c3a9493d1b1a54ee7a0e0` |
+| [Input hashes](permission-transition-52656cef/inputs.sha256) | `a45ce34e0f2cfd1b638d01ecee4166d477074c0fb97c3d799ba8e71792c636ee` |
+
+The runner log uses paths relative to the review directory. Its table entry records the original capture hash.
