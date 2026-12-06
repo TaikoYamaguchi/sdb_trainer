@@ -12,7 +12,7 @@ flutter test --no-pub --reporter expanded test/comparison_test.dart
 shasum -a 256 lib/composition.dart lib/chart_index.dart
 ```
 
-The author replay used `flutter pub get --offline` and `flutter pub get --offline --enforce-lockfile`. The run on macOS arm64 passed 41 widget cases. `SHA256SUMS` covers the tested inputs and captured outputs. A replay can compare them with `shasum -a 256 -c SHA256SUMS` on the same renderer. The regenerated composition hashes to `b46bced6b36a409a5a07dc8fcd91493be88f46313958b85ddfc1068030e17946`. The unmodified provider hashes to `0fe1d654df5711764adb9d8e21ba13b9e16bef74e687b879047a53c3c5bfe290`.
+The author replay used `flutter pub get --offline` and `flutter pub get --offline --enforce-lockfile`. The run on macOS arm64 passed 42 widget cases. `SHA256SUMS` covers the tested inputs and captured outputs. A replay can compare them with `shasum -a 256 -c SHA256SUMS` on the same renderer. The regenerated composition hashes to `0a91667e079033349155a35a561792f35a33a91cf4eef999d850333f82dd1d2f`. The unmodified provider hashes to `0fe1d654df5711764adb9d8e21ba13b9e16bef74e687b879047a53c3c5bfe290`.
 
 ## First-party composition and isolation
 
@@ -33,3 +33,5 @@ The comparison uses the first-party fixtures and public API semantics at the pin
 The first suite passed 14/32 with bridge, layout and interaction failures. A theme-fixture attempt failed 32/32 when scaling unset font sizes. The next run passed 14/32 and exposed the updated control width, ambiguous text and chart/ancestor pan arbitration. After fixing those paths 32/32 passed. Four pointer-cancel regressions and a readable font capture produced the final 36-case run.
 
 The first independent review reproduced the original 36 cases and found a stale tooltip after a set-only replacement, ambiguous year labels and unreadable tooltip/control text. The revised suite exercises the first frame and settled state for changed sets, localized minute/year ticks, and tooltip contrast in both themes. The two tooltip images include the selected values and surrounding data. The projection supplies the loaded Korean typeface to the inherited control text and includes the bundled Material icon font.
+
+The second independent review reproduced the 41 cases. It identified clipped segmented-control captions and ambiguous sub-day ticks across New Year. The final comparison includes glyph bounds for both on/off captions and a cross-year half-hour body history.

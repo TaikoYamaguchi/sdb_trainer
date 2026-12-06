@@ -262,7 +262,14 @@ class _HistoryChartState extends State<HistoryChart> {
               if (tick >= 365) {
                 formatter = DateFormat.y(locale);
               } else if (crossYear) {
-                formatter = DateFormat.yMMMd(locale);
+                formatter = DateFormat.yMd(locale);
+                if (tick < 1) {
+                  if (tick < 1 / 1440) {
+                    formatter.add_Hms();
+                  } else {
+                    formatter.add_Hm();
+                  }
+                }
               } else if (tick < 1 / 1440) {
                 formatter = DateFormat.Hms(locale);
               } else if (tick < 1 && x1 - x0 <= 1) {
@@ -309,14 +316,17 @@ class _HistoryChartState extends State<HistoryChart> {
                           .clamp(0.0, math.max(0.0, box.maxWidth - 88)),
                       top: size.height + edge,
                       width: 88,
-                      child: Text(
-                        formatter.format(date(x)),
-                        key: ValueKey('date-tick-$x'),
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        style: TextStyle(
-                          fontSize: 10,
-                          color: theme.primaryColorLight,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          formatter.format(date(x)),
+                          key: ValueKey('date-tick-$x'),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: theme.primaryColorLight,
+                          ),
                         ),
                       ),
                     ),

@@ -124,8 +124,8 @@ guide = guide.replace('exuniq.goal.toStringAsFixed(1)', "exuniq.goal?.toStringAs
 # This upgraded segmented control uses extracted material_ui, even under the
 # legacy Flutter MaterialApp. Supply its own transparent ink surface.
 def segmented_surface(s):
-    s=s.replace('style: TextStyle(\n                                      color: _bodyWeightChartIsOpen', "style: TextStyle(fontFamily:'Noto_Sans_KR',\n                                      color: _bodyWeightChartIsOpen")
-    s=s.replace('child: CustomSlidingSegmentedControl(', 'child: newer.Material(type:newer.MaterialType.transparency, textStyle:DefaultTextStyle.of(context).style, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,')
+    s=s.replace('style: TextStyle(\n                                      color: _bodyWeightChartIsOpen', "style: TextStyle(fontFamily:'Noto_Sans_KR', fontSize:12, height:1.2, decoration:TextDecoration.none, fontWeight:FontWeight.normal,\n                                      color: _bodyWeightChartIsOpen")
+    s=s.replace('child: CustomSlidingSegmentedControl(', 'child: newer.Material(type:newer.MaterialType.transparency, textStyle:Theme.of(context).textTheme.bodyMedium, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,')
     return s.replace('                            }),','                            })),',1)
 weight_card=segmented_surface(weight_card)
 statistics=segmented_surface(statistics)

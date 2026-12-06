@@ -247,6 +247,30 @@ void main() {
       };
     });
   }
+  testWidgets(
+    'body history spanning midnight and new year preserves minute and year',
+    (t) async {
+      await Mount('statistics', [
+        ['2026-12-31T23:45:00', 75, 76],
+        ['2027-01-01T00:15:00', 77, 78],
+      ]).start(t);
+      final labels = ticks(t).map((e) => e['text'] as String).toList();
+      expect(labels.length, greaterThan(1));
+      expect(labels.toSet(), hasLength(labels.length));
+      expect(
+        labels.every((s) => s.contains(':') && s.contains(RegExp(r'202[67]'))),
+        true,
+      );
+      await t.tapAt(position(t, 1));
+      await t.pump(const Duration(milliseconds: 350));
+      await t.pumpAndSettle();
+      expect(
+        t.widget<Text>(find.byKey(const Key('history-tooltip'))).data,
+        contains('00:15'),
+      );
+      trace['new-year-minutes'] = {'ticks': labels};
+    },
+  );
   for (final dark in [false, true]) {
     testWidgets(
       'selected tooltip is legible in ${dark ? 'dark' : 'light'} theme',
@@ -365,6 +389,22 @@ void main() {
                 t.getCenter(find.text(label)).toString(),
             ],
           };
+          if (placement == 'weight' || placement == 'statistics') {
+            for (final label in ['on', 'off']) {
+              final paragraph = t.renderObject<RenderParagraph>(
+                find.text(label),
+              );
+              final box = paragraph
+                  .getBoxesForSelection(
+                    TextSelection(baseOffset: 0, extentOffset: label.length),
+                  )
+                  .single
+                  .toRect();
+              expect(box.height, lessThanOrEqualTo(24));
+              expect(box.width, lessThanOrEqualTo(46));
+              expect(paragraph.text.style!.fontFamily, 'Noto_Sans_KR');
+            }
+          }
           await capture(t, id);
           for (final label in expectedLegend) {
             await t.tap(find.text(label));
