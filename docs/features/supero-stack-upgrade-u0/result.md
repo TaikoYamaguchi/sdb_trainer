@@ -1,4 +1,25 @@
-# U0 registry result for issue #5
+# U0 result — conditional candidate selected, final review pending
+
+Author/operator /root resumed direct work after job job_20261206T080506Z_93cd4b12516f returned needs-human. This preserves that job's actual result, same run/item/task/worktree and all commits. Official PlaySpec recovery re-ran tech_spec_patch/spec_validate/plan_create/plan_validate; current spec ba05de63ef24832b87ee0859b433bf35e5c70d949a6326c1233f86df2ad572f8 and plan a6b5e785d05aa060cd92d266bbbbee736ef264b3a6ac4ff54662296a53e99e8f independently approved98/blocker0. Task now implementation; independent evidence verification and later tests/final/PR phases remain. No DraftPR yet, no U1 release or merge/deployment. Registry's prior needs-human is historical job status pending an evidenced official recovery, not a claim that the new operator decision requires owner approval.
+
+E-U0-HTTPX-001 explicitly selects published FirebaseAdmin7.8.0/HTTPX0.28.1 with Python3.15.2 as the bounded U0/U1 intermediate candidate. Other25 direct Python targets are checked latest. HTTPX0.28.1 is retained from baseline; latest0.29.0 remains blocked and the original strict resolution staysFAIL. The104-distribution stable compatibility image and pipcheck0 were independently verified. No dependency override/metadata mutation/unreleasedSDK is adopted. Requery at U1/U4/U9; overall latest/U9final remains blocked until published compatibility or separate final-scope decision. Vendor3.15 commitment, API/provider runtime qualification and future advisories are not inferred from install success. See httpx-operator-decision.md/json and httpx-compat-review.md.
+
+| U0 evidence | Current result and practical limit |
+|---|---|
+| G0 repaired isolated baseline | Independently verified negative44 zeroeffects, import/DDL target probe0, safety5passed; exact-token cleanup3containers2volumes1network absent. Original JSON-DDL failure retained separately. |
+| Existing full backend suite | Independently reproduced exit1:6passed/3failed/13fixtureerrors. Existing auth/form/routes/root mismatches are U1 contract work; tests/assertions unchanged. No G2 success. |
+| Python candidate | Explicit conditional choice above; actual104-package installed graph/pipcheck0 and official metadata/OSV evidence. No app dependency upgrade in U0. |
+| Mobile candidate | WebView/local Summernote+jQuery+migrate proposed with latestkeyboardplugin retained; enforcedscratchlock, desktop10checks and keyboard1test. Independent plan review retained. Native/OSpicker/bridge/provider/app suite remains NOTRUN in U2/U3/U4. |
+| Native static closure |12 empty wrappers traced to22 exactselectedimplementation/FFI packages with pubspec/source/requirement hashes. No native compile claim. Android24/iOS15 candidate-floor impact and actual Pods/SPM/FFI/JNI builds remain downstream gates. |
+| License/advisory judgment | Exact queried records/notice hashes, time-boundOSV no returnedIDs. SyncfusionCharts/Core CONDITIONAL/RIGHTS UNVERIFIED: no evaluation/use/eligibility inferred. Further affected evaluation/use/U2 implementation and U9final blocked until applicable rights or independently qualified equivalentOSS. |
+| SDK/tools/services | OfficialFlutter/Dartsource/archiveprovenance, exacttoolcandidates and11serviceindices withARM64/AMD64 descriptors recorded. Actual native runner/productionhost/deploymentqualification not claimed. |
+| Auxiliary | Static no trackedapp/servercoupling; actual use/environment/pins/CSV contract UNKNOWN/BLOCKED and U9handoff retained. No realCSV/notebook/provider/production execution. |
+
+Current implementation scope remains isolation guards/fixtures/provider test boundary, exactsixJSONindex bootstrap repair and candidate evidence/decisions. App production dependency manifests/locks/UI were not upgraded here. No original test was deleted, skipped or weakened. Historical native/failure reports are labeled; current source is spec/plan, freeze-status and bounded decision. Final U0 completion requires independent current evidence/test/final/PR review; overall stack latest, runtime readiness and finalU9 completion remain separate.
+
+The records below are historical attempts, preserved for traceability; their then-current needs-human and missing-field statements do not supersede the current decisions/limits above.
+
+# Historical v3 queue retry result for issue #5
 
 **needs_human — the released Python 3.15.2 target cannot resolve.** Firebase Admin 7.8.0 pins HTTPX to 0.28.1. The direct current release is 0.29.0. The exact stable build failed before pip check. Both the compatibility diagnostic and the upstream source with the fix passed pip check on Linux ARM64. A compatible stable Firebase release, or an explicit bounded version-policy exception, is needed before the strict target can be qualified. Recheck the released graph and independently review the resulting evidence on resume. [Target builds, commands and native constraints](freeze-status.md)
 

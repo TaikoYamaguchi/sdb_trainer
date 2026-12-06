@@ -5,25 +5,26 @@
   "result": "approved",
   "score": 98,
   "blockers": [],
-  "summary": "Independent reviewer /root/supero_independent_review; author /root; reviewed commit 32cd03a576d0b59505c54b6d841d884d87f6f495. Severity-ordered unresolved findings: none. outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Static read-only artifact/source review only; no product execution, DB/service operations, installation or solver rerun. Prior author/reviewer scores were not evidence. Approval is artifact readiness only, not G0/G1/U0 success or approval of the future implementation patch. Plan approval is evaluated separately.",
+  "summary": "Independent reviewer /root/supero_independent_review, author /root. Fixed commit 16660632cceb740884bd4a74399dcd60520a770a. Severity-ordered unresolved artifact-readiness findings: none. Reviewed current spec against explicit bounded decision, conditional license judgment, historical-label fix and native closure obligation. Decision md66c80aadad1d9eb9a483e7fbdba33dd508f2b46f56f9ec226a037de7bf2fea0b/json3767c7ee31f82f2a8f613a6ed10a2fef222600bc4cb6b9d67caf84f4de284536; native closure c1787a78360cb20b1cd218b2ec172a20da51c35305b176550c075610a098f8aa; evidence manifest c10dc0a917614a10f1829d127eb76f68f31172d56f21e3441b56f6b0801bd694; outer total5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa/phase85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Raw hashes independently measured. Static read-only review only: no product tests, DB/container/service/queue/task changes, registry refresh or entitlement inference. Existing independent compatibility report inspected as attributed evidence; its scores were not proof. Approval is this artifact readiness only, not concrete implementation/evidence acceptance or U0/final/whole-latest completion. Plan separately evaluated; no phase completed by reviewer.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 29,
       "max": 30,
       "evidence": [
-        "Six named JSON index flags match models.py:36,43,50,67,108,135; preserve JSON types and distinguish repair from fixture lifecycle.",
-        "outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac."
+        "Explicit E-U0-HTTPX-001 selects exact published Firebase7.8.0/httpx0.28.1 intermediate graph; preserves latest0.29 resolution FAIL and separates upstream diagnostic.",
+        "Decision md66c80aadad1d9eb9a483e7fbdba33dd508f2b46f56f9ec226a037de7bf2fea0b/json3767c7ee31f82f2a8f613a6ed10a2fef222600bc4cb6b9d67caf84f4de284536; native closure c1787a78360cb20b1cd218b2ec172a20da51c35305b176550c075610a098f8aa; evidence manifest c10dc0a917614a10f1829d127eb76f68f31172d56f21e3441b56f6b0801bd694; outer total5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa/phase85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Raw hashes independently measured."
       ],
-      "deductions": "Exact latest supported freeze remains unresolved: -1."
+      "deductions": "Vendor Python3.15 support and actual API qualification remain unverified: -1; subsequent gates retain these obligations."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "Outer SoT and spec explicitly authorize only six index=True removals, preserve type/null/default/keys/scalar indexes/API, retain production/migration prohibitions and U9 auxiliary obligations.",
-        "Current source hashes supersede historical hashes explicitly."
+        "Decision scope is U0/U1 only, requery U1/U4/U9; no owner waiver, no overrides, no unpublished SDK; U9 whole-latest remains blocked.",
+        "Syncfusion CONDITIONAL/RIGHTS UNVERIFIED is a license judgment, not inferred eligibility or evaluation/use authorization; affected further use/U2/distribution/U9 gate stays closed.",
+        "Outer G1 explicit-exception rule supports bounded operator decision; current spec/plan exact hashes bind the decision and conditional qualification."
       ],
       "deductions": "None."
     },
@@ -32,8 +33,9 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Preserve original failure; independently review exact patch before new disposable runtime; report repaired baseline separately; retain JSONB/model drift for U1/U6.",
-        "Rollback six-declaration commit and guarded cleanup only."
+        "Revert decision/evidence for U0 rollback; actual future dependency rollback preserves prior pins/images and contract verification.",
+        "Preserve G0 safety, original vs repaired baseline FAIL, U1 fixture/API repairs, provider/device/native obligations and auxiliary U9 restrictions.",
+        "Historical native report explicitly labeled and superseding current files linked; unsupported/vendor and all-latest limitations are retained."
       ],
       "deductions": "None."
     },
@@ -42,17 +44,19 @@
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Require negative-before-positive, metadata DDL/import, positive G0 and unchanged complete pytest; preserve existing failures.",
-        "Flutter scratch alternatives compare HTML/editing/uploads/platform/license/native contracts before independent replacement-plan review."
+        "Requires independent exact metadata/identified104-distribution image pipcheck/OSV evidence before selecting graph; prior evidence is attributed, not re-executed.",
+        "Native wrapper closure traces exact locked delegates and FFI implementations; plan requires current hash evidence review and later native build/semantic checks.",
+        "Plan reuses unchanged G0 only and requires affected checks after implementation changes, focused tests and final/PR independent reviews."
       ],
-      "deductions": "Repair runtime and concrete replacement validation remain unexecuted: -1."
+      "deductions": "Implementation/evidence acceptance and actual API/native/provider qualification are separate and not executed by this readiness review: -1."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Explicitly bounded U0 metadata repair; actual Flutter replacement remains U2/U4; no production, real data, deploy or merge."
+        "No application dependency manifests/locks upgraded in U0; actual mobile replacements remain independently qualified U2/U4 work.",
+        "Mandatory other U0 exit fields and independent implementation/evidence/final gates remain required; no overall latest, legal rights, security certification, production or merge approval."
       ],
       "deductions": "None."
     }
@@ -60,12 +64,12 @@
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u0/spec.md",
-      "sha256": "8e8db8ad7c8943e56754e60923ca3d067752bd0dc7da4f3c28ecdb2aaffe7f28"
+      "sha256": "ba05de63ef24832b87ee0859b433bf35e5c70d949a6326c1233f86df2ad572f8"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "No current artifact-quality blocker. Bounded repair and active scratch investigation preserve current contracts; exact future code and runtime require independent gates."
+    "summary": "Current explicit intermediate decision and conditional candidate contracts resolve the earlier ambiguity without claiming failed strict resolution or rights verification passed. No readiness blocker remains; concrete evidence/current implementation/final approval remain separate."
   }
 }
