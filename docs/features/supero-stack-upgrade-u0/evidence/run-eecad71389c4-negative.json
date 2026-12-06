@@ -1,0 +1,622 @@
+{
+  "passed": true,
+  "cases": 44,
+  "results": [
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "config",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "session",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "conftest",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "bind",
+      "rejected": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    },
+    {
+      "entry": "firebase",
+      "rejected": false,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      },
+      "passed": true
+    }
+  ]
+}

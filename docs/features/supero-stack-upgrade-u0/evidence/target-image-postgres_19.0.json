@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "digest": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+  "size": 10229,
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:3fb624f672a1cb628d0bdc0f533cffad31345421eedf16ab1f85ed1ea0d07d2e",
+      "size": 3251,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "org.opencontainers.image.base.digest": "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:28:32Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:0199f37dbc0ac100a331a5bea2aa8476f2b306d38ab2174c9c8270165e0af90e",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "vnd.docker.reference.digest": "sha256:3fb624f672a1cb628d0bdc0f533cffad31345421eedf16ab1f85ed1ea0d07d2e",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:034e4e0d2ef6520341b567b248d09b41ad1a33ae855ba68b81ad90e30e33d770",
+      "size": 3252,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "org.opencontainers.image.base.digest": "sha256:a29fab1e053d4e212c5c22864d739a529d8dc2e2e5cc9b9c06f8d54a40e687cc",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:29:52Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:df94782bae4f7cf7fdd64fa0d399ecd8f2cba2e8b4cf1d25305f35fe1a50bbc4",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "vnd.docker.reference.digest": "sha256:034e4e0d2ef6520341b567b248d09b41ad1a33ae855ba68b81ad90e30e33d770",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:825c3444fc55e4b69321883d0868bb48f3832c4818e4d99890f5fc6e61d5ec75",
+      "size": 3252,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "org.opencontainers.image.base.digest": "sha256:48eaa9c0eb1539be4b068b8239f1c938bd929066f4a7e62f912357f8bd4e915b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:57:09Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:5dbc09481b5388dc46343bee321c219ac51133d120a90cde032eea7ef98ef030",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "vnd.docker.reference.digest": "sha256:825c3444fc55e4b69321883d0868bb48f3832c4818e4d99890f5fc6e61d5ec75",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:7a2d71c02bf63a2296900a86e9a2c889a3eea22f9004e1ea343ceb4586aa57e6",
+      "size": 3253,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "org.opencontainers.image.base.digest": "sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:32:33Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:12b07e966af41e2b906dc45e0adcb4150ac991df3aa4f20e464eaf4cbbb96d9f",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "vnd.docker.reference.digest": "sha256:7a2d71c02bf63a2296900a86e9a2c889a3eea22f9004e1ea343ceb4586aa57e6",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:8dfa0b7e6b7215f2e62ac5750faba19dffc5506b79e428d42ea4c9326ed5be9d",
+      "size": 3249,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "org.opencontainers.image.base.digest": "sha256:9f05730e97d2da57ce34a42f7c410db6bcb7b4823675d8452cbfc4eaca80c30a",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:29:21Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "386",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:5c409dff8b8a85bfd1719bdfcdc7e9bca09643a2d1f6ea7706722384118df64c",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "vnd.docker.reference.digest": "sha256:8dfa0b7e6b7215f2e62ac5750faba19dffc5506b79e428d42ea4c9326ed5be9d",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:505acb0e016907ed7a479d8546018b82bf2985c39d201229fcbb9f5588fb0c41",
+      "size": 3253,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "org.opencontainers.image.base.digest": "sha256:01ada93b3941d87b838c0fac715e9cf2d595592dc4fc670afcb12bcd535ad754",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T06:24:46Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "ppc64le",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:810a12e7e46ca461053c7ecc422d3679e1ae9d9ec27be561b946349011f2023f",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "vnd.docker.reference.digest": "sha256:505acb0e016907ed7a479d8546018b82bf2985c39d201229fcbb9f5588fb0c41",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:ca9c570f6cb6b1a1d923944b963b8b63bf7c68f7d7e184692b9a891517cf71aa",
+      "size": 3252,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "org.opencontainers.image.base.digest": "sha256:e296be1b9cc1fa073ec094134428168015eff4322980fe21c1f9b5577da06a7b",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-26T10:41:40Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "riscv64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:46aed058b2bc3dd89d26ae7fd124d1c25eb423bc35a6c15f136e963288e9ce35",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "riscv64",
+        "vnd.docker.reference.digest": "sha256:ca9c570f6cb6b1a1d923944b963b8b63bf7c68f7d7e184692b9a891517cf71aa",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:c1e1c192f972a3b6a585dc634f53c6a46f279e05fae4bbb87b08578d11c58405",
+      "size": 3251,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "org.opencontainers.image.base.digest": "sha256:19aafe9757698a4ee316a8aeaeeeb2a34bb553220b667ed484db3a18f536fe16",
+        "org.opencontainers.image.base.name": "debian:trixie-slim",
+        "org.opencontainers.image.created": "2026-11-24T04:35:59Z",
+        "org.opencontainers.image.revision": "431640c75318610961eabb6417cd3ea8140c643f",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#431640c75318610961eabb6417cd3ea8140c643f:19/trixie",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "19.0"
+      },
+      "platform": {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:2f21a2e21c48aab8d3b68c70d5753b5f526bf32267eac58f8368b36f1d8340e7",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "vnd.docker.reference.digest": "sha256:c1e1c192f972a3b6a585dc634f53c6a46f279e05fae4bbb87b08578d11c58405",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}

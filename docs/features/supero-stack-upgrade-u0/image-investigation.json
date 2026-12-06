@@ -1,0 +1,429 @@
+{
+  "checked_at_utc": "2026-12-06T06:54:53.971578+00:00",
+  "images": [
+    {
+      "image": "python:3.15.2",
+      "exit_code": 0,
+      "raw_sha256": "c5f86523159f0a6d64b57b9ab66b58ed4ac7bb666c954e3f0c28eeac44e0bf7b",
+      "digest": "sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "riscv64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "amd64",
+          "os": "windows",
+          "os.version": "10.0.26100.33828"
+        },
+        {
+          "architecture": "amd64",
+          "os": "windows",
+          "os.version": "10.0.20348.5873"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "postgres:19.0",
+      "exit_code": 0,
+      "raw_sha256": "5d1cabb7700e3e9c8d4a7b4e376502d18b732f7372848fb64a4da86b2666ee03",
+      "digest": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "riscv64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "redis:8.12.0",
+      "exit_code": 0,
+      "raw_sha256": "cf64d1e5d295ceb38dff2b62a64604c566d015f40cbe5eddd085ff70d848df79",
+      "digest": "sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "riscv64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "nginx:1.30.8",
+      "exit_code": 0,
+      "raw_sha256": "a2b9d7ed26a3553dbb4d3132827c955d353babe71849d5629ae2f460b99adcfb",
+      "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v5"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm",
+          "os": "linux",
+          "variant": "v7"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux",
+          "variant": "v8"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "386",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "ppc64le",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "riscv64",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        },
+        {
+          "architecture": "s390x",
+          "os": "linux"
+        },
+        {
+          "architecture": "unknown",
+          "os": "unknown"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "dpage/pgadmin4:9.19",
+      "exit_code": 1,
+      "raw_sha256": "7be0012e431db5d0cb17d87e20094f931f39e7189b2832bcaf0fbf379a5beafa",
+      "status": "BLOCKED",
+      "error": "ERROR: failed to copy: httpReadSeeker: failed open: unexpected status from GET request to https://registry-1.docker.io/v2/dpage/pgadmin4/manifests/sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8: 429 Too Many Requests\ntoomanyrequests: You have reached your unauthenticated pull rate limit. Sign in for a higher limit: https://www.docker.com/increase-rate-limit\n"
+    },
+    {
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:8.19.26",
+      "exit_code": 0,
+      "raw_sha256": "63c4d85e61fc0dd627bac3ddc9291ae04d5dcae49d097e758cabb88cf0087902",
+      "digest": "sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "docker.elastic.co/elasticsearch/elasticsearch:9.5.7",
+      "exit_code": 0,
+      "raw_sha256": "d9662e4336fd153acaaa426a90b4ff3d24f91f40775f06520b52102ffb256e4f",
+      "digest": "sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "docker.elastic.co/logstash/logstash:8.19.26",
+      "exit_code": 0,
+      "raw_sha256": "4d9d8f97dbef602801b3bd7357674c82db892c4f4e05a67d159921926270fefa",
+      "digest": "sha256:55e27795183bec8012d3d1dafee52459023a3ac57bd9b6e70743ca6dd824015f",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "docker.elastic.co/logstash/logstash:9.5.7",
+      "exit_code": 0,
+      "raw_sha256": "c1d7de05de2c500e2dae56b2109cb98af2938c7694a2ebb2e908abc0042610bf",
+      "digest": "sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "docker.elastic.co/kibana/kibana:8.19.26",
+      "exit_code": 0,
+      "raw_sha256": "73d50ed5aa08cbbb054e4f7bd8fecb349cb8f298ec6179e6f125892dd3ca2844",
+      "digest": "sha256:3ff057f04ac13fae8eab48d6785b0635b076a064f672b64053252e2b2f42c13e",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    },
+    {
+      "image": "docker.elastic.co/kibana/kibana:9.5.7",
+      "exit_code": 0,
+      "raw_sha256": "884242e6c8bf614d92ab03a5f865d8d874cdcdb5e68c3de739fe3ee20f274f5a",
+      "digest": "sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5",
+      "platforms": [
+        {
+          "architecture": "amd64",
+          "os": "linux"
+        },
+        {
+          "architecture": "arm64",
+          "os": "linux"
+        }
+      ],
+      "status": "metadata verified; execution/support unverified"
+    }
+  ],
+  "status": "partial metadata; not complete U0 freeze"
+}

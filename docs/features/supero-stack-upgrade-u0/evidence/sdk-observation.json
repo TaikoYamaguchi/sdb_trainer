@@ -1,0 +1,17 @@
+{
+  "frameworkVersion": "3.50.2",
+  "channel": "[user-branch]",
+  "repositoryUrl": "https://github.com/flutter/flutter.git",
+  "frameworkRevision": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+  "frameworkCommitDate": "2026-12-04 15:16:04 -0800",
+  "engineRevision": "243fd893673d44defeb76ee3f6d310a5f386b419",
+  "engineCommitDate": "2026-12-02 22:13:26.000Z",
+  "engineContentHash": "30b324ad2b91dcbebcffcb12b29235730e06170e",
+  "engineBuildDate": "2026-12-03 08:23:15.264",
+  "dartSdkVersion": "3.14.2",
+  "devToolsVersion": "2.61.0",
+  "flutterVersion": "3.50.2",
+  "flutterRoot": "/Users/chanwook.lee/PJ/sdb_trainer-issue-5/.u0-runtime/flutter-3.50.2",
+  "dart_binary_sha256": "0125f47cdcc30b9188b086ede0172db59e6928ba0c49539955f06b80ce7f17af",
+  "limits": "Official git tag checkout/bootstrap; release archive JSON returned404; no binary archive SHA invented. Bootstrap used PATH=/usr/bin:/bin:/usr/sbin:/sbin to avoid incompatible Homebrew flock flags."
+}

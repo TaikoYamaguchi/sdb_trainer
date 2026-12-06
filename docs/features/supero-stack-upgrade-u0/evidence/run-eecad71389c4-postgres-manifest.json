@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "digest": "sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+  "size": 10272,
+  "manifests": [
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:4bf4eb8e5932534db5fb9d3d91a212a91406aecf1fa626a60df4a9e2781d73ae",
+      "size": 3630,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "org.opencontainers.image.base.digest": "sha256:88615a98ed57334c7adcf5de988ee406b686c263bb7d324cd7b75db01f980503",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T02:31:53Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "amd64",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:1c3529d2b2bcb7d4a57e8ed43baaa524d2d60391156e8417e8bf8139d4185ad1",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "amd64",
+        "vnd.docker.reference.digest": "sha256:4bf4eb8e5932534db5fb9d3d91a212a91406aecf1fa626a60df4a9e2781d73ae",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:b2cbbfa85fb9589f0109cd640181dd4b1c1389599eb49f6e55decda3142c1c1e",
+      "size": 3631,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "org.opencontainers.image.base.digest": "sha256:213dfc1901ebbead768b79e794d9a2ecb51d7ae54a3913a476d8c214d24b2107",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T05:47:18Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:aa69744b6e33c718afc2708d5a9668843bc63b679ca037f62406c498352f98db",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v5",
+        "vnd.docker.reference.digest": "sha256:b2cbbfa85fb9589f0109cd640181dd4b1c1389599eb49f6e55decda3142c1c1e",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:a2ca73567b8bda3c6a2f3a7074dccddb923970483ac1730925966d5435977f8d",
+      "size": 3631,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "org.opencontainers.image.base.digest": "sha256:0384a015f815540574574d4d9b926ee86449b2b389d7aa58ddedb99d2677ec83",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T08:09:56Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:760c1facb6faaecf9d8d42623b7ed671242ca550eefd4ce88a1fa20d6ad92b29",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm32v7",
+        "vnd.docker.reference.digest": "sha256:a2ca73567b8bda3c6a2f3a7074dccddb923970483ac1730925966d5435977f8d",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:9fc57848f07313edb7e40e2f659b5e7ac7f59fe70885dff51f0c0b4e7b16d4d7",
+      "size": 3632,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "org.opencontainers.image.base.digest": "sha256:34cd1c3529899fd810cb571dff498834235748a95d1c36008f022e93f5653128",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T06:19:34Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:d4a1cf3f234942f13953ef1bcab40e7b59b5551cbe47adf83b2a1f8c38998a0d",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "arm64v8",
+        "vnd.docker.reference.digest": "sha256:9fc57848f07313edb7e40e2f659b5e7ac7f59fe70885dff51f0c0b4e7b16d4d7",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:f723de5d60f072d2a19826b9b67023043e4a7fae493ab5462fa46cf9f7581589",
+      "size": 3629,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "org.opencontainers.image.base.digest": "sha256:44831da5de1fbbfb71eab0b0c2dc99ceb03b0b889490fcc7beff6fcd7b6efc44",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T02:16:08Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "386",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:e67f20e8d172bf774747f149d43a48c28f070b1d7b36ac4b377c8fe5f5308414",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "i386",
+        "vnd.docker.reference.digest": "sha256:f723de5d60f072d2a19826b9b67023043e4a7fae493ab5462fa46cf9f7581589",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:2abb552f0f797d1b4b20402c714f5170bac9a1f6878817d914c65e99217f6fe8",
+      "size": 3632,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "mips64le",
+        "org.opencontainers.image.base.digest": "sha256:337f771f0f2760ab5e622bb43f568e6e0689965b4c0e971eaa49203fb2ae0e5d",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T16:39:42Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "mips64le",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:f82fd6a2a21bca9856925d994a7ea0bbc373c2cfed7c6de16de4da052b45ad8d",
+      "size": 567,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "mips64le",
+        "vnd.docker.reference.digest": "sha256:2abb552f0f797d1b4b20402c714f5170bac9a1f6878817d914c65e99217f6fe8",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:61306ab318503a788a2d3df8444abe58fd9402b2dcee63f14c65dac2ebc4c4f0",
+      "size": 3632,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "org.opencontainers.image.base.digest": "sha256:3b225bb666fc96678b27063410833d95eefa6f86d843101a4831d1169a6db9fd",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T04:59:20Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "ppc64le",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:133b3074a57a31e7ea81e8f15b167868abdb5a81abeb291a4705c7a001abd91a",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "ppc64le",
+        "vnd.docker.reference.digest": "sha256:61306ab318503a788a2d3df8444abe58fd9402b2dcee63f14c65dac2ebc4c4f0",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:5643ad0b058747d7fc296b3d3ea6e267fde387b5594d736d65a3fb66b86594f6",
+      "size": 3630,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "org.opencontainers.image.base.digest": "sha256:dd6f887614f7b2c786a4ceceebd464437ab353d24c407d4acc52d31454c4505c",
+        "org.opencontainers.image.base.name": "debian:bookworm-slim",
+        "org.opencontainers.image.created": "2025-01-14T04:36:20Z",
+        "org.opencontainers.image.revision": "5f590b8df7f12270d1d5227758744ca3b0bdef74",
+        "org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#5f590b8df7f12270d1d5227758744ca3b0bdef74:12/bookworm",
+        "org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+        "org.opencontainers.image.version": "12.22"
+      },
+      "platform": {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    },
+    {
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "digest": "sha256:0038291811ac15214e06755a37b8a214ef0c03b67fccfc2a870019dbca844c64",
+      "size": 841,
+      "annotations": {
+        "com.docker.official-images.bashbrew.arch": "s390x",
+        "vnd.docker.reference.digest": "sha256:5643ad0b058747d7fc296b3d3ea6e267fde387b5594d736d65a3fb66b86594f6",
+        "vnd.docker.reference.type": "attestation-manifest"
+      },
+      "platform": {
+        "architecture": "unknown",
+        "os": "unknown"
+      }
+    }
+  ]
+}
