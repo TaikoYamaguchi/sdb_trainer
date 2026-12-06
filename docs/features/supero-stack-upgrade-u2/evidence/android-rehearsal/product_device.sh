@@ -11,8 +11,21 @@ test "$(ip -o link show | wc -l)" -eq 1
 ip -o link show dev lo >/dev/null
 if ip -4 route get 192.0.2.1 || ip -6 route get 2001:db8::1; then exit 1; fi
 test "$("${guest[@]}" shell getprop ro.build.version.sdk | tr -d '\r')" = 24
-"${guest[@]}" shell svc wifi disable
-"${guest[@]}" shell svc data disable
+# API 24's svc wrapper can terminate before the service is ready after sys.boot_completed.
+# Confirm the settings explicitly, and keep the loopback-only host namespace throughout.
+for radio in wifi data; do
+  setting=wifi_on
+  if [[ "$radio" == data ]]; then setting=mobile_data; fi
+  settled=0
+  for attempt in $(seq 1 8); do
+    echo "API24 disable $radio attempt $attempt"
+    "${guest[@]}" shell svc "$radio" disable || true
+    value=$("${guest[@]}" shell settings get global "$setting" | tr -d '\r' || true)
+    if [[ "$value" == 0 ]]; then settled=1; break; fi
+    sleep 2
+  done
+  test "$settled" = 1
+done
 test -z "$("${guest[@]}" shell pm list packages "$pkg" | tr -d '\r')"
 printf '%s\n' new-product > "$RUNNER_TEMP/product-mode"
 python3 "$lab/receiver.py" "$RUNNER_TEMP/product-mode" > "$RUNNER_TEMP/product-requests.log" 2>&1 &

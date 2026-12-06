@@ -33,7 +33,12 @@ Future<void> main() async {
         'sdb_theme': 'dark',
         'sdb_HomeExList': '["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]',
       };
+    const probe = MethodChannel('supero.lab/prior-reader');
+    if (scenario['mode']=='u1-historical-update') {
+      print('U2_HISTORICAL_FORMAT ${await probe.invokeMethod<String>('format','intermediate-before')}');
+    }
     if (scenario['mode'] == 'prior-cold') {
+      print('U2_HISTORICAL_FORMAT ${await probe.invokeMethod<String>('format','old-cold')}');
       final observed = await const MethodChannel('supero.lab/prior-reader')
           .invokeMethod<String>('compare', expected);
       const expectedFormat = String.fromEnvironment('U2_PRIOR_FORMAT');
@@ -73,6 +78,10 @@ Future<void> main() async {
     check(await storage.read(key:'sdb_email')==account, 'prior account');
     check(await storage.read(key:'sdb_HomeExList')=='["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]', 'prior sentinel');
     if (scenario['mode']=='u1-historical-update') {
+      print('U2_HISTORICAL_FORMAT ${await probe.invokeMethod<String>('format','intermediate-after')}');
+      final real = await storage.readAll();
+      check(expected.entries.every((entry) => real[entry.key]==entry.value), 'Historical 10.0.0 cannot read full prior set');
+      print('U2_HISTORICAL_STOCK_READ_PASS ${expected.length}');
       final observed = await const MethodChannel('supero.lab/prior-reader').invokeMethod<String>('compare', expected);
       check(observed == 'GCM:5' || observed == 'CBC:5','Intermediate source cannot read all five records');
       print('U2_HISTORICAL_READER_PASS $observed');

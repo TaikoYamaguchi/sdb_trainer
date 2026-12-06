@@ -84,7 +84,7 @@ run_phase() {
   for i in $(seq 1 40); do
     "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/fault-trace"
     if grep -Eq 'U2_LAB_(FAULT|PRIOR|STORAGE)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
-    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -E 'U2_LAB_(HIT|FAULT_PASS|PRIOR_PASS|STORAGE_PASS)|U2_HISTORICAL_READER_PASS' "$RUNNER_TEMP/fault-trace"; return 0; fi
+    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -E 'U2_LAB_(HIT|FAULT_PASS|PRIOR_PASS|STORAGE_PASS)|U2_HISTORICAL_(READER_PASS|STOCK_READ_PASS|FORMAT)' "$RUNNER_TEMP/fault-trace"; return 0; fi
     sleep 1
   done
   cat "$RUNNER_TEMP/fault-trace"

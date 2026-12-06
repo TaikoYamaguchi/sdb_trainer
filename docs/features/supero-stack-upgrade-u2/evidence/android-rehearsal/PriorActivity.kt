@@ -10,7 +10,13 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "supero.lab/prior-reader")
             .setMethodCallHandler { call, result ->
-                if (call.method != "compare") {
+                if (call.method == "format") {
+                    try {
+                        result.success(PriorReaderProbe.format(applicationContext, call.arguments as String))
+                    } catch (error: Exception) {
+                        result.error("format_snapshot", error.javaClass.simpleName, null)
+                    }
+                } else if (call.method != "compare") {
                     result.notImplemented()
                 } else {
                     try {

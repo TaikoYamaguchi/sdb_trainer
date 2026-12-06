@@ -4,6 +4,10 @@ image="system-images;android-${API};default;x86_64"
 manager="$ANDROID_HOME/cmdline-tools/latest/bin"
 adb="$ANDROID_HOME/platform-tools/adb"
 emu="$ANDROID_HOME/emulator/emulator"
+# Release Gradle worker memory after both artifacts have been generated.
+if [[ -x "$RUNNER_TEMP/product-checkout/flutter/android/gradlew" ]]; then
+  bash "$RUNNER_TEMP/product-checkout/flutter/android/gradlew" --stop
+fi
 test -c /dev/kvm
 sudo setfacl -m "u:$(id -un):rw" /dev/kvm
 test -r /dev/kvm && test -w /dev/kvm

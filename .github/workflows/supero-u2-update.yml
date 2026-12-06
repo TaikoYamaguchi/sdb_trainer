@@ -38,6 +38,13 @@ jobs:
       API: '30'
       PRIOR_FORMAT: ${{ matrix.format }}
     steps:
+      - name: Reuse public Maven artifacts for the isolated builds
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1
+          key: supero-u2-public-maven-v1-${{ runner.os }}-update-${{ matrix.version }}
+          restore-keys: |
+            supero-u2-public-maven-v1-${{ runner.os }}-
       - name: Select prior and updated application inputs and generate an ephemeral signer
         shell: bash
         run: |
@@ -72,7 +79,7 @@ jobs:
           cd "$RUNNER_TEMP/prior"
           python3 "$lab/prepare_product_receipt.py" "$PWD"
           flutter pub get --enforce-lockfile
-          flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
+          bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
       - name: Build the full updated product with the same signer and check package identity
         shell: bash
         run: |
@@ -81,7 +88,7 @@ jobs:
           export U2_TEST_KEYSTORE="$RUNNER_TEMP/pair.jks"
           cd "$RUNNER_TEMP/product-checkout/flutter"
           flutter pub get --enforce-lockfile
-          flutter build apk --release --target-platform=android-x64 --build-number=122 --no-pub
+          bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=122 --no-pub
           cd ..
           apk="$PWD/flutter/build/app/outputs/flutter-apk/app-release.apk"
           prior="$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
