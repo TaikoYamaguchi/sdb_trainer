@@ -1,0 +1,56 @@
+{
+  "project": "supero-u5-1635fe80c64d1945",
+  "package_image": "sha256:21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e",
+  "broker_image": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "owned_cleanup_verified": true,
+  "python": "3.15.2",
+  "arch": "aarch64",
+  "redis_server": "8.12.1",
+  "packages": {
+    "celery": "5.7.0",
+    "redis": "8.2.0",
+    "kombu": "5.7.0"
+  },
+  "queue": "main-queue",
+  "serializer": "application/json",
+  "legacy_task_id": "3955e684-6554-487d-bad0-023628af1b1d",
+  "legacy_result": "test task returns Hello World",
+  "cases": [
+    {
+      "accepted_before_kill": false,
+      "recovery": "suppress",
+      "sender_state": "uncertain",
+      "unacked_at_kill": 1,
+      "redelivered": true,
+      "unacked_after": 0,
+      "observed_effects": 0
+    },
+    {
+      "accepted_before_kill": false,
+      "recovery": "retry",
+      "sender_state": "uncertain",
+      "unacked_at_kill": 1,
+      "redelivered": true,
+      "unacked_after": 0,
+      "observed_effects": 1
+    },
+    {
+      "accepted_before_kill": true,
+      "recovery": "suppress",
+      "sender_state": "uncertain",
+      "unacked_at_kill": 1,
+      "redelivered": true,
+      "unacked_after": 0,
+      "observed_effects": 1
+    },
+    {
+      "accepted_before_kill": true,
+      "recovery": "retry",
+      "sender_state": "uncertain",
+      "unacked_at_kill": 1,
+      "redelivered": true,
+      "unacked_after": 0,
+      "observed_effects": 2
+    }
+  ]
+}
