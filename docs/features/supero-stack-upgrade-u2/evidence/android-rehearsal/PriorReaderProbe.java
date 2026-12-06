@@ -17,10 +17,10 @@ public final class PriorReaderProbe {
         byte[] before = snapshot(context);
         KeyStore store = KeyStore.getInstance("AndroidKeyStore");
         store.load(null);
-        Map<String, ?> data = context.getSharedPreferences(PriorStorage.DATA, 0).getAll();
+        Map<String, ?> data = PreferenceDisk.read(context, PriorStorage.DATA).values;
         PriorStorage reader = PriorStorage.open(context, data,
-                context.getSharedPreferences(PriorStorage.KEYS, 0).getAll(),
-                context.getSharedPreferences(PriorStorage.CONFIG, 0).getAll(), store);
+                PreferenceDisk.read(context, PriorStorage.KEYS).values,
+                PreferenceDisk.read(context, PriorStorage.CONFIG).values, store);
         if (!reader.readAll(data).equals(expected)) throw new IllegalStateException("Prior record comparison failed");
         if (!Arrays.equals(before, snapshot(context))) throw new IllegalStateException("Prior files changed");
         return (reader.usesGcm() ? "GCM" : "CBC") + ":" + expected.size();

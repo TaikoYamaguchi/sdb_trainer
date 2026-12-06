@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/supero-u2-android.yml'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
+      - 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java'
+      - 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java'
 permissions: {}
 jobs:
   prior:
@@ -42,7 +44,7 @@ jobs:
           cd "$RUNNER_TEMP/reviewed"
           git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
           git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" "$PRIOR_SOURCE"
-          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java
+          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/{PriorStorage,PreferenceDisk}.java
           git clone --branch "$PRIOR_SDK" --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$PRIOR_REVISION"
           export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"

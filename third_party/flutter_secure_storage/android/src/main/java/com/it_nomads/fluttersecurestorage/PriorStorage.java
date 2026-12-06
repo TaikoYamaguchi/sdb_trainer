@@ -3,8 +3,9 @@ package com.it_nomads.fluttersecurestorage;
 import android.content.Context;
 import android.util.Base64;
 
-import org.json.JSONArray;
-import org.json.JSONTokener;
+import android.util.JsonReader;
+import android.util.JsonToken;
+import java.io.StringReader;
 
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -39,7 +40,7 @@ final class PriorStorage {
     private final boolean gcm;
     private final Key valueKey;
 
-    private PriorStorage(boolean gcm, Key valueKey) {
+    PriorStorage(boolean gcm, Key valueKey) {
         this.gcm = gcm;
         this.valueKey = valueKey;
     }
@@ -50,8 +51,9 @@ final class PriorStorage {
 
     static byte[] bytes(String encoded) throws Exception {
         require(encoded != null, "Missing encoded record");
-        byte[] decoded = Base64.decode(encoded, Base64.DEFAULT);
-        require(Base64.encodeToString(decoded, Base64.DEFAULT).equals(encoded),
+        String compact = encoded.replace(" ", "").replace("\n", "").replace("\r", "").replace("\t", "");
+        byte[] decoded = Base64.decode(compact, Base64.NO_WRAP);
+        require(Base64.encodeToString(decoded, Base64.NO_WRAP).equals(compact),
                 "Noncanonical storage record");
         return decoded;
     }
@@ -110,6 +112,18 @@ final class PriorStorage {
         return new OAEPParameterSpec("SHA-256", "MGF1", MGF1ParameterSpec.SHA1, PSource.PSpecified.DEFAULT);
     }
 
+    // Same envelope as StorageCipherImplementationGCM.encrypt from the 11.2.0 archive.
+    String seal(String plain) throws Exception {
+        require(gcm, "Legacy storage is read-only");
+        Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+        cipher.init(Cipher.ENCRYPT_MODE, valueKey);
+        byte[] iv = cipher.getIV();
+        require(iv.length == 12, "Unexpected authenticated IV");
+        byte[] payload = cipher.doFinal(plain.getBytes(StandardCharsets.UTF_8));
+        return Base64.encodeToString(ByteBuffer.allocate(iv.length + payload.length)
+                .put(iv).put(payload).array(), Base64.DEFAULT);
+    }
+
     boolean usesGcm() { return gcm; }
 
     Map<String, String> readAll(Map<String, ?> prefs) throws Exception {
@@ -129,7 +143,7 @@ final class PriorStorage {
         return result;
     }
 
-    private String decrypt(String encoded) throws Exception {
+    String decrypt(String encoded) throws Exception {
         byte[] value = bytes(encoded);
         int ivBytes = gcm ? 12 : 16;
         require(value.length >= ivBytes + 16 && (gcm || (value.length - ivBytes) % 16 == 0),
@@ -145,13 +159,32 @@ final class PriorStorage {
     static void validateAppRecord(String key, String value) throws Exception {
         if (key.equals("sdb_HomeExList") || key.equals("sdb_NotiBanList")) {
             if (value.isEmpty()) return; // The app initializes an empty preference on first use.
-            JSONTokener parser = new JSONTokener(value);
-            Object parsed = parser.nextValue();
-            require(parsed instanceof JSONArray && parser.nextClean() == 0, "Invalid list preference");
+            try (JsonReader reader = new JsonReader(new StringReader(value))) {
+                reader.setLenient(false);
+                reader.beginArray();
+                while (reader.hasNext()) {
+                    if (key.equals("sdb_HomeExList")) {
+                        require(reader.peek() == JsonToken.STRING, "Invalid exercise name");
+                        reader.nextString();
+                    } else {
+                        require(reader.peek() == JsonToken.NUMBER, "Invalid notification ID");
+                        Long.parseLong(reader.nextString());
+                    }
+                }
+                reader.endArray();
+                require(reader.peek() == JsonToken.END_DOCUMENT, "Invalid list preference");
+            }
         } else if (key.equals("sdb_fontSize") && !value.isEmpty()) {
             require(Double.isFinite(Double.parseDouble(value)), "Invalid font size");
         } else if (key.equals("sdb_isStart") && !value.isEmpty()) {
             require(value.equals("true") || value.equals("false"), "Invalid timer state");
+        } else if (key.equals("sdb_startTime") && !value.isEmpty()) {
+            require(value.matches("[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}([0-9]{3})?Z?"),
+                    "Invalid timer date");
+            java.text.SimpleDateFormat date = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.ROOT);
+            date.setLenient(false);
+            date.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+            date.parse(value.substring(0, 19));
         } else if (key.equals("sdb_initialRindex") && !value.isEmpty()) {
             Integer.parseInt(value);
         }

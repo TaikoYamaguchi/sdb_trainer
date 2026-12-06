@@ -173,8 +173,9 @@ put('android/app/src/main/res/xml/rehearsal_network.xml','''<network-security-co
 # Compile the proposed read-only decoder beside each *actual previous* native plugin.
 # The harness checks its output before the prior Dart restore touches storage.
 native = 'android/app/src/main/java/com/it_nomads/fluttersecurestorage/'
-reader = 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java'
-put(native + 'PriorStorage.java', (repo/reader).read_bytes())
+reader_dir = repo/'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage'
+for filename in ['PriorStorage.java', 'PreferenceDisk.java']:
+    put(native + filename, (reader_dir/filename).read_bytes())
 put(native + 'PriorReaderProbe.java', Path(__file__).with_name('PriorReaderProbe.java').read_bytes())
 put('android/app/src/main/kotlin/com/tk_lck/supero/MainActivity.kt', Path(__file__).with_name('PriorActivity.kt').read_bytes())
 put('lib/main.dart',Path(__file__).with_name('prior_main.dart').read_bytes())
