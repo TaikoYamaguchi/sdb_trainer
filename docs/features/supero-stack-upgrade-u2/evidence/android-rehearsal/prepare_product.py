@@ -46,6 +46,22 @@ main = app/'lib/main.dart'
 s,count = re.subn(r'''(KakaoSdk\.init\(nativeAppKey:\s*)["'][^"']+["']''', lambda m:m[1]+repr(kakao),main.read_text())
 if count != 1 or s.count('Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)') != 2:
     raise SystemExit('Unexpected Dart provider initialization')
+# Exercise the AOT callback that was actually registered in this application.
+anchor = 'FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);'
+if s.count(anchor) != 1: raise SystemExit('Unexpected background registration')
+s = s.replace(anchor, anchor + """
+    final callback = PluginUtilities.getCallbackHandle(_firebaseMessagingBackgroundHandler);
+    if (callback == null || PluginUtilities.getCallbackFromHandle(callback) != _firebaseMessagingBackgroundHandler) {
+      throw StateError('Unresolved release background handler');
+    }
+    await _firebaseMessagingBackgroundHandler(const RemoteMessage(messageId: 'synthetic-local'));
+    print('U2_CALLBACK_RESOLVED');""")
+s = "import 'dart:ui' show PluginUtilities;\n"+s
+# The fresh-install target has no account and exercises no OAuth, messaging token or ad requests.
+# Disable the analytics navigation observer even with collection disabled in the manifest.
+anchor = 'navigatorObservers: <NavigatorObserver>[MyApp.observer],'
+if s.count(anchor)!=1: raise SystemExit('Unexpected analytics observer')
+s = s.replace(anchor, 'navigatorObservers: const <NavigatorObserver>[],')
 main.write_text(s)
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = app/'android/app/src/main/AndroidManifest.xml'
@@ -61,6 +77,10 @@ ads.set(ns+'value', demo_ads)
 callbacks = [e for e in application.findall('.//data') if e.get(ns+'host')=='oauth']
 if len(callbacks)!=1: raise SystemExit('Unexpected OAuth filters')
 callbacks[0].set(ns+'scheme','kakao'+kakao)
+application.set(ns+'networkSecurityConfig','@xml/u2_rehearsal_network')
+policy = app/'android/app/src/main/res/xml/u2_rehearsal_network.xml'
+policy.parent.mkdir(exist_ok=True)
+policy.write_text('<network-security-config><base-config cleartextTrafficPermitted="false"/><domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">127.0.0.1</domain></domain-config></network-security-config>')
 tree.write(manifest,encoding='utf-8',xml_declaration=True)
 for src in (app/'lib').rglob('*.dart'):
     s = src.read_text()

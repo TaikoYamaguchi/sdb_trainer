@@ -21,6 +21,10 @@ class Receiver(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/lab":
             self.reply(200,{"isolation":"u2-api30-loopback","mode":mode.read_text().strip()})
+        elif self.path == "/api/notification":
+            self.reply(200,[])
+        elif self.path == "/api/version":
+            self.reply(200,"0.9.1g")
         elif unquote(self.path) == "/api/workout/"+account and stored is not None:
             self.reply(200,stored)
         else:

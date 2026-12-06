@@ -4,7 +4,8 @@ on:
     branches: [agent/issue-7-supero-u2]
     paths:
       - '.github/workflows/supero-u2-product.yml'
-      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/*product*'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh'
       - 'flutter/**'
       - 'third_party/flutter_secure_storage/**'
 permissions: {}
@@ -24,6 +25,8 @@ jobs:
           file=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py
           git show "$GITHUB_SHA:$file" > "$RUNNER_TEMP/prepare_product.py"
           python3 "$RUNNER_TEMP/prepare_product.py" "$GITHUB_SHA"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git restore --source="$GITHUB_SHA" --worktree -- "$lab/boot_guest.sh" "$lab/product_device.sh" "$lab/receiver.py" "$lab/verify_product.py"
           python3 flutter/tool/verify_storage_source.py
           git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
           test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
@@ -52,3 +55,19 @@ jobs:
           "$tools/apksigner" verify --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" | sed -n '1,7p'
           sha256sum "$apk" "$aab" pubspec.lock
+      - name: Inspect release identity and start the actual app on the isolated API 24 target
+        shell: bash
+        env:
+          U2_DEVICE_TEST: product
+          API: '24'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/product-checkout"
+          apk="$PWD/flutter/build/app/outputs/flutter-apk/app-release.apk"
+          tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$apk" > "$RUNNER_TEMP/product-manifest.xml"
+          "$tools/aapt2" dump resources "$apk" > "$RUNNER_TEMP/product-resources.txt"
+          lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          python3 "$lab/verify_product.py" "$apk" "$RUNNER_TEMP/product-manifest.xml" "$RUNNER_TEMP/product-resources.txt"
+          sha256sum "$apk" > "$RUNNER_TEMP/u2-verified-product"
+          bash "$lab/boot_guest.sh"
