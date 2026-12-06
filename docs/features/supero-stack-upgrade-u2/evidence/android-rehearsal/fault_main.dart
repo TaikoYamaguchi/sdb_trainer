@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+part 'race.dart';
+
 const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 const storage = FlutterSecureStorage(aOptions: AndroidOptions(resetOnError:false, migrateOnAlgorithmChange:false));
 const email = 'prior7@example.invalid';
@@ -18,7 +20,37 @@ Future<void> main() async {
     final control = jsonDecode(await utf8.decodeStream(response));
     client.close();
     require(control['isolation'] == 'u2-api30-loopback','Unexpected receiver');
+    if (control['mode'] == 'multi') { await race('main'); return; }
+    if (control['mode'] == 'cold-after-multi') {
+      final value=await channel.invokeMapMethod('sessionSnapshot',{});
+      require(value?['state']=='revoked' && value?['generation']==2 && await storage.read(key:'sdb_email')==null,
+          'Cold race recovery failed');
+      print('U2_LAB_FAULT_PASS cold-after-multi');
+      return;
+    }
     final fields = (control['mode'] as String).split('/');
+    if (fields.first == 'invalid') {
+      final kind = fields[1];
+      final old = await channel.invokeMethod<String>('labFingerprint');
+      await channel.invokeMethod('labAdd', {'kind':kind});
+      final damaged = await channel.invokeMethod<String>('labFingerprint');
+      require(damaged != old,'Fault fixture was not installed');
+      for (final method in ['sessionSnapshot','activateSession','revokeSession','read']) {
+        try {
+          await channel.invokeMethod(method, {'generation':2,'email':email,'token':token,'key':'sdb_theme'});
+          throw StateError('Uncertain store permitted $method');
+        } on PlatformException catch (error) {
+          require(error.code=='storage_unavailable','Unexpected invalid-store exception');
+        }
+      }
+      require(await channel.invokeMethod<String>('labFingerprint') == damaged, 'Invalid storage or key identities changed');
+      await channel.invokeMethod('labRemove', {'kind':kind});
+      require(await channel.invokeMethod<String>('labFingerprint') == old, 'Original files/keys did not match');
+      final resumed=await channel.invokeMapMethod('sessionSnapshot',{});
+      require(resumed?['state']=='revoked' && await storage.read(key:'sdb_fontSize')=='0.9','Cannot resume prior state');
+      print('U2_LAB_FAULT_PASS invalid/$kind original=$old fixture=$damaged');
+      return;
+    }
     require(fields.length == 3, 'Unexpected fault scenario');
     final site = fields[0], operation = fields[1], expected = fields[2];
     if (site != 'none') await channel.invokeMethod('armLabFault', {'site':site});

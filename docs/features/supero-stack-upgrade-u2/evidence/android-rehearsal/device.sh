@@ -129,6 +129,25 @@ for site in commit-false-new sync-error; do
   run_phase none/inspect/revoked 'U2_LAB_FAULT_PASS none/inspect/revoked'
 done
 
+for kind in backup stage; do
+  run_phase "invalid/$kind" "U2_LAB_FAULT_PASS invalid/$kind"
+done
+
+# Fresh app-data directory and Keystore for two real Flutter engines.
+"${guest[@]}" uninstall "$pkg"
+"${guest[@]}" install "$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+printf '%s\n' multi > "$mode"
+"${guest[@]}" logcat -c
+"${guest[@]}" shell am start -W -n "$pkg/.MainActivity" --ez u2_multi true
+for i in $(seq 1 60); do
+  "${guest[@]}" logcat -d -s 'flutter:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/engine-trace"
+  if grep -Eq 'U2_LAB_FAULT_FAILED|FATAL EXCEPTION' "$RUNNER_TEMP/engine-trace"; then cat "$RUNNER_TEMP/engine-trace"; exit 1; fi
+  if grep -Fq 'U2_LAB_RACE_PASS main' "$RUNNER_TEMP/engine-trace" && grep -Fq 'U2_LAB_RACE_PASS peer' "$RUNNER_TEMP/engine-trace"; then break; fi
+  sleep 1
+done
+for engine in main peer; do grep -F "U2_LAB_RACE_PASS $engine" "$RUNNER_TEMP/engine-trace"; done
+run_phase cold-after-multi 'U2_LAB_FAULT_PASS cold-after-multi'
+
 if [[ "$PRIOR_FORMAT" == CBC ]]; then
   # Separate fresh cohort. Retain its data continuously across both package updates.
   "${guest[@]}" uninstall "$pkg"

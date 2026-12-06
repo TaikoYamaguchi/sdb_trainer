@@ -30,7 +30,12 @@ edit(candidate/'pubspec.yaml','../reviewed/third_party/flutter_secure_storage','
 edit(candidate/'pubspec.lock','../reviewed/third_party/flutter_secure_storage','../fault-package')
 edit(candidate/'pubspec.lock','11.2.0+supero.1','11.2.0+supero.1.lab')
 classfile=native/'SuperoStorage.java'
-edit(classfile,'        require(!needsColdOpen,','''        if ("armLabFault".equals(method)) {
+edit(classfile,'        require(!needsColdOpen,','''        if ("labFingerprint".equals(method)) return LabStore.fingerprint(context);
+        if ("labAdd".equals(method) || "labRemove".equals(method)) {
+            LabStore.fixture(context, (String) args.get("kind"), "labAdd".equals(method));
+            return true;
+        }
+        if ("armLabFault".equals(method)) {
             LabFault.arm((String) args.get("site"));
             return true;
         }
@@ -57,8 +62,11 @@ for name, anchor, before, site in [
 edit(classfile, 'if (!editor.commit())', 'if (!LabFault.commit(context, prefs, editor))')
 edit(classfile, '        PreferenceDisk.syncCommitted(context, PriorStorage.DATA);', '''        LabFault.hit("sync-error");
         PreferenceDisk.syncCommitted(context, PriorStorage.DATA);''')
-shutil.copyfile(fixture/'LabFault.java', native/'LabFault.java')
+for filename in ['LabFault.java','LabStore.java']:
+    shutil.copyfile(fixture/filename, native/filename)
 # A separate CI-only entry point drives real method-channel calls into the instrumented copy.
+shutil.copyfile(fixture/'race.dart',candidate/'lib/race.dart')
+shutil.copyfile(fixture/'MultiEngineActivity.kt',candidate/'android/app/src/main/kotlin/com/tk_lck/supero/MainActivity.kt')
 (candidate/'lib/main.dart').write_bytes((fixture/'fault_main.dart').read_bytes())
 inventory = {str(p.relative_to(target)):hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted(target.rglob('*')) if p.is_file()}

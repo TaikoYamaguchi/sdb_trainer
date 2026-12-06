@@ -1,13 +1,16 @@
 """Loopback fixture for the isolated API 30 rehearsal."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import sys
-from urllib.parse import parse_qs, unquote
+from urllib.parse import parse_qs, unquote, urlsplit
+from threading import Condition
 
 mode = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 account = "prior7@example.invalid"
 stored = None
+race_condition = Condition()
+arrivals = {}
 
 class Receiver(BaseHTTPRequestHandler):
     def reply(self, code, data):
@@ -19,6 +22,19 @@ class Receiver(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
+        if urlsplit(self.path).path == "/lab/race":
+            args = parse_qs(urlsplit(self.path).query)
+            if mode.read_text().strip() != 'multi' or set(args) != {'stage','engine','result'}:
+                return self.reply(400,{})
+            stage, engine, result = (args[k][0] for k in ('stage','engine','result'))
+            if engine not in {'main','peer'} or result not in {'ready','won','stale'}: return self.reply(400,{})
+            with race_condition:
+                row = arrivals.setdefault(stage,{})
+                if engine in row: return self.reply(409,{})
+                row[engine] = result
+                race_condition.notify_all()
+                if not race_condition.wait_for(lambda:len(row)==2, timeout=30): return self.reply(408,{})
+                return self.reply(200,row)
         if self.path == "/lab":
             self.reply(200,{"isolation":"u2-api30-loopback","mode":mode.read_text().strip()})
         elif self.path == "/api/notification":
@@ -50,4 +66,4 @@ class Receiver(BaseHTTPRequestHandler):
             self.reply(404,{})
 
 if __name__ == "__main__":
-    HTTPServer(("127.0.0.1",19127),Receiver).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1",19127),Receiver).serve_forever()

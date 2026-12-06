@@ -46,13 +46,19 @@ Future<void> _getUserImage(ImageSource source, BuildContext context) async {
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
   final user = context.read<UserdataProvider>();
-  final account = await sessions.active();
-  if (!context.mounted || !sessions.current(epoch)) return;
-  final file = await ImagePicker().pickImage(source: source);
-  if (file == null || !context.mounted || !sessions.current(epoch)) return;
-  final result = await UserImageEdit(file: file.path, token: account.token!, epoch: epoch).patchUserImage();
-  if (context.mounted && sessions.current(epoch) && result?.email == account.email) {
-    user.setUserdata(result);
+  try {
+    final account = await sessions.active();
+    if (!context.mounted || !sessions.current(epoch)) return;
+    final file = await ImagePicker().pickImage(source: source, imageQuality: 30);
+    if (file == null || !context.mounted || !sessions.current(epoch)) return;
+    final result = await UserImageEdit(file: file.path, token: account.token!, epoch: epoch).patchUserImage();
+    if (context.mounted && sessions.current(epoch) && result?.email == account.email) {
+      user.setUserdata(result);
+    }
+  } catch (_) {
+    if (context.mounted && sessions.current(epoch)) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+    }
   }
 }
 

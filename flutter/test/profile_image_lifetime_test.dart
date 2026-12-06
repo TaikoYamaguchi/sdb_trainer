@@ -18,6 +18,7 @@ class HeldPicker extends ImagePickerPlatform {
     required ImageSource source,
     ImagePickerOptions options = const ImagePickerOptions(),
   }) {
+    expect(options.imageQuality, 30);
     invoked = true;
     return pending.future;
   }
