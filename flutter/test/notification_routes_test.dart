@@ -85,7 +85,7 @@ void main() {
       expect(history.calls, refresh);
       expect(tabs.selected, [2]);
       FirebaseMessagingPlatform.onMessage.add(
-        const RemoteMessage(messageId: 'foreground'),
+        RemoteMessage(messageId: 'foreground', sentTime: start.add(const Duration(seconds: 6))),
       );
       FirebaseMessagingPlatform.onMessageOpenedApp.add(
         RemoteMessage(messageId: 'other-tap', sentTime: start.add(const Duration(seconds: 7))),

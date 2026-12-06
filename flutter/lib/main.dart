@@ -217,7 +217,9 @@ class _NotificationRoutesState extends State<NotificationRoutes> {
     _opened = FirebaseMessaging.onMessageOpenedApp.listen(_onRemote);
     _local = localNotificationResponses.listen(_onLocal);
     _foreground = FirebaseMessaging.onMessage.listen((message) async {
-      if (await _enabledOwner() == null || !mounted || !context.read<LoginPageProvider>().isLogin) return;
+      final current = await _enabledOwner();
+      if (current == null || !current.receipt.covers(message.sentTime) ||
+          !mounted || !context.read<LoginPageProvider>().isLogin) return;
       _refresh(openHistory: false);
       await presentForegroundMessage(message);
     });
@@ -249,8 +251,7 @@ class _NotificationRoutesState extends State<NotificationRoutes> {
     final id = message.messageId;
     final sent = message.sentTime;
     if (id != null && id.isNotEmpty && sent != null) {
-      _capture(id, (receipt) => sent.millisecondsSinceEpoch >= receipt.since! &&
-          !sent.isAfter(DateTime.now()));
+      _capture(id, (receipt) => receipt.covers(sent));
     }
   }
 

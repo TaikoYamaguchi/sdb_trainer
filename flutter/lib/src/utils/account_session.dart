@@ -310,7 +310,11 @@ class AccountSessions {
             throw StateError('Session changed before sign-out');
           }
           if (before.generation == generation && before.state == 'active') {
-            await beforeRevoke?.call(before);
+            // A durable registration already identifies its owner. Its cleanup
+            // can continue after logout; a plugin or network failure must never
+            // keep the account bearer alive on a subsequent cold start.
+            final cleaning = beforeRevoke?.call(before);
+            if (cleaning != null) unawaited(cleaning.catchError((Object _) {}));
           }
           final after = before.generation == generation
               ? await _operation('revokeSession', {'generation': generation})

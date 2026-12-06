@@ -61,8 +61,8 @@ void main() {
           await messaging.started.future.timeout(const Duration(seconds: 3));
           messaging.ids.add('lab-installation');
           await setup;
-          const message = RemoteMessage(
-            notification: RemoteNotification(
+          final message = RemoteMessage(messageId: 'fixture', sentTime: DateTime.now(),
+            notification: const RemoteNotification(
               title: 'synthetic',
               android: AndroidNotification(),
             ),

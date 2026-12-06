@@ -84,7 +84,7 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
       final expiry = _expires(owner.token!);
       if (expiry == null) return;
       final wait = expiry.difference(DateTime.now());
-      _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _verify());
+      _timer = Timer(wait.isNegative ? Duration.zero : wait, () => _verify(deadline: true));
     } catch (_) {
       if (_current(epoch)) {
         setState(() {
@@ -95,7 +95,7 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
     }
   }
 
-  Future<void> _verify({String? bearer}) async {
+  Future<void> _verify({String? bearer, bool deadline = false}) async {
     final epoch = sessions.epoch;
     if (!_current(epoch)) return;
     try {
@@ -105,7 +105,7 @@ class _ActiveSessionGuardState extends State<ActiveSessionGuard>
         return;
       }
       final expiry = _expires(owner.token!);
-      if (expiry != null && !expiry.isAfter(DateTime.now())) {
+      if (deadline || (expiry != null && !expiry.isAfter(DateTime.now()))) {
         setState(() => _locked = true);
       }
       if (_checking == epoch) return;

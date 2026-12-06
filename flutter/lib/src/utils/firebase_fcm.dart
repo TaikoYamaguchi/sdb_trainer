@@ -124,7 +124,7 @@ Future<void> fcmSetting() async {
       description: 'This channel is used for important notifications.', importance: Importance.max);
   await _inOrder(() async {
     if (!current() || !await sessions.stillActive(account) || !current()) return;
-    final stored = await PushRegistration.read();
+    var stored = await PushRegistration.read();
     if (stored == null) throw StateError('Installation ownership is unconfirmed');
     final messaging = FirebaseMessaging.instance;
     var enabled = prefs.getBool('commentNotification') ?? true;
@@ -139,6 +139,11 @@ Future<void> fcmSetting() async {
       await _disable(stored, account, revokedAccount: false);
       return;
     }
+    if (stored.email == account.email && (stored.state == PushState.clearing ||
+        stored.state == PushState.registering || (stored.state == PushState.active && !stored.matches(account)))) {
+      await _disable(stored, account, revokedAccount: false);
+      stored = PushRegistration.released;
+    }
     if (stored.state != PushState.released && !(stored.state == PushState.active && stored.matches(account))) {
       throw StateError('Previous push registration needs recovery');
     }
@@ -150,7 +155,10 @@ Future<void> fcmSetting() async {
     _cancelRegistration = canceled;
     late final String id;
     try {
-      id = await registeredInstallationId(messaging.onRegistered, messaging.register, canceled: canceled.future);
+      id = await registeredInstallationId(messaging.onRegistered, () async {
+        await messaging.setAutoInitEnabled(true);
+        if (current()) await messaging.register();
+      }, canceled: canceled.future);
     } catch (_) {
       if (!current()) return;
       rethrow;
@@ -169,12 +177,13 @@ Future<void> fcmSetting() async {
     await messaging.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
     await FlutterLocalNotificationsPlugin().resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
-    if (current()) _foreground = (channel: channel, owner: account, epoch: epoch, revision: revision);
+    if (current()) _foreground = (channel: channel, owner: account, epoch: epoch, revision: revision, receipt: accepted);
   });
 }
 
 ({
   AndroidNotificationChannel channel,
+  PushRegistration receipt,
   SessionSnapshot owner,
   int epoch,
   int revision,
@@ -185,7 +194,8 @@ Future<void> presentForegroundMessage(RemoteMessage message) async {
   final registration = _foreground;
   final notification = message.notification;
   final android = notification?.android;
-  if (registration == null || notification == null || android == null) return;
+  if (registration == null || notification == null || android == null ||
+      !registration.receipt.covers(message.sentTime)) return;
   final sessions = AccountSessions.platform;
   final prefs = await SharedPreferences.getInstance();
   bool enabled() =>

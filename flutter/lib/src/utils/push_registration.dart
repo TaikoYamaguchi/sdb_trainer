@@ -17,6 +17,9 @@ class PushRegistration {
   final String? id;
   final int? since;
 
+  bool covers(DateTime? sent) => state == PushState.active && since != null && sent != null &&
+      sent.millisecondsSinceEpoch >= since! && !sent.isAfter(DateTime.now());
+
   bool matches(SessionSnapshot owner) => email == owner.email && generation == owner.generation;
 
   PushRegistration asState(PushState next, {String? installation, int? start}) =>
