@@ -3,69 +3,73 @@
   "taskId": "supero-stack-upgrade-u0",
   "phaseId": "implementation_plan_validate",
   "result": "approved",
-  "score": 100,
+  "score": 98,
   "blockers": [],
-  "summary": "Independent reviewer session /root/u0_spec_review; author/editor /root. Reviewed commit 9f5773fef89564464c51801efa272216a7612a0f with raw current plan/spec hashes in artifacts. Findings, severity order: no unresolved findings. Evidence checked: current plan and spec, current user requirements, amended total-spec/phase-plan and dependency amendment; actual config/session/conftest/main eager DB paths, Firebase import/send bypasses and SMS call sites, current requirements and existing nested/app tests. Plan defines implementation units, safe order, bootstrap/identity validation, resource mutation/cleanup boundaries, no-credential staging/provider adapters, negative-before-positive evidence and independent pre-execution review. Mandatory freeze gaps and existing failures cannot be silently converted to success. Verdict approved for implementation readiness only. Verification limits: static read-only input review; no runtime app import, pytest discovery, DB/Docker services, dependency install, registry re-freeze, credential files, real CSV or notebook execution. No G0/G1/U0 completion approval. Runtime/SDK/native support and exact versions remain mandatory future evidence. The reviewed artifacts were not edited; only this report was written. Distinct spawned reviewer session is recorded without claiming automatically certified provider independence.",
+  "summary": "Independent reviewer /root/supero_independent_review; author /root; reviewed commit 70fb6f0f28b6913218dcb27f69b5e7a6d0d59897. Severity-ordered unresolved findings: none. outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Static read-only artifact/source review only; no product execution, DB/service operations, installation or solver rerun. Prior author/reviewer scores were not evidence. Approval is artifact readiness only, not G0/G1/U0 success or approval of the future implementation patch. This separate plan evaluation may be consumed only when the official workflow reaches implementation_plan_validate. Re-reviewed latest introductory hash correction; current plan explicitly binds approved amended spec and distinguishes historical approvals.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 30,
+      "earned": 29,
       "max": 30,
       "evidence": [
-        "plan steps 1\u20133 map observed conftest eager imports/_test DB, config DSN and app engine/get_db/middleware bypasses into pre-import validation, single target, connection-bound savepoints and finally cleanup. Firebase initialization/send and SMS staged stub cover observed provider paths without production credential use."
+        "Plan supplement correctly schedules six-flag repair, independent exact patch review, fresh-token runtime, negative harness, metadata import, G0 and unchanged pytest against amended spec.",
+        "outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac."
       ],
-      "deductions": "None. Plan follows the current spec and repository paths without claiming implementation already exists."
+      "deductions": "Exact candidate/native/image freeze remains unresolved: -1."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "plan steps 1,5\u20138 reuse spec exact token/project/host/database contract; standalone internal Compose, fresh staged context, selected local context, preflight absence, post-start inspection and repeated ownership validation define mutation boundaries. Source and spec hash bindings are explicit."
+        "Recovery supplement identifies prior approval as historical and requires current source/spec then plan revalidation.",
+        "Only named JSON index flags may change; line endings and other bytes preserved; no stage-time metadata suppression; Flutter real changes remain U2/U4."
       ],
-      "deductions": "None. Remaining code details are bounded by decided entry, target, isolation and cleanup contracts."
+      "deductions": "None."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "plan steps 1\u20134 fail before unsafe imports/engines/provider effects; steps 6\u20138 preserve unidentified resources, reject endpoint/resource drift and avoid broad prune/production overlays. Fixture/override/middleware cleanup use finally; rollback only code and verified new resources. Required freeze failures remain blockers."
+        "Preserves original DDL failure and separates repaired baseline, failures, JSONB drift and auxiliary UNKNOWN/U9 obligations.",
+        "Fresh resources and exact-token ownership validation/cleanup preserve rollback and G0 safety boundaries."
       ],
-      "deductions": "None. Startup, rejected DSNs, import bypasses, transaction/session exceptions and teardown uncertainty have explicit fail-closed behavior."
+      "deductions": "None."
     },
     {
       "name": "testability",
-      "earned": 15,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "plan step 4 specifies fresh-process sentinels, zero DB/import/credential/provider counters and invalid/mismatched cases before service startup/collection. Step 7 specifies actual bind and middleware-with-override assertions, DDL targeting, transaction/exception/override cleanup and separate safety then unchanged full pytest including nested tests. Step 9 and result evidence specify exact commands/exits/hashes/resolution and matrix validation."
+        "Steps 4/6/7 and supplement require pre-runtime independent code/negative evidence review, positive bind/session checks and full unchanged pytest.",
+        "Scratch replacement search records archive provenance and solver output plus equivalent HTML/editing/upload/platform/license/native comparisons."
       ],
-      "deductions": "None. Independent evidence review is required before runtime and at later gates; existing failures, Flutter absence and real provider NOT RUN remain distinct."
+      "deductions": "Runtime and concrete compatible-target evidence remain pending: -1."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "plan steps 9\u201310 preserve mandatory app/server candidate/transitive/native/image freeze without applying the stack upgrade; auxiliary UNKNOWN remains an evidenced U9 handoff and does not stop unrelated G0 work. Completion requires verified Draft PR against master, required ancestry and no merge/deploy. Tracked venv is preserved."
+        "Supplement matches amended spec and outer SoT; no silent fallback, production migration, scope deletion, deployment or merge."
       ],
-      "deductions": "None. No unrelated redesign, actual CSV/notebook or operating environment access is included."
+      "deductions": "None."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u0/plan.md",
-      "sha256": "7550e2ca7ce66299bbe40fde955c6eeedaf5e9239bcf4f97b8953ed6534fc4d4"
+      "sha256": "cf83726b90ae33958d7cd56eb9ac529b91a3cae52b5537fbd2f7f2c8a9e7b373"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u0/spec.md",
-      "sha256": "7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180"
+      "sha256": "8e8db8ad7c8943e56754e60923ca3d067752bd0dc7da4f3c28ecdb2aaffe7f28"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "No current artifact-quality blocker found. Plan concretizes the approved spec safety/validation contracts and keeps unverified freeze/runtime conditions as mandatory future exit evidence."
+    "summary": "No current artifact-quality blocker. Bounded repair and active scratch investigation preserve current contracts; exact future code and runtime require independent gates."
   }
 }

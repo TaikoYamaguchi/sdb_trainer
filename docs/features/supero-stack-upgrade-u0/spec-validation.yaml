@@ -3,70 +3,69 @@
   "taskId": "supero-stack-upgrade-u0",
   "phaseId": "tech_spec_validate",
   "result": "approved",
-  "score": 100,
+  "score": 98,
   "blockers": [],
-  "summary": "Independent re-review session /root/u0_spec_review; author/editor /root. Reviewed current commit dc214e6401c36fd0a57a75d8141d67dae662ccbc and current spec raw SHA256 7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180. Findings, severity order: no unresolved findings. B1 is resolved in current bytes by the validated-test Firebase boundary, explicit no Certificate/default credentials/initialize_app/get_app/token/provider accesses, disabled sending, allowlisted staging that excludes known credential files and core/sms.py, and zero credential/provider effects verification. F2 is resolved by explicit preservation/classification of nested router tests and collection failures. Verdict approved for implementation planning only, not G0/G1/U0 completion. The defined negative-before-positive and current-byte independent implementation review remain mandatory. Evidence: current spec, main/comment-router/crud_comment credential initialization chain, crud_history send path, SMS call-site structure, conftest/config/session baseline paths and approved amended sources. Limits: static review only; no app import, pytest discovery, runtime DB/Docker operations, dependency installation, registry re-freeze, credential-file contents, CSV contents or notebook execution. Provider behavior remains NOT RUN. The evaluated spec stayed read-only. Distinct spawned session ref is recorded; provider independence is not automatically certified.",
+  "summary": "Independent reviewer /root/supero_independent_review; author /root; reviewed commit 32cd03a576d0b59505c54b6d841d884d87f6f495. Severity-ordered unresolved findings: none. outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Static read-only artifact/source review only; no product execution, DB/service operations, installation or solver rerun. Prior author/reviewer scores were not evidence. Approval is artifact readiness only, not G0/G1/U0 success or approval of the future implementation patch. Plan approval is evaluated separately.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 30,
+      "earned": 29,
       "max": 30,
       "evidence": [
-        "spec.md User result/current paths matches backend/conftest.py eager app import, _test URL and engine-bound session; backend/app/db/session.py single global engine and get_db; backend/app/main.py import-time DDL and middleware cleanup bypass. Proposed single validated target and connection-bound test transactions address the observed paths.",
-        "backend/app/main.py -> backend/app/api/api_v1/routers/comment.py:4 -> backend/app/db/crud_comment.py:19-20; certificate-file initialization occurs at import time.",
-        "Current spec Additional verified bypass plus Concrete implementation boundaries now describe the active Firebase credential initialization path and production-preserving/test-disabled adapter; this closes B1 without claiming runtime success."
+        "Six named JSON index flags match models.py:36,43,50,67,108,135; preserve JSON types and distinguish repair from fixture lifecycle.",
+        "outer total SHA256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa; outer phase SHA256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac."
       ],
-      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
+      "deductions": "Exact latest supported freeze remains unresolved: -1."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "spec.md Concrete implementation boundaries defines exact token/host/project/database patterns, DSN authority/port/query rejection, bootstrap order, one-target fixture/engine/get_db/middleware propagation, standalone internal Compose and resource identity checks. Approved total spec G0 and phase plan U0/common handoff agree; raw source hashes independently matched.",
-        "Current spec specifies Firebase/SMS no-provider boundary before imports, staged source allowlist excluding credential/data/venv files and SMS source, and fail-closed send stubs. Existing credential literals are explicitly not sandbox credentials."
+        "Outer SoT and spec explicitly authorize only six index=True removals, preserve type/null/default/keys/scalar indexes/API, retain production/migration prohibitions and U9 auxiliary obligations.",
+        "Current source hashes supersede historical hashes explicitly."
       ],
-      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
+      "deductions": "None."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "spec.md rejects unsafe targets before engine creation/import, preserves existing/unidentified resources, requires preflight nonexistence and revalidation before cleanup, finally cleanup and override restoration, and rollback by commit revert plus confirmed owned resources only. Production/credential/CSV/notebook/merge prohibitions retained.",
-        "Test-mode validation precedes boundary branch selection; no default credential fallback or provider initialization is permitted; send attempts raise test-disabled errors; normal runtime behavior must remain preserved."
+        "Preserve original failure; independently review exact patch before new disposable runtime; report repaired baseline separately; retain JSONB/model drift for U1/U6.",
+        "Rollback six-declaration commit and guarded cleanup only."
       ],
-      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
+      "deductions": "None."
     },
     {
       "name": "testability",
-      "earned": 15,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "spec.md Negative harness requires fresh subprocesses, import/DB operation counters and zero effects before pytest; positive tests cover actual bind targets, middleware with override active, import/fixture DDL and success/exception cleanup. Existing test_main.py Hello World versus main.py hello from Backend is preserved as predicted baseline failure; test_tasks.py remains in scope. Command/exit/hash/reviewer evidence required.",
-        "Current spec requires sentinel credential/provider modules and filesystem read hooks, repeated zero-read/call checks on disposable app import and fail-closed Firebase/SMS send tests. Nested router test_auth/test_users and collection failures explicitly preserved/classified."
+        "Require negative-before-positive, metadata DDL/import, positive G0 and unchanged complete pytest; preserve existing failures.",
+        "Flutter scratch alternatives compare HTML/editing/uploads/platform/license/native contracts before independent replacement-plan review."
       ],
-      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
+      "deductions": "Repair runtime and concrete replacement validation remain unexecuted: -1."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "spec.md limits U0 to baseline/freeze and auxiliary static handoff; dependency-amendment.md governs auxiliary-only blocker. Targeted rg across backend/app, flutter/lib, scripts, Compose and backend/Dockerfile found no parser/pandas coupling. Notebook JSON metadata/import/read/write line extraction confirms historical metadata only. Tracked .venv is preserved; no future stack upgrade or real auxiliary execution included."
+        "Explicitly bounded U0 metadata repair; actual Flutter replacement remains U2/U4; no production, real data, deploy or merge."
       ],
-      "deductions": "None. Current contract meets this dimension for technical-spec readiness; execution evidence is still required in later gates."
+      "deductions": "None."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u0/spec.md",
-      "sha256": "7ee5bec6540a843fac051c76273e4f8da8c0b6277cfe018822a9b243db1b2180"
+      "sha256": "8e8db8ad7c8943e56754e60923ca3d067752bd0dc7da4f3c28ecdb2aaffe7f28"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "No current artifact-quality blocker remains: the revised specification now decides the previously missing Firebase/credential staging boundary and required zero-effect tests; approval concerns specification readiness only."
+    "summary": "No current artifact-quality blocker. Bounded repair and active scratch investigation preserve current contracts; exact future code and runtime require independent gates."
   }
 }
