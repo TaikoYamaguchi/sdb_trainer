@@ -46,6 +46,7 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
           echo "$RUNNER_TEMP/flutter-sdk/bin" >> "$GITHUB_PATH"
       - name: Resolve locked Dart dependencies and install Pods in a clean tree
+        id: pods
         shell: bash
         run: |
           set -euo pipefail
@@ -75,19 +76,40 @@ jobs:
           name: ios-pods-lock
           path: ${{ runner.temp }}/receipt/Podfile.lock
           if-no-files-found: error
-      - name: Run offline application tests and compile both iOS products
+      - name: Run offline application tests
+        working-directory: ${{ runner.temp }}/product/flutter
+        run: flutter test --no-pub --reporter expanded
+      - name: Compile and verify the simulator product
+        if: ${{ !cancelled() && steps.pods.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/product/flutter
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP/product/flutter"
-          flutter test --no-pub --reporter expanded
-          flutter build ios --simulator
-          (cd .. && python3 "$RUNNER_TEMP/verify_ios.py" iphonesimulator Debug IOSSIMULATOR)
-          flutter build ios --release --no-codesign
-          (cd .. && python3 "$RUNNER_TEMP/verify_ios.py" iphoneos Release IOS)
+          log="$RUNNER_TEMP/simulator-build.log"
+          if ! flutter build ios --simulator --verbose > "$log" 2>&1; then
+            grep -Ei -A8 '(^| )ld:|undefined symbols|duplicate symbol|error:|Error \(Xcode\)' "$log" | tail -180
+            exit 1
+          fi
+          tail -4 "$log"
+          cd ..
+          python3 "$RUNNER_TEMP/verify_ios.py" iphonesimulator Debug IOSSIMULATOR
+      - name: Compile and verify the unsigned release
+        if: ${{ !cancelled() && steps.pods.outcome == 'success' }}
+        working-directory: ${{ runner.temp }}/product/flutter
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/release-build.log"
+          if ! flutter build ios --release --no-codesign --verbose > "$log" 2>&1; then
+            grep -Ei -A8 '(^| )ld:|undefined symbols|duplicate symbol|error:|Error \(Xcode\)' "$log" | tail -180
+            exit 1
+          fi
+          tail -4 "$log"
           cmp "$RUNNER_TEMP/receipt/Podfile.lock" ios/Podfile.lock
           cmp ios/Podfile.lock ios/Pods/Manifest.lock
           echo 'b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca  pubspec.lock' | shasum -a 256 -c -
+          cd ..
+          python3 "$RUNNER_TEMP/verify_ios.py" iphoneos Release IOS
       - name: Save verification receipts
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
