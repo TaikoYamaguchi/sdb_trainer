@@ -5,8 +5,9 @@ on:
     paths:
       - '.github/workflows/supero-u2-android.yml'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
-      - 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java'
-      - 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java'
+      - 'third_party/flutter_secure_storage/**'
+      - 'flutter/tool/storage-sources.json'
+      - 'flutter/tool/verify_storage_source.py'
 permissions: {}
 jobs:
   prior:
@@ -44,7 +45,8 @@ jobs:
           cd "$RUNNER_TEMP/reviewed"
           git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
           git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" "$PRIOR_SOURCE"
-          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/{PriorStorage,PreferenceDisk}.java
+          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage flutter/tool/{verify_storage_source.py,storage-sources.json}
+          python3 flutter/tool/verify_storage_source.py
           git clone --branch "$PRIOR_SDK" --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$PRIOR_REVISION"
           export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"
@@ -62,6 +64,40 @@ jobs:
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$signer" verify --print-certs "$apk"
           sha256sum "$apk" pubspec.lock prior-inputs.json
+      - name: Build paired storage candidate and verify update identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/reviewed"
+          sdk="$RUNNER_TEMP/flutter"
+          if [[ "$PRIOR_SDK" != 3.50.2 ]]; then
+            sdk="$RUNNER_TEMP/flutter-candidate"
+            git clone --branch 3.50.2 --depth 1 https://github.com/flutter/flutter.git "$sdk"
+          fi
+          test "$(git -C "$sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/u2-rehearsal.jks"
+          test -f "$U2_TEST_KEYSTORE"
+          flutter create --platforms=android --org com.tk_lck --project-name supero --no-pub "$RUNNER_TEMP/candidate"
+          python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_storage.py "$RUNNER_TEMP/candidate"
+          cd "$RUNNER_TEMP/candidate"
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform=android-x64 --build-number=122 --no-pub
+          prior="$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+          candidate="$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+          buildtools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+          for app in "$prior" "$candidate"; do
+            "$buildtools/apksigner" verify --print-certs "$app" > "$app.certs"
+            "$buildtools/aapt" dump badging "$app" | sed -n '1p' > "$app.identity"
+            cat "$app.identity"
+            sha256sum "$app"
+          done
+          grep -F "package: name='com.tk_lck.supero' versionCode='121'" "$prior.identity"
+          grep -F "package: name='com.tk_lck.supero' versionCode='122'" "$candidate.identity"
+          grep -F 'certificate SHA-256 digest:' "$prior.certs" > "$RUNNER_TEMP/prior-cert"
+          grep -F 'certificate SHA-256 digest:' "$candidate.certs" > "$RUNNER_TEMP/candidate-cert"
+          diff -u "$RUNNER_TEMP/prior-cert" "$RUNNER_TEMP/candidate-cert"
+          cat "$RUNNER_TEMP/candidate-cert"
       - name: Install and boot a disposable AOSP emulator
         shell: bash
         run: |

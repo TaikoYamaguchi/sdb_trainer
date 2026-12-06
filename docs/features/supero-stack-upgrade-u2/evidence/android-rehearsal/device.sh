@@ -41,3 +41,23 @@ done
 grep -m1 -F "mId='high_importance_channel'" "$RUNNER_TEMP/lab-channels"
 grep -m1 -F "mId='Supero'" "$RUNNER_TEMP/lab-channels"
 echo 'Prior same-package laboratory baseline passed on API 30.'
+
+candidate="$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
+"${guest[@]}" shell am force-stop "$pkg"
+"${guest[@]}" install -r "$candidate"
+for phase in candidate-import candidate-revoke candidate-cold; do
+  printf '%s\n' "$phase" > "$mode"
+  "${guest[@]}" shell am force-stop "$pkg"
+  "${guest[@]}" logcat -c
+  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  passed=0
+  for i in $(seq 1 60); do
+    "${guest[@]}" logcat -d -s 'flutter:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/storage-log"
+    if grep -Fq U2_LAB_STORAGE_FAILED "$RUNNER_TEMP/storage-log"; then cat "$RUNNER_TEMP/storage-log"; exit 1; fi
+    if grep -Fq "U2_LAB_STORAGE_PASS $phase" "$RUNNER_TEMP/storage-log"; then passed=1; break; fi
+    sleep 1
+  done
+  cat "$RUNNER_TEMP/storage-log"
+  test "$passed" = 1
+done
+echo 'Same-signer storage adapter update passed.'

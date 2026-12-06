@@ -40,6 +40,14 @@ final class PreferenceDisk {
         }
     }
 
+    static void syncCommitted(Context context, String name) throws Exception {
+        File directory = new File(context.getDataDir(), "shared_prefs");
+        for (File target : new File[]{new File(directory, name + ".xml"), directory}) {
+            java.io.FileDescriptor fd = Os.open(target.getPath(), OsConstants.O_RDONLY, 0);
+            try { Os.fsync(fd); } finally { Os.close(fd); }
+        }
+    }
+
     static PreferenceDisk read(Context context, String name) throws Exception {
         File dir = new File(context.getDataDir(), "shared_prefs");
         File primary = new File(dir, name + ".xml");
