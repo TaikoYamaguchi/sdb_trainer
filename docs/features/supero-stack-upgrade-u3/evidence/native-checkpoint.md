@@ -68,3 +68,25 @@ The frozen Objective-C native asset hook links Foundation. The verifier checks t
 | Missing-key projection's Runner plist | `3dd93ae033ec49d49b156f0d2ee13f53d582f8717c885a1b9242392600b2c2ab` |
 
 I rechecked the specification `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2`, plan `0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734`, Pods lock `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` and Dart lock `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca`.
+
+## 2026-12-07 final source and harness checkpoint
+
+**Verdict — prior findings resolved for this checkpoint.** Independent reviewer session `/root/u3_native_review` reviewed `86ad8e6ea13eaac38c57f41b29b5216cdfd2f649` against U2 `dd2eb13269ec1338ed272758a3819ef19e3a7ba3` and the revised U3 requirements. No open findings in the requested source and harness changes. The preceding report's SHA-256 is `484347e1c840a90c96a5f301dcf95e2b4ba83ac1cdd90e32efc6f90461c65816`.
+
+- **Previous medium-severity run-path finding — resolved.** The verifier gets the SDK path for the product's named platform and passes it to the graph walk for each Runner architecture. A system-directory candidate must now correspond to an image or text stub under that SDK. I reran both earlier failures with the Apple macOS SDK and the recorded arm64 Receipt control. A leading `/usr/lib/swift` continued to the correct bundled framework. An absent framework followed by a system search directory raised a resolution error. The real SDK's `libSystem.B.dylib` resolved as system, an invented system-library name failed, the unloaded root dylib stayed unreachable and its class was rejected. The positive graph associated the exact control class with its linked framework. The previous ad-ID fix also retains its reviewed bytes. [Run-path resolution](macho.py#L22)
+- **App framework deployment minimum — verified against the frozen tools.** The source plist is byte-identical to the Flutter 3.50.2 app template. At SDK revision `7ba05ddf9b7af365a5d690bd7c42718d74a17a75`, the deployment migrator removes the old template key, including a literal 15.0. The iOS bundle target copies the template into the product and writes the SDK's iOS deployment value, 15.0, to the packaged plist. The verifier now requires exactly that value in the packaged App.framework and separately checks each bundled Mach-O's deployment minimum. This supplies the effective framework minimum called for by the plan and avoids a routine source rewrite. [Packaged framework check](verify_ios.py#L138)
+- **Analyzer migration — exact exception verified.** The committed analyzer file matches merged U2. I independently compared its bytes with the saved generated file. The full difference adds only the analyzer exclusion list for `build/**` and `ios/**`, consistent with the pinned migrator and the iOS-only projection. I executed the checked-in exception condition with the matching pair and with altered source and result digests. Only the matching pair cleared analyzer drift and supplied the recorded migration. A simultaneous Xcode project drift remained in all three controls. [Drift check](verify_ios.py#L145)
+
+**Limits.** The linkage controls ran on arm64 macOS. System classification establishes that the target SDK contains the named image or stub. It does not independently prove device availability of every symbol or deployment compatibility of every weak import. I inspected the frozen packaging code and its regression test for the literal 15.0. I did not compile or inspect the actual iOS products in this session. Hosted clean Pods replay, both compile receipts, exact product-level review and the U4 device/provider evidence retain their separate gates.
+
+| Reviewed SHA-256 input | Digest |
+| --- | --- |
+| Mach-O helper | `e17818462efa9273a4e93603afca9f4d295b326f3e6b2982afab2314d78fc795` |
+| Verifier | `b528d95ea05cb129291d005bbd806b052a6f8788d29aa506d8d0037285b7d61d` |
+| Fixture preparation | `ffd620882b948aefbc8deba78cf6691ec5d2cdd4d49c6ca6689945b26bcaee80` |
+| Workflow | `8cdf81692fc6b573641ffa13b809c57ae191807250dbd4ca177a28bd0b5efffe` |
+| Source AppFrameworkInfo.plist and pinned template | `da12038f9b2688a8a26160fea2609fa8fcb11421448c109f09c0f573efe7698d` |
+| Source analyzer options | `8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62` |
+| Generated lab analyzer options | `566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb` |
+
+I rechecked specification `963f83b5dce2157522c552ed6c23ddf5279dafae37358c1e9e4187705a2358a2`, plan `0d8e2aa863fe007ed81f860c8009f72c67edd69870fa53c8ea5e077f33930734`, Pods lock `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92` and Dart lock `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca`.
