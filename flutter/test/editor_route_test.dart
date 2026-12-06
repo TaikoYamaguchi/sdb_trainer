@@ -121,7 +121,6 @@ void main() {
     addTearDown(() => server.close(force: true));
     final methods = <String>[];
     final saved = <Map<String, dynamic>>[];
-    final listed = Completer<void>();
     await tester.runAsync(() async {
     server.listen((request) async {
       methods.add(request.method);
@@ -135,7 +134,6 @@ void main() {
         request.response.headers.contentType = ContentType.json;
         request.response.write(jsonEncode(saved));
         await request.response.close();
-        listed.complete();
       }
     });
     });
@@ -169,9 +167,13 @@ void main() {
     late Future<void> inspected;
     await tester.runAsync(() => http.runWithClient(() async {
       inspected = (inspect as Future<void> Function())();
-      await listed.future.timeout(const Duration(seconds: 6));
+
     }, () => _NoticeClient(server.port)));
-    await tester.pumpAndSettle();
+    for (var i = 0; find.byType(ExpansionTile).evaluate().isEmpty && i < 150; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 15)));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    expect(methods, ['POST', 'GET']);
     expect(find.byType(ExpansionTile), findsOneWidget);
     Navigator.pop(tester.element(find.byType(ExpansionTile)));
     await tester.pumpAndSettle();
