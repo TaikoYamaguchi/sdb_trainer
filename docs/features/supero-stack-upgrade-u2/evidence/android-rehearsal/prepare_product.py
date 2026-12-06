@@ -157,7 +157,7 @@ else:
     login_src = login_src.replace(error, error.replace('catch (_) {', """catch (fault) {
       print('U2_KAKAO_LOGIN_ERROR type=${fault.runtimeType}');"""))
     login.write_text("import 'package:sdb_trainer/u2_product_cancel.dart';\n" +
-                     login_src.replace(cancel,'if (_kakaoCanceled(error)) { recordLabCancellation(); return; }'))
+                     login_src.replace(cancel,'if (_kakaoCanceled(error)) { recordLabCancellation(error); return; }'))
 main.write_text(s)
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = app/'android/app/src/main/AndroidManifest.xml'

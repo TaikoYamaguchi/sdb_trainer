@@ -19,7 +19,12 @@ void recordLabLoginReady() {
   print('U2_KAKAO_LOGIN_READY');
 }
 
-void recordLabCancellation() {
+void recordLabCancellation(Object error) {
+  if (error is! KakaoAuthException || error.error != AuthErrorCause.accessDenied) {
+    print('U2_KAKAO_CANCEL_FAILED expected access_denied, received ${error.runtimeType}');
+    return;
+  }
+  print('U2_KAKAO_TYPED_ACCESS_DENIED');
   if (++observedCancellations != 1) throw StateError('Duplicate provider cancellation');
 }
 

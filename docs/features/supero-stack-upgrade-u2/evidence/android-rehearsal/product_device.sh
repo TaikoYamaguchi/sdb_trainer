@@ -112,5 +112,6 @@ native_denials=$(grep -c U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log" 
 test "$((host_denial+native_denials))" = 1
 test "$(grep -c U2_KAKAO_BUTTON_PRESSED "$RUNNER_TEMP/product-cancel.log")" = 1
 test "$(grep -c U2_KAKAO_NATIVE_REQUEST "$RUNNER_TEMP/product-cancel.log")" = 1
+test "$(grep -c U2_KAKAO_TYPED_ACCESS_DENIED "$RUNNER_TEMP/product-cancel.log")" = 1
 test "$(grep -c U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log")" = 1
-grep -E 'U2_KAKAO_(TEST_DENIAL|CANCEL_PASS)' "$RUNNER_TEMP/product-cancel.log"
+grep -E 'U2_KAKAO_(BUTTON_PRESSED|NATIVE_REQUEST|TEST_DENIAL|TYPED_ACCESS_DENIED|CANCEL_PASS)' "$RUNNER_TEMP/product-cancel.log"
