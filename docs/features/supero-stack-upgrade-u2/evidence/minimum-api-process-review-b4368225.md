@@ -1,0 +1,29 @@
+# Independent review of API 24 process attribution
+
+Issue #7, Novis job job_20261206T125459Z_a6bedaef26d6 and existing PlaySpec task supero-stack-upgrade-u2. Independent review session /root/prior_fixture_review. Exact target b43682254100633a505e922f80545ea33a52c711 against 6a46c7d8ac79cfb9071e42749dc61ec453a103f5. The assigned scope is the minimum-API device driver's new process identification and the workflow error-reporting change. No reviewed artifacts or PlaySpec state were modified.
+
+**Verdict — PASS for the driver and workflow source, 100/100, zero deductions.** No critical, high, medium or low findings in scope. Native acceptance remains pending the actual optimized build, startup, process identity and typed cancellation on the hosted target.
+
+## Source and independent controls
+
+1. The workflow restores the driver from GITHUB_SHA, verifies the optimized APK identity and records its SHA-256. The isolated guest checks its API against the declared floor (24), boots on emulator-5554 and selects the product driver. The driver verifies the recorded APK SHA-256, guest API, absent initial package and target package installation. Each launch explicitly stops com.tk_lck.supero, clears logcat, starts its .MainActivity, and queries pidof for that package on the same serial. It accepts one decimal PID different from the immediately preceding launch. A failed lookup may retry but cannot establish process identity. Legitimate immediate PID reuse also fails closed. Historical API 30 measurements cannot meet these API 24 checks.
+2. app_log selects the standard threadtime PID field (third field) from Flutter, fixture and AndroidRuntime tags. Readiness for first and cold launches requires this process's provider rejection and background callback signals as well as the visible login UI. The separate cancellation launch uses the same selection, so previous processes cannot supply its product press, native request, typed denial or pass. Package-scoped custom-tab fallback uses ActivityManager for delivery eligibility only; Android's system logs cannot supply the Dart success markers. The probe and typed failure criteria retain exact source continuity from the earlier review.
+3. I extracted and executed the entire immutable device driver from current_pid initialization through its final callback checks. A reviewer-controlled ADB interface modeled three successive PIDs, Android threadtime rows, and foreign rows with the target PID occupying the TID field. All fourteen positive/negative cases matched expectations. Correct direct and fallback deliveries succeeded on three distinctly reported PIDs. Reusing the preceding PID, empty or multiple PID output, all readiness markers from a stale PID, split readiness markers, a fatal error in the owning process, absence of visible login, all cancellation markers from the old PID, a foreign typed-denial marker, the current app's cancellation failure, fallback dispatch alone and fallback accompanied solely by foreign success all failed. Foreign fatal and failure records interleaved on both successful paths did not cause false failures. The control launcher replaced ADB, timeout and sleep only. The reviewed filters, loops, identities, signal counters and failure checks ran unchanged.
+4. The YAML change retains the exit status of a failed Gradle runtime-classpath listing while printing its diagnostic tail. I executed this literal block with a disposable command substitute. Return codes 0 and 37 were preserved, and only success reached the following command. Both immutable shell files passed bash -n.
+
+## Exact evidence and limits
+
+The driver raw SHA-256 is c5deb689bea8ba072ebad20c1853f2743681cdbec8ba197be8ca561a5f95e327. The workflow raw SHA-256 is 4b4621df1c9dbee05153a1d0c28f95fdb70812a3e6396fee16b7a886b2343fb5. All six input artifact digests appear below.
+
+```text
+4b4621df1c9dbee05153a1d0c28f95fdb70812a3e6396fee16b7a886b2343fb5  .github/workflows/supero-u2-product.yml
+c5deb689bea8ba072ebad20c1853f2743681cdbec8ba197be8ca561a5f95e327  docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_device.sh
+4a4900ec9d78b89a53480cd4fa489806d0b31c3dfb5cd4174d4267b5e9ce975e  docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh
+ab34be6341cf7a9ac55cbeb78362b7d1f22bf228b4714e2541caac8c3cd6aa16  docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_cancel.dart
+a044a5861b4c5c29603861e9a2db76c1ab3beee1d802c768bc7b52685ea7c474  docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt
+e3623a2281241f66605271491f993c27d13ebbd0af11050514cf372dbf67edd6  docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py
+```
+
+Immutable input manifest SHA-256 0effacdbffd8ffe48753424a8b7f58a2e2d775b3202b47326acbc543ef976263. Reviewer controls and exact logs are in /Users/chanwook.lee/PJ/scratch/u2-api24-pid-b4368225.jQByyn/. Evidence index reviewer-items.sha256 has SHA-256 b2972197dfd400ef28540f80561dc123976049da59dce1c9f24569d0df924915. The 14-case outcome log has SHA-256 2bd094a61c4f3b672717cbacc391e5794aface3cf5f486da5e661d7683a1651d. The two Gradle outcomes have SHA-256 83a94af04b9b641c713e687493289c7d361c06a402b3bb60c93596de1c30f683.
+
+Commands run in this review were git diff/show against the named commits, bash -n inputs/product_device.sh, bash -n inputs/boot_guest.sh, python3 controls.py, python3 check_workflow.py and gh run view 47674915226. At this source-review checkpoint hosted run 47674915226, job 146162367018, reported in_progress at b43682254100633a505e922f80545ea33a52c711. The reviewer did not run an emulator, build a release or access live providers. The synthetic PID values and simulated logs validate the driver mechanics only. The actual PID values, APK/AAB compilation and on-device provider denial require the separately obtained hosted run evidence. No overall U2 or merge gate was advanced.
