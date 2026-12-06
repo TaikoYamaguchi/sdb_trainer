@@ -32,7 +32,7 @@ def test_middleware_target_with_override(client, monkeypatch):
         assert_test_engine(session.get_bind())
         seen.append(session)
         return session
-    monkeypatch.setattr(app.state, 'session_factory', tracked)
+    monkeypatch.setattr(app, 'state', SimpleNamespace(session_factory=tracked))
     # Existing root assertion stays unchanged in test_main; here verify the DB path.
     assert app.dependency_overrides
     assert client.get('/api/v1').status_code == 200
@@ -47,7 +47,7 @@ def test_middleware_closes_on_exception(monkeypatch):
     def close():
         closed.append(True)
     monkeypatch.setattr(real, 'close', close)
-    monkeypatch.setattr(app.state, 'session_factory', lambda: real)
+    monkeypatch.setattr(app, 'state', SimpleNamespace(session_factory=lambda: real))
     async def fail(request):
         raise ValueError('synthetic request failure')
     with pytest.raises(ValueError, match='synthetic'):

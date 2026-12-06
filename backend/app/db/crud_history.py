@@ -4,7 +4,8 @@ from pytz import timezone
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 import typing as t
-from sqlakeyset import get_page
+from sqlakeyset import select_page
+from sqlalchemy import select
 
 from firebase_admin import messaging
 from firebase_admin import exceptions as firebase_exceptions
@@ -95,10 +96,9 @@ def get_histories_all(db: Session) -> t.List[schemas.HistoryOut]:
     return histories
 
 def get_histories_by_page(db: Session, page, id) -> t.List[schemas.HistoryOut]:
-    histories = db.query(models.History).order_by(models.History.id.desc())
-    print(histories)
-    page2 = get_page(histories, per_page=page, page=((id,), False))
-    return page2
+    statement = select(models.History).order_by(models.History.id.desc())
+    rows = select_page(db, statement, per_page=page, after=(id,))
+    return [row[0] for row in rows]
 
 def get_friends_histories(db: Session, email:str) -> t.List[schemas.HistoryOut]:
     user = db.query(models.User).filter(models.User.email==email).first()

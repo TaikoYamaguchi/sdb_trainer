@@ -6,7 +6,7 @@ from fastapi import APIRouter, Request, Depends, Response, encoders
 import typing as t
 
 from app.db.session import get_db
-from app.db.schemas import CommentDelete, ManageLikeComment, CommentOut, CommentCreate
+from app.db.schemas import Integer, CommentDelete, ManageLikeComment, CommentOut, CommentCreate
 
 comment_router = r = APIRouter()
 
@@ -33,7 +33,7 @@ async def comments_all(
 )
 async def comments_list(
     response: Response,
-    post_id:int,
+    post_id: Integer,
     db=Depends(get_db),
 ):
     comments = get_comments_by_history_id(db, post_id)

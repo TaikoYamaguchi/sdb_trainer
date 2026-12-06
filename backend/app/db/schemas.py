@@ -1,6 +1,7 @@
 from datetime import datetime
-from pydantic import BaseModel, BeforeValidator, ConfigDict, PlainSerializer
+from pydantic import BaseModel, BeforeValidator, ConfigDict, PlainSerializer, model_validator
 from pydantic.json_schema import SkipJsonSchema
+from pydantic_core import PydanticCustomError
 import typing as t
 import math
 
@@ -27,7 +28,18 @@ WireDatetime = t.Annotated[datetime, PlainSerializer(datetime.isoformat, return_
 
 
 class ApiModel(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+    @model_validator(mode="before")
+    @classmethod
+    def legacy_object_input(cls, value):
+        if isinstance(value, (str, list, int, float, bool)):
+            if cls.model_config.get("from_attributes"):
+                # V1 ORM models read individual attributes on a non-object body.
+                return {}
+            try:
+                return dict(value)
+            except (ValueError, TypeError):
+                raise PydanticCustomError("dict_type", "value is not a valid dict")
+        return value
 
 
 class UserCore(ApiModel):
@@ -58,16 +70,19 @@ class UserOut(UserBase):
 
 
 class UserCreate(UserBase):
+    model_config = ConfigDict(from_attributes=True)
     password: String
     phone_number: String
     email: String
 
 
 class UserEdit(UserBase):
+    model_config = ConfigDict(from_attributes=True)
     password: t.Union[String, SkipJsonSchema[None]] = None
 
 
 class User(UserBase):
+    model_config = ConfigDict(from_attributes=True)
     id: Integer
     email: String
     is_active: bool = True
@@ -85,6 +100,7 @@ class User(UserBase):
   
 
 class HistoryBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     user_email : String
     exercises : t.Any = None
     new_record: Integer
@@ -96,6 +112,7 @@ class HistoryBase(ApiModel):
     nickname:String
 
 class HistoryDelete(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     user_email : String
     exercises : t.Any = None
     new_record: Integer
@@ -107,11 +124,13 @@ class HistoryDelete(ApiModel):
     nickname:String
 
 class ExercisesBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     user_email : String
     exercises : t.Any = None
     modified_number: Integer
 
 class WorkoutBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     user_email: String
     id: Integer
     routinedatas: t.Any = None
@@ -176,6 +195,7 @@ class HistoryExercisesEdit(ApiModel):
     email:String
     exercises:t.Any = None
 class CommentBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     history_id:Integer
     reply_id:Integer
     writer_email:String
@@ -204,6 +224,7 @@ class ManageLikeComment(ApiModel):
     disorlike:String
 
 class TemporaryImageCreate(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     image:String = ""
     views:Integer = 0
 
@@ -211,6 +232,7 @@ class TemporaryImage(TemporaryImageCreate):
     id :Integer
 
 class TemporaryVideoCreate(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     video:String = ""
     views:Integer = 0
 
@@ -235,6 +257,7 @@ class VersionOut(ApiModel):
     version_num:String
 
 class FamousBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     id: Integer
     type: Integer
     user_email: String
@@ -269,6 +292,7 @@ class UserBodyStatIn(ApiModel):
 
 
 class InterviewBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     user_email : String
     user_nickname : String
     title : String
@@ -299,9 +323,11 @@ class ManageStatusInterview(ApiModel):
     status:String
 
 class HistoryImage(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     image:list
 
 class NotificationBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
     title: String
     content: t.Any = None
     images:list

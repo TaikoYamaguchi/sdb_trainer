@@ -3,7 +3,7 @@ from fastapi import APIRouter, Request, Depends, Response, encoders
 import typing as t
 
 from app.db.session import get_db
-from app.db.schemas import FamousCreate, FamousOut, ManageLikeFamous
+from app.db.schemas import Integer, FamousCreate, FamousOut, ManageLikeFamous
 
 
 famous_router = r = APIRouter()
@@ -24,7 +24,7 @@ async def famous_create(
 )
 async def famouss_list(
     response: Response,
-    type:int,
+    type: Integer,
     db=Depends(get_db),
 ):
 
@@ -40,7 +40,7 @@ async def famouss_list(
 )
 async def famous_subscribe(
     response: Response,
-    famous_id:int,
+    famous_id: Integer,
     db=Depends(get_db),
 ):
     print('here')
@@ -89,7 +89,7 @@ async def famous_edit(
 @r.delete("/famous/{id}", response_model=FamousCreate, response_model_exclude_none=True)
 async def famous_delete(
     request: Request,
-    id: int,
+    id: Integer,
     db=Depends(get_db),
 ):
     return delete_famous(db, id)

@@ -6,7 +6,7 @@ import typing as t
 
 from app.core.auth import get_current_active_user, get_current_user
 from app.db.session import get_db
-from app.db.schemas import InterviewCreate, InterviewOut, ManageLikeInterview, ManageStatusInterview
+from app.db.schemas import Integer, InterviewCreate, InterviewOut, ManageLikeInterview, ManageStatusInterview
 interview_router = r = APIRouter()
 
 @r.post("/interviewcreate", response_model=InterviewOut, response_model_exclude_none=True)
@@ -41,7 +41,7 @@ async def interviews_list_email(
 async def interviews_list(
     response: Response,
     db=Depends(get_db),
-    skip: int = 0, limit: int = 20
+    skip: Integer = 0, limit: Integer = 20
 ):
 
     interviews = get_interviews(db,skip,limit)
@@ -100,7 +100,7 @@ async def interview_status(
 )
 async def interview_delete(
     response: Response,
-    interview_id:int,
+    interview_id: Integer,
     db=Depends(get_db),
     user=Depends(get_current_user)
 ):

@@ -163,7 +163,7 @@ def test_history_notifications(client,test_db,test_user,case,monkeypatch):
                 raise SQLAlchemyError("synthetic commit failure")
             db.commit = fail
             return db
-        monkeypatch.setattr(app.state,"session_factory",failing_factory)
+        monkeypatch.setattr(app,"state",SimpleNamespace(session_factory=failing_factory))
     with TestClient(app,raise_server_exceptions=False) as observing:
         response = observing.post("/api/historycreate",json=history(email),headers={"x-forwarded-for":"192.0.2.1"})
         if case in ("mixed","delivery_failure"):
@@ -205,6 +205,9 @@ def test_workout_database_roundtrip(client,test_db):
     response = client.post("/api/workoutcreate",json=dict(id="0",user_email=email,routinedatas=value))
     assert response.status_code == 200
     workout_id = response.json()["id"]
+    rejected = client.delete(f"/api/workout/{workout_id}.0")
+    assert rejected.status_code == 422
+    assert rejected.json() == {"detail":[{"loc":["path","id"],"msg":"value is not a valid integer","type":"type_error.integer"}]}
     assert stored() == [(workout_id,value)]
     assert client.get("/api/workout/"+email).json()["routinedatas"] == value
     for changed in ([{"세트":[3,1]},[]],{"운동":[2,1]},None):
@@ -260,3 +263,38 @@ def test_paginated_response_boundaries(client,test_db,kind):
     second = client.get(f"/api/{kind}/{first[-1]['id']}").json()
     assert [obj["id"] for obj in first] == expected[:20]
     assert [obj["id"] for obj in second] == expected[20:]
+
+def test_framework_validation_on_wire(client):
+    malformed = client.put("/api/workout",content="{",headers={"content-type":"application/json"})
+    assert malformed.status_code == 422
+    assert malformed.json()["detail"] == [{"type":"json_invalid","loc":["body",1],"msg":"JSON decode error",
+        "input":{},"ctx":{"error":"Expecting property name enclosed in double quotes"}}]
+    for value in ("x",[0],[],[["id","3"],["user_email","example"]]):
+        response = client.put("/api/workout",json=value)
+        assert response.status_code == 422
+        assert response.json()["detail"] == [
+            {"loc":["body",key],"msg":"field required","type":"value_error.missing"} for key in ("user_email","id")]
+
+
+@pytest.mark.parametrize("failure", [False, True])
+def test_non_request_write_owner(monkeypatch,failure):
+    from app import initial_data
+    from app.db.crud_workout import create_workout
+    email = "standalone@example.invalid"
+    def populate(db):
+        create_workout(db,schemas.WorkoutCreate(user_email=email,id=0,routinedatas=["synthetic"]))
+        if failure:
+            raise ValueError("synthetic rollback")
+    monkeypatch.setattr(initial_data,"populate",populate)
+    try:
+        if failure:
+            with pytest.raises(ValueError,match="synthetic rollback"):
+                initial_data.init()
+        else:
+            initial_data.init()
+        with SessionLocal() as fresh:
+            assert fresh.scalars(select(models.Workout.routinedatas).where(models.Workout.user_email==email)).all() == (
+                [] if failure else [["synthetic"]])
+    finally:
+        with SessionLocal.begin() as db:
+            db.query(models.Workout).filter(models.Workout.user_email==email).delete()

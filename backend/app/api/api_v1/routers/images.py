@@ -13,7 +13,7 @@ import uuid
 from fastapi.responses import FileResponse
 from app.core.image_resize import image_resize
 from app.db.session import get_db
-from app.db.schemas import HistoryImage, TemporaryImage, HistoryOut, User, FamousOut, NotificationOut
+from app.db.schemas import Integer, HistoryImage, TemporaryImage, HistoryOut, User, FamousOut, NotificationOut
 images_router = r = APIRouter()
 from typing import List
 
@@ -60,7 +60,7 @@ async def create_image( db=Depends(get_db),
 , response_class=FileResponse)
 async def get_image( 
     response: Response,
-    image_id:int,
+    image_id: Integer,
     db=Depends(get_db),
 ):
     image = get_image_by_id(db, image_id)
@@ -71,7 +71,7 @@ async def get_image(
 , response_model=HistoryOut)
 async def remove_history_image( 
     response: Response,
-    history_id:int,
+    history_id: Integer,
     db=Depends(get_db),
 ):
     user=Depends(get_current_user)
@@ -83,7 +83,7 @@ async def remove_history_image(
 , response_model=HistoryOut)
 async def edit_history_image( 
     response: Response,
-    history_id:int,
+    history_id: Integer,
     images:HistoryImage,
     user=Depends(get_current_user),
     db=Depends(get_db),
@@ -93,7 +93,7 @@ async def edit_history_image(
     return db_history
 
 @r.post("/temp/historyimages/{history_id}", response_model=HistoryOut, response_model_exclude_none=True)
-async def create_history_image(history_id:int, db=Depends(get_db),
+async def create_history_image(history_id: Integer, db=Depends(get_db),
     user=Depends(get_current_user),
     files : List[UploadFile] = File(...)):
     for file in files:
@@ -121,7 +121,7 @@ async def create_history_image(history_id:int, db=Depends(get_db),
     return db_history
 
 @r.post("/temp/famousimages/{famous_id}", response_model=FamousOut, response_model_exclude_none=True)
-async def create_famous_image(famous_id:int, db=Depends(get_db),
+async def create_famous_image(famous_id: Integer, db=Depends(get_db),
 
     user=Depends(get_current_user),
     file : UploadFile = File(...)):
@@ -157,7 +157,7 @@ async def create_famous_image(famous_id:int, db=Depends(get_db),
     return db_famous
 
 @r.post("/temp/notificationimages/{notification_id}", response_model=NotificationOut, response_model_exclude_none=True)
-async def create_notification_image(notification_id:int, db=Depends(get_db),
+async def create_notification_image(notification_id: Integer, db=Depends(get_db),
     user=Depends(get_current_user),
     files : List[UploadFile] = File(...)):
     for file in files:

@@ -5,7 +5,7 @@ import typing as t
 
 from app.core.auth import get_current_active_user, get_current_user
 from app.db.session import get_db
-from app.db.schemas import HistoryCommentEdit, HistoryCreate, HistoryExercisesEdit, HistoryOut, ManageLikeHistory, ManageVisibleHistory, HistoryAll
+from app.db.schemas import Integer, HistoryCommentEdit, HistoryCreate, HistoryExercisesEdit, HistoryOut, ManageLikeHistory, ManageVisibleHistory, HistoryAll
 
 
 history_router = r = APIRouter()
@@ -41,7 +41,7 @@ async def histories_list_email(
 async def histories_list(
     response: Response,
     db=Depends(get_db),
-    skip: int = 0, limit: int = 20
+    skip: Integer = 0, limit: Integer = 20
 ):
 
     histories = get_histories(db,skip,limit)
@@ -158,7 +158,7 @@ async def history_visible_edit(
 )
 async def history_delete(
     response: Response,
-    history_id:int,
+    history_id: Integer,
     db=Depends(get_db),
     user=Depends(get_current_user)
 ):

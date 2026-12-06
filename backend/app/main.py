@@ -69,11 +69,15 @@ async def request_validation_error(request, exc):
         "bool": ("value could not be parsed to a boolean", "type_error.bool"),
         "string": ("str type expected", "type_error.str"),
         "list": ("value is not a valid list", "type_error.list"),
-        "model_attributes": ("value is not a valid dict", "type_error.dict"),
+        "model_attributes_type": ("value is not a valid dict", "type_error.dict"),
     }
     for error in exc.errors():
         kind = error["type"]
         category = kind.split("_")[0]
+        if kind == "json_invalid":
+            errors.append({"type": kind, "loc": error["loc"], "msg": error["msg"],
+                           "input": {}, "ctx": {"error": error["ctx"]["error"]}})
+            continue
         if kind != "missing" and "input" in error and error["input"] is None:
             msg, code = "none is not an allowed value", "type_error.none.not_allowed"
         elif kind == "value_error" and str(error.get("ctx", {}).get("error")) == messages["int"][0]:

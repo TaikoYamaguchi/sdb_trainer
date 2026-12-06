@@ -3,7 +3,7 @@ from fastapi import APIRouter, Request, Depends, Response, encoders
 import typing as t
 
 from app.db.session import get_db
-from app.db.schemas import WorkoutCreate, WorkoutOut
+from app.db.schemas import Integer, WorkoutCreate, WorkoutOut
 
 
 workout_router = r = APIRouter()
@@ -43,7 +43,7 @@ async def workout_edit(
 @r.delete("/workout/{id}", response_model=WorkoutCreate, response_model_exclude_none=True)
 async def workout_delete(
     request: Request,
-    id: int,
+    id: Integer,
     db=Depends(get_db),
 ):
     return delete_workout(db, id)
