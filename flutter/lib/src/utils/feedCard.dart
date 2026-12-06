@@ -615,8 +615,10 @@ class FeedCardState extends State<FeedCard> {
       final history = context.read<HistorydataProvider>();
       Future<bool> refresh() async {
         if (!AccountSessions.platform.current(epoch)) return false;
-        final results = await Future.wait([Future<bool?>.value(history.getdata()), Future<bool?>.value(history.getHistorydataAll())]);
-        return !results.contains(false);
+        final personal = await history.getdata();
+        if (!AccountSessions.platform.current(epoch)) return false;
+        final feed = await history.getHistorydataAll();
+        return personal != false && feed != false;
       }
       final refreshed = await refresh();
       if (!mounted || !current()) return;
