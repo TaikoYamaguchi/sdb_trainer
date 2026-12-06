@@ -1,5 +1,5 @@
 """Check the built APK against the synthetic project before permitting any launch."""
-import json
+import os
 import re
 import struct
 import subprocess
@@ -43,6 +43,14 @@ with zipfile.ZipFile(apk) as z:
     check(('L'+klass.replace('.','/')+';').encode() in definitions,'Missing receiver definition')
     check(b'Lcom/tk_lck/supero/MainActivity;' in definitions,'Missing Flutter activity')
     check(any(n.endswith(b'/CustomTabsActivity;') for n in definitions),'Missing callback forwarding activity')
+# Check the optimized bytecode that WorkManager uses before starting Flutter.
+analyzer = Path(os.environ['ANDROID_HOME'])/'cmdline-tools/latest/bin/apkanalyzer'
+room = subprocess.check_output([str(analyzer), 'dex', 'code', '--class',
+                                'androidx.work.impl.WorkDatabase_Impl', str(apk)], text=True)
+check('.super Landroidx/work/impl/WorkDatabase;' in room, 'Wrong WorkDatabase implementation superclass')
+check(re.search(r'^\s*\.method [^\n]*\bpublic\b[^\n]* <init>\(\)V\s*$', room, re.M),
+      'WorkDatabase_Impl is missing its public no-argument constructor')
+print('Verified optimized WorkDatabase_Impl superclass and public no-argument constructor')
 values = resources.read_text()
 for key,value in {'google_app_id':'1:770000000007:android:0000000000000000000007','project_id':'demo-supero-u2',
                   'gcm_defaultSenderId':'770000000007','google_api_key':'AIza'+'0'*35}.items():

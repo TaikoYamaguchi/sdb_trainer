@@ -58,8 +58,9 @@ jobs:
           java -version
           android/gradlew -p android --version
           grep 'id "com.android.application" version' android/settings.gradle
-          android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt"
-          for module in com.kakao.sdk:v2-user com.google.firebase:firebase-bom com.google.android.gms:play-services-ads; do
+          retry="$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh"
+          bash "$retry" android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt"
+          for module in com.kakao.sdk:v2-user com.google.firebase:firebase-bom com.google.android.gms:play-services-ads androidx.work:work-runtime androidx.room:room-runtime; do
             bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" android/gradlew -p android :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$module" --console=plain
           done
           grep -E 'com.kakao.sdk:|com.google.firebase:firebase-(bom|messaging|analytics)|com.google.android.gms:play-services-ads' "$RUNNER_TEMP/u2-runtime.txt"
