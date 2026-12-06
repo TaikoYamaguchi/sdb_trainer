@@ -218,7 +218,10 @@ class FamousImageEdit {
     final data = FormData.fromMap({'file': await MultipartFile.fromFile(file)});
     final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/famousimages/$famous_id',
         data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
-    if (record['id'] != famous_id) throw const FormatException('Unexpected program');
+    if (record['id'] != famous_id || record['user_email'] != owner.email ||
+        record['image'] is! String || (record['image'] as String).isEmpty) {
+      throw const FormatException('Unconfirmed program image');
+    }
     return record;
   }
 

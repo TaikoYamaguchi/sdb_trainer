@@ -37,6 +37,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
   XFile? _selectImage;
   XFile? _submittedPoster;
   int? _createdId;
+  bool _picking = false;
   bool _busy = false;
   bool _needsInspection = false;
   double? _progress;
@@ -64,14 +65,17 @@ class _ProgramUploadState extends State<ProgramUpload> {
   }
 
   Future _getImage(ImageSource imageSource) async {
-    if (_busy || _createdId != null) return;
+    if (_busy || _picking || _createdId != null) return;
+    _picking = true;
     final epoch = AccountSessions.platform.epoch;
     try {
       final selected = await _picker.pickImage(source: imageSource, imageQuality: 30);
-      if (!mounted || selected == null || !AccountSessions.platform.current(epoch)) return;
+      if (!mounted || _cancelUpload.isCancelled || selected == null || !AccountSessions.platform.current(epoch)) return;
       setState(() { _selectImage = selected; _image = File(selected.path); });
     } catch (_) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+      if (mounted && !_cancelUpload.isCancelled) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+    } finally {
+      _picking = false;
     }
   }
 
@@ -465,7 +469,8 @@ class _ProgramUploadState extends State<ProgramUpload> {
     if (_busy || _needsInspection) return;
     setState(() { _busy = true; _progress = null; });
     final epoch = AccountSessions.platform.epoch;
-    bool current() => mounted && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
+    final route = ModalRoute.of(context);
+    bool current() => mounted && route?.isCurrent == true && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
     var dispatched = false;
     try {
       final owner = await AccountSessions.platform.active();
@@ -491,7 +496,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                 ).postProgram();
         if (!current()) return;
         final id = created['id'];
-        if (id is! int || id <= 0) throw const FormatException('Missing program ID');
+        if (id is! int || id <= 0 || created['user_email'] != owner.email) throw const FormatException('Unconfirmed program');
         _createdId = id;
       }
       final poster = _submittedPoster;
@@ -577,11 +582,13 @@ class _ProgramUploadState extends State<ProgramUpload> {
   Widget build(BuildContext context) {
     _famousdataProvider =
         Provider.of<FamousdataProvider>(context, listen: false);
-    return Scaffold(
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) { if (didPop) _cancelUpload.cancel(); },
+      child: Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: _appbarWidget(),
       body: _exerciseDoneWidget(),
-    );
+    ));
   }
 
   @override

@@ -132,7 +132,7 @@ class HistorydataProvider extends AccountDataNotifier {
   }
 
   final _likesInFlight = <int, Future<bool>>{};
-  final _unconfirmedLikes = <int>{};
+  final _unconfirmedLikes = <int, bool>{};
 
   Future<bool> setHistoryLiked(history.SDBdata entry, String email, bool liked) {
     return _likesInFlight[entry.id] ??= _writeLike(entry, email, liked).whenComplete(() {
@@ -142,14 +142,15 @@ class HistorydataProvider extends AccountDataNotifier {
 
   Future<bool> _writeLike(history.SDBdata entry, String email, bool liked) async {
     final epoch = sessionEpoch;
-    if (_unconfirmedLikes.contains(entry.id)) {
-      final fresh = await HistorydataAll.loadSDBdataAll();
+    if (_unconfirmedLikes.containsKey(entry.id)) {
+      final fresh = await HistorydataUserEmail(user_email: entry.user_email).loadSDBdataUserEmail();
       if (!accepts(epoch)) return entry.like.contains(email);
       final actual = fresh.sdbdatas.firstWhere((item) => item.id == entry.id);
-      _unconfirmedLikes.remove(entry.id);
+      if (actual.like.contains(email) == _unconfirmedLikes[entry.id]) _unconfirmedLikes.remove(entry.id);
       _publishLikes(entry, actual.like);
       return actual.like.contains(email);
     }
+    if (entry.like.contains(email) == liked) return liked;
     try {
       final reply = await HistoryLike(history_id: entry.id, user_email: email,
           status: liked ? 'append' : 'remove', disorlike: 'like').patchHistoryLike();
@@ -160,7 +161,7 @@ class HistorydataProvider extends AccountDataNotifier {
       if (accepts(epoch)) _publishLikes(entry, list);
       return liked;
     } catch (error) {
-      if (accepts(epoch) && error is! WriteRejected) _unconfirmedLikes.add(entry.id);
+      if (accepts(epoch) && error is! WriteRejected) _unconfirmedLikes[entry.id] = liked;
       rethrow;
     }
   }

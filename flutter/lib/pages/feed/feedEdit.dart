@@ -4,7 +4,6 @@ import 'package:sdb_trainer/src/utils/feedCard.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as hisdata;
 import 'package:sdb_trainer/providers/tempimagestorage.dart';
 
-GlobalKey<FeedCardState> globalKey = GlobalKey();
 
 class FeedEdit extends StatefulWidget {
   final hisdata.SDBdata sdbdata;
@@ -15,6 +14,7 @@ class FeedEdit extends StatefulWidget {
 }
 
 class _FeedEditState extends State<FeedEdit> {
+  final globalKey = GlobalKey<FeedCardState>();
   var _tempImgStrage;
   final _pageController = ScrollController();
   var btnDisabled;
@@ -27,7 +27,14 @@ class _FeedEditState extends State<FeedEdit> {
   @override
   Widget build(BuildContext context) {
     _tempImgStrage = Provider.of<TempImgStorage>(context, listen: false);
-    return Scaffold(
+    return PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) {
+            globalKey.currentState?.cancelEdit();
+            _tempImgStrage.resetimg();
+          }
+        },
+        child: Scaffold(
         extendBody: true,
         appBar: PreferredSize(
             preferredSize:
@@ -79,7 +86,7 @@ class _FeedEditState extends State<FeedEdit> {
               isExEdit: true,
               ad: false,
               key: globalKey),
-        )));
+        ))));
   }
 
   @override

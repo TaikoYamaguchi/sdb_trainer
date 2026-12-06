@@ -62,10 +62,35 @@ Future<void> setUpPushLifecycle() async {
     unawaited(ProviderSessions.clear().catchError((Object _) {}));
     await clearPushForLogout(owner, deleted: deleted);
   };
-  if (await AccountSessions.platform.isNewInstallation &&
-      await PushRegistration.read() == null && await appStorage.read(key: 'sdb_fcm_token') == null) {
-    await PushRegistration.released.save();
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getBool('FCM_ENABLED') == false) return;
+  try {
+    final stored = await PushRegistration.read();
+    if (stored == null && await AccountSessions.platform.isNewInstallation &&
+        await appStorage.read(key: 'sdb_fcm_token') == null) {
+      await PushRegistration.released.save();
+      return;
+    }
+    if (stored?.state == PushState.released) return;
+    if (stored?.state == PushState.active && prefs.getBool('commentNotification') != false &&
+        stored!.matches(await AccountSessions.platform.active())) return;
+    _quarantineOnLaunch(stored?.id);
+  } catch (_) {
+    _quarantineOnLaunch(null);
   }
+}
+
+bool _quarantined = false;
+
+void _quarantineOnLaunch(String? id) {
+  // Suppress orphan delivery even when no account will sign in this launch.
+  unawaited(_inOrder(() => _quarantine(id)).catchError((Object _) {}));
+}
+
+Future<void> _quarantine(String? expectedId) async {
+  if (_quarantined) return;
+  await _releaseNative(expectedId);
+  _quarantined = true;
 }
 
 Future<void> _patchRegistration(SessionSnapshot owner, String id) async {
@@ -135,12 +160,12 @@ Future<void> fcmSetting() async {
     try {
       stored = await PushRegistration.read();
     } catch (_) {
-      await _releaseNative(null);
+      await _quarantine(null);
       rethrow;
     }
     if (stored == null || stored.state == PushState.binding || stored.state == PushState.uncertain ||
         (stored.state != PushState.released && stored.email != account.email)) {
-      await _releaseNative(stored?.id);
+      await _quarantine(stored?.id);
       throw StateError('Previous push registration needs recovery');
     }
     final messaging = FirebaseMessaging.instance;
@@ -173,6 +198,7 @@ Future<void> fcmSetting() async {
     late final String id;
     try {
       id = await registeredInstallationId(messaging.onRegistered, () async {
+        _quarantined = false;
         await messaging.setAutoInitEnabled(true);
         if (current()) await messaging.register();
       }, canceled: canceled.future);

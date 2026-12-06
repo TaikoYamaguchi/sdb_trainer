@@ -558,11 +558,14 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
+  void cancelEdit() => _cancelUpload.cancel();
+
   Future<void> submitExChange() async {
     if (_editing || _inspectEdit) return;
     setState(() => _editing = true);
     final epoch = AccountSessions.platform.epoch;
-    bool current() => mounted && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
+    final route = ModalRoute.of(context);
+    bool current() => mounted && route?.isCurrent == true && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
     var dispatched = false;
     try {
       final owner = await AccountSessions.platform.active();
