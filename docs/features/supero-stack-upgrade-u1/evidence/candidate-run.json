@@ -1,0 +1,166 @@
+{
+  "candidate_revision": "324fd16d0ae7a1262d43bdc6a62ee662b4491158",
+  "implementation_manifest_sha256": "89c50d498b9526e59d284c77d2de7dd50bcd8c11c01ef49718d34f7921dbb709",
+  "project": "supero_u0_2fc8210a9556",
+  "runner": "sha256:25d9be74ba6928303978a44a2397198db82427d3e624f901ec53b8f2ee79792f linux/arm64",
+  "python": "Python 3.15.2",
+  "postgres": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+  "redis": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+  "dependency_distributions": 104,
+  "matches_u0_versions_including_pip": true,
+  "pip_check": "No broken requirements found.",
+  "g0_negative": {
+    "before_start": 58,
+    "passed": true,
+    "counter_sum": 0
+  },
+  "import_probe": {
+    "passed": true,
+    "ddl": [
+      "create_all",
+      "create_all",
+      "drop_all"
+    ],
+    "all_ddl_targets_verified": true,
+    "counts": {
+      "credential_read": 0,
+      "provider": 0
+    },
+    "synthetic_jwt": true,
+    "dependency_overrides_restored": true,
+    "disabled_providers": 3
+  },
+  "positive_suite": "6 passed, 1 warning in 0.03s",
+  "openapi": {
+    "paths": 70,
+    "operations": 76,
+    "schemas": 45
+  },
+  "runs": [
+    {
+      "token": "b9a352da6248",
+      "source_revision": "3babe106afc500ab006bdcb2d3308f1ef6ec3622",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 1
+      },
+      "full_suite": "3 failed, 6 passed, 4 warnings, 13 errors in 0.13s",
+      "suite_sha256": "71dfa7128b09564095ac17240ffe3863e4f616034b16d6dd5a18ef32ad8c9343"
+    },
+    {
+      "token": "554a2d34c00a",
+      "source_revision": "6c0e8d07b5f3cca039455467e856bf8968b08af6",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "full_suite": "25 passed, 10 warnings in 2.63s",
+      "suite_sha256": "2ea7e4efc43db2ab9fd9bd9ae1a505357f0d18e8e387d39cf57fd980c398e70e"
+    },
+    {
+      "token": "5b7dcbe870d8",
+      "source_revision": "3a2c8538b0c1ab19652e38a3243bddf6af2ac6dc",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 1
+      },
+      "full_suite": "1 failed, 32 passed, 9 warnings, 10 errors in 2.83s",
+      "suite_sha256": "234118f88ce34c23f50baa3f91cc77f799bbb55e0305186c0f0f866d8941d588"
+    },
+    {
+      "token": "566a86334bc8",
+      "source_revision": "4138529286af6d50c372d755e460a96dc7d7ae3a",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 1
+      },
+      "full_suite": "46 passed, 21 warnings, 5 errors in 3.84s",
+      "suite_sha256": "d27c6892bcd8bfcb9e0aea2311f648efcbbe1b55fa871c55ec2e8402b70a2f20"
+    },
+    {
+      "token": "bc731856f998",
+      "source_revision": "0b84ac3c99f898c9654f51a1e22536d3fb84bcff",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 1
+      },
+      "full_suite": "1 failed, 46 passed, 22 warnings in 4.35s",
+      "suite_sha256": "489fd61418291135dc4168a17f31633603e82b7e0edc7e5abf2d6d8f84618a4b"
+    },
+    {
+      "token": "3fa5f3d1ee48",
+      "source_revision": "d17b09d4d646c49d8f34f473b37c024807e99791",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "full_suite": "47 passed, 22 warnings in 4.37s",
+      "suite_sha256": "cdac8f4973d73009002f9b8288578e15c12463d01ebfde03e2196e801df22dd5"
+    },
+    {
+      "token": "2fc8210a9556",
+      "source_revision": "324fd16d0ae7a1262d43bdc6a62ee662b4491158",
+      "exit": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "full_suite": "50 passed, 22 warnings in 4.33s",
+      "suite_sha256": "c8c97de977ebd31820709a9842f76674cf968b25990cfc3574d2d1e5ef994308"
+    }
+  ],
+  "raw_final_run_sha256": {
+    "build.log": "973875b346383563b52c1b13d48bbfa07154b7e3445c3b6f1a9767ca7ecc8fb5",
+    "manifest.json": "20f162abfb91a613684f9445722ccecb90fcdbd4206fa48025fd7c35810142e7",
+    "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+    "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+    "g0-positive.log": "ad3df45cd9cd4e393a44c477d4221f1ac3905aa9885ae450b6467d8db63adf83",
+    "pip-list.json": "f0bb8df534e2dde0ff3350fd7d4435d802d594946d1496eaf4b486a21c174c61",
+    "pip-freeze.log": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+    "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "baseline.log": "c8c97de977ebd31820709a9842f76674cf968b25990cfc3574d2d1e5ef994308",
+    "results.json": "1e924118d5f311511fe33f5dde243b8d22d96bd51196016c7efbb978ffdf6373",
+    "cleanup.json": "aa2837733f621095d76e914ee02e4e5d4e7b10d9bf3dfb6a068dcf0b5d4a9204"
+  },
+  "cleanup": {
+    "status": "cleaned",
+    "token": "2fc8210a9556",
+    "confirmed_absent": {
+      "containers": 3,
+      "volumes": 2,
+      "networks": 1
+    }
+  },
+  "isolated_model_matrix": {
+    "count": 350,
+    "original_sha256": "435555db842b5806b3915b76f0f37daba3dfeec5f18cef0ce1c259a0182f0552",
+    "candidate_sha256": "435555db842b5806b3915b76f0f37daba3dfeec5f18cef0ce1c259a0182f0552"
+  }
+}

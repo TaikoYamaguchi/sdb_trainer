@@ -12,7 +12,11 @@ from app.db.session import SessionLocal
 
 
 def init() -> None:
-    db = SessionLocal()
+    with SessionLocal.begin() as db:
+        populate(db)
+
+
+def populate(db):
 
     create_user(
         db,

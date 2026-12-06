@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 50 items
+
+app/api/api_v1/routers/tests/test_auth.py .............                  [ 26%]
+app/api/api_v1/routers/tests/test_users.py .....                         [ 36%]
+app/tests/test_main.py .                                                 [ 38%]
+app/tests/test_tasks.py .                                                [ 40%]
+app/tests/test_u0_safety.py ......                                       [ 52%]
+app/tests/test_u1_transactions.py ........................               [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.15/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.15/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+app/api/api_v1/routers/tests/test_auth.py: 3 warnings
+app/api/api_v1/routers/tests/test_users.py: 5 warnings
+app/tests/test_u1_transactions.py: 2 warnings
+  /app/app/core/security.py:43: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    expire = datetime.utcnow() + expires_delta
+
+app/api/api_v1/routers/tests/test_auth.py::test_signup
+  /app/app/db/crud.py:76: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    created_at=datetime.datetime.utcnow()+datetime.timedelta(hours=9),
+
+app/tests/test_u1_transactions.py::test_response_validation_rolls_back_flushed_workout
+app/tests/test_u1_transactions.py::test_workout_database_roundtrip
+app/tests/test_u1_transactions.py::test_non_request_write_owner[False]
+app/tests/test_u1_transactions.py::test_non_request_write_owner[True]
+  /app/app/db/crud_workout.py:16: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    date = datetime.datetime.utcnow()+datetime.timedelta(hours=9),
+
+app/tests/test_u1_transactions.py::test_history_notifications[anonymous]
+app/tests/test_u1_transactions.py::test_history_notifications[mixed]
+app/tests/test_u1_transactions.py::test_history_notifications[commit_failure]
+app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]
+  /app/app/db/crud_history.py:41: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    date = datetime.datetime.utcnow()+datetime.timedelta(hours=9),
+
+app/tests/test_u1_transactions.py::test_history_notifications[mixed]
+app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]
+  /app/app/db/crud_history.py:20: DeprecationWarning: Message.token is deprecated. Use Message.fid instead.
+    message = messaging.Message(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 50 passed, 22 warnings in 4.33s ========================

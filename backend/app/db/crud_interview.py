@@ -4,7 +4,8 @@ from app.db.crud import get_user_by_email
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 import typing as t
-from sqlakeyset import get_page
+from sqlakeyset import select_page
+from sqlalchemy import select
 import json
 
 from sqlalchemy.sql import func
@@ -26,7 +27,7 @@ def create_interview(db: Session, interview: schemas.InterviewCreate, ip:str):
     )
     print(interview.user_email)
     db.add(db_interview)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
@@ -41,9 +42,9 @@ def get_interviews(db: Session, skip, limit) -> t.List[schemas.InterviewOut]:
 
 
 def get_interviews_by_page(db: Session, page, id) -> t.List[schemas.InterviewOut]:
-    interviews = db.query(models.Interview).order_by(models.Interview.id.desc())
-    page2 = get_page(interviews, per_page=page, page=((id,), False))
-    return page2
+    statement = select(models.Interview).order_by(models.Interview.id.desc())
+    rows = select_page(db, statement, per_page=page, after=(id,))
+    return [row[0] for row in rows]
 
 def manage_like_by_interview_id(db: Session,likeContent:schemas.ManageLikeInterview) -> schemas.InterviewOut:
     db_interview = db.query(models.Interview).filter(models.Interview.id == likeContent.interview_id).first()
@@ -59,14 +60,14 @@ def manage_like_by_interview_id(db: Session,likeContent:schemas.ManageLikeInterv
         if likeContent.status == "remove":
             db_interview.dislike.remove(likeContent.email)
         setattr(db_interview, "dislike", db_interview.dislike)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
 def manage_status_by_interview_id(db: Session,manageContent:schemas.ManageStatusInterview) -> schemas.InterviewOut:
     db_interview = db.query(models.Interview).filter(models.Interview.id == manageContent.interview_id).first()
     setattr(db_interview, "progress", manageContent.status)
-    db.commit()
+    db.flush()
     db.refresh(db_interview)
     return db_interview
 
@@ -74,11 +75,11 @@ def delete_auth_interview(db: Session, interview_id: int, user:schemas.User):
     db_interview = db.query(models.Interview).filter(models.Interview.id == interview_id).first()
     if user.is_superuser == True :
         db.delete(db_interview)
-        db.commit()
+        db.flush()
     else :
         if user.email == db_interview.user_email:
                 db.delete(db_interview)
-                db.commit()
+                db.flush()
         else :
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,

@@ -4,7 +4,8 @@ from pytz import timezone
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 import typing as t
-from sqlakeyset import get_page
+from sqlakeyset import select_page
+from sqlalchemy import select
 
 from firebase_admin import messaging
 from firebase_admin import exceptions as firebase_exceptions
@@ -15,35 +16,22 @@ import asyncio
 
 from . import models, schemas
 
-async def send_fcm_message(fcm_user, db_user):
-    if fcm_user.fcm_token and fcm_user.fcm_token != "":
-        message = messaging.Message(
-            notification=messaging.Notification(
-                title=db_user.nickname + "님이 운동을 완료했어요",
-                body="운동을 확인해보세요"
-            ),
-            token=fcm_user.fcm_token
-        )
-        try:
-            response = await send_message(message)
-            print(response)
-        except firebase_exceptions.FirebaseError:
-            print("FCM 전송 중 에러 발생 - 무시됨")
-    else:
-        print("fcm_token이 없어요")
+async def send_fcm_message(token, nickname):
+    message = messaging.Message(
+        notification=messaging.Notification(
+            title=nickname + "님이 운동을 완료했어요", body="운동을 확인해보세요"
+        ),
+        token=token,
+    )
+    try:
+        await asyncio.to_thread(send_message, message)
+    except firebase_exceptions.FirebaseError:
+        print("FCM 전송 중 에러 발생 - 무시됨")
 
 
-async def send_fcm_notifications(db, db_user):
-    tasks = []
-    for user in db_user.liked:
-        fcm_user = get_user_by_email(db, user)
-        print(user)
-        tasks.append(send_fcm_message(fcm_user, db_user))
+async def send_notifications(tokens, nickname):
+    await asyncio.gather(*(send_fcm_message(token, nickname) for token in tokens))
 
-    await asyncio.gather(*tasks)
-
-async def send_fcm_notifications_in_background(db, db_user):
-    asyncio.create_task(send_fcm_notifications(db, db_user))
 
 def create_history(db: Session, history: schemas.HistoryCreate, ip:str):
     db_history = models.History(
@@ -63,21 +51,27 @@ def create_history(db: Session, history: schemas.HistoryCreate, ip:str):
     )
     print(history.user_email)
     db.add(db_history)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
 
     if history.user_email != "Anonymous":
         db_user = get_user_by_email(db, history.user_email)
         setattr(db_user, "history_cnt", len(db.query(models.History).filter(models.History.user_email == history.user_email).all()))
         db.add(db_user)
-        db.commit()
+        db.flush()
         db.refresh(db_user)
 
-    db_user = get_user_by_email(db, history.user_email)
-    
-    # 비동기 작업 스케쥴링
-    asyncio.create_task(send_fcm_notifications_in_background(db, db_user))
-    
+    author = get_user_by_email(db, history.user_email)
+    if author and author.liked:
+        tokens_by_email = dict(db.query(models.User.email, models.User.fcm_token)
+                               .filter(models.User.email.in_(author.liked)).all())
+        tokens = [tokens_by_email[email] for email in author.liked if tokens_by_email.get(email)]
+        if tokens:
+            nickname = author.nickname
+            db.info.setdefault("after_commit", []).append(
+                lambda: asyncio.create_task(send_notifications(tokens, nickname))
+            )
+
     return db_history
 
 def get_user_by_email(db: Session, email: str) -> schemas.UserOut:
@@ -90,11 +84,8 @@ def get_histories_by_email(db: Session, email: str) -> t.List[schemas.HistoryOut
     return histories
 
 def delete_all_histories_by_email(db: Session, email: str):
-    try:
-        histories = db.query(models.History).filter(models.History.user_email == email).delete()
-        db.commit()
-    except:
-        db.rollback()
+    histories = db.query(models.History).filter(models.History.user_email == email).delete()
+    db.flush()
 
 def get_histories(db: Session, skip, limit) -> t.List[schemas.HistoryOut]:
     histories = db.query(models.History).order_by(models.History.id.desc()).offset(skip).limit(limit).all()
@@ -105,10 +96,9 @@ def get_histories_all(db: Session) -> t.List[schemas.HistoryOut]:
     return histories
 
 def get_histories_by_page(db: Session, page, id) -> t.List[schemas.HistoryOut]:
-    histories = db.query(models.History).order_by(models.History.id.desc())
-    print(histories)
-    page2 = get_page(histories, per_page=page, page=((id,), False))
-    return page2
+    statement = select(models.History).order_by(models.History.id.desc())
+    rows = select_page(db, statement, per_page=page, after=(id,))
+    return [row[0] for row in rows]
 
 def get_friends_histories(db: Session, email:str) -> t.List[schemas.HistoryOut]:
     user = db.query(models.User).filter(models.User.email==email).first()
@@ -129,7 +119,7 @@ def manage_like_by_history_id(db: Session,likeContent:schemas.ManageLikeHistory)
         if likeContent.status == "remove":
             db_hisotry.dislike.remove(likeContent.email)
         setattr(db_hisotry, "dislike", db_hisotry.dislike)
-    db.commit()
+    db.flush()
     db.refresh(db_hisotry)
     return db_hisotry
 
@@ -137,7 +127,7 @@ def edit_comment_by_id(db: Session,history:schemas.HistoryCommentEdit) -> schema
     db_history = db.query(models.History).filter(models.History.id == history.id).first()
     if(db_history.user_email == history.email):
         setattr(db_history, "comment", history.comment)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
     return db_history
 
@@ -145,7 +135,7 @@ def edit_exercies_by_id(db: Session,history:schemas.HistoryExercisesEdit) -> sch
     db_history = db.query(models.History).filter(models.History.id == history.id).first()
     if(db_history.user_email == history.email):
         setattr(db_history, "exercises", history.exercises)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
     return db_history
 
@@ -154,11 +144,11 @@ def visible_auth_history(db:Session,history:schemas.ManageVisibleHistory, user:s
     if user.email == db_history.user_email:
         if history.status == "true":
             setattr(db_history, "isVisible", True)
-            db.commit()
+            db.flush()
             db.refresh((db_history))
         elif history.status == "false":
             setattr(db_history, "isVisible", False)
-            db.commit()
+            db.flush()
             db.refresh((db_history))
 
     else :
@@ -172,14 +162,14 @@ def delete_auth_history(db: Session, history_id: int, user:schemas.User):
     db_history = db.query(models.History).filter(models.History.id == history_id).first()
     if user.is_superuser == True :
         db.delete(db_history)
-        db.commit()
+        db.flush()
     else :
         if user.email == db_history.user_email:
                 db.delete(db_history)
                 db_user = get_user_by_email(db, db_history.user_email)
                 setattr(db_user, "history_cnt", len(db.query(models.History).filter(models.History.user_email == db_history.user_email).all()))
                 db.add(db_user)
-                db.commit()
+                db.flush()
                 db.refresh((db_user))
         else :
             raise HTTPException(
@@ -192,7 +182,7 @@ def edit_image_by_history_id(db: Session,user:schemas.User,history_id:int, image
     db_history = db.query(models.History).filter(models.History.id == history_id).first()
     db_history.image.append(f"http://43.200.121.48:8000/api/images/{image_id}")
     setattr(db_history, "image", db_history.image)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
     return db_history
 
@@ -200,7 +190,7 @@ def remove_image_by_history_id(db: Session,user:schemas.User,history_id:int) -> 
     db_history = db.query(models.History).filter(models.History.id == history_id).first()
     db_history.image = []
     setattr(db_history, "image", db_history.image)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
     return db_history
 
@@ -210,7 +200,7 @@ def edit_history_all(db:Session, historys: schemas.HistoryAll):
     if not db_history:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="User not found")
 
-    historys = historys.dict(exclude_unset=True)['sdbdatas']
+    historys = historys.model_dump(exclude_unset=True)['sdbdatas']
     historys = json.loads(historys)
 
     for x in historys:
@@ -221,7 +211,7 @@ def edit_history_all(db:Session, historys: schemas.HistoryAll):
                     setattr(y, key, value)
 
     db.add_all(db_history)
-    db.commit()
+    db.flush()
     db.expire_all()
     return db_history
 
@@ -229,7 +219,7 @@ def edit_image_by_history_id_list(db: Session, history_id, images:list):
     db_history = db.query(models.History).filter(models.History.id == history_id).first()
     db_history.image = images
     setattr(db_history, "image", db_history.image)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
     return db_history
     

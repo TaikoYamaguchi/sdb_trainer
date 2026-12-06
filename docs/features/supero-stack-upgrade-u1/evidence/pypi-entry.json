@@ -1,0 +1,216 @@
+{
+  "queried_at": "2026-12-06T09:32:07.411607+00:00",
+  "packages": [
+    {
+      "name": "alembic",
+      "selected": "1.20.1",
+      "published": "1.20.1",
+      "url": "https://pypi.org/pypi/alembic/json",
+      "metadata_sha256": "2d018cad92f2693b09ac1314ad982c028b9066f42fa858ac804fecabd4063d51",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "Authlib",
+      "selected": "1.9.11",
+      "published": "1.9.11",
+      "url": "https://pypi.org/pypi/Authlib/json",
+      "metadata_sha256": "662525ff898fc6523f4ab4a6a4e15b638a4473de212332fed06be9a4b53004dc",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "fastapi",
+      "selected": "0.165.2",
+      "published": "0.165.2",
+      "url": "https://pypi.org/pypi/fastapi/json",
+      "metadata_sha256": "6f76b179d3c975e8ef7d691f9e95dd53eb80e6c22719c9925d5f601fae15a698",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "pydantic",
+      "selected": "2.14.4",
+      "published": "2.14.4",
+      "url": "https://pypi.org/pypi/pydantic/json",
+      "metadata_sha256": "b9ed8ebca6e552e137110a8e7d43c5c46df47f461d12bcdb5c6c4e19d995bd0d",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "celery",
+      "selected": "5.7.0",
+      "published": "5.7.0",
+      "url": "https://pypi.org/pypi/celery/json",
+      "metadata_sha256": "1a9a025d73d39b2dc37b97d099775e25b5db4a9b92fd3bec7c23ea90b20a4f21",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "redis",
+      "selected": "8.2.0",
+      "published": "8.2.0",
+      "url": "https://pypi.org/pypi/redis/json",
+      "metadata_sha256": "3e32a2d32c2cacbb5e787a31bead1610ab0059d49f69c45ea0ecd2568e28f324",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "httpx",
+      "selected": "0.28.1",
+      "published": "0.29.0",
+      "url": "https://pypi.org/pypi/httpx/json",
+      "metadata_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "ipython",
+      "selected": "9.19.1",
+      "published": "9.19.1",
+      "url": "https://pypi.org/pypi/ipython/json",
+      "metadata_sha256": "c6ee7800909203cd58464ef7d9d5675663f304b5f6ab15730a7fd59643bdd204",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "itsdangerous",
+      "selected": "2.2.0",
+      "published": "2.2.0",
+      "url": "https://pypi.org/pypi/itsdangerous/json",
+      "metadata_sha256": "ded24c79f1c64c9d01948931f45efe6fce2cef68ca075cd9299f5893602ad16c",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "Jinja2",
+      "selected": "3.1.6",
+      "published": "3.1.6",
+      "url": "https://pypi.org/pypi/Jinja2/json",
+      "metadata_sha256": "f944a0ab4808f42bd0523158b2a78d2638eee650f664ccd9a9a3d6630a298bd4",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "pytest",
+      "selected": "9.2.0",
+      "published": "9.2.0",
+      "url": "https://pypi.org/pypi/pytest/json",
+      "metadata_sha256": "57f548cb785c5d41f5292b34e956c60c7a44cfa06ab1fd17e6969b6208a3cb60",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "requests",
+      "selected": "2.34.2",
+      "published": "2.34.2",
+      "url": "https://pypi.org/pypi/requests/json",
+      "metadata_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "SQLAlchemy",
+      "selected": "2.1.10",
+      "published": "2.1.10",
+      "url": "https://pypi.org/pypi/SQLAlchemy/json",
+      "metadata_sha256": "7208e84a2c5e982df5ea49405706e05c99f2ca395906ff019fbb558f01fa0346",
+      "selected_non_yanked_files": 72
+    },
+    {
+      "name": "uvicorn",
+      "selected": "0.55.0",
+      "published": "0.55.0",
+      "url": "https://pypi.org/pypi/uvicorn/json",
+      "metadata_sha256": "23f489be8c9ddb449d36ae073412076deb00636fdcead1dd3fe1f2be9681985a",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "passlib",
+      "selected": "1.9.6",
+      "published": "1.9.6",
+      "url": "https://pypi.org/pypi/passlib/json",
+      "metadata_sha256": "f64bc5493fc6b9d590336ccc2ec984c822e5294ba31695ecba8a0a99f0a5b6ac",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "bcrypt",
+      "selected": "5.1.0",
+      "published": "5.1.0",
+      "url": "https://pypi.org/pypi/bcrypt/json",
+      "metadata_sha256": "eae14d7760258b8243264c911011fef5b489e37496da0f9991e021a565f87f02",
+      "selected_non_yanked_files": 44
+    },
+    {
+      "name": "sqlalchemy-utils",
+      "selected": "0.43.0",
+      "published": "0.43.0",
+      "url": "https://pypi.org/pypi/sqlalchemy-utils/json",
+      "metadata_sha256": "4969cfa3df34c73a511d6ccc6303249b9e821a41521a94c083848cad0842970c",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "python-multipart",
+      "selected": "0.0.34",
+      "published": "0.0.34",
+      "url": "https://pypi.org/pypi/python-multipart/json",
+      "metadata_sha256": "af7bde200fa18d37fd16a989abfcb9e29f51e079e38677146410a0753d6a511e",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "PyJWT",
+      "selected": "2.15.1",
+      "published": "2.15.1",
+      "url": "https://pypi.org/pypi/PyJWT/json",
+      "metadata_sha256": "f27b70fef1d687acbb556d995f87431a32e6c231b711d4325b7877314a7f3227",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "pytz",
+      "selected": "2026.6",
+      "published": "2026.6",
+      "url": "https://pypi.org/pypi/pytz/json",
+      "metadata_sha256": "91194f3ffa20e5660adc6ad901bfa77effd5ff1d0178f89b4c53fc76792b6795",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "aiofiles",
+      "selected": "25.1.0",
+      "published": "25.1.0",
+      "url": "https://pypi.org/pypi/aiofiles/json",
+      "metadata_sha256": "490e3de09aa5bf8f407af5a2fc22186c2aca90ec3338bfde5fc4b16c3d30ee9a",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "Pillow",
+      "selected": "13.0.0",
+      "published": "13.0.0",
+      "url": "https://pypi.org/pypi/Pillow/json",
+      "metadata_sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842",
+      "selected_non_yanked_files": 83
+    },
+    {
+      "name": "psycopg2",
+      "selected": "2.9.13",
+      "published": "2.9.13",
+      "url": "https://pypi.org/pypi/psycopg2/json",
+      "metadata_sha256": "685acf381279ef8526a5ab6149ae7d2349ed344abed799eae2211459f0c524df",
+      "selected_non_yanked_files": 7
+    },
+    {
+      "name": "twilio",
+      "selected": "9.14.0",
+      "published": "9.14.0",
+      "url": "https://pypi.org/pypi/twilio/json",
+      "metadata_sha256": "674228bb075c3d7fa558fc8c3df98fdf53b12618d35d2f22483a807abfb3ef93",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "sqlakeyset",
+      "selected": "2.0.1796008381",
+      "published": "2.0.1796008381",
+      "url": "https://pypi.org/pypi/sqlakeyset/json",
+      "metadata_sha256": "6134c8fb0bb1077318e0870f93204ecfc9cd52f65aa8c149a0f00518053bd5fb",
+      "selected_non_yanked_files": 2
+    },
+    {
+      "name": "firebase_admin",
+      "selected": "7.8.0",
+      "published": "7.8.0",
+      "url": "https://pypi.org/pypi/firebase_admin/json",
+      "metadata_sha256": "c64d813be08d6e41ac3bf43654189789049ddf0e82f7e6b01fb06dca211782fb",
+      "selected_non_yanked_files": 2,
+      "httpx_requirement": [
+        "httpx[http2]==0.28.1"
+      ]
+    }
+  ]
+}

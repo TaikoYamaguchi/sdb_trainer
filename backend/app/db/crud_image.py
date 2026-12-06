@@ -14,7 +14,7 @@ def create_temporary_image(db: Session, file_name:str):
         views=0
     )
     db.add(db_image)
-    db.commit()
+    db.flush()
     db.refresh(db_image)
     return db_image
 
@@ -24,6 +24,6 @@ def get_image_by_id(db: Session, image_id:int):
     db_image = db.query(models.TemporaryImage).filter(models.TemporaryImage.id == image_id).first()
     setattr(db_image, "views", db_image.views+1)
     db.add(db_image)
-    db.commit()
+    db.flush()
     db.refresh(db_image)
     return db_image.image

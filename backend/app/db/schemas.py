@@ -1,345 +1,403 @@
 from datetime import datetime
-from pydantic import BaseModel, validator
+from pydantic import (
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    PlainSerializer,
+    model_validator,
+)
+from pydantic.json_schema import SkipJsonSchema
+from pydantic_core import PydanticCustomError
 import typing as t
+import math
 
-from pydantic.types import Json
 
-class UserCore(BaseModel):
-    username:str
-    nickname : str
-    image: str = ""
-    height:float
-    weight:float
-    height_unit:str
-    weight_unit:str
-    selfIntroduce:t.Optional[str] = None
-    favor_exercise:t.List[str] = []
+def legacy_integer(value):
+    if isinstance(value, float) and math.isfinite(value):
+        return int(value)
+    if isinstance(value, str):
+        try:
+            return int(value)
+        except ValueError:
+            raise ValueError("value is not a valid integer")
+    return value
+
+
+def legacy_string(value):
+    if isinstance(value, (bool, int, float)):
+        return str(value)
+    return value
+
+
+Integer = t.Annotated[int, BeforeValidator(legacy_integer)]
+String = t.Annotated[str, BeforeValidator(legacy_string)]
+WireDatetime = t.Annotated[
+    datetime,
+    PlainSerializer(datetime.isoformat, return_type=str, when_used="json"),
+]
+
+
+class ApiModel(BaseModel):
+    @model_validator(mode="before")
+    @classmethod
+    def legacy_object_input(cls, value):
+        if isinstance(value, (str, list, int, float, bool)):
+            if cls.model_config.get("from_attributes"):
+                # V1 ORM models read individual attributes on a non-object body.
+                return {}
+            try:
+                return dict(value)
+            except (ValueError, TypeError):
+                raise PydanticCustomError(
+                    "dict_type", "value is not a valid dict"
+                )
+        return value
+
+
+class UserCore(ApiModel):
+    username: String
+    nickname: String
+    image: String = ""
+    height: float
+    weight: float
+    height_unit: String
+    weight_unit: String
+    selfIntroduce: t.Union[String, SkipJsonSchema[None]] = None
+    favor_exercise: t.List[String] = []
+
 
 class UserBase(UserCore):
-    isMan:bool
-    body_stats:t.Any
+    isMan: bool
+    body_stats: t.Any = None
 
 
 class UserOut(UserBase):
-    selfIntroduce:str
-    history_cnt:int
-    comment_cnt:int
-    like:t.List[str] = []
-    dislike:t.List[str]=[]
-    liked:t.List[str]=[]
-    disliked:t.List[str]=[]
+    selfIntroduce: String
+    history_cnt: Integer
+    comment_cnt: Integer
+    like: t.List[String] = []
+    dislike: t.List[String] = []
+    liked: t.List[String] = []
+    disliked: t.List[String] = []
     pass
 
 
 class UserCreate(UserBase):
-    password: str
-    phone_number: str
-    email: str
+    model_config = ConfigDict(from_attributes=True)
+    password: String
+    phone_number: String
+    email: String
 
-    class Config:
-        orm_mode = True
 
 class UserEdit(UserBase):
-    password: t.Optional[str] = None
+    model_config = ConfigDict(from_attributes=True)
+    password: t.Union[String, SkipJsonSchema[None]] = None
 
-    class Config:
-        orm_mode = True
 
 class User(UserBase):
-    id: int
-    email: str
+    model_config = ConfigDict(from_attributes=True)
+    id: Integer
+    email: String
     is_active: bool = True
     is_superuser: bool = False
-    level: int = 1
-    point: int = 0
-    created_at: datetime
-    like:list
-    dislike:list
-    liked:list
-    disliked:list
-    selfIntroduce:str
-    history_cnt:int
-    comment_cnt:int
-  
-    class Config:
-        orm_mode = True
+    level: Integer = 1
+    point: Integer = 0
+    created_at: WireDatetime
+    like: list
+    dislike: list
+    liked: list
+    disliked: list
+    selfIntroduce: String
+    history_cnt: Integer
+    comment_cnt: Integer
 
-class HistoryBase(BaseModel):
-    user_email : str
-    exercises : t.Any
-    new_record: int
-    workout_time: int
-    like:list
-    dislike:list
-    image:list
-    comment:str
-    nickname:str
-    class Config:
-        orm_mode = True
 
-class HistoryDelete(BaseModel):
-    user_email : str
-    exercises : t.Any
-    new_record: int
-    workout_time: int
-    like:list
-    dislike:list
-    image:list
-    comment:str
-    nickname:str
-    class Config:
-        orm_mode = True
+class HistoryBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_email: String
+    exercises: t.Any = None
+    new_record: Integer
+    workout_time: Integer
+    like: list
+    dislike: list
+    image: list
+    comment: String
+    nickname: String
 
-class ExercisesBase(BaseModel):
-    user_email : str
-    exercises : t.Any
-    modified_number: int
-    class Config:
-        orm_mode = True
 
-class WorkoutBase(BaseModel):
-    user_email: str
-    id: int
-    routinedatas: t.Any
-    class Config:
-        orm_mode = True
+class HistoryDelete(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_email: String
+    exercises: t.Any = None
+    new_record: Integer
+    workout_time: Integer
+    like: list
+    dislike: list
+    image: list
+    comment: String
+    nickname: String
+
+
+class ExercisesBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_email: String
+    exercises: t.Any = None
+    modified_number: Integer
+
+
+class WorkoutBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_email: String
+    id: Integer
+    routinedatas: t.Any = None
+
 
 class WorkoutCreate(WorkoutBase):
-    class config:
-        orm_mode = True
+    pass
+
 
 class HistoryCreate(HistoryBase):
-    class config:
-        orm_mode = True
+    pass
+
 
 class ExercisesCreate(ExercisesBase):
-    class config:
-        orm_mode = True
+    pass
+
 
 class WorkoutOut(WorkoutBase):
-    id: int
-    date: datetime
-    class config:
-        orm_mode = True
+    id: Integer
+    date: WireDatetime
+
 
 class HistoryOut(HistoryBase):
-    id: int
-    date: datetime
-    comment_length:int
-    isVisible:bool=True
-    class config:
-        orm_mode = True
+    id: Integer
+    date: WireDatetime
+    comment_length: Integer
+    isVisible: bool = True
+
 
 class ExercisesOut(ExercisesBase):
-    id: int
-    date: datetime
-    class config:
-        orm_mode = True
-
-class ExercisesAll(BaseModel):
-    exercisedatas: str
-
-class HistoryAll(BaseModel):
-    sdbdatas: str
-
-class ManageVisibleHistory(BaseModel):
-    history_id:int
-    status:str
-
-class ManageLikeHistory(BaseModel):
-    history_id:int
-    email:str
-    status:str
-    disorlike:str
-
-class ManageLikeUser(BaseModel):
-    liked_email:str
-    email:str
-    status:str
-    disorlike:str
-
-class ManageUserFavor(BaseModel):
-    liked_email:str
-    email:str
-    status:str
-    disorlike:str
-
-class HistoryCommentEdit(BaseModel):
-    id:int
-    email:str
-    comment:str
-
-class HistoryExercisesEdit(BaseModel):
-    id:int
-    email:str
-    exercises:t.Any
+    id: Integer
+    date: WireDatetime
 
 
-class CommentBase(BaseModel):
-    history_id:int
-    reply_id:int
-    writer_email:str
-    writer_nickname:str
-    content:str
-    
-    class Config:
-        orm_mode = True
+class ExercisesAll(ApiModel):
+    exercisedatas: String
+
+
+class HistoryAll(ApiModel):
+    sdbdatas: String
+
+
+class ManageVisibleHistory(ApiModel):
+    history_id: Integer
+    status: String
+
+
+class ManageLikeHistory(ApiModel):
+    history_id: Integer
+    email: String
+    status: String
+    disorlike: String
+
+
+class ManageLikeUser(ApiModel):
+    liked_email: String
+    email: String
+    status: String
+    disorlike: String
+
+
+class ManageUserFavor(ApiModel):
+    liked_email: String
+    email: String
+    status: String
+    disorlike: String
+
+
+class HistoryCommentEdit(ApiModel):
+    id: Integer
+    email: String
+    comment: String
+
+
+class HistoryExercisesEdit(ApiModel):
+    id: Integer
+    email: String
+    exercises: t.Any = None
+
+
+class CommentBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    history_id: Integer
+    reply_id: Integer
+    writer_email: String
+    writer_nickname: String
+    content: String
+
 
 class CommentCreate(CommentBase):
-    class Config:
-        orm_mode = True
+    pass
+
 
 class CommentOut(CommentBase):
-    id:int
-    likes:list
-    dislikes:list
-    comment_created_at:datetime
-    comment_modified_at:datetime
+    id: Integer
+    likes: list
+    dislikes: list
+    comment_created_at: WireDatetime
+    comment_modified_at: WireDatetime
 
-    class Config:
-        orm_mode = True
 
-class CommentDelete(BaseModel):
-    id:int
+class CommentDelete(ApiModel):
+    id: Integer
 
-class ManageLikeComment(BaseModel):
-    comment_id:int
-    email:str
-    status:str
-    disorlike:str
 
-class TemporaryImageCreate(BaseModel):
-    image:str = ""
-    views:int = 0
-    class Config:
-        orm_mode = True
+class ManageLikeComment(ApiModel):
+    comment_id: Integer
+    email: String
+    status: String
+    disorlike: String
+
+
+class TemporaryImageCreate(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    image: String = ""
+    views: Integer = 0
+
 
 class TemporaryImage(TemporaryImageCreate):
-    id :int
+    id: Integer
 
-class TemporaryVideoCreate(BaseModel):
-    video:str = ""
-    views:int = 0
-    class Config:
-        orm_mode = True
+
+class TemporaryVideoCreate(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    video: String = ""
+    views: Integer = 0
+
 
 class TemporaryVideo(TemporaryVideoCreate):
-    id :int
+    id: Integer
 
-class Token(BaseModel):
-    access_token: str
-    token_type: str
 
-class TokenData(BaseModel):
-    email: str = None
-    permissions: str = "user"
+class Token(ApiModel):
+    access_token: String
+    token_type: String
 
-class FindUser(BaseModel):
-    phone_number : str
+
+class TokenData(ApiModel):
+    email: t.Union[String, SkipJsonSchema[None]] = None
+    permissions: String = "user"
+
+
+class FindUser(ApiModel):
+    phone_number: String
+
 
 class FindUserCode(FindUser):
-    verifyCode : str
+    verifyCode: String
 
-class VersionOut(BaseModel):
-    version_num:str
 
-class FamousBase(BaseModel):
-    id: int
-    type: int
-    user_email: str
-    image: str = ""
-    routinedata: t.Any
-    like:list
-    dislike:list
-    level: int
-    subscribe: int = 0
+class VersionOut(ApiModel):
+    version_num: String
+
+
+class FamousBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: Integer
+    type: Integer
+    user_email: String
+    image: String = ""
+    routinedata: t.Any = None
+    like: list
+    dislike: list
+    level: Integer
+    subscribe: Integer = 0
     category: list
-    class Config:
-        orm_mode = True
+
 
 class FamousCreate(FamousBase):
-    class config:
-        orm_mode = True
+    pass
+
 
 class FamousOut(FamousBase):
-    id: int
-    type: int
-    subscribe: int
+    id: Integer
+    type: Integer
+    subscribe: Integer
     category: list
-    class config:
-        orm_mode = True
 
-class ManageLikeFamous(BaseModel):
-    famous_id:int
-    email:str
-    status:str
-    disorlike:str
 
-class UserFCMTokenIn(BaseModel):
-    fcm_token:str
+class ManageLikeFamous(ApiModel):
+    famous_id: Integer
+    email: String
+    status: String
+    disorlike: String
 
-class UserBodyStatIn(BaseModel):
-    body_stats:t.Any
 
-class InterviewBase(BaseModel):
-    user_email : str
-    user_nickname : str
-    title : str
-    content : str
-    tags : list
-    class Config:
-        orm_mode = True
+class UserFCMTokenIn(ApiModel):
+    fcm_token: String
+
+
+class UserBodyStatIn(ApiModel):
+    body_stats: t.Any = None
+
+
+class InterviewBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    user_email: String
+    user_nickname: String
+    title: String
+    content: String
+    tags: list
+
 
 class InterviewCreate(InterviewBase):
+    pass
 
-    class Config:
-        orm_mode = True
 
 class InterviewOut(InterviewBase):
-    id: int
-    reply_id: t.Optional[int]
-    progress : str
-    like:list
-    date: datetime
+    id: Integer
+    reply_id: t.Union[Integer, SkipJsonSchema[None]] = None
+    progress: String
+    like: list
+    date: WireDatetime
 
-    class Config:
-        orm_mode = True
 
-class ManageLikeInterview(BaseModel):
-    interview_id:int
-    email:str
-    status:str
-    disorlike:str
+class ManageLikeInterview(ApiModel):
+    interview_id: Integer
+    email: String
+    status: String
+    disorlike: String
 
-class ManageStatusInterview(BaseModel):
-    interview_id:int
-    email:str
-    status:str
 
-class HistoryImage(BaseModel):
-    image:list
-    class Config:
-        orm_mode = True
+class ManageStatusInterview(ApiModel):
+    interview_id: Integer
+    email: String
+    status: String
 
-class NotificationBase(BaseModel):
-    title: str
-    content: t.Any
-    images:list
-    ispopup:bool
-    class Config:
-        orm_mode = True
+
+class HistoryImage(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    image: list
+
+
+class NotificationBase(ApiModel):
+    model_config = ConfigDict(from_attributes=True)
+    title: String
+    content: t.Any = None
+    images: list
+    ispopup: bool
+
 
 class NotificationCreate(NotificationBase):
-    class config:
-        orm_mode = True
+    pass
+
 
 class NotificationOut(NotificationBase):
-    id: int
-    title: str
-    ispopup:bool
-    date: datetime
-    class config:
-        orm_mode = True
+    id: Integer
+    title: String
+    ispopup: bool
+    date: WireDatetime
 
-class NotificationIn(BaseModel):
-    notification: str
+
+class NotificationIn(ApiModel):
+    notification: String

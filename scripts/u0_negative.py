@@ -58,13 +58,33 @@ def child(entry, mode, token, url):
                 assert 'disabled' in str(exc)
             else:
                 raise AssertionError('provider send did not fail closed')
+        elif entry.startswith('dbapi_'):
+            from test_safety import guarded_connect
+            from urllib.parse import urlsplit
+            target = urlsplit(URL)
+            args = []
+            kwargs = dict(host=target.hostname, dbname=target.path[1:], user=target.username,
+                          password=target.password, port=target.port)
+            engine_url = URL.replace('postgresql:', 'postgresql+psycopg2:', 1)
+            if entry == 'dbapi_driver':
+                engine_url = engine_url.replace('+psycopg2:', '+psycopg:')
+            elif entry == 'dbapi_positional':
+                args.append('redirect')
+            else:
+                kwargs[entry.removeprefix('dbapi_')] = 'invalid'
+            bind = types.SimpleNamespace(url=types.SimpleNamespace(
+                render_as_string=lambda **options: engine_url))
+            def counted_connect(*args, **kwargs):
+                counters['connect'] += 1
+                raise AssertionError('DBAPI reached')
+            guarded_connect(bind, types.SimpleNamespace(connect=counted_connect), args, kwargs)
         elif entry == 'bind':
             from test_safety import assert_test_engine
-            class URL:
+            class UnexpectedURL:
                 def render_as_string(self, **kwargs):
                     return 'postgresql://unexpected/production'
             class Engine:
-                url = URL()
+                url = UnexpectedURL()
             assert_test_engine(Engine())
     except RuntimeError as exc:
         from test_safety import UnsafeTestTarget
@@ -86,12 +106,15 @@ def main():
                 URL.replace('supero_upgrade_test_'+TOKEN, 'postgres'),
                 URL.replace(TOKEN, 'aaaaaaaaaaaa'), URL + '?host=localhost',
                 URL+'#fragment', URL.replace(':5432/', ':5433/'),
-                URL.replace('synthetic_only', 'unexpected')]
+                URL.replace('synthetic_only', 'unexpected'), URL.replace('postgresql:', 'postgresql+psycopg:'),
+                URL.replace('postgresql:', 'postgresql+psycopg2:')]
     for entry in ('conftest', 'config', 'session'):
         cases.extend((entry, '1', TOKEN, url) for url in bad_urls)
         cases.extend((entry, '1', token, URL) for token in ('', '../unsafe', 'ABCDEF123456'))
     cases.extend(('conftest', mode, TOKEN, URL) for mode in ('', '0', 'true'))
     cases.extend([('bind', '1', TOKEN, URL), ('firebase', '1', TOKEN, URL)])
+    cases.extend(('dbapi_' + key, '1', TOKEN, URL)
+                 for key in ('driver', 'host', 'dbname', 'user', 'password', 'port', 'options', 'positional'))
     results = []
     for case in cases:
         proc = subprocess.run([sys.executable, __file__, '--child', *case],

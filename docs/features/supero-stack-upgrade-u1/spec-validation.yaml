@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u1",
+  "phaseId": "tech_spec_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/supero_independent_review; author /root. Fixed target ba172ce5470361fec82bb97b03557d8787056801; raw spec SHA256 6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0. Severity-ordered findings: no unresolved readiness blocker. Low nonblocking clarity finding: the general sentence requiring specific owner authorization for changed statuses/shapes should explicitly cross-reference the two enumerated reversible operator PR decisions, so future readers do not mistake them for an owner-attested release exception. The current B1/B2 sections already explicitly identify operator authority, exact semantics and no owner/release approval; this is not an undecided API contract. Evidence checked: official rendered tech_spec_validate prompt/report schema/rubric, current spec and outer sources/issue6, real Flutter JSON signup/self-delete callers, auth/users/CRUD/models/schema paths, preserved legacy assertions, retirement commit c18deab995ae65e4be83be46eac9859d276d8dce, captured baseline OpenAPI/responses and entry-checks. B1 makes a formerly failing form path deterministic without inventing profile data, preserves duplicate intended409 and provides positive actual-client registration/login/persistence coverage. B2 preserves deployed retired404 surface and maps obsolete assertions to current profile/self-delete routes with no new admin permission. Late nested deletion failure is fully specified as atomic rollback before subsequent cleanup. API/provider/G2/runtime and implementation remain unverified. Limits: static read-only review; did not run app imports, pytest, DB/Docker/provider calls or install dependencies; captured baseline execution is inspected attributed evidence, not newly executed. Prior author/reviewer scores were not used. Only requested /tmp report written; no phase/task/queue/GitHub/artifact mutation or merge approval.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "backend/app/api/api_v1/routers/auth.py:74-98 accesses nonexistent OAuth form nickname/phone fields; Flutter user_repository.dart:149-190 posts complete JSON /api/usercreate. B1 explicitly defines both duplicate and new-form behavior without fake stored values.",
+        "Current users.py has list/patch paths but no legacy item/me handlers; c18deab9 retirement evidence and legacy test_users.py expectations support B2 deployed404 preservation and named replacement oracles.",
+        "Candidate SQLAlchemy dialect, Pydantic2 missing/null/coercion/serialization, JSON string preservation and baseline/candidate separation are explicit."
+      ],
+      "deductions": "None: correctness-critical behavior is decided and matches observed source or an explicitly bounded repair contract."
+    },
+    {
+      "name": "contracts",
+      "earned": 24,
+      "max": 25,
+      "evidence": [
+        "B1 specifies exact422 body,409 detail/challenge, existing request validation, zero writes and no token on rejection; JSON nickname/email precedence and positive persistence/auth preserved.",
+        "B2 specifies anonymous/user/admin retired-route404, no mutation, current profile read/update/self-delete counterparts and survival of another account.",
+        "General Upgrade behavior says changed response/status needs specific owner authorization, while later account section explicitly records reversible operator decisions and no owner/release attestation."
+      ],
+      "deductions": "-1 clarity: cross-reference the enumerated B1/B2 PR decisions in the general owner-authorization sentence. Current specific decisions remove any readiness blocker; this is not a requirement to pause for routine owner approval."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "Request-owned independent sessions, one commit only after successful endpoint/serialization, rollback handled failures/exceptions/cancellation/commit failures, close and override reset are explicit.",
+        "Account deletion injects late cleanup failure after earlier flushed deletion and verifies original user/all three row sets through fresh session; successful self-delete is also required.",
+        "G0 original URL allowlist plus one internal psycopg2 mapping, DBAPI target checks and zero-effect rejects preserve import/DDL safety; rollback restores runtime/pins/schema/session/auth together, no production migration."
+      ],
+      "deductions": "None: success/failure/persistence/reset and rollback boundaries are specified without requiring architectural choices during coding."
+    },
+    {
+      "name": "testability",
+      "earned": 15,
+      "max": 15,
+      "evidence": [
+        "All70paths/76operations/45schemas compared for response/request/security/default/required/alias/ref changes; deterministic IDs/time comparisons prohibit ignoring whole fields or schemas.",
+        "Real old-format bcrypt and new hashes, bad hash/token, permissions, real form login, synthetic multipart, page boundary, ordered nested JSON/string forms and fresh-session persistence are required.",
+        "Preserves classified old baseline and maps each changed obsolete oracle to exact supported behavior with no skip/xfail substitutions; candidate full backend/G0/wire/OpenAPI execution remains explicit future obligation."
+      ],
+      "deductions": "None: meaningful acceptance and negative checks are concrete; implementation-stage tests being not yet run is not a technical-spec defect."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Outer U1 scope covers runtime/Pydantic/ORM/session/auth/test repair without PostgreSQL major, deployment or UI work.",
+        "B1/B2 are explicit operator review-branch decisions under current progress authority, not asserted owner preferences or permission to merge/release; exact wire changes must be surfaced in PR acceptance evidence.",
+        "E-U0-HTTPX-001 interim graph/latest-U9 block and real broker/proxy/mobile downstream obligations remain."
+      ],
+      "deductions": "None: reversible in-scope PR work is concrete and no merge/production authority is inferred."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u1/spec.md",
+      "sha256": "6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The current artifact decides the prior open account contracts explicitly and supplies precise persistence/failure oracles. No readiness blocker remains. One low clarity issue remains in the general owner-authorization wording versus explicitly enumerated operator PR decisions; not an instruction to obtain routine owner confirmation."
+  }
+}

@@ -33,5 +33,16 @@ def require_test_target():
 def assert_test_engine(engine):
     if test_mode():
         expected = require_test_target()
-        if engine.url.render_as_string(hide_password=False) != expected:
+        expected = 'postgresql+psycopg2:' + expected.split(':', 1)[1]
+        bind = getattr(engine, 'engine', engine)
+        if bind.url.render_as_string(hide_password=False) != expected:
             raise UnsafeTestTarget('G0: engine/session bind differs from disposable run target')
+
+def guarded_connect(engine, dialect, cargs, cparams):
+    assert_test_engine(engine)
+    target = urlsplit(require_test_target())
+    expected = dict(host=target.hostname, dbname=target.path[1:], user=target.username,
+                    password=target.password, port=target.port)
+    if cargs or cparams != expected:
+        raise UnsafeTestTarget("G0: DBAPI target differs from disposable run target")
+    return dialect.connect(*cargs, **cparams)

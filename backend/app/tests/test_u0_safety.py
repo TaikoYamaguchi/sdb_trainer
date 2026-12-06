@@ -12,19 +12,19 @@ from test_safety import assert_test_engine
 def test_real_session_targets(test_db):
     assert_test_engine(db_session.engine)
     assert_test_engine(test_db.get_bind().engine)
-    assert_test_engine(db_session.SessionLocal.session_factory.kw['bind'])
-    generator = db_session.get_db()
-    db = next(generator)
-    try:
+    assert_test_engine(db_session.SessionLocal.kw['bind'])
+    with db_session.SessionLocal() as session:
+        request = SimpleNamespace(state=SimpleNamespace(db=session))
+        db = db_session.get_db(request)
+        assert db is session
         assert_test_engine(db.get_bind())
         assert db.execute(text('select current_database()')).scalar().startswith('supero_upgrade_test_')
-    finally:
-        generator.close()
+
 
 
 def test_middleware_target_with_override(client, monkeypatch):
     from app import main
-    original = main.SessionLocal
+    original = app.state.session_factory
     seen = []
 
     def tracked():
@@ -32,7 +32,7 @@ def test_middleware_target_with_override(client, monkeypatch):
         assert_test_engine(session.get_bind())
         seen.append(session)
         return session
-    monkeypatch.setattr(main, 'SessionLocal', tracked)
+    monkeypatch.setattr(app, 'state', SimpleNamespace(session_factory=tracked))
     # Existing root assertion stays unchanged in test_main; here verify the DB path.
     assert app.dependency_overrides
     assert client.get('/api/v1').status_code == 200
@@ -43,11 +43,11 @@ def test_middleware_closes_on_exception(monkeypatch):
     from app import main
     closed = []
     real = db_session.SessionLocal()
-    request = SimpleNamespace(state=SimpleNamespace())
+    request = SimpleNamespace(app=app, state=SimpleNamespace())
     def close():
         closed.append(True)
     monkeypatch.setattr(real, 'close', close)
-    monkeypatch.setattr(main, 'SessionLocal', lambda: real)
+    monkeypatch.setattr(app, 'state', SimpleNamespace(session_factory=lambda: real))
     async def fail(request):
         raise ValueError('synthetic request failure')
     with pytest.raises(ValueError, match='synthetic'):
@@ -72,3 +72,24 @@ def test_firebase_send_disabled():
     from app.core.firebase import send_message
     with pytest.raises(RuntimeError, match='disabled'):
         send_message(object())
+
+
+def test_dbapi_guards_before_connect():
+    from test_safety import guarded_connect, UnsafeTestTarget, require_test_target
+    from urllib.parse import urlsplit
+    target = urlsplit(require_test_target())
+    good = dict(host=target.hostname,dbname=target.path[1:],user=target.username,
+                password=target.password,port=target.port)
+    calls = []
+    dialect = SimpleNamespace(connect=lambda *args, **kwargs: calls.append(kwargs))
+    for changed in ({"host":"bad.invalid"},{"dbname":"other"},{"port":5433},{"options":"-c x=y"},
+                    {"user":"other"},{"password":"different"}):
+        with pytest.raises(UnsafeTestTarget):
+            guarded_connect(db_session.engine,dialect,[],{**good,**changed})
+    with pytest.raises(UnsafeTestTarget):
+        guarded_connect(db_session.engine,dialect,["other"],good)
+    for bad in (db_session.engine.url.set(drivername="postgresql+psycopg"),
+                db_session.engine.url.set(query={"host":"bad.invalid"})):
+        with pytest.raises(UnsafeTestTarget):
+            guarded_connect(SimpleNamespace(url=bad), dialect, [], good)
+    assert calls == []

@@ -3,7 +3,7 @@ from fastapi import APIRouter, Request, Depends, Response, encoders
 import typing as t
 
 from app.db.session import get_db
-from app.db.schemas import NotificationCreate, NotificationOut, NotificationIn
+from app.db.schemas import Integer, NotificationCreate, NotificationOut, NotificationIn
 
 
 notification_router = r = APIRouter()
@@ -43,7 +43,7 @@ async def notification_edit(
 @r.delete("/notification/{id}", response_model=NotificationCreate, response_model_exclude_none=True)
 async def notification_delete(
     request: Request,
-    id: int,
+    id: Integer,
     db=Depends(get_db),
 ):
     return delete_notification(db, id)

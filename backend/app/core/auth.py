@@ -1,6 +1,7 @@
 import jwt
 from fastapi import Depends, HTTPException, status
 from jwt import PyJWTError
+from pydantic import ValidationError
 
 from app.db import models, schemas, session
 from app.db.crud import get_user_by_email, create_user
@@ -11,7 +12,6 @@ async def get_current_user(
     db=Depends(session.get_db), token: str = Depends(security.oauth2_scheme)
 ):
     print("this is getting user")
-    print(token)
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -21,13 +21,12 @@ async def get_current_user(
         payload = jwt.decode(
             token, security.SECRET_KEY, algorithms=[security.ALGORITHM]
         )
-        print(payload)
         email: str = payload.get("sub")
         if email is None:
             raise credentials_exception
         permissions: str = payload.get("permissions")
         token_data = schemas.TokenData(email=email, permissions=permissions)
-    except PyJWTError:
+    except (PyJWTError, ValidationError):
         raise credentials_exception
     user = get_user_by_email(db, token_data.email)
     if user is None:

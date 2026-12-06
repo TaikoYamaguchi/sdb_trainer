@@ -42,13 +42,13 @@ def create_comment(db: Session, comment: schemas.CommentCreate, ip):
         comment_modified_at=datetime.datetime.utcnow() + datetime.timedelta(hours=9),
     )
     db.add(db_comment)
-    db.commit()
+    db.flush()
     db.refresh(db_comment)
 
     db_history = db.query(models.History).filter(models.History.id == comment.history_id).first()
     setattr(db_history, "comment_length", db_history.comment_length+1)
     db.add(db_history)
-    db.commit()
+    db.flush()
     db.refresh(db_history)
 
     history_user = db.query(models.User).filter(models.User.email==db_history.user_email).first()
@@ -57,7 +57,7 @@ def create_comment(db: Session, comment: schemas.CommentCreate, ip):
         db_user = get_user_by_email(db, comment.writer_email)
         setattr(db_user, "comment_cnt", len(db.query(models.Comment).filter(models.Comment.writer_email == comment.writer_email).all()))
         db.add(db_user)
-        db.commit()
+        db.flush()
         db.refresh((db_user))
     if (comment.writer_email != history_user.email):
         if (history_user.fcm_token!="" and history_user.fcm_token!=None):
@@ -110,21 +110,21 @@ def delete_auth_comment(db: Session, comment_id: int, user:schemas.User):
     print(db_comment)
     if user.is_superuser == True :
         db.delete(db_comment)
-        db.commit()
+        db.flush()
     else :
         if user.email == db_comment.writer_email:
                 db.delete(db_comment)
-                db.commit()
+                db.flush()
                 if (db_comment.history_id != 0):
                     db_history = db.query(models.History).filter(models.History.id == db_comment.history_id).first()
                     setattr(db_history, "comment_length", db_history.comment_length-1)
                     db.add(db_history)
-                    db.commit()
+                    db.flush()
                     db.refresh(db_history)
                 db_user = get_user_by_email(db, db_comment.writer_email)
                 setattr(db_user, "comment_cnt", len(db.query(models.Comment).filter(models.Comment.writer_email == db_comment.writer_email).all()))
                 db.add(db_user)
-                db.commit()
+                db.flush()
                 db.refresh((db_user))
         else :
             raise HTTPException(
@@ -148,7 +148,7 @@ def manage_like_by_comment_id(db: Session,likeContent:schemas.ManageLikeComment)
         if likeContent.status == "remove":
             db_comment.dislikes.remove(likeContent.email)
         setattr(db_comment, "dislikes", db_comment.dislikes)
-    db.commit()
+    db.flush()
     db.refresh(db_comment)
     return db_comment
 

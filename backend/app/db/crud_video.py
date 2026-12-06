@@ -14,7 +14,7 @@ def create_temporay_video(db: Session, file_name:str):
         views=0
     )
     db.add(db_video)
-    db.commit()
+    db.flush()
     db.refresh(db_video)
     return db_video
 
@@ -24,6 +24,6 @@ def get_video_by_name(db: Session, video:str):
     db_video = db.query(models.TemporaryVideo).filter(models.TemporaryVideo.video == "/app/app/videos/"+ video).first()
     setattr(db_video, "views", db_video.views+1)
     db.add(db_video)
-    db.commit()
+    db.flush()
     db.refresh(db_video)
     return db_video.video
