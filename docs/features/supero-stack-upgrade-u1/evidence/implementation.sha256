@@ -6,7 +6,7 @@
 6fdf9419c2781f2a68fbdd7a766e5c0442301c29c09539f745dfe85e465a9d3f  backend/app/api/api_v1/routers/images.py
 a648aa53bd53f3bde212b9f5617edd7b74be73956a96c657a53a959c71450537  backend/app/api/api_v1/routers/interview.py
 586afff78cc11e96a4c7d708ae4696d837601f4764f2b12e91bbfa4d7ec0a98f  backend/app/api/api_v1/routers/notification.py
-a3f0c92161997c5a9f04053a1e674de3c1f04d0e935dde48ee7b38d133dd7a9e  backend/app/api/api_v1/routers/tests/test_auth.py
+f654f30aa179372b2024bda563259fecf4d4c4e766d7df05bd73523d98802089  backend/app/api/api_v1/routers/tests/test_auth.py
 d654954993bfe86a740088b2404fb31cb00b020ad47853c0fe11445741c3930d  backend/app/api/api_v1/routers/tests/test_users.py
 565616667c82d89cdfdfc5039303d9488924c30408f0d7a4b9d1e31db42d77cd  backend/app/api/api_v1/routers/workout.py
 e6b60925efec10111d9ebf3994d06859296777f47a3809c670fe9cf25aa36165  backend/app/core/auth.py

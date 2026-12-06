@@ -186,9 +186,9 @@ def test_old_long_utf8_password(client, test_user, test_db):
     assert security.verify_password(
         crossing, security.get_password_hash(crossing)
     )
-    from passlib.exc import NullPasswordError, PasswordSizeError
+    from passlib.exc import PasswordValueError, PasswordSizeError
 
-    with pytest.raises(NullPasswordError):
+    with pytest.raises(PasswordValueError, match="does not allow NULL bytes"):
         security.get_password_hash(crossing + "\x00")
     with pytest.raises(PasswordSizeError):
         security.get_password_hash("a" * 4097)
