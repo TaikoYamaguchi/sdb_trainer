@@ -1,3 +1,7 @@
+# Historical native investigation (before v3 qualification)
+
+This report is preserved historical evidence. Its old unresolved combinations/claims are superseded for current candidate status by freeze-status.md, httpx-operator-decision.md and evidence/freeze-v3/native-delegate-closure.json. Its original static observations and earlier failures are not retroactively approved or erased. Actual native/device qualification remains pending in U2/U3/U4.
+
 # Native support investigation — incomplete freeze
 
 Metadata source: official pub.dev current latest payloads in freeze-investigation.json; raw response SHA256 retained there. This is a declaration matrix, not proof of native compilation or a selected supported toolchain. No manifest/lock was upgraded.
