@@ -70,8 +70,19 @@ final class GenerationMigration {
     }
 
     private JSONObject load() throws Exception {
-        return new JSONObject(StandardCharsets.UTF_8.newDecoder()
+        JSONObject state = new JSONObject(StandardCharsets.UTF_8.newDecoder()
                 .decode(java.nio.ByteBuffer.wrap(readFile(journal))).toString());
+        requireUuid(state.get("id"));
+        state.getJSONObject("original");
+        if (state.length() != 2) {
+            PriorStorage.require(state.length() == 5, "Unknown migration journal format");
+            requireUuid(state.get("writer"));
+            state.getJSONObject("replacement");
+            JSONObject descriptor = state.getJSONObject("descriptor");
+            PriorStorage.require(descriptor.length() == 2 && descriptor.get("id").equals(state.get("id"))
+                    && descriptor.get("wrapped") instanceof String, "Invalid descriptor");
+        }
+        return state;
     }
 
     private void persist(JSONObject object) throws Exception {
@@ -112,8 +123,13 @@ final class GenerationMigration {
                 "Unverified staged values");
     }
 
+    private static void requireUuid(Object value) throws Exception {
+        PriorStorage.require(value instanceof String && UUID.fromString((String) value).toString().equals(value),
+                "Invalid storage generation");
+    }
+
     static String alias(Context context, String id) throws Exception {
-        PriorStorage.require(UUID.fromString(id).toString().equals(id), "Invalid storage generation");
+        requireUuid(id);
         return context.getPackageName() + ".SuperoStorage." + id;
     }
 
