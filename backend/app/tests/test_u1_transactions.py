@@ -546,3 +546,18 @@ def test_non_request_write_owner(monkeypatch, failure):
             db.query(models.Workout).filter(
                 models.Workout.user_email == email
             ).delete()
+
+
+@pytest.mark.parametrize("body", ["invalid", 3, [0]])
+def test_plain_model_rejects_non_object_bodies(client, body):
+    response = client.put("/api/exercise/all", json=body)
+    assert response.status_code == 422
+    assert response.json() == {
+        "detail": [
+            {
+                "loc": ["body"],
+                "msg": "value is not a valid dict",
+                "type": "type_error.dict",
+            }
+        ]
+    }

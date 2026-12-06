@@ -79,6 +79,7 @@ async def request_validation_error(request, exc):
         "bool": ("value could not be parsed to a boolean", "type_error.bool"),
         "string": ("str type expected", "type_error.str"),
         "list": ("value is not a valid list", "type_error.list"),
+        "dict": ("value is not a valid dict", "type_error.dict"),
         "model_attributes_type": (
             "value is not a valid dict",
             "type_error.dict",
