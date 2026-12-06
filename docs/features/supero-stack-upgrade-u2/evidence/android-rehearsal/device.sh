@@ -83,8 +83,8 @@ run_phase() {
   "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
   for i in $(seq 1 40); do
     "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/fault-trace"
-    if grep -Eq 'U2_LAB_(FAULT|PRIOR)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
-    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -F "$marker" "$RUNNER_TEMP/fault-trace"; return 0; fi
+    if grep -Eq 'U2_LAB_(FAULT|PRIOR|STORAGE)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
+    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -E 'U2_LAB_(HIT|FAULT_PASS|PRIOR_PASS|STORAGE_PASS)|U2_HISTORICAL_READER_PASS' "$RUNNER_TEMP/fault-trace"; return 0; fi
     sleep 1
   done
   cat "$RUNNER_TEMP/fault-trace"
@@ -101,7 +101,11 @@ for site in before-account before-token before-session-commit; do
   run_phase "$site/activate/legacy" "U2_LAB_HIT $site"
   run_phase none/inspect/legacy 'U2_LAB_FAULT_PASS none/inspect/legacy'
 done
-run_phase disk-full/activate/legacy 'U2_LAB_FAULT_PASS disk-full/activate/legacy'
+for site in precommit-error commit-false-old; do
+  run_phase "$site/activate/legacy" "U2_LAB_FAULT_PASS $site/activate/legacy"
+  grep -F "U2_LAB_HIT $site" "$RUNNER_TEMP/fault-trace"
+  run_phase none/inspect/legacy 'U2_LAB_FAULT_PASS none/inspect/legacy'
+done
 run_phase none/inspect/legacy 'U2_LAB_FAULT_PASS none/inspect/legacy'
 run_phase after-session-commit/activate/legacy 'U2_LAB_HIT after-session-commit'
 run_phase none/inspect/active 'U2_LAB_FAULT_PASS none/inspect/active'
@@ -111,3 +115,40 @@ for site in before-account before-session-commit; do
 done
 run_phase after-session-commit/revoke/active 'U2_LAB_HIT after-session-commit'
 run_phase none/inspect/revoked 'U2_LAB_FAULT_PASS none/inspect/revoked'
+for site in commit-false-new sync-error; do
+  run_phase "$site/activate/revoked" "U2_LAB_FAULT_PASS $site/activate/revoked"
+  grep -F "U2_LAB_HIT $site" "$RUNNER_TEMP/fault-trace"
+  run_phase none/inspect/active 'U2_LAB_FAULT_PASS none/inspect/active'
+  for old in precommit-error commit-false-old; do
+    run_phase "$old/revoke/active" "U2_LAB_FAULT_PASS $old/revoke/active"
+    grep -F "U2_LAB_HIT $old" "$RUNNER_TEMP/fault-trace"
+    run_phase none/inspect/active 'U2_LAB_FAULT_PASS none/inspect/active'
+  done
+  run_phase "$site/revoke/active" "U2_LAB_FAULT_PASS $site/revoke/active"
+  grep -F "U2_LAB_HIT $site" "$RUNNER_TEMP/fault-trace"
+  run_phase none/inspect/revoked 'U2_LAB_FAULT_PASS none/inspect/revoked'
+done
+
+if [[ "$PRIOR_FORMAT" == CBC ]]; then
+  # Separate fresh cohort. Retain its data continuously across both package updates.
+  "${guest[@]}" uninstall "$pkg"
+  kill "$fixture_pid"
+  wait "$fixture_pid" || true
+  printf '%s\n' seed > "$mode"
+  python3 "$lab/receiver.py" "$mode" > "$RUNNER_TEMP/chronology-receiver.log" 2>&1 &
+  fixture_pid=$!
+  for i in $(seq 1 30); do
+    if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
+    sleep 1
+  done
+  "${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+  run_phase seed 'U2_LAB_PRIOR_PASS seed'
+  run_phase prior-cold 'U2_LAB_PRIOR_PASS prior-cold'
+  "${guest[@]}" install -r "$RUNNER_TEMP/intermediate/build/app/outputs/flutter-apk/app-release.apk"
+  run_phase u1-historical-update 'U2_LAB_PRIOR_PASS u1-historical-update'
+  grep -F 'U2_HISTORICAL_READER_PASS' "$RUNNER_TEMP/fault-trace"
+  "${guest[@]}" install -r "$RUNNER_TEMP/unmodified-candidate.apk"
+  for phase in candidate-import candidate-revoke candidate-cold; do
+    run_phase "$phase" "U2_LAB_STORAGE_PASS $phase"
+  done
+fi

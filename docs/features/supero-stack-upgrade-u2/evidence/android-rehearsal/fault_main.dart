@@ -34,7 +34,14 @@ Future<void> main() async {
         await channel.invokeMapMethod(operation=='activate'?'activateSession':'revokeSession',arguments);
         require(site == 'none','Fault did not interrupt the operation');
       } on PlatformException catch (error) {
-        if (site!='disk-full' || error.code!='storage_unavailable') rethrow;
+        if (!{'precommit-error','commit-false-old','commit-false-new','sync-error'}.contains(site) ||
+            error.code!='storage_unavailable') rethrow;
+        try {
+          await channel.invokeMapMethod('sessionSnapshot', {});
+          throw StateError('Same-process storage opened without a durable acknowledgement');
+        } on PlatformException catch (closed) {
+          require(closed.code=='storage_unavailable','Unexpected quarantine error');
+        }
         print('U2_LAB_FAULT_PASS ${control['mode']}');
         return;
       }

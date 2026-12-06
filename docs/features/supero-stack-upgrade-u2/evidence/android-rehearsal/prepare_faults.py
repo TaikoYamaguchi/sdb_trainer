@@ -45,7 +45,7 @@ for name, anchor, before, site in [
     ('AccountGeneration','            values.put(TOKEN, token);',True,'before-token'),
     ('SuperoStorage','        commit(encrypted);',True,'before-session-commit'),
     ('SuperoStorage','        commit(encrypted);',False,'after-session-commit'),
-    ('SuperoStorage','        if (!editor.commit())',True,'disk-full'),
+    ('SuperoStorage','        if (!editor.commit())',True,'precommit-error'),
 ]:
     line='        LabFault.hit("'+site+'");\n'
     f=native/(name+'.java')
@@ -54,27 +54,10 @@ for name, anchor, before, site in [
     start=current.index(anchor)
     if not before: start=current.index('\n',start)+1
     f.write_text(current[:start]+line+current[start:])
-(native/'LabFault.java').write_text("""package com.it_nomads.fluttersecurestorage;
-import android.util.Log;
-import java.io.IOException;
-import java.util.Arrays;
-final class LabFault {
-    private static String point;
-    static void arm(String site) {
-        if (!Arrays.asList("before-stage","before-pointer","after-pointer","before-cleanup",
-                "before-account","before-token","before-session-commit","after-session-commit","disk-full").contains(site))
-            throw new IllegalArgumentException("Unknown lab fault");
-        point = site;
-    }
-    static void hit(String site) throws IOException {
-        if (!site.equals(point)) return;
-        point = null;
-        Log.i("SuperoLab", "U2_LAB_HIT " + site);
-        if ("disk-full".equals(site)) throw new IOException("Synthetic disk failure");
-        Runtime.getRuntime().halt(75);
-    }
-}
-""")
+edit(classfile, 'if (!editor.commit())', 'if (!LabFault.commit(context, prefs, editor))')
+edit(classfile, '        PreferenceDisk.syncCommitted(context, PriorStorage.DATA);', '''        LabFault.hit("sync-error");
+        PreferenceDisk.syncCommitted(context, PriorStorage.DATA);''')
+shutil.copyfile(fixture/'LabFault.java', native/'LabFault.java')
 # A separate CI-only entry point drives real method-channel calls into the instrumented copy.
 (candidate/'lib/main.dart').write_bytes((fixture/'fault_main.dart').read_bytes())
 inventory = {str(p.relative_to(target)):hashlib.sha256(p.read_bytes()).hexdigest()

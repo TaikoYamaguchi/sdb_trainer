@@ -26,14 +26,14 @@ Future<void> main() async {
     final scenario = jsonDecode(await hello.transform(utf8.decoder).join());
     check(scenario['isolation'] == 'u2-api30-loopback', 'unexpected fixture');
     client.close();
-    if (scenario['mode'] == 'prior-cold') {
-      const expected = {
+    const expected = {
         'sdb_email': account,
         'sdb_token': 'synthetic-session-7',
         'sdb_fontSize': '0.9',
         'sdb_theme': 'dark',
         'sdb_HomeExList': '["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]',
       };
+    if (scenario['mode'] == 'prior-cold') {
       final observed = await const MethodChannel('supero.lab/prior-reader')
           .invokeMethod<String>('compare', expected);
       const expectedFormat = String.fromEnvironment('U2_PRIOR_FORMAT');
@@ -58,7 +58,7 @@ Future<void> main() async {
       check(restore.homeExercises.length==3, 'prior preference path');
       await showNotificationWithChronometer(DateTime.now());
     } else {
-      check(scenario['mode']=='prior-cold','unknown scenario');
+      check(scenario['mode']=='prior-cold' || scenario['mode']=='u1-historical-update','unknown scenario');
     }
     check(await restore.restore(), 'prior cold session');
     check(await theme.getUserTheme()=='dark', 'prior theme');
@@ -72,6 +72,11 @@ Future<void> main() async {
     const storage=FlutterSecureStorage();
     check(await storage.read(key:'sdb_email')==account, 'prior account');
     check(await storage.read(key:'sdb_HomeExList')=='["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]', 'prior sentinel');
+    if (scenario['mode']=='u1-historical-update') {
+      final observed = await const MethodChannel('supero.lab/prior-reader').invokeMethod<String>('compare', expected);
+      check(observed == 'GCM:5' || observed == 'CBC:5','Intermediate source cannot read all five records');
+      print('U2_HISTORICAL_READER_PASS $observed');
+    }
     print('U2_LAB_PRIOR_PASS ${scenario['mode']}');
     runApp(const MaterialApp(home:Scaffold(body:Text('Prior session and workout restored'))));
   } catch (e) {
