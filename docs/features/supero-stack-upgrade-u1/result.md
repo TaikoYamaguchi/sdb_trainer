@@ -63,3 +63,5 @@ Rollback restores the server sources and original dependency pins at the merged 
 Independent focused review reproduced the 50-test pass, all 104 package versions, the negative and positive G0 checks, raw captures and the corrected error envelope on the real route. The reviewer verified the refreshed evidence at `33ce73be` and confirmed resource cleanup. See `focused-tests-review.md`.
 
 The final comparison against fetched origin/master passed the whitespace and ancestry checks. The server, test and harness bytes match the independently exercised `324fd16d` revision. The earlier fixes already addressed the identified transaction, validation and fixture defects. Additional refactoring would expand the reviewed changes without closing a finding. Issue #6’s registered worktree remains on its issue branch, and the primary checkout is on master.
+
+The reviewed changes are available in [Draft PR #17](https://github.com/TaikoYamaguchi/sdb_trainer/pull/17) against master. The branch-specific evidence and existing PlaySpec owner guidance cover this phase. No reusable workflow instruction was added.
