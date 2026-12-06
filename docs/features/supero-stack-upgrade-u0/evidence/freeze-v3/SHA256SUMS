@@ -8,6 +8,13 @@ a56d92b134f6385281c30e7576f1e3fb5e499e2954be49aa8a7301abe13cb5a4  docs/features/
 fa1e66959455166fe57b700805177ebf86d254142a302ffcaef2c837ab06891f  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/official-targets.json
 d6d98e292cd3bb18379df4d7cd6ad16299af5e526c5c65be888de2d6c1af8162  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/package-audit.json
 0d9e8f38a1dd4f0024f4a3242eec3e9699f026b9eeb576baf4fb66abec06362c  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-build.txt
+5da6d9a14f062d682aec75bea55428b6bdf8ef516bd965b9f69cd3576e9979e0  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-build.txt
+ea19e65b96bc55313307368f36bf1a5e10c7b61bece64471cfd043ba2833d55b  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-execution.json
+a8763d4136f43ae4d98c0c6eb0454a252ea132423fdd31cdc749a355480f664f  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-requirements.txt
+93d02d1784a7ac20f7a97ae31e68e009190e8a0cc5223d985bfa258e2c1b50e2  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-resolved.txt
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-runtime-stderr.txt
+29f5a027b6c21b6dda727b153a24bedb2abc5ce502eae2a1d4c5b18132dc922b  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible-runtime.json
+1adfd54146f738f1d4ae831d0b39808805d80e09a215586e1850ee650722aa07  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible.Dockerfile
 58191a436066e4cdf80bd26b98b2b6e2d3b385f2955b10e3c572019ee87e180e  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-diagnostic-build.txt
 ef5a7c964aea33282dbabe6928dfa25a2440056c5422ac2049a0e55a72102169  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-diagnostic.Dockerfile
 a07dfb6ba5cf6ac9598e4e7dd96ba1f72c0f9283da4089005ea7f4171004cf53  docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-upstream-build.txt
