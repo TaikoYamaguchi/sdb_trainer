@@ -122,12 +122,11 @@ Future<void> verifyLoginHandoff(
   };
   Map<String, Object?> record = {'generation': 0, 'state': 'empty'};
   final before = Map<String, String>.of(store);
-  var refusedCancels = 0;
+  final refusedNotifications = <MethodCall>[];
   AndroidFlutterLocalNotificationsPlugin.registerWith();
   const alerts = MethodChannel('dexterous.com/flutter/local_notifications');
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(alerts, (call) async {
-    expect(call.method, 'cancel');
-    refusedCancels++;
+    refusedNotifications.add(call);
     throw PlatformException(code: 'fixture_refused');
   });
   final methods = <String>[];
@@ -273,8 +272,11 @@ Future<void> verifyLoginHandoff(
   expect(store['sdb_email'], email);
   expect(store['sdb_HomeExList'], before['sdb_HomeExList']);
   expect(store['sdb_theme'], before['sdb_theme']);
-  expect(refusedCancels, useGoogle ? 0 : 1);
-  if (!useGoogle) expect(store['sdb_timer_cancel_pending'], 'true');
+  expect(refusedNotifications.map((call) => call.method), useGoogle ? isEmpty : ['cancel']);
+  if (!useGoogle) {
+    expect(refusedNotifications.single.arguments['id'], 0);
+    expect(store['sdb_timer_cancel_pending'], 'true');
+  }
   expect(analytics.userId, email);
   expect(accounts.userdata.email, email);
   expect(body.bodystate, 1);
