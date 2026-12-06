@@ -1,0 +1,79 @@
+{
+  "base": "0568da14efab0c96c48b194e28f2eca9259cf93d",
+  "project": "supero_u0_035ca579c091",
+  "platform": "linux/arm64, local Colima",
+  "images": {
+    "U0_POSTGRES_IMAGE": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+    "U0_REDIS_IMAGE": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738"
+  },
+  "baseline_python": "Python 3.11.18",
+  "negative_cases": 44,
+  "negative_effects": 0,
+  "import_probe": {
+    "passed": true,
+    "ddl": [
+      "create_all",
+      "create_all",
+      "drop_all"
+    ],
+    "all_ddl_targets_verified": true,
+    "counts": {
+      "credential_read": 0,
+      "provider": 0
+    },
+    "synthetic_jwt": true,
+    "dependency_overrides_restored": true,
+    "disabled_providers": 3
+  },
+  "results": {
+    "runtime": 0,
+    "pip-freeze": 0,
+    "pip-check": 0,
+    "g0-import-probe": 0,
+    "g0-positive": 0,
+    "baseline": 1
+  },
+  "positive_tests": 5,
+  "baseline_pytest": {
+    "passed": 6,
+    "failed": 3,
+    "errors": 13
+  },
+  "cleanup": {
+    "containers_absent": 3,
+    "volumes_absent": 2,
+    "networks_absent": 1
+  },
+  "baseline_commands": [
+    "python3 scripts/u0_baseline.py prepare",
+    "python3 scripts/u0_baseline.py run 035ca579c091",
+    "docker --context colima exec -i supero_u0_035ca579c091_runner python - < capture.py",
+    "python3 scripts/u0_baseline.py cleanup 035ca579c091"
+  ],
+  "local_logs": {
+    "manifest.json": "fa2404f6ef529c802599cca90810396dcfa59e3729b90f96593bbf3d6eadcdb6",
+    "negative-before-start.json": "deb35ecaf4efa471abffb6b7204b633a6a2bf2650765e1aa7a4dd185facad7b3",
+    "runtime.log": "8dab88328537f15c219ff04f4c55b0150f9867347067f4b5868ed8b0769249af",
+    "g0-import-probe.log": "b6e349c1a3ad76a04f2c9414a15d8b842ab470c0463fd50801b197715f66c3a2",
+    "g0-positive.log": "a0728c5d8ed8711020ded5c3fd93f19f960770360eb1076e8cc1c951f4ebb975",
+    "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "baseline.log": "71dfa7128b09564095ac17240ffe3863e4f616034b16d6dd5a18ef32ad8c9343",
+    "results.json": "eccbd98e7f03c3b67c4c7c5cad1e5012c75f16b84863bb5dbb89b04f27aa8b3d"
+  },
+  "selected_build": {
+    "command": "docker --context colima build --no-cache --progress plain - < docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible.Dockerfile",
+    "exit": 0,
+    "pip_check": 0,
+    "python": "3.15.2",
+    "config": "sha256:3d8b9e5e824e1cc8ac307e229d9fa04f206b9d07e3a273f27924cd8d65d89367",
+    "manifest_list": "sha256:fca94280cdbc2dd9a1e8c722bb0a7576ef323cef9d5de710834214abcd5ffe5a",
+    "log_sha256": "01a76adff303689df4e8ecee2cb1c286ec43f36395e218babffa38f522dd9eac",
+    "observed": {
+      "sqlalchemy_default_postgresql_driver": "psycopg",
+      "packaged_driver": "psycopg2==2.9.13",
+      "synthetic_bcrypt_roundtrip": true,
+      "in_memory_testclient_openapi_status": 200
+    }
+  },
+  "qualification": "The full backend run uses original dependencies. Candidate results above cover package resolution and the listed in-memory checks."
+}
