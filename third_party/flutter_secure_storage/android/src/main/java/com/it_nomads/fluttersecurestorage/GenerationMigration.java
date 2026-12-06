@@ -70,8 +70,12 @@ final class GenerationMigration {
     }
 
     private JSONObject load() throws Exception {
-        JSONObject state = new JSONObject(StandardCharsets.UTF_8.newDecoder()
-                .decode(java.nio.ByteBuffer.wrap(readFile(journal))).toString());
+        String raw = StandardCharsets.UTF_8.newDecoder()
+                .decode(java.nio.ByteBuffer.wrap(readFile(journal))).toString();
+        JSONObject state = new JSONObject(raw);
+        // Every journal is produced by JSONObject.toString() in persist(). Android's
+        // JSONTokener otherwise tolerates duplicate fields, trailing data and comments.
+        PriorStorage.require(raw.equals(state.toString()), "Noncanonical migration journal");
         requireUuid(state.get("id"));
         state.getJSONObject("original");
         if (state.length() != 2) {
@@ -248,7 +252,7 @@ final class GenerationMigration {
         }
         // At this point the caller has read every live encrypted value and checked the session.
         AccountGeneration.read(current);
-        Os.unlink(journal.getPath());
+        if (!journal.delete()) throw new IOException("Could not retire verified migration journal");
         syncDirectory();
         if (pending()) throw new IOException("Migration cleanup is incomplete");
     }

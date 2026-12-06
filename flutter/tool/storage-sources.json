@@ -19,7 +19,7 @@
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/GenerationMigration.java": {
       "upstream": null,
-      "local": "8f608d9ed51601be50ed063e6e3b25f01b62354e81d16ac3de5e0a7853e10ac6"
+      "local": "91fc974dd7f72fc05b81e3eeaa93e75c5e38ef50ce1a1dd6f960aa934eaa4c08"
     },
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java": {
       "upstream": null,
@@ -38,7 +38,7 @@
       "local": "a400401770d0c55a42fa9fbcce3dcd4f8ab5d10f095b940808551add2ca4dbf1"
     }
   },
-  "delta_sha256": "6ea22b367ffd65501a967185a7e3ac64f97610feadb477896c268e040397d1ab",
+  "delta_sha256": "a5f453fd56392ef700dce087739f2ce86d89d8cea32e6287b71a2c9a539ad33f",
   "files": {
     "LICENSE": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
     "android/build.gradle": "0013e75fdbf4ec4c80db514f5d01bd966fdcbbd9f65e115835e184266b2858fb",
@@ -50,7 +50,7 @@
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStorage.java": "fe83c8fe978f0bc4e66a8cfe33d020b484683fe837a3e53fd6945a2cba758ed3",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStorageConfig.java": "0ae8ff90d2a7d20605b989e970d9d5908099ec6729a5224785e5499a6cec55e0",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/FlutterSecureStoragePlugin.java": "a166cb68c8e94786e35911f81b17738d8450513b54ea1b577672cb15cadc35b1",
-    "android/src/main/java/com/it_nomads/fluttersecurestorage/GenerationMigration.java": "8f608d9ed51601be50ed063e6e3b25f01b62354e81d16ac3de5e0a7853e10ac6",
+    "android/src/main/java/com/it_nomads/fluttersecurestorage/GenerationMigration.java": "91fc974dd7f72fc05b81e3eeaa93e75c5e38ef50ce1a1dd6f960aa934eaa4c08",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/MigrationBackup.java": "4056700281183d57526c4fe5e0c3c1fa0ebe23bdc56f055b5dec5025de177b0a",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/NamespacedConfigSource.java": "efee7d10515b89c4818b675a6fc53dc9fc13a2f702f4c6988e6e5a92e33d40e6",
     "android/src/main/java/com/it_nomads/fluttersecurestorage/PreferenceDisk.java": "94fe5c8f1c6bb2e9d392d741c7585337bd2255b3d00f3daa0a66c0a0035d5cde",
