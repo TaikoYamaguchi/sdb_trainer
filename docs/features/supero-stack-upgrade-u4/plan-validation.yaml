@@ -2,61 +2,61 @@ version: 1
 taskId: supero-stack-upgrade-u4
 phaseId: implementation_plan_validate
 summary: |-
-  Independent reviewer session /root/u4_plan_validation evaluated commit 9e36c806638d72a2b759722ad9f7e64378496b0b. Both input hashes below match the current bytes. Product sources are unchanged from merged baseline ce06857314eb302ea4adf6f0f0883cc69a17cdcf.
+  Independent reviewer session /root/u4_plan_validation evaluated commit 8dd75f1be50acddbd4a702a9bea8e61daef406ba. Both input SHA-256 values appear below and match the checked-out files. The product, backend and workflows match the merged U1–U3 baseline ce06857314eb302ea4adf6f0f0883cc69a17cdcf.
 
-  B1 · Blocker, initial installation binding. The updated cleanup contract at plan.md:17 persists the owner before attempting a clear. It settles the existing acknowledged-registration case. It does not establish a durable owner before the first server binding is dispatched. In the actual callback, native registration supplies an FID, the server PATCH is awaited, then the app checks the account again and finally writes the FID (flutter/lib/src/utils/firebase_fcm.dart:63–76,127–133). The endpoint changes the authenticated user's row (backend/app/api/api_v1/routers/users.py:52–63 and backend/app/db/crud.py:184–189). A dropped reply or process exit between server acceptance and the local write can leave A's server binding with no local owner/FID to transfer into the new pending-clear receipt. Rejecting taps when the receipt is missing closes navigation, but cannot distinguish this orphaned registration from a first install or safely authorize B to re-register the same FID.
+  Findings. No blocker or medium finding remains. L1 (low): the broad instruction in step 3 to clear the receipt immediately can be misread in isolation. The detailed rules at plan.md:17,19 require immediate invalidation of delivery eligibility and preservation of a durable pending-cleanup record in the same value. Those rules give the implementer a complete decision. The smallest editorial patch would change the opening instruction to “invalidate the active delivery interval immediately and preserve any pending cleanup record.”
 
-  Smallest patch. Specify a durable nonterminal binding intent for A before submitting any association-changing PATCH, with acknowledged owner/generation/FID persisted before dispatch and no bearer stored. Distinguish owner/intent persistence from server acknowledgement. Admit the delivery interval only after the response and current intent are verified and the receipt transition is durable. Define initial and legacy/no-receipt enrollment separately from unresolved binding and recovery after restart. A newer account cannot dispatch a registration while an earlier binding is uncertain. A local timeout need not terminate the server operation: if a late bind could still follow a clear and the frozen API cannot establish ordering, retain the hold and record the evidence needed for release. Add a recording fixture that accepts the first bind and drops the reply, a fresh app instance, and a delayed bind relative to clear. Assert zero acquisition or tap effects for B while unresolved, and one eligible binding for a demonstrably fresh installation.
+  Evidence. The shipped FCM registration path obtains an installation ID, awaits the owner-scoped server PATCH, then writes local state (flutter/lib/src/utils/firebase_fcm.dart:63–76,127–133). The server updates only the current user's row (backend/app/api/api_v1/routers/users.py:52–63, backend/app/db/crud.py:184–189). The revised design persists and reads back an owner/generation intent before native registration, records a pending association with the FID before dispatching the PATCH, and promotes the interval only after a matching acknowledgement. Timeout, process death and a failed promotion leave a nonterminal owner. Neither a later clear without reliable ordering nor a new user can authorize reuse. Clean installations, clean release, unknown legacy installations and failed native unregistration have stated dispositions. The commit/drop/restart fixture and the late-write-after-clear fixture explicitly require zero registration by the second account. Firebase Messaging 17.1.0 lib/src/messaging.dart:179–212 provides the documented registration/unregistration callbacks. These decisions resolve the initial-binding blocker at this revision.
 
-  Resolved and checked. Plan.md:17 now gates reuse after a known binding on release of A's server association and matching native unregistration, persists pending cleanup across restart, requires A's own session for repair, and never probes an unresolved FID by registering it. The pinned Firebase Messaging 17.1.0 API documents matching FID events in lib/src/messaging.dart:179–212. Plan.md:19 keeps the feed editor and program form open until their server stages settle and gives the parent profile route ownership of its transfer. These decisions match feedCard.dart:548–578, upload_program.dart:446–480 and util.dart:45–55,109,142. Plan.md:21 scopes overlapping likes and comments, waits for acknowledged results, refreshes the server view and prevents replay of an uncertain create. CommentCreate returns the server comment object (comment_repository.dart:41–46 and backend/app/api/api_v1/routers/comment.py:13–20). Destruction of the input scope ends local publication.
+  The review traced login/restore and provider activation in pages/login/login.dart:382–405,437–478, scoped revoke in src/utils/account_session.dart, the four tap routes against spec.md:27–28,38–40, the notice create/attachment contract in spec.md:29,41 and plan.md:11, and the actual feed, program and profile callers. Plan.md:21 keeps the feed and program forms alive through their asynchronous writes, defines ownership after the profile source dialog closes and specifies cancellation/reconciliation (feedCard.dart:548–578, upload_program.dart:446–480, util.dart:45–55). Plan.md:23 coalesces likes per item and comments per composer, applies acknowledged state, refreshes authoritative data and holds uncertain writes against replay (feedCard.dart:1638–1658,1804–1824, comment_repository.dart:41–46). The lock, diagnostic comparison, Android release APK/AAB, iOS simulator and unsigned release, signed archive, in-place device update, platform matrix and separate fixture/sandbox outcomes follow spec.md:44–55, the total specification's G3/G4 and phase plan U4.
 
-  Evidence and limits. The user requirements, current approved spec.md:19–30,38–55, parent phase plan U4, total specification G3/G4, frozen plugin contract and product entry points were reviewed as static evidence. The proposed before/after diagnostics, platform builds, signed archive, two-platform native device matrix and distinct loopback/sandbox reports remain appropriate. Tests, archive, OAuth, notification delivery and upgrade were not run during plan validation. Protected information and operational services were outside the review. Artifact authoring, workflow changes and server interface changes were unnecessary for the review.
+  Verification limits. This was a static implementation-readiness review. Published resolver reruns, candidate diagnostics, release products, actual OS notifications, authorized provider exchanges, signed-device update and native peripheral observations remain implementation/device work. The earlier compile receipts apply to their own revisions. An unknown legacy registration or an indeterminate remote operation can leave push disabled and its qualification blocked. The frozen server interface provides no proof of recipient identity or ordering for an unresolved association. No live service was used. Product, PR and device qualification are outside this phase.
 
-  Correctness 28/30, contracts 22/25, failure handling 17/20, testability 14/15, scope 10/10. Score 91/100. Verdict needs_revision. The only unresolved blocker is B1 above.
+  Correctness 30/30, contracts 24/25, failure handling 20/20, testability 15/15, scope 10/10. Score 99/100. Verdict approved for implementation-plan readiness. Unresolved blockers: none.
 dimensions:
   - name: correctness
-    earned: 28
+    earned: 30
     max: 30
     evidence:
-      - 'plan.md:8–13,17–21 and spec.md:19–30,38–42 cover session/route ordering, eligibility, acknowledged media submission, and recovery for non-idempotent feed writes.'
-      - 'firebase_fcm.dart:63–76 permits server acceptance with no subsequent local record.'
-    deductions: 'Two points for a registration outcome that can escape the proposed cleanup ownership on the first bind.'
+      - 'plan.md:8–12,17–23 and spec.md:19–30,38–42 cover actual auth, notification, media and feed entry points with explicit ownership and user-visible outcomes.'
+      - 'firebase_fcm.dart:63–76,127–133, crud.py:184–189, feedCard.dart:548–578,1638–1658,1804–1824, upload_program.dart:446–480 and util.dart:45–55 support the proposed placement and ordering changes.'
+    deductions: 'Full credit. The proposed native and remote side effects have an identified owner and a defined disposition under account switch, route disposal and uncertain acknowledgement.'
   - name: contracts
-    earned: 22
+    earned: 24
     max: 25
     evidence:
-      - 'plan.md:9,17,19,21 specifies per-account clear, native release identity, route owners, server ID recovery and provider-scoped mutations.'
-      - 'firebase_fcm.dart:63–76,127–133, backend/app/api/api_v1/routers/users.py:52–63 and backend/app/db/crud.py:184–189 have separate native, remote and local write boundaries.'
-    deductions: 'Three points for the missing pre-dispatch state and recovery/release contract for an initial association with an unknown outcome.'
+      - 'plan.md:9,17,19 describes the persisted owner/generation/FID, pending mutation, matching acknowledged interval, ordered release and blocked legacy states against the existing server and locked Firebase Messaging API.'
+      - 'plan.md:11,21,23 defines accepted server IDs, staged multipart and non-idempotent feed operations against existing endpoints.'
+    deductions: 'One point for the imprecise high-level receipt-clearing wording at line 9. Lines 17 and 19 determine the durable transition unambiguously.'
   - name: failure_handling
-    earned: 17
+    earned: 20
     max: 20
     evidence:
-      - 'plan.md:8,11,17,19,21 handles stale attempts and expiry, ambiguous creates and appends, confirmed-binding cleanup, abandonment and rejected/uncertain likes and comments.'
-      - 'spec.md:28,39,52 requires registration failures, timeouts, a legacy installation and restart. A missing owned binding after the remote write can survive all local resets.'
-    deductions: 'Three points for lost initial binding acknowledgement and unresolved ordering with a subsequent clear.'
+      - 'plan.md:8,10–11,17–23 specifies expiry/transport distinction, failed writes, denied permission, native failures, late server writes, lost replies, cancellation and retry.'
+      - 'spec.md:38–42, firebase_fcm.dart:63–76 and the feed/program submit paths demonstrate why these classifications matter.'
+    deductions: 'Full credit. The newly specified pre-dispatch record survives the first uncertain bind. An unresolved operation stays disabled, with separate native suppression evidence required.'
   - name: testability
-    earned: 14
+    earned: 15
     max: 15
     evidence:
-      - 'plan.md:7–13,17,19,21 and spec.md:44–55 provide reproducible diagnostics, real caller/recording fixtures and separate archive/device rows.'
-    deductions: 'One point for omission of a committed initial bind with lost reply and process restart, including a later account and late remote completion.'
+      - 'plan.md:7–13,17–23 and spec.md:44–55 define actual control-level tests, request counts, a commit/drop/restart receiver, delayed bindings and account switches, plus distinct native/sandbox and fixture checks.'
+      - 'Each release/build or device observation has an evidence owner, outcome and gate treatment at plan.md:13,29 and spec.md:46–55.'
+    deductions: 'Full credit. Success and failure oracles cover the changed contracts. Missing device evidence explicitly holds the product gate.'
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - 'plan.md:13,25–27, spec.md:44–57, parent phase plan U4 and total specification G3/G4 retain both device platforms, signed archive, provider checks, and rollback.'
-    deductions: 'Full credit. The proposed changes preserve the frozen sender and login interfaces and keep unavailable native/sandbox evidence pending.'
-score: 91
-blockers:
-  - 'B1: Decide and test durable pending ownership before the initial server binding PATCH, including unknown outcomes, recovery across restart and safe eligibility for subsequent registration.'
-result: needs_revision
+      - 'plan.md:3,13,27–29, spec.md:44–57, parent phase plan U4 and total specification G3/G4 retain both platforms, rollback and the predecessor boundaries.'
+    deductions: 'Full credit. All required user journeys and evidence classes are in scope. The approved server trust contract, operating data and deployment remain outside the implementation.'
+score: 99
+blockers: []
+result: approved
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: 'The revised artifact decides cleanup of acknowledged FCM bindings but still introduces owner state after a potentially successful first binding request.'
+  summary: 'The remaining editorial finding concerns the wording of receipt invalidation. The detailed lifecycle in the reviewed plan resolves the behavior and satisfies the gate.'
 artifacts:
   - path: docs/features/supero-stack-upgrade-u4/plan.md
-    sha256: e6332dc383d17ae2c98153454450ee1cf1a4c0faae04148f2878d27fa2700f63
+    sha256: cae0db9e638308449b5930f53dc82d2f6d3ac9b5e3085a3b3fb6402505f9bcfb
   - path: docs/features/supero-stack-upgrade-u4/spec.md
     sha256: 30d1d787fb599d9c0eb148aa71e0d9a0a973485e4c266717437e3b0689a51273
