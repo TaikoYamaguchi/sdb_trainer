@@ -189,11 +189,11 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
             SizedBox(
               height: 5,
             ),
-            IgnorePointer(
+            ExcludeFocus(excluding: _locked, child: IgnorePointer(
               ignoring: _locked,
               child: NotificationEditor(key: _editor, dark: context.watch<ThemeProvider>().userThemeDark == 'dark',
                 onReady: () => setState(() => _ready = true)),
-            ),
+            )),
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(

@@ -31,13 +31,13 @@ class HistorydataProvider extends AccountDataNotifier {
 
   getdata() async {
     final epoch = sessionEpoch;
-    await ExerciseService.loadSDBdata().then((value) {
-      if (!accepts(epoch)) return;
+    return ExerciseService.loadSDBdata().then((value) {
+      if (!accepts(epoch)) return false;
       _historydata = value;
 
       notifyListeners();
-      return _historydata;
-    });
+      return true;
+    }, onError: (Object _) => false);
   }
 
   getHistorydataAll() {

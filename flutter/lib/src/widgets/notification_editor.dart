@@ -134,18 +134,18 @@ class NotificationEditorState extends State<NotificationEditor> {
   Future<String> html() => _read('superoEditor.html()');
 
   Future<String> freezeDraft() async {
-    _frozen = true;
+    setState(() => _frozen = true);
     await _pickerDone?.future;
-    await _run('superoEditor.lock(true)');
+    await _run('superoEditor.lock(true)', allowFrozen: true);
     return html();
   }
 
   Future<void> resumeEditing() async {
-    await _run('superoEditor.lock(false)');
-    _frozen = false;
+    await _run('superoEditor.lock(false)', allowFrozen: true);
+    if (mounted) setState(() => _frozen = false);
   }
-  Future<void> _run(String code) async {
-    if (mounted && _ready) await _web.runJavaScript(code);
+  Future<void> _run(String code, {bool allowFrozen = false}) async {
+    if (mounted && _ready && (!_frozen || allowFrozen)) await _web.runJavaScript(code);
   }
 
   Future<void> command(String name, [String? value]) =>
@@ -159,8 +159,9 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Future<String?> _input(String label, [String initial = '']) async {
+    if (_frozen) return null;
     await _run('superoEditor.save()');
-    if (!mounted) return null;
+    if (!mounted || _frozen) return null;
     var value = initial;
     return showDialog<String>(
       context: context,
@@ -212,7 +213,7 @@ class NotificationEditorState extends State<NotificationEditor> {
         );
       }
       if (mounted && images.isNotEmpty) {
-        await _run('superoEditor.insert(${jsonEncode(images.toString())})');
+        await _run('superoEditor.insert(${jsonEncode(images.toString())})', allowFrozen: true);
       }
     } catch (_) {
       _message('이미지를 불러올 수 없습니다.');
@@ -269,12 +270,12 @@ class NotificationEditorState extends State<NotificationEditor> {
   }
 
   Widget _button(String label, VoidCallback action) =>
-      TextButton(onPressed: _ready ? action : null, child: Text(label));
+      TextButton(onPressed: _ready && !_frozen ? action : null, child: Text(label));
   Widget _menu(String label, Map<String, VoidCallback> actions) =>
       PopupMenuButton<String>(
-        enabled: _ready,
+        enabled: _ready && !_frozen,
         tooltip: label,
-        onSelected: (key) => actions[key]?.call(),
+        onSelected: (key) { if (!_frozen) actions[key]?.call(); },
         itemBuilder: (_) => [
           for (final text in actions.keys)
             PopupMenuItem(value: text, child: Text(text)),
