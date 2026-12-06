@@ -70,11 +70,11 @@ jobs:
             exit "$status"
           }
           for module in com.kakao.sdk:v2-user com.google.firebase:firebase-bom com.google.android.gms:play-services-ads androidx.work:work-runtime androidx.room:room-runtime; do
-            bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" android/gradlew -p android :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$module" --console=plain
+            bash "$retry" android/gradlew -p android :app:dependencyInsight --configuration releaseRuntimeClasspath --dependency "$module" --console=plain
           done
           grep -E 'com.kakao.sdk:|com.google.firebase:firebase-(bom|messaging|analytics)|com.google.android.gms:play-services-ads' "$RUNNER_TEMP/u2-runtime.txt"
-          bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --no-pub --build-number 122
-          bash "$RUNNER_TEMP/product-checkout/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build appbundle --release --no-pub --build-number 122
+          bash "$retry" flutter build apk --release --no-pub --build-number 122
+          bash "$retry" flutter build appbundle --release --no-pub --build-number 122
           # The builds above ran the release checks. Keep the exact lint task paths and reports.
           android/gradlew -p android :app:lintVitalRelease --console=plain > "$RUNNER_TEMP/u2-lint-vital.txt"
           grep -E '^> Task .*:lintVital|^BUILD SUCCESSFUL' "$RUNNER_TEMP/u2-lint-vital.txt"
