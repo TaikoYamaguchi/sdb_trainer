@@ -23,6 +23,7 @@ import 'package:sdb_trainer/src/utils/google_account_prompt.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
+import 'dart:async';
 import 'dart:convert';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:flutter/foundation.dart' as foundation;
@@ -466,9 +467,6 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   final timer = context.read<RoutineTimeProvider>();
   final login = context.read<LoginPageProvider>();
   final body = context.read<BodyStater>();
-  await timer.routineInitialCheck();
-  await timer.getrest();
-  if (!context.mounted || !AccountSessions.platform.current(epoch)) return;
   accounts.setUserdata(user);
   accounts.getUsersFriendsAll();
   accounts.getFriendsdata();
@@ -483,7 +481,9 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
   onAuthorized?.call();
   body.change(1);
   login.changeSignup(false);
+  final messenger = ScaffoldMessenger.maybeOf(context);
   login.change(true);
+  unawaited(_restoreWorkoutTimer(timer, epoch, messenger));
   try {
     await preferences.getprefs();
     await preferences.getAlarmPrefs();
@@ -494,5 +494,19 @@ Future<void> initializeAccountProviders(BuildContext context, model.User user, i
     if (AccountSessions.platform.current(epoch)) await fcmSetting();
   } catch (_) {
     if (AccountSessions.platform.current(epoch)) showToast('알림 설정을 완료할 수 없습니다.');
+  }
+}
+
+Future<void> _restoreWorkoutTimer(
+  RoutineTimeProvider timer,
+  int epoch,
+  ScaffoldMessengerState? messenger,
+) async {
+  try {
+    await Future.wait<void>([timer.routineInitialCheck(), timer.getrest()]);
+  } catch (_) {
+    if (AccountSessions.platform.current(epoch) && messenger?.mounted == true) {
+      messenger!.showSnackBar(const SnackBar(content: Text('운동 타이머 설정을 복원하지 못했습니다.')));
+    }
   }
 }

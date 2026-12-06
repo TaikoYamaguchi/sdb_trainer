@@ -63,4 +63,32 @@ void main() {
     expect(calls, ['show', 'cancel', 'cancel']);
     restored.dispose();
   });
+
+  test('a refused chronometer display retries on the same restored ticker', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    final store = {'sdb_isStart': 'true', 'sdb_startTime': '2026-11-05T11:00:00', 'sdb_initialRindex': '4'};
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(secure, (call) async {
+      expect(call.method, 'read');
+      return store[call.arguments['key']];
+    });
+    var shows = 0;
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(alerts, (call) async {
+      expect(call.method, 'show');
+      expect(call.arguments['id'], 0);
+      if (++shows == 1) throw PlatformException(code: 'fixture_refused');
+      return null;
+    });
+    final clock = RoutineTimeProvider();
+    addTearDown(clock.dispose);
+    await expectLater(clock.routineInitialCheck(), throwsA(isA<PlatformException>()));
+    final ticker = clock.timer1;
+    expect(clock.isstarted, isTrue);
+    expect(clock.nowonrindex, 4);
+    await clock.routineInitialCheck();
+    await clock.routineInitialCheck();
+    expect(clock.timer1, same(ticker));
+    expect(shows, 2);
+  });
 }

@@ -52,7 +52,7 @@ class RoutineTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  getrest() async {
+  Future<void> getrest() async {
     _prefs = await SharedPreferences.getInstance();
     _userest = _prefs.getBool('userest') ?? false;
     notifyListeners();
@@ -111,6 +111,13 @@ class RoutineTimeProvider extends ChangeNotifier {
 
   Future<void>? _change;
   Future<void>? _restore;
+  bool _notificationPending = false;
+
+  Future<void> _showChronometer() async {
+    _notificationPending = true;
+    await showNotificationWithChronometer(_starttime);
+    _notificationPending = false;
+  }
 
   Future<void> routinecheck(rindex) => _change ??= _changeRoutine(rindex)
       .whenComplete(() { _change = null; });
@@ -153,8 +160,8 @@ class RoutineTimeProvider extends ChangeNotifier {
       _buttoncolor = const Color(0xFffc60a8);
       _isstarted = true;
       _nowonrindex = rindex;
-      await showNotificationWithChronometer(_starttime);
       notifyListeners();
+      await _showChronometer();
     } else {
       // The stop intent survives a crash between local state and native tray cleanup.
       await storage.write(key: 'sdb_timer_cancel_pending', value: 'true');
@@ -163,6 +170,7 @@ class RoutineTimeProvider extends ChangeNotifier {
       await storage.write(key: "sdb_initialEx", value: "");
       await storage.write(key: "sdb_initialRindex", value: "");
       timer1!.cancel();
+      _notificationPending = false;
       _routineTime = 0;
       _timeron = 0;
       _routineButton = '운동 시작 하기';
@@ -186,7 +194,10 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   Future<void> _restoreRoutine() async {
-    if (timer1?.isActive == true) return;
+    if (timer1?.isActive == true) {
+      if (_notificationPending) await _showChronometer();
+      return;
+    }
     const storage = appStorage;
     final pendingStop = await storage.read(key: 'sdb_timer_cancel_pending') == 'true';
     if (pendingStop) {
@@ -227,12 +238,12 @@ class RoutineTimeProvider extends ChangeNotifier {
           _routineTime = 0;
         }
       });
-      await showNotificationWithChronometer(_starttime);
       _routineButton = '운동 종료 하기';
       _buttoncolor = const Color(0xFffc60a8);
       _isstarted = true;
       _nowonrindex = index;
       notifyListeners();
+      await _showChronometer();
     }
   }
 

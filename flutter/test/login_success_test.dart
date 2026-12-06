@@ -9,6 +9,7 @@ import 'package:firebase_core_platform_interface/test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
@@ -117,9 +118,18 @@ Future<void> verifyLoginHandoff(
   final store = <String, String>{
     'sdb_HomeExList': '["벤치 프레스"]',
     'sdb_theme': 'lab-dark',
+    if (!useGoogle) 'sdb_timer_cancel_pending': 'true',
   };
   Map<String, Object?> record = {'generation': 0, 'state': 'empty'};
   final before = Map<String, String>.of(store);
+  var refusedCancels = 0;
+  AndroidFlutterLocalNotificationsPlugin.registerWith();
+  const alerts = MethodChannel('dexterous.com/flutter/local_notifications');
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(alerts, (call) async {
+    expect(call.method, 'cancel');
+    refusedCancels++;
+    throw PlatformException(code: 'fixture_refused');
+  });
   final methods = <String>[];
   const secure = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
   tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(secure, (
@@ -263,6 +273,8 @@ Future<void> verifyLoginHandoff(
   expect(store['sdb_email'], email);
   expect(store['sdb_HomeExList'], before['sdb_HomeExList']);
   expect(store['sdb_theme'], before['sdb_theme']);
+  expect(refusedCancels, useGoogle ? 0 : 1);
+  if (!useGoogle) expect(store['sdb_timer_cancel_pending'], 'true');
   expect(analytics.userId, email);
   expect(accounts.userdata.email, email);
   expect(body.bodystate, 1);
