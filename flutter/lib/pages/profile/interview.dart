@@ -1437,15 +1437,15 @@ class _InterviewState extends State<Interview> {
                                 Offset.zero & const Size(0, 0)),
                             items: [
                                 PopupMenuItem(
-                                    onTap: () {
-                                      _historyProvider
-                                          .deleteCommentAll(Comment);
-                                      Future<void>.delayed(
-                                          const Duration(), // OR const Duration(milliseconds: 500),
-                                          () => CommentDelete(
-                                                  comment_id: Comment.id)
-                                              .deleteComment());
-                                    },
+                                    onTap: () async {
+                                          try {
+                                            await _historyProvider.deleteConfirmedComment(Comment);
+                                          } catch (_) {
+                                            if (mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('삭제 결과를 확인할 수 없습니다.')));
+                                            }
+                                          }
+                                        },
                                     padding: const EdgeInsets.all(0.0),
                                     child: ListTile(
                                         contentPadding:

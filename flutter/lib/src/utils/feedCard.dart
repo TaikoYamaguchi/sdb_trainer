@@ -84,6 +84,7 @@ class FeedCardState extends State<FeedCard> {
   String? _submittedText;
   List<dynamic>? _submittedImages;
   List<XFile>? _submittedFiles;
+  int _replyId = 0;
   bool _sendingComment = false;
   String? _uncertainComment;
   bool _focus = false;
@@ -110,6 +111,7 @@ class FeedCardState extends State<FeedCard> {
   void initState() {
     _tapPosition = const Offset(0.0, 0.0);
     _exEditCommentCtrl.text = widget.sdbdata.comment ?? "";
+    _initImage = List.of(widget.sdbdata.image ?? []);
     super.initState();
   }
 
@@ -571,7 +573,9 @@ class FeedCardState extends State<FeedCard> {
       final files = _submittedFiles ??= List<XFile>.of(_image);
       if (_editStage == 0) {
         dispatched = true;
-        await HistoryImagePut(history_id: entry.id, images: images, bearer: owner.token!).editHistoryListImage();
+        if (!listEquals(images, entry.image ?? [])) {
+          await HistoryImagePut(history_id: entry.id, images: images, bearer: owner.token!).editHistoryListImage();
+        }
         if (!current()) return;
         _editStage = 1;
       }
@@ -584,7 +588,7 @@ class FeedCardState extends State<FeedCard> {
       }
       if (files.isNotEmpty) {
         dispatched = true;
-        await HistoryImageEdit(history_id: entry.id, file: files, owner: owner, cancellation: _cancelUpload,
+        await HistoryImageEdit(history_id: entry.id, file: files, retained: images, owner: owner, cancellation: _cancelUpload,
           onProgress: (sent, total) { if (current() && total > 0) setState(() => _uploadProgress = sent / total); }).patchHistoryImage();
       }
       if (!mounted || !current()) return;
@@ -594,7 +598,9 @@ class FeedCardState extends State<FeedCard> {
       _popProvider.gotoonlast();
       final navigation = _popProvider;
       Navigator.of(context).pop();
-      Future.delayed(const Duration(milliseconds: 30), navigation.gotooff);
+      Future.delayed(const Duration(milliseconds: 30), () {
+        if (AccountSessions.platform.current(epoch)) navigation.gotooff();
+      });
     } catch (error) {
       if (!mounted || !current()) return;
       _inspectEdit = dispatched && error is! WriteRejected;
@@ -947,22 +953,6 @@ class FeedCardState extends State<FeedCard> {
         if (provider2.images.isNotEmpty) {
           _image = provider2.images;
         }
-        try {
-          _initImage = _historyProvider
-                  .historydata
-                  .sdbdatas[_historyProvider.historydata.sdbdatas
-                      .indexWhere((sdbdata) {
-                if (sdbdata.id == widget.sdbdata.id) {
-                  return true;
-                } else {
-                  return false;
-                }
-              })]
-                  .image ??
-              [];
-        } catch (e) {
-          _initImage = [];
-        }
         return Column(
           children: [
             SizedBox(
@@ -999,7 +989,7 @@ class FeedCardState extends State<FeedCard> {
                                           _initImage.length > index
                                               ? CachedNetworkImage(
                                                   imageUrl:
-                                                      SDBdata.image[index],
+                                                      _initImage[index],
                                                   imageBuilder: (context,
                                                           imageProivder) =>
                                                       AspectRatio(
@@ -1329,6 +1319,7 @@ class FeedCardState extends State<FeedCard> {
                                 setState(() {
                                   _commentInputCtrl.text =
                                       "@" + Comment.writer_nickname + "  ";
+                                  _replyId = Comment.id ?? 0;
                                   _focus = true;
                                   _focusNode.requestFocus();
                                 });
@@ -1362,16 +1353,14 @@ class FeedCardState extends State<FeedCard> {
                                     Offset.zero & const Size(0, 0)),
                                 items: [
                                     PopupMenuItem(
-                                        onTap: () {
-                                          _historyProvider
-                                              .deleteCommentAll(Comment);
-                                          Future<void>.delayed(
-                                              const Duration(),
-                                              // OR const Duration(milliseconds: 500),
-                                              () => CommentDelete(
-                                                      comment_id: Comment.id)
-                                                  .deleteComment());
-                                          setState(() {});
+                                        onTap: () async {
+                                          try {
+                                            await _historyProvider.deleteConfirmedComment(Comment);
+                                          } catch (_) {
+                                            if (mounted) {
+                                              ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('삭제 결과를 확인할 수 없습니다.')));
+                                            }
+                                          }
                                         },
                                         padding: const EdgeInsets.all(0.0),
                                         child: ListTile(
@@ -1675,16 +1664,20 @@ class FeedCardState extends State<FeedCard> {
     if (_sendingComment || text.trim().isEmpty || _uncertainComment == text) return;
     final epoch = AccountSessions.platform.epoch;
     final sender = _userProvider.userdata;
+    final replyId = _replyId;
     _sendingComment = true;
     try {
-      final result = await CommentCreate(history_id: entry.id, reply_id: 0, writer_email: sender.email,
+      final result = await CommentCreate(history_id: entry.id, reply_id: replyId, writer_email: sender.email,
           writer_nickname: sender.nickname, content: text).postComment();
       if (!mounted || !AccountSessions.platform.current(epoch)) return;
-      if (result.id == null || result.history_id != entry.id || result.writer_email != sender.email || result.content != text) {
+      if ((result.id ?? 0) <= 0 || result.reply_id != replyId || result.history_id != entry.id || result.writer_email != sender.email || result.content != text) {
         throw const FormatException('Unconfirmed comment');
       }
       _historyProvider.acceptComment(result);
-      if (_commentInputCtrl.text == text) _commentInputCtrl.clear();
+      if (_commentInputCtrl.text == text) {
+        _commentInputCtrl.clear();
+        _replyId = 0;
+      }
       _uncertainComment = null;
       _historyProvider.getCommentAll();
       _historyProvider.getHistorydataAll();

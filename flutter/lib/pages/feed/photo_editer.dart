@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:typed_data';
 import 'dart:ui';
 import 'package:provider/provider.dart';
@@ -31,7 +32,9 @@ class _PhotoEditorState extends State<PhotoEditor> {
   var _tempImgStrage;
   PageController controller =
       PageController(viewportFraction: 0.93, keepPage: true);
-  List<XFile> _selectedImages = [];
+  bool _picking = false;
+  final _ownerEpoch = AccountSessions.platform.epoch;
+  bool get _current => mounted && AccountSessions.platform.current(_ownerEpoch);
   @override
   void initState() {
     super.initState();
@@ -43,34 +46,36 @@ class _PhotoEditorState extends State<PhotoEditor> {
     _settings.add(Pair(true, 0));
   }
 
-  Future _getImage(ImageSource imageSource) async {
-    if (imageSource == ImageSource.gallery) {
-      _selectedImages = await _picker.pickMultiImage(imageQuality: 30);
-      if (_selectedImages.isNotEmpty) {
-        setState(() {
-          _image.addAll(_selectedImages);
-          repaintkey = List<GlobalKey>.generate(
-              _image.length, (index) => GlobalKey(debugLabel: 'key_$index'),
-              growable: false);
-// 가져온 이미지를 _image에 저장
-        });
+  Future<void> _getImage(ImageSource imageSource) async {
+    if (_picking || !_current) return;
+    _picking = true;
+    try {
+      final selected = <XFile>[];
+      if (imageSource == ImageSource.gallery) {
+        selected.addAll(await _picker.pickMultiImage(imageQuality: 30));
       } else {
-        Navigator.of(context).pop();
+        final photo = await _picker.pickImage(source: imageSource, imageQuality: 30);
+        if (photo != null) selected.add(photo);
       }
-    } else if (imageSource == ImageSource.camera) {
-      final XFile? _selectedImage =
-          await _picker.pickImage(source: imageSource, imageQuality: 30);
-      if (_selectedImage != null) {
-        setState(() {
-          _image.add(_selectedImage); // 가져온 이미지를 _image에 저장
-          repaintkey = List<GlobalKey>.generate(
-              1, (index) => GlobalKey(debugLabel: 'key_$index'),
-              growable: false);
-        });
+      if (!mounted || !_current) return;
+      if (selected.isEmpty) {
+        if (_image.isEmpty) Navigator.of(context).pop();
+        return;
       }
-    }
-    for (int i = 0; i < _image.length - _settings.length + 1; ++i) {
-      _settings.add(Pair(true, 0));
+      setState(() {
+        _image.addAll(selected);
+        repaintkey = List.generate(_image.length, (i) => GlobalKey(debugLabel: 'key_$i'));
+        while (_settings.length < _image.length) {
+          _settings.add(Pair(true, 0));
+        }
+      });
+    } catch (_) {
+      if (mounted && _current) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+        if (_image.isEmpty) Navigator.of(context).pop();
+      }
+    } finally {
+      _picking = false;
     }
   }
 
@@ -92,6 +97,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
               icon: const Icon(Icons.check_rounded),
               color: Theme.of(context).primaryColorLight,
               onPressed: () async {
+                if (_isabsorb || !_current) return;
                 setState(() {
                   _isabsorb = true;
                 });
@@ -101,6 +107,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                         duration: const Duration(milliseconds: 500),
                         curve: Curves.linear);
 
+                    if (!_current) return;
                     RenderObject? renderObject =
                         repaintkey[i].currentContext?.findRenderObject();
                     RenderRepaintBoundary boundary =
@@ -123,6 +130,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                   }
                 }
 
+                if (!mounted || !_current) return;
                 _tempImgStrage.setimg(_image);
 
                 Navigator.of(context).pop();

@@ -90,15 +90,24 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  deleteCommentAll(Comment) {
-    _commentAll.comments.removeAt(_commentAll.comments.indexWhere((comment) {
-      if (comment.id == Comment.id) {
-        return true;
-      } else {
-        return false;
-      }
-    }));
+  final _deletingComments = <int, Future<void>>{};
+
+  Future<void> deleteConfirmedComment(history.Comment comment) {
+    final id = comment.id;
+    if (id == null) throw StateError('Missing comment ID');
+    return _deletingComments[id] ??= _deleteComment(id, comment.history_id)
+        .whenComplete(() { _deletingComments.remove(id); });
+  }
+
+  Future<void> _deleteComment(int id, int historyId) async {
+    final epoch = sessionEpoch;
+    final result = await CommentDelete(comment_id: id).deleteComment();
+    if (!accepts(epoch)) return;
+    if (result.id != id || result.history_id != historyId) throw const FormatException('Unexpected comment');
+    _commentAll?.comments.removeWhere((item) => item.id == id);
     notifyListeners();
+    getCommentAll();
+    getHistorydataAll();
   }
 
   getFriendsHistorydata() {

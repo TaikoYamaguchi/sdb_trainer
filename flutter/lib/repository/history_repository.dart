@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:async' show Future;
@@ -382,10 +383,11 @@ class HistoryDelete {
 class HistoryImageEdit {
   final int history_id;
   final List<XFile> file;
+  final List<dynamic> retained;
   final SessionSnapshot owner;
   final CancelToken cancellation;
   final ProgressCallback? onProgress;
-  HistoryImageEdit({required this.history_id, required this.file, required this.owner,
+  HistoryImageEdit({required this.history_id, required this.file, required this.retained, required this.owner,
       required this.cancellation, this.onProgress});
   Future<Map<String, dynamic>> _patchHistoryImageFromServer() async {
     final data = FormData();
@@ -394,7 +396,12 @@ class HistoryImageEdit {
     }
     final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/historyimages/$history_id',
       data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
-    if (record['id'] != history_id) throw const FormatException('Unexpected history');
+    final images = record['image'];
+    if (record['id'] != history_id || record['user_email'] != owner.email || images is! List ||
+        images.length != retained.length + file.length || !listEquals(images.take(retained.length).toList(), retained) ||
+        images.skip(retained.length).any((image) => image is! String || image.isEmpty)) {
+      throw const FormatException('Unconfirmed feed attachments');
+    }
     return record;
   }
 
@@ -441,7 +448,11 @@ class HistoryImagePut {
   Future<Map<String, dynamic>> editHistoryListImage() async {
     String jsonString = await _historyImageListEditfromServer();
     final jsonResponse = json.decode(jsonString);
-    return (jsonResponse);
+    if (jsonResponse is! Map<String, dynamic> || jsonResponse['id'] != history_id ||
+        jsonResponse['image'] is! List || !listEquals(jsonResponse['image'] as List, images)) {
+      throw const FormatException('Unconfirmed existing attachments');
+    }
+    return jsonResponse;
   }
 }
 
