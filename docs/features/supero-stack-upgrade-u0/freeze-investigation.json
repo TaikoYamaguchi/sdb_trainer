@@ -1,0 +1,4787 @@
+{
+  "checked_at_utc": "2026-12-06T06:48:47.553222+00:00",
+  "package_count": 79,
+  "scope": "79 app/server direct declarations; auxiliary excluded from execution and deferred to U9",
+  "packages": [
+    {
+      "registry": "pub",
+      "name": "tutorial",
+      "declared": "^1.0.9",
+      "source": "https://pub.dev/api/packages/tutorial",
+      "raw_sha256": "96a21e0013acfd3ddf0af03e1598b9e74105b02ca3252701b09a38e67d8a851d",
+      "latest": "1.0.9",
+      "archive_sha256": "27c1bdf4727570411846ac72b6a2027729f734aadcd2e6e7bf04191977fe96f3",
+      "pubspec": {
+        "name": "tutorial",
+        "flutter": null,
+        "version": "1.0.9",
+        "homepage": "https://github.com/warlesoncandido",
+        "description": "THE BEST AND SIMPLE THE TUTORIAL OVERLAY .",
+        "environment": {
+          "sdk": ">=2.12.0 <3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_svg",
+      "declared": "^2.2.4",
+      "source": "https://pub.dev/api/packages/flutter_svg",
+      "raw_sha256": "3c3d76ba4fc44809d570cf7e6dec3299920da6e81e3778937cb206b7bb763bd3",
+      "latest": "2.5.1",
+      "archive_sha256": "5b0dd02de78d110e4acaca042e3be80c9b2ec04c1f41a83ca39a717497c7e2d2",
+      "pubspec": {
+        "name": "flutter_svg",
+        "topics": [
+          "svg",
+          "vector-graphics"
+        ],
+        "version": "2.5.1",
+        "repository": "https://github.com/flutter/packages/tree/main/third_party/packages/flutter_svg",
+        "description": "An SVG rendering and widget library for Flutter, which allows painting and displaying Scalable Vector Graphics 1.1 files.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "http": "^1.0.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "vector_graphics": "^1.2.0",
+          "vector_graphics_codec": "^1.1.11+1",
+          "vector_graphics_compiler": "^1.3.1"
+        },
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+flutter_svg%22",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "table_calendar",
+      "declared": "^3.2.0",
+      "source": "https://pub.dev/api/packages/table_calendar",
+      "raw_sha256": "e9b388318ecab42a9e85943ca34f1eef45c6f308791eb43844671185b4aab383",
+      "latest": "3.3.0",
+      "archive_sha256": "c46a7b6e853154bde099cc6b9d151268a721b16c24e6cacc5c9ee8dfe6a55243",
+      "pubspec": {
+        "name": "table_calendar",
+        "flutter": null,
+        "version": "3.3.0",
+        "homepage": "https://github.com/aleksanderwozniak/table_calendar",
+        "description": "Highly customizable, feature-packed calendar widget for Flutter.",
+        "environment": {
+          "sdk": ">=3.0.0 <4.0.0"
+        },
+        "dependencies": {
+          "intl": ">=0.20.3 <0.21.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "simple_gesture_detector": "^0.2.0"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "intl",
+      "declared": "^0.20.2",
+      "source": "https://pub.dev/api/packages/intl",
+      "raw_sha256": "0f543df8beccd5968b545604ea1071ab23de32692d898a4a2e21dc4a7a1e806b",
+      "latest": "0.20.3",
+      "archive_sha256": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867",
+      "pubspec": {
+        "name": "intl",
+        "topics": [
+          "i18n",
+          "intl"
+        ],
+        "version": "0.20.3",
+        "repository": "https://github.com/dart-lang/i18n/tree/main/pkgs/intl",
+        "description": "Contains code to deal with internationalized/localized messages, date and number formatting and parsing, bi-directional text, and other internationalization issues.",
+        "environment": {
+          "sdk": "^3.9.0"
+        },
+        "dependencies": {
+          "meta": "^1.3.0",
+          "path": "^1.8.0",
+          "clock": "^1.1.0"
+        },
+        "issue_tracker": "https://github.com/dart-lang/i18n/issues?q=is%3Aissue+is%3Aopen+label%3Apackage%3Aintl",
+        "dev_dependencies": {
+          "ffi": "^2.1.3",
+          "test": "^1.16.6",
+          "lints": "^6.1.0",
+          "fixnum": "^1.0.0",
+          "benchmark_harness": "^2.2.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "syncfusion_flutter_charts",
+      "declared": "^32.2.9",
+      "source": "https://pub.dev/api/packages/syncfusion_flutter_charts",
+      "raw_sha256": "917d22b5a31674a874e84da5a4c3d6af9683f243b0cd7bded07979f2f8edebfe",
+      "latest": "35.2.15",
+      "archive_sha256": "319924dd9ff7c39bb21ee6ab09460fbf7d7df0a3a0fb4f6bf7ef3c9e4c345ef9",
+      "pubspec": {
+        "name": "syncfusion_flutter_charts",
+        "version": "35.2.15",
+        "homepage": "https://github.com/syncfusion/flutter-widgets/tree/master/packages/syncfusion_flutter_charts",
+        "description": "A Flutter Charts library which includes data visualization widgets such as cartesian and circular charts, to create real-time, interactive, high-performance, animated charts.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "screenshots": [
+          {
+            "path": "screenshots/flutter-area-type-charts.png",
+            "description": "This screenshot shows the area type charts image."
+          },
+          {
+            "path": "screenshots/flutter-circular-charts.png",
+            "description": "This screenshot shows the circular charts image."
+          },
+          {
+            "path": "screenshots/flutter-column-type-charts.png",
+            "description": "This screenshot shows the column type charts image."
+          },
+          {
+            "path": "screenshots/flutter-line-type-charts.png",
+            "description": "This screenshot shows the line type charts image."
+          },
+          {
+            "path": "screenshots/flutter-SfCaretesian-charts.png",
+            "description": "This screenshot shows the sfcartesian charts image."
+          },
+          {
+            "path": "screenshots/flutter-SparkChart.png",
+            "description": "This screenshot shows the sparkcharts image."
+          }
+        ],
+        "dependencies": {
+          "intl": ">=0.18.1 <0.21.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.7.0",
+          "vector_math": ">=2.2.0 <=3.0.0",
+          "syncfusion_flutter_core": "^35.2.15"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "transition",
+      "declared": "^2.0.2",
+      "source": "https://pub.dev/api/packages/transition",
+      "raw_sha256": "168db44acdc622c86529681cbf7d72bc132f24ba51db7ad7b73481c354443d67",
+      "latest": "2.0.2",
+      "archive_sha256": "6765ff4c9d6058eaa703022a6490d7cb134a5109d888bb5eb01b3adf0d88eb6b",
+      "pubspec": {
+        "name": "transition",
+        "flutter": null,
+        "version": "2.0.2",
+        "homepage": "https://github.com/mincheol-shin/transition",
+        "description": "A transition library that helps implement the page transition animation.",
+        "environment": {
+          "sdk": ">=2.12.0 <3.0.0",
+          "flutter": ">=1.20.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "http",
+      "declared": "^1.6.0",
+      "source": "https://pub.dev/api/packages/http",
+      "raw_sha256": "dfcde4dcd6288ae74b976f3bb3821f7fc533e5b81602ae3125376816e6e45fda",
+      "latest": "1.6.0",
+      "archive_sha256": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412",
+      "pubspec": {
+        "name": "http",
+        "topics": [
+          "http",
+          "network",
+          "protocols"
+        ],
+        "version": "1.6.0",
+        "repository": "https://github.com/dart-lang/http/tree/master/pkgs/http",
+        "description": "A composable, multi-platform, Future-based API for HTTP requests.",
+        "environment": {
+          "sdk": "^3.4.0"
+        },
+        "dependencies": {
+          "web": ">=0.5.0 <2.0.0",
+          "meta": "^1.3.0",
+          "async": "^2.5.0",
+          "http_parser": "^4.0.0"
+        },
+        "dev_dependencies": {
+          "test": "^1.21.2",
+          "shelf": "^1.1.0",
+          "fake_async": "^1.2.0",
+          "stream_channel": "^2.1.1",
+          "dart_flutter_team_lints": "^3.0.0",
+          "http_client_conformance_tests": {
+            "path": "../http_client_conformance_tests/"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "provider",
+      "declared": "^6.1.5+1",
+      "source": "https://pub.dev/api/packages/provider",
+      "raw_sha256": "6b5b142f0eb5768bec9c6a409d1607a0cf42a35b6c255545ae56d3218eba7594",
+      "latest": "6.1.5+1",
+      "archive_sha256": "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272",
+      "pubspec": {
+        "name": "provider",
+        "version": "6.1.5+1",
+        "repository": "https://github.com/rrousselGit/provider",
+        "description": "A wrapper around InheritedWidget to make them easier to use and more reusable.",
+        "environment": {
+          "sdk": ">=2.12.0 <4.0.0",
+          "flutter": ">=1.16.0"
+        },
+        "dependencies": {
+          "nested": "^1.0.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "collection": "^1.15.0"
+        },
+        "issue_tracker": "https://github.com/rrousselGit/provider/issues",
+        "dev_dependencies": {
+          "test": "^1.15.5",
+          "mockito": "^5.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "leak_tracker": "any"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_secure_storage",
+      "declared": "^10.0.0",
+      "source": "https://pub.dev/api/packages/flutter_secure_storage",
+      "raw_sha256": "79d968e3318b2261c741545b829a6ad2422ebbb3db2a4b28d88416a23922bd40",
+      "latest": "11.2.0",
+      "archive_sha256": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8",
+      "pubspec": {
+        "name": "flutter_secure_storage",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "flutter_secure_storage_darwin"
+              },
+              "web": {
+                "default_package": "flutter_secure_storage_web"
+              },
+              "linux": {
+                "default_package": "flutter_secure_storage_linux"
+              },
+              "macos": {
+                "default_package": "flutter_secure_storage_darwin"
+              },
+              "android": {
+                "package": "com.it_nomads.fluttersecurestorage",
+                "pluginClass": "FlutterSecureStoragePlugin"
+              },
+              "windows": {
+                "default_package": "flutter_secure_storage_windows"
+              }
+            }
+          }
+        },
+        "version": "11.2.0",
+        "platforms": {
+          "ios": null,
+          "web": null,
+          "linux": null,
+          "macos": null,
+          "android": null,
+          "windows": null
+        },
+        "repository": "https://github.com/mogol/flutter_secure_storage/tree/develop/flutter_secure_storage",
+        "resolution": "workspace",
+        "description": "A Flutter plugin for securely storing sensitive data using encrypted storage.",
+        "environment": {
+          "sdk": ">=3.8.0 <4.0.0",
+          "flutter": ">=3.19.0"
+        },
+        "dependencies": {
+          "meta": "^1.16.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flutter_secure_storage_web": "^2.1.1",
+          "flutter_secure_storage_linux": ">=3.0.1 <5.0.0",
+          "flutter_secure_storage_darwin": "^0.4.0",
+          "flutter_secure_storage_windows": "^4.2.2",
+          "flutter_secure_storage_platform_interface": "^2.1.0"
+        },
+        "dev_dependencies": {
+          "mocktail": "^1.0.5",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "very_good_analysis": "^10.0.0",
+          "plugin_platform_interface": "^2.1.8"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "fluttertoast",
+      "declared": "^9.0.0",
+      "source": "https://pub.dev/api/packages/fluttertoast",
+      "raw_sha256": "2abd0dc1c5210c664363327d4aaa5b9e09da7265a82eac8e160e52ccfeaa1f40",
+      "latest": "10.0.3",
+      "archive_sha256": "af237c0801b908200f5069835009fb4b95e548e1878b2202ab5627c9555a39af",
+      "pubspec": {
+        "name": "fluttertoast",
+        "flutter": {
+          "assets": [
+            "assets/"
+          ],
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FluttertoastPlugin"
+              },
+              "web": {
+                "fileName": "fluttertoast_web.dart",
+                "pluginClass": "FluttertoastWebPlugin"
+              },
+              "android": {
+                "package": "io.github.ponnamkarthik.toast.fluttertoast",
+                "pluginClass": "FlutterToastPlugin"
+              }
+            }
+          }
+        },
+        "version": "10.0.3",
+        "homepage": "https://github.com/PonnamKarthik/FlutterToast",
+        "description": "Toast Library for Flutter, Easily create toast messages in single line of code",
+        "environment": {
+          "sdk": ">=3.12.0 <4.0.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "web": ">=1.0.0 <2.0.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "any",
+          "flutter_web_plugins": {
+            "sdk": "flutter"
+          }
+        },
+        "issue_tracker": "https://github.com/ponnamkarthik/FlutterToast/issues"
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "dio",
+      "declared": "^5.9.2",
+      "source": "https://pub.dev/api/packages/dio",
+      "raw_sha256": "0523029d406a0eaec2a2ec569f29a143073c88dfef08b263472a6f4f893c8347",
+      "latest": "5.11.1",
+      "archive_sha256": "852ec3b48cc431ac04fff978413c541502b67ffc3e26921e74e3d994694192c1",
+      "pubspec": {
+        "name": "dio",
+        "topics": [
+          "dio",
+          "http",
+          "network",
+          "interceptor",
+          "middleware"
+        ],
+        "version": "5.11.1",
+        "homepage": "https://github.com/cfug/dio",
+        "repository": "https://github.com/cfug/dio/blob/main/dio",
+        "description": "A powerful HTTP networking package,\nsupports Interceptors,\nAborting and canceling a request,\nCustom adapters, Transformers, etc.\n",
+        "environment": {
+          "sdk": ">=2.18.0 <4.0.0"
+        },
+        "dependencies": {
+          "meta": "^1.5.0",
+          "mime": ">=1.0.0 <3.0.0",
+          "path": "^1.8.0",
+          "async": "^2.8.2",
+          "collection": "^1.16.0",
+          "http_parser": "^4.0.0",
+          "dio_web_adapter": ">=1.1.0 <3.0.0"
+        },
+        "issue_tracker": "https://github.com/cfug/dio/issues",
+        "dev_dependencies": {
+          "test": "^1.5.1",
+          "lints": "any",
+          "crypto": "^3.0.2",
+          "mockito": "^5.2.0",
+          "coverage": "^1.0.3",
+          "dio_test": {
+            "git": {
+              "url": "https://github.com/cfug/dio",
+              "path": "dio_test"
+            }
+          },
+          "build_runner": "any"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "kakao_flutter_sdk",
+      "declared": "^1.10.0",
+      "source": "https://pub.dev/api/packages/kakao_flutter_sdk",
+      "raw_sha256": "e6029485e85aace6ef6c3cb1305399cd311ff00ad0b9e9ae49cfced6aba53a5f",
+      "latest": "2.1.0",
+      "archive_sha256": "e81d42106b4d94b21070f9734b485e1f73884c0e8f6c8df8fb5e59c42d75b7fa",
+      "pubspec": {
+        "name": "kakao_flutter_sdk",
+        "flutter": null,
+        "version": "2.1.0",
+        "homepage": "https://developers.kakao.com/docs/latest/flutter/getting-started",
+        "repository": "https://github.com/kakao/kakao_flutter_sdk",
+        "resolution": "workspace",
+        "description": "A flutter plugin for Kakao API, which supports Kakao login, KakaoTalk Share, User API, KakaoTalk API and Navi API.",
+        "environment": {
+          "sdk": "^3.9.0",
+          "flutter": ">=3.38.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "kakao_flutter_sdk_auth": "^2.1.0",
+          "kakao_flutter_sdk_navi": "^2.1.0",
+          "kakao_flutter_sdk_talk": "^2.1.0",
+          "kakao_flutter_sdk_user": "^2.1.0",
+          "kakao_flutter_sdk_share": "^2.1.0",
+          "kakao_flutter_sdk_common": "^2.1.0",
+          "kakao_flutter_sdk_friend": "^2.1.0",
+          "kakao_flutter_sdk_template": "^2.1.0"
+        },
+        "issue_tracker": "https://github.com/kakao/kakao_flutter_sdk/issues",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "shared_preferences",
+      "declared": "^2.5.4",
+      "source": "https://pub.dev/api/packages/shared_preferences",
+      "raw_sha256": "664de66578297e81657502cc04cab4e7974017c34cb45a86fa764ea9ba7ee1c5",
+      "latest": "2.5.6",
+      "archive_sha256": "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f",
+      "pubspec": {
+        "name": "shared_preferences",
+        "topics": [
+          "persistence",
+          "shared-preferences",
+          "storage"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "shared_preferences_foundation"
+              },
+              "web": {
+                "default_package": "shared_preferences_web"
+              },
+              "linux": {
+                "default_package": "shared_preferences_linux"
+              },
+              "macos": {
+                "default_package": "shared_preferences_foundation"
+              },
+              "android": {
+                "default_package": "shared_preferences_android"
+              },
+              "windows": {
+                "default_package": "shared_preferences_windows"
+              }
+            }
+          }
+        },
+        "version": "2.5.6",
+        "repository": "https://github.com/flutter/packages/tree/main/packages/shared_preferences/shared_preferences",
+        "description": "Flutter plugin for reading and writing simple key-value pairs. Wraps NSUserDefaults on iOS and SharedPreferences on Android.",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "shared_preferences_web": "^2.4.0",
+          "shared_preferences_linux": "^2.4.0",
+          "shared_preferences_android": "^2.3.4",
+          "shared_preferences_windows": "^2.4.0",
+          "shared_preferences_foundation": "^2.5.0",
+          "shared_preferences_platform_interface": "^2.4.0"
+        },
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+shared_preferences%22",
+        "dev_dependencies": {
+          "path": "^1.9.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "google_sign_in",
+      "declared": "^7.2.0",
+      "source": "https://pub.dev/api/packages/google_sign_in",
+      "raw_sha256": "75a9e52d1b5307822b8eb446517d65fcd0f85925d1c97039fae45177f85a6c08",
+      "latest": "7.2.0",
+      "archive_sha256": "521031b65853b4409b8213c0387d57edaad7e2a949ce6dea0d8b2afc9cb29763",
+      "pubspec": {
+        "name": "google_sign_in",
+        "topics": [
+          "authentication",
+          "google-sign-in"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "google_sign_in_ios"
+              },
+              "web": {
+                "default_package": "google_sign_in_web"
+              },
+              "macos": {
+                "default_package": "google_sign_in_ios"
+              },
+              "android": {
+                "default_package": "google_sign_in_android"
+              }
+            }
+          }
+        },
+        "version": "7.2.0",
+        "repository": "https://github.com/flutter/packages/tree/main/packages/google_sign_in/google_sign_in",
+        "description": "Flutter plugin for Google Sign-In, a secure authentication system for signing in with a Google account.",
+        "environment": {
+          "sdk": "^3.7.0",
+          "flutter": ">=3.29.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "google_sign_in_ios": "^6.2.0",
+          "google_sign_in_web": "^1.1.0",
+          "google_sign_in_android": "^7.1.0",
+          "google_sign_in_platform_interface": "^3.1.0"
+        },
+        "false_secrets": [
+          "/example/android/app/google-services.json",
+          "/example/ios/Runner/Info.plist",
+          "/example/ios/RunnerTests/GoogleService-Info.plist",
+          "/example/ios/RunnerTests/GoogleSignInTests.m",
+          "/example/macos/Runner/Info.plist"
+        ],
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+google_sign_in%22",
+        "dev_dependencies": {
+          "http": ">=0.13.0 <2.0.0",
+          "mockito": "^5.4.4",
+          "build_runner": "^2.1.10",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.8"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "like_button",
+      "declared": "^2.1.0",
+      "source": "https://pub.dev/api/packages/like_button",
+      "raw_sha256": "e1f8ae2d61b82f366df18b39122d5d8826f34fae736726abb90b862523e34662",
+      "latest": "2.1.0",
+      "archive_sha256": "8b349521182ea6252b7fe1eaaad5932a9f55f94c3e87849376cfc25c78bac53a",
+      "pubspec": {
+        "name": "like_button",
+        "flutter": null,
+        "version": "2.1.0",
+        "homepage": "https://github.com/fluttercandies/like_button",
+        "description": "Like Button is a flutter library that allows you to create a button with animation effects similar to Twitter&#x27;s heart when you like something.",
+        "environment": {
+          "sdk": ">=2.12.0 <3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "image_picker",
+      "declared": "^1.2.1",
+      "source": "https://pub.dev/api/packages/image_picker",
+      "raw_sha256": "d64559711bd835bdfa5735f350683538d3d9d0fea1409555d265c5f1803731bf",
+      "latest": "1.2.4",
+      "archive_sha256": "e71b1bd9e40124041128d60fc3034c7b1598e1bba4e570bba0c70301c817013a",
+      "pubspec": {
+        "name": "image_picker",
+        "topics": [
+          "camera",
+          "image-picker",
+          "files",
+          "file-selection"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "image_picker_ios"
+              },
+              "web": {
+                "default_package": "image_picker_for_web"
+              },
+              "linux": {
+                "default_package": "image_picker_linux"
+              },
+              "macos": {
+                "default_package": "image_picker_macos"
+              },
+              "android": {
+                "default_package": "image_picker_android"
+              },
+              "windows": {
+                "default_package": "image_picker_windows"
+              }
+            }
+          }
+        },
+        "version": "1.2.4",
+        "repository": "https://github.com/flutter/packages/tree/main/packages/image_picker/image_picker",
+        "description": "Flutter plugin for selecting images from the Android and iOS image library, and taking new pictures with the camera.",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "image_picker_ios": "^0.8.13",
+          "image_picker_linux": "^0.2.2",
+          "image_picker_macos": "^0.2.2",
+          "image_picker_android": "^0.8.13",
+          "image_picker_for_web": "^3.1.0",
+          "image_picker_windows": "^0.2.2",
+          "image_picker_platform_interface": "^2.11.0"
+        },
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+image_picker%22",
+        "dev_dependencies": {
+          "mockito": "^5.4.4",
+          "cross_file": "^0.3.1+1",
+          "build_runner": "^2.1.10",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.7"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "vibration",
+      "declared": "^3.1.8",
+      "source": "https://pub.dev/api/packages/vibration",
+      "raw_sha256": "cad20931cc4d54607f1e3793bd85f966a7885eb1248384cf39690d6484c045be",
+      "latest": "3.3.0",
+      "archive_sha256": "6907992e941fd5bf6ddc3d96e689e5af9767abc77da2b3e1bef623d5be1beb70",
+      "pubspec": {
+        "name": "vibration",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "VibrationPlugin"
+              },
+              "android": {
+                "package": "com.benjaminabel.vibration",
+                "pluginClass": "VibrationPlugin"
+              }
+            }
+          }
+        },
+        "version": "3.3.0",
+        "homepage": "https://github.com/benjamindean/flutter_vibration",
+        "description": "A plugin for handling Vibration API on iOS, Android, web and OpenHarmony.",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.0.2",
+          "vibration_platform_interface": "^0.2.0"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^5.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_keyboard_visibility",
+      "declared": "^6.0.0",
+      "source": "https://pub.dev/api/packages/flutter_keyboard_visibility",
+      "raw_sha256": "14caa83bb531b79737ce5715e02b278e71d9bfa9ed52c2a41b3819ec66c01f8f",
+      "latest": "7.0.1",
+      "archive_sha256": "dabc6c146897b2d07794b096e3e696212c08ac1500b4344ba84f0bd6878b9a51",
+      "pubspec": {
+        "name": "flutter_keyboard_visibility",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FlutterKeyboardVisibilityPlugin"
+              },
+              "web": {
+                "default_package": "flutter_keyboard_visibility_web"
+              },
+              "linux": {
+                "default_package": "flutter_keyboard_visibility_linux"
+              },
+              "macos": {
+                "default_package": "flutter_keyboard_visibility_macos"
+              },
+              "android": {
+                "package": "com.jrai.flutter_keyboard_visibility",
+                "pluginClass": "FlutterKeyboardVisibilityPlugin"
+              },
+              "windows": {
+                "default_package": "flutter_keyboard_visibility_windows"
+              }
+            }
+          }
+        },
+        "version": "7.0.1",
+        "homepage": "https://github.com/MisterJimson/flutter_keyboard_visibility",
+        "repository": "https://github.com/MisterJimson/flutter_keyboard_visibility",
+        "resolution": "workspace",
+        "description": "Flutter plugin for discovering the state of the soft-keyboard visibility on Android and iOS.",
+        "environment": {
+          "sdk": ">=3.11.0 <4.0.0",
+          "flutter": ">=3.41.0"
+        },
+        "dependencies": {
+          "meta": "^1.18.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flutter_keyboard_visibility_web": "^3.0.0",
+          "flutter_keyboard_visibility_linux": "^2.0.0",
+          "flutter_keyboard_visibility_macos": "^2.0.0",
+          "flutter_keyboard_visibility_windows": "^2.0.0",
+          "flutter_keyboard_visibility_platform_interface": "^3.0.0"
+        },
+        "dev_dependencies": {
+          "mockito": "^5.6.4",
+          "build_runner": "^2.14.1",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_slidable",
+      "declared": "^4.0.3",
+      "source": "https://pub.dev/api/packages/flutter_slidable",
+      "raw_sha256": "8adc165eda4a01422d1287024f43a15b89439b0045fcd13884d7db55aaff4030",
+      "latest": "5.2.0",
+      "archive_sha256": "373a94a50169bc4732267539af312b3cc6c5ab5b5b240364163255ff4c9a8adc",
+      "pubspec": {
+        "name": "flutter_slidable",
+        "flutter": null,
+        "version": "5.2.0",
+        "homepage": "https://github.com/letsar/flutter_slidable",
+        "description": "A Flutter implementation of slidable list item with directional slide actions that can be dismissed.",
+        "environment": {
+          "sdk": "^3.13.0",
+          "flutter": ">=3.47.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.0.0"
+        },
+        "dev_dependencies": {
+          "mocktail": "^0.3.0",
+          "collection": null,
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "expandable",
+      "declared": "^5.0.1",
+      "source": "https://pub.dev/api/packages/expandable",
+      "raw_sha256": "0c597e98ec22af0965d4b5086e250144199325893d79aba045a864ec55f72d44",
+      "latest": "5.0.1",
+      "archive_sha256": "9604d612d4d1146dafa96c6d8eec9c2ff0994658d6d09fed720ab788c7f5afc2",
+      "pubspec": {
+        "name": "expandable",
+        "version": "5.0.1",
+        "homepage": "https://github.com/aryzhov/flutter-expandable",
+        "description": "A Flutter widget that can be expanded or collapsed by clicking on a header or an icon.",
+        "environment": {
+          "sdk": ">=2.12.0 < 3.0.0",
+          "flutter": ">= 2.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "launch_review",
+      "declared": "^3.0.1",
+      "source": "https://pub.dev/api/packages/launch_review",
+      "raw_sha256": "0430b380363da4ce6fabdfaadafb44b649060f8e8b582d7ebbb6988c433ca121",
+      "latest": "3.0.1",
+      "archive_sha256": "04cdaf752033cefd53bc0fa9c22105801ef53791a93d8b6cdd00fcb3c1c1604b",
+      "pubspec": {
+        "name": "launch_review",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "LaunchReviewPlugin"
+              },
+              "android": {
+                "package": "com.iyaffle.launchreview",
+                "pluginClass": "LaunchReviewPlugin"
+              }
+            }
+          }
+        },
+        "version": "3.0.1",
+        "homepage": "https://github.com/purus/launch_review/",
+        "description": "A Flutter plugin to assist in leaving user reviews/ratings in Google Play Store and Apple App Store.",
+        "environment": {
+          "sdk": ">=2.12.0 <3.0.0",
+          "flutter": ">=1.20.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "step_progress_indicator",
+      "declared": "^1.0.2",
+      "source": "https://pub.dev/api/packages/step_progress_indicator",
+      "raw_sha256": "d5105ea4fe7d12d15f77f5b621f9f0e467a98434f75c0dbd4b42e3ac89718018",
+      "latest": "1.0.2",
+      "archive_sha256": "b51bb1fcfc78454359f0658c5a2c21548c3825ebf76e826308e9ca10f383bbb8",
+      "pubspec": {
+        "name": "step_progress_indicator",
+        "flutter": null,
+        "version": "1.0.2",
+        "homepage": "https://github.com/SandroMaglione/step-progress-indicator",
+        "description": "Bar indicator made of a series of selected and unselected steps",
+        "environment": {
+          "sdk": ">=2.12.1 <3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "firebase_messaging",
+      "declared": "^16.1.2",
+      "source": "https://pub.dev/api/packages/firebase_messaging",
+      "raw_sha256": "8ad519477093bac23af89321cb51efd1a9768c85611e5dfc47da719406d2a185",
+      "latest": "17.1.0",
+      "archive_sha256": "b971abf6ca94426d4cfc7685d6f97a34d3e1c2fda8e21d0e923d61736a984774",
+      "pubspec": {
+        "name": "firebase_messaging",
+        "topics": [
+          "firebase",
+          "messaging",
+          "notifications"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FLTFirebaseMessagingPlugin"
+              },
+              "web": {
+                "default_package": "firebase_messaging_web"
+              },
+              "macos": {
+                "pluginClass": "FLTFirebaseMessagingPlugin"
+              },
+              "android": {
+                "package": "io.flutter.plugins.firebase.messaging",
+                "pluginClass": "FlutterFirebaseMessagingPlugin"
+              }
+            }
+          }
+        },
+        "version": "17.1.0",
+        "homepage": "https://firebase.google.com/docs/cloud-messaging",
+        "repository": "https://github.com/firebase/flutterfire/tree/main/packages/firebase_messaging/firebase_messaging",
+        "resolution": "workspace",
+        "description": "Flutter plugin for Firebase Cloud Messaging, a cross-platform messaging solution that lets you reliably deliver messages on Android and iOS.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "meta": "^1.8.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "firebase_core": "^5.1.0",
+          "firebase_messaging_web": "^4.3.1",
+          "firebase_core_platform_interface": "^8.1.1",
+          "firebase_messaging_platform_interface": "^4.11.1"
+        },
+        "false_secrets": [
+          "example/**"
+        ],
+        "dev_dependencies": {
+          "async": "^2.5.0",
+          "mockito": "^5.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.3"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "firebase_core",
+      "declared": "^4.5.0",
+      "source": "https://pub.dev/api/packages/firebase_core",
+      "raw_sha256": "35947449819e57eac39d300b67b6fe378ba4640bc9de7c306b769063c06fcbf3",
+      "latest": "5.2.0",
+      "archive_sha256": "1a3a65a71c5a21311a37f3e94fd4aef4c77801a66008a1859b30eb1a8fc1744b",
+      "pubspec": {
+        "name": "firebase_core",
+        "topics": [
+          "firebase",
+          "core"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FLTFirebaseCorePlugin"
+              },
+              "web": {
+                "default_package": "firebase_core_web"
+              },
+              "macos": {
+                "pluginClass": "FLTFirebaseCorePlugin"
+              },
+              "android": {
+                "package": "io.flutter.plugins.firebase.core",
+                "pluginClass": "FlutterFirebaseCorePlugin"
+              },
+              "windows": {
+                "pluginClass": "FirebaseCorePluginCApi"
+              }
+            }
+          }
+        },
+        "version": "5.2.0",
+        "firebase": {
+          "crashlytics_gradle_plugin_version": "3.0.7",
+          "performance_gradle_plugin_version": "2.0.2",
+          "google_services_gradle_plugin_version": "4.4.4"
+        },
+        "homepage": "https://firebase.google.com/docs/flutter/setup",
+        "repository": "https://github.com/firebase/flutterfire/tree/main/packages/firebase_core/firebase_core",
+        "resolution": "workspace",
+        "description": "Flutter plugin for Firebase Core, enabling connecting to multiple Firebase apps.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "meta": "^1.8.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "firebase_core_web": "^4.1.0",
+          "firebase_core_platform_interface": "^8.1.1"
+        },
+        "false_secrets": [
+          "example/**"
+        ],
+        "dev_dependencies": {
+          "mockito": "^5.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.3"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_local_notifications",
+      "declared": "^21.0.0",
+      "source": "https://pub.dev/api/packages/flutter_local_notifications",
+      "raw_sha256": "f3c01e37bead52858173868575a507ced6138a4d1c297b3afa432526a33efc1d",
+      "latest": "23.0.4",
+      "archive_sha256": "2b7579556c117b535ef83835798a7f3c4003dc892a888a4a99f2107bca7b6675",
+      "pubspec": {
+        "name": "flutter_local_notifications",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FlutterLocalNotificationsPlugin",
+                "dartPluginClass": "IOSFlutterLocalNotificationsPlugin"
+              },
+              "web": {
+                "default_package": "flutter_local_notifications_web"
+              },
+              "linux": {
+                "default_package": "flutter_local_notifications_linux"
+              },
+              "macos": {
+                "pluginClass": "FlutterLocalNotificationsPlugin",
+                "dartPluginClass": "MacOSFlutterLocalNotificationsPlugin"
+              },
+              "android": {
+                "package": "com.dexterous.flutterlocalnotifications",
+                "pluginClass": "FlutterLocalNotificationsPlugin",
+                "dartPluginClass": "AndroidFlutterLocalNotificationsPlugin"
+              },
+              "windows": {
+                "default_package": "flutter_local_notifications_windows"
+              }
+            }
+          }
+        },
+        "version": "23.0.4",
+        "homepage": "https://github.com/MaikuB/flutter_local_notifications/tree/master/flutter_local_notifications",
+        "description": "A cross platform plugin for displaying and scheduling local notifications for Flutter applications with the ability to customise for each platform.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "clock": "^1.1.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "timezone": "^0.11.0",
+          "flutter_local_notifications_web": "^2.0.0",
+          "flutter_local_notifications_linux": "^9.0.0",
+          "flutter_local_notifications_windows": "^4.0.1",
+          "flutter_local_notifications_platform_interface": "^13.0.0"
+        },
+        "issue_tracker": "https://github.com/MaikuB/flutter_local_notifications/issues",
+        "dev_dependencies": {
+          "mockito": "^5.3.2",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0",
+          "flutter_driver": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.8"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "cached_network_image",
+      "declared": "^3.4.1",
+      "source": "https://pub.dev/api/packages/cached_network_image",
+      "raw_sha256": "b149dec8490c3e89052d670c9ecd43ef037e0827797868eb9dc0e7adae6c1219",
+      "latest": "4.1.1",
+      "archive_sha256": "0becf4bda824759d5e1a0b3b6a7cdd5e195fa22ddd44a0ec4aa6665059f5928c",
+      "pubspec": {
+        "name": "cached_network_image",
+        "topics": [
+          "cache",
+          "image",
+          "network-image"
+        ],
+        "version": "4.1.1",
+        "homepage": "https://github.com/Baseflow/flutter_cached_network_image",
+        "description": "Flutter library to load and cache network images. Can also be used with placeholder and error widgets.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "octo_image": "^2.1.1",
+          "material_ui": "^1.3.0",
+          "flutter_cache_manager": "^3.5.0",
+          "cached_network_image_web": "^2.0.0",
+          "cached_network_image_platform_interface": "^5.0.0"
+        },
+        "dev_dependencies": {
+          "file": ">=7.0.0 <8.0.0",
+          "mocktail": "^1.0.5",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "smooth_page_indicator",
+      "declared": "^2.0.1",
+      "source": "https://pub.dev/api/packages/smooth_page_indicator",
+      "raw_sha256": "fd2a3132198117f306c45b1f94e14b10202f33aa28190c77a2e023c8fe88dbad",
+      "latest": "3.0.0",
+      "archive_sha256": "ab2253be8d65ed7a341a43fe62d5cfba404b5969c23bc998964fe5aa8aae465c",
+      "pubspec": {
+        "name": "smooth_page_indicator",
+        "topics": [
+          "page-indicator",
+          "dot-indicator",
+          "indicator",
+          "page-view"
+        ],
+        "version": "3.0.0",
+        "homepage": "https://github.com/Milad-Akarie/smooth_page_indicator",
+        "description": "Customizable animated page indicator with a set of built-in effects.",
+        "environment": {
+          "sdk": ">=3.0.0 <4.0.0"
+        },
+        "screenshots": [
+          {
+            "path": "demo/four_squares_demo.gif",
+            "description": "Example of smooth page indicator."
+          }
+        ],
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "alchemist": "^0.14.0",
+          "material_ui": "^1.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "just_the_tooltip",
+      "declared": "^0.0.12",
+      "source": "https://pub.dev/api/packages/just_the_tooltip",
+      "raw_sha256": "d2e9d530aef2480f0441dc09b3edfd97534dbe305372c1649b552e060e5e5d95",
+      "latest": "0.0.12",
+      "archive_sha256": "7a081133d57285bfb41b331f411006d57b433d7b35772e6155745f6a7a09cb82",
+      "pubspec": {
+        "name": "just_the_tooltip",
+        "flutter": {
+          "uses-material-design": true
+        },
+        "version": "0.0.12",
+        "homepage": "https://github.com/Nolence/just_the_tooltip",
+        "description": "A multi directional tooltip used to display any content with inbuilt support for list views",
+        "environment": {
+          "sdk": ">=2.17.0 <3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^2.0.0",
+          "golden_toolkit": "^0.13.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "chips_choice",
+      "declared": "^3.0.1",
+      "source": "https://pub.dev/api/packages/chips_choice",
+      "raw_sha256": "e88bd59158bf519423ea1c84e8b2768b6b0132fc59c1d8dcc3315e724a44aa27",
+      "latest": "3.0.1",
+      "archive_sha256": "ba1c649293cba4e5d827b7f55681390e6c9bb9a98b45cc9128591000fb103d02",
+      "pubspec": {
+        "name": "chips_choice",
+        "flutter": null,
+        "version": "3.0.1",
+        "homepage": "https://github.com/davigmacode/flutter_chips_choice",
+        "description": "Lite version of smart_select package, zero dependencies, an easy way to provide a single or multiple choice chips.",
+        "environment": {
+          "sdk": ">=2.14.0 <3.0.0",
+          "flutter": ">=2.0.0"
+        },
+        "dependencies": {
+          "async": "^2.8.2",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flexi_chip": "^1.0.7"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "percent_indicator",
+      "declared": "^4.2.5",
+      "source": "https://pub.dev/api/packages/percent_indicator",
+      "raw_sha256": "8f589b31f200b91013f5477ce3ae0f247e11031dcdb657aefdcc9f16a4b0cd27",
+      "latest": "4.2.5",
+      "archive_sha256": "157d29133bbc6ecb11f923d36e7960a96a3f28837549a20b65e5135729f0f9fd",
+      "pubspec": {
+        "name": "percent_indicator",
+        "flutter": null,
+        "version": "4.2.5",
+        "homepage": "https://www.diegoveloper.com",
+        "repository": "https://github.com/diegoveloper/flutter_percent_indicator/",
+        "description": "Library that allows you to display progress widgets based on percentage, can be Circular or Linear, you can also customize it to your needs.",
+        "environment": {
+          "sdk": ">=2.12.0 <4.0.0",
+          "flutter": ">=2.12.0"
+        },
+        "screenshots": [
+          {
+            "path": "screenshots/circular_percent_indicator.png",
+            "description": "Circular Percent Indicator"
+          },
+          {
+            "path": "screenshots/linear_percent_indicator.png",
+            "description": "Linear Percent Indicator"
+          },
+          {
+            "path": "screenshots/circular_percent_indicator.gif",
+            "description": "Circular Percent Indicator Gif"
+          },
+          {
+            "path": "screenshots/linear_percent_indicator.gif",
+            "description": "Linear Percent Indicator Gif"
+          }
+        ],
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "circular_countdown_timer",
+      "declared": "^0.2.4",
+      "source": "https://pub.dev/api/packages/circular_countdown_timer",
+      "raw_sha256": "a46aa6309049eb57bb026d52cce6d226b3c219024512b01acfb2dc44357f461d",
+      "latest": "0.2.4",
+      "archive_sha256": "608d166c8c659af5740ffec8859e1429a4849b706675a529dc381ef40784697b",
+      "pubspec": {
+        "name": "circular_countdown_timer",
+        "flutter": null,
+        "version": "0.2.4",
+        "homepage": "https://github.com/MuhammadUsamaSiddiqui/circular_countdown_timer",
+        "description": "Make an animated circular countdown using Circular Countdown Timer.",
+        "environment": {
+          "sdk": ">=3.4.4 <4.0.0",
+          "flutter": ">=1.17.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^3.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "confetti",
+      "declared": "^0.8.0",
+      "source": "https://pub.dev/api/packages/confetti",
+      "raw_sha256": "20bf8e85091cbfdd27059b9fe51415eae2b953c7529b27c608d89eef445ed7d7",
+      "latest": "0.8.0",
+      "archive_sha256": "79376a99648efbc3f23582f5784ced0fe239922bd1a0fb41f582051eba750751",
+      "pubspec": {
+        "name": "confetti",
+        "topics": [
+          "animation",
+          "ui",
+          "effects",
+          "widgets",
+          "confetti"
+        ],
+        "version": "0.8.0",
+        "homepage": "https://github.com/funwithflutter/flutter_confetti",
+        "repository": "https://github.com/funwithflutter/flutter_confetti/",
+        "description": "Blast colorful confetti all over the screen. Celebrate in app achievements with style. Control the velocity, angle, gravity and amount of confetti.",
+        "environment": {
+          "sdk": ">=2.17.0 <4.0.0",
+          "flutter": ">=3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "vector_math": "^2.1.4"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^1.0.4"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "sign_in_with_apple",
+      "declared": "^7.0.1",
+      "source": "https://pub.dev/api/packages/sign_in_with_apple",
+      "raw_sha256": "ac7f66e41f7e5dead2727ac2aa2bddb67de4ae395cf06cfbd71c4c5b90f4c82f",
+      "latest": "8.2.0",
+      "archive_sha256": "6d205ad2b30f95b231812d61f19b4a8df836f16ba9cde28735b3ac8ece9113f7",
+      "pubspec": {
+        "name": "sign_in_with_apple",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "SignInWithApplePlugin",
+                "sharedDarwinSource": true
+              },
+              "web": {
+                "default_package": "sign_in_with_apple_web"
+              },
+              "macos": {
+                "pluginClass": "SignInWithApplePlugin",
+                "sharedDarwinSource": true
+              },
+              "android": {
+                "package": "com.aboutyou.dart_packages.sign_in_with_apple",
+                "pluginClass": "SignInWithApplePlugin"
+              }
+            }
+          }
+        },
+        "version": "8.2.0",
+        "homepage": "https://github.com/aboutyou/dart_packages/tree/master/packages/sign_in_with_apple",
+        "repository": "https://github.com/aboutyou/dart_packages",
+        "description": "Flutter bridge to initiate Sign in with Apple (on iOS, macOS, and Android). Includes support for keychain entries as well as signing in with an Apple ID.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "meta": "^1.3.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "sign_in_with_apple_web": "^3.0.0",
+          "sign_in_with_apple_platform_interface": "^2.0.0"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^3.0.1"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "firebase_auth",
+      "declared": "^6.2.0",
+      "source": "https://pub.dev/api/packages/firebase_auth",
+      "raw_sha256": "f61dcb4dd70025b9fe690bf6dfb96dc55d85df3ae511cdaadbd5c0b9165b9e23",
+      "latest": "7.1.0",
+      "archive_sha256": "8463bcb93f95fa3bc5a479705ea8b41cfd35f637336d8f01c71e4128521c185b",
+      "pubspec": {
+        "name": "firebase_auth",
+        "topics": [
+          "firebase",
+          "authentication",
+          "identity",
+          "sign-in",
+          "sign-up"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FLTFirebaseAuthPlugin"
+              },
+              "web": {
+                "default_package": "firebase_auth_web"
+              },
+              "macos": {
+                "pluginClass": "FLTFirebaseAuthPlugin"
+              },
+              "android": {
+                "package": "io.flutter.plugins.firebase.auth",
+                "pluginClass": "FlutterFirebaseAuthPlugin"
+              },
+              "windows": {
+                "pluginClass": "FirebaseAuthPluginCApi"
+              }
+            }
+          }
+        },
+        "version": "7.1.0",
+        "homepage": "https://firebase.google.com/docs/auth",
+        "repository": "https://github.com/firebase/flutterfire/tree/main/packages/firebase_auth/firebase_auth",
+        "resolution": "workspace",
+        "description": "Flutter plugin for Firebase Auth, enabling authentication using passwords, phone numbers and identity providers like Google, Facebook and Twitter.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "meta": "^1.8.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "firebase_core": "^5.1.0",
+          "firebase_auth_web": "^6.3.2",
+          "firebase_auth_platform_interface": "^9.1.2",
+          "firebase_core_platform_interface": "^8.1.1"
+        },
+        "false_secrets": [
+          "example/**"
+        ],
+        "dev_dependencies": {
+          "async": "^2.5.0",
+          "mockito": "^5.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.3"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "firebase_analytics",
+      "declared": "^12.1.3",
+      "source": "https://pub.dev/api/packages/firebase_analytics",
+      "raw_sha256": "9c3ce2866f7ad93d2f6d34c2512ad5ef9fc0ecd474e5eb8b22783429ac0be8b6",
+      "latest": "13.1.0",
+      "archive_sha256": "164920117bfad80b20f9578bd392585453ba760d7b2e67d3f09325bc566b1417",
+      "pubspec": {
+        "name": "firebase_analytics",
+        "topics": [
+          "firebase",
+          "analytics",
+          "measure",
+          "insights"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FirebaseAnalyticsPlugin"
+              },
+              "web": {
+                "default_package": "firebase_analytics_web"
+              },
+              "macos": {
+                "pluginClass": "FirebaseAnalyticsPlugin"
+              },
+              "android": {
+                "package": "io.flutter.plugins.firebase.analytics",
+                "pluginClass": "FlutterFirebaseAnalyticsPlugin"
+              }
+            }
+          }
+        },
+        "version": "13.1.0",
+        "homepage": "https://firebase.google.com/docs/analytics",
+        "repository": "https://github.com/firebase/flutterfire/tree/main/packages/firebase_analytics/firebase_analytics",
+        "resolution": "workspace",
+        "description": "Flutter plugin for Google Analytics for Firebase, an app measurement solution that provides insight on app usage and user engagement on Android and iOS.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "firebase_core": "^5.1.0",
+          "firebase_analytics_web": "^0.6.3+15",
+          "firebase_core_platform_interface": "^8.1.1",
+          "firebase_analytics_platform_interface": "^6.0.9"
+        },
+        "false_secrets": [
+          "example/**"
+        ],
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "custom_sliding_segmented_control",
+      "declared": "^1.8.5",
+      "source": "https://pub.dev/api/packages/custom_sliding_segmented_control",
+      "raw_sha256": "f18c1299e38c05d86e57a305b4b4404b228e0b9ab4d7f92e7898589126970576",
+      "latest": "2.0.0",
+      "archive_sha256": "5783e78bb8976db81145f51de5777495bdc878a71992b89c01ceb64d9e91ec43",
+      "pubspec": {
+        "name": "custom_sliding_segmented_control",
+        "version": "2.0.0",
+        "homepage": "https://github.com/hadukin/custom_sliding_segmented_control",
+        "repository": "https://github.com/hadukin/custom_sliding_segmented_control",
+        "description": "Allows you to flexibly configure the widget for displaying controls. You can add color, speed, size, initial value, animation and more.",
+        "environment": {
+          "sdk": ">=3.12.0 <4.0.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.1.0",
+          "cupertino_ui": "^1.0.1"
+        },
+        "dev_dependencies": {
+          "lint": "^2.8.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_email_sender",
+      "declared": "^8.0.0",
+      "source": "https://pub.dev/api/packages/flutter_email_sender",
+      "raw_sha256": "ad0d1acc546bd9c1697e57b916f7ea67235e05bdedb8fbff6a3dc7830df3f81f",
+      "latest": "11.2.0",
+      "archive_sha256": "c3c83f4821922479de8bc92aa042b5dc95f28881cfcb5ebbb031b5a35c82ba02",
+      "pubspec": {
+        "name": "flutter_email_sender",
+        "topics": [
+          "email",
+          "mailto",
+          "attachments",
+          "plugin"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "flutter_email_sender_method_channel"
+              },
+              "web": {
+                "default_package": "flutter_email_sender_web"
+              },
+              "linux": {
+                "default_package": "flutter_email_sender_linux"
+              },
+              "macos": {
+                "default_package": "flutter_email_sender_method_channel"
+              },
+              "android": {
+                "default_package": "flutter_email_sender_method_channel"
+              },
+              "windows": {
+                "default_package": "flutter_email_sender_windows"
+              }
+            }
+          }
+        },
+        "version": "11.2.0",
+        "homepage": "https://github.com/sidlatau/flutter_email_sender",
+        "workspace": [
+          "example"
+        ],
+        "repository": "https://github.com/sidlatau/flutter_email_sender/tree/main/packages/flutter_email_sender",
+        "resolution": "workspace",
+        "description": "Allows send emails from flutter using native platform functionality.",
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flutter_email_sender_web": "^1.0.1",
+          "flutter_email_sender_linux": "^1.0.0",
+          "flutter_email_sender_windows": "^1.0.0",
+          "flutter_email_sender_method_channel": "^2.0.1",
+          "flutter_email_sender_platform_interface": "^1.1.0"
+        },
+        "issue_tracker": "https://github.com/sidlatau/flutter_email_sender/issues",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.8"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "device_info_plus",
+      "declared": "^12.3.0",
+      "source": "https://pub.dev/api/packages/device_info_plus",
+      "raw_sha256": "e2c706cf5e603cbc295702d52ac3f94d67e80fd38b62871f9e1c7ac2f77dd7c7",
+      "latest": "13.3.0",
+      "archive_sha256": "ade1c36f8355d6284c98e4a47992ea263887ed3d1acb281e37635dd45f04c4aa",
+      "pubspec": {
+        "name": "device_info_plus",
+        "topics": [
+          "device",
+          "information",
+          "utils"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FPPDeviceInfoPlusPlugin"
+              },
+              "web": {
+                "fileName": "src/device_info_plus_web.dart",
+                "pluginClass": "DeviceInfoPlusWebPlugin"
+              },
+              "linux": {
+                "dartPluginClass": "DeviceInfoPlusLinuxPlugin"
+              },
+              "macos": {
+                "pluginClass": "DeviceInfoPlusMacosPlugin"
+              },
+              "android": {
+                "package": "dev.fluttercommunity.plus.device_info",
+                "pluginClass": "DeviceInfoPlusPlugin"
+              },
+              "windows": {
+                "dartPluginClass": "DeviceInfoPlusWindowsPlugin"
+              }
+            }
+          }
+        },
+        "version": "13.3.0",
+        "homepage": "https://github.com/fluttercommunity/plus_plugins",
+        "repository": "https://github.com/fluttercommunity/plus_plugins/tree/main/packages/device_info_plus/device_info_plus",
+        "description": "Flutter plugin providing detailed information about the device (make, model, etc.), and Android or iOS version the app is running on.",
+        "environment": {
+          "sdk": ">=3.10.0 <4.0.0",
+          "flutter": ">=3.38.1"
+        },
+        "dependencies": {
+          "ffi": "^2.2.0",
+          "web": "^1.1.1",
+          "file": "^7.0.1",
+          "meta": "^1.17.0",
+          "win32": "^6.0.1",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "win32_registry": "^3.0.3",
+          "flutter_web_plugins": {
+            "sdk": "flutter"
+          },
+          "device_info_plus_platform_interface": "^8.1.0"
+        },
+        "issue_tracker": "https://github.com/fluttercommunity/plus_plugins/labels/device_info_plus",
+        "dev_dependencies": {
+          "mockito": "^5.6.4",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "package_info_plus",
+      "declared": "^9.0.0",
+      "source": "https://pub.dev/api/packages/package_info_plus",
+      "raw_sha256": "bba79ab452979fe02037d40fced962d669cd3e0af5f46c641648b858f36e3141",
+      "latest": "10.2.2",
+      "archive_sha256": "73ef2cd5c11a7548f9b7f6fc2a4f6113de2e64aa2a70de63feede95548822908",
+      "pubspec": {
+        "name": "package_info_plus",
+        "topics": [
+          "information",
+          "identifier",
+          "utils"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FPPPackageInfoPlusPlugin"
+              },
+              "web": {
+                "fileName": "src/package_info_plus_web.dart",
+                "pluginClass": "PackageInfoPlusWebPlugin"
+              },
+              "linux": {
+                "dartPluginClass": "PackageInfoPlusLinuxPlugin"
+              },
+              "macos": {
+                "pluginClass": "FPPPackageInfoPlusPlugin"
+              },
+              "android": {
+                "package": "dev.fluttercommunity.plus.packageinfo",
+                "pluginClass": "PackageInfoPlugin"
+              },
+              "windows": {
+                "dartPluginClass": "PackageInfoPlusWindowsPlugin"
+              }
+            }
+          }
+        },
+        "version": "10.2.2",
+        "homepage": "https://github.com/fluttercommunity/plus_plugins",
+        "repository": "https://github.com/fluttercommunity/plus_plugins/tree/main/packages/package_info_plus/package_info_plus",
+        "description": "Flutter plugin for querying information about the application package, such as CFBundleVersion on iOS or versionCode on Android.",
+        "environment": {
+          "sdk": ">=3.10.0 <4.0.0",
+          "flutter": ">=3.38.1"
+        },
+        "dependencies": {
+          "ffi": "^2.2.0",
+          "web": "^1.1.1",
+          "http": "^1.6.0",
+          "meta": "^1.17.0",
+          "path": "^1.9.1",
+          "clock": "^1.1.2",
+          "win32": "^6.0.1",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "flutter_web_plugins": {
+            "sdk": "flutter"
+          },
+          "package_info_plus_platform_interface": "^4.1.0"
+        },
+        "issue_tracker": "https://github.com/fluttercommunity/plus_plugins/labels/package_info_plus",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "share_plus",
+      "declared": "^12.0.1",
+      "source": "https://pub.dev/api/packages/share_plus",
+      "raw_sha256": "5153d963ed0db8b0a0a0af993a2b4462fa28febc421e627127e24fb5be390ea2",
+      "latest": "13.3.1",
+      "archive_sha256": "db40767f130189d53f3ae8a6393c217ff4a492da1baff718a9873679c0c00224",
+      "pubspec": {
+        "name": "share_plus",
+        "topics": [
+          "share",
+          "utils"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FPPSharePlusPlugin"
+              },
+              "web": {
+                "fileName": "src/share_plus_web.dart",
+                "pluginClass": "SharePlusWebPlugin"
+              },
+              "linux": {
+                "dartPluginClass": "SharePlusLinuxPlugin"
+              },
+              "macos": {
+                "pluginClass": "SharePlusMacosPlugin"
+              },
+              "android": {
+                "package": "dev.fluttercommunity.plus.share",
+                "pluginClass": "SharePlusPlugin"
+              },
+              "windows": {
+                "pluginClass": "SharePlusWindowsPluginCApi",
+                "dartPluginClass": "SharePlusWindowsPlugin"
+              }
+            }
+          }
+        },
+        "version": "13.3.1",
+        "homepage": "https://github.com/fluttercommunity/plus_plugins",
+        "repository": "https://github.com/fluttercommunity/plus_plugins/tree/main/packages/share_plus/share_plus",
+        "description": "Flutter plugin for sharing content via the platform share UI, using the ACTION_SEND intent on Android and UIActivityViewController on iOS.",
+        "environment": {
+          "sdk": ">=3.10.0 <4.0.0",
+          "flutter": ">=3.38.1"
+        },
+        "dependencies": {
+          "ffi": "^2.2.0",
+          "web": "^1.1.1",
+          "file": "^7.0.1",
+          "meta": "^1.17.0",
+          "mime": "^2.0.0",
+          "win32": "^6.0.1",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "cross_file": "^0.3.5+2",
+          "url_launcher_web": "^2.4.2",
+          "url_launcher_linux": "^3.2.2",
+          "flutter_web_plugins": {
+            "sdk": "flutter"
+          },
+          "url_launcher_windows": "^3.1.5",
+          "share_plus_platform_interface": "^7.2.0",
+          "url_launcher_platform_interface": "^2.3.2"
+        },
+        "issue_tracker": "https://github.com/fluttercommunity/plus_plugins/labels/share_plus",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "in_app_review",
+      "declared": "^2.0.11",
+      "source": "https://pub.dev/api/packages/in_app_review",
+      "raw_sha256": "f533fc5e2ef4571d46f253f9b8e4b2c0dd5b1340665acbd370c8ca25244123a6",
+      "latest": "2.0.12",
+      "archive_sha256": "364db0c160b37fe7fad9cdaa18f968473924b17368869010af902760421b6bf8",
+      "pubspec": {
+        "name": "in_app_review",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "InAppReviewPlugin"
+              },
+              "macos": {
+                "pluginClass": "InAppReviewPlugin"
+              },
+              "android": {
+                "package": "dev.britannio.in_app_review",
+                "pluginClass": "InAppReviewPlugin"
+              }
+            }
+          }
+        },
+        "version": "2.0.12",
+        "homepage": "https://github.com/britannio/in_app_review/tree/master/in_app_review",
+        "repository": "https://github.com/britannio/in_app_review",
+        "description": "Flutter plugin for showing the In-App Review/System Rating pop up on Android, iOS and MacOS. It makes it easy for users to rate your app.",
+        "environment": {
+          "sdk": ">=2.12.0 <4.0.0",
+          "flutter": ">=2.0.0"
+        },
+        "screenshots": [
+          {
+            "path": "screenshots/ios.png",
+            "description": "A screenshot of the iOS rating pop-up."
+          }
+        ],
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "in_app_review_platform_interface": "^2.0.5"
+        },
+        "issue_tracker": "https://github.com/britannio/in_app_review/issues",
+        "dev_dependencies": {
+          "mockito": "^5.0.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^5.0.0",
+          "plugin_platform_interface": "^2.0.2"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "image",
+      "declared": "^4.8.0",
+      "source": "https://pub.dev/api/packages/image",
+      "raw_sha256": "8f2e732732011b942ad2ef9c04452c2b169ac69ef6d8cceb827f341f9e972410",
+      "latest": "4.13.1",
+      "archive_sha256": "bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c",
+      "pubspec": {
+        "name": "image",
+        "version": "4.13.1",
+        "homepage": "https://github.com/brendan-duncan/image",
+        "description": "Dart Image Library provides server and web apps the ability to load, manipulate, and save images with various image file formats.",
+        "environment": {
+          "sdk": "^3.0.0"
+        },
+        "dependencies": {
+          "archive": "^4.5.0"
+        },
+        "documentation": "https://github.com/brendan-duncan/image/blob/main/doc/README.md",
+        "dev_dependencies": {
+          "web": "^1.1.1",
+          "http": "^1.6.0",
+          "intl": "^0.20.2",
+          "test": "^1.31.1",
+          "lints": "^6.1.0",
+          "build_test": "^3.5.15",
+          "build_runner": "^2.15.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "typicons_flutter",
+      "declared": "^0.5.0",
+      "source": "https://pub.dev/api/packages/typicons_flutter",
+      "raw_sha256": "c3c6ea9f53a591d289b9b87e19a5f5c78e306aee36e251e7868c14755566f0c0",
+      "latest": "0.5.0",
+      "archive_sha256": "73cbb67b5e4a83babea8bad7f2eff6930512c89c4c4ab5f2e67c030131c54c3a",
+      "pubspec": {
+        "name": "typicons_flutter",
+        "flutter": {
+          "fonts": [
+            {
+              "fonts": [
+                {
+                  "asset": "fonts/typicons.ttf"
+                }
+              ],
+              "family": "Typicons"
+            }
+          ]
+        },
+        "version": "0.5.0",
+        "homepage": "https://github.com/tvc12/typicons_flutter",
+        "repository": "https://github.com/tvc12/typicons_flutter",
+        "description": "Typicons pack with the code to support flutter, easy use, beautifully.",
+        "environment": {
+          "sdk": ">=2.12.0 <3.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "pedantic": "1.11.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "google_mobile_ads",
+      "declared": "^7.0.0",
+      "source": "https://pub.dev/api/packages/google_mobile_ads",
+      "raw_sha256": "b2be793ae49d3c6bed8063f9ef8f39419e1ab43e5c69591f80df056287220704",
+      "latest": "9.2.0",
+      "archive_sha256": "439e018d73b47565d1cf21410e893a8f46d5fb95110c41c266a6fb78449d7106",
+      "pubspec": {
+        "name": "google_mobile_ads",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "pluginClass": "FLTGoogleMobileAdsPlugin"
+              },
+              "android": {
+                "package": "io.flutter.plugins.googlemobileads",
+                "pluginClass": "GoogleMobileAdsPlugin"
+              }
+            }
+          }
+        },
+        "version": "9.2.0",
+        "repository": "https://github.com/googleads/googleads-mobile-flutter/tree/main/packages/google_mobile_ads",
+        "description": "Flutter plugin for Google Mobile Ads, supporting banner, interstitial (full-screen),  rewarded and native ads",
+        "environment": {
+          "sdk": ">=3.10.0 <4.0.0",
+          "flutter": ">=3.38.1"
+        },
+        "dependencies": {
+          "meta": "^1.17.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "webview_flutter": "^4.14.1",
+          "webview_flutter_android": "^4.12.0",
+          "webview_flutter_wkwebview": "^3.25.1"
+        },
+        "dev_dependencies": {
+          "mockito": "^5.6.4",
+          "build_runner": "^2.15.1",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0",
+          "flutter_driver": {
+            "sdk": "flutter"
+          },
+          "webview_flutter_platform_interface": "^2.15.1"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "zoom_pinch_overlay",
+      "declared": "^1.4.3",
+      "source": "https://pub.dev/api/packages/zoom_pinch_overlay",
+      "raw_sha256": "82730037ce794741dbee61a1ae7f0cd84c8a7ceaf293f86dc856b1a08260e41c",
+      "latest": "1.4.3",
+      "archive_sha256": "8f34f508c81441b0f51f0ea56827ccbfd32fd3c1c63c0c4d677b55fd849d9ef4",
+      "pubspec": {
+        "name": "zoom_pinch_overlay",
+        "version": "1.4.3",
+        "homepage": "https://github.com/Mayb3Nots/zoom_pinch_overlay",
+        "description": "An instagram style pinch and zoom widget that can be moved globally.",
+        "environment": {
+          "sdk": ">=2.12.0 <4.0.0"
+        },
+        "screenshots": [
+          {
+            "path": "demo.webp",
+            "description": "Showcase of the zoom_pinch_overlay package"
+          }
+        ],
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "vector_math": "^2.1.0"
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "permission_handler",
+      "declared": "^12.0.1",
+      "source": "https://pub.dev/api/packages/permission_handler",
+      "raw_sha256": "e3aba9cbf9ba295ec0b62d8f82cb127f48df8c2949854c976ff26851a33b7dae",
+      "latest": "13.0.2",
+      "archive_sha256": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd",
+      "pubspec": {
+        "name": "permission_handler",
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "permission_handler_apple"
+              },
+              "web": {
+                "default_package": "permission_handler_html"
+              },
+              "android": {
+                "default_package": "permission_handler_android"
+              },
+              "windows": {
+                "default_package": "permission_handler_windows"
+              }
+            }
+          }
+        },
+        "version": "13.0.2",
+        "repository": "https://github.com/baseflow/flutter-permission-handler",
+        "resolution": "workspace",
+        "description": "Permission plugin for Flutter. This plugin provides a cross-platform (iOS, Android) API to request and check permissions.",
+        "environment": {
+          "sdk": "^3.6.0",
+          "flutter": ">=3.24.0"
+        },
+        "dependencies": {
+          "meta": "^1.7.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "permission_handler_html": "^0.1.4+0",
+          "permission_handler_apple": "^9.5.0",
+          "permission_handler_android": "^14.1.0",
+          "permission_handler_windows": "^0.2.2",
+          "permission_handler_platform_interface": "^4.4.0"
+        },
+        "issue_tracker": "https://github.com/Baseflow/flutter-permission-handler/issues",
+        "dev_dependencies": {
+          "mockito": "^5.4.5",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^5.0.0",
+          "plugin_platform_interface": "^2.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_cache_manager",
+      "declared": "^3.4.1",
+      "source": "https://pub.dev/api/packages/flutter_cache_manager",
+      "raw_sha256": "38e86d8bb063096dcdce851b43711a74ad1b1533bef2371697950b697330b45f",
+      "latest": "3.5.0",
+      "archive_sha256": "a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4",
+      "pubspec": {
+        "name": "flutter_cache_manager",
+        "topics": [
+          "cache",
+          "cache-manager"
+        ],
+        "version": "3.5.0",
+        "homepage": "https://github.com/Baseflow/flutter_cache_manager",
+        "platforms": {
+          "ios": null,
+          "web": null,
+          "linux": null,
+          "macos": null,
+          "android": null,
+          "windows": null
+        },
+        "description": "Generic cache manager for flutter. Saves web files on the storages of the device and saves the cache info using sqflite.",
+        "environment": {
+          "sdk": ">=3.8.0 <4.0.0"
+        },
+        "dependencies": {
+          "file": "^7.0.1",
+          "http": "^1.6.0",
+          "path": "^1.9.1",
+          "uuid": "^4.6.0",
+          "clock": "^1.1.2",
+          "rxdart": "^0.28.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "sqflite": "^2.4.2",
+          "collection": "^1.19.1",
+          "path_provider": "^2.1.5"
+        },
+        "dev_dependencies": {
+          "mockito": "^5.7.0",
+          "build_runner": "^2.14.0",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^6.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "html_editor_enhanced",
+      "declared": "^2.7.1",
+      "source": "https://pub.dev/api/packages/html_editor_enhanced",
+      "raw_sha256": "679b4b54e5fcbe0ccc66b5fc2514012d2905c8f2acaf517c8b22b33487c82b13",
+      "latest": "2.7.1",
+      "archive_sha256": "d1c9ecc4a7af6c4336d31dc56cf3c42e1656ee0aedfc0cca74bc44fcfbd9e9f2",
+      "pubspec": {
+        "name": "html_editor_enhanced",
+        "flutter": {
+          "assets": [
+            "packages/html_editor_enhanced/assets/summernote.html",
+            "packages/html_editor_enhanced/assets/summernote-no-plugins.html",
+            "packages/html_editor_enhanced/assets/summernote-lite.min.css",
+            "packages/html_editor_enhanced/assets/summernote-lite-dark.css",
+            "packages/html_editor_enhanced/assets/summernote-lite.min.js",
+            "packages/html_editor_enhanced/assets/jquery.min.js",
+            "packages/html_editor_enhanced/assets/font/summernote.eot",
+            "packages/html_editor_enhanced/assets/font/summernote.ttf",
+            "packages/html_editor_enhanced/assets/plugins/summernote-at-mention/summernote-at-mention.js"
+          ]
+        },
+        "version": "2.7.1",
+        "homepage": "https://github.com/tneotia/html-editor-enhanced",
+        "description": "HTML rich text editor for Android, iOS, and Web, using the Summernote library. Enhanced with highly customizable widget-based controls, bug fixes, callbacks, dark mode, and more.",
+        "environment": {
+          "sdk": ">=3.0.0 <4.0.0",
+          "flutter": ">=3.0.0"
+        },
+        "dependencies": {
+          "meta": ">=1.0.0 <2.0.0",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "file_picker": "^10.2.0",
+          "numberpicker": "^2.1.2",
+          "flex_color_picker": "^3.7.0",
+          "pointer_interceptor": "^0.10.1+1",
+          "visibility_detector": "^0.4.0+2",
+          "flutter_inappwebview": "^6.1.5",
+          "flutter_keyboard_visibility": "^6.0.0"
+        },
+        "dev_dependencies": {
+          "lints": "^5.1.1",
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "html",
+      "declared": "^0.15.6",
+      "source": "https://pub.dev/api/packages/html",
+      "raw_sha256": "35fd8848fdfdb9a2959d03d884fd064bb70f6e0dd94ac00da520c631df16cb99",
+      "latest": "0.15.7",
+      "archive_sha256": "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699",
+      "pubspec": {
+        "name": "html",
+        "topics": [
+          "html",
+          "web"
+        ],
+        "version": "0.15.7",
+        "repository": "https://github.com/dart-lang/tools/tree/main/pkgs/html",
+        "description": "APIs for parsing and manipulating HTML content outside the browser.",
+        "environment": {
+          "sdk": "^3.6.0"
+        },
+        "dependencies": {
+          "csslib": "^1.0.0",
+          "source_span": "^1.8.0"
+        },
+        "issue_tracker": "https://github.com/dart-lang/tools/issues?q=is%3Aissue+is%3Aopen+label%3Apackage%3Ahtml",
+        "dev_dependencies": {
+          "web": "^1.1.1",
+          "path": "^1.8.0",
+          "test": "^1.16.6",
+          "dart_style": "^3.0.0",
+          "dart_flutter_team_lints": "^3.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "url_launcher",
+      "declared": "^6.3.2",
+      "source": "https://pub.dev/api/packages/url_launcher",
+      "raw_sha256": "1c62ccd9d1b99b74a2b889a43b33553fec62c2a799851a9fcc9fc821a4ecdf48",
+      "latest": "6.3.3",
+      "archive_sha256": "e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda",
+      "pubspec": {
+        "name": "url_launcher",
+        "topics": [
+          "links",
+          "os-integration",
+          "url-launcher",
+          "urls"
+        ],
+        "flutter": {
+          "plugin": {
+            "platforms": {
+              "ios": {
+                "default_package": "url_launcher_ios"
+              },
+              "web": {
+                "default_package": "url_launcher_web"
+              },
+              "linux": {
+                "default_package": "url_launcher_linux"
+              },
+              "macos": {
+                "default_package": "url_launcher_macos"
+              },
+              "android": {
+                "default_package": "url_launcher_android"
+              },
+              "windows": {
+                "default_package": "url_launcher_windows"
+              }
+            }
+          }
+        },
+        "version": "6.3.3",
+        "repository": "https://github.com/flutter/packages/tree/main/packages/url_launcher/url_launcher",
+        "description": "Flutter plugin for launching a URL. Supports web, phone, SMS, and email schemes.",
+        "environment": {
+          "sdk": "^3.11.0",
+          "flutter": ">=3.41.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "url_launcher_ios": "^6.2.4",
+          "url_launcher_web": "^2.2.0",
+          "url_launcher_linux": "^3.1.0",
+          "url_launcher_macos": "^3.1.0",
+          "url_launcher_android": "^6.3.0",
+          "url_launcher_windows": "^3.1.0",
+          "url_launcher_platform_interface": "^2.3.0"
+        },
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+url_launcher%22",
+        "dev_dependencies": {
+          "test": "^1.16.3",
+          "mockito": "^5.4.4",
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "plugin_platform_interface": "^2.1.7"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_flip_card",
+      "declared": "^0.0.6",
+      "source": "https://pub.dev/api/packages/flutter_flip_card",
+      "raw_sha256": "a9340ea739dc4a0ea6b25dda8a8fbca143edfd132381d5d0464ac7fe47f7afeb",
+      "latest": "1.1.1",
+      "archive_sha256": "e954340163717f6cd6f057aab40e009fcb1892b873f72c14bf8f79096dfa98ef",
+      "pubspec": {
+        "name": "flutter_flip_card",
+        "topics": [
+          "animation",
+          "card",
+          "flip",
+          "widget",
+          "ui"
+        ],
+        "version": "1.1.1",
+        "homepage": "https://github.com/imtheguna/flutter_flip_card",
+        "repository": "https://github.com/imtheguna/flutter_flip_card",
+        "description": "Flip card widgets with tap, hover, timer, swipe-gesture and controller flipping, 3D perspective and flip callbacks.",
+        "environment": {
+          "sdk": ">=3.4.0 <4.0.0",
+          "flutter": ">=3.22.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "issue_tracker": "https://github.com/imtheguna/flutter_flip_card/issues",
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          },
+          "flutter_lints": "^5.0.0"
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "carousel_slider",
+      "declared": "^5.1.2",
+      "source": "https://pub.dev/api/packages/carousel_slider",
+      "raw_sha256": "b233ef8f010c36da3e9a0982f81bd6b9e325144d5513b6beb499a670bc5058c7",
+      "latest": "5.1.2",
+      "archive_sha256": "febf4b0163e0242adc13d7a863b04965351f59e7dfea56675c7c2caa7bcd7476",
+      "pubspec": {
+        "name": "carousel_slider",
+        "version": "5.1.2",
+        "homepage": "https://github.com/serenader2014/flutter_carousel_slider",
+        "repository": "https://github.com/serenader2014/flutter_carousel_slider",
+        "description": "A carousel slider widget, support infinite scroll and custom child widget.",
+        "environment": {
+          "sdk": ">=2.12.0 <4.0.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          }
+        },
+        "dev_dependencies": {
+          "flutter_test": {
+            "sdk": "flutter"
+          }
+        }
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pub",
+      "name": "flutter_lints",
+      "declared": "^6.0.0",
+      "source": "https://pub.dev/api/packages/flutter_lints",
+      "raw_sha256": "03685327b5be864ad4197fd74ee880ec2b586052a6a997f72fd95c0005e2f8c4",
+      "latest": "6.0.0",
+      "archive_sha256": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
+      "pubspec": {
+        "name": "flutter_lints",
+        "topics": [
+          "lints"
+        ],
+        "version": "6.0.0",
+        "repository": "https://github.com/flutter/packages/tree/main/packages/flutter_lints",
+        "description": "Recommended lints for Flutter apps, packages, and plugins to encourage good coding practices.",
+        "environment": {
+          "sdk": "^3.8.0"
+        },
+        "dependencies": {
+          "lints": "^6.0.0"
+        },
+        "issue_tracker": "https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+label%3A%22p%3A+flutter_lints%22"
+      },
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "alembic",
+      "declared": "==1.14.1",
+      "source": "https://pypi.org/pypi/alembic/json",
+      "raw_sha256": "2d018cad92f2693b09ac1314ad982c028b9066f42fa858ac804fecabd4063d51",
+      "latest": "1.20.1",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "SQLAlchemy>=2.0",
+        "Mako",
+        "typing-extensions>=4.12",
+        "tomli; python_version < \"3.11\"",
+        "tzdata; extra == \"tz\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Console",
+        "Intended Audience :: Developers",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Database :: Front-Ends"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "alembic-1.20.1-py3-none-any.whl",
+          "sha256": "9970712cfb81ea26c8658d378aaa5b8f6ff9146e5bb111d70497c164016cf598"
+        },
+        {
+          "filename": "alembic-1.20.1.tar.gz",
+          "sha256": "83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "Authlib",
+      "declared": "==1.6.0",
+      "source": "https://pypi.org/pypi/Authlib/json",
+      "raw_sha256": "662525ff898fc6523f4ab4a6a4e15b638a4473de212332fed06be9a4b53004dc",
+      "latest": "1.9.11",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "cryptography>=45.0.1",
+        "joserfc>=1.6.8"
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Console",
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: BSD License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+        "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+        "Topic :: Security",
+        "Topic :: Security :: Cryptography"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "authlib-1.9.11-py2.py3-none-any.whl",
+          "sha256": "d1948a155562ffe4090ff68f3475d1708f141fc3774ae7d45ccfb3fdaa8fa5b0"
+        },
+        {
+          "filename": "authlib-1.9.11.tar.gz",
+          "sha256": "be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "fastapi",
+      "declared": "==0.115.12",
+      "source": "https://pypi.org/pypi/fastapi/json",
+      "raw_sha256": "6f76b179d3c975e8ef7d691f9e95dd53eb80e6c22719c9925d5f601fae15a698",
+      "latest": "0.165.2",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "starlette>=1.6.0",
+        "anyio>=4.1.0",
+        "pydantic>=2.9.0",
+        "typing-extensions>=4.8.0",
+        "typing-inspection>=0.4.2",
+        "annotated-doc>=0.0.2",
+        "opentelemetry-api>=1.44.0",
+        "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+        "fastar>=0.9.0; extra == \"standard\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+        "httpx2>=2.0.0; extra == \"standard\"",
+        "jinja2>=3.1.5; extra == \"standard\"",
+        "python-multipart>=0.0.18; extra == \"standard\"",
+        "email-validator>=2.0.0; extra == \"standard\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+        "pydantic-settings>=2.0.0; extra == \"standard\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+        "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+        "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+        "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+        "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+        "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+        "httpx2>=2.0.0; extra == \"all\"",
+        "jinja2>=3.1.5; extra == \"all\"",
+        "python-multipart>=0.0.18; extra == \"all\"",
+        "itsdangerous>=1.1.0; extra == \"all\"",
+        "pyyaml>=5.3.1; extra == \"all\"",
+        "email-validator>=2.0.0; extra == \"all\"",
+        "uvicorn[standard]>=0.12.0; extra == \"all\"",
+        "pydantic-settings>=2.0.0; extra == \"all\"",
+        "pydantic-extra-types>=2.0.0; extra == \"all\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 4 - Beta",
+        "Environment :: Web Environment",
+        "Framework :: AsyncIO",
+        "Framework :: FastAPI",
+        "Framework :: Pydantic",
+        "Framework :: Pydantic :: 2",
+        "Intended Audience :: Developers",
+        "Intended Audience :: Information Technology",
+        "Intended Audience :: System Administrators",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Topic :: Internet",
+        "Topic :: Internet :: WWW/HTTP",
+        "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+        "Topic :: Software Development",
+        "Topic :: Software Development :: Libraries",
+        "Topic :: Software Development :: Libraries :: Application Frameworks",
+        "Topic :: Software Development :: Libraries :: Python Modules",
+        "Typing :: Typed"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "fastapi-0.165.2-py3-none-any.whl",
+          "sha256": "152bb705f68001b485d84082cd542b33629515ec6c17038e4bc868581de8a8c1"
+        },
+        {
+          "filename": "fastapi-0.165.2.tar.gz",
+          "sha256": "ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "pydantic",
+      "declared": ">=1.10,<2.0",
+      "source": "https://pypi.org/pypi/pydantic/json",
+      "raw_sha256": "b9ed8ebca6e552e137110a8e7d43c5c46df47f461d12bcdb5c6c4e19d995bd0d",
+      "latest": "2.14.4",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "annotated-types>=0.6.0",
+        "pydantic-core==2.50.5",
+        "typing-extensions>=4.16.0",
+        "typing-inspection>=0.4.4",
+        "email-validator>=2.0.0; extra == \"email\"",
+        "tzdata; platform_system == \"Windows\" and extra == \"timezone\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: WebAssembly :: Emscripten",
+        "Framework :: Hypothesis",
+        "Framework :: Pydantic",
+        "Intended Audience :: Developers",
+        "Intended Audience :: Information Technology",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: GraalPy",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Internet",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "pydantic-2.14.4-py3-none-any.whl",
+          "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+        },
+        {
+          "filename": "pydantic-2.14.4.tar.gz",
+          "sha256": "7c19f1d46f8accf55a4617a6116e1ade64840870f397b846a2c53fb9019414ba"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "celery",
+      "declared": "==5.5.1",
+      "source": "https://pypi.org/pypi/celery/json",
+      "raw_sha256": "1a9a025d73d39b2dc37b97d099775e25b5db4a9b92fd3bec7c23ea90b20a4f21",
+      "latest": "5.7.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "billiard>=4.3.2",
+        "kombu>=5.7.0",
+        "vine<6.0,>=5.1.0",
+        "click<9.0,>=8.3.1",
+        "click-didyoumean>=0.3.1",
+        "click-repl>=0.4.1",
+        "click-plugins>=1.1.1.2",
+        "python-dateutil==2.9.0.post0",
+        "exceptiongroup>=1.3.1; python_version < \"3.11\"",
+        "tzlocal",
+        "pyArango>=2.1.1; extra == \"arangodb\"",
+        "cryptography==50.0.2; extra == \"auth\"",
+        "azure-storage-blob==12.31.1; extra == \"azureblockblob\"",
+        "azure-identity==1.27.0; extra == \"azureblockblob\"",
+        "brotlicffi>=1.2.1.0; platform_python_implementation == \"PyPy\" and extra == \"brotli\"",
+        "brotli>=1.2.1; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+        "cassandra-driver==3.30.1; extra == \"cassandra\"",
+        "python-consul2==0.1.5; extra == \"consul\"",
+        "pydocumentdb==2.3.5; extra == \"cosmosdbsql\"",
+        "couchbase>=3.0.0; (platform_python_implementation != \"PyPy\" and (platform_system != \"Windows\" or python_version < \"3.10\")) and extra == \"couchbase\"",
+        "pycouchdb==1.17.1; extra == \"couchdb\"",
+        "Django>=3.2.1; extra == \"django\"",
+        "boto3>=1.26.143; extra == \"dynamodb\"",
+        "elasticsearch<=9.5.1; extra == \"elasticsearch\"",
+        "elastic-transport<=9.4.2; extra == \"elasticsearch\"",
+        "eventlet>=0.32.0; python_version < \"3.10\" and extra == \"eventlet\"",
+        "kombu[gcpubsub]>=5.5.0; extra == \"gcpubsub\"",
+        "gevent==26.9.0; extra == \"gevent\"",
+        "google-cloud-storage==3.17.1; extra == \"gcs\"",
+        "grpcio==1.85.1; extra == \"gcs\"",
+        "google-cloud-firestore==2.32.0; extra == \"gcs\"",
+        "librabbitmq>=2.0.0; python_version < \"3.11\" and extra == \"librabbitmq\"",
+        "pymemcache>=4.0.0; extra == \"memcache\"",
+        "kombu[mongodb]; extra == \"mongodb\"",
+        "kombu[msgpack]; extra == \"msgpack\"",
+        "pymemcache>=4.0.0; extra == \"pymemcache\"",
+        "pydantic==2.14.1; extra == \"pydantic\"",
+        "pyro4==4.82; python_version < \"3.11\" and extra == \"pyro\"",
+        "pytest-celery[all]>=1.3.0; extra == \"pytest\"",
+        "kombu[redis]; extra == \"redis\"",
+        "boto3>=1.26.143; extra == \"s3\"",
+        "softlayer_messaging>=1.0.3; extra == \"slmq\"",
+        "ephem==4.2.1; platform_python_implementation != \"PyPy\" and extra == \"solar\"",
+        "kombu[sqlalchemy]; extra == \"sqlalchemy\"",
+        "boto3>=1.26.143; extra == \"sqs\"",
+        "pycurl<7.45.4,>=7.43.0.5; (sys_platform != \"win32\" and platform_python_implementation == \"CPython\" and python_version < \"3.9\") and extra == \"sqs\"",
+        "pycurl>=7.45.4; (sys_platform != \"win32\" and platform_python_implementation == \"CPython\" and python_version >= \"3.9\") and extra == \"sqs\"",
+        "urllib3>=1.26.16; extra == \"sqs\"",
+        "kombu[sqs]>=5.5.0; extra == \"sqs\"",
+        "tblib==3.2.2; extra == \"tblib\"",
+        "kombu[yaml]; extra == \"yaml\"",
+        "kazoo>=1.3.1; extra == \"zookeeper\"",
+        "zstandard==0.23.0; extra == \"zstd\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Framework :: Celery",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Software Development :: Object Brokering",
+        "Topic :: System :: Distributed Computing"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "celery-5.7.0-py3-none-any.whl",
+          "sha256": "18310a9c919f9029e4735367484d93e6a25cdfd30afdc474622cc263d9b35f6e"
+        },
+        {
+          "filename": "celery-5.7.0.tar.gz",
+          "sha256": "6a5dfcf6662287204f009a02002b9e66c83d4105e47ebabdc7079108772fc6f0"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "redis",
+      "declared": "==5.2.1",
+      "source": "https://pypi.org/pypi/redis/json",
+      "raw_sha256": "3e32a2d32c2cacbb5e787a31bead1610ab0059d49f69c45ea0ecd2568e28f324",
+      "latest": "8.2.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "async-timeout>=4.0.3; python_full_version < \"3.11.3\"",
+        "pybreaker>=1.4.0; extra == \"circuit-breaker\"",
+        "hiredis>=3.2.0; extra == \"hiredis\"",
+        "pyjwt>=2.15.1; extra == \"jwt\"",
+        "cryptography>=41.0.0; extra == \"ocsp\"",
+        "pyopenssl>=23.2.0; extra == \"ocsp\"",
+        "requests>=2.31.0; extra == \"ocsp\"",
+        "opentelemetry-api>=1.39.1; extra == \"otel\"",
+        "opentelemetry-exporter-otlp-proto-http>=1.39.1; extra == \"otel\"",
+        "opentelemetry-sdk>=1.39.1; extra == \"otel\"",
+        "xxhash~=3.6.0; extra == \"xxhash\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Console",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "redis-8.2.0-py3-none-any.whl",
+          "sha256": "4ff649f10fae5e7e97798fb2a84e84a0a66e98310d75cad2b5a572ce0f9f15a7"
+        },
+        {
+          "filename": "redis-8.2.0.tar.gz",
+          "sha256": "58b1493d83ba8f0e3ffe6bd781194ca5c01c91267ae03d29c1087b0b3c7d79c9"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "httpx",
+      "declared": "==0.28.1",
+      "source": "https://pypi.org/pypi/httpx/json",
+      "raw_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+      "latest": "0.29.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "anyio",
+        "certifi",
+        "httpcore==1.*",
+        "idna",
+        "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+        "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+        "click==8.*; extra == \"cli\"",
+        "pygments==2.*; extra == \"cli\"",
+        "rich<15,>=10; extra == \"cli\"",
+        "h2<5,>=3; extra == \"http2\"",
+        "socksio==1.*; extra == \"socks\"",
+        "zstandard>=0.18.0; extra == \"zstd\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Development Status :: 4 - Beta",
+        "Environment :: Web Environment",
+        "Framework :: AsyncIO",
+        "Framework :: Trio",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: BSD License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Topic :: Internet :: WWW/HTTP"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "httpx-0.29.0-py3-none-any.whl",
+          "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+        },
+        {
+          "filename": "httpx-0.29.0.tar.gz",
+          "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "ipython",
+      "declared": "==9.1.0",
+      "source": "https://pypi.org/pypi/ipython/json",
+      "raw_sha256": "c6ee7800909203cd58464ef7d9d5675663f304b5f6ab15730a7fd59643bdd204",
+      "latest": "9.19.1",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "colorama>=0.4.4; sys_platform == \"win32\"",
+        "ipython-pygments-lexers>=1.0.0",
+        "jedi>=0.18.2",
+        "matplotlib-inline>=0.1.6",
+        "pexpect>4.6; sys_platform != \"win32\" and sys_platform != \"emscripten\"",
+        "prompt_toolkit<3.1.0,>=3.0.41",
+        "psutil>=7; sys_platform != \"emscripten\" and sys_platform != \"cygwin\" and sys_platform != \"android\"",
+        "pygments>=2.14.0",
+        "stack_data>=0.6.0",
+        "traitlets>=5.13.0",
+        "typing_extensions>=4.6; python_version < \"3.12\"",
+        "black; extra == \"black\"",
+        "docrepr; extra == \"doc\"",
+        "intersphinx_registry; extra == \"doc\"",
+        "ipykernel; extra == \"doc\"",
+        "ipython[matplotlib,test]; extra == \"doc\"",
+        "setuptools>=80.0; extra == \"doc\"",
+        "sphinx_toml==0.0.4; extra == \"doc\"",
+        "sphinx-rtd-theme>=0.1.8; extra == \"doc\"",
+        "sphinx>=8.0; extra == \"doc\"",
+        "typing_extensions; extra == \"doc\"",
+        "pytest>=7.0.0; extra == \"test\"",
+        "pytest-asyncio>=1.0.0; extra == \"test\"",
+        "testpath>=0.2; extra == \"test\"",
+        "packaging>=23.0.0; extra == \"test\"",
+        "setuptools>=80.0; extra == \"test\"",
+        "ipython[test]; extra == \"test-extra\"",
+        "curio; extra == \"test-extra\"",
+        "jupyter_ai; extra == \"test-extra\"",
+        "ipython[matplotlib]; extra == \"test-extra\"",
+        "nbformat; extra == \"test-extra\"",
+        "nbclient; extra == \"test-extra\"",
+        "ipykernel>6.30; extra == \"test-extra\"",
+        "numpy>=2.0; extra == \"test-extra\"",
+        "pandas>2.1; extra == \"test-extra\"",
+        "trio>=0.22.0; extra == \"test-extra\"",
+        "matplotlib>3.9; extra == \"matplotlib\"",
+        "ipython[doc,matplotlib,test,test_extra]; extra == \"all\"",
+        "argcomplete>=3.0; extra == \"all\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Framework :: IPython",
+        "Framework :: Jupyter",
+        "Intended Audience :: Developers",
+        "Intended Audience :: Science/Research",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Topic :: System :: Shells"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "ipython-9.19.1-py3-none-any.whl",
+          "sha256": "06158707d8bb83f0bb0f03cc358de185dcf2fe99187bbce03e9971c22616a7c5"
+        },
+        {
+          "filename": "ipython-9.19.1.tar.gz",
+          "sha256": "8d717edbe293adcb1b9fdeaad7ccfb1573f62d91bc10f0ae62604dbf31e6acac"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "itsdangerous",
+      "declared": "==2.2.0",
+      "source": "https://pypi.org/pypi/itsdangerous/json",
+      "raw_sha256": "ded24c79f1c64c9d01948931f45efe6fce2cef68ca075cd9299f5893602ad16c",
+      "latest": "2.2.0",
+      "requires_python": ">=3.8",
+      "requires_dist": null,
+      "license": null,
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: BSD License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Typing :: Typed"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "itsdangerous-2.2.0-py3-none-any.whl",
+          "sha256": "c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"
+        },
+        {
+          "filename": "itsdangerous-2.2.0.tar.gz",
+          "sha256": "e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e5f6173"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "Jinja2",
+      "declared": "==3.1.6",
+      "source": "https://pypi.org/pypi/Jinja2/json",
+      "raw_sha256": "f944a0ab4808f42bd0523158b2a78d2638eee650f664ccd9a9a3d6630a298bd4",
+      "latest": "3.1.6",
+      "requires_python": ">=3.7",
+      "requires_dist": [
+        "MarkupSafe>=2.0",
+        "Babel>=2.7; extra == \"i18n\""
+      ],
+      "license": null,
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: BSD License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+        "Topic :: Text Processing :: Markup :: HTML",
+        "Typing :: Typed"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "jinja2-3.1.6-py3-none-any.whl",
+          "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+        },
+        {
+          "filename": "jinja2-3.1.6.tar.gz",
+          "sha256": "0137fb05990d35f1275a587e9aee6d56da821fc83491a0fb838183be43f66d6d"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "pytest",
+      "declared": "==8.3.5",
+      "source": "https://pypi.org/pypi/pytest/json",
+      "raw_sha256": "57f548cb785c5d41f5292b34e956c60c7a44cfa06ab1fd17e6969b6208a3cb60",
+      "latest": "9.2.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "colorama>=0.4; sys_platform == \"win32\"",
+        "exceptiongroup>=1; python_version < \"3.11\"",
+        "iniconfig>=2",
+        "packaging>=24",
+        "pluggy<2,>=1.6",
+        "pygments>=2.15",
+        "tomli>=2; python_version < \"3.11\"",
+        "argcomplete; extra == \"dev\"",
+        "asynctest; python_version < \"3.11\" and extra == \"dev\"",
+        "attrs>=23.1; extra == \"dev\"",
+        "coverage>=7.5; extra == \"dev\"",
+        "hypothesis>=6.75; extra == \"dev\"",
+        "mock; extra == \"dev\"",
+        "numpy>=1.26; extra == \"dev\"",
+        "pexpect>=4.9; extra == \"dev\"",
+        "pytest-xdist>=3.5; extra == \"dev\"",
+        "pyyaml; extra == \"dev\"",
+        "requests; extra == \"dev\"",
+        "setuptools; extra == \"dev\"",
+        "xmlschema; extra == \"dev\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 6 - Mature",
+        "Intended Audience :: Developers",
+        "Operating System :: MacOS",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: POSIX",
+        "Operating System :: Unix",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Topic :: Software Development :: Libraries",
+        "Topic :: Software Development :: Testing",
+        "Topic :: Utilities"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "pytest-9.2.0-py3-none-any.whl",
+          "sha256": "07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588"
+        },
+        {
+          "filename": "pytest-9.2.0.tar.gz",
+          "sha256": "97c4f3b1f3c7414aa36465e09b8220f1d03627993bd51b1282e193753c80557b"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "requests",
+      "declared": "==2.32.3",
+      "source": "https://pypi.org/pypi/requests/json",
+      "raw_sha256": "bcfc6a202592e4e90f5a28ff002694eaa7c58ba741b76077f432b8bee1480111",
+      "latest": "2.34.2",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "charset_normalizer<4,>=2",
+        "idna<4,>=2.5",
+        "urllib3<3,>=1.26",
+        "certifi>=2023.5.7",
+        "PySocks!=1.5.7,>=1.5.6; extra == \"socks\"",
+        "chardet<8,>=3.0.2; extra == \"use-chardet-on-py3\""
+      ],
+      "license": "Apache-2.0",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: Apache Software License",
+        "Natural Language :: English",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Free Threading :: 2 - Beta",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Internet :: WWW/HTTP",
+        "Topic :: Software Development :: Libraries"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "requests-2.34.2-py3-none-any.whl",
+          "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+        },
+        {
+          "filename": "requests-2.34.2.tar.gz",
+          "sha256": "f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "SQLAlchemy",
+      "declared": "==2.0.40",
+      "source": "https://pypi.org/pypi/SQLAlchemy/json",
+      "raw_sha256": "7208e84a2c5e982df5ea49405706e05c99f2ca395906ff019fbb558f01fa0346",
+      "latest": "2.1.10",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "typing-extensions>=4.6.0",
+        "greenlet>=1; extra == \"asyncio\"",
+        "mypy>=2.4; extra == \"mypy\"",
+        "types-greenlet>=2; extra == \"mypy\"",
+        "pyodbc; extra == \"mssql\"",
+        "pymssql; extra == \"mssql-pymssql\"",
+        "pyodbc; extra == \"mssql-pyodbc\"",
+        "mssql-python>=1.9.0; extra == \"mssql-python\"",
+        "mysqlclient>=1.4.0; extra == \"mysql\"",
+        "mysql-connector-python; extra == \"mysql-connector\"",
+        "mariadb!=1.1.10,!=1.1.2,!=1.1.5,>=1.0.1; extra == \"mariadb-connector\"",
+        "oracledb>=2.0.1; extra == \"oracle\"",
+        "cx_oracle>=8; extra == \"oracle-cxoracle\"",
+        "oracledb>=2.0.1; extra == \"oracle-oracledb\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql\"",
+        "pg8000>=1.29.3; extra == \"postgresql-pg8000\"",
+        "sqlalchemy[asyncio]; extra == \"postgresql-asyncpg\"",
+        "asyncpg; extra == \"postgresql-asyncpg\"",
+        "psycopg2-binary; extra == \"postgresql-psycopg2binary\"",
+        "psycopg2cffi; extra == \"postgresql-psycopg2cffi\"",
+        "psycopg!=3.1.15,>=3.0.7; extra == \"postgresql-psycopg\"",
+        "psycopg[binary]!=3.1.15,>=3.0.7; extra == \"postgresql-psycopgbinary\"",
+        "pymysql; extra == \"pymysql\"",
+        "cymysql; extra == \"cymysql\"",
+        "sqlalchemy[asyncio]; extra == \"aiomysql\"",
+        "aiomysql; extra == \"aiomysql\"",
+        "sqlalchemy[asyncio]; extra == \"aioodbc\"",
+        "aioodbc; extra == \"aioodbc\"",
+        "sqlalchemy[asyncio]; extra == \"asyncmy\"",
+        "asyncmy>=0.2.12; extra == \"asyncmy\"",
+        "sqlalchemy[asyncio]; extra == \"aiosqlite\"",
+        "aiosqlite; extra == \"aiosqlite\"",
+        "sqlcipher3_binary; extra == \"sqlcipher\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Database :: Front-Ends"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "d482276c1f7243959ea5fd2f0c54be0cab11c39df9e1600258e93df12317d46f"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "6c02abfdbeef774ff564147e3ba8c9a4c6b1ba573fc8a66c438139ffb13057f7"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "c2f60275fdbfa3576dbbd34df484c92b6f7bbaa1c04c462dc10db91c37af7b09"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "3ccd336ed64e642ffdd19fdae812fb524ed6e6891de0c3bd0b3a5347d02fe9bc"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-musllinux_1_2_aarch64.whl",
+          "sha256": "271736bfbc7a269595d97e8013b9ec29e5f84696bb64b3ceee8e4a7dfe3da380"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-musllinux_1_2_riscv64.whl",
+          "sha256": "77f112aca1e56b30748275b63ff460e50b0d661dd55edb7cbe8ed7467516e0e9"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "5b8c53e5a4f4eaa6244cd5ba892aad38378e496d6f1c34cbb1b50f871d7e4f09"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-win32.whl",
+          "sha256": "343c939c77423569648cbba489019069c64406020d2d57a1370bf6bb200fd5d3"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-win_amd64.whl",
+          "sha256": "db4f4a76bb86e54e36866142e0f670e8edf4ee336b807a2f5b58a13ea27eee3c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp311-cp311-win_arm64.whl",
+          "sha256": "e218ec8d1daa24492b4ab4c5365ac20bd8af7c4e9b2d43bc4a462e15ed413350"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "6db111e4c7493793a60293b8cb13040837f04a64d474b72d1f29d17712f4e5b9"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "97b14ad9637814642fd6ec0d3be2a789a60c282f4a0d56ef2b8aab280f1859ef"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e2a8b2602a100a9c57ce82e9f346360f26348f4da1ec288f7c72b1b08c4e3ca0"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "de5d512b81599d3f7be954b37445b67805844d23d7be93f5701685594540e4f3"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_aarch64.whl",
+          "sha256": "e27283ca568e70197dca4f44e25be3d74c6825f34b9fa5e87fe748ac507891f2"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_riscv64.whl",
+          "sha256": "633ec32b196c928c0c84c44d01d3e559a330f470205a7c821dee067b8e6bb6f5"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-musllinux_1_2_x86_64.whl",
+          "sha256": "7f2d271f9dd2d35746bf80a2d860d07969d51f6e2d804aee4bbdb2d1f9c6ba1c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-win32.whl",
+          "sha256": "eff05b72c21dbf54598249e30f92d1bd9918294eacdade473bdb0cb51a58c73e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-win_amd64.whl",
+          "sha256": "2faf5052c3b926878e292fca21d02b440f1df1d354235be3460bd0991f59600e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp312-cp312-win_arm64.whl",
+          "sha256": "63558b9c3b59c633d65dd27c482dd8c8028b63ca3b330cbc5152c72396a8a543"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "2d7fd5c6a2c2e80a0a75cc638e64d2370992d4ccecaba18d69be37969a1b1758"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "7dd258f5a976715891a787cc081ba3f575d46c1b3505548f0cd0381f666f1764"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "13011ec69ef10051745d25073c74e37192df6049e3d6129e14f94b6fea016528"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "cd1b7e64de994af1e6eab5a8aace691cc186389068cbf2d5345634b8b10a1d5c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-musllinux_1_2_aarch64.whl",
+          "sha256": "7e74de0be489738037a2534dc8629a3c5fa51879b564ed25487c17fe2efc1f9e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-musllinux_1_2_riscv64.whl",
+          "sha256": "068d5b1dfd06a0714f42314d2d95a64b076c4e23e30aa096c4dab7e770faf486"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "sha256": "65ddc8227b707e7d7e7bfe929078b69cd62b176a9cf176b5fff216a89d46aeeb"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-win32.whl",
+          "sha256": "c189f791cca86ecbc745c8ef84148753ab9efe3614d8b8488d9b12dc554a99b0"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-win_amd64.whl",
+          "sha256": "da096e6bac5e7bf9c4c6cf058515759c040873d3dceb5be80290077d00ce80f3"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp313-cp313-win_arm64.whl",
+          "sha256": "cc659b004249d531b6691227357dd6f692d40ad09f44e962d3c910cb6379a010"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-macosx_11_0_arm64.whl",
+          "sha256": "42bdb304d34cecf49305b5b85e3a91c6615d4647b128096b83a2ec754257c950"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "2ff1e64b58ff3592f2e2ed11a43830c94996505236ba99b6acbfbb2a1515695f"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "26beedca7a67ecaac3fd3337e407c1af653a384e46584e00474d37a7548170c9"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "c63bfa1005a9825194d23ce556f3adb2799cd6e4765dca85951cd8cd0d05f697"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-musllinux_1_2_aarch64.whl",
+          "sha256": "ec7283919098b67d3cea1821b38d371aaf52f44effc72492a890419bebcdb3b8"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-musllinux_1_2_riscv64.whl",
+          "sha256": "95a4e822d2f8dcc2fb3f4a84aa1515d05efd737be0078ce974d5c47e0c8ad675"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-musllinux_1_2_x86_64.whl",
+          "sha256": "d4d6b4ce9174aa77965f37219e29ef04f0178e0533418d25cdf3dfb0fe450d00"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-macosx_11_0_arm64.whl",
+          "sha256": "b3877f3753ddb634f9fa1c33cf3392386616ce0f0b854f2692404ba5bfab50cf"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "00e8ad332db1bee2f77141aade7a216355359e78707cbfec50b57de0235a35ea"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "116de0c8db2820a38259455175df4fa8121fbe155dedfbb0786b427936ff02f6"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "cba00dbd1a78b8499fceb9d90ca09ab24a773d1ac889640860292f1d338dc8b9"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-musllinux_1_2_aarch64.whl",
+          "sha256": "03096bcc6a05bb25b34ff6f8c33eb2a6289b613761845f5ee7b3e6e80eac901f"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-musllinux_1_2_riscv64.whl",
+          "sha256": "bef8d4f723c008b694d873aef9d8d6ed35369105b7c20a3d9078ebddf833c19e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-musllinux_1_2_x86_64.whl",
+          "sha256": "489455dde612127f5a57dd20af630d3f906233829a2ad2984fdf2d3e49dcefa7"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-win32.whl",
+          "sha256": "89ade0673cdc18c7d13617c2e02ba81f3940dd22b038ac26d9fe7563a4a44844"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-win_amd64.whl",
+          "sha256": "982fda32fb4c8186aaabafa4d2d858dc813372a3528de23b47b3cdfaafdaf773"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314t-win_arm64.whl",
+          "sha256": "03245c68dc9edf682e535c178445aa7bc116790210ed1708bf6e3a7c21ae54cc"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-win32.whl",
+          "sha256": "c9a8b091128989e40ef9d08aa7073b1615fde98b75af019fff99fc2fbabe9fdf"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-win_amd64.whl",
+          "sha256": "0d02373b0353a167160d4b9fd380010ed7b2a2cfd406cbe867d2333caf9d0f3b"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp314-cp314-win_arm64.whl",
+          "sha256": "c375ec4d6d12139c7d2b4cfc991f5e485e66427118ac24577a19fd61316ab76b"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-macosx_11_0_arm64.whl",
+          "sha256": "4441a04e0f0745fb13ae95da61e9f373b46f542c4fde2c01327a77c7ff0e9d11"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "41c0815070caf5b162395ebfaaaf5d141887147a0391efa6799c09ea765d8a58"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "d92196cf4cb45893a4dcbe8a21510c5d05ccb69f3a3746510c52657a52c9f43e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "896407b8bd07fa3d7f58d99741945c33569b7142f570e0d45dfd44ea38663867"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-musllinux_1_2_aarch64.whl",
+          "sha256": "855a04bef3074dbf08abe71cb0786c460cd8ab7ef00c9b336e51075cae4b1744"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-musllinux_1_2_riscv64.whl",
+          "sha256": "00be316a58033765b73b1a863275a973c14c21e0ea0800cca0c7e82f5ef4132c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-musllinux_1_2_x86_64.whl",
+          "sha256": "7d5209e23b05ae01d2235df96c77ae0ae231cd79ce91248367e85b6c9759fe89"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-macosx_11_0_arm64.whl",
+          "sha256": "32587bc70e377dc4b7b3dbd988e51b84829c18e9cd79fcb4d207a9f6b43bc813"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "5b307b9c5d0c95d36008a0f33e5eedaffb84d1ddf845a0225e8fbf425673179e"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "8cccb691c93e9e5924e1ad7fc914c43652c55d0d1e62aa20a8c26cf94b42039c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+          "sha256": "7f1acc2edab9ea9b43ee6c0ed007dc7c5ca814aff4941e2e9b578403e188a067"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-musllinux_1_2_aarch64.whl",
+          "sha256": "ffdb4b99a3fb20215cd6fb2dd7ebbd1f6e82c949d641ed5831c8098cd32e8e7c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-musllinux_1_2_riscv64.whl",
+          "sha256": "dcc5f6745198e59f47607448b50f01f6960bea272b941f007c15859a77f7a685"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-musllinux_1_2_x86_64.whl",
+          "sha256": "5f0697c502dddf09535cdf45f38bd46dfc9390e97f702a23cd0723088b068565"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-win32.whl",
+          "sha256": "d537ce73213c5fc37795bf672a9a3dddcc1e3b465c65e249f3992a39f0d10163"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-win_amd64.whl",
+          "sha256": "e8d45e7c12e66b4c17e3d34b70ff4c9ef3531c23030d3217f01f21e0bdf673c3"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315t-win_arm64.whl",
+          "sha256": "1be67991475d13a06bb05aa3a4405416a691381d44e5fdfe8dd5f611ba40925d"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-win32.whl",
+          "sha256": "88be5a376d1856508b30c4788f936091fd75a9ed8da8c127174916b9a8f69ed5"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-win_amd64.whl",
+          "sha256": "58b87678080bfcd2fce92e110bcef992daf2629fd22a5316ffadb411d34f3eca"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-cp315-cp315-win_arm64.whl",
+          "sha256": "c06197f6953717b0693600c020a5523cd448b56b12194d0d4798073f9a3d0f42"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10-py3-none-any.whl",
+          "sha256": "36e0fa81c6913ea27d3d7785a9ee93e3d136563cb70b24b87286de3cd37cf12c"
+        },
+        {
+          "filename": "sqlalchemy-2.1.10.tar.gz",
+          "sha256": "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "uvicorn",
+      "declared": "==0.34.0",
+      "source": "https://pypi.org/pypi/uvicorn/json",
+      "raw_sha256": "23f489be8c9ddb449d36ae073412076deb00636fdcead1dd3fe1f2be9681985a",
+      "latest": "0.55.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "click>=7.0",
+        "h11>=0.8",
+        "httptools>=0.8.0; extra == \"standard\"",
+        "python-dotenv>=0.13; extra == \"standard\"",
+        "pyyaml>=5.1; extra == \"standard\"",
+        "uvloop>=0.15.1; (sys_platform != \"win32\" and (sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\")) and extra == \"standard\"",
+        "watchfiles>=0.20; extra == \"standard\"",
+        "websockets>=13.0; extra == \"standard\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Development Status :: 4 - Beta",
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Internet :: WWW/HTTP"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "uvicorn-0.55.0-py3-none-any.whl",
+          "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d"
+        },
+        {
+          "filename": "uvicorn-0.55.0.tar.gz",
+          "sha256": "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "passlib",
+      "declared": "==1.7.4",
+      "source": "https://pypi.org/pypi/passlib/json",
+      "raw_sha256": "f64bc5493fc6b9d590336ccc2ec984c822e5294ba31695ecba8a0a99f0a5b6ac",
+      "latest": "1.9.6",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "argon2-cffi>=18.2.0; extra == \"argon2\"",
+        "bcrypt>=3.1.0; extra == \"bcrypt\"",
+        "cryptography>=43.0.1; extra == \"totp\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "Natural Language :: English",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Topic :: Security :: Cryptography",
+        "Topic :: Software Development :: Libraries"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "passlib-1.9.6-py3-none-any.whl",
+          "sha256": "6eb8d453f04020d45c0e3c8004e9a9d3ee3a95a20a4f228cd0ad4ef8f4f04084"
+        },
+        {
+          "filename": "passlib-1.9.6.tar.gz",
+          "sha256": "f9d440ac69d82781df69bc231b1f48b09f8578766c3baed45d2eb734ae320b46"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "bcrypt",
+      "declared": "==4.3.0",
+      "source": "https://pypi.org/pypi/bcrypt/json",
+      "raw_sha256": "eae14d7760258b8243264c911011fef5b489e37496da0f9991e021a565f87f02",
+      "latest": "5.1.0",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "pytest!=3.3.0,>=3.2.1; extra == \"tests\"",
+        "mypy; extra == \"typecheck\""
+      ],
+      "license": "Apache-2.0",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: Free Threading :: 3 - Stable",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-macosx_11_0_arm64.whl",
+          "sha256": "1257143a8f62de7662780e24ff4a982f21ac7eda32e55c534d18ceecb5054a7d"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "b33999b312607c3f6a2c3bc0433627ee2cc344963ae7cebc44b498a635179c27"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "47ce523a558766795d047deae0f217264620bd2a2ea267fad4253821dbfaf698"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux_2_28_aarch64.whl",
+          "sha256": "088f061aa74280dae264c12aa4cc15fce2fd68cc5ffc140bc236cfbfbaf77951"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux_2_28_x86_64.whl",
+          "sha256": "236b3d3bfd6dba1ad0caacca18742db57b855a6c56c791c28ffe72f412b4fa2a"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux_2_31_armv7l.whl",
+          "sha256": "a8f74ea738f1a972397f3a073f8036f5ea8b1dc10f60feb1b9798576256bf7ae"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux_2_34_aarch64.whl",
+          "sha256": "683440259772001f822fb7fe43c9f22a4ef40f044a018923dcd40b36a782f3af"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-manylinux_2_34_x86_64.whl",
+          "sha256": "ce574cba34282a0df81c6310dcbf9cc6fe161f8b5620f6166590b15471bda4e4"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-musllinux_1_2_aarch64.whl",
+          "sha256": "f01707635525780669cd74d9e2dd0e0cd1c31c35bcf0bd6792852aad0da86ae2"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-musllinux_1_2_x86_64.whl",
+          "sha256": "fc53cd712d3146ad91d9977e279fc9c953f728b7945416e33f76df8a94d54910"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-win32.whl",
+          "sha256": "6af0425b0053453aa8adce6de4ececdb4f7fd42bbc0952c31ffed4267667f364"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-win_amd64.whl",
+          "sha256": "05bc6d3286cead22e7d7dbeecf92b9ba083d491fb11da7ea65a3bab7ce6f76fa"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp314-cp314t-win_arm64.whl",
+          "sha256": "f304b0d2fb3aa7db7ca10c8703197668e3686c51ddfd6df3a5bbe2072c3cebe4"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl",
+          "sha256": "4f6ab4e0925b89f90e17a23ac0db458b878672b571de6f174a6071421a6907e5"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "b19ba89098191de247dba905857c4cf7f1cbac85fe830aeb47d910b49d44a1a6"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "3a6ec9d0f7252345a9eb48b6b635708171b26f20791d7ee7dc3ee958d3a3d3b0"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_28_aarch64.whl",
+          "sha256": "540cfbf562d7adfc01e4902994c253903d833bdad492e6e09994994f653019ed"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl",
+          "sha256": "2cbd0443b01716ec6e4843a189cfad35de62d1085d199d34cc3b0edbe07a1fbb"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_31_armv7l.whl",
+          "sha256": "e81d3d5bf4609b108c6a47b4d0b673e009a3cb3d3262e2db3cf659ac26ed0fc5"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl",
+          "sha256": "fb7b3401321344a9516bca01054cb21c053df695ddd1dfe966e77368cf758242"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl",
+          "sha256": "fccf7eba8e03af36a77895b9e321aaadac745b5b265fd1a6c571ab1c584819fe"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-musllinux_1_2_aarch64.whl",
+          "sha256": "94d3ea7f564708a9f8fe462efd4066c8373a111ee341f1a7ee292f37c7856fce"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl",
+          "sha256": "d497c73675042f02e5efe964001a333f4a914a4dd5aede5917920d3bbfb9bfd9"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-win32.whl",
+          "sha256": "ffa870f2f875386728501e8d3d3202c47bc99b8e6ce40f37adcb0e480db1cd37"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-win_amd64.whl",
+          "sha256": "4342a19d6587c247ebb5a7f51d10aa55c0c629b8d7eb73cf818feb217c96d0ac"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp315-abi3.abi3t-win_arm64.whl",
+          "sha256": "9bc45445e51acaf2805a2c71cc0ed49197f81ad7198a2313b41d097e0740613d"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-macosx_11_0_arm64.whl",
+          "sha256": "124a9bdaad305f845432112ed085e97ade92e37903b3e6e2ed5588290034eec9"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "43958e9c22d2a89d100aa9c9554e78976cea1e80fe6f08a6d14553523242e6d0"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "ca3a9bbafb9481e6366c4e02f4614dfc9e2fc8fd05182c8f1c18fa0b7b54794a"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_28_aarch64.whl",
+          "sha256": "6458880e768f574e4f19b54d45b748a2057060ec6133b2c766e01a1c0593a23c"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_28_x86_64.whl",
+          "sha256": "516dda021fffcead050780c5cd1c80093b3ec8450f778bf897226238db444e97"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_31_armv7l.whl",
+          "sha256": "94536a823dcbd2656ff9f3b8453d4f393ac49e2634a4dade2c3e95e7bfc8cb79"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_34_aarch64.whl",
+          "sha256": "14a693a7c6923afb74ace3a41e248bc4df472e89bd84008cd5e8f97f2bfd0138"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl",
+          "sha256": "af2ca94022c194383f2ce348b865b263d9da264e410333126cb3967698f2b638"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-musllinux_1_2_aarch64.whl",
+          "sha256": "dad6c598951f44e0810aea4e858e220271dd86eed85f1835a39c6ed7214daa37"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-musllinux_1_2_x86_64.whl",
+          "sha256": "e19a36196219cd287af428f8ad7491314c52fae576587a67a990d9127751bfbd"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-win32.whl",
+          "sha256": "d7501b1b5b95860bd457a7ece3d6fc2b4350d14d62f12ff5f93d12dc9dafca86"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-win_amd64.whl",
+          "sha256": "d9e79c79748f58817e1b74dcf9b6d838b6079e4b6a5065bb8a2dd8dcc4e62629"
+        },
+        {
+          "filename": "bcrypt-5.1.0-cp39-abi3-win_arm64.whl",
+          "sha256": "2c192e4c1e740bd145e2bdec244ea1dfba243405c361abcfd7eaf15b2442f226"
+        },
+        {
+          "filename": "bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_28_aarch64.whl",
+          "sha256": "352350dfe9ac4923f45fadc50c5fe5563e000b3206bca722b7351fc97aaf472f"
+        },
+        {
+          "filename": "bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_28_x86_64.whl",
+          "sha256": "9cedd8db85d3d03ff0445798da4d29d31af67eb8ec993c378d43dcae994aff11"
+        },
+        {
+          "filename": "bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_34_aarch64.whl",
+          "sha256": "081f9caee97adbb235767434b2cb810538c15787eb787cca2b359e886f033491"
+        },
+        {
+          "filename": "bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_34_x86_64.whl",
+          "sha256": "b9c6d814b1996a97af85871c844cc09d9ad6263d4cb0dc0236689a0a5a8a981c"
+        },
+        {
+          "filename": "bcrypt-5.1.0.tar.gz",
+          "sha256": "2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "sqlalchemy-utils",
+      "declared": "==0.41.2",
+      "source": "https://pypi.org/pypi/sqlalchemy-utils/json",
+      "raw_sha256": "4969cfa3df34c73a511d6ccc6303249b9e821a41521a94c083848cad0842970c",
+      "latest": "0.43.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "SQLAlchemy>=2.0",
+        "pytest<10,>=9.0; extra == \"test\"",
+        "Pygments>=1.2; extra == \"test\"",
+        "Jinja2>=2.3; extra == \"test\"",
+        "docutils>=0.10; extra == \"test\"",
+        "flexmock>=0.9.7; extra == \"test\"",
+        "psycopg>=3.1.8; extra == \"test\"",
+        "psycopg2>=2.5.1; extra == \"test\"",
+        "psycopg2cffi>=2.8.1; extra == \"test\"",
+        "pg8000>=1.12.4; extra == \"test\"",
+        "pytz>=2014.2; extra == \"test\"",
+        "python-dateutil>=2.6; extra == \"test\"",
+        "pymysql; extra == \"test\"",
+        "pyodbc; extra == \"test\"",
+        "Babel>=1.3; extra == \"babel\"",
+        "arrow>=0.3.4; extra == \"arrow\"",
+        "pendulum>=2.0.5; extra == \"pendulum\"",
+        "intervals>=0.7.1; extra == \"intervals\"",
+        "phonenumbers>=5.9.2; extra == \"phone\"",
+        "passlib<2.0,>=1.6; extra == \"password\"",
+        "colour>=0.0.4; extra == \"color\"",
+        "python-dateutil; extra == \"timezone\"",
+        "furl>=0.4.1; extra == \"url\"",
+        "cryptography>=0.6; extra == \"encrypted\"",
+        "pytest<10,>=9.0; extra == \"test-all\"",
+        "Pygments>=1.2; extra == \"test-all\"",
+        "Jinja2>=2.3; extra == \"test-all\"",
+        "docutils>=0.10; extra == \"test-all\"",
+        "flexmock>=0.9.7; extra == \"test-all\"",
+        "psycopg>=3.1.8; extra == \"test-all\"",
+        "psycopg2>=2.5.1; extra == \"test-all\"",
+        "psycopg2cffi>=2.8.1; extra == \"test-all\"",
+        "pg8000>=1.12.4; extra == \"test-all\"",
+        "pytz>=2014.2; extra == \"test-all\"",
+        "python-dateutil>=2.6; extra == \"test-all\"",
+        "pymysql; extra == \"test-all\"",
+        "pyodbc; extra == \"test-all\"",
+        "Babel>=1.3; extra == \"test-all\"",
+        "arrow>=0.3.4; extra == \"test-all\"",
+        "pendulum>=2.0.5; extra == \"test-all\"",
+        "intervals>=0.7.1; extra == \"test-all\"",
+        "phonenumbers>=5.9.2; extra == \"test-all\"",
+        "passlib<2.0,>=1.6; extra == \"test-all\"",
+        "colour>=0.0.4; extra == \"test-all\"",
+        "python-dateutil; extra == \"test-all\"",
+        "furl>=0.4.1; extra == \"test-all\"",
+        "cryptography>=0.6; extra == \"test-all\""
+      ],
+      "license": "BSD-3-Clause",
+      "classifiers": [
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "sqlalchemy_utils-0.43.0-py3-none-any.whl",
+          "sha256": "b1a4739bea23a02a4cb7da9437d3e79645bac66cddec07051597149357191c09"
+        },
+        {
+          "filename": "sqlalchemy_utils-0.43.0.tar.gz",
+          "sha256": "7e8741dbc2c0f992d2181cd69de13de292b3a2a5305a9da832e10d540abcedbf"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "python-multipart",
+      "declared": "==0.0.20",
+      "source": "https://pypi.org/pypi/python-multipart/json",
+      "raw_sha256": "af7bde200fa18d37fd16a989abfcb9e29f51e079e38677146410a0753d6a511e",
+      "latest": "0.0.34",
+      "requires_python": ">=3.11",
+      "requires_dist": null,
+      "license": "Apache-2.0",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Environment :: Web Environment",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: Apache Software License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "python_multipart-0.0.34-py3-none-any.whl",
+          "sha256": "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"
+        },
+        {
+          "filename": "python_multipart-0.0.34.tar.gz",
+          "sha256": "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "PyJWT",
+      "declared": "==2.10.1",
+      "source": "https://pypi.org/pypi/PyJWT/json",
+      "raw_sha256": "f27b70fef1d687acbb556d995f87431a32e6c231b711d4325b7877314a7f3227",
+      "latest": "2.15.1",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "typing_extensions>=4.0; python_version < \"3.11\"",
+        "cryptography>=3.4.0; extra == \"crypto\""
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "Natural Language :: English",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: 3.9",
+        "Topic :: Utilities"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "pyjwt-2.15.1-py3-none-any.whl",
+          "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"
+        },
+        {
+          "filename": "pyjwt-2.15.1.tar.gz",
+          "sha256": "4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "pytz",
+      "declared": "==2025.2",
+      "source": "https://pypi.org/pypi/pytz/json",
+      "raw_sha256": "91194f3ffa20e5660adc6ad901bfa77effd5ff1d0178f89b4c53fc76792b6795",
+      "latest": "2026.6",
+      "requires_python": null,
+      "requires_dist": null,
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 6 - Mature",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Natural Language :: English",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 2",
+        "Programming Language :: Python :: 2.4",
+        "Programming Language :: Python :: 2.5",
+        "Programming Language :: Python :: 2.6",
+        "Programming Language :: Python :: 2.7",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.1",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.2",
+        "Programming Language :: Python :: 3.3",
+        "Programming Language :: Python :: 3.4",
+        "Programming Language :: Python :: 3.5",
+        "Programming Language :: Python :: 3.6",
+        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "pytz-2026.6-py2.py3-none-any.whl",
+          "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+        },
+        {
+          "filename": "pytz-2026.6.tar.gz",
+          "sha256": "3b0fc2727707663d6e517936f444fd8a8b240f1fc32f4bf7ee03274245945284"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "aiofiles",
+      "declared": "==24.1.0",
+      "source": "https://pypi.org/pypi/aiofiles/json",
+      "raw_sha256": "490e3de09aa5bf8f407af5a2fc22186c2aca90ec3338bfde5fc4b16c3d30ee9a",
+      "latest": "25.1.0",
+      "requires_python": ">=3.9",
+      "requires_dist": null,
+      "license": "Apache-2.0",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Framework :: AsyncIO",
+        "License :: OSI Approved :: Apache Software License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "aiofiles-25.1.0-py3-none-any.whl",
+          "sha256": "abe311e527c862958650f9438e859c1fa7568a141b22abcd015e120e86a85695"
+        },
+        {
+          "filename": "aiofiles-25.1.0.tar.gz",
+          "sha256": "a8d728f0a29de45dc521f18f07297428d56992a742f0cd2701ba86e44d23d5b2"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "Pillow",
+      "declared": "==11.1.0",
+      "source": "https://pypi.org/pypi/Pillow/json",
+      "raw_sha256": "56cd02ba0c8d44417b3f5e6b5bff96861810d89a4f14ba2863a91f619f86a842",
+      "latest": "13.0.0",
+      "requires_python": ">=3.11",
+      "requires_dist": [
+        "furo; extra == \"docs\"",
+        "olefile; extra == \"docs\"",
+        "sphinx>=8.2; extra == \"docs\"",
+        "sphinx-autobuild; extra == \"docs\"",
+        "sphinx-copybutton; extra == \"docs\"",
+        "sphinx-inline-tabs; extra == \"docs\"",
+        "sphinxext-opengraph; extra == \"docs\"",
+        "olefile; extra == \"fpx\"",
+        "olefile; extra == \"mic\"",
+        "arro3-compute; extra == \"test-arrow\"",
+        "arro3-core; extra == \"test-arrow\"",
+        "nanoarrow; extra == \"test-arrow\"",
+        "pyarrow; extra == \"test-arrow\"",
+        "coverage>=7.4.2; extra == \"tests\"",
+        "defusedxml; extra == \"tests\"",
+        "markdown2; extra == \"tests\"",
+        "olefile; extra == \"tests\"",
+        "packaging; extra == \"tests\"",
+        "psutil; (sys_platform == \"linux\" or sys_platform == \"darwin\") and extra == \"tests\"",
+        "pytest; extra == \"tests\"",
+        "pytest-cov; extra == \"tests\"",
+        "pytest-timeout; extra == \"tests\"",
+        "pytest-xdist; extra == \"tests\"",
+        "setuptools; extra == \"tests\"",
+        "trove-classifiers>=2024.10.12; extra == \"tests\"",
+        "defusedxml; extra == \"xmp\""
+      ],
+      "license": "MIT-CMU",
+      "classifiers": [
+        "Development Status :: 6 - Mature",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: Python :: Implementation :: PyPy",
+        "Topic :: Multimedia :: Graphics",
+        "Topic :: Multimedia :: Graphics :: Capture :: Digital Camera",
+        "Topic :: Multimedia :: Graphics :: Capture :: Screen Capture",
+        "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+        "Topic :: Multimedia :: Graphics :: Viewers",
+        "Typing :: Typed"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-macosx_10_10_x86_64.whl",
+          "sha256": "6f38f3f885a09cafc93fd667b1173a92f379e43785d635e7983c893f0da319fb"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-macosx_11_0_arm64.whl",
+          "sha256": "37290fbef0c73e2d51d594eb78fded7dc7170d1c3ad0a890269e6fd8c8c4e061"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "7c88c10dd432f3b39ccdafc9ed81d0c21b8fd634502574da76d1bfa4fe2c76d0"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-musllinux_1_2_aarch64.whl",
+          "sha256": "10b5019883c98f1dd819ca48ffc6f33a91cee04948fe637c605f4345c7cafd6f"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-musllinux_1_2_x86_64.whl",
+          "sha256": "f391dc92a015c478745192fe4f2e120c2af2aba18d9fe0616341cbf537599806"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-win32.whl",
+          "sha256": "6a0920cb55df5a4d3f6862964908078c0bd59332bdd1bcd20d14e8c70ef27cc5"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-win_amd64.whl",
+          "sha256": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3"
+        },
+        {
+          "filename": "pillow-13.0.0-cp311-cp311-win_arm64.whl",
+          "sha256": "12fbb851cf323cc19aac3eea1df5ad17b57e91e9fe3cfd06100dba7bb8208c13"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-macosx_10_13_x86_64.whl",
+          "sha256": "67c8d44ad89fa7eb88de5d6ef6199b1e03dd24974f85a67639fc8badb801fe79"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+          "sha256": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "8bf295fe459343bc6093c8e5e0df60bfa189e0fcb775a22e2c2488fdeccc6c0d"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-musllinux_1_2_aarch64.whl",
+          "sha256": "4bd024d567eca931b668978d672dba914d4b8e2628e2c3073a2ad178de8a2620"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-musllinux_1_2_x86_64.whl",
+          "sha256": "23edf4ec4b6f4f240e8df6e4985e9ee2ced86474632433e55fb1e2548744bf40"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-win32.whl",
+          "sha256": "02464da86f561f410e13b061ec37c3068a9cb557a095494157742d07b3c24a27"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-win_amd64.whl",
+          "sha256": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b"
+        },
+        {
+          "filename": "pillow-13.0.0-cp312-cp312-win_arm64.whl",
+          "sha256": "c3bc8ee0271387e0b1e3ad0ff893645990a656e79bf9c42f4f734a3642b11d51"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-ios_13_0_arm64_iphoneos.whl",
+          "sha256": "e98b4f91f99b24b1da72e10621ba181f7281922384a7403094debb4199de6c00"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-ios_13_0_arm64_iphonesimulator.whl",
+          "sha256": "34fb3db1149c879343861831728c243c432d4a5afc8f1878ca7612ef8de2a033"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-ios_13_0_x86_64_iphonesimulator.whl",
+          "sha256": "2d50500a4a3bc6469adcdb319cf05d688b08ca3bf0f22a05339f3b25b433a599"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-macosx_10_13_x86_64.whl",
+          "sha256": "ef5fe6b7db3f501c56000ba8fe7c7e1a35ca1d45824fbeb95a67daa85cff4dbe"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl",
+          "sha256": "f11a3c1358bb3c68012a7b1f41b223c3db9f7bfde90b481df028cfe1c3363313"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "19b66ca0a4d25cc0200b381ce824c7ea090db61427315e73cfb05dbf1b35c369"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-musllinux_1_2_aarch64.whl",
+          "sha256": "a2a14cd73d5e6c927f644b0110ee81f59c4ef506259ec9183904747f2caacc81"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-musllinux_1_2_x86_64.whl",
+          "sha256": "08b826a9bf1265c76de04a42061d61ea6b109418b7826f28ff1ecdfaa26c5502"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-win32.whl",
+          "sha256": "12b0fa15879fe5a9d9eebe66e4e2d74128a773b1a4448010c9c714f45e04b9d8"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-win_amd64.whl",
+          "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42"
+        },
+        {
+          "filename": "pillow-13.0.0-cp313-cp313-win_arm64.whl",
+          "sha256": "40a266371ece581e5de13b6635ef78d7487824af80561b6ca27694a88c19bc0f"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-ios_13_0_arm64_iphoneos.whl",
+          "sha256": "44629d4498c9cb6b2051806155f22141df0d8a929c56134b166655232dfb2f8c"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-ios_13_0_arm64_iphonesimulator.whl",
+          "sha256": "bf97ba1b5542050e9b0c74e632323b6d8136cc99d64e193abebee22fe6013c76"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-ios_13_0_x86_64_iphonesimulator.whl",
+          "sha256": "aa694c49787040943570d61c9b8fc01271bd2a2cfdd55f0d896f8aecdce1a981"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-macosx_10_15_x86_64.whl",
+          "sha256": "49c12af515073e9bf511e4ef736743bf70d531a643668722279314b937742ba4"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-macosx_11_0_arm64.whl",
+          "sha256": "d9b0a2bee3f3e03e9f29057aedb807dbf1e1d96ee1b9d0f422d9db6c8583271d"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "5933fcea5a5ba64c686f55c886a115cbfd92f2900460784a1e79909fdbafd7b6"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-musllinux_1_2_aarch64.whl",
+          "sha256": "7f6299e494e46253d40c34653cac369412f44ca53b5f85d848d3f95b1ed0546c"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-musllinux_1_2_x86_64.whl",
+          "sha256": "f9bd7d260d986f3553518c5d723544346fa48031f8aef3265d786aeb59845bc0"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-macosx_10_15_x86_64.whl",
+          "sha256": "7b999816b5850a35ada08443e6e03945f1f6488144a83afe2d37b240a552aafa"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-macosx_11_0_arm64.whl",
+          "sha256": "67871a13cf47275201553b536c025da777f997fa562a19eb798af4ad4b97c18f"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "e8ca8f69b7c77fa96dad99f8638c1fc4f1c0bed4acaa1baf7a3c31bdb80a0ab1"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "6bce6a29c3898191f4c9998e4d4e8f69790caeabde46e54da4bc235ce5bde683"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-musllinux_1_2_aarch64.whl",
+          "sha256": "816752a5ef76a80484c8c441c85593b7ea9304f6231fc5776ad1fbff7e773058"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-musllinux_1_2_x86_64.whl",
+          "sha256": "5bdb38ba220b61b4ec31dd1046dea6b016d3c6850a23f43ed8b58332b2fc668e"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-win32.whl",
+          "sha256": "06903aac074d00c988e77a1fc435286dc498506d4ca8d6f69df9babddf4ecc15"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-win_amd64.whl",
+          "sha256": "9a635068d9793c7f0d929f39f18b58f1bd86c236e8e7b64167b86af9232ebca0"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314t-win_arm64.whl",
+          "sha256": "0d1a9cf7bc6917538b20f8d06b9ab2147e542f68849e96fc58eb66bdf6acc692"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-win32.whl",
+          "sha256": "2e31c4e68cffd7b1f116127626813b82fcba19edf6b940a7b0c266d6484d0055"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-win_amd64.whl",
+          "sha256": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a"
+        },
+        {
+          "filename": "pillow-13.0.0-cp314-cp314-win_arm64.whl",
+          "sha256": "a6aaa7871aebca081eb5c45f83e845bbd9712ae99fa9286dbfdcee835e63f4b4"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-ios_13_0_arm64_iphoneos.whl",
+          "sha256": "7d5e097eabd5d4915c27ac9f6e9325bb1e01a7c94d7348b5c4451d3fc30e8521"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-ios_13_0_arm64_iphonesimulator.whl",
+          "sha256": "51ebb529fc5e8abdd55302f6c3f8943037348ec2384329a3e55677f69ae2fdfc"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-ios_13_0_x86_64_iphonesimulator.whl",
+          "sha256": "c87a04e7f152ee4db5dbe15f0bfa3fe628a1aeedbe66b81c43b87f52c813f9ac"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-macosx_10_15_x86_64.whl",
+          "sha256": "20722cd5375533ad754053363a80b8fb30c79d37930a6f7228030e237ce3bd5d"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-macosx_11_0_arm64.whl",
+          "sha256": "04a63720f79e22fd54d897c233a68314c50ca0603360f54ce2bd5db8f0f43782"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "4f8db54177035a2b5f717f94475b74907e12a96dc74f6d487f3966b0a4694071"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "8f36aa77f74b14a2103622b196402c71330e4e7cf4122ee45c854e9a01e0eecf"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-musllinux_1_2_aarch64.whl",
+          "sha256": "149a1c323ba366f90b48e6f1a6db6582eb50512df374588de56fc909abc0f0f3"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-musllinux_1_2_x86_64.whl",
+          "sha256": "e892354a424b1e82a78ba16785822bdd40de06f19446a3d4a28047df1a4f8932"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-macosx_10_15_x86_64.whl",
+          "sha256": "21c32061a5512dc13f87cc7303e120e4d77c2f70df89a35af0e3ce246e5ac57f"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-macosx_11_0_arm64.whl",
+          "sha256": "1c774b9c0ba0d0b356f71530677b39028878a2cae5a93e0a13779cfd17120f88"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "20822140c9a2ba9c5e42df342b0a892ab2e102fc0e3db967a133bb9ce3f898bb"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "ffea6b2986a797c84b6d1d27d4f43e0b83c73fc16281a930891cd237cf0d08fe"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-musllinux_1_2_aarch64.whl",
+          "sha256": "05cd2cd39055d0b9650060e4513ef4a9a0aea870083950bd046a0d6490f93a22"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-musllinux_1_2_x86_64.whl",
+          "sha256": "c6fd031333dedcad7ce3e03d244093f43504f209e86925ebdb2b868fa4037630"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-win32.whl",
+          "sha256": "c50c80e3591e5cf9a8dfa6007d4f10732f02e32263850999286e56ccd650cfb2"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-win_amd64.whl",
+          "sha256": "adb3c2124c68e480f4632d06cb7caa3b48a51678475f483b4edb1c6dee29ea43"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315t-win_arm64.whl",
+          "sha256": "4a25756244bdcce3b50580baadf320fa48297f0eeb8e114ba64139a40d4d0fc8"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-win32.whl",
+          "sha256": "8e459b613cf31f8980f584387b4fe47bf08e076e288d61aa8eba1f7fd4ddbb81"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-win_amd64.whl",
+          "sha256": "d4737f50d23ddd11d6685faacbb9252887dde0bc7997127757247983d74399d6"
+        },
+        {
+          "filename": "pillow-13.0.0-cp315-cp315-win_arm64.whl",
+          "sha256": "2310e2adfc13c6d457d7d0f2ffdd5c56a74a317650cf765887df8d515a647ac0"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-macosx_10_15_x86_64.whl",
+          "sha256": "405be6058e206a86fedce2f715ecc2343f94072d7925251632dffa2c05f70dca"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-macosx_11_0_arm64.whl",
+          "sha256": "b84be41387fc00db28c13c02e30d42b02d8d8f6a4a741a1aee6012ca7f1f6039"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "a192360d512305fe92d3053e4f7627bbad1f7708f1f4ad38cccd9336acabe9ad"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "83b37abd87b590acd8f47ca8a61f70893322b11834d36e07c2298dacad4d14d2"
+        },
+        {
+          "filename": "pillow-13.0.0-pp311-pypy311_pp80-win_amd64.whl",
+          "sha256": "73ee25cf8cf8b75d5a5aeed7cb6588f5e5dbfbb0fde51707b630bbb23897645c"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-macosx_10_15_x86_64.whl",
+          "sha256": "8619685cad8efc4c38c66d3b36aad854523297c43d748b3b6f0cc03c90ba3463"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-macosx_11_0_arm64.whl",
+          "sha256": "7e91e97a929232cdb828889ee6ad0e48d7f40f4ec38818f4e4a8968b2b1af22e"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "93ff9c9c3663ce23aaa5d0b6b6abac55359e2a0c06c7e30f3771829af816be63"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "e65dd6e75de67b2362a4fa3e16aa627595f65054dc4ec73d64680c84d592fa61"
+        },
+        {
+          "filename": "pillow-13.0.0-pp312-pypy312_pp80-win_amd64.whl",
+          "sha256": "567f20f1c75897d7663830da6ea8af719e03d712b1d9ee7f813319f9ece42e5a"
+        },
+        {
+          "filename": "pillow-13.0.0.tar.gz",
+          "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "psycopg2",
+      "declared": "==2.9.10",
+      "source": "https://pypi.org/pypi/psycopg2/json",
+      "raw_sha256": "685acf381279ef8526a5ab6149ae7d2349ed344abed799eae2211459f0c524df",
+      "latest": "2.9.13",
+      "requires_python": ">=3.10",
+      "requires_dist": null,
+      "license": "LGPL with exceptions",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: GNU Library or Lesser General Public License (LGPL)",
+        "Operating System :: Microsoft :: Windows",
+        "Operating System :: Unix",
+        "Programming Language :: C",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3 :: Only",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Programming Language :: SQL",
+        "Topic :: Database",
+        "Topic :: Database :: Front-Ends",
+        "Topic :: Software Development",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "psycopg2-2.9.13-cp310-cp310-win_amd64.whl",
+          "sha256": "7d48416f6a4823ada9b33771085331b842b553df88435701bff5ddb4469905de"
+        },
+        {
+          "filename": "psycopg2-2.9.13-cp311-cp311-win_amd64.whl",
+          "sha256": "d16e7a5f5e400ac51ca953d42255804eff6c8a9650b1a2074f6ca6261d740382"
+        },
+        {
+          "filename": "psycopg2-2.9.13-cp312-cp312-win_amd64.whl",
+          "sha256": "10f7408b34412e8c0d4f8b1565541f1d651b1d00447857e5d8561b38f5c1a738"
+        },
+        {
+          "filename": "psycopg2-2.9.13-cp313-cp313-win_amd64.whl",
+          "sha256": "165e25c1b0e616a1f28080c5c68bd2dc015051d83c90240b2171d3e76ca2b5ff"
+        },
+        {
+          "filename": "psycopg2-2.9.13-cp314-cp314-win_amd64.whl",
+          "sha256": "a6f54fd8e0024f35240866b5dfff9ead2a0dbd33b8096eec438bc6093412842d"
+        },
+        {
+          "filename": "psycopg2-2.9.13-cp315-cp315-win_amd64.whl",
+          "sha256": "0d2fc7eedfaca0586dcf1476454598428d0d8471d3b5cb55f92015a5f9d0af40"
+        },
+        {
+          "filename": "psycopg2-2.9.13.tar.gz",
+          "sha256": "d36784fc2dae69523ba4b79c7d1d1b4d6e83e87836874f111262f4db940b16a6"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "twilio",
+      "declared": "==9.4.6",
+      "source": "https://pypi.org/pypi/twilio/json",
+      "raw_sha256": "674228bb075c3d7fa558fc8c3df98fdf53b12618d35d2f22483a807abfb3ef93",
+      "latest": "9.14.0",
+      "requires_python": ">=3.7.0",
+      "requires_dist": [
+        "requests>=2.0.0",
+        "PyJWT<3.0.0,>=2.0.0",
+        "aiohttp>=3.8.4",
+        "aiohttp-retry>=2.8.3"
+      ],
+      "license": "MIT",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.7",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: Implementation :: CPython",
+        "Topic :: Communications :: Telephony",
+        "Topic :: Software Development :: Libraries :: Python Modules"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "twilio-9.14.0-py2.py3-none-any.whl",
+          "sha256": "ad8a10de9036a0dbb2392cd04a78cfe5ae5e386424c4163217bdc0809fd378e6"
+        },
+        {
+          "filename": "twilio-9.14.0.tar.gz",
+          "sha256": "a145d2ffc9da69b6604c01b5e52a86c5eddeddd8a3d8a6f827858e8b420f380d"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "sqlakeyset",
+      "declared": "==2.0.1716332987",
+      "source": "https://pypi.org/pypi/sqlakeyset/json",
+      "raw_sha256": "6134c8fb0bb1077318e0870f93204ecfc9cd52f65aa8c149a0f00518053bd5fb",
+      "latest": "2.0.1796008381",
+      "requires_python": ">=3.9",
+      "requires_dist": [
+        "packaging>=20.0",
+        "python-dateutil>=2.0",
+        "sqlalchemy>=1.3.11",
+        "typing-extensions<5,>=4.7"
+      ],
+      "license": "Unlicense",
+      "classifiers": [],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "sqlakeyset-2.0.1796008381-py3-none-any.whl",
+          "sha256": "071ba9e7cd574020e131cda38f89137a17e58b94a41fe284e77d5510ca77e795"
+        },
+        {
+          "filename": "sqlakeyset-2.0.1796008381.tar.gz",
+          "sha256": "2f3b93b65884be34b0994797cb2005aa4c9e6d5306543a23988829032f7e72a8"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    },
+    {
+      "registry": "pypi",
+      "name": "firebase_admin",
+      "declared": "==6.7.0",
+      "source": "https://pypi.org/pypi/firebase_admin/json",
+      "raw_sha256": "c64d813be08d6e41ac3bf43654189789049ddf0e82f7e6b01fb06dca211782fb",
+      "latest": "7.8.0",
+      "requires_python": ">=3.10",
+      "requires_dist": [
+        "cachecontrol>=0.14.4",
+        "google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != \"PyPy\"",
+        "google-cloud-firestore>=2.34.1; platform_python_implementation != \"PyPy\"",
+        "google-cloud-storage>=3.17.1",
+        "pyjwt[crypto]>=2.15.1",
+        "cryptography>=50.0.2",
+        "httpx[http2]==0.28.1"
+      ],
+      "license": "Apache License 2.0",
+      "classifiers": [
+        "Development Status :: 5 - Production/Stable",
+        "Intended Audience :: Developers",
+        "License :: OSI Approved :: Apache Software License",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
+        "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
+        "Topic :: Software Development :: Build Tools"
+      ],
+      "vulnerabilities": [],
+      "wheel_files": [
+        {
+          "filename": "firebase_admin-7.8.0-py3-none-any.whl",
+          "sha256": "1cb353371ad14c3233a2ddf86c85b665341123b6c5df73b3cb84e7def45397dc"
+        },
+        {
+          "filename": "firebase_admin-7.8.0.tar.gz",
+          "sha256": "3560733698619f1d77e2e0babc20fc24d9dcedbb96823d0f03cf1f2d21a30868"
+        }
+      ],
+      "status": "metadata-only; resolution/support unverified"
+    }
+  ],
+  "limitations": [
+    "Registry metadata is not clean dependency resolution, native support verification, license approval or advisory clearance.",
+    "SDK/native/image mandatory freeze remains pending."
+  ]
+}

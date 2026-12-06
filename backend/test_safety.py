@@ -1,4 +1,6 @@
 """Dependency-free G0 contract. Import before pytest, SQLAlchemy or app.main."""
+__test__ = False  # infrastructure module, never a pytest test suite
+
 import os
 import re
 from urllib.parse import urlsplit
