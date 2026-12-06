@@ -122,7 +122,7 @@ class BodyStat {
     return BodyStat(
       date: parsedJson["date"],
       weight: parsedJson["weight"].toDouble(),
-      weight_goal: parsedJson["weight_goal"]?.toDouble(),
+      weight_goal: parsedJson["weight_goal"].toDouble(),
       height: parsedJson["height"].toDouble(),
       height_goal: parsedJson["height_goal"].toDouble(),
     );

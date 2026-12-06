@@ -1,5 +1,3 @@
-import 'package:material_ui/material_ui.dart' as newer show Material, MaterialType;
-import 'package:sdb_trainer/src/widgets/history_chart.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -15,12 +13,14 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:transition/transition.dart';
 import '../../repository/history_repository.dart';
 import '../../src/model/historydata.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 import 'package:sdb_trainer/providers/chartIndexState.dart';
 import 'package:sdb_trainer/providers/staticPageState.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:flutter/cupertino.dart';
+import 'dart:ui' as ui;
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 
 class Calendar extends StatefulWidget {
@@ -39,6 +39,8 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
   DateFormat dateFormat = DateFormat("yyyy-MM-dd");
   var _userProvider;
   var _chartIndex;
+  TooltipBehavior? _tooltipBehavior;
+  ZoomPanBehavior? _zoomPanBehavior;
   var _tapPosition;
   var _hisProvider;
   var _exProvider;
@@ -63,6 +65,16 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     // TODO: implement initState
     _tapPosition = const Offset(0.0, 0.0);
     selectedEvents = {};
+    _tooltipBehavior = TooltipBehavior(enable: true);
+    _zoomPanBehavior = ZoomPanBehavior(
+        enablePinching: true,
+        enableDoubleTapZooming: true,
+        enableSelectionZooming: true,
+        selectionRectBorderColor: Colors.red,
+        selectionRectBorderWidth: 2,
+        selectionRectColor: Colors.grey,
+        enablePanning: true,
+        maximumZoomLevel: 0.7);
     super.initState();
   }
 
@@ -210,14 +222,14 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
   @override
   void dispose() {
     _eventController.dispose();
-    _exSearchCtrl.dispose();
-    _exCalendarSearchCtrl.dispose();
     keyboardSubscription.cancel();
     super.dispose();
   }
 
   @override
   void deactivate() {
+    _eventController.dispose();
+    keyboardSubscription.cancel();
     print('deactivate');
     super.deactivate();
   }
@@ -366,17 +378,17 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                       ),
                       SizedBox(
                         width: 100,
-                        child: newer.Material(type:newer.MaterialType.transparency, textStyle:Theme.of(context).textTheme.bodyMedium, child: CustomSlidingSegmentedControl(fixedWidth:46, padding:0,
+                        child: CustomSlidingSegmentedControl(
                             height: 24.0,
                             children: {
                               true: Text("on",
-                                  style: TextStyle(fontFamily:'Noto_Sans_KR', fontSize:12, height:1.2, decoration:TextDecoration.none, fontWeight:FontWeight.normal,
+                                  style: TextStyle(
                                       color: _bodyWeightChartIsOpen
                                           ? Theme.of(context).highlightColor
                                           : Theme.of(context)
-                                          .primaryColorLight)),
+                                              .primaryColorLight)),
                               false: Text("off",
-                                  style: TextStyle(fontFamily:'Noto_Sans_KR', fontSize:12, height:1.2, decoration:TextDecoration.none, fontWeight:FontWeight.normal,
+                                  style: TextStyle(
                                       color: _bodyWeightChartIsOpen
                                           ? Theme.of(context).primaryColorLight
                                           : Theme.of(context).highlightColor))
@@ -392,7 +404,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                               setState(() {
                                 _bodyWeightChartIsOpen = value;
                               });
-                            })),
+                            }),
                       )
                     ],
                   ),
@@ -407,7 +419,79 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                                   bottomRight: Radius.circular(20),
                                   topLeft: Radius.circular(20),
                                   bottomLeft: Radius.circular(20))),
-                          child: HistoryChart(exercise:false, rows:<Sample>[for(final BodyStat r in _userProvider.userdata.bodyStats!) (date:DateTime.parse(r.date!),actual:r.weight!,goal:r.weight_goal)], gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops)))
+                          child: SfCartesianChart(
+                              plotAreaBorderWidth: 0,
+                              primaryXAxis: DateTimeAxis(
+                                majorGridLines: const MajorGridLines(width: 0),
+                                majorTickLines: const MajorTickLines(size: 0),
+                                axisLine: const AxisLine(width: 0),
+                              ),
+                              primaryYAxis: NumericAxis(
+                                  axisLine: const AxisLine(width: 0),
+                                  majorTickLines: const MajorTickLines(size: 0),
+                                  majorGridLines:
+                                      const MajorGridLines(width: 0),
+                                  minimum: _userProvider
+                                              .userdata.bodyStats!.length ==
+                                          0
+                                      ? 0
+                                      : _userProvider.userdata.bodyStats!.length >
+                                              1
+                                          ? _userProvider.userdata.bodyStats!
+                                              .reduce((BodyStat curr,
+                                                      BodyStat next) =>
+                                                  curr.weight! < next.weight!
+                                                      ? curr
+                                                      : next)
+                                              .weight
+                                          : _userProvider
+                                              .userdata.bodyStats![0].weight),
+                              tooltipBehavior: _tooltipBehavior,
+                              zoomPanBehavior: _zoomPanBehavior,
+                              legend: Legend(
+                                  isVisible: true,
+                                  position: LegendPosition.bottom,
+                                  textStyle: TextStyle(
+                                      color: Theme.of(context).primaryColorLight)),
+                              series: [
+                                LineSeries<BodyStat, DateTime>(
+                                  isVisibleInLegend: true,
+                                  color: Theme.of(context).primaryColorLight,
+                                  name: "목표",
+                                  dataSource: _userProvider.userdata.bodyStats!,
+                                  xValueMapper: (BodyStat sales, _) =>
+                                      DateTime.parse(sales.date!),
+                                  yValueMapper: (BodyStat sales, _) =>
+                                      sales.weight_goal!,
+                                ),
+                                // Renders line chart
+                                LineSeries<BodyStat, DateTime>(
+                                  isVisibleInLegend: true,
+                                  onCreateShader: (ShaderDetails details) {
+                                    return ui.Gradient.linear(
+                                        details.rect.topRight,
+                                        details.rect.bottomLeft,
+                                        color,
+                                        stops);
+                                  },
+                                  markerSettings: MarkerSettings(
+                                      isVisible: true,
+                                      height: 6,
+                                      width: 6,
+                                      borderWidth: 3,
+                                      color: Theme.of(context).primaryColor,
+                                      borderColor:
+                                          Theme.of(context).primaryColor),
+                                  name: "몸무게",
+                                  color: Theme.of(context).primaryColor,
+                                  width: 5,
+                                  dataSource: _userProvider.userdata.bodyStats!,
+                                  xValueMapper: (BodyStat sales, _) =>
+                                      DateTime.parse(sales.date!),
+                                  yValueMapper: (BodyStat sales, _) =>
+                                      sales.weight!,
+                                ),
+                              ]))
                       : Container(),
                 ],
               )),
@@ -461,9 +545,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
           (userWeight - _userProvider.userdata.bodyStats.last.weight)
               .toStringAsFixed(1) +
           "kg 증가했어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 분발이 필요해요";
       } else if (_userProvider.userdata.bodyStats.last.weight <
@@ -479,9 +561,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
           (userWeight - _userProvider.userdata.bodyStats.last.weight)
               .toStringAsFixed(1) +
           "kg 감소했어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 성공중 이에요";
       } else if (_userProvider.userdata.bodyStats.last.weight <
@@ -493,9 +573,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
       }
     } else {
       weightChange = "몸무게가 유지 되었어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
+      if (_userProvider.userdata.bodyStats.last.weight >
           _userProvider.userdata.bodyStats.last.weight_goal) {
         weightSuccess = "감량에 분발이 필요해요";
       } else if (_userProvider.userdata.bodyStats.last.weight <
@@ -583,7 +661,65 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
       child: SizedBox(
           width: deviceWidth * 2 / 3,
           height: 200,
-          child: HistoryChart(exercise:false, rows:<Sample>[for(final BodyStat r in _userProvider.userdata.bodyStats!) (date:DateTime.parse(r.date!),actual:r.weight!,goal:r.weight_goal)], gradient:LinearGradient(begin:Alignment.topRight,end:Alignment.bottomLeft,colors:color,stops:stops))),
+          child: SfCartesianChart(
+              plotAreaBorderWidth: 0,
+              primaryXAxis: DateTimeAxis(
+                majorGridLines: const MajorGridLines(width: 0),
+                majorTickLines: const MajorTickLines(size: 0),
+                axisLine: const AxisLine(width: 0),
+              ),
+              primaryYAxis: NumericAxis(
+                  axisLine: const AxisLine(width: 0),
+                  majorTickLines: const MajorTickLines(size: 0),
+                  majorGridLines: const MajorGridLines(width: 0),
+                  minimum: _userProvider.userdata.bodyStats!.length == 0
+                      ? 0
+                      : _userProvider.userdata.bodyStats!.length > 1
+                          ? _userProvider.userdata.bodyStats!
+                              .reduce((BodyStat curr, BodyStat next) =>
+                                  curr.weight! < next.weight! ? curr : next)
+                              .weight
+                          : _userProvider.userdata.bodyStats![0].weight),
+              tooltipBehavior: _tooltipBehavior,
+              zoomPanBehavior: _zoomPanBehavior,
+              legend: Legend(
+                  isVisible: true,
+                  position: LegendPosition.bottom,
+                  textStyle:
+                      TextStyle(color: Theme.of(context).primaryColorLight)),
+              series: [
+                LineSeries<BodyStat, DateTime>(
+                  isVisibleInLegend: true,
+                  color: Theme.of(context).primaryColorLight,
+                  name: "목표",
+                  dataSource: _userProvider.userdata.bodyStats!,
+                  xValueMapper: (BodyStat sales, _) =>
+                      DateTime.parse(sales.date!),
+                  yValueMapper: (BodyStat sales, _) => sales.weight_goal!,
+                ),
+                // Renders line chart
+                LineSeries<BodyStat, DateTime>(
+                  isVisibleInLegend: true,
+                  onCreateShader: (ShaderDetails details) {
+                    return ui.Gradient.linear(details.rect.topRight,
+                        details.rect.bottomLeft, color, stops);
+                  },
+                  markerSettings: MarkerSettings(
+                      isVisible: true,
+                      height: 6,
+                      width: 6,
+                      borderWidth: 3,
+                      color: Theme.of(context).primaryColor,
+                      borderColor: Theme.of(context).primaryColor),
+                  name: "몸무게",
+                  color: Theme.of(context).primaryColor,
+                  width: 5,
+                  dataSource: _userProvider.userdata.bodyStats!,
+                  xValueMapper: (BodyStat sales, _) =>
+                      DateTime.parse(sales.date!),
+                  yValueMapper: (BodyStat sales, _) => sales.weight!,
+                ),
+              ])),
     ));
   }
 
@@ -898,7 +1034,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                 SizedBox(
                   width: deviceWidth / 3 - 20,
                   child: Text(
-                      (bodyStat.weight_goal?.toStringAsFixed(1) ?? '—') +
+                      bodyStat.weight_goal.toStringAsFixed(1) +
                           "${userdata.weight_unit}",
                       textScaleFactor: 1.3,
                       style:

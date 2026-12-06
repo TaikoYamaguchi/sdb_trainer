@@ -15,7 +15,7 @@ import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:provider/provider.dart';
 import 'package:kakao_flutter_sdk/kakao_flutter_sdk.dart';
-import 'package:sdb_trainer/src/utils/google_account_prompt.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/src/utils/firebase_fcm.dart';
@@ -344,21 +344,33 @@ class LoginPageState extends State<LoginPage> {
     }
   }
 
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: [
+      'email',
+    ],
+  );
+
   Future<void> _loginGooglePressed() async {
-    if (isLoading) return;
-    setState(() => isLoading = true);
     try {
-      final account = await GoogleAccountPrompt.platform.select();
-      if (!mounted || account == null) return;
-      _userEmailCtrl.text = account.email;
-      _userProvider.setUserKakaoEmail(account.email);
-      _userProvider.setUserKakaoImageUrl(account.photo);
-      _userProvider.setUserKakaoName(account.name);
-      await _loginkakaoCheck();
-    } catch (_) {
-      if (mounted) showToast("구글 로그인에 실패했습니다. 다시 시도해주세요.");
-    } finally {
-      if (mounted) setState(() => isLoading = false);
+      await _googleSignIn.signIn();
+      GoogleSignInAccount? user = _googleSignIn.currentUser;
+      print(user);
+      if (user != null) {
+        try {
+          _userEmailCtrl.text = user.email;
+          _userProvider.setUserKakaoEmail(user.email);
+          _userProvider.setUserKakaoImageUrl(user.photoUrl);
+          _userProvider.setUserKakaoName(user.displayName);
+          _loginkakaoCheck();
+        } catch (error) {
+          showToast("구글 권한을 확인 해주세요");
+          print('사용자 정보 요청 실패 $error');
+        }
+      } else {
+        showToast("구글 권한을 확인 해주세요");
+      }
+    } catch (error) {
+      print(error);
     }
   }
 
@@ -487,7 +499,7 @@ class LoginPageState extends State<LoginPage> {
     }
   }
 
-  Future<void> _loginkakaoCheck() async {
+  void _loginkakaoCheck() async {
     const storage = FlutterSecureStorage();
     try {
       String? storageEmail = await storage.read(key: "sdb_email");

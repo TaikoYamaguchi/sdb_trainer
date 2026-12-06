@@ -1,10 +1,13 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
-Future<void> fcmSetting() async {
+void fcmSetting() async {
+  // firebase core 기능 사용을 위한 필수 initializing
+  await Firebase.initializeApp();
 
   await FirebaseMessaging.instance.requestPermission(
       alert: true,
@@ -36,7 +39,30 @@ Future<void> fcmSetting() async {
           AndroidFlutterLocalNotificationsPlugin>()
       ?.createNotificationChannel(channel);
 
-  _foregroundChannel = channel;
+  await flutterLocalNotificationsPlugin.initialize(const InitializationSettings(
+      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      iOS: DarwinInitializationSettings(
+          onDidReceiveLocalNotification: onDidReceiveLocalNotification)));
+
+  // foreground 푸시 알림 핸들링
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    RemoteNotification? notification = message.notification;
+    AndroidNotification? android = message.notification?.android;
+    if (notification != null && android != null) {
+      flutterLocalNotificationsPlugin.show(
+          notification.hashCode,
+          notification.title,
+          notification.body,
+          NotificationDetails(
+            android: AndroidNotificationDetails(
+              channel.id,
+              channel.name,
+              channelDescription: channel.description,
+              icon: android.smallIcon,
+            ),
+          ));
+    }
+  });
 
   // 사용자가 푸시 알림을 허용했는지 확인 (optional)
   SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -46,17 +72,23 @@ Future<void> fcmSetting() async {
     FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
         alert: false, badge: false, sound: false);
     UserFCMTokenEdit(fcmToken: "").patchUserFCMToken();
+    print("fcm token deleted");
   } else {
     final isFCMEnabled = await prefs.getBool('FCM_ENABLED');
+    print("this is token");
+    print("fcm enabled: $isFCMEnabled");
     if (isFCMEnabled == null || isFCMEnabled) {
       // firebase token 발급
       String? firebaseToken = await FirebaseMessaging.instance.getToken();
       const storage = FlutterSecureStorage();
+      print("firebaseToken: $firebaseToken");
 
       if (firebaseToken != null) {
         try {
           String? stored_fcm_token = await storage.read(key: "sdb_fcm_token");
+          print("stored_fcm_token: $stored_fcm_token");
           if (stored_fcm_token == firebaseToken) {
+            print("fcm_token 일치");
             null;
             UserFCMTokenEdit(fcmToken: firebaseToken).patchUserFCMToken();
             await storage.write(key: "sdb_fcm_token", value: firebaseToken);
@@ -75,20 +107,5 @@ Future<void> fcmSetting() async {
   }
 }
 
-AndroidNotificationChannel? _foregroundChannel;
-
-Future<void> presentForegroundMessage(RemoteMessage message) async {
-  final channel = _foregroundChannel;
-  final notification = message.notification;
-  final android = notification?.android;
-  if (channel == null || notification == null || android == null) return;
-  await FlutterLocalNotificationsPlugin().show(
-    id: notification.hashCode,
-    title: notification.title,
-    body: notification.body,
-    notificationDetails: NotificationDetails(
-      android: AndroidNotificationDetails(channel.id, channel.name,
-          channelDescription: channel.description, icon: android.smallIcon),
-    ),
-  );
-}
+void onDidReceiveLocalNotification(
+    int id, String? title, String? body, String? payload) async {}
