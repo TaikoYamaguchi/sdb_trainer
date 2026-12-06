@@ -14,10 +14,12 @@ jobs:
       matrix:
         include:
           - storage: '9.2.2'
+            format: CBC
             source: '2fb329303f3863d2c5846e54b2985c52d2fe6ba1'
             sdk: '3.22.3'
             revision: 'b0850beeb25f6d5b10426284f506557f66181b36'
           - storage: '10.0.0'
+            format: GCM
             source: 'b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f'
             sdk: '3.50.2'
             revision: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
@@ -25,6 +27,7 @@ jobs:
     timeout-minutes: 55
     env:
       API: '30'
+      PRIOR_FORMAT: ${{ matrix.format }}
       PRIOR_STORAGE: ${{ matrix.storage }}
       PRIOR_SOURCE: ${{ matrix.source }}
       PRIOR_SDK: ${{ matrix.sdk }}
@@ -39,7 +42,7 @@ jobs:
           cd "$RUNNER_TEMP/reviewed"
           git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
           git fetch --filter=blob:none --no-tags --depth=1 origin "$GITHUB_SHA" "$PRIOR_SOURCE"
-          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+          git restore --source="$GITHUB_SHA" --worktree -- docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java
           git clone --branch "$PRIOR_SDK" --depth 1 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$PRIOR_REVISION"
           export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter/bin:$JAVA_HOME_17_X64/bin:$PATH"
@@ -52,7 +55,7 @@ jobs:
           keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Synthetic U2 Rehearsal"
           cd "$RUNNER_TEMP/prior"
           flutter pub get --enforce-lockfile
-          flutter build apk --release --target-platform=android-x64 --build-number=121 --no-pub
+          flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
           apk=build/app/outputs/flutter-apk/app-release.apk
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$signer" verify --print-certs "$apk"

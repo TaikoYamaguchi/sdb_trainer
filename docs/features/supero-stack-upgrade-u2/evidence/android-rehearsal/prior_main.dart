@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:sdb_trainer/prior_restore.dart';
 import 'package:sdb_trainer/providers/themeMode.dart';
@@ -25,6 +26,20 @@ Future<void> main() async {
     final scenario = jsonDecode(await hello.transform(utf8.decoder).join());
     check(scenario['isolation'] == 'u2-api30-loopback', 'unexpected fixture');
     client.close();
+    if (scenario['mode'] == 'prior-cold') {
+      const expected = {
+        'sdb_email': account,
+        'sdb_token': 'synthetic-session-7',
+        'sdb_fontSize': '0.9',
+        'sdb_theme': 'dark',
+        'sdb_HomeExList': '["바벨 스쿼트","바벨 데드리프트","바벨 벤치 프레스"]',
+      };
+      final observed = await const MethodChannel('supero.lab/prior-reader')
+          .invokeMethod<String>('compare', expected);
+      const expectedFormat = String.fromEnvironment('U2_PRIOR_FORMAT');
+      check(expectedFormat.isNotEmpty && observed == '$expectedFormat:5', 'prior format/readback');
+      print('U2_LAB_READER_PASS $observed');
+    }
     await initLocalNotificationPlugin();
     await createPriorForegroundChannel();
     final theme = ThemeProvider();

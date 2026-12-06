@@ -134,6 +134,7 @@ if older:
     wrapper.write_text(re.sub(r'gradle-[0-9.]+-all.zip', 'gradle-8.4-all.zip', wrapper.read_text()))
     s = gradle.read_text().replace('compileOptions {', 'compileOptions {\n        coreLibraryDesugaringEnabled true')
     s = s.replace('minSdk = flutter.minSdkVersion', 'minSdk = 23')
+    s = s.replace('ndkVersion = flutter.ndkVersion', 'ndkVersion = "25.1.8937393"')
     s = s.replace('    buildTypes {', """    signingConfigs {
         rehearsal {
             storeFile file(System.getenv('U2_TEST_KEYSTORE'))
@@ -143,7 +144,13 @@ if older:
         }
     }
     buildTypes {""").replace('signingConfig = signingConfigs.debug','signingConfig = signingConfigs.rehearsal')
-    gradle.write_text(s + '\ndependencies { coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4" }\n')
+    gradle.write_text(s + """
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.0.4"
+    implementation "com.google.errorprone:error_prone_annotations:2.18.0"
+    implementation "com.google.code.findbugs:jsr305:3.0.2"
+}
+""")
 else:
     s=gradle.read_text().replace('compileOptions {','compileOptions {\n        isCoreLibraryDesugaringEnabled = true').replace('    buildTypes {','''    signingConfigs {
         create("rehearsal") {
@@ -163,5 +170,12 @@ put('android/app/src/main/res/xml/rehearsal_network.xml','''<network-security-co
   <base-config cleartextTrafficPermitted="false"/>
   <domain-config cleartextTrafficPermitted="true"><domain includeSubdomains="false">127.0.0.1</domain></domain-config>
 </network-security-config>''')
+# Compile the proposed read-only decoder beside each *actual previous* native plugin.
+# The harness checks its output before the prior Dart restore touches storage.
+native = 'android/app/src/main/java/com/it_nomads/fluttersecurestorage/'
+reader = 'third_party/flutter_secure_storage/android/src/main/java/com/it_nomads/fluttersecurestorage/PriorStorage.java'
+put(native + 'PriorStorage.java', (repo/reader).read_bytes())
+put(native + 'PriorReaderProbe.java', Path(__file__).with_name('PriorReaderProbe.java').read_bytes())
+put('android/app/src/main/kotlin/com/tk_lck/supero/MainActivity.kt', Path(__file__).with_name('PriorActivity.kt').read_bytes())
 put('lib/main.dart',Path(__file__).with_name('prior_main.dart').read_bytes())
 put('prior-inputs.json',json.dumps({'git':BASE,'sha256':inputs,'deltas':deltas},indent=2)+'\n')
