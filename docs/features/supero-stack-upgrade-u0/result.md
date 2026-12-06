@@ -1,4 +1,22 @@
-# U0 execution result — operator recovery in progress
+# U0 registry result for issue #5
+
+**needs_human — the released Python 3.15.2 target cannot resolve.** Firebase Admin 7.8.0 pins HTTPX to 0.28.1. The direct current release is 0.29.0. The exact stable build failed before pip check. Both the compatibility diagnostic and the upstream source with the fix passed pip check on Linux ARM64. A compatible stable Firebase release, or an explicit bounded version-policy exception, is needed before the strict target can be qualified. Recheck the released graph and independently review the resulting evidence on resume. [Target builds, commands and native constraints](freeze-status.md)
+
+| Registry field | Value |
+|---|---|
+| Repository, issue and base | TaikoYamaguchi/sdb_trainer #5, master, required ancestor ee6e6869d031b11dfc5d9ef20dfc5cbb108e1020 |
+| Queue job | job_20261206T080506Z_93cd4b12516f |
+| Run / item | run_supero_stack_upgrade_ee6e6869 / item_run_supero_stack_upgrade_ee6e6869_phase_1 |
+| Branch / PlaySpec | agent/issue-5-supero-u0 / supero-stack-upgrade-u0, mono-spec, implementation pending |
+| Outcome | No Draft PR. U0 exit and U1 start remain blocked. |
+
+G0's 44 negative checks and all five repaired positive tests passed in the independently inspected disposable environment. Full repaired backend pytest exited 1 with six passes, three failures and 13 setup errors. The original PostgreSQL JSON index startup failure and repaired results remain recorded separately. Root message, signup and unauthenticated route assertions failed; the 13 setup errors came from missing usernames in legacy fixtures. No application test or assertion was removed. The unchanged runtime source, manifests, independent raw results and cleanup evidence were reused. [Independent G0 execution and classifications](bootstrap-runtime-review.md)
+
+This retry verified all 79 registry candidates, every service image's two Linux CPU digests, Flutter and Dart release provenance, and the release/diagnostic graphs. Default Quill lost table cells, numeric image references and video markup. A separately proposed WebView/editor graph resolved with enforced lock, ten synthetic desktop editor checks and one synthetic keyboard test. Native OS/device behavior and the app Flutter suite remain unexecuted. The proposed native floors affect Android API 23 and iOS versions below 15; the support decision belongs with the downstream platform work. The auxiliary execution contract is still unknown and handed to U9. [Mobile replacement proposal](editor-handoff.md) · [Raw evidence hashes](evidence/freeze-v3/SHA256SUMS)
+
+Changes for this job are confined to U0 evidence and documentation. No runtime repair, production manifest, original test, lock or schema changed in this retry. Rollback of this retry is an evidence-commit revert. No DB or Compose project was created in this retry. The earlier reviewed JSON repair and its original evidence remain available on the branch.
+
+## Earlier operator recovery
 
 Current author /root; task `supero-stack-upgrade-u0`, phase implementation. Same run/item/worktree as historical record below. Prior queue job is historical needs-human; reviewed v3 payload is being registered for a new retry. No Draft PR or U0 completion yet.
 
