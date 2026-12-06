@@ -2,71 +2,78 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u2",
   "phaseId": "tech_spec_validate",
-  "result": "approved",
-  "score": 98,
-  "blockers": [],
-  "summary": "Independent reviewer /root/u2_spec_review, separate from author /root, evaluated revision 192403d82e658c7be7a79b875aea32fb26e66133, raw spec SHA-256 a02a4f1b6989ac892d590b88b544dc7c952263cacc19fb905bab2ed033b5a1f9. No blocking spec findings remain. All three blockers and the medium finding at 36f69a8e were resolved in the current text. Low implementation detail: distinguish cleanup of temporary migration bookkeeping from deletion of original values when instrumenting the recovery assertions. The monitored invariant is no lost original value/key under failure and retry. Low reproducibility detail: preserve the official Gradle distribution/JAR checksum retrieval provenance with the actual wrapper implementation. Confirmed the two unchanged outer source hashes and the native/Dart settings described in the evidence. The U0 chart rights-or-equivalence condition, Android API 23 impact/disposition and qualified old test build/device are open product prerequisites. Tech spec approval allows planning. It gives no authority to use Syncfusion, adopt the floor, start product changes before the operator's chart precondition, or claim release and device validation. No new chart test was run. All four chart input hashes matched the previous independent run; enforced pub resolution passed and the raw chart probe had two passes and two failures, matching test log SHA-256 4765ece93a846b0ecce9121454dced5ad82685d4af20f37c335bf6906d4c32d5. No Android compile, app suite, device migration, provider test, commercial entitlement verification or deployment was performed here. Reviewed artifacts were read-only.",
+  "result": "needs_revision",
+  "score": 91,
+  "blockers": [
+    "F1 HIGH/BLOCKER — spec Session and plugin behavior says accepted email/token plus successful persistence establish a session and asks to handle partial writes, but does not define a durable authoritative session commit/revocation condition or deterministic cold-start recovery for login/logout interruption. Current user_repository.dart writes sdb_email then sdb_token separately, and containment-review.md finding4 documents native SharedPreferences apply() returning without durable-commit acknowledgement. A process death after the first write or first logout deletion can leave a mixed pair or resurrect a session. The spec explicitly defines durable replace/readback for migration, but not these normal session writes/clears. Smallest patch: choose the authoritative committed-session/revocation rule and durable completion semantics; define first/second write and clear interruption, commit-failure, foreground/background concurrent recovery outcomes, protected-navigation result and unrelated-data preservation. Require native process-death/restart and disk-failure tests at each such boundary, not only fake Dart exceptions or migration faults.",
+    "F2 MEDIUM/BLOCKER — spec toolchain row line19 still says proposed min24 and asks for impact or owner disposition before adoption, and its final device criterion makes API24 launch conditional. Actual issue7 execution supplement already explicitly selects minSdk24 under operator authority, records unknown API23 population and no API23 update, and requires API24 launch; android-entry-review.md confirms no new support decision is needed. This is an unresolved contradiction in the evaluated implementation/acceptance contract, not a request for additional owner approval. Smallest patch: bind the existing operator disposition and impact/U9/PR handoff into the spec; fix minSdk24 as selected and require actual isolated API24 launch unconditionally. Preserve the known API23 exclusion and unknown install count without inventing a census."
+  ],
+  "summary": "Independent reviewer /root/playspec_independent_review; author/editor /root. Reviewed fixed commit 2a81fd7974e7ff8b4746a962cc7dce12be10932f and raw spec SHA256 d609a7ffae95cb5f03ef06eb8858f45f145106425a0edfd9638813215f5b46be. Severity-ordered findings: F1 high durable session-authority/revocation and process-death recovery contract missing; F2 medium current minSdk24 disposition remains contradictory in the spec. Verdict needs_revision, 91/100, two unresolved artifact-readiness blockers. No product behavior was executed or judged passing. The corrected prior-only CI47649638169 was independently queried: success at0b3aa8df, and its scope is prior seed/cold restart only, not candidate update. Existing native storage reviews informed concrete failure paths rather than supplying approval scores. Reviewed total/phase hashes match pinned5d8bfe42/85b56e29. Official prompt/schema/current phase and live issue7 supplement were read. Read actual Flutter login/repository/logout/main/notification and Android entry declarations plus chart/storage/prior-device evidence. Official Flutter platform table confirms supported Android24–37 and unsupported23; current public storage registry still lists11.2.0. Limits: static spec readiness only; no app/native/DB/provider/build/device fault execution, no credentials/data access for runtime, no task completion or source edits. Only this report was written. A future implementation or proposed fix does not resolve either blocker until the amended spec is independently re-reviewed.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 30,
+      "earned": 27,
       "max": 30,
       "evidence": [
-        "Spec lines 24 and 26 match kakao_flutter_sdk_auth 2.1.0 AndroidManifest.xml/AuthCodeHandlerActivity/RedirectReceiverActivity and flutter_local_notifications 23.0.4 initialize returning Future<bool?>. Classpath/merged release and unique filter checks catch stale receivers.",
-        "Native registration and release signing identity, SDK 3.50.2, AGP 9.3.1, compile 37/target 36, session exchange and time-of-clear constraints preserve the requested flow."
+        "spec.md:19 and Exit evidence: selected SDK/API floor facts are correct, but the existing operator disposition is still presented as pending; issue7 supplement explicitly chooses24 and android-entry-review.md corroborates it.",
+        "spec Session and plugin behavior correctly identifies accepted server exchange, existing storage namespace/cipher and all18 construction sites; actual user_repository.dart sequential key writes make interrupted-pair correctness material.",
+        "Corrected hosted run47649638169 success was independently confirmed; prior-device-review.md explicitly limits it to prior-only API30 seed/restart."
       ],
-      "deductions": "Full credit. Native callback, plugin registration and initialization outcome now have explicit accepted and failed paths."
+      "deductions": "-2 for missing deterministic normal session commit/revocation recovery semantics; -1 for stale/conditional support-floor contract."
     },
     {
       "name": "contracts",
-      "earned": 24,
+      "earned": 22,
       "max": 25,
       "evidence": [
-        "Spec lines 28 and 34 designate one native/Dart sandbox identity across foreground/background, Firebase fallback, Kakao callback and ads, plus one non-destructive secure-storage configuration for 18 callers with legacy namespace/file/cipher identity.",
-        "Editor/keyboard/store boundaries, chart series/gesture/provider contract, U1 API fixture and SDK settings remain tied to existing files. Gradle bin and JAR digests are specified."
+        "Pinned outer specification5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac match actual files.",
+        "Storage migration mandates retaining a recoverable original until durable verified replacement and same namespace/cipher; however normal login/logout authoritative durable state is unspecified (F1).",
+        "Actual issue7 support-floor decision must be mapped literally into spec entry/acceptance criteria (F2). U2 app identity, APK/AAB ownership, no production/provider authority and U3/U4/U9 boundaries are explicit."
       ],
-      "deductions": "One point for the absence of a recorded official checksum response/reference directly associated with the new wrapper hashes. Recheck them during wrapper generation."
+      "deductions": "-2 for unspecified durable authoritative session validity/revocation contract; -1 for contradictory floor/acceptance decision."
     },
     {
       "name": "failure_handling",
-      "earned": 20,
+      "earned": 18,
       "max": 20,
       "evidence": [
-        "Spec lines 26–34 reject false/null/throw initialization, invalid provider configuration and stale session completion. The simulator must reject bad config before native init, deny egress and prove no provider methods were reached.",
-        "AndroidOptions resetOnError=false, migrateOnAlgorithmChange=true, migrateWithBackup=true correspond to the candidate plugin and prevent the default delete-on-error behavior. Existing account-only deletion, sentinel retention, retry, protected routing and cold start are exercised."
+        "Spec requires error without mutation for unreadable stores, preserves unknown/historical representations, rejects null/false notification initialization, guards late login/logout completion, and retains originals across migration interruption.",
+        "secure-storage-containment-review.md finding4 and actual sequential auth-key writes distinguish fake exceptions/in-memory readback from process-loss and disk persistence failures; the missing normal-write/clear recovery rule is F1.",
+        "Device/network/provider identity isolation, same disposable signer, no reset between update versions, blocked unknown resources/configuration and rollback evidence are specified."
       ],
-      "deductions": "Full credit. The newly specified failure behaviors address the source-backed counterexamples."
+      "deductions": "-2 because normal session commit/clear crash and disk-failure recovery cannot be implemented against a decided authoritative outcome yet."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Current spec defines merged receiver and DEX checks; synthetic positive/canceled callback; null/false/throw notification tests; provider mismatch in either startup isolate; actual interrupted old-to-new store migration plus fake adapter cases.",
-        "Actual app analysis, tests, release APK/AAB and same-signer update on disposable hardware/emulation remain required. Unchanged independent chart probe demonstrates that direct substitution loses two gestures."
+        "Actual app analyze/test/release APK+AAB, fresh checkout wrapper verification, merged manifest/DEX callback validation, signed prior/candidate in-place update and synthetic provider/network negative cases are required.",
+        "Spec covers original repository workout serialization, unrelated sentinel/theme, old10.0.0 and9.2.2 inputs, migration interrupt/retry and foreground/background paths; no scratch-only success can satisfy U2 exit.",
+        "F1 requires explicit native interruption tests at normal auth-pair write/clear durable boundaries, and F2 must make selected API24 launch unconditional."
       ],
-      "deductions": "One point because the migration test leaves the exact instrumentation boundary for destructive key operations to the implementer. The durable acceptance oracle is explicit."
+      "deductions": "-1 for under-specified native login/logout process-death/durability test oracle, beyond migration and Dart fake failures."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "The U0 operator license condition remains binding with independent OSS qualification as an alternative. The unsupported API 23 floor, device update fixture and Phase U3/U4/U9 duties remain explicit.",
-        "No source code, external service, PlaySpec task progression or app runtime was touched during this review."
+        "AppID com.tk_lck.supero, existing version semantics, user-data retention, isolated identities/signers and no deployment/production access are preserved. U2 owns compile-critical adapters, chart predicate and meaningful offline tests; iOS/provider/device full flow remain U3/U4 and overallG3/U9.",
+        "Commercial chart eligibility is not inferred; qualified OSS adapter is required before adoption. Current partial scratch observations are not called product qualification. No unrelated redesign or cleanup required."
       ],
-      "deductions": "Full credit. Design, implementation and downstream device/provider validation have separate evidence requirements."
+      "deductions": "None; declared scope and handoff boundaries are appropriate."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
+      "sha256": "d609a7ffae95cb5f03ef06eb8858f45f145106425a0edfd9638813215f5b46be"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The revision corrects the earlier source-contract gaps. Remaining deductions apply to wrapper provenance and migration test instrumentation."
-  },
-  "artifacts": [
-    {
-      "path": "docs/features/supero-stack-upgrade-u2/spec.md",
-      "sha256": "a02a4f1b6989ac892d590b88b544dc7c952263cacc19fb905bab2ed033b5a1f9"
-    }
-  ]
+    "summary": "The evaluated spec leaves native normal-session durability/recovery semantics incomplete despite the recorded containment finding, and retains a pending support-floor decision after issue7 explicitly resolved it. These are current artifact contract gaps; no authoring/workflow prompt defect or owner-permission deficit is inferred."
+  }
 }
