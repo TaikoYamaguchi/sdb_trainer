@@ -40,7 +40,7 @@ See `evidence/wire-diff.json`, `responses-diff.json`, and their complete before/
 
 ## Commands and outcomes
 
-The no-cache package-only build used `docker --context colima build --no-cache --progress plain -t supero-u1-pins:115febeada22 - < docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible.Dockerfile`. It passed the package installation and pip check. The actual runtime Dockerfile was independently exercised by the guarded Compose build path in the author run. The same frozen baseline service digests were verified locally after Docker Hub returned HTTP 429 on a repeated tag lookup.
+The no-cache package-only build used `docker --context colima build --no-cache --progress plain -t supero-u1-pins:115febeada22 - < docs/features/supero-stack-upgrade-u0/evidence/freeze-v3/python-compatible.Dockerfile`. It passed the package installation and pip check. The author run then built the actual runtime Dockerfile through guarded Compose. The same frozen baseline service digests were verified locally after Docker Hub returned HTTP 429 on a repeated tag lookup.
 
 Run from the issue worktree with `python3 scripts/u0_baseline.py prepare`, `python3 scripts/u0_baseline.py run TOKEN`, then `python3 scripts/u0_baseline.py cleanup TOKEN` after captures. Prepare stages allowlisted source with a synthetic JWT key and disabled SMS. Run invokes `python3 scripts/u0_negative.py` before starting services, then `python --version`, `python -m pip freeze`, `python -m pip check`, `python u0_probe.py`, `python -m pytest -v --tb=line app/tests/test_u0_safety.py` and `python -m pytest` from /app, the isolated backend workdir. The original U0 harness used `python -m pytest -v --tb=line` for its full suite.
 
