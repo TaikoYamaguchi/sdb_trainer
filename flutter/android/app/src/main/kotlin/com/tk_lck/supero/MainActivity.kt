@@ -30,7 +30,9 @@ class MainActivity: FlutterActivity() {
                 }
             }
         }
-        GoogleMobileAdsPlugin.registerNativeAdFactory(flutterEngine, "adFactoryExample", NativeAdFactoryExample( LayoutInflater.from(context)))
+        check(GoogleMobileAdsPlugin.registerNativeAdFactory(
+            flutterEngine, "adFactoryExample", NativeAdFactoryExample(LayoutInflater.from(context))
+        )) { "Native ad factory registration failed" }
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

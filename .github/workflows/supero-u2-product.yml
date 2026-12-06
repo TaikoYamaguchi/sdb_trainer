@@ -42,6 +42,8 @@ jobs:
           set -euo pipefail
           export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter-sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
           cd "$RUNNER_TEMP/product-checkout/flutter"
+          android/gradlew -p android :app:dependencies --configuration releaseRuntimeClasspath --console=plain > "$RUNNER_TEMP/u2-runtime.txt"
+          grep -E 'com.kakao.sdk:|com.google.firebase:firebase-(bom|messaging|analytics)|com.google.android.gms:play-services-ads' "$RUNNER_TEMP/u2-runtime.txt"
           flutter build apk --release --no-pub --build-number 122
           flutter build appbundle --release --no-pub --build-number 122
           apk=build/app/outputs/flutter-apk/app-release.apk
