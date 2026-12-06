@@ -73,7 +73,9 @@ Future<void> setUpPushLifecycle() async {
     }
     if (stored?.state == PushState.released) return;
     if (stored?.state == PushState.active && prefs.getBool('commentNotification') != false &&
-        stored!.matches(await AccountSessions.platform.active())) return;
+        stored!.matches(await AccountSessions.platform.active())) {
+      return;
+    }
     _quarantineOnLaunch(stored?.id);
   } catch (_) {
     _quarantineOnLaunch(null);
