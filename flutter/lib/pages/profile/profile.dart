@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/pages/profile/appNotification.dart';
@@ -66,9 +67,18 @@ class _ProfileState extends State<Profile> {
     );
   }
 
-  void _sendEmail() async {
-    String body = await _getEmailBody();
-    var _userProvider = Provider.of<UserdataProvider>(context, listen: false);
+  bool _mailOpen = false;
+  bool _reviewOpen = false;
+
+  Future<void> _sendEmail() async {
+    if (_mailOpen) return;
+    _mailOpen = true;
+    final epoch = AccountSessions.platform.epoch;
+    final route = ModalRoute.of(context);
+    final name = context.read<UserdataProvider>().userdata.nickname;
+    try {
+    final body = await _getEmailBody();
+    if (!mounted || route?.isCurrent != true || !AccountSessions.platform.current(epoch)) return;
     final Email email = Email(
       body: body,
       subject: '[Supero 문의]',
@@ -79,14 +89,16 @@ class _ProfileState extends State<Profile> {
       isHTML: false,
     );
 
-    try {
       await FlutterEmailSender.send(email);
     } catch (error) {
+      if (!mounted || route?.isCurrent != true || !AccountSessions.platform.current(epoch)) return;
       String title =
-          "${_userProvider.userdata.nickname}님 죄송합니다😭 \n\n기본 메일 앱을 사용할 수 없기 때문에 앱에서 바로 문의를 전송하기 어려운 상황입니다";
+          "${name}님 죄송합니다😭 \n\n기본 메일 앱을 사용할 수 없기 때문에 앱에서 바로 문의를 전송하기 어려운 상황입니다";
       String message =
           "아래 이메일로 연락주시면 친절하게 답변해드릴게요 :)\n\n- 이메일 : supero.corp@gmail.com";
       displayErrorAlert(context, title, message);
+    } finally {
+      _mailOpen = false;
     }
   }
 
@@ -270,10 +282,18 @@ class _ProfileState extends State<Profile> {
                         ])))),
         GestureDetector(
             onTap: () async {
-              final InAppReview inAppReview = InAppReview.instance;
-              inAppReview.openStoreListing(
-                appStoreId: '6444859542',
-              );
+              if (_reviewOpen) return;
+              _reviewOpen = true;
+              final route = ModalRoute.of(context);
+              try {
+                await InAppReview.instance.openStoreListing(appStoreId: '6444859542');
+              } catch (_) {
+                if (mounted && route?.isCurrent == true) {
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('스토어를 열 수 없습니다.')));
+                }
+              } finally {
+                _reviewOpen = false;
+              }
             },
             child: Container(
                 width: MediaQuery.of(context).size.width,

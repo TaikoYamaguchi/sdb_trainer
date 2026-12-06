@@ -46,6 +46,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
 
   Future<void> _submit() async {
     if (_busy || !_ready) return;
+    final route = ModalRoute.of(context);
     final submission = _submission ??= context.read<NotificationdataProvider>().beginSubmission(onProgress: (sent, total) {
       if (mounted && total > 0) setState(() => _progress = (sent / total).clamp(0.0, 1.0));
     });
@@ -57,9 +58,9 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
       _draft = draft;
       await submission.submit(draft);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('등록완료')));
+      if (mounted && route?.isCurrent == true) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('등록완료')));
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || route?.isCurrent != true) return;
       final message = submission.needsInspection ? '처리 결과를 확인할 수 없습니다. 공지 목록을 확인해주세요.' : submission.createdId == null ? '공지사항을 등록할 수 없습니다.' :
           '공지사항이 등록되었습니다. 이미지 업로드를 다시 시도해주세요.';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));

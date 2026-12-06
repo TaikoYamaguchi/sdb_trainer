@@ -48,21 +48,22 @@ Future<void> _getUserImage(ImageSource source, BuildContext context) async {
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
   final user = context.read<UserdataProvider>();
+  final route = ModalRoute.of(context);
   try {
     final account = await sessions.active();
-    if (!context.mounted || !sessions.current(epoch)) return;
+    if (!context.mounted || route?.isCurrent != true || !sessions.current(epoch)) return;
     final file = await ImagePicker().pickImage(source: source, imageQuality: 30);
-    if (file == null || !context.mounted || !sessions.current(epoch)) return;
+    if (file == null || !context.mounted || route?.isCurrent != true || !sessions.current(epoch)) return;
     final result = await showDialog<User>(
       context: context,
       barrierDismissible: false,
       builder: (_) => _ProfileUpload(file: file.path, owner: account, epoch: epoch),
     );
     if (result != null && context.mounted && sessions.current(epoch) && await sessions.stillActive(account)) {
-      if (context.mounted && sessions.current(epoch)) user.setUserdata(result);
+      if (context.mounted && route?.isCurrent == true && sessions.current(epoch)) user.setUserdata(result);
     }
   } catch (_) {
-    if (context.mounted && sessions.current(epoch)) {
+    if (context.mounted && route?.isCurrent == true && sessions.current(epoch)) {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
     }
   }
@@ -316,7 +317,8 @@ void displayShareAlert(context, title, message) {
       });
 }
 
-Widget _shareConfirmButton(context) {
+Widget _shareConfirmButton(BuildContext context) {
+  var sharing = false;
   return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: TextButton(
@@ -333,7 +335,10 @@ Widget _shareConfirmButton(context) {
             padding: const EdgeInsets.all(12.0),
           ),
           onPressed: () async {
-// _onShare method:
+            if (sharing) return;
+            final route = ModalRoute.of(context);
+            sharing = true;
+            try {
             final box = context.findRenderObject() as RenderBox?;
 
             const appStoreURL =
@@ -344,7 +349,14 @@ Widget _shareConfirmButton(context) {
                 "Supero에서 같이 운동해요💪\n\n운동과 기록도 하고 무게도 올리고 공유 할 수 있어요😁\n\n아래 눌러서 설치해요\n\n- PlayStore : $playStoreURL\n\n- AppStore : $appStoreURL",
                 sharePositionOrigin:
                     box!.localToGlobal(Offset.zero) & box.size);
-            Navigator.of(context, rootNavigator: true).pop();
+            if (context.mounted && route?.isCurrent == true) Navigator.of(context, rootNavigator: true).pop();
+            } catch (_) {
+              if (context.mounted && route?.isCurrent == true) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공유할 수 없습니다.')));
+              }
+            } finally {
+              sharing = false;
+            }
           },
           child: Text("공유하기",
               style: TextStyle(

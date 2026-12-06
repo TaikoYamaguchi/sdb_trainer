@@ -664,11 +664,29 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  void _captureFeed() async {
+  bool _sharing = false;
+  Future<void> _share(Future<void> Function(bool Function()) send) async {
+    if (_sharing) return;
+    _sharing = true;
+    final epoch = AccountSessions.platform.epoch;
+    final route = ModalRoute.of(context);
+    bool current() => mounted && route?.isActive == true && AccountSessions.platform.current(epoch);
+    try {
+      await send(current);
+    } catch (_) {
+      if (mounted && current()) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공유할 수 없습니다.')));
+    } finally {
+      _sharing = false;
+    }
+  }
+
+  Future<void> _captureFeed(bool Function() current) async {
     final RenderRepaintBoundary renderRepaintBoundary =
         repaintkey.currentContext!.findRenderObject() as RenderRepaintBoundary;
     var image = await renderRepaintBoundary.toImage(pixelRatio: 3);
     final byteData = await image.toByteData(format: ImageByteFormat.png);
+    image.dispose();
+    if (!current()) return;
     Uint8List data = byteData!.buffer.asUint8List();
 
     final dir = Platform.isAndroid
@@ -706,7 +724,7 @@ class FeedCardState extends State<FeedCard> {
 
     List<XFile> xlist = [];
     xlist.add(XFile(file2.path));
-    Share.shareXFiles(xlist);
+    if (current()) await Share.shareXFiles(xlist);
     //generate(file);
   }
 
@@ -771,7 +789,7 @@ class FeedCardState extends State<FeedCard> {
                 title: Text("사진공유",
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight))),
-            onTap: () async {
+            onTap: () => _share((current) async {
               List<XFile> imageFilelist = [];
               final _cachemanager = DefaultCacheManager();
               for (int i = 0; i < SDBdata.image.length; i++) {
@@ -779,12 +797,13 @@ class FeedCardState extends State<FeedCard> {
                     await _cachemanager.getSingleFile(SDBdata.image[i]);
                 imageFilelist.add(XFile(_file.path));
               }
-              _photoInfo["feedList"] == widget.feedListCtrl &&
-                      _photoInfo["feedVisible"] == true &&
-                      SDBdata.image.length != 0
-                  ? Share.shareXFiles(imageFilelist)
-                  : Share.share(SDBdata.comment);
-            }),
+              if (!current()) return;
+              if (_photoInfo["feedList"] == widget.feedListCtrl && _photoInfo["feedVisible"] == true && imageFilelist.isNotEmpty) {
+                await Share.shareXFiles(imageFilelist);
+              } else {
+                await Share.share(SDBdata.comment);
+              }
+            })),
         PopupMenuItem(
             child: ListTile(
                 contentPadding:
@@ -794,9 +813,7 @@ class FeedCardState extends State<FeedCard> {
                 title: Text("피드공유",
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight))),
-            onTap: () async {
-              _captureFeed();
-            }),
+            onTap: () => _share(_captureFeed)),
         PopupMenuItem(
             child: ListTile(
                 contentPadding:
