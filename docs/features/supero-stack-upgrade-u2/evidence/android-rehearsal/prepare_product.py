@@ -36,9 +36,45 @@ google = {'project_info': {'project_number':sender,'project_id':project,'storage
                      'api_key':[{'current_key':test_key}]}],'configuration_version':'1'}
 (app/'android/app/google-services.json').write_text(json.dumps(google))
 (app/'lib/firebase_options.dart').write_text(f"""import 'package:firebase_core/firebase_core.dart';
+class InvalidLabConfiguration implements Exception {{}}
 class DefaultFirebaseOptions {{
-  static const currentPlatform = FirebaseOptions(apiKey: '{test_key}', appId: '{app_id}',
+  static const expected = FirebaseOptions(apiKey: '{test_key}', appId: '{app_id}',
     messagingSenderId: '{sender}', projectId: '{project}');
+  static FirebaseOptions? currentPlatform = expected;
+  static int nativeInitializations = 0;
+
+  static Future<void> initialize(FirebaseOptions? options) async {{
+    if (options == null || options.apiKey != expected.apiKey || options.appId != expected.appId ||
+        options.messagingSenderId != expected.messagingSenderId || options.projectId != expected.projectId) {{
+      throw InvalidLabConfiguration();
+    }}
+    nativeInitializations++;
+    await Firebase.initializeApp(options: options);
+  }}
+
+  static Future<void> checkRejections(Future<void> Function() startup,
+      Future<void> Function() background) async {{
+    final before = nativeInitializations;
+    var rejections = 0;
+    try {{
+      for (final invalid in [null, expected.copyWith(projectId: 'demo-unrelated')]) {{
+        currentPlatform = invalid;
+        for (final initialize in [startup, background]) {{
+          try {{
+            await initialize();
+          }} on InvalidLabConfiguration {{
+            rejections++;
+            continue;
+          }}
+          throw StateError('Invalid lab Firebase options accepted');
+        }}
+      }}
+      if (rejections != 4 || nativeInitializations != before) throw StateError('Provider preflight failed');
+      print('U2_PROVIDER_REJECTIONS 4 native_calls=0');
+    }} finally {{
+      currentPlatform = expected;
+    }}
+  }}
 }}
 """)
 (app/'lib/localhost.dart').write_text("class LocalHost { static String getLocalHost() => 'http://127.0.0.1:19127'; }\n")
@@ -46,6 +82,15 @@ main = app/'lib/main.dart'
 s,count = re.subn(r'''(KakaoSdk\.init\(nativeAppKey:\s*)["'][^"']+["']''', lambda m:m[1]+repr(kakao),main.read_text())
 if count != 1 or s.count('Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)') != 2:
     raise SystemExit('Unexpected Dart provider initialization')
+# Guard each real initialization site before entering a native provider. On a fresh
+# launch exercise both main startup and the real background callback with invalid inputs.
+s = s.replace('Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform)',
+              'DefaultFirebaseOptions.initialize(DefaultFirebaseOptions.currentPlatform)')
+startup = '  await initializeAppServices();'
+if s.count(startup) != 1: raise SystemExit('Unexpected main bootstrap')
+s = s.replace(startup, """  await DefaultFirebaseOptions.checkRejections(initializeAppServices,
+      () => _firebaseMessagingBackgroundHandler(const RemoteMessage(messageId: 'synthetic-invalid')));
+""" + startup)
 # Exercise the AOT callback that was actually registered in this application.
 anchor = 'FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);'
 if s.count(anchor) != 1: raise SystemExit('Unexpected background registration')
@@ -140,4 +185,6 @@ if not (app/'android/gradlew').is_file() or (app/'android/app/mykey.jks').exists
 # Both SDK and Gradle homes belong to this fresh runner process.
 if os.environ.get('GITHUB_ACTIONS') == 'true' and not os.environ.get('RUNNER_TEMP'):
     raise SystemExit('Missing runner isolation')
+if json.loads((app/'android/app/google-services.json').read_text()) != google:
+    raise SystemExit('Native Firebase configuration differs from the synthetic identity')
 print(f'Allowlisted {len(picked)} tracked inputs at {revision}; generated matched loopback-only compile configuration')

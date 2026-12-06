@@ -31,20 +31,22 @@ python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["mode"]=="new-pr
 for launch in first cold; do
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
-  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  "${guest[@]}" shell am start -n "$pkg/.MainActivity"
   ready=0
   for attempt in $(seq 1 35); do
     "${guest[@]}" logcat -d -s 'flutter:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-launch.log"
     if grep -Eq 'FATAL EXCEPTION|Unhandled Exception' "$RUNNER_TEMP/product-launch.log"; then
       cat "$RUNNER_TEMP/product-launch.log"; exit 1
     fi
-    if timeout 12 "${guest[@]}" shell uiautomator dump /sdcard/u2-ui.xml >/dev/null 2>&1 &&
-      "${guest[@]}" shell cat /sdcard/u2-ui.xml | grep -F 'SUPERO' >/dev/null &&
-      grep -Fq U2_CALLBACK_RESOLVED "$RUNNER_TEMP/product-launch.log"; then ready=1; break; fi
+    if grep -Fq 'U2_PROVIDER_REJECTIONS 4 native_calls=0' "$RUNNER_TEMP/product-launch.log" &&
+      grep -Fq U2_CALLBACK_RESOLVED "$RUNNER_TEMP/product-launch.log" &&
+      timeout 10 "${guest[@]}" shell uiautomator dump /sdcard/u2-ui.xml >/dev/null 2>&1 &&
+      "${guest[@]}" shell cat /sdcard/u2-ui.xml | grep -F 'SUPERO' >/dev/null; then ready=1; break; fi
     sleep 1
   done
   if [[ "$ready" != 1 ]]; then
     cat "$RUNNER_TEMP/product-launch.log"
+    "${guest[@]}" logcat -d -s 'ActivityManager:I' 'DEBUG:E' 'libc:E' 'linker:E' 'FlutterJNI:I' 'FirebaseApp:I' | tail -70
     exit 1
   fi
   echo "U2_PRODUCT_LOGIN_READY $launch API24 PID=$("${guest[@]}" shell pidof "$pkg")"
@@ -54,7 +56,7 @@ done
 printf '%s\n' kakao-cancel > "$RUNNER_TEMP/product-mode"
 "${guest[@]}" shell am force-stop "$pkg"
 "${guest[@]}" logcat -c
-"${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+"${guest[@]}" shell am start -n "$pkg/.MainActivity"
 for attempt in $(seq 1 45); do
   "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-cancel.log"
   if grep -Eq 'FATAL EXCEPTION|U2_KAKAO_CANCEL_FAILED' "$RUNNER_TEMP/product-cancel.log"; then

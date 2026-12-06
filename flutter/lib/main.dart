@@ -34,12 +34,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   print("Handling a background message: ${message.messageId}");
 }
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> initializeAppServices() async {
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await KakaoSdk.init(nativeAppKey: "54b807de5757a704a372c2d0539a67da");
 
   SharedPreferences prefs = await SharedPreferences.getInstance();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   final isNotificationEnabled = prefs.getBool('commentNotification');
   if (isNotificationEnabled != false) {
     print("background message enable");
@@ -47,12 +46,16 @@ void main() async {
   }
 
   await initLocalNotificationPlugin();
+}
 
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeAppServices();
   runApp(MultiProvider(providers: [
     ChangeNotifierProvider(create: (_) => LoginPageProvider()),
     ChangeNotifierProvider(create: (_) => ThemeProvider()),
     ChangeNotifierProvider(create: (_) => RoutineTimeProvider()),
-  ], child: const AccountProviders(child: MyApp())));
+  ], child: const AccountProviders(child: NotificationRoutes(child: MyApp()))));
 }
 
 class AccountProviders extends StatelessWidget {
@@ -103,37 +106,6 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  late final StreamSubscription<RemoteMessage> _opened;
-  late final StreamSubscription<RemoteMessage> _foreground;
-
-  @override
-  void initState() {
-    super.initState();
-    _opened = FirebaseMessaging.onMessageOpenedApp.listen((_) => _refresh(openHistory: true));
-    _foreground = FirebaseMessaging.onMessage.listen((message) async {
-      _refresh(openHistory: false);
-      await presentForegroundMessage(message);
-    });
-    FirebaseMessaging.instance.getInitialMessage().then((message) {
-      if (message != null && mounted) _refresh(openHistory: true);
-    });
-  }
-
-  void _refresh({required bool openHistory}) {
-    final history = context.read<HistorydataProvider>();
-    history.getHistorydataAll();
-    history.getCommentAll();
-    history.getFriendsHistorydata();
-    if (openHistory) context.read<BodyStater>().change(2);
-  }
-
-  @override
-  void dispose() {
-    _opened.cancel();
-    _foreground.cancel();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.read<ThemeProvider>();
@@ -211,4 +183,59 @@ class _MyAppState extends State<MyApp> {
       }),
     );
   }
+}
+
+class NotificationRoutes extends StatefulWidget {
+  const NotificationRoutes({super.key, required this.child});
+  final Widget child;
+
+  @override
+  State<NotificationRoutes> createState() => _NotificationRoutesState();
+}
+
+class _NotificationRoutesState extends State<NotificationRoutes> {
+  late final StreamSubscription<RemoteMessage> _opened;
+  late final StreamSubscription<RemoteMessage> _foreground;
+
+  @override
+  void initState() {
+    super.initState();
+    _opened = FirebaseMessaging.onMessageOpenedApp.listen(_onTap);
+    _foreground = FirebaseMessaging.onMessage.listen((message) async {
+      _refresh(openHistory: false);
+      await presentForegroundMessage(message);
+    });
+    FirebaseMessaging.instance.getInitialMessage().then((message) {
+      if (message != null && mounted) _onTap(message);
+    });
+  }
+
+  // Initial delivery and the tap stream can describe the same notification.
+  final _recentTaps = <String>{};
+  void _onTap(RemoteMessage message) {
+    final id = message.messageId;
+    if (id != null) {
+      if (!_recentTaps.add(id)) return;
+      if (_recentTaps.length > 64) _recentTaps.remove(_recentTaps.first);
+    }
+    _refresh(openHistory: true);
+  }
+
+  void _refresh({required bool openHistory}) {
+    final history = context.read<HistorydataProvider>();
+    history.getHistorydataAll();
+    history.getCommentAll();
+    history.getFriendsHistorydata();
+    if (openHistory) context.read<BodyStater>().change(2);
+  }
+
+  @override
+  void dispose() {
+    _opened.cancel();
+    _foreground.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

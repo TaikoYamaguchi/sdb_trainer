@@ -33,7 +33,7 @@ launch() {
   printf '%s\n' "$1" > "$mode"
   "${guest[@]}" shell am force-stop "$pkg"
   "${guest[@]}" logcat -c
-  timeout 20 "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  timeout 20 "${guest[@]}" shell am start -n "$pkg/.MainActivity"
 }
 channels() {
   "${guest[@]}" shell dumpsys notification --noredact > "$RUNNER_TEMP/channels.txt"
