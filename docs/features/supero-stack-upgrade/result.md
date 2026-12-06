@@ -28,3 +28,7 @@
 수행: Git/diff/원본 설정·엔트리·테스트 정적 대조, 공식 metadata 조회와 독립 대조, 두 독립 계획 gate, artifact SHA-256/로컬 링크/문서 전용 변경 범위/whitespace 검사.
 
 미수행: 패키지 설치·업그레이드, Flutter SDK 설치, analyze/test/build, pytest/collect-only, Docker 서비스 기동, DB 접속/복구/마이그레이션, 외부 인증/알림 실행, 성능·보안 스캔, 운영 배포·병합. 후속 G0–G7의 조건으로 명시했다.
+
+## 최종 별도 세션 판정
+
+독립 reviewer가 commit `9a38dbca85d969480d3c958a055ad5693293d814`의 result/검증 보고서/PlaySpec snapshot/PR 전체 diff를 확인하고 **final_review: ready for phase execution, PR 전체 검토: approved, blocker 0**으로 판정했다. 승인 명세/계획 hash는 불변이다. 이 판정은 GitHub UI의 승인 리뷰 게시나 제품 실행·배포 승인이 아니다. 이후 task 완료로 생성되는 metadata는 별도 최종 diff 확인한다.

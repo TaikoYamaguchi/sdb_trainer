@@ -1,0 +1,11 @@
+promptArtifactPath: .playspec/tasks/active/supero-independent-validation/snapshots/phasefinal_review_prompt.md
+contextMode: compact
+generationSource: complete
+taskId: supero-independent-validation
+phaseId: final_review
+generatedAt: 2026-12-06T04:54:58.889Z
+omittedContext:
+  - path: .playspec/tasks/active/supero-independent-validation/sources/source_problem.md
+    role: source-problem
+    source: mcp
+    reason: full context file body omitted by compact context mode
