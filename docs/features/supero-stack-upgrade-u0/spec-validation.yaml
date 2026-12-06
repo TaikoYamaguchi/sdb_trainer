@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u0",
+  "phaseId": "tech_spec_validate",
+  "result": "needs_revision",
+  "score": 86,
+  "blockers": [
+    "B1: Active app.main -> comment router -> crud_comment import reads a Firebase service account file and initializes Firebase before pytest fixtures. Specify a test-only no-credential/no-provider adapter before this import, exclude credential material from image context/copies, and prove zero credential reads/provider calls."
+  ],
+  "summary": "Independent reviewer session /root/u0_spec_review; author/editor /root. Reviewed commit 13996da65c94467360eb01eb09defcd704cd056a, spec raw SHA256 147733254588274ab6cceef12ff5a745f69db3a590bf6651e1d8859f2a073910. Findings in severity order: B1 BLOCKER: backend/app/main.py imports comment router, whose crud_comment.py import invokes credentials.Certificate(\"./app/core/serviceAccountKey.json\") and firebase_admin.initialize_app at lines 19-20. Spec covers DB imports and no credential mounts, but the backend source copy and app import path have no decided test adapter or exclusion to prevent this existing credential-file access. The internal network does not prevent local credential reads. Smallest patch: define an explicit test-only Firebase adapter installed before app imports, prohibit Certificate/default-credential/provider access, exclude credential files from build context/copies and verify zero credential reads/provider calls; actual provider behavior remains NOT RUN. F2 LOW: enumerate backend/app/api/api_v1/routers/tests/test_auth.py and test_users.py as existing baseline-discovered tests in addition to app/tests, so collection failures are classified rather than lost. Evidence: static code/import reads and source hash verification only. Verdict needs_revision; B1 unresolved. No app.main import, pytest, DB/Docker operations, credential-file contents, CSV contents or notebook execution. Exact freeze/resolution and safety execution remain future required evidence. The evaluated spec was not edited. Distinct spawned review session is recorded; no automatic provider-independence certification claimed.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 26,
+      "max": 30,
+      "evidence": [
+        "spec.md User result/current paths matches backend/conftest.py eager app import, _test URL and engine-bound session; backend/app/db/session.py single global engine and get_db; backend/app/main.py import-time DDL and middleware cleanup bypass. Proposed single validated target and connection-bound test transactions address the observed paths.",
+        "backend/app/main.py -> backend/app/api/api_v1/routers/comment.py:4 -> backend/app/db/crud_comment.py:19-20; certificate-file initialization occurs at import time."
+      ],
+      "deductions": "-4: active Firebase credential-read initialization bypass omitted from safe baseline entry-point analysis (B1)."
+    },
+    {
+      "name": "contracts",
+      "earned": 20,
+      "max": 25,
+      "evidence": [
+        "spec.md Concrete implementation boundaries defines exact token/host/project/database patterns, DSN authority/port/query rejection, bootstrap order, one-target fixture/engine/get_db/middleware propagation, standalone internal Compose and resource identity checks. Approved total spec G0 and phase plan U0/common handoff agree; raw source hashes independently matched."
+      ],
+      "deductions": "-5: no decided test-only Firebase adapter or image-context credential exclusion before app import; coding would require a new safety boundary decision (B1)."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 17,
+      "max": 20,
+      "evidence": [
+        "spec.md rejects unsafe targets before engine creation/import, preserves existing/unidentified resources, requires preflight nonexistence and revalidation before cleanup, finally cleanup and override restoration, and rollback by commit revert plus confirmed owned resources only. Production/credential/CSV/notebook/merge prohibitions retained."
+      ],
+      "deductions": "-3: no fail-closed handling for provider initialization/credential read in the discovered bypass (B1)."
+    },
+    {
+      "name": "testability",
+      "earned": 13,
+      "max": 15,
+      "evidence": [
+        "spec.md Negative harness requires fresh subprocesses, import/DB operation counters and zero effects before pytest; positive tests cover actual bind targets, middleware with override active, import/fixture DDL and success/exception cleanup. Existing test_main.py Hello World versus main.py hello from Backend is preserved as predicted baseline failure; test_tasks.py remains in scope. Command/exit/hash/reviewer evidence required."
+      ],
+      "deductions": "-1: no zero-credential-read/provider-call acceptance for B1. -1: nested router tests are not enumerated in baseline evidence (F2)."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "spec.md limits U0 to baseline/freeze and auxiliary static handoff; dependency-amendment.md governs auxiliary-only blocker. Targeted rg across backend/app, flutter/lib, scripts, Compose and backend/Dockerfile found no parser/pandas coupling. Notebook JSON metadata/import/read/write line extraction confirms historical metadata only. Tracked .venv is preserved; no future stack upgrade or real auxiliary execution included."
+      ],
+      "deductions": "None. U9 owner/fact/environment/pin/regression or explicit exclusion obligations remain open without blocking unrelated U0 work."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u0/spec.md",
+      "sha256": "147733254588274ab6cceef12ff5a745f69db3a590bf6651e1d8859f2a073910"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The technical specification omits an active import-time Firebase credential read and needs a concrete test-only adapter/build exclusion boundary before safe implementation. Nested existing tests should also be recorded."
+  }
+}
