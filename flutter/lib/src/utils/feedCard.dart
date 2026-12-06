@@ -1,3 +1,6 @@
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:sdb_trainer/src/utils/account_upload.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -73,6 +76,16 @@ class FeedCardState extends State<FeedCard> {
       TextEditingController(text: "");
   var _popProvider;
   List<dynamic> _initImage = [];
+  final _cancelUpload = CancelToken();
+  bool _editing = false;
+  bool _inspectEdit = false;
+  int _editStage = 0;
+  double? _uploadProgress;
+  String? _submittedText;
+  List<dynamic>? _submittedImages;
+  List<XFile>? _submittedFiles;
+  bool _sendingComment = false;
+  String? _uncertainComment;
   bool _focus = false;
   final _focusNode = FocusNode();
   int num_ad = 0;
@@ -536,49 +549,61 @@ class FeedCardState extends State<FeedCard> {
                 disabledForegroundColor: const Color.fromRGBO(246, 58, 64, 20),
                 padding: const EdgeInsets.all(12.0),
               ),
-              onPressed: () {
-                submitExChange();
-              },
-              child: Text("운동 제출",
+              onPressed: _editing || _inspectEdit ? null : submitExChange,
+              child: _editing ? LinearProgressIndicator(value: _uploadProgress) : Text("운동 제출",
                   textScaleFactor: 1.1,
                   style: TextStyle(color: Theme.of(context).highlightColor)))),
     );
   }
 
-  void submitExChange() {
-    if (_initImage.length >= 0) {
-      HistoryImagePut(history_id: widget.sdbdata.id, images: _initImage)
-          .editHistoryListImage()
-          .then((data) => {
-                _historyProvider.getdata(),
-                _historyProvider.getHistorydataAll()
-              });
+  Future<void> submitExChange() async {
+    if (_editing || _inspectEdit) return;
+    setState(() => _editing = true);
+    final epoch = AccountSessions.platform.epoch;
+    bool current() => mounted && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
+    var dispatched = false;
+    try {
+      final owner = await AccountSessions.platform.active();
+      if (!current()) return;
+      final entry = widget.sdbdata;
+      final text = _submittedText ??= _exEditCommentCtrl.text;
+      final images = _submittedImages ??= List<dynamic>.of(_initImage);
+      final files = _submittedFiles ??= List<XFile>.of(_image);
+      if (_editStage == 0) {
+        dispatched = true;
+        await HistoryImagePut(history_id: entry.id, images: images, bearer: owner.token!).editHistoryListImage();
+        if (!current()) return;
+        _editStage = 1;
+      }
+      if (_editStage == 1) {
+        dispatched = true;
+        final reply = await HistoryCommentEdit(history_id: entry.id, user_email: owner.email!, comment: text).patchHistoryComment();
+        if (reply['id'] != entry.id || reply['comment'] != text) throw const FormatException('Unconfirmed feed edit');
+        if (!current()) return;
+        _editStage = 2;
+      }
+      if (files.isNotEmpty) {
+        dispatched = true;
+        await HistoryImageEdit(history_id: entry.id, file: files, owner: owner, cancellation: _cancelUpload,
+          onProgress: (sent, total) { if (current() && total > 0) setState(() => _uploadProgress = sent / total); }).patchHistoryImage();
+      }
+      if (!mounted || !current()) return;
+      _historyProvider.getdata();
+      _historyProvider.getHistorydataAll();
+      _tempImgStrage.resetimg();
+      _popProvider.gotoonlast();
+      final navigation = _popProvider;
+      Navigator.of(context).pop();
+      Future.delayed(const Duration(milliseconds: 30), navigation.gotooff);
+    } catch (error) {
+      if (!mounted || !current()) return;
+      _inspectEdit = dispatched && error is! WriteRejected;
+      if (_inspectEdit) _historyProvider.getHistorydataAll();
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_inspectEdit
+          ? '저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.' : '저장하지 못했습니다. 다시 시도해주세요.')));
+    } finally {
+      if (mounted) setState(() => _editing = false);
     }
-    HistoryCommentEdit(
-            history_id: widget.sdbdata.id,
-            user_email: _userProvider.userdata.email,
-            comment: _exEditCommentCtrl.text)
-        .patchHistoryComment()
-        .then((data) => {
-              _historyProvider.patchHistoryCommentdata(
-                  widget.sdbdata, _exEditCommentCtrl.text)
-            });
-    if (_image.isEmpty == false) {
-      HistoryImageEdit(history_id: widget.sdbdata.id, file: _image)
-          .patchHistoryImage()
-          .then((data) => {
-                _historyProvider.getdata(),
-                _historyProvider.getHistorydataAll()
-              });
-    }
-    _tempImgStrage.resetimg();
-    Navigator.of(context).pop();
-    _popProvider.gotoonlast();
-    Future.delayed(const Duration(microseconds: 30000)).then((value) {
-      _popProvider.gotooff();
-    });
-
-    //Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
   Widget _commentWidget() {
@@ -1635,27 +1660,45 @@ class FeedCardState extends State<FeedCard> {
     }
   }
 
-  bool onLikeButtonTapped(bool isLiked, SDBdata) {
-    if (isLiked == true) {
-      HistoryLike(
-              history_id: SDBdata.id,
-              user_email: _userProvider.userdata.email,
-              status: "remove",
-              disorlike: "like")
-          .patchHistoryLike();
-      _historyProvider.patchHistoryLikedata(
-          SDBdata, _userProvider.userdata.email, "remove");
-      return false;
-    } else {
-      HistoryLike(
-              history_id: SDBdata.id,
-              user_email: _userProvider.userdata.email,
-              status: "append",
-              disorlike: "like")
-          .patchHistoryLike();
-      _historyProvider.patchHistoryLikedata(
-          SDBdata, _userProvider.userdata.email, "append");
-      return !isLiked;
+  Future<bool> onLikeButtonTapped(bool isLiked, hisdata.SDBdata entry) async {
+    final email = _userProvider.userdata.email as String;
+    try {
+      return await _historyProvider.setHistoryLiked(entry, email, !isLiked);
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('좋아요를 확인할 수 없습니다.')));
+      return entry.like.contains(email);
+    }
+  }
+
+  Future<void> _sendComment(hisdata.SDBdata entry) async {
+    final text = _commentInputCtrl.text;
+    if (_sendingComment || text.trim().isEmpty || _uncertainComment == text) return;
+    final epoch = AccountSessions.platform.epoch;
+    final sender = _userProvider.userdata;
+    _sendingComment = true;
+    try {
+      final result = await CommentCreate(history_id: entry.id, reply_id: 0, writer_email: sender.email,
+          writer_nickname: sender.nickname, content: text).postComment();
+      if (!mounted || !AccountSessions.platform.current(epoch)) return;
+      if (result.id == null || result.history_id != entry.id || result.writer_email != sender.email || result.content != text) {
+        throw const FormatException('Unconfirmed comment');
+      }
+      _historyProvider.acceptComment(result);
+      if (_commentInputCtrl.text == text) _commentInputCtrl.clear();
+      _uncertainComment = null;
+      _historyProvider.getCommentAll();
+      _historyProvider.getHistorydataAll();
+    } catch (error) {
+      if (!mounted || !AccountSessions.platform.current(epoch)) return;
+      if (error is! WriteRejected) {
+        _uncertainComment = text;
+        _historyProvider.getCommentAll();
+        _historyProvider.getHistorydataAll();
+      }
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error is WriteRejected
+          ? '댓글을 등록하지 못했습니다.' : '등록 결과를 확인할 수 없습니다. 댓글 목록을 확인해주세요.')));
+    } finally {
+      _sendingComment = false;
     }
   }
 
@@ -1801,32 +1844,7 @@ class FeedCardState extends State<FeedCard> {
                 child: GestureDetector(
                   child: Icon(Icons.arrow_upward,
                       size: 32, color: Theme.of(context).primaryColor),
-                  onTap: () {
-                    _historyProvider.addCommentAll(hisdata.Comment(
-                        history_id: SDBdata.id,
-                        reply_id: 0,
-                        writer_email: _userProvider.userdata.email,
-                        writer_nickname: _userProvider.userdata.nickname,
-                        content: _commentInputCtrl.text));
-                    CommentCreate(
-                            history_id: SDBdata.id,
-                            reply_id: 0,
-                            writer_email: _userProvider.userdata.email,
-                            writer_nickname: _userProvider.userdata.nickname,
-                            content: _commentInputCtrl.text)
-                        .postComment()
-                        .then((data) {
-                      _historyProvider.getCommentAll();
-                    });
-                    _commentInputCtrl.clear();
-                    setState(() {
-                      _commentScrollController.animateTo(
-                        _commentScrollController.position.maxScrollExtent,
-                        duration: const Duration(seconds: 2),
-                        curve: Curves.fastOutSlowIn,
-                      );
-                    });
-                  },
+                  onTap: () => _sendComment(SDBdata),
                 ),
               )
             : Container()
@@ -2031,7 +2049,12 @@ class FeedCardState extends State<FeedCard> {
 
   @override
   void dispose() {
-    print('dispose');
+    _cancelUpload.cancel();
+    _controller.dispose();
+    _feedEditcontroller.dispose();
+    _commentInputCtrl.dispose();
+    _exEditCommentCtrl.dispose();
+    _focusNode.dispose();
     super.dispose();
   }
 

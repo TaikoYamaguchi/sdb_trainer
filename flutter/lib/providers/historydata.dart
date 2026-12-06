@@ -1,3 +1,5 @@
+import 'package:sdb_trainer/src/model/historydata.dart' show SDBdata, SDBdataList, Comment;
+import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sdb_trainer/repository/history_repository.dart';
@@ -120,79 +122,58 @@ class HistorydataProvider extends AccountDataNotifier {
     });
   }
 
-  patchHistoryLikedata(SDBdata, email, status) {
-    if (status == "remove") {
-      _historydata.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.remove(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      _historydataFriends.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.remove(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      _historydataAll.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.remove(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      try {
-        _historydataUserEmail.sdbdatas.indexWhere((sdbdata) {
-          if (sdbdata.id == SDBdata.id) {
-            sdbdata.like.remove(email);
-            return true;
-          } else {
-            return false;
-          }
-        });
-      } catch (e) {}
+  final _likesInFlight = <int, Future<bool>>{};
+  final _unconfirmedLikes = <int>{};
 
-      notifyListeners();
-    } else if (status == "append") {
-      _historydata.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.add(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      _historydataFriends.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.add(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      _historydataAll.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
-          sdbdata.like.add(email);
-          return true;
-        } else {
-          return false;
-        }
-      });
-      try {
-        _historydataUserEmail.sdbdatas.indexWhere((sdbdata) {
-          if (sdbdata.id == SDBdata.id) {
-            sdbdata.like.add(email);
-            return true;
-          } else {
-            return false;
-          }
-        });
-      } catch (e) {}
+  Future<bool> setHistoryLiked(SDBdata entry, String email, bool liked) {
+    return _likesInFlight[entry.id] ??= _writeLike(entry, email, liked).whenComplete(() {
+      _likesInFlight.remove(entry.id);
+    });
+  }
+
+  Future<bool> _writeLike(SDBdata entry, String email, bool liked) async {
+    final epoch = sessionEpoch;
+    if (_unconfirmedLikes.contains(entry.id)) {
+      final fresh = await HistorydataAll.loadSDBdataAll();
+      if (!accepts(epoch)) return entry.like.contains(email);
+      final actual = fresh.sdbdatas.firstWhere((item) => item.id == entry.id);
+      _unconfirmedLikes.remove(entry.id);
+      _publishLikes(entry, actual.like);
+      return actual.like.contains(email);
+    }
+    try {
+      final reply = await HistoryLike(history_id: entry.id, user_email: email,
+          status: liked ? 'append' : 'remove', disorlike: 'like').patchHistoryLike();
+      final list = reply['like'];
+      if (reply['id'] != entry.id || list is! List || list.contains(email) != liked) {
+        throw const FormatException('Unconfirmed like');
+      }
+      if (accepts(epoch)) _publishLikes(entry, list);
+      return liked;
+    } catch (error) {
+      if (accepts(epoch) && error is! WriteRejected) _unconfirmedLikes.add(entry.id);
+      rethrow;
+    }
+  }
+
+  void _publishLikes(SDBdata entry, List<dynamic> likes) {
+    final records = <SDBdata>{entry};
+    for (final collection in [_historydata, _historydataAll, _historydataFriends, _historydataUserEmail]) {
+      if (collection is SDBdataList) {
+        records.addAll(collection.sdbdatas.where((record) => record.id == entry.id));
+      }
+    }
+    final values = List<dynamic>.of(likes);
+    for (final record in records) {
+      record.like..clear()..addAll(values);
+    }
+    notifyListeners();
+  }
+
+  void acceptComment(Comment comment) {
+    final list = _commentAll;
+    if (list != null && !list.comments.any((item) => item.id == comment.id)) {
+      list.comments.add(comment);
       notifyListeners();
     }
   }

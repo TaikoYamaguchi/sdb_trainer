@@ -1,3 +1,6 @@
+import 'package:dio/dio.dart' show CancelToken;
+import 'package:sdb_trainer/src/utils/account_upload.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:chips_choice/chips_choice.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/providers/famous.dart';
@@ -33,7 +36,13 @@ class _ProgramUploadState extends State<ProgramUpload> {
       TextEditingController(text: "");
   File? _image;
   final ImagePicker _picker = ImagePicker();
-  var _selectImage;
+  XFile? _selectImage;
+  XFile? _submittedPoster;
+  int? _createdId;
+  bool _busy = false;
+  bool _needsInspection = false;
+  double? _progress;
+  final _cancelUpload = CancelToken();
   String name = "";
   List<String> items = ['뉴비', '초급', '중급', '상급', '엘리트'];
   var selectedItem = '뉴비';
@@ -57,12 +66,15 @@ class _ProgramUploadState extends State<ProgramUpload> {
   }
 
   Future _getImage(ImageSource imageSource) async {
-    _selectImage =
-        await _picker.pickImage(source: imageSource, imageQuality: 30);
-
-    setState(() {
-      _image = File(_selectImage!.path); // 가져온 이미지를 _image에 저장
-    });
+    if (_busy || _createdId != null) return;
+    final epoch = AccountSessions.platform.epoch;
+    try {
+      final selected = await _picker.pickImage(source: imageSource, imageQuality: 30);
+      if (!mounted || selected == null || !AccountSessions.platform.current(epoch)) return;
+      setState(() { _selectImage = selected; _image = File(selected.path); });
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
+    }
   }
 
   PreferredSizeWidget _appbarWidget() {
@@ -443,8 +455,27 @@ class _ProgramUploadState extends State<ProgramUpload> {
                 ),
                 padding: const EdgeInsets.all(8.0),
               ),
-              onPressed: () {
-                ProgramPost(
+              onPressed: _busy || _needsInspection ? null : _submitProgram,
+              child: _busy ? LinearProgressIndicator(value: _progress) : Text(_createdId == null ? "운동 등록" : "이미지 업로드 재시도",
+                  textScaleFactor: 1.7,
+                  style:
+                      TextStyle(color: Theme.of(context).primaryColorLight)))),
+    );
+  }
+
+  Future<void> _submitProgram() async {
+    if (_busy || _needsInspection) return;
+    setState(() { _busy = true; _progress = null; });
+    final epoch = AccountSessions.platform.epoch;
+    bool current() => mounted && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
+    var dispatched = false;
+    try {
+      final owner = await AccountSessions.platform.active();
+      if (!current()) return;
+      if (_createdId == null) {
+        _submittedPoster = _selectImage;
+        dispatched = true;
+        final created = await ProgramPost(
                   image: _famousimageCtrl.text,
                   routinedata: Routinedatas(
                     name: _programtitleCtrl.text,
@@ -456,34 +487,35 @@ class _ProgramUploadState extends State<ProgramUpload> {
                     routine_time: _programcommentCtrl.text,
                   ),
                   type: 0,
-                  user_email: _userProvider.userdata.email,
+                  user_email: owner.email!,
                   level: item_map[selectedItem],
                   category: _famousdataProvider.tags,
-                ).postProgram().then((data) => {
-                      if (_selectImage != null)
-                        {
-                          FamousImageEdit(
-                                  famous_id: data["id"],
-                                  file: _selectImage.path)
-                              .patchFamousImage()
-                              .then((data) => {
-                                    _famousdataProvider.getdata(),
-                                  })
-                        }
-                      else
-                        {
-                          _famousdataProvider.getdata(),
-                        },
-                    });
-                _famousdataProvider.emptytags();
-
-                Navigator.of(context).popUntil((route) => route.isFirst);
-              },
-              child: Text("운동 등록",
-                  textScaleFactor: 1.7,
-                  style:
-                      TextStyle(color: Theme.of(context).primaryColorLight)))),
-    );
+                ).postProgram();
+        if (!current()) return;
+        final id = created['id'];
+        if (id is! int || id <= 0) throw const FormatException('Missing program ID');
+        _createdId = id;
+      }
+      final poster = _submittedPoster;
+      if (poster != null) {
+        dispatched = true;
+        await FamousImageEdit(famous_id: _createdId!, file: poster.path,
+            owner: owner, cancellation: _cancelUpload, onProgress: (sent, total) {
+          if (current() && total > 0) setState(() => _progress = sent / total);
+        }).patchFamousImage();
+      }
+      if (!mounted || !current()) return;
+      _famousdataProvider.getdata();
+      _famousdataProvider.emptytags();
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    } catch (error) {
+      if (!mounted || !current()) return;
+      _needsInspection = dispatched && error is! WriteRejected;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_needsInspection
+          ? '처리 결과를 확인할 수 없습니다. 프로그램 목록을 확인해주세요.' : '등록하지 못했습니다. 다시 시도해주세요.')));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Widget _titleWidget() {
@@ -557,7 +589,10 @@ class _ProgramUploadState extends State<ProgramUpload> {
 
   @override
   void dispose() {
-    print('dispose');
+    _cancelUpload.cancel();
+    _famousimageCtrl.dispose();
+    _programtitleCtrl.dispose();
+    _programcommentCtrl.dispose();
     super.dispose();
   }
 

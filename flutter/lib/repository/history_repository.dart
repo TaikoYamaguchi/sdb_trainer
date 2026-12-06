@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:async' show Future;
 import 'package:image_picker/image_picker.dart';
@@ -224,7 +225,8 @@ class HistoryLike {
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (WriteRejected.confirmed(response.statusCode)) throw const WriteRejected();
+      throw StateError('History write was not acknowledged');
     }
   }
 
@@ -258,7 +260,8 @@ class HistoryCommentEdit {
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (WriteRejected.confirmed(response.statusCode)) throw const WriteRejected();
+      throw StateError('History write was not acknowledged');
     }
   }
 
@@ -379,32 +382,20 @@ class HistoryDelete {
 class HistoryImageEdit {
   final int history_id;
   final List<XFile> file;
-  HistoryImageEdit({required this.history_id, required this.file});
+  final SessionSnapshot owner;
+  final CancelToken cancellation;
+  final ProgressCallback? onProgress;
+  HistoryImageEdit({required this.history_id, required this.file, required this.owner,
+      required this.cancellation, this.onProgress});
   Future<Map<String, dynamic>> _patchHistoryImageFromServer() async {
-    final List<MultipartFile> _files = file
-        .map((img) => MultipartFile.fromFileSync(
-              img.path,
-            ))
-        .toList();
-    const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
-    var formData = FormData.fromMap({'files': _files});
-    var dio = Dio();
-    try {
-      dio.options.contentType = 'multipart/form-data';
-      dio.options.maxRedirects.isFinite;
-      dio.options.headers["Authorization"] = "Bearer " + token!;
-
-      var response = await dio.post(
-        LocalHost.getLocalHost() + '/api/temp/historyimages/${history_id}',
-        data: formData,
-      );
-      return response.data;
-    } on DioException catch (e) {
-      AccountSessions.platform.observeResponse(e.response?.statusCode, token);
-      print(e);
-      throw Exception('Failed to load post');
+    final data = FormData();
+    for (final image in file) {
+      data.files.add(MapEntry('files', await MultipartFile.fromFile(image.path)));
     }
+    final record = await sendAccountImages(url: '${LocalHost.getLocalHost()}/api/temp/historyimages/$history_id',
+      data: data, owner: owner, cancellation: cancellation, onProgress: onProgress);
+    if (record['id'] != history_id) throw const FormatException('Unexpected history');
+    return record;
   }
 
   Future<SDBdata?> patchHistoryImage() async {
@@ -416,14 +407,14 @@ class HistoryImageEdit {
 class HistoryImagePut {
   final int history_id;
   final List<dynamic> images;
+  final String bearer;
   HistoryImagePut({
+    required this.bearer,
     required this.history_id,
     required this.images,
   });
   Future<String> _historyImageListEditfromServer() async {
-    const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
-
+    final token = bearer;
     var formData = Map<String, dynamic>();
     formData["image"] = images;
     var url = Uri.parse(
@@ -442,7 +433,8 @@ class HistoryImagePut {
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (WriteRejected.confirmed(response.statusCode)) throw const WriteRejected();
+      throw StateError('History write was not acknowledged');
     }
   }
 

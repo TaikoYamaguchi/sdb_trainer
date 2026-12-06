@@ -1,3 +1,4 @@
+import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:async' show Future;
 import 'dart:convert';
@@ -35,7 +36,8 @@ class CommentCreate {
       return utf8.decode(response.bodyBytes);
     } else {
       // 만약 응답이 OK가 아니면, 에러를 던집니다.
-      throw Exception('Failed to load post');
+      if (WriteRejected.confirmed(response.statusCode)) throw const WriteRejected();
+      throw StateError('Comment request was not acknowledged');
     }
   }
 
