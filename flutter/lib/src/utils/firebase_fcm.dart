@@ -27,7 +27,22 @@ Future<String> registeredInstallationId(
   }
 }
 
+int _settingsRevision = 0;
+Future<void> _pendingChange = Future.value();
+
+// Keep acknowledged server and platform writes in the order requested by this app.
+Future<void> _inOrder(Future<void> Function() change) {
+  final result = _pendingChange.then((_) => change());
+  _pendingChange = result.then<void>(
+    (_) {},
+    onError: (Object _, StackTrace _) {},
+  );
+  return result;
+}
+
 Future<void> fcmSetting() async {
+  final revision = ++_settingsRevision;
+  _foregroundChannel = null;
   final sessions = AccountSessions.platform;
   final epoch = sessions.epoch;
   final prefs = await SharedPreferences.getInstance();
@@ -35,10 +50,15 @@ Future<void> fcmSetting() async {
   final enabled = prefs.getBool('commentNotification') ?? true;
   final account = await sessions.active();
   if (!sessions.current(epoch)) return;
-  Future<bool> sameAccount() async =>
+  bool currentRequest() =>
+      revision == _settingsRevision &&
       sessions.current(epoch) &&
+      prefs.getBool('FCM_ENABLED') != false &&
+      (prefs.getBool('commentNotification') ?? true) == enabled;
+  Future<bool> sameAccount() async =>
+      currentRequest() &&
       await sessions.active() == account &&
-      sessions.current(epoch);
+      currentRequest();
 
   Future<void> updateRegistration(String id) async {
     if (!await sameAccount()) return;
@@ -76,25 +96,28 @@ Future<void> fcmSetting() async {
     description: 'This channel is used for important notifications.',
     importance: Importance.max,
   );
-  await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
-    alert: enabled,
-    badge: enabled,
-    sound: enabled,
-  );
-
-  // foreground에서의 푸시 알림 표시를 위한 local notifications 설정
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-      FlutterLocalNotificationsPlugin();
-  await flutterLocalNotificationsPlugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.createNotificationChannel(channel);
-
-  _foregroundChannel = channel;
+  await _inOrder(() async {
+    if (!await sameAccount()) return;
+    await FirebaseMessaging.instance
+        .setForegroundNotificationPresentationOptions(
+          alert: enabled,
+          badge: enabled,
+          sound: enabled,
+        );
+    if (!enabled || !currentRequest()) return;
+    await FlutterLocalNotificationsPlugin()
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.createNotificationChannel(channel);
+    if (currentRequest()) {
+      _foregroundChannel = channel;
+      _foregroundEpoch = epoch;
+    }
+  });
 
   if (!enabled) {
-    await updateRegistration('');
+    await _inOrder(() => updateRegistration(''));
     return;
   }
   if (!await sameAccount()) return;
@@ -103,16 +126,24 @@ Future<void> fcmSetting() async {
     messaging.onRegistered,
     messaging.register,
   );
-  await updateRegistration(id);
+  await _inOrder(() => updateRegistration(id));
 }
 
 AndroidNotificationChannel? _foregroundChannel;
+int? _foregroundEpoch;
 
 Future<void> presentForegroundMessage(RemoteMessage message) async {
   final channel = _foregroundChannel;
   final notification = message.notification;
   final android = notification?.android;
   if (channel == null || notification == null || android == null) return;
+  final prefs = await SharedPreferences.getInstance();
+  if (channel != _foregroundChannel ||
+      _foregroundEpoch != AccountSessions.platform.epoch ||
+      prefs.getBool('FCM_ENABLED') == false ||
+      prefs.getBool('commentNotification') == false) {
+    return;
+  }
   await FlutterLocalNotificationsPlugin().show(
     id: notification.hashCode,
     title: notification.title,

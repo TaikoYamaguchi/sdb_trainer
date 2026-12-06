@@ -6,6 +6,7 @@ on:
       - '.github/workflows/supero-u2-android.yml'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
       - '!docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/*product*'
+      - '!docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt'
       - 'third_party/flutter_secure_storage/**'
       - 'flutter/tool/storage-sources.json'
       - 'flutter/tool/verify_storage_source.py'

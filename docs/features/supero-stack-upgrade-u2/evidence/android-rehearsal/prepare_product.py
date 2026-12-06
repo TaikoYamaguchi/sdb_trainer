@@ -87,6 +87,22 @@ if os.environ.get('U2_PRODUCT_UPDATE') == '1':
     }
     buildTypes {""").replace('signingConfig signingConfigs.debug', 'signingConfig signingConfigs.rehearsal')
     build.write_text(gradle)
+else:
+    # The test-only authorization origin resolves to a denial-only Android Activity.
+    # No external host, browser, token exchange or real account is used.
+    lab = root/'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal'
+    (app/'lib/u2_product_cancel.dart').write_bytes((lab/'product_cancel.dart').read_bytes())
+    activity = app/'android/app/src/main/kotlin/com/tk_lck/supero/ProductCancelActivity.kt'
+    activity.write_bytes((lab/'ProductCancelActivity.kt').read_bytes())
+    anchor = f"nativeAppKey: '{kakao}'"
+    if s.count(anchor) != 1: raise SystemExit('Unexpected synthetic Kakao configuration')
+    s = s.replace(anchor, anchor+', serviceHosts: LocalCancelHosts()')
+    s = "import 'u2_product_cancel.dart';\n" + s.replace('  runApp(', '  exerciseLabCancellation();\n  runApp(')
+    login = app/'lib/pages/login/login.dart'
+    cancel = 'if (_kakaoCanceled(error)) return;'
+    if login.read_text().count(cancel) != 1: raise SystemExit('Unexpected typed cancellation path')
+    login.write_text("import 'package:sdb_trainer/u2_product_cancel.dart';\n" +
+                     login.read_text().replace(cancel,'if (_kakaoCanceled(error)) { recordLabCancellation(); return; }'))
 main.write_text(s)
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = app/'android/app/src/main/AndroidManifest.xml'
@@ -102,6 +118,13 @@ ads.set(ns+'value', demo_ads)
 callbacks = [e for e in application.findall('.//data') if e.get(ns+'host')=='oauth']
 if len(callbacks)!=1: raise SystemExit('Unexpected OAuth filters')
 callbacks[0].set(ns+'scheme','kakao'+kakao)
+if os.environ.get('U2_PRODUCT_UPDATE') != '1':
+    stub = ET.SubElement(application,'activity',{ns+'name':'.ProductCancelActivity', ns+'exported':'true'})
+    intent = ET.SubElement(stub,'intent-filter')
+    ET.SubElement(intent,'action',{ns+'name':'android.intent.action.VIEW'})
+    for category in ['DEFAULT','BROWSABLE']:
+        ET.SubElement(intent,'category',{ns+'name':'android.intent.category.'+category})
+    ET.SubElement(intent,'data',{ns+'scheme':'https',ns+'host':'supero-u2-auth.invalid',ns+'path':'/oauth/authorize'})
 application.set(ns+'networkSecurityConfig','@xml/u2_rehearsal_network')
 policy = app/'android/app/src/main/res/xml/u2_rehearsal_network.xml'
 policy.parent.mkdir(exist_ok=True)

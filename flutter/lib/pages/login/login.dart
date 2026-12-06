@@ -291,15 +291,20 @@ class LoginPageState extends State<LoginPage> {
       }
     }
     if (!authorized) {
-      if (await isKakaoTalkInstalled()) {
-        try {
-          await UserApi.instance.loginWithKakaoTalk();
-        } catch (error) {
-          if (error is PlatformException && error.code == 'CANCELED') return;
+      try {
+        if (await isKakaoTalkInstalled()) {
+          try {
+            await UserApi.instance.loginWithKakaoTalk();
+          } catch (error) {
+            if (_kakaoCanceled(error)) rethrow;
+            await UserApi.instance.loginWithKakaoAccount();
+          }
+        } else {
           await UserApi.instance.loginWithKakaoAccount();
         }
-      } else {
-        await UserApi.instance.loginWithKakaoAccount();
+      } catch (error) {
+        if (_kakaoCanceled(error)) return;
+        rethrow;
       }
     }
     final account = await UserApi.instance.me();
@@ -309,6 +314,10 @@ class LoginPageState extends State<LoginPage> {
         photo: account.properties?['profile_image'], gender: account.kakaoAccount?.gender);
     }
   });
+
+  bool _kakaoCanceled(Object error) =>
+      (error is PlatformException && error.code == 'CANCELED') ||
+      (error is KakaoAuthException && error.error == AuthErrorCause.accessDenied);
 
   Future<void> _loginGooglePressed() => _runLogin((attempt) async {
     final account = await GoogleAccountPrompt.platform.select();

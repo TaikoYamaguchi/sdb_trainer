@@ -25,7 +25,7 @@ python3 "$lab/receiver.py" "$RUNNER_TEMP/product-mode" > "$RUNNER_TEMP/product-r
 receiver=$!
 trap 'kill "$receiver" 2>/dev/null || true' EXIT
 for attempt in $(seq 1 30); do
-  if curl -fsS http://127.0.0.1:19127/lab > "$RUNNER_TEMP/product-target.json"; then break; fi
+  if curl --max-time 4 -fsS http://127.0.0.1:19127/lab > "$RUNNER_TEMP/product-target.json"; then break; fi
   sleep 1
 done
 python3 -c 'import json,sys;assert json.load(open(sys.argv[1]))["mode"]=="new-product"' "$RUNNER_TEMP/product-target.json"
@@ -56,3 +56,20 @@ for launch in first cold; do
   test "$ready" = 1
   echo "U2_PRODUCT_LOGIN_READY $launch API24 PID=$("${guest[@]}" shell pidof "$pkg")"
 done
+
+# On a fresh unauthenticated account exercise the real login button and native delegate.
+printf '%s\n' kakao-cancel > "$RUNNER_TEMP/product-mode"
+"${guest[@]}" shell am force-stop "$pkg"
+"${guest[@]}" logcat -c
+"${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+for attempt in $(seq 1 45); do
+  "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/product-cancel.log"
+  if grep -Eq 'FATAL EXCEPTION|U2_KAKAO_CANCEL_FAILED' "$RUNNER_TEMP/product-cancel.log"; then
+    cat "$RUNNER_TEMP/product-cancel.log"; exit 1
+  fi
+  if grep -Fq U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log"; then break; fi
+  sleep 1
+done
+test "$(grep -c U2_KAKAO_TEST_DENIAL "$RUNNER_TEMP/product-cancel.log")" = 1
+test "$(grep -c U2_KAKAO_CANCEL_PASS "$RUNNER_TEMP/product-cancel.log")" = 1
+grep -E 'U2_KAKAO_(TEST_DENIAL|CANCEL_PASS)' "$RUNNER_TEMP/product-cancel.log"

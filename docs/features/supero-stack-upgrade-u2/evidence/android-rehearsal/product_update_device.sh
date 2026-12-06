@@ -46,7 +46,7 @@ for scenario in normal expired; do
   receiver=$!
   trap 'kill "$receiver" 2>/dev/null || true' EXIT
   for i in $(seq 1 20); do
-    if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
+    if curl --max-time 4 -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
     sleep 1
   done
   echo "Installing previous app for $scenario update"

@@ -5,7 +5,7 @@ import hmac
 import json
 from pathlib import Path
 import sys
-from http.server import HTTPServer
+from http.server import ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ACCOUNT = 'prior7@example.invalid'
@@ -69,4 +69,4 @@ class Product(Receiver):
             disliked=[], selfIntroduce='', favor_exercise=[], body_stats=[]))
 
 if __name__ == '__main__':
-    HTTPServer(('127.0.0.1',19127),Product).serve_forever()
+    ThreadingHTTPServer(('127.0.0.1',19127),Product).serve_forever()
