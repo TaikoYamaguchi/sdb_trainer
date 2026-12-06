@@ -6,6 +6,8 @@ Issue [#9](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9) is registry p
 
 **U9 qualification.** The live G3/G4 rows below remain BLOCKED. U9 inherits the physical device and provider matrix, signed updates and Keychain checks, identity-assurance decision, default analyzer exit and Firebase Admin/HTTPX compatibility exception. Spec and plan reviews are recorded in [spec-validation.yaml](spec-validation.yaml) and [plan-validation.yaml](plan-validation.yaml).
 
+**PR preparation.** The [draft PR text](pr.md) lists the changes, exact tests and U9 risks. The independent records cover [implementation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466397658), [focused tests](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466453146) and [refactor scope](https://github.com/TaikoYamaguchi/sdb_trainer/issues/9#issuecomment-7466480641). The U4 exception is specific to this decision and product revision. The existing repository guidance remains sufficient for subsequent tasks.
+
 ## Changes on the issue branch
 
 - Active-account refusal, resume and expiry now recheck the captured bearer. An elapsed deadline immediately hides protected controls and removes keyboard focus. A transient failure exposes retry, and a successful retry re-arms expiry. Explicit logout revokes the locally persisted session independently of remote push cleanup. Provider handoffs serialize Google, Kakao and Apple/Firebase state and clear the app-owned SDK session. [Guard and editor checkpoint](evidence/guard-editor-086f3bb4.md)
