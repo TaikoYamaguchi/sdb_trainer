@@ -2,74 +2,76 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u1",
   "phaseId": "tech_spec_validate",
-  "summary": "Independent revalidation by /root/u1_spec_review, a separate reviewer session from author /root. Reviewed branch agent/issue-6-supero-u1 at 5f28639d88f09c621c6405b3daaa1543532eede8. Verified the working spec byte hash against the requested target. The commit changes only the spec from ed7bf5c6.\n\nFindings in severity order\n\nB1 [blocker] Credentials-only signup. Spec lines 36 and 40 retain two incompatible outcomes. The generated Body_signup_api_signup_post schema requires only username and password; the tests expect 200 and duplicate 409 (backend/app/api/api_v1/routers/tests/test_auth.py:19–43). The bound form handler reads unsupported attributes before duplicate lookup (routers/auth.py:74–84). User requires a unique nickname and non-null height, weight and units (backend/app/db/models.py:13–20). The installed client sends user-entered profile data to /api/usercreate (flutter/lib/pages/login/signup.dart:914–933; flutter/lib/repository/user_repository.dart:169). Its form cannot supply the missing values for a separate credentials-only caller. The revised text makes 422 and zero inserts concrete for rejection. It also requires fresh-session persistence, real login and duplicate 409 for successful two-field registration. There is no selected policy or accepted representation for missing measurements. A changed success oracle would weaken the existing form test absent a specific decision.\nSmallest patch: record the owner's disposition. For continued success, specify a valid persisted representation of the missing profile fields, the token response and duplicate outcome. For rejection, authorize the two-field behavior change and bind the exact 422 error entries, duplicate-case precedence and the form tests to the chosen behavior. Preserve successful full-profile JSON registration.\n\nB2 [blocker] Legacy user routes. Spec lines 35 and 42 accurately distinguish the caller/target cases. The baseline OpenAPI declares only GET /api/v1/users under that prefix. The captured anonymous item and me probes return 404. Registered source confirms this (backend/app/main.py:65–71 and routers/users.py:19–35). The existing tests require an authenticated self lookup, a superuser reading a distinct user, successful PUT/DELETE, role-specific denials and missing-target checks (routers/tests/test_users.py:17–110). PUT also returns first_name and last_name, both absent from the current user model and schema. The current profile PUT accepts UserCore and self-delete operates on the authenticated subject (routers/auth.py:239–251,267–275). Choosing to retire the old guarantees changes the assertions. Choosing to restore the endpoints adds operations to the captured API and requires field and access decisions. Current issue #6 grants neither specific substitution nor concrete mapping.\nSmallest patch: record the authorized restoration or retirement outcome per affected method, principal, target, fields and status. Bind the tests to that decision and enumerate any specifically accepted OpenAPI or positive/denial test changes.\n\nNo other material findings remain. The transaction failure gap is resolved in the specification. Line 25 identifies the real self-deletion request and its later cleanup failure, propagates the original error, stops subsequent deletion and requires rollback/close. A fresh independent session must observe the original user and all three row sets and contents. The successful counterpart is required. This covers the consumed exceptions in backend/app/db/crud_workout.py:28–33, crud_exercise.py:35–40 and crud_history.py:92–97 within crud.py:198–214. Apply the same stated propagation rule throughout that deletion flow, including the catch at crud.py:250. The behavior is a candidate acceptance criterion awaiting implementation.\n\nEvidence and verification limits\nLive GitHub issue #6, the technical validation rubric from playspec prompt --no-copy, merged total spec G0/G1/G2 and phase plan U1 were compared with the exact revision, source, previous U0 bootstrap probe/baseline evidence and the issue's latest comments. The issue and gate jointly require a green full suite, repaired real contracts and zero unapproved API differences. They settle the mechanical complete-profile fixture and exact root/admin-list comparisons. The captured list has 24 fields and retains the four originally asserted. The recorded dependency snapshot selects the 26 direct pins with E-U0-HTTPX-001. U0 PR #16 is merged. No new owner disposition was present. Reviewed prior scores are historical and were excluded from scoring.\n\nRaw SHA-256, reviewed files\nOuter total spec 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa\nOuter phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac\nU1 evidence/baseline-openapi.json a9e4565c564c21bd3fd816a9ad77d96fedf054517be966239363f33c6f709a0f\nU1 evidence/baseline-responses.json 1ae349fced7e4aac5fd3bc1dc1f0bda241c2af00967060a3a396cb5e330f86d1\nU1 evidence/capture.py d3a967962f9b3eadf649ff592af86d4c75fcf5d5dcd6ce3f753045d9682742ee\nU1 evidence/entry-checks.json ed09e056c6b8a1cdb431563d996a70d08f25b395e8be3695307ece0331d37a22\nU1 evidence/pypi-entry.json 579104d6fe1255e42e8489ed955827f27ed74b242ac2769bdebe74e4e3e094e8\n\nStatic review only. Baseline evidence records 6 passed, 3 failed and 13 fixture errors. The candidate clean build/pip check is package-level evidence. Candidate G0/G2 app acceptance, fault injection and a full passing suite are unverified. No app, DB, container, pytest or provider operations were performed.\n\nVerdict: needs_revision. Score 86/100 = 25 + 18 + 20 + 13 + 10. B1 and B2 require a decision and independent review of revised bytes. The reviewer wrote only this report.",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/supero_independent_review; author /root. Fixed target ba172ce5470361fec82bb97b03557d8787056801; raw spec SHA256 6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0. Severity-ordered findings: no unresolved readiness blocker. Low nonblocking clarity finding: the general sentence requiring specific owner authorization for changed statuses/shapes should explicitly cross-reference the two enumerated reversible operator PR decisions, so future readers do not mistake them for an owner-attested release exception. The current B1/B2 sections already explicitly identify operator authority, exact semantics and no owner/release approval; this is not an undecided API contract. Evidence checked: official rendered tech_spec_validate prompt/report schema/rubric, current spec and outer sources/issue6, real Flutter JSON signup/self-delete callers, auth/users/CRUD/models/schema paths, preserved legacy assertions, retirement commit c18deab995ae65e4be83be46eac9859d276d8dce, captured baseline OpenAPI/responses and entry-checks. B1 makes a formerly failing form path deterministic without inventing profile data, preserves duplicate intended409 and provides positive actual-client registration/login/persistence coverage. B2 preserves deployed retired404 surface and maps obsolete assertions to current profile/self-delete routes with no new admin permission. Late nested deletion failure is fully specified as atomic rollback before subsequent cleanup. API/provider/G2/runtime and implementation remain unverified. Limits: static read-only review; did not run app imports, pytest, DB/Docker/provider calls or install dependencies; captured baseline execution is inspected attributed evidence, not newly executed. Prior author/reviewer scores were not used. Only requested /tmp report written; no phase/task/queue/GitHub/artifact mutation or merge approval.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 25,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "Spec lines 11–25 specify v2 wire coercion, runtime, psycopg2 selection and DB rollback.",
-        "The username/password-only input has no approved mapping to db/models.py:13–20."
+        "backend/app/api/api_v1/routers/auth.py:74-98 accesses nonexistent OAuth form nickname/phone fields; Flutter user_repository.dart:149-190 posts complete JSON /api/usercreate. B1 explicitly defines both duplicate and new-form behavior without fake stored values.",
+        "Current users.py has list/patch paths but no legacy item/me handlers; c18deab9 retirement evidence and legacy test_users.py expectations support B2 deployed404 preservation and named replacement oracles.",
+        "Candidate SQLAlchemy dialect, Pydantic2 missing/null/coercion/serialization, JSON string preservation and baseline/candidate separation are explicit."
       ],
-      "deductions": "5 points for unresolved creation or rejection semantics and the missing persisted representation under the success option."
+      "deductions": "None: correctness-critical behavior is decided and matches observed source or an explicitly bounded repair contract."
     },
     {
       "name": "contracts",
-      "earned": 18,
+      "earned": 24,
       "max": 25,
       "evidence": [
-        "Current generated POST /api/signup form, /api/v1/users path set and tested status/field guarantees.",
-        "Spec lines 35–42 specify proposed rejection and retirement and identify conflicting successes."
+        "B1 specifies exact422 body,409 detail/challenge, existing request validation, zero writes and no token on rejection; JSON nickname/email precedence and positive persistence/auth preserved.",
+        "B2 specifies anonymous/user/admin retired-route404, no mutation, current profile read/update/self-delete counterparts and survival of another account.",
+        "General Upgrade behavior says changed response/status needs specific owner authorization, while later account section explicitly records reversible operator decisions and no owner/release attestation."
       ],
-      "deductions": "7 points. The signup and duplicate contract remains undecided (3). The item/me route, field and permission dispositions remain undecided (4)."
+      "deductions": "-1 clarity: cross-reference the enumerated B1/B2 PR decisions in the general owner-authorization sentence. Current specific decisions remove any readiness blocker; this is not a requirement to pause for routine owner approval."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Spec lines 22–25 specify denial, exact DBAPI target, request rollback and closure across exception/serialization/cancellation paths.",
-        "Line 25 requires original nested SQL failure propagation, failed outward status, fresh-session row/content verification and successful deletion."
+        "Request-owned independent sessions, one commit only after successful endpoint/serialization, rollback handled failures/exceptions/cancellation/commit failures, close and override reset are explicit.",
+        "Account deletion injects late cleanup failure after earlier flushed deletion and verifies original user/all three row sets through fresh session; successful self-delete is also required.",
+        "G0 original URL allowlist plus one internal psycopg2 mapping, DBAPI target checks and zero-effect rejects preserve import/DDL safety; rollback restores runtime/pins/schema/session/auth together, no production migration."
       ],
-      "deductions": "Full credit. Scoped exception propagation and a falsifiable failure outcome cover the previously unhandled case."
+      "deductions": "None: success/failure/persistence/reset and rollback boundaries are specified without requiring architectural choices during coding."
     },
     {
       "name": "testability",
-      "earned": 13,
+      "earned": 15,
       "max": 15,
       "evidence": [
-        "Spec lines 24–27 specify concurrent requests, isolated pytest, OpenAPI/response diff, pagination, multipart and fresh-session verification.",
-        "Lines 40–42 detail separate oracles conditional on a product decision."
+        "All70paths/76operations/45schemas compared for response/request/security/default/required/alias/ref changes; deterministic IDs/time comparisons prohibit ignoring whole fields or schemas.",
+        "Real old-format bcrypt and new hashes, bad hash/token, permissions, real form login, synthetic multipart, page boundary, ordered nested JSON/string forms and fresh-session persistence are required.",
+        "Preserves classified old baseline and maps each changed obsolete oracle to exact supported behavior with no skip/xfail substitutions; candidate full backend/G0/wire/OpenAPI execution remains explicit future obligation."
       ],
-      "deductions": "2 points. A single acceptance oracle cannot yet be selected for each of B1 and B2."
+      "deductions": "None: meaningful acceptance and negative checks are concrete; implementation-stage tests being not yet run is not a technical-spec defect."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Spec lines 23,27,44 and outer phase plan U1 constrain the schema, rollback image, isolation and U5/U6/U7/U9 handoffs."
+        "Outer U1 scope covers runtime/Pydantic/ORM/session/auth/test repair without PostgreSQL major, deployment or UI work.",
+        "B1/B2 are explicit operator review-branch decisions under current progress authority, not asserted owner preferences or permission to merge/release; exact wire changes must be surfaced in PR acceptance evidence.",
+        "E-U0-HTTPX-001 interim graph/latest-U9 block and real broker/proxy/mobile downstream obligations remain."
       ],
-      "deductions": "Full credit. The runtime and app compatibility scope, downstream responsibilities and decision boundary are explicit."
+      "deductions": "None: reversible in-scope PR work is concrete and no merge/production authority is inferred."
     }
-  ],
-  "score": 86,
-  "result": "needs_revision",
-  "blockers": [
-    "B1. Authorize a persisted two-field signup representation or the exact replacement form/error/test contract.",
-    "B2. Authorize restoration or retirement of each legacy item/self guarantee with its fields, principal/target cases and tests."
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u1/spec.md",
-      "sha256": "1da379c9ce24a708a7c18f1c5d0ee890780e60b7f02d8f2aab2792a27b286f56"
+      "sha256": "6e8b2f3c50613731e1951b60fcb7381a03439a818d0e4b0bfa4da0748255b9f0"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The revised spec resolves nested database failure semantics but intentionally leaves two product contracts as proposals. The supplied issue, sources and current observations establish the contradictions without choosing either disposition."
-  },
-  "evolutionTargetPhaseId": "tech_spec_draft"
+    "summary": "The current artifact decides the prior open account contracts explicitly and supplies precise persistence/failure oracles. No readiness blocker remains. One low clarity issue remains in the general owner-authorization wording versus explicitly enumerated operator PR decisions; not an instruction to obtain routine owner confirmation."
+  }
 }
