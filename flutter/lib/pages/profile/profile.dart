@@ -93,7 +93,7 @@ class _ProfileState extends State<Profile> {
     } catch (error) {
       if (!mounted || route?.isCurrent != true || !AccountSessions.platform.current(epoch)) return;
       String title =
-          "${name}님 죄송합니다😭 \n\n기본 메일 앱을 사용할 수 없기 때문에 앱에서 바로 문의를 전송하기 어려운 상황입니다";
+          "$name님 죄송합니다😭 \n\n기본 메일 앱을 사용할 수 없기 때문에 앱에서 바로 문의를 전송하기 어려운 상황입니다";
       String message =
           "아래 이메일로 연락주시면 친절하게 답변해드릴게요 :)\n\n- 이메일 : supero.corp@gmail.com";
       displayErrorAlert(context, title, message);

@@ -65,13 +65,17 @@ class _ProgramUploadState extends State<ProgramUpload> {
   }
 
   Future _getImage(ImageSource imageSource) async {
-    if (_busy || _picking || _createdId != null) return;
+    if (_busy || _picking || _needsInspection) return;
     _picking = true;
     final epoch = AccountSessions.platform.epoch;
     try {
       final selected = await _picker.pickImage(source: imageSource, imageQuality: 30);
       if (!mounted || _cancelUpload.isCancelled || selected == null || !AccountSessions.platform.current(epoch)) return;
-      setState(() { _selectImage = selected; _image = File(selected.path); });
+      setState(() {
+        _selectImage = selected;
+        _image = File(selected.path);
+        if (_createdId != null) _submittedPoster = selected;
+      });
     } catch (_) {
       if (mounted && !_cancelUpload.isCancelled) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('사진을 가져올 수 없습니다.')));
     } finally {
