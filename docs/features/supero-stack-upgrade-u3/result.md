@@ -71,3 +71,7 @@ For source rollback, restore the coordinated earlier SDK, pub/Pod locks, Pods co
 ## Safe-refactor review
 
 The implementation diff against fetched `origin/master` at `dd2eb13269ec1338ed272758a3819ef19e3a7ba3` contains the iOS registration and configuration, app dependency-manager selection and the corresponding qualification inputs. The application already shares plugin registration through the implicit-engine bridge. The verifier shares one image traversal between the executable and runtime asset and keeps their class ownership separate. No additional product or harness refactor was warranted. Their bytes still match the qualifying hosted revision, so the phase reused both compiled product inspections and the focused 43-test replay. [Independent product review](evidence/product-review.md)
+
+## Draft PR
+
+[Draft PR #19](https://github.com/TaikoYamaguchi/sdb_trainer/pull/19) targets `master` from `agent/issue-8-supero-u3`. The prepublication review checked the complete candidate against the issue, actual compiled-product evidence and pending U4/U9 work. The reproduction and inspection instructions are specific to this phase and its frozen Apple toolchain. They are recorded in the feature workflow and evidence files. No repository-wide agent guidance change is needed.
