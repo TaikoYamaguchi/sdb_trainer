@@ -1,0 +1,122 @@
+version: 1
+taskId: supero-stack-upgrade-u5
+phaseId: tech_spec_validate
+summary: |
+  B1 (blocker). The required single external acceptance per eligible committed
+  intent cannot be guaranteed on the current send path. If the worker dies
+  before persisting the reply, an accepted POST and a POST that never arrived
+  have the same local state. Suppressing redelivery lost the latter push (0).
+  Retrying duplicated the former (2). All four synthetic cases reached the
+  same broker outcome, redelivery followed by acknowledgment. FCM assigns the
+  message name and exposes no documented caller-keyed send or conclusive
+  in-flight lookup. A DB outbox repairs the commit-to-publish gap. It cannot
+  settle the remote outcome. Flutter handles taps by provider message ID and
+  background notification messages can already be on screen. This lower-bound
+  failure is sufficient even before considering device delivery. Evidence is
+  in spec.md lines 24–42, evidence/probe_task.py lines 13–24,
+  evidence/probe_runner.py lines 58–77 and backend/app/core/firebase.py line 16.
+  Smallest resolution requires an approved contract change. Supply an actual
+  downstream retry-safe interface covering the final effect and in-flight
+  requests, or have the owner approve the precise weaker delivery outcome.
+  Then bind recovery and expected per-intent counts to that choice and review
+  the revised bytes. Recording a send locally in another service would leave
+  the same gap if that service still called the existing FCM send endpoint.
+
+  M1 (medium). The bounded alternatives in spec.md line 42 and the fake in
+  lines 33–40 model a worker send as a single provider attempt. The pinned
+  Firebase Admin 7.8.0 synchronous messaging client mounts a retry adapter
+  for its POST, including one retry on read errors and retries on 500/503.
+  The adapter can retry an accepted request after the response is lost while
+  the original worker is still running. Choosing to suppress Celery retries
+  alone therefore would not yield an at-most-once bound. Add this transport
+  edge to the decision and to the isolated fault matrix. Exercise loss of the
+  response after acceptance without killing the worker, and count individual
+  accepted HTTP attempts. Distinguish this from a proven pre-accept failure.
+  Source: https://github.com/firebase/firebase-admin-python/blob/v7.8.0/firebase_admin/messaging.py#L479-L505
+  and https://github.com/firebase/firebase-admin-python/blob/v7.8.0/firebase_admin/_http_client.py#L31-L40.
+
+  M2 (medium). Spec.md lines 25 and 48 require preserving recipient ownership
+  and testing revocation. The existing authenticated token-update route writes
+  only its own user row, and User.fcm_token is nullable and nonunique. Two
+  committed rows can thus contain the same installation identifier. Testing
+  only a clear on the intended user's row would miss a dispatch to a different
+  account. Add a two-owner test with this valid pre-existing state and a
+  reassignment between enqueue and dispatch. Specify the safe disposition for
+  ambiguous ownership, the corresponding durable state and the expected zero
+  sends to the disputed installation. See backend/app/db/models.py line 35,
+  backend/app/db/crud.py line 184 and flutter/lib/src/utils/firebase_fcm.dart
+  lines 98–101.
+
+  Independent reviewer session /root/u5_spec_review. I verified clean starting
+  HEAD f43b5817ec2f7c7f29f1c793e804ec9ff183525c and the reviewed spec hash
+  c55f8e95c654dab752b8e048a0f2a5173a2b182a694e3ff6f4cd8f02c4155983.
+  I rendered playspec prompt --task supero-stack-upgrade-u5 --no-copy in the
+  issue worktree. The linked source problem retains the original ee6e6869
+  plan references. Its U5 section agrees with the current phase plan. Current
+  total-spec SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa
+  and phase-plan SHA-256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac
+  matched the review binding. I verified evidence/worker-probe.json SHA-256
+  bf89f964304c91730621f428745eeb35d2f9268a7ebb426b91de829b76a55b06,
+  evidence/http.json SHA-256 536c24b42477f435682fda401aa1213dd648f7f1a528f69f5146822c864e1609
+  and evidence/backend-baseline.json SHA-256 1d0682533b2ef3971a691296641545689a13eefba8267fa6f69650d252f8bfc5.
+
+  I inspected the code, experiment sources, receipts, U1 regression, official
+  API documentation and tagged SDK behavior. The Redis 7 prefork receipt covers
+  the legacy HTTP task. The Redis 8.12.1 solo receipt covers synthetic ambiguous
+  outcomes on arm64. The supplied U1 regression receipt reports 50 passing
+  tests. I did not rerun containers, contact a delivery endpoint or test a
+  device. The app has no implemented notification worker at this revision.
+  Integrated notification dispatch, broker recovery, expiry, prefork child
+  loss and backup/restore remain future candidate checks. Production, deployments
+  and unrelated U6–U9 gates are outside this review.
+dimensions:
+  - name: correctness
+    earned: 20
+    max: 30
+    evidence:
+      - 'backend/app/main.py lines 134–153 and 170–174, app/api/api_v1/routers/history.py and comment.py, backend/app/db/crud_history.py lines 57–73, backend/app/db/crud_comment.py lines 54–101. The spec identifies committed history callbacks, pre-commit comment/mention effects and the real GET producer.'
+      - 'spec.md lines 24–42 and evidence/worker-probe.json. Transactional intent and per-kind identities preserve distinct messages and give both sender histories the same recovery input.'
+    deductions: '10 points for B1. The central success condition fails for at least one indistinguishable input under either sender decision.'
+  - name: contracts
+    earned: 19
+    max: 25
+    evidence:
+      - 'backend/app/core/celery_app.py, backend/app/tasks.py, docker-compose.yml lines 15–18 and 33–44, docker-compose.dev.yml and docker-compose.prod.yml. The legacy task name, argument, queue, observed JSON encoding, result and server/client separation match.'
+      - 'backend/app/core/firebase.py line 16, flutter/lib/main.dart lines 35–39 and 215–257, flutter/lib/src/utils/firebase_fcm.dart lines 239–275. Tap receipt and foreground presentation cannot deduplicate the final provider acceptance.'
+      - 'FCM request and output identifier: https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages/send and https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages'
+      - 'Delivery and display boundaries: https://firebase.google.com/docs/cloud-messaging/customize-messages/collapsible-message-types and https://firebase.google.com/docs/cloud-messaging/customize-messages/set-message-type'
+    deductions: '4 points for the unselected external contract in B1. 2 for the unspecified disposition when ownership is already ambiguous in M2.'
+  - name: failure_handling
+    earned: 13
+    max: 20
+    evidence:
+      - 'spec.md lines 25–26 and 48–51 cover relay interruption, expiry, visibility, late ACK, child/whole-worker loss, Redis restart and mixed-version rollback with preserved backlog and a separate compatible restore volume.'
+      - 'evidence/probe_runner.py lines 58–77 and evidence/worker-probe.json show effect counts 0/1 and 1/2 for suppression/retry before/after acceptance.'
+      - 'Firebase Admin v7.8.0 _http_client.py lines 31–40 and messaging.py lines 479–505, linked in M1, configure wire retries below Celery.'
+    deductions: '5 points for no safe terminal/recovery action at ambiguous acceptance (B1). 2 for the unmodeled automatic resend in a surviving worker (M1).'
+  - name: testability
+    earned: 13
+    max: 15
+    evidence:
+      - 'evidence/http_probe.py and http.json correlate the GET, task UUID, wire envelope and prefork return. evidence/probe.py, probe_task.py and probe_runner.py show isolation, real worker death/redelivery and the independent effect observer.'
+      - 'backend/app/tests/test_u1_transactions.py lines 238–311 cover committed, anonymous, absent-recipient and failed-commit paths. spec.md lines 48–51 retain API, integration, recovery and rollback checks.'
+      - 'evidence/backend-baseline.json records Python 3.15.2, pip check, six positive G0 tests and 50 backend tests. The negative safety receipt reports 58 checks. Future candidate tests were not scored as completed.'
+    deductions: '1 point for lacking a wire-retry case independent of Celery (M1). 1 for lacking a two-account conflicting-token fixture and oracle (M2).'
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - 'U5 plan lines 83–91, total spec lines 100, 127, 132 and 139, backend/requirements.txt, U1 candidate-pip-freeze.txt and U5 evidence/registry.json distinguish client pins, broker digest, Python evidence, rollback, and remaining qualification.'
+      - 'https://github.com/celery/celery/blob/v5.7.0/docs/history/whatsnew-5.7.rst and https://github.com/celery/celery/blob/v5.7.0/.github/workflows/python-package.yml list Python 3.15 and Linux CI. The spec limits arm64 runtime evidence to observed scenarios.'
+    deductions: 'Full credit. U5 limits its changes and evidence to G1 and async G6 and leaves cross-layer or weaker guarantees conditional on owner authorization.'
+score: 75
+result: needs_revision
+blockers:
+  - 'B1. No authorized recovery action or downstream contract achieves exactly one external effect across ambiguous Firebase acceptance. A product or downstream-interface decision is required before implementation readiness.'
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u5/spec.md
+    sha256: c55f8e95c654dab752b8e048a0f2a5173a2b182a694e3ff6f4cd8f02c4155983
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: 'The draft accurately identifies a real capability gap, but its delivery contract remains undecided. The SDK can also retry beneath the modeled task and the ownership test omits a valid conflicting state. The validation prompt already requires deciding these contracts.'
