@@ -1,0 +1,65 @@
+version: 1
+taskId: supero-stack-upgrade-u4
+phaseId: tech_spec_validate
+summary: |
+  Findings at bbf3d04b833470594a5d569e3ceb44532cd0c5d3, in severity order.
+  B1 (blocker). A delayed remote tap for account A can be delivered while account B restores. Spec lines 27–28 require matching the account and suppressing duplicate remote/local callbacks. The shipped history and comment senders supply visible notification content and a delivery destination, with no recipient binding in the payload (backend/app/db/crud_history.py:19–25 and crud_comment.py:66–73,90–97). NotificationRoutes sees a nullable message ID, and presentForegroundMessage omits a local tap payload. A message ID identifies a delivery, not the session that owned it. Specify the source and lifetime of an account/registration binding and shared event identity across delivery paths, with a fail-closed rule for unbound legacy events. If qualifying the sender requires a contract change, make that decision explicit and retain BLOCKED until an authorized compatible path exists. Require the fixture to start from the actual sender shape and cover a delayed A tap after B restores, a matching cold tap, remote/local replay and a missing ID.
+  B2 (blocker). Spec lines 23 and 38 describe the result of confirmed expiry during use without defining what initiates confirmation while the protected screen remains mounted. Startup restore verifies the captured bearer (flutter/lib/src/utils/account_session.dart:239–273). An authenticated in-session request such as CommentDelete currently erases the status on error (flutter/lib/repository/comment_repository.dart:75–94). A cold restart or a test that directly calls revoke could pass while an open session remains authorized in the UI. Specify the product lifecycle or bearer-request entry that invokes verification, how it reaches UserService.verifySession, and the owner that closes LoginPageProvider and revokes the still-current snapshot. Require active-screen observations for a confirmed invalid bearer, a transient failure and a delayed old-account response.
+  B3 (blocker). The create/upload rule at lines 29 and 41 starts once an ID was acknowledged. A successful POST followed by a lost response also leaves createdId null. A repeat submit then performs a second create (flutter/lib/src/model/notification_draft.dart:65–79 and pages/profile/htmlEditor_Notification.dart:25–44). The server inserts a new row on every call (backend/app/db/crud_notification.py:13–26). Specify how a definite rejection differs from an unknown commit outcome, and how the UI reconciles or holds the latter without replaying the create. Include a loopback case that records one committed creation, drops its response, and exercises the actual retry control. Keep the known-ID image-only retry.
+  M1 (medium). Spec lines 19 and 38 require SDK cleanup but the device row lacks the specific signed-out interrupted/disposed/cold-return cases carried by U3. Kakao may run fallback or me() after await and its SDK can already have retained a credential. A zero Supero exchange count by itself cannot observe that state. Add the signed-out precondition, observable app-scoped SDK state after the orphaned return and after fresh login, and protection of any newer attempt from stale cleanup. See flutter/lib/pages/login/login.dart:283–336 and docs/features/supero-stack-upgrade-u3/result.md:22,65–67.
+  Evidence and limits. The linked issue source at ee6e6869d031b11dfc5d9ef20dfc5cbb108e1020 matches both issue SHA-256 values. The merged U1/U2/U3 evidence and shipped entry points were inspected at ce06857314eb302ea4adf6f0f0883cc69a17cdcf. The only tracked change between that base and the review target is the 45-line U4 spec. Independent reviewer session /root/u4_spec_validation, separate from the author. Only static spec, code, fixture and prior evidence review was performed. No new app build, backend import, DB, device, credential, provider or production execution. No live result or G2/G3/G4 qualification is claimed. Missing sandbox identities, signed-update/device evidence and the pending social backend decision are execution prerequisites documented by the spec. They are distinct from the three specification blockers. Schema migrations and production deployment are outside scope.
+dimensions:
+  - name: correctness
+    earned: 25
+    max: 30
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:19–30,36–43"
+      - "flutter/lib/pages/login/login.dart:376–407,437–478; flutter/lib/repository/user_repository.dart:17–54"
+      - "flutter/lib/main.dart:196–236; backend/app/db/crud_history.py:19–25; backend/app/db/crud_comment.py:66–73"
+    deductions: "3 points for the missing distinction between the current restorer and the recipient of an old push (B1). 2 for omitting the path to confirmation while a session is in use (B2). The exchange, verified profile, durable activation and protected navigation order matches the product."
+  - name: contracts
+    earned: 19
+    max: 25
+    evidence:
+      - "flutter/lib/src/utils/firebase_fcm.dart:63–77,123–133,144–174; backend/app/db/crud.py:184–189"
+      - "flutter/lib/src/utils/account_session.dart:165–177,276–309; flutter/lib/providers/loginState.dart:3–11"
+      - "flutter/lib/src/model/notification_draft.dart:56–80; backend/app/db/crud_notification.py:13–26"
+    deductions: "3 points for the undecided remote/local recipient and identity contract (B1). 2 for the active-session confirmation and scope owner (B2). 1 for the unresolved retry boundary before a create acknowledgment (B3). Storage keys, CAS generation and rollback scope are identified."
+  - name: failure_handling
+    earned: 16
+    max: 20
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:19–30,38–41,45"
+      - "flutter/lib/pages/profile/htmlEditor_Notification.dart:25–44; flutter/test/notification_submission_test.dart:28–48,65–76"
+      - "flutter/lib/pages/login/login.dart:283–336; docs/features/supero-stack-upgrade-u3/result.md:22"
+    deductions: "3 points for the unhandled ambiguous commit and replay (B3). 1 for the missing SDK cleanup observation after an orphaned return (M1). Picker cancellation, stale session callbacks, storage failure, duplicate gestures and acknowledged-create/image failure are explicit."
+  - name: testability
+    earned: 13
+    max: 15
+    evidence:
+      - "docs/features/supero-stack-upgrade-u4/spec.md:34–43; docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md:128–130"
+      - "flutter/test/notification_routes_test.dart:59–73; flutter/test/notification_submission_test.dart:28–48; flutter/test/messaging_opt_out_test.dart:109–132"
+      - "docs/features/supero-stack-upgrade-u2/result.md:25–28; docs/features/supero-stack-upgrade-u3/result.md:63–67"
+    deductions: "1 point for a push fixture that can use information missing from the shipped sender (B1). 1 for an expiry or retry test that can miss the running screen or actual server effect (B2/B3). Both platform matrices, signed update, evidence categories and separate review are explicit."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - ".playspec/tasks/active/supero-stack-upgrade-u4/sources/source_problem.md:12–20,28–32"
+      - "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md:73–81; docs/features/supero-stack-upgrade-u4/spec.md:5,15,21,32–45"
+      - "docs/features/supero-stack-upgrade-u1/result.md:47,57; docs/features/supero-stack-upgrade-u0/editor-handoff.md:18–27"
+    deductions: "Full credit. U4 owns mobile behavior and both platform matrices, retains the existing server social contract and separates fixture, sandbox, compile and signed-update evidence."
+score: 83
+result: needs_revision
+blockers:
+  - "B1. Specify account attribution and duplicate handling for shipped remote and derived local notification taps."
+  - "B2. Specify the active-product confirmation trigger, current-generation revocation and protected-scope wiring."
+  - "B3. Specify duplicate-safe recovery when the notification-create result is unknown."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u4/spec.md
+    sha256: 11c2d0d99a59b76404f438cfbe62a30771db674cda3e31b0a39255ef89343d0a
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The spec states the user-visible outcomes. Concrete sender, session and create paths leave three implementation decisions open. The validation rubric already asks for those ownership and mutation boundaries."
+evolutionTargetPhaseId: tech_spec_draft
