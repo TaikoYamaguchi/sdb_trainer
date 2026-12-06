@@ -76,22 +76,13 @@ class NotificationSubmission {
   Future<void>? _operation;
   bool complete = false;
 
-  void inspect(NotificationList records) {
-    final draft = _draft;
-    if (!needsInspection || draft == null || createdId == null || _canceled) return;
+  Notification? inspect(NotificationList records) {
+    final id = createdId;
+    if (!needsInspection || id == null || _canceled) return null;
     for (final notice in records.notifications) {
-      if (notice.id != createdId || notice.title != draft.notification.title ||
-          notice.content.html != draft.notification.content.html) {
-        continue;
-      }
-      final images = notice.images;
-      if (images != null && images.length == draft.files.length &&
-          images.toSet().length == images.length && images.every((image) => image is String && image.isNotEmpty)) {
-        complete = true;
-        needsInspection = false;
-      }
-      return;
+      if (notice.id == id) return notice;
     }
+    return null;
   }
 
   Future<void> submit(NotificationDraft draft) {

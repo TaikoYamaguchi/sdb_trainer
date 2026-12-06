@@ -30,7 +30,12 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
     try {
       await provider.getdata();
       if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
-      _submission?.inspect(provider.notificationdata);
+      final record = _submission?.inspect(provider.notificationdata);
+      if (record != null) {
+        // The server returns generated URLs. Their count cannot identify the submitted files.
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:
+            Text('공지 #${record.id}의 첨부 이미지 ${record.images?.length ?? 0}개를 확인해주세요.')));
+      }
       Navigator.pop(context);
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('공지 목록을 불러올 수 없습니다.')));
