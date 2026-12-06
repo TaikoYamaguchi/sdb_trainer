@@ -1,7 +1,7 @@
 name: Supero U3 iOS native build
 on:
   push:
-    branches: [agent/issue-8-supero-u3]
+    branches: [agent/issue-8-supero-u3, agent/issue-9-supero-u4]
     paths:
       - '.github/workflows/supero-u3-ios.yml'
       - 'docs/features/supero-stack-upgrade-u3/evidence/*.py'
