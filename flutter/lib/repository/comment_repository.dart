@@ -30,7 +30,7 @@ class CommentCreate {
     formData["content"] = content;
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -54,7 +54,7 @@ class CommentsAll {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/comments");
     var response = await http.get(
       url,
-    );
+    ).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -88,7 +88,7 @@ class CommentDelete {
           "Content-Type": "application/json",
           HttpHeaders.authorizationHeader: 'Bearer ${token}',
         },
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

@@ -43,14 +43,14 @@ class HistorydataProvider extends AccountDataNotifier {
   getHistorydataAll() {
     final epoch = sessionEpoch;
     final binding = WidgetsFlutterBinding.ensureInitialized();
-    HistorydataAll.loadSDBdataAll().then((value) {
-      if (!accepts(epoch)) return;
+    return HistorydataAll.loadSDBdataAll().then((value) {
+      if (!accepts(epoch)) return false;
       _historydataAll = value;
       binding.addPostFrameCallback((_) async {
-        if (!isAttached) return;
-        BuildContext context = binding.rootElement!;
+        final context = binding.rootElement;
+        if (!accepts(epoch) || context == null) return;
         for (var history in value.sdbdatas) {
-          if (history.image!.isEmpty != true) {
+          if (history.image?.isNotEmpty == true) {
             for (var image in history.image!) {
               precacheImage(CachedNetworkImageProvider(image), context);
             }
@@ -58,7 +58,8 @@ class HistorydataProvider extends AccountDataNotifier {
         }
       });
       notifyListeners();
-    });
+      return true;
+    }, onError: (Object _) => false);
   }
 
   getHistorydataAllforChange() async {
@@ -79,11 +80,12 @@ class HistorydataProvider extends AccountDataNotifier {
 
   getCommentAll() {
     final epoch = sessionEpoch;
-    CommentsAll.getCommentsAll().then((value) {
-      if (!accepts(epoch)) return;
+    return CommentsAll.getCommentsAll().then((value) {
+      if (!accepts(epoch)) return false;
       _commentAll = value;
       notifyListeners();
-    });
+      return true;
+    }, onError: (Object _) => false);
   }
 
   addCommentAll(Comment) {
@@ -146,12 +148,7 @@ class HistorydataProvider extends AccountDataNotifier {
   Future<bool> _writeLike(history.SDBdata entry, String email, bool liked) async {
     final epoch = sessionEpoch;
     if (_unconfirmedLikes.containsKey(entry.id)) {
-      final fresh = await HistorydataUserEmail(user_email: entry.user_email).loadSDBdataUserEmail();
-      if (!accepts(epoch)) return entry.like.contains(email);
-      final actual = fresh.sdbdatas.firstWhere((item) => item.id == entry.id);
-      if (actual.like.contains(email) == _unconfirmedLikes[entry.id]) _unconfirmedLikes.remove(entry.id);
-      _publishLikes(entry, actual.like);
-      return actual.like.contains(email);
+      return _recoverLike(entry, email, epoch);
     }
     if (entry.like.contains(email) == liked) return liked;
     try {
@@ -164,9 +161,21 @@ class HistorydataProvider extends AccountDataNotifier {
       if (accepts(epoch)) _publishLikes(entry, list);
       return liked;
     } catch (error) {
-      if (accepts(epoch) && error is! WriteRejected) _unconfirmedLikes[entry.id] = liked;
+      if (!accepts(epoch) || error is WriteRejected) rethrow;
+      _unconfirmedLikes[entry.id] = liked;
+      if (await _recoverLike(entry, email, epoch) == liked) return liked;
       rethrow;
     }
+  }
+
+  Future<bool> _recoverLike(history.SDBdata entry, String email, int epoch) async {
+    final fresh = await HistorydataUserEmail(user_email: entry.user_email).loadSDBdataUserEmail();
+    if (!accepts(epoch)) return entry.like.contains(email);
+    final actual = fresh.sdbdatas.firstWhere((item) => item.id == entry.id);
+    _publishLikes(entry, actual.like);
+    final liked = actual.like.contains(email);
+    if (liked == _unconfirmedLikes[entry.id]) _unconfirmedLikes.remove(entry.id);
+    return liked;
   }
 
   void _publishLikes(history.SDBdata entry, List<dynamic> likes) {

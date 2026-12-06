@@ -38,7 +38,7 @@ class ExerciseService {
 class HistorydataAll {
   static Future<String> _loadSDBdataFromServer() async {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/history");
-    var response = await http.get(url);
+    var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -136,7 +136,7 @@ class HistorydataUserEmail {
   Future<String> _loadUserEmailSDBdataFromServer() async {
     var url =
         Uri.parse(LocalHost.getLocalHost() + "/api/history/${user_email}");
-    var response = await http.get(url);
+    var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -182,7 +182,7 @@ class HistoryPost {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/historycreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -220,7 +220,7 @@ class HistoryLike {
         LocalHost.getLocalHost() + "/api/history/likes/${history_id}");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -255,7 +255,7 @@ class HistoryCommentEdit {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/history/comment/edit");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
@@ -433,7 +433,7 @@ class HistoryImagePut {
         "Content-Type": "application/json",
         HttpHeaders.authorizationHeader: 'Bearer ${token}',
       },
-    );
+    ).timeout(const Duration(seconds: 20));
     AccountSessions.platform.observeResponse(response.statusCode, token);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

@@ -30,11 +30,6 @@ void main() {
       final calls = <String>[];
       await http.runWithClient(
         () async {
-          await expectLater(
-            provider.setHistoryLiked(entry, email, true),
-            throwsStateError,
-          );
-          expect(calls, ['PATCH']);
           expect(await provider.setHistoryLiked(entry, email, true), true);
           expect(calls, ['PATCH', 'GET']);
         },

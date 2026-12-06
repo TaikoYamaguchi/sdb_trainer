@@ -128,7 +128,7 @@ class ProgramPost {
     var url = Uri.parse(LocalHost.getLocalHost() + "/api/famouscreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
-        body: json.encode(formData));
+        body: json.encode(formData)).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);
