@@ -19,11 +19,13 @@ jobs:
         include:
           - storage: '9.2.2'
             format: CBC
+            prior_code: 120
             source: '2fb329303f3863d2c5846e54b2985c52d2fe6ba1'
             sdk: '3.22.3'
             revision: 'b0850beeb25f6d5b10426284f506557f66181b36'
           - storage: '10.0.0'
             format: GCM
+            prior_code: 121
             source: 'b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f'
             sdk: '3.50.2'
             revision: '7ba05ddf9b7af365a5d690bd7c42718d74a17a75'
@@ -32,6 +34,7 @@ jobs:
     env:
       API: '30'
       PRIOR_FORMAT: ${{ matrix.format }}
+      PRIOR_CODE: ${{ matrix.prior_code }}
       PRIOR_STORAGE: ${{ matrix.storage }}
       PRIOR_SOURCE: ${{ matrix.source }}
       PRIOR_SDK: ${{ matrix.sdk }}
@@ -67,7 +70,7 @@ jobs:
           keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Synthetic U2 Rehearsal"
           cd "$RUNNER_TEMP/prior"
           flutter pub get --enforce-lockfile
-          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
+          bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number="$PRIOR_CODE" --dart-define="U2_PRIOR_FORMAT=$PRIOR_FORMAT" --no-pub
           apk=build/app/outputs/flutter-apk/app-release.apk
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
           "$signer" verify --print-certs "$apk"
@@ -100,7 +103,7 @@ jobs:
             cat "$app.identity"
             sha256sum "$app"
           done
-          grep -F "package: name='com.tk_lck.supero' versionCode='121'" "$prior.identity"
+          grep -F "package: name='com.tk_lck.supero' versionCode='$PRIOR_CODE'" "$prior.identity"
           grep -F "package: name='com.tk_lck.supero' versionCode='122'" "$candidate.identity"
           grep -F 'certificate SHA-256 digest:' "$prior.certs" > "$RUNNER_TEMP/prior-cert"
           grep -F 'certificate SHA-256 digest:' "$candidate.certs" > "$RUNNER_TEMP/candidate-cert"
@@ -139,8 +142,7 @@ jobs:
           python3 docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_prior.py "$PWD" "$RUNNER_TEMP/intermediate" --storage 10.0.0
           cd "$RUNNER_TEMP/intermediate"
           flutter pub get --enforce-lockfile
-          # The original 9 and 10 releases both declare 121. Same versionCode is accepted
-          # for this intermediate adb update. The final normal candidate advances to 122.
+          # Historical releases both declared 121. The lab builds use 120, 121, 122.
           bash "$RUNNER_TEMP/reviewed/docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh" flutter build apk --release --target-platform=android-x64 --build-number=121 --dart-define=U2_PRIOR_FORMAT=GCM --no-pub
           apk=build/app/outputs/flutter-apk/app-release.apk
           tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)

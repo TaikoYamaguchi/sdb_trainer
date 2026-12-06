@@ -24,14 +24,6 @@ picked = [p for p in paths if (p in exact or p.startswith(allowed))
 subprocess.run(['git','restore','--source='+revision,'--worktree','--pathspec-from-file=-','--pathspec-file-nul'],input=b'\0'.join(p.encode() for p in picked)+b'\0',check=True)
 
 app = root / 'flutter'
-if os.environ.get('U2_LAB_AGP') == '9.3.3':
-    # Scratch candidate for upstream issue 522845800. Preserve the product pin and JVM 17
-    # until the replacement matrix has been independently qualified.
-    settings = app/'android/settings.gradle'
-    old = 'id "com.android.application" version "9.3.1"'
-    if settings.read_text().count(old) != 1: raise SystemExit('Unexpected release candidate input')
-    settings.write_text(settings.read_text().replace(old, old.replace('9.3.1','9.3.3')))
-    print('Isolated AGP 9.3.3 candidate; product source pin 9.3.1; JDK 17, full release lint enabled')
 package = 'com.tk_lck.supero'
 project, sender = 'demo-supero-u2', '770000000007'
 app_id = f'1:{sender}:android:0000000000000000000007'

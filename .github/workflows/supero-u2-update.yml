@@ -11,8 +11,6 @@ on:
       - 'flutter/android/**'
       - 'third_party/flutter_secure_storage/**'
 permissions: {}
-env:
-  U2_LAB_AGP: '9.3.3'
 jobs:
   update:
     runs-on: ubuntu-24.04

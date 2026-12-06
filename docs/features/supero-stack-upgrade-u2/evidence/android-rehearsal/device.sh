@@ -21,6 +21,52 @@ done
 python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == {"isolation":"u2-api30-loopback","mode":"seed"}' "$RUNNER_TEMP/isolation.json"
 "${guest[@]}" reverse tcp:19127 tcp:19127
 test -z "$("${guest[@]}" shell pm list packages "$pkg" | tr -d '\r')"
+run_phase() {
+  local scenario="$1" marker="$2"
+  printf '%s\n' "$scenario" > "$mode"
+  "${guest[@]}" shell am force-stop "$pkg"
+  "${guest[@]}" logcat -c
+  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
+  for i in $(seq 1 40); do
+    "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/fault-trace"
+    if grep -Eq 'U2_LAB_(FAULT|PRIOR|STORAGE)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
+    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -E 'U2_LAB_(HIT|FAULT_PASS|PRIOR_PASS|STORAGE_PASS)|U2_HISTORICAL_(READER_PASS|STOCK_READ_PASS|FORMAT)' "$RUNNER_TEMP/fault-trace"; return 0; fi
+    sleep 1
+  done
+  cat "$RUNNER_TEMP/fault-trace"
+  return 1
+}
+# Use a separate pristine installation and retain the result independently of the fault tests.
+history_status=0
+if [[ "$PRIOR_FORMAT" == CBC ]]; then
+  set +e
+  (
+    set -e
+  "${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
+  run_phase seed 'U2_LAB_PRIOR_PASS seed'
+  run_phase prior-cold 'U2_LAB_PRIOR_PASS prior-cold'
+  "${guest[@]}" install -r "$RUNNER_TEMP/intermediate/build/app/outputs/flutter-apk/app-release.apk"
+  run_phase u1-historical-update 'U2_LAB_PRIOR_PASS u1-historical-update'
+  grep -F 'U2_HISTORICAL_READER_PASS' "$RUNNER_TEMP/fault-trace"
+  "${guest[@]}" install -r "$RUNNER_TEMP/unmodified-candidate.apk"
+  for phase in candidate-import candidate-revoke candidate-cold; do
+    run_phase "$phase" "U2_LAB_STORAGE_PASS $phase"
+  done
+  )
+  history_status=$?
+  set -e
+  echo "Historical update exit $history_status"
+  "${guest[@]}" uninstall "$pkg"
+  kill "$fixture_pid"
+  wait "$fixture_pid" || true
+  printf '%s\n' seed > "$mode"
+  python3 "$lab/receiver.py" "$mode" > "$RUNNER_TEMP/direct-receiver.log" 2>&1 &
+  fixture_pid=$!
+  for attempt in $(seq 1 30); do
+    if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
+    sleep 1
+  done
+fi
 "${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
 for phase in seed prior-cold; do
   printf '%s\n' "$phase" > "$mode"
@@ -75,21 +121,6 @@ for i in $(seq 1 30); do
   sleep 1
 done
 "${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
-run_phase() {
-  local scenario="$1" marker="$2"
-  printf '%s\n' "$scenario" > "$mode"
-  "${guest[@]}" shell am force-stop "$pkg"
-  "${guest[@]}" logcat -c
-  "${guest[@]}" shell am start -W -n "$pkg/.MainActivity"
-  for i in $(seq 1 40); do
-    "${guest[@]}" logcat -d -s 'flutter:I' 'SuperoLab:I' 'AndroidRuntime:E' > "$RUNNER_TEMP/fault-trace"
-    if grep -Eq 'U2_LAB_(FAULT|PRIOR|STORAGE)_FAILED' "$RUNNER_TEMP/fault-trace"; then cat "$RUNNER_TEMP/fault-trace"; return 1; fi
-    if grep -Fq "$marker" "$RUNNER_TEMP/fault-trace"; then grep -E 'U2_LAB_(HIT|FAULT_PASS|PRIOR_PASS|STORAGE_PASS)|U2_HISTORICAL_(READER_PASS|STOCK_READ_PASS|FORMAT)' "$RUNNER_TEMP/fault-trace"; return 0; fi
-    sleep 1
-  done
-  cat "$RUNNER_TEMP/fault-trace"
-  return 1
-}
 run_phase seed 'U2_LAB_PRIOR_PASS seed'
 run_phase prior-cold 'U2_LAB_PRIOR_PASS prior-cold'
 "${guest[@]}" install -r "$RUNNER_TEMP/candidate/build/app/outputs/flutter-apk/app-release.apk"
@@ -147,27 +178,4 @@ for i in $(seq 1 60); do
 done
 for engine in main peer; do grep -F "U2_LAB_RACE_PASS $engine" "$RUNNER_TEMP/engine-trace"; done
 run_phase cold-after-multi 'U2_LAB_FAULT_PASS cold-after-multi'
-
-if [[ "$PRIOR_FORMAT" == CBC ]]; then
-  # Separate fresh cohort. Retain its data continuously across both package updates.
-  "${guest[@]}" uninstall "$pkg"
-  kill "$fixture_pid"
-  wait "$fixture_pid" || true
-  printf '%s\n' seed > "$mode"
-  python3 "$lab/receiver.py" "$mode" > "$RUNNER_TEMP/chronology-receiver.log" 2>&1 &
-  fixture_pid=$!
-  for i in $(seq 1 30); do
-    if curl -fsS http://127.0.0.1:19127/lab >/dev/null; then break; fi
-    sleep 1
-  done
-  "${guest[@]}" install "$RUNNER_TEMP/prior/build/app/outputs/flutter-apk/app-release.apk"
-  run_phase seed 'U2_LAB_PRIOR_PASS seed'
-  run_phase prior-cold 'U2_LAB_PRIOR_PASS prior-cold'
-  "${guest[@]}" install -r "$RUNNER_TEMP/intermediate/build/app/outputs/flutter-apk/app-release.apk"
-  run_phase u1-historical-update 'U2_LAB_PRIOR_PASS u1-historical-update'
-  grep -F 'U2_HISTORICAL_READER_PASS' "$RUNNER_TEMP/fault-trace"
-  "${guest[@]}" install -r "$RUNNER_TEMP/unmodified-candidate.apk"
-  for phase in candidate-import candidate-revoke candidate-cold; do
-    run_phase "$phase" "U2_LAB_STORAGE_PASS $phase"
-  done
-fi
+exit "$history_status"

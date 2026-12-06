@@ -31,9 +31,9 @@ Future<void> main() async {
     final fields = (control['mode'] as String).split('/');
     if (fields.first == 'invalid') {
       final kind = fields[1];
-      final old = await channel.invokeMethod<String>('labFingerprint');
+      final old = await channel.invokeMethod<String>('labFingerprint', const {});
       await channel.invokeMethod('labAdd', {'kind':kind});
-      final damaged = await channel.invokeMethod<String>('labFingerprint');
+      final damaged = await channel.invokeMethod<String>('labFingerprint', const {});
       require(damaged != old,'Fault fixture was not installed');
       for (final method in ['sessionSnapshot','activateSession','revokeSession','read']) {
         try {
@@ -43,9 +43,9 @@ Future<void> main() async {
           require(error.code=='storage_unavailable','Unexpected invalid-store exception');
         }
       }
-      require(await channel.invokeMethod<String>('labFingerprint') == damaged, 'Invalid storage or key identities changed');
+      require(await channel.invokeMethod<String>('labFingerprint', const {}) == damaged, 'Invalid storage or key identities changed');
       await channel.invokeMethod('labRemove', {'kind':kind});
-      require(await channel.invokeMethod<String>('labFingerprint') == old, 'Original files/keys did not match');
+      require(await channel.invokeMethod<String>('labFingerprint', const {}) == old, 'Original files/keys did not match');
       final resumed=await channel.invokeMapMethod('sessionSnapshot',{});
       require(resumed?['state']=='revoked' && await storage.read(key:'sdb_fontSize')=='0.9','Cannot resume prior state');
       print('U2_LAB_FAULT_PASS invalid/$kind original=$old fixture=$damaged');
