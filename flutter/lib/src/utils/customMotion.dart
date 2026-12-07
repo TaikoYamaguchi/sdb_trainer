@@ -18,8 +18,8 @@ class CustomMotion extends StatefulWidget {
 }
 
 class _CustomMotionState extends State<CustomMotion> {
-  var controller;
-  var myListener;
+  dynamic controller;
+  dynamic myListener;
   bool isClosed = true;
 
   void animationListener() {

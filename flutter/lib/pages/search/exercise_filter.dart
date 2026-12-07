@@ -23,14 +23,14 @@ class ExerciseFilter extends StatefulWidget {
 
 class _ExerciseFilterState extends State<ExerciseFilter>
     with TickerProviderStateMixin {
-  var _exProvider;
-  var _famousdataProvider;
-  var _userProvider;
-  var _PopProvider;
+  dynamic _exProvider;
+  dynamic _famousdataProvider;
+  dynamic _userProvider;
+  dynamic _PopProvider;
   final TextEditingController _exSearchCtrl = TextEditingController(text: "");
   final TextEditingController _customExNameCtrl =
       TextEditingController(text: "");
-  var btnDisabled;
+  dynamic btnDisabled;
   var _customExUsed = false;
   var selectedItem = '기타';
   var selectedItem2 = '기타';
@@ -109,10 +109,10 @@ class _ExerciseFilterState extends State<ExerciseFilter>
         ));
   }
 
-  filterTotal(String query, List tags, List tags2) {
-    var suggestions;
-    var suggestions2;
-    var suggestions3;
+  dynamic filterTotal(String query, List tags, List tags2) {
+    dynamic suggestions;
+    dynamic suggestions2;
+    dynamic suggestions3;
     if (query == '') {
       suggestions = _exProvider.exercisesdata.exercises;
     } else {
@@ -228,7 +228,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     });
   }
 
-  Widget targetchip(items2) {
+  Widget targetchip(dynamic items2) {
     return Center(
       child: Container(
         width: MediaQuery.of(context).size.width,
@@ -268,7 +268,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     );
   }
 
-  void _displayCustomExInputDialog(provider) {
+  void _displayCustomExInputDialog(dynamic provider) {
     _famousdataProvider.settags(['기타']);
     showModalBottomSheet<void>(
         isScrollControlled: true,
@@ -459,7 +459,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
             : showToast("입력을 확인해주세요"));
   }
 
-  Widget _customExSubmitButton(context, provider) {
+  Widget _customExSubmitButton(dynamic context, dynamic provider) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -503,7 +503,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
-  Widget exercisesWidget(aaa, bool shirink) {
+  Widget exercisesWidget(dynamic aaa, bool shirink) {
     double top = 0;
     double bottom = 0;
     return Consumer<ExercisesdataProvider>(
@@ -523,7 +523,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
               top = 0;
               bottom = 0;
             }
-            var _exImage;
+            dynamic _exImage;
             try {
               _exImage = extra_completely_new_Ex[
                       extra_completely_new_Ex.indexWhere(

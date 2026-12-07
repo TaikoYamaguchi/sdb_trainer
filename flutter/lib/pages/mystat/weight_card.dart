@@ -22,8 +22,8 @@ class WeightCard extends StatefulWidget {
 }
 
 class _WeightCardState extends State<WeightCard> {
-  var _userProvider;
-  var _tapPosition;
+  dynamic _userProvider;
+  dynamic _tapPosition;
   bool _bodyWeightChartIsOpen = true;
 
   late Map<DateTime, List<SDBdata>> selectedEvents;
@@ -248,7 +248,7 @@ class _WeightCardState extends State<WeightCard> {
     });
   }
 
-  _showMyDialog_NewWeight() async {
+  dynamic _showMyDialog_NewWeight() async {
     var result = await bodyWeightCtrlAlert(context, 1);
     if (result.isNotEmpty) {
       DateTime toDay = DateTime.now();
@@ -350,7 +350,7 @@ class _WeightCardState extends State<WeightCard> {
     );
   }
 
-  Widget _bodyWeightListItemWidget(bodyStat, userdata, bool shirink, index) {
+  Widget _bodyWeightListItemWidget(dynamic bodyStat, dynamic userdata, bool shirink, index) {
     double top = 0;
     double bottom = 0;
 
@@ -462,7 +462,7 @@ class _WeightCardState extends State<WeightCard> {
     );
   }
 
-  _showMyDialog_EditWeight(index) async {
+  dynamic _showMyDialog_EditWeight(dynamic index) async {
     var result = await bodyWeightCtrlAlert(context, 2);
     if (result.isNotEmpty) {
       _userProvider.setUserWeightEdit(
@@ -474,7 +474,7 @@ class _WeightCardState extends State<WeightCard> {
     _tapPosition = details.globalPosition;
   }
 
-  void _displayBodyWeightPushDialog(userWeight, userGoal) {
+  void _displayBodyWeightPushDialog(dynamic userWeight, dynamic userGoal) {
     var weightChange = "";
     var weightSuccess = "";
     if ((userWeight - _userProvider.userdata.bodyStats.last.weight) > 0) {

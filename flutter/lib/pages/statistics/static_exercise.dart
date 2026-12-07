@@ -32,8 +32,8 @@ class StaticsExerciseDetails extends StatefulWidget {
 }
 
 class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
-  var _userProvider;
-  var _hisProvider;
+  dynamic _userProvider;
+  dynamic _hisProvider;
   double top = 0;
   double bottom = 0;
   double? weight;
@@ -43,8 +43,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   var runtime = 0;
   Timer? timer1;
   late List<hisdata.Exercises> exerciseList = [];
-  var _exampleex;
-  var _themeProvider;
+  dynamic _exampleex;
+  dynamic _themeProvider;
   Duration initialTimer = const Duration();
 
   @override
@@ -742,7 +742,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     ]);
   }
 
-  Widget _timerPicker(time, index) {
+  Widget _timerPicker(dynamic time, dynamic index) {
     return CupertinoTimerPicker(
       mode: CupertinoTimerPickerMode.hms,
       minuteInterval: 1,

@@ -46,16 +46,16 @@ class EachExerciseDetails extends StatefulWidget {
 
 class _EachExerciseDetailsState extends State<EachExerciseDetails>
     with TickerProviderStateMixin {
-  var _userProvider;
-  var _hisProvider;
-  var _exProvider;
-  var _themeProvider;
-  var _workoutProvider;
-  var _routinetimeProvider;
-  var _prefsProvider;
-  var _exercise;
-  var _exercises;
-  var _currentExindex;
+  dynamic _userProvider;
+  dynamic _hisProvider;
+  dynamic _exProvider;
+  dynamic _themeProvider;
+  dynamic _workoutProvider;
+  dynamic _routinetimeProvider;
+  dynamic _prefsProvider;
+  dynamic _exercise;
+  dynamic _exercises;
+  dynamic _currentExindex;
   Duration initialTimer = const Duration();
   List exControllerlist = [];
   final List<CountDownController> _countcontroller = [];
@@ -68,7 +68,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
   List<Controllerlist> weightController = [];
   List<Controllerlist> repsController = [];
   PageController? controller;
-  var btnDisabled;
+  dynamic btnDisabled;
   final ScrollController _controller = ScrollController();
 
   var runtime = 0;
@@ -81,7 +81,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     super.initState();
   }
 
-  Widget timerPicker(time, pindex, index) {
+  Widget timerPicker(dynamic time, dynamic pindex, dynamic index) {
     return CupertinoTheme(
       data: CupertinoThemeData(
         brightness: _themeProvider.userThemeDark == "dark"
@@ -108,7 +108,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     );
   }
 
-  Widget repsPicker(reps, pindex, index) {
+  Widget repsPicker(dynamic reps, dynamic pindex, dynamic index) {
     return CupertinoTheme(
       data: CupertinoThemeData(
         brightness: _themeProvider.userThemeDark == "dark"
@@ -140,7 +140,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     );
   }
 
-  Widget timerPicker2(time, pindex) {
+  Widget timerPicker2(dynamic time, dynamic pindex) {
     return CupertinoTheme(
       data: CupertinoThemeData(
         brightness: _themeProvider.userThemeDark == "dark"
@@ -408,7 +408,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
         ));
   }
 
-  Widget _exercisedetailWidget(pindex) {
+  Widget _exercisedetailWidget(dynamic pindex) {
     int ueindex = _exProvider.exercisesdata.exercises.indexWhere((element) =>
         element.name ==
         _workoutProvider
@@ -1064,7 +1064,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     });
   }
 
-  Widget _exercise_bottom_block(pindex) {
+  Widget _exercise_bottom_block(dynamic pindex) {
     return Container(
         padding: const EdgeInsets.only(bottom: 16),
         child: Consumer2<WorkoutdataProvider, RoutineTimeProvider>(
@@ -1292,7 +1292,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
         }));
   }
 
-  Future<void> _showMyDialog(pindex, index, newvalue, [initDuration]) async {
+  Future<void> _showMyDialog(dynamic pindex, dynamic index, dynamic newvalue, [dynamic initDuration]) async {
     final sets = _workoutProvider
         .workoutdata.routinedatas[widget.rindex].exercises[pindex].sets;
     final ueindex = _exProvider.exercisesdata.exercises.indexWhere((element) =>
@@ -1377,7 +1377,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     }
   }
 
-  Widget _bodyexercisedetailWidget(pindex) {
+  Widget _bodyexercisedetailWidget(dynamic pindex) {
     int ueindex = _exProvider.exercisesdata.exercises.indexWhere((element) =>
         element.name ==
         _workoutProvider
@@ -1506,7 +1506,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                   .workoutdata
                                   .routinedatas[widget.rindex]
                                   .exercises[pindex];
-                              var exImage;
+                              dynamic exImage;
                               try {
                                 exImage = extra_completely_new_Ex[
                                         extra_completely_new_Ex.indexWhere(
@@ -2121,7 +2121,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     });
   }
 
-  Widget _cardioexercisedetailWidget(pindex) {
+  Widget _cardioexercisedetailWidget(dynamic pindex) {
     int ueindex = _exProvider.exercisesdata.exercises.indexWhere((element) =>
         element.name ==
         _workoutProvider
@@ -2241,7 +2241,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                               builder: (builder, provider, child) {
                             var exercise = provider.workoutdata
                                 .routinedatas[widget.rindex].exercises[pindex];
-                            var exImage;
+                            dynamic exImage;
                             try {
                               exImage = extra_completely_new_Ex[
                                       extra_completely_new_Ex.indexWhere(

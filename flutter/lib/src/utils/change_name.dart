@@ -16,14 +16,14 @@ class NameInputDialog extends StatefulWidget {
 }
 
 class _NameInputDialogState extends State<NameInputDialog> {
-  var _userProvider;
-  var _workoutProvider;
-  var backupwddata;
+  dynamic _userProvider;
+  dynamic _workoutProvider;
+  dynamic backupwddata;
   TextEditingController _workoutNameCtrl = TextEditingController(text: "");
   var _customRuUsed = false;
   var _ischecked = false;
 
-  Widget _workoutSubmitButton(context) {
+  Widget _workoutSubmitButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -54,7 +54,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  void _editWorkoutNameCheck(newname) async {
+  void _editWorkoutNameCheck(dynamic newname) async {
     _workoutProvider.namechange(widget.rindex, newname);
 
     WorkoutEdit(
@@ -67,7 +67,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
             : showToast("입력을 확인해주세요"));
   }
 
-  Widget _workoutSubmitButton2(context) {
+  Widget _workoutSubmitButton2(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

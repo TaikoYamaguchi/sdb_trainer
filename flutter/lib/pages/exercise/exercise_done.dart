@@ -23,7 +23,7 @@ class ExerciseDone extends StatefulWidget {
 
 class _ExerciseDoneState extends State<ExerciseDone> {
   final _cardKey = GlobalKey<FeedCardState>();
-  var _btnDisabled;
+  dynamic _btnDisabled;
   final TextEditingController _exerciseCommentCtrl =
       TextEditingController(text: "");
   File? _image;

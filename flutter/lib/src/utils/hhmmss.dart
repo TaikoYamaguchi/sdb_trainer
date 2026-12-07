@@ -33,8 +33,8 @@ class _TimeInputFieldState extends State<TimeInputField> {
     TextEditingController()
   ];
 
-  var _workoutdataProvider;
-  var _themeProvider;
+  dynamic _workoutdataProvider;
+  dynamic _themeProvider;
 
   @override
   void initState() {
@@ -224,7 +224,7 @@ class _TimeInputFieldState extends State<TimeInputField> {
 }
 
 class TimeTextInputFormatter extends TextInputFormatter {
-  var _exp;
+  dynamic _exp;
   TimeTextInputFormatter() {
     _exp = RegExp(r'^[0-9:]+$');
   }

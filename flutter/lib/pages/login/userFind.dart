@@ -13,7 +13,7 @@ class _UserFindPageState extends State<UserFindPage> {
   bool isLoading = false;
   final bool _isPhoneEmpty = false;
   bool _isVerification = false;
-  var user;
+  dynamic user;
   final TextEditingController _userPhoneNumberCtrl =
       TextEditingController(text: "");
   final TextEditingController _userVerificationCodeCtrl =
@@ -182,7 +182,7 @@ class _UserFindPageState extends State<UserFindPage> {
     );
   }
 
-  Widget _editButton(context) {
+  Widget _editButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

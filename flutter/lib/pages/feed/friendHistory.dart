@@ -24,10 +24,10 @@ class FriendHistory extends StatefulWidget {
 
 class _FriendHistoryState extends State<FriendHistory>
     with TickerProviderStateMixin {
-  var _userProvider;
-  var _themeProvider;
-  var _hisProvider;
-  var _exProvider;
+  dynamic _userProvider;
+  dynamic _themeProvider;
+  dynamic _hisProvider;
+  dynamic _exProvider;
   bool _isEdited = false;
   @override
   void initState() {
@@ -118,7 +118,7 @@ class _FriendHistoryState extends State<FriendHistory>
     );
   }
 
-  Widget _onechartExercisesWidget(exercises) {
+  Widget _onechartExercisesWidget(dynamic exercises) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -227,8 +227,8 @@ class _FriendHistoryState extends State<FriendHistory>
   }
 
   Widget _onechartExerciseWidget(
-      exuniq, history_id, userdata, bool shirink, index) {
-    var _exImage;
+      dynamic exuniq, dynamic history_id, dynamic userdata, bool shirink, index) {
+    dynamic _exImage;
     final exerciseIndex = _exProvider.exercisesdata.exercises
         .indexWhere((element) => element.name == exuniq[index].name);
     try {
@@ -343,7 +343,7 @@ class _FriendHistoryState extends State<FriendHistory>
     );
   }
 
-  Widget _chartExerciseSetsWidget(sets, onerm, goal, userdata) {
+  Widget _chartExerciseSetsWidget(dynamic sets, dynamic onerm, dynamic goal, dynamic userdata) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -532,7 +532,7 @@ class _FriendHistoryState extends State<FriendHistory>
     );
   }
 
-  Widget _cardioExerciseSetsWidget(sets) {
+  Widget _cardioExerciseSetsWidget(dynamic sets) {
     double totalDistance = 0;
     num totalTime = 0;
     sets.forEach((value) {

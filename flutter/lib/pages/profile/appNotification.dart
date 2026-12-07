@@ -18,11 +18,11 @@ class AppNotification extends StatefulWidget {
 }
 
 class _AppNotificationState extends State<AppNotification> {
-  var _userProvider;
-  var _PopProvider;
-  var _notificationprovider;
+  dynamic _userProvider;
+  dynamic _PopProvider;
+  dynamic _notificationprovider;
   final _scrollController = ScrollController();
-  var _tapPosition;
+  dynamic _tapPosition;
   @override
   void initState() {
     super.initState();

@@ -40,8 +40,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class LoginPageState extends State<LoginPage> {
-  var _loginState;
-  var _userProvider;
+  dynamic _loginState;
+  dynamic _userProvider;
   bool isLoading = false;
   bool _retryRestore = false;
   SessionAttempt? _attempt;
@@ -155,7 +155,7 @@ class LoginPageState extends State<LoginPage> {
     );
   }
 
-  Widget _findUser(context) {
+  Widget _findUser(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -178,7 +178,7 @@ class LoginPageState extends State<LoginPage> {
                 style: const TextStyle(fontSize: 14.0, color: Colors.grey))));
   }
 
-  Widget _emailLoginButton(context) {
+  Widget _emailLoginButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

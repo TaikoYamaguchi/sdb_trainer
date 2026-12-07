@@ -16,7 +16,7 @@ class FeedFriend extends StatefulWidget {
 }
 
 class _FeedFriendState extends State<FeedFriend> {
-  var _userProvider;
+  dynamic _userProvider;
 
   @override
   void initState() {
@@ -131,7 +131,7 @@ class _FeedFriendState extends State<FeedFriend> {
         ]));
   }
 
-  Widget _friend_listWidget(provider, user) {
+  Widget _friend_listWidget(dynamic provider, dynamic user) {
     bool btnDisabled = false;
     return GestureDetector(
         onTap: () {
@@ -193,7 +193,7 @@ class _FeedFriendState extends State<FeedFriend> {
         ));
   }
 
-  Widget _feedLikeButton(provider, User) {
+  Widget _feedLikeButton(dynamic provider, dynamic User) {
     var buttonSize = 28.0;
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -220,7 +220,7 @@ class _FeedFriendState extends State<FeedFriend> {
     );
   }
 
-  bool onIsLikedCheck(provider, User) {
+  bool onIsLikedCheck(dynamic provider, dynamic User) {
     if (provider.userdata.like.contains(User.email)) {
       return true;
     } else {

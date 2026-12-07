@@ -33,11 +33,11 @@ class ProgramDownload extends StatefulWidget {
 }
 
 class _ProgramDownloadState extends State<ProgramDownload> {
-  var _userProvider;
-  var _famousdataProvider;
-  var _workoutProvider;
-  var _exProvider;
-  var _btnDisabled;
+  dynamic _userProvider;
+  dynamic _famousdataProvider;
+  dynamic _workoutProvider;
+  dynamic _exProvider;
+  dynamic _btnDisabled;
   bool _isTextExpanded = false;
   List<JustTheController> tooltipController = [];
   final List<TextEditingController> _onermController = [];
@@ -496,7 +496,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                           Controllerlist.add(ExpandableController(
                             initialExpanded: true,
                           ));
-                          var _exImage;
+                          dynamic _exImage;
                           try {
                             _exImage = extra_completely_new_Ex[
                                     extra_completely_new_Ex.indexWhere(
@@ -872,7 +872,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
             : showToast("입력을 확인해주세요"));
   }
 
-  _showMyDialog() async {
+  dynamic _showMyDialog() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -1023,7 +1023,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     );
   }
 
-  Widget _finalConfirmButton(state) {
+  Widget _finalConfirmButton(dynamic state) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -1080,7 +1080,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     );
   }
 
-  Widget _exerciseWidget(Exercises, index) {
+  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
     _onermController
         .add(TextEditingController(text: Exercises.onerm.toStringAsFixed(1)));
     return Center(

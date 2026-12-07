@@ -13,12 +13,12 @@ class ProfileBody extends StatefulWidget {
 
 class _ProfileBodyState extends State<ProfileBody> {
   bool isLoading = false;
-  var _userProvider;
-  var _userHeightCtrl;
-  var _userWeightCtrl;
+  dynamic _userProvider;
+  dynamic _userHeightCtrl;
+  dynamic _userWeightCtrl;
   DateTime _toDay = DateTime.now();
-  var _heightUnitList;
-  var _weightUnitList;
+  dynamic _heightUnitList;
+  dynamic _weightUnitList;
   var _userWeightUnitCtrl = "kg";
   var _userHeightUnitCtrl = "cm";
   @override
@@ -260,7 +260,7 @@ class _ProfileBodyState extends State<ProfileBody> {
         });
   }
 
-  Widget _editButton(context) {
+  Widget _editButton(dynamic context) {
     return SizedBox(
         height: 56,
         width: MediaQuery.of(context).size.width,

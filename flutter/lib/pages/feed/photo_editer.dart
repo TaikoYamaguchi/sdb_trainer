@@ -28,7 +28,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
   bool _isabsorb = false;
   int curpage = 0;
   List<Pair> _settings = [];
-  var _tempImgStrage;
+  dynamic _tempImgStrage;
   PageController controller =
       PageController(viewportFraction: 0.93, keepPage: true);
   bool _picking = false;
@@ -153,7 +153,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     }
   }
 
-  Widget _watermarkTitle(index) {
+  Widget _watermarkTitle(dynamic index) {
     return Padding(
       padding: const EdgeInsets.all(10),
       child: Column(
@@ -173,7 +173,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     );
   }
 
-  Widget _watermarkSet(index) {
+  Widget _watermarkSet(dynamic index) {
     List exlist = widget.sdbdata.exercises;
     num _setNumber = 0;
     for (int i = 0; i < exlist.length; i++) {
@@ -203,7 +203,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     );
   }
 
-  Widget _watermarkWorkoutTime(index) {
+  Widget _watermarkWorkoutTime(dynamic index) {
     return Padding(
       padding: const EdgeInsets.all(10),
       child: Row(
@@ -227,7 +227,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     );
   }
 
-  Widget _photowidget(rpkey, index) {
+  Widget _photowidget(dynamic rpkey, dynamic index) {
     return RepaintBoundary(
         key: rpkey,
         child: _settings[index].b == 0
@@ -235,7 +235,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
             : _photowidget_title(index));
   }
 
-  Widget _photowidget_basic(index) {
+  Widget _photowidget_basic(dynamic index) {
     return Stack(children: [
       Container(
         height: MediaQuery.of(context).size.width,
@@ -252,7 +252,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     ]);
   }
 
-  Widget _photowidget_title(index) {
+  Widget _photowidget_title(dynamic index) {
     return Stack(children: [
       Container(
         height: MediaQuery.of(context).size.width,

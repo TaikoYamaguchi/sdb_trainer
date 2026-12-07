@@ -28,13 +28,13 @@ class ExStartButton extends StatefulWidget {
 }
 
 class _ExStartButtonState extends State<ExStartButton> {
-  var _userProvider;
-  var _hisProvider;
-  var _exProvider;
-  var _workoutProvider;
-  var _routinetimeProvider;
-  var _prefsProvider;
-  var _exercises;
+  dynamic _userProvider;
+  dynamic _hisProvider;
+  dynamic _exProvider;
+  dynamic _workoutProvider;
+  dynamic _routinetimeProvider;
+  dynamic _prefsProvider;
+  dynamic _exercises;
   late List<hisdata.Exercises> exerciseList = [];
 
   @override
@@ -97,7 +97,7 @@ class _ExStartButtonState extends State<ExStartButton> {
     }));
   }
 
-  _showMyDialog_finish() async {
+  dynamic _showMyDialog_finish() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {

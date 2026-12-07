@@ -21,10 +21,10 @@ class ExSearch extends StatefulWidget {
 }
 
 class ExSearchState extends State<ExSearch> {
-  var _exProvider;
-  var _RoutineMenuProvider;
-  var _PopProvider;
-  var _themeProvider;
+  dynamic _exProvider;
+  dynamic _RoutineMenuProvider;
+  dynamic _PopProvider;
+  dynamic _themeProvider;
   bool modecheck = false;
   PageController? controller;
   List<Map<String, dynamic>> datas = [];
@@ -37,7 +37,7 @@ class ExSearchState extends State<ExSearch> {
   var keyCheck = GlobalKey();
   var keySearch = GlobalKey();
   var keySelect = GlobalKey();
-  var _menuList;
+  dynamic _menuList;
 
   @override
   void initState() {

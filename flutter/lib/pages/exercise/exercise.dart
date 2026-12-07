@@ -27,7 +27,7 @@ import 'package:tutorial/tutorial.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 class Exercise extends StatefulWidget {
-  final onPush;
+  final dynamic onPush;
   Exercise({Key? key, this.onPush}) : super(key: key);
 
   @override
@@ -37,11 +37,11 @@ class Exercise extends StatefulWidget {
 class ExerciseState extends State<Exercise> {
   final ScrollController _scroller = ScrollController();
   final _listViewKey = GlobalKey();
-  var _userProvider;
-  var _exProvider;
-  var _workoutProvider;
-  var _routinetimeProvider;
-  var _PopProvider;
+  dynamic _userProvider;
+  dynamic _exProvider;
+  dynamic _workoutProvider;
+  dynamic _routinetimeProvider;
+  dynamic _PopProvider;
   bool modecheck = false;
   bool dragstart = false;
   PageController? controller;

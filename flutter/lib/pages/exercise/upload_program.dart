@@ -24,8 +24,8 @@ class ProgramUpload extends StatefulWidget {
 }
 
 class _ProgramUploadState extends State<ProgramUpload> {
-  var _famousdataProvider;
-  var _btnDisabled;
+  dynamic _famousdataProvider;
+  dynamic _btnDisabled;
   final TextEditingController _famousimageCtrl =
       TextEditingController(text: "");
   final TextEditingController _programtitleCtrl =

@@ -58,11 +58,11 @@ class FeedCard extends StatefulWidget {
 
 class FeedCardState extends State<FeedCard> {
   final GlobalKey repaintkey = GlobalKey();
-  var _userProvider;
-  var _historyProvider;
-  var _commentListbyId;
-  var _tempImgStrage;
-  var _tapPosition;
+  dynamic _userProvider;
+  dynamic _historyProvider;
+  dynamic _commentListbyId;
+  dynamic _tempImgStrage;
+  dynamic _tapPosition;
   final TextEditingController _exEditCommentCtrl =
       TextEditingController(text: "");
 
@@ -74,7 +74,7 @@ class FeedCardState extends State<FeedCard> {
   List<XFile> _image = [];
   final TextEditingController _commentInputCtrl =
       TextEditingController(text: "");
-  var _popProvider;
+  dynamic _popProvider;
   List<dynamic> _initImage = [];
   final _cancelUpload = CancelToken();
   bool _editing = false;
@@ -147,7 +147,7 @@ class FeedCardState extends State<FeedCard> {
     return _feedCard(widget.sdbdata, widget.index);
   }
 
-  Widget _feedCard(SDBdata, index) {
+  Widget _feedCard(dynamic SDBdata, dynamic index) {
     //(index+1)%5 == 0 ? _ad = true : _ad = false;
     //num_ad = ((index+1)/5).floor();
     //ad_index = index-num_ad;
@@ -782,7 +782,7 @@ class FeedCardState extends State<FeedCard> {
     return file;
   }
 
-  Future<dynamic> _myFeedMenu(SDBdata) {
+  Future<dynamic> _myFeedMenu(dynamic SDBdata) {
     return showMenu(
       color: Theme.of(context).cardColor,
       context: context,
@@ -895,7 +895,7 @@ class FeedCardState extends State<FeedCard> {
     return file;
   }
 
-  Future<dynamic> _otherFeedMenu(SDBdata) {
+  Future<dynamic> _otherFeedMenu(dynamic SDBdata) {
     return showMenu(
       color: Theme.of(context).cardColor,
       context: context,
@@ -921,8 +921,8 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _imageContent(SDBdata) {
-    var container_size;
+  Widget _imageContent(dynamic SDBdata) {
+    dynamic container_size;
     if (MediaQuery.of(context).size.height / 1.5 >
         MediaQuery.of(context).size.width) {
       container_size = MediaQuery.of(context).size.width - 12;
@@ -1024,8 +1024,8 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _imageExEditContent(SDBdata) {
-    var container_size;
+  Widget _imageExEditContent(dynamic SDBdata) {
+    dynamic container_size;
     if (MediaQuery.of(context).size.height / 1.5 >
         MediaQuery.of(context).size.width) {
       container_size = MediaQuery.of(context).size.width - 12;
@@ -1189,7 +1189,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  void _displayPhotoAlert(SDBdata) {
+  void _displayPhotoAlert(dynamic SDBdata) {
     showDialog(
         context: context,
         builder: (context) {
@@ -1303,7 +1303,7 @@ class FeedCardState extends State<FeedCard> {
         });
   }
 
-  Widget _commentContent(SDBdata, StateSetter setState) {
+  Widget _commentContent(dynamic SDBdata, StateSetter setState) {
     if (_historyProvider.commentAll != null) {
       _commentListbyId = _historyProvider.commentAll.comments
           .where((comment) => comment.history_id == SDBdata.id)
@@ -1333,7 +1333,7 @@ class FeedCardState extends State<FeedCard> {
         itemCount: _commentListbyId.length);
   }
 
-  Widget _commentContentCore(Comment, StateSetter setState) {
+  Widget _commentContentCore(dynamic Comment, StateSetter setState) {
     User user = _userProvider.userFriendsAll.userdatas
         .where((user) => user.email == Comment.writer_email)
         .toList()[0];
@@ -1507,7 +1507,7 @@ class FeedCardState extends State<FeedCard> {
           );
   }
 
-  Widget _feedTextField(text) {
+  Widget _feedTextField(dynamic text) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
@@ -1525,7 +1525,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _feedCommentButton(SDBdata) {
+  Widget _feedCommentButton(dynamic SDBdata) {
     return Padding(
         padding: const EdgeInsets.all(4.0),
         child: GestureDetector(
@@ -1548,7 +1548,7 @@ class FeedCardState extends State<FeedCard> {
             )));
   }
 
-  void _showCommentBottomSheet(SDBdata) {
+  void _showCommentBottomSheet(dynamic SDBdata) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1634,7 +1634,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _feedPhotoButton(SDBdata) {
+  Widget _feedPhotoButton(dynamic SDBdata) {
     return Padding(
         padding: const EdgeInsets.fromLTRB(4.0, 4.0, 12.0, 4.0),
         child: GestureDetector(
@@ -1675,7 +1675,7 @@ class FeedCardState extends State<FeedCard> {
             )));
   }
 
-  Widget _feedLikeButton(SDBdata) {
+  Widget _feedLikeButton(dynamic SDBdata) {
     var buttonSize = 24.0;
     return Padding(
       padding: const EdgeInsets.all(4.0),
@@ -1727,7 +1727,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  bool onIsLikedCheck(SDBdata) {
+  bool onIsLikedCheck(dynamic SDBdata) {
     if (SDBdata.like.contains(_userProvider.userdata.email)) {
       return true;
     } else {
@@ -1781,7 +1781,7 @@ class FeedCardState extends State<FeedCard> {
     }
   }
 
-  Widget _onDisLikeButtonTapped(email) {
+  Widget _onDisLikeButtonTapped(dynamic email) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -1813,7 +1813,7 @@ class FeedCardState extends State<FeedCard> {
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
-  void _displayDislikeAlert(email) {
+  void _displayDislikeAlert(dynamic email) {
     showDialog(
         context: context,
         builder: (context) {
@@ -1850,7 +1850,7 @@ class FeedCardState extends State<FeedCard> {
         });
   }
 
-  Widget _commentTextInput(SDBdata, StateSetter setState) {
+  Widget _commentTextInput(dynamic SDBdata, StateSetter setState) {
     return Row(
       children: [
         _userProvider.userdata.image == ""
@@ -1931,7 +1931,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _exerciseWidget(Exercises, index) {
+  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
     var cardioValueSec = 0;
     if (Exercises.isCardio) {
       Exercises.sets.forEach((set) {
@@ -1981,7 +1981,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  void _showLikeFreindBottomSheet(SDBdata) {
+  void _showLikeFreindBottomSheet(dynamic SDBdata) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,

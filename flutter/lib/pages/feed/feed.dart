@@ -20,10 +20,10 @@ class Feed extends StatefulWidget {
 
 class _FeedState extends State<Feed> {
   var _feedListCtrl = 1;
-  var _hisProvider;
-  var _historydata;
-  var _userProvider;
-  var _final_history_id;
+  dynamic _hisProvider;
+  dynamic _historydata;
+  dynamic _userProvider;
+  dynamic _final_history_id;
   final _pageController = ScrollController();
   var _hasMore = true;
 
@@ -44,7 +44,7 @@ class _FeedState extends State<Feed> {
     });
   }
 
-  Future _fetchHistoryPage(context) async {
+  Future _fetchHistoryPage(dynamic context) async {
     _hasMore = true;
     try {
       await HistorydataPagination(final_history_id: _final_history_id)
@@ -143,7 +143,7 @@ class _FeedState extends State<Feed> {
     return Future<void>.value();
   }
 
-  Widget _feedCardList(context) {
+  Widget _feedCardList(dynamic context) {
     return Container(
       child: Column(
         children: [
@@ -364,7 +364,7 @@ class _FeedState extends State<Feed> {
     );
   }
 
-  void _feedController(_feedListCtrl) {
+  void _feedController(dynamic _feedListCtrl) {
     if (_feedListCtrl == 2) {
       _historydata = _hisProvider.historydataFriends.sdbdatas.where((sdbdata) {
         if (sdbdata.isVisible == true) {

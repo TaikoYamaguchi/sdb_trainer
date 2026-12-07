@@ -20,8 +20,8 @@ class UserProfile extends StatefulWidget {
 }
 
 class _UserProfileState extends State<UserProfile> {
-  var _userProvider;
-  var _PopProvider;
+  dynamic _userProvider;
+  dynamic _PopProvider;
 
   @override
   void initState() {

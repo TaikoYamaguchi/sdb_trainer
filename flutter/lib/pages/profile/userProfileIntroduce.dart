@@ -15,8 +15,8 @@ class ProfileIntroduce extends StatefulWidget {
 
 class _ProfileIntroduceState extends State<ProfileIntroduce> {
   bool isLoading = false;
-  var _userProvider;
-  var _hisProvider;
+  dynamic _userProvider;
+  dynamic _hisProvider;
   bool _isNickNameused = false;
   final TextEditingController _userIntroduceCtrl =
       TextEditingController(text: "");
@@ -136,7 +136,7 @@ class _ProfileIntroduceState extends State<ProfileIntroduce> {
     );
   }
 
-  Widget _editButton(context) {
+  Widget _editButton(dynamic context) {
     return SizedBox(
         height: 56,
         width: MediaQuery.of(context).size.width,

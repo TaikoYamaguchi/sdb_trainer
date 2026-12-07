@@ -231,7 +231,7 @@ Future<void> displayPhotoDialog(BuildContext owner) async {
   }
 }
 
-void displayErrorAlert(context, title, message) {
+void displayErrorAlert(dynamic context, dynamic title, dynamic message) {
   showDialog(
       context: context,
       builder: (context) {
@@ -261,7 +261,7 @@ void displayErrorAlert(context, title, message) {
       });
 }
 
-Widget _deleteConfirmButton(context) {
+Widget _deleteConfirmButton(dynamic context) {
   return SizedBox(
       width: MediaQuery.of(context).size.width,
       child: TextButton(
@@ -285,7 +285,7 @@ Widget _deleteConfirmButton(context) {
                   fontSize: 20.0, color: Theme.of(context).highlightColor))));
 }
 
-void displayShareAlert(context, title, message) {
+void displayShareAlert(dynamic context, dynamic title, dynamic message) {
   showDialog(
       context: context,
       builder: (context) {

@@ -16,8 +16,8 @@ class FeedFriendEdit extends StatefulWidget {
 }
 
 class _FeedFriendEditState extends State<FeedFriendEdit> {
-  var _usersdata;
-  var _userProvider;
+  dynamic _usersdata;
+  dynamic _userProvider;
   var friendsInputSwitch = false;
 
   @override
@@ -161,7 +161,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
     setState(() => _usersdata = suggestions);
   }
 
-  Widget _friend_listWidget(user) {
+  Widget _friend_listWidget(dynamic user) {
     return Container(
         child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
@@ -211,7 +211,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
     ));
   }
 
-  Widget _feedLikeButton(User) {
+  Widget _feedLikeButton(dynamic User) {
     var buttonSize = 28.0;
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -240,7 +240,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
     );
   }
 
-  bool onIsLikedCheck(User) {
+  bool onIsLikedCheck(dynamic User) {
     if (_userProvider.userdata.like.contains(User.email)) {
       return true;
     } else {

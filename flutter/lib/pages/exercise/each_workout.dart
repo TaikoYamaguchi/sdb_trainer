@@ -36,14 +36,14 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
   final _listViewKey = GlobalKey();
   bool dragstart = false;
   final ScrollController _scroller = ScrollController();
-  var _userProvider;
-  var _workoutProvider;
-  var _routinetimeProvider;
-  var backupwddata;
-  var _PopProvider;
-  var _PrefsProvider;
+  dynamic _userProvider;
+  dynamic _workoutProvider;
+  dynamic _routinetimeProvider;
+  dynamic backupwddata;
+  dynamic _PopProvider;
+  dynamic _PrefsProvider;
   final controller = TextEditingController();
-  var _exProvider;
+  dynamic _exProvider;
   late List<hisdata.Exercises> exerciseList = [];
   bool _exImageOpen = true;
 
@@ -51,7 +51,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
   double top = 0;
   double bottom = 0;
   int swap = 1;
-  var btnDisabled;
+  dynamic btnDisabled;
   var selectedItem = '기타';
   var selectedItem2 = '기타';
 
@@ -327,7 +327,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                   bottom = 0;
                 }
 
-                var _exImage;
+                dynamic _exImage;
                 try {
                   _exImage = extra_completely_new_Ex[
                           extra_completely_new_Ex.indexWhere(

@@ -15,9 +15,9 @@ class FeedEdit extends StatefulWidget {
 
 class _FeedEditState extends State<FeedEdit> {
   final globalKey = GlobalKey<FeedCardState>();
-  var _tempImgStrage;
+  dynamic _tempImgStrage;
   final _pageController = ScrollController();
-  var btnDisabled;
+  dynamic btnDisabled;
   final binding = WidgetsFlutterBinding.ensureInitialized();
   @override
   void initState() {

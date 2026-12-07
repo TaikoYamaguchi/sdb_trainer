@@ -19,8 +19,8 @@ class FriendProfile extends StatefulWidget {
 }
 
 class _FriendProfileState extends State<FriendProfile> {
-  var _userProvider;
-  var _hisProvider;
+  dynamic _userProvider;
+  dynamic _hisProvider;
   @override
   void initState() {
     super.initState();
@@ -229,7 +229,7 @@ class _FriendProfileState extends State<FriendProfile> {
         ));
   }
 
-  Widget _feedLikeButton(provider, User) {
+  Widget _feedLikeButton(dynamic provider, dynamic User) {
     bool isLiked = onIsLikedCheck(provider, User);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 0.0),
@@ -395,7 +395,7 @@ class _FriendProfileState extends State<FriendProfile> {
     );
   }
 
-  bool onIsLikedCheck(provider, User) {
+  bool onIsLikedCheck(dynamic provider, dynamic User) {
     if (provider.userdata.like.contains(User.email)) {
       return true;
     } else {
@@ -426,7 +426,7 @@ class _FriendProfileState extends State<FriendProfile> {
   }
 }
 
-Widget _feedCardList(context) {
+Widget _feedCardList(dynamic context) {
   return Column(
     mainAxisSize: MainAxisSize.min,
     children: [

@@ -30,18 +30,18 @@ class EachWorkoutSearch extends StatefulWidget {
 
 class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     with TickerProviderStateMixin {
-  var _userProvider;
-  var _workoutProvider;
-  var _famousdataProvider;
-  var backupwddata;
-  var _exercises;
+  dynamic _userProvider;
+  dynamic _workoutProvider;
+  dynamic _famousdataProvider;
+  dynamic backupwddata;
+  dynamic _exercises;
   final controller = TextEditingController();
   final TextEditingController _workoutNameCtrl =
       TextEditingController(text: "");
   final TextEditingController _exSearchCtrl = TextEditingController(text: "");
   final TextEditingController _customExNameCtrl =
       TextEditingController(text: "");
-  var _exProvider;
+  dynamic _exProvider;
   late List<hisdata.Exercises> exerciseList = [];
   final ExpandableController _menucontroller =
       ExpandableController(initialExpanded: true);
@@ -52,7 +52,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
   double top = 0;
   double bottom = 0;
   int swap = 1;
-  var btnDisabled;
+  dynamic btnDisabled;
   var _customExUsed = false;
   var selectedItem = '기타';
   var selectedItem2 = '기타';
@@ -172,7 +172,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     super.initState();
   }
 
-  _showMyDialog() async {
+  dynamic _showMyDialog() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -270,7 +270,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
             : showToast("입력을 확인해주세요"));
   }
 
-  Widget _targetchip(items2) {
+  Widget _targetchip(dynamic items2) {
     return Container(
       width: MediaQuery.of(context).size.width,
       color: Theme.of(context).cardColor,
@@ -307,7 +307,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     );
   }
 
-  void _displayCustomExInputDialog(provider) {
+  void _displayCustomExInputDialog(dynamic provider) {
     _famousdataProvider.settags(['기타']);
     showModalBottomSheet<void>(
         isScrollControlled: true,
@@ -479,7 +479,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
         });
   }
 
-  Widget _customExSubmitButton(context, provider) {
+  Widget _customExSubmitButton(dynamic context, dynamic provider) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -584,7 +584,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                 bottom = 0;
               }
 
-              var _exImage;
+              dynamic _exImage;
               try {
                 _exImage = extra_completely_new_Ex[
                         extra_completely_new_Ex.indexWhere(
@@ -1082,7 +1082,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                   bottom = 0;
                 }
 
-                var _exImage;
+                dynamic _exImage;
                 try {
                   _exImage = extra_completely_new_Ex[
                           extra_completely_new_Ex.indexWhere(
@@ -1280,10 +1280,10 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     );
   }
 
-  filterTotal(String query, List tags, List tags2) async {
-    var suggestions;
-    var suggestions2;
-    var suggestions3;
+  dynamic filterTotal(String query, List tags, List tags2) async {
+    dynamic suggestions;
+    dynamic suggestions2;
+    dynamic suggestions3;
     if (query == '') {
       suggestions = await _exProvider.exercisesdata.exercises;
     } else {

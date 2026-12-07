@@ -26,10 +26,10 @@ class Profile extends StatefulWidget {
 }
 
 class _ProfileState extends State<Profile> {
-  var _userProvider;
-  var _PopProvider;
-  var _themeProvider;
-  var _interviewProvider;
+  dynamic _userProvider;
+  dynamic _PopProvider;
+  dynamic _themeProvider;
+  dynamic _interviewProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +128,7 @@ class _ProfileState extends State<Profile> {
     return body;
   }
 
-  Widget _profile(context) {
+  Widget _profile(dynamic context) {
     return SingleChildScrollView(
       physics: ClampingScrollPhysics(),
       child: Column(mainAxisSize: MainAxisSize.min, children: [

@@ -24,16 +24,16 @@ class Interview extends StatefulWidget {
 }
 
 class _InterviewState extends State<Interview> {
-  var _userProvider;
-  var _interviewProvider;
-  var _historyProvider;
+  dynamic _userProvider;
+  dynamic _interviewProvider;
+  dynamic _historyProvider;
   final _pageController = ScrollController();
-  var _final_interview_id;
-  var _themeProvider;
+  dynamic _final_interview_id;
+  dynamic _themeProvider;
   var _hasMore = true;
   final TextEditingController _commentInputCtrl =
       TextEditingController(text: "");
-  var _tapPosition;
+  dynamic _tapPosition;
   final List<String> _tagsList = [
     '버그',
     '기능 개선',
@@ -156,7 +156,7 @@ class _InterviewState extends State<Interview> {
     return Future<void>.value();
   }
 
-  Widget _interviewCardList(context) {
+  Widget _interviewCardList(dynamic context) {
     //print("here?");
     return SizedBox(
       width: MediaQuery.of(context).size.width,
@@ -1246,7 +1246,7 @@ class _InterviewState extends State<Interview> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _interviewLikeButton(interviewData) {
+  Widget _interviewLikeButton(dynamic interviewData) {
     var buttonSize = 24.0;
     return Padding(
       padding: const EdgeInsets.all(4.0),
@@ -1293,7 +1293,7 @@ class _InterviewState extends State<Interview> {
     );
   }
 
-  bool onIsLikedCheck(interviewData) {
+  bool onIsLikedCheck(dynamic interviewData) {
     if (interviewData.like.contains(_userProvider.userdata.email)) {
       return true;
     } else {
@@ -1325,7 +1325,7 @@ class _InterviewState extends State<Interview> {
     }
   }
 
-  Widget _commentContent(InterviewData) {
+  Widget _commentContent(dynamic InterviewData) {
     var _commentListbyId = _historyProvider.commentAll.comments
         .where((comment) => comment.reply_id == InterviewData.id)
         .toList();
@@ -1351,7 +1351,7 @@ class _InterviewState extends State<Interview> {
         itemCount: _commentListbyId.length);
   }
 
-  Widget _commentContentCore(Comment) {
+  Widget _commentContentCore(dynamic Comment) {
     User user = _userProvider.userFriendsAll.userdatas
         .where((user) => user.email == Comment.writer_email)
         .toList()[0];
@@ -1492,7 +1492,7 @@ class _InterviewState extends State<Interview> {
               ]);
   }
 
-  Widget _commentTextInput(Interview, StateSetter setState) {
+  Widget _commentTextInput(dynamic Interview, StateSetter setState) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -1568,7 +1568,7 @@ class _InterviewState extends State<Interview> {
     );
   }
 
-  void _displayDislikeAlert(email) {
+  void _displayDislikeAlert(dynamic email) {
     showDialog(
         context: context,
         builder: (context) {
@@ -1605,7 +1605,7 @@ class _InterviewState extends State<Interview> {
         });
   }
 
-  Widget _onDisLikeButtonTapped(email) {
+  Widget _onDisLikeButtonTapped(dynamic email) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

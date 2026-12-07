@@ -38,11 +38,11 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
   DateTime _focusedDay = DateTime.now();
   DateTime _selectedDay = DateTime.now();
   DateFormat dateFormat = DateFormat("yyyy-MM-dd");
-  var _userProvider;
-  var _chartIndex;
-  var _tapPosition;
-  var _hisProvider;
-  var _exProvider;
+  dynamic _userProvider;
+  dynamic _chartIndex;
+  dynamic _tapPosition;
+  dynamic _hisProvider;
+  dynamic _exProvider;
   var _exCalendarSearchCtrlBool = false;
   bool _bodyWeightChartIsOpen = true;
   final TextEditingController _exSearchCtrl = TextEditingController(text: "");
@@ -119,7 +119,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     );
   }
 
-  initialHistorydataGet() async {
+  dynamic initialHistorydataGet() async {
     final initHistorydataProvider =
         Provider.of<HistorydataProvider>(context, listen: false);
     final initExercisesdataProvider =
@@ -419,7 +419,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     });
   }
 
-  _showMyDialog_NewWeight() async {
+  dynamic _showMyDialog_NewWeight() async {
     var result = await bodyWeightCtrlAlert(context, 1);
     if (result.isNotEmpty) {
       DateTime toDay = DateTime.now();
@@ -430,7 +430,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     }
   }
 
-  _showMyDialog(historyId) async {
+  dynamic _showMyDialog(dynamic historyId) async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -446,7 +446,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     }
   }
 
-  _showMyDialog_EditWeight(index) async {
+  dynamic _showMyDialog_EditWeight(dynamic index) async {
     var result = await bodyWeightCtrlAlert(context, 2);
     if (result.isNotEmpty) {
       _userProvider.setUserWeightEdit(
@@ -454,7 +454,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     }
   }
 
-  void _displayBodyWeightPushDialog(userWeight, userGoal) {
+  void _displayBodyWeightPushDialog(dynamic userWeight, dynamic userGoal) {
     var weightChange = "";
     var weightSuccess = "";
     if ((userWeight - _userProvider.userdata.bodyStats.last.weight) > 0) {
@@ -566,7 +566,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
         });
   }
 
-  Widget _bodyWeightChartWidget(context) {
+  Widget _bodyWeightChartWidget(dynamic context) {
     final List<Color> color = <Color>[];
     color.add(const Color(0xFffc60a8).withOpacity(0.7));
     color.add(Theme.of(context).primaryColor.withOpacity(0.9));
@@ -751,7 +751,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     });
   }
 
-  Widget _allchartExercisesWidget(sdbdata) {
+  Widget _allchartExercisesWidget(dynamic sdbdata) {
     return Expanded(
         child: ListView.separated(
             itemBuilder: (BuildContext context, int index) {
@@ -858,7 +858,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     );
   }
 
-  Widget _bodyWeightListItemWidget(bodyStat, userdata, bool shirink, index) {
+  Widget _bodyWeightListItemWidget(dynamic bodyStat, dynamic userdata, bool shirink, index) {
     double top = 0;
     double bottom = 0;
 
@@ -971,7 +971,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
   }
 
   Widget _chartExercisesWidget(
-      sdbdata, historyId, userdata, bool shirink, index) {
+      dynamic sdbdata, dynamic historyId, dynamic userdata, bool shirink, index) {
     double top = 0;
     double bottom = 0;
     var exuniq = sdbdata.exercises;
@@ -1049,7 +1049,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   top = 0;
                   bottom = 0;
                 }
-                var _exImage;
+                dynamic _exImage;
                 try {
                   _exImage = extra_completely_new_Ex[
                           extra_completely_new_Ex.indexWhere(

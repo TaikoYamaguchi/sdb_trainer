@@ -16,9 +16,9 @@ class ProfileGoal extends StatefulWidget {
 
 class _ProfileGoalState extends State<ProfileGoal> {
   bool isLoading = false;
-  var _userProvider;
-  var _exProvider;
-  var _exerciseList;
+  dynamic _userProvider;
+  dynamic _exProvider;
+  dynamic _exerciseList;
 
   final List<TextEditingController> _onermController = [];
   final List<TextEditingController> _goalController = [];
@@ -180,7 +180,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                     ]))));
   }
 
-  Widget _exerciseWidget(Exercises, index) {
+  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
     _onermController
         .add(TextEditingController(text: Exercises.onerm.toStringAsFixed(1)));
     _goalController
@@ -259,7 +259,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
     );
   }
 
-  Widget _weightSubmitButton(context) {
+  Widget _weightSubmitButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

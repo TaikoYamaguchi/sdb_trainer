@@ -29,19 +29,19 @@ class SignUpPage extends StatefulWidget {
 }
 
 class _SignUpPageState extends State<SignUpPage> {
-  var _loginState;
+  dynamic _loginState;
   SessionAttempt? _signupAttempt;
-  var _userProvider;
-  var _PrefProvider;
-  var _themeProvider;
+  dynamic _userProvider;
+  dynamic _PrefProvider;
+  dynamic _themeProvider;
   var _isSignupIndex = 0;
   bool isLoading = false;
   bool _isEmailused = false;
   bool _isNickNameused = false;
   bool _isPhoneNumberused = false;
-  var _heightUnitList;
-  var _weightUnitList;
-  var _genderList;
+  dynamic _heightUnitList;
+  dynamic _weightUnitList;
+  dynamic _genderList;
 
   TextEditingController _userEmailCtrl = TextEditingController(text: "");
   TextEditingController _userPasswordCtrl =
@@ -496,7 +496,7 @@ class _SignUpPageState extends State<SignUpPage> {
                 ])));
   }
 
-  Widget _exerciseWidget(Exercises, index) {
+  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
     _onermController.add(TextEditingController(text: ""));
     _goalController
         .add(TextEditingController(text: Exercises.goal.toStringAsFixed(1)));
@@ -792,7 +792,7 @@ class _SignUpPageState extends State<SignUpPage> {
     );
   }
 
-  Widget _signUpButton(context) {
+  Widget _signUpButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         height: 56,
@@ -851,7 +851,7 @@ class _SignUpPageState extends State<SignUpPage> {
                     fontSize: 20.0, color: Theme.of(context).highlightColor))));
   }
 
-  Widget _weightSubmitButton(context) {
+  Widget _weightSubmitButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         height: 64,
@@ -883,7 +883,7 @@ class _SignUpPageState extends State<SignUpPage> {
             )));
   }
 
-  Widget _signUpGenderButton(context) {
+  Widget _signUpGenderButton(dynamic context) {
     return SizedBox(
         height: 56,
         width: MediaQuery.of(context).size.width,
@@ -1152,7 +1152,7 @@ class _SignUpPageState extends State<SignUpPage> {
     }
   }
 
-  Widget _loginButton(context) {
+  Widget _loginButton(dynamic context) {
     return SizedBox(
         child: TextButton(
             style: TextButton.styleFrom(

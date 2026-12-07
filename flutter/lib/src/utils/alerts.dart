@@ -29,7 +29,7 @@ Future<void> _openUpdateListing({required bool requiredUpdate}) async {
   showToast('스토어를 열 수 없습니다. 다시 시도해주세요.');
 }
 
-Future<dynamic> showUpdateVersion(_appUpdateVersion, context) {
+Future<dynamic> showUpdateVersion(dynamic _appUpdateVersion, dynamic context) {
   var type = _appUpdateVersion[_appUpdateVersion.length - 1];
   return showDialog(
     barrierDismissible: false,
@@ -196,7 +196,7 @@ class showsimpleAlerts extends StatefulWidget {
   int layer;
   int rindex;
   int eindex;
-  var specificvar;
+  dynamic specificvar;
   @override
   _showsimpleAlertsState createState() => _showsimpleAlertsState();
 }
@@ -207,7 +207,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
   String subtitle = '';
   String comment = '';
 
-  Widget _moveToExButton(context) {
+  Widget _moveToExButton(dynamic context) {
     var _bodyStater = Provider.of<BodyStater>(context, listen: false);
     return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -234,7 +234,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _deleteConfirmButton_r(rindex, context) {
+  Widget _deleteConfirmButton_r(dynamic rindex, dynamic context) {
     var _workoutProvider =
         Provider.of<WorkoutdataProvider>(context, listen: false);
     var _userProvider = Provider.of<UserdataProvider>(context, listen: false);
@@ -274,7 +274,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _exSearchOutButton(context) {
+  Widget _exSearchOutButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -297,7 +297,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _startConfirmButton(context) {
+  Widget _startConfirmButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -321,7 +321,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _finishConfirmButton(eindex, context) {
+  Widget _finishConfirmButton(dynamic eindex, dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -520,14 +520,14 @@ class newOnermAlerts extends StatefulWidget {
       required this.exercise})
       : super(key: key);
   double onerm;
-  var sets;
-  var exercise;
+  dynamic sets;
+  dynamic exercise;
   @override
   _newOnermAlertsState createState() => _newOnermAlertsState();
 }
 
 class _newOnermAlertsState extends State<newOnermAlerts> {
-  Widget _closeNewOnermButton(context) {
+  Widget _closeNewOnermButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -670,9 +670,9 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
   }
 }
 
-Future<dynamic> exGoalEditAlert(context, exercise) async {
-  var _exProvider;
-  var _userProvider;
+Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
+  dynamic _exProvider;
+  dynamic _userProvider;
 
   void _postExerciseCheck() async {
     ExerciseEdit(
@@ -836,11 +836,11 @@ class setWeightAlert extends StatefulWidget {
 }
 
 class _setWeightAlertState extends State<setWeightAlert> {
-  var _userProvider;
-  var _workoutProvider;
-  var _routinemenuProvider;
+  dynamic _userProvider;
+  dynamic _workoutProvider;
+  dynamic _routinemenuProvider;
   TextEditingController _additionalweightctrl = TextEditingController(text: "");
-  var _menuList;
+  dynamic _menuList;
 
   Widget _posnegControllerWidget() {
     return SizedBox(
@@ -1035,8 +1035,8 @@ class _setWeightAlertState extends State<setWeightAlert> {
   }
 }
 
-Future<dynamic> bodyWeightCtrlAlert(context, layer) async {
-  var _userProvider;
+Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
+  dynamic _userProvider;
   String title = '';
   String subtitle = '';
   String comment = '';

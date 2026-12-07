@@ -26,11 +26,11 @@ class CalendarCard extends StatefulWidget {
 }
 
 class _CalendarCardState extends State<CalendarCard> {
-  var _chartIndex;
-  var _hisProvider;
-  var _exProvider;
-  var _userProvider;
-  var _tapPosition;
+  dynamic _chartIndex;
+  dynamic _hisProvider;
+  dynamic _exProvider;
+  dynamic _userProvider;
+  dynamic _tapPosition;
   late Map<DateTime, List<SDBdata>> selectedEvents;
   List<Exercises>? _sdbChartData = [];
   CalendarFormat _calendarFormat = CalendarFormat.month;
@@ -100,7 +100,7 @@ class _CalendarCardState extends State<CalendarCard> {
     );
   }
 
-  initialHistorydataGet() async {
+  dynamic initialHistorydataGet() async {
     final initHistorydataProvider =
     Provider.of<HistorydataProvider>(context, listen: false);
     final initExercisesdataProvider =
@@ -351,7 +351,7 @@ class _CalendarCardState extends State<CalendarCard> {
     });
   }
 
-  Widget _allchartExercisesWidget(sdbdata) {
+  Widget _allchartExercisesWidget(dynamic sdbdata) {
     return Expanded(
         child: ListView.separated(
             itemBuilder: (BuildContext context, int index) {
@@ -366,7 +366,7 @@ class _CalendarCardState extends State<CalendarCard> {
             scrollDirection: Axis.vertical));
   }
 
-  _showMyDialog(historyId) async {
+  dynamic _showMyDialog(dynamic historyId) async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -387,7 +387,7 @@ class _CalendarCardState extends State<CalendarCard> {
   }
 
   Widget _chartExercisesWidget(
-      sdbdata, historyId, userdata, bool shirink, index) {
+      dynamic sdbdata, dynamic historyId, dynamic userdata, bool shirink, index) {
     double top = 0;
     double bottom = 0;
     var exuniq = sdbdata.exercises;
@@ -466,7 +466,7 @@ class _CalendarCardState extends State<CalendarCard> {
                   top = 0;
                   bottom = 0;
                 }
-                var _exImage;
+                dynamic _exImage;
                 try {
                   _exImage = extra_completely_new_Ex[
                   extra_completely_new_Ex.indexWhere(

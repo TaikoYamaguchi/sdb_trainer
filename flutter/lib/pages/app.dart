@@ -45,15 +45,15 @@ class App extends StatefulWidget {
 }
 
 class _AppState extends State<App> {
-  var _hisProvider;
-  var _exProvider;
-  var _routinetimeProvider;
-  var _PopProvider;
+  dynamic _hisProvider;
+  dynamic _exProvider;
+  dynamic _routinetimeProvider;
+  dynamic _PopProvider;
   late List<hisdata.Exercises> exerciseList = [];
-  var _workoutProvider;
-  var _bodyStater;
-  var _loginState;
-  var _userProvider;
+  dynamic _workoutProvider;
+  dynamic _bodyStater;
+  dynamic _loginState;
+  dynamic _userProvider;
   int updatecount = 0;
   bool _isUpdateNeeded = false;
   final String iOSTestId = 'ca-app-pub-3940256099942544/2934735716';
@@ -68,14 +68,14 @@ class _AppState extends State<App> {
     super.initState();
   }
 
-  openAlert() async {
+  dynamic openAlert() async {
     final order2 = await checkNoti();
     await checkVersion();
 
     return order2;
   }
 
-  checkVersion() {
+  dynamic checkVersion() {
     var appUpdateVersion = SuperoVersion.getSuperoVersion().toString();
     VersionService.loadVersionData().then((data) {
       if (data.substring(0, data.length - 1) ==
@@ -89,7 +89,7 @@ class _AppState extends State<App> {
     return 0;
   }
 
-  checkNoti() async {
+  dynamic checkNoti() async {
     bool isChecked = false;
     List notiBanlist;
     const storage = appStorage;
@@ -252,7 +252,7 @@ class _AppState extends State<App> {
     return 0;
   }
 
-  addnotistorage(nid) async {
+  dynamic addnotistorage(dynamic nid) async {
     const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
@@ -267,7 +267,7 @@ class _AppState extends State<App> {
     }
   }
 
-  removenotistorage(nid) async {
+  dynamic removenotistorage(dynamic nid) async {
     const storage = appStorage;
     String? storageNotiBanList = await storage.read(key: "sdb_NotiBanList");
     if (storageNotiBanList == null || storageNotiBanList == "") {
@@ -279,7 +279,7 @@ class _AppState extends State<App> {
     }
   }
 
-  void initialExImageGet(context) async {
+  void initialExImageGet(dynamic context) async {
     final binding = WidgetsFlutterBinding.ensureInitialized();
 
     binding.addPostFrameCallback((_) async {
@@ -445,7 +445,7 @@ class _AppState extends State<App> {
     }
   }
 
-  _showMyDialog_finish() async {
+  dynamic _showMyDialog_finish() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {

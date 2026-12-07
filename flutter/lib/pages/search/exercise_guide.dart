@@ -31,17 +31,17 @@ class ExerciseGuide extends StatefulWidget {
 }
 
 class _ExerciseGuideState extends State<ExerciseGuide> {
-  var btnDisabled;
+  dynamic btnDisabled;
   late Map<DateTime, List<historyModel.SDBdata>> selectedEvents;
-  var _userProvider;
-  var _exProvider;
-  var _chartIndexProvider;
-  var _themeProvider;
-  var _workoutProvider;
+  dynamic _userProvider;
+  dynamic _exProvider;
+  dynamic _chartIndexProvider;
+  dynamic _themeProvider;
+  dynamic _workoutProvider;
   final TextEditingController _exercisenoteCtrl =
       TextEditingController(text: '');
   bool editing = false;
-  var _hisProvider;
+  dynamic _hisProvider;
   var selectedItem = '기타';
   var selectedItem2 = '기타';
   var _customExUsed = false;
@@ -664,7 +664,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
         });
   }
 
-  Widget _workoutSubmitButton(context) {
+  Widget _workoutSubmitButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -725,7 +725,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     _chartContent = snapshot;
   }
 
-  _showMyDialog() async {
+  dynamic _showMyDialog() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -758,7 +758,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     await _initHistorydataProvider.getdata();
   }
 
-  Widget _chartWidget(context) {
+  Widget _chartWidget(dynamic context) {
     final List<Color> color = <Color>[];
     color.add(const Color(0xFffc60a8).withOpacity(0.7));
     color.add(Theme.of(context).primaryColor.withOpacity(0.9));
@@ -790,7 +790,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     )));
   }
 
-  Widget _onechartExercisesWidget(exercises) {
+  Widget _onechartExercisesWidget(dynamic exercises) {
     return Consumer<ChartIndexProvider>(
         builder: (builder, chartProvider, child) {
       if (_resettingChart || chartProvider.staticChartPointIndex < 0 || chartProvider.staticChartPointIndex >= exercises.length) {
@@ -827,7 +827,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   }
 
   Widget _onechartExerciseWidget(
-      exuniq, historyId, userdata, bool shirink, index) {
+      dynamic exuniq, dynamic historyId, dynamic userdata, bool shirink, index) {
     double top = 20;
     double bottom = 20;
     return Column(
@@ -881,7 +881,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     );
   }
 
-  Widget _chartExerciseSetsWidget(sets) {
+  Widget _chartExerciseSetsWidget(dynamic sets) {
     return Column(
       children: [
         Container(
@@ -1130,7 +1130,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
                     (context, _index) {
-                      var _exImage;
+                      dynamic _exImage;
                       try {
                         _exImage = extra_completely_new_Ex[
                                 extra_completely_new_Ex.indexWhere((element) =>

@@ -46,15 +46,15 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   final TextEditingController _weightRatioctrl =
       TextEditingController(text: "");
   final TextEditingController _repsctrl = TextEditingController(text: "");
-  var _workoutProvider;
-  var _hisProvider;
-  var _routinetimeProvider;
-  var _PopProvider;
-  var _userProvider;
-  var _prefsProvider;
-  var _exProvider;
-  var _testdata0;
-  var _themeProvider;
+  dynamic _workoutProvider;
+  dynamic _hisProvider;
+  dynamic _routinetimeProvider;
+  dynamic _PopProvider;
+  dynamic _userProvider;
+  dynamic _prefsProvider;
+  dynamic _exProvider;
+  dynamic _testdata0;
+  dynamic _themeProvider;
 
   bool _allExpanded = true; // 모든 패널이 확장된 상태 여부
   bool _isInitialized = false;
@@ -63,7 +63,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   late var _testdata = _testdata0;
   String _addexinput = '';
   late List<hisdata.Exercises> exerciseList = [];
-  var _exercises;
+  dynamic _exercises;
   bool ctrlController = true;
 
   final List<CountDownController> _countcontroller = [];
@@ -217,7 +217,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
     }
   }
 
-  _showMyDialog(pindex, index, newvalue, [initDuration]) async {
+  dynamic _showMyDialog(dynamic pindex, dynamic index, dynamic newvalue, [dynamic initDuration]) async {
     final plandata =
         _workoutProvider.workoutdata.routinedatas[widget.rindex].exercises[0];
     final plan_each_ex = plandata.plans[plandata.progress].exercises[pindex];
@@ -451,7 +451,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
               final eachExRefInfo = _exProvider.exercisesdata.exercises[
                   _exProvider.exercisesdata.exercises.indexWhere(
                       (element) => element.name == planEachExercise.ref_name)];
-              var exImage;
+              dynamic exImage;
               if (!_routinetimeProvider.isstarted) {
                 _workoutProvider.planSetsCheck(
                     widget.rindex, index_, eachExRefInfo.onerm);
@@ -1014,7 +1014,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
     });
   }
 
-  _eachPlanExerciseStart() async {
+  dynamic _eachPlanExerciseStart() async {
     var plandata =
         _workoutProvider.workoutdata.routinedatas[widget.rindex].exercises[0];
     _routinetimeProvider.resettimer(_workoutProvider
@@ -1055,7 +1055,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
     });
   }
 
-  Widget timerPicker2(time, progress) {
+  Widget timerPicker2(dynamic time, dynamic progress) {
     return CupertinoTheme(
       data: CupertinoThemeData(
         brightness: _themeProvider.userThemeDark == "dark"
@@ -1614,7 +1614,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   }
 
   void searchExercise(String query, StateSetter updateState) {
-    var suggestions;
+    dynamic suggestions;
     if (query == '') {
       suggestions = _exProvider.exercisesdata.exercises;
     } else {
@@ -1628,7 +1628,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   }
 
   Widget exercisesWidget(
-      exuniq, bool shirink, bool isadd, bool isex, int where) {
+      dynamic exuniq, bool shirink, bool isadd, bool isex, int where) {
     double top = 0;
     double bottom = 0;
     return Expanded(
@@ -1649,7 +1649,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 bottom = 0;
               }
 
-              var _exImage;
+              dynamic _exImage;
               try {
                 _exImage = extra_completely_new_Ex[
                         extra_completely_new_Ex.indexWhere(

@@ -14,7 +14,7 @@ class FeedFriendDislikeEdit extends StatefulWidget {
 }
 
 class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
-  var _userProvider;
+  dynamic _userProvider;
 
   @override
   void initState() {
@@ -115,7 +115,7 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
         ]));
   }
 
-  Widget _dislikeListWidget(email) {
+  Widget _dislikeListWidget(dynamic email) {
     User user = _userProvider.userFriendsAll.userdatas
         .where((user) => user.email == email)
         .toList()[0];

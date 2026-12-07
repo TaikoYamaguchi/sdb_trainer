@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 class Indicator extends StatelessWidget {
   const Indicator({
-    key,
+    dynamic key,
     required this.color,
     required this.text,
     required this.isSquare,

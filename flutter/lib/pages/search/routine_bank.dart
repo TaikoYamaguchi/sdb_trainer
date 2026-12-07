@@ -19,9 +19,9 @@ class RoutineBank extends StatefulWidget {
 }
 
 class _RoutineBankState extends State<RoutineBank> {
-  var _famousdataProvider;
-  var _PopProvider;
-  var _userProvider;
+  dynamic _famousdataProvider;
+  dynamic _PopProvider;
+  dynamic _userProvider;
   Future<void> _onRefresh() {
     _famousdataProvider.getdata();
     return Future<void>.value();
@@ -384,7 +384,7 @@ class _RoutineBankState extends State<RoutineBank> {
         ));
   }
 
-  Widget _famousLikeButton(program) {
+  Widget _famousLikeButton(dynamic program) {
     var buttonSize = 18.0;
     return Padding(
       padding: const EdgeInsets.all(4.0),
@@ -436,7 +436,7 @@ class _RoutineBankState extends State<RoutineBank> {
     );
   }
 
-  bool onIsLikedCheck(program) {
+  bool onIsLikedCheck(dynamic program) {
     if (program.like.contains(_userProvider.userdata.email)) {
       return true;
     } else {
