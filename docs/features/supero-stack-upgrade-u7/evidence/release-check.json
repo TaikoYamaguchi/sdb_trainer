@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-07T06:34:21.488266+00:00",
+  "images": {
+    "nginx:1.30.8": {
+      "source": "https://hub.docker.com/v2/repositories/library/nginx/tags/1.30.8",
+      "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "linux": {
+        "amd64": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+        "arm64": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091"
+      }
+    },
+    "nginx:stable": {
+      "source": "https://hub.docker.com/v2/repositories/library/nginx/tags/stable",
+      "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "linux": {
+        "amd64": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+        "arm64": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091"
+      }
+    },
+    "dpage/pgadmin4:9.19": {
+      "source": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/9.19",
+      "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "linux": {
+        "amd64": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+        "arm64": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8"
+      }
+    },
+    "dpage/pgadmin4:latest": {
+      "source": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/latest",
+      "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "linux": {
+        "amd64": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+        "arm64": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8"
+      }
+    }
+  },
+  "compose": {
+    "release": "https://github.com/docker/compose/releases/tag/v5.8.1",
+    "tag": "v5.8.1",
+    "assets": {
+      "docker-compose-darwin-aarch64": "sha256:775ddf9cfad37b21a29dd83707481d3806c2a83ed2139bc5f19543857d341d81",
+      "docker-compose-linux-aarch64": "sha256:e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce",
+      "docker-compose-linux-x86_64": "sha256:cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359"
+    }
+  },
+  "executed": {
+    "client": "darwin/arm64",
+    "engine": "linux/arm64",
+    "compose": "5.8.1",
+    "nginx": "1.30.8",
+    "pgadmin": "9.19"
+  }
+}
