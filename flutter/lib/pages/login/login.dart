@@ -506,7 +506,17 @@ Future<void> _restoreWorkoutTimer(
     await Future.wait<void>([timer.routineInitialCheck(), timer.getrest()]);
   } catch (_) {
     if (AccountSessions.platform.current(epoch) && messenger?.mounted == true) {
-      messenger!.showSnackBar(const SnackBar(content: Text('운동 타이머 설정을 복원하지 못했습니다.')));
+      messenger!.showSnackBar(SnackBar(
+        content: const Text('운동 타이머 설정을 복원하지 못했습니다.'),
+        action: SnackBarAction(
+          label: '다시 시도',
+          onPressed: () {
+            if (messenger.mounted && AccountSessions.platform.current(epoch)) {
+              unawaited(_restoreWorkoutTimer(timer, epoch, messenger));
+            }
+          },
+        ),
+      ));
     }
   }
 }

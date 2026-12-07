@@ -583,11 +583,13 @@ class FeedCardState extends State<FeedCard> {
     final epoch = AccountSessions.platform.epoch;
     final route = ModalRoute.of(context);
     bool current() => mounted && route?.isCurrent == true && !_cancelUpload.isCancelled && AccountSessions.platform.current(epoch);
+    final entry = widget.sdbdata;
+    late final String ownerEmail;
     var dispatched = false;
     try {
       final owner = await AccountSessions.platform.active();
       if (!current()) return;
-      final entry = widget.sdbdata;
+      ownerEmail = owner.email!;
       final text = _submittedText ??= _exEditCommentCtrl.text;
       final images = _submittedImages ??= List<dynamic>.of(_initImage);
       final files = _submittedFiles ??= List<XFile>.of(_image);
@@ -611,43 +613,73 @@ class FeedCardState extends State<FeedCard> {
         await HistoryImageEdit(history_id: entry.id, file: files, retained: images, owner: owner, cancellation: _cancelUpload,
           onProgress: (sent, total) { if (current() && total > 0) setState(() => _uploadProgress = sent / total); }).patchHistoryImage();
       }
-      if (!mounted || !current()) return;
-      final history = context.read<HistorydataProvider>();
-      Future<bool> refresh() async {
-        if (!AccountSessions.platform.current(epoch)) return false;
-        final personal = await history.getdata();
-        if (!AccountSessions.platform.current(epoch)) return false;
-        final feed = await history.getHistorydataAll();
-        return personal != false && feed != false;
-      }
-      final refreshed = await refresh();
-      if (!mounted || !current()) return;
-      if (!refreshed) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text('저장되었습니다. 피드를 불러올 수 없습니다.'),
-          action: SnackBarAction(label: '다시 불러오기', onPressed: refresh)));
-      }
-      _tempImgStrage.resetimg();
-      _popProvider.gotoonlast();
-      final navigation = _popProvider;
-      Navigator.of(context).pop();
-      Future.delayed(const Duration(milliseconds: 30), () {
-        if (AccountSessions.platform.current(epoch)) navigation.gotooff();
-      });
+      await _finishSavedEdit(epoch, current);
     } catch (error) {
       if (!mounted || !current()) return;
       _inspectEdit = dispatched && error is! WriteRejected;
       if (_inspectEdit) {
-        _historyProvider.getHistorydataAll();
-      } else if (error is WriteRejected) {
+        final matches = await _matchesSavedEdit(entry.id, ownerEmail);
+        if (!current()) return;
+        if (matches == true) {
+          await _finishSavedEdit(epoch, current);
+          return;
+        }
+        final message = matches == false
+            ? '저장된 내용이 작성한 내용과 다릅니다. 피드를 확인해주세요.'
+            : '저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.';
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+        return;
+      }
+      if (error is WriteRejected) {
         if (_editStage <= 1) _submittedText = null;
         if (_editStage == 0) _submittedImages = null;
         _submittedFiles = null;
       }
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_inspectEdit
-          ? '저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.' : '저장하지 못했습니다. 다시 시도해주세요.')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('저장하지 못했습니다. 다시 시도해주세요.')),
+      );
     } finally {
       if (mounted) setState(() => _editing = false);
     }
+  }
+
+  Future<bool?> _matchesSavedEdit(int historyId, String ownerEmail) async {
+    try {
+      final fresh = await HistorydataUserEmail(user_email: ownerEmail).loadSDBdataUserEmail();
+      final records = fresh.sdbdatas.where((item) => item.id == historyId && item.user_email == ownerEmail);
+      if (records.length != 1 || _submittedFiles!.isNotEmpty) return null;
+      final saved = records.single;
+      final attachments = [...?_submittedImages, ...?saved.image];
+      if (attachments.any((value) => value is! String || value.trim().isEmpty)) return null;
+      return saved.comment == _submittedText && listEquals(saved.image ?? const [], _submittedImages);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _finishSavedEdit(int epoch, bool Function() current) async {
+    if (!mounted || !current()) return;
+    final history = context.read<HistorydataProvider>();
+    Future<bool> refresh() async {
+      if (!AccountSessions.platform.current(epoch)) return false;
+      final personal = await history.getdata();
+      if (!AccountSessions.platform.current(epoch)) return false;
+      final feed = await history.getHistorydataAll();
+      return personal != false && feed != false;
+    }
+    final refreshed = await refresh();
+    if (!mounted || !current()) return;
+    if (!refreshed) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: const Text('저장되었습니다. 피드를 불러올 수 없습니다.'),
+        action: SnackBarAction(label: '다시 불러오기', onPressed: refresh)));
+    }
+    _tempImgStrage.resetimg();
+    _popProvider.gotoonlast();
+    final navigation = _popProvider;
+    Navigator.of(context).pop();
+    Future.delayed(const Duration(milliseconds: 30), () {
+      if (AccountSessions.platform.current(epoch)) navigation.gotooff();
+    });
   }
 
   Widget _commentWidget() {
