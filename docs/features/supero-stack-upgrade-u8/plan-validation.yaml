@@ -1,0 +1,45 @@
+version: 1
+taskId: supero-stack-upgrade-u8
+phaseId: implementation_plan_validate
+result: approved
+summary: |
+  No unresolved blockers. Two low execution details remain. First, the fresh 8.14.3 working restore registers its source repository read-only. Give the 8.19.26 pre-major snapshot a different writable repository location and register that location read-only on its rollback cluster. This preserves the original recovery point and avoids two writers to one repository. Second, sequence the final ordinary Compose startup after the rollback comparison. Step 6 already conditions receipt issuance on step 7. Distinguish pre-admission rehearsal traffic from a final fresh post-admission request in the runtime receipt. The earlier-version reader must continue to use ID-bearing segments after replay, as required by step 3.
+  Session /root/plan_review inspected commit e3796d8fbce599e133daee17a52f06215ec333eb, tree d07708dd85502dd30d2128740d54cd74aecb14b1, the active phase-5 rubric, the U8 outer phase contract, nine registry manifest records, original Compose services and overlays, Nginx startup/format and original Logstash pipeline. Both reviewed artifacts matched Git object and working-copy SHA-256 below. The original reader restarts from the beginning with no persistent position. The plan closes that path with a known-empty fixture, a stopped writer, exact sealed-file multiplicities, and a distinct request-ID-bearing stream for subsequent writing and replay.
+  The three exact releases, authenticated data-view searches, preserved security and Kibana state, separate earlier-version restores, recovery credentials, explicit per-event IDs, input position and queue, and normal admission check meet the planning gate. No services, snapshot, test credentials, gateway or Docker resources were exercised in this review. Image, runtime, reject, restore, Kibana query and replay outcomes are still due under G1/G6. Score 98/100 (30 + 25 + 19 + 14 + 10). Approved.
+dimensions:
+  - name: correctness
+    earned: 30
+    max: 30
+    evidence: ["plan.md lines 3–11; spec.md lines 16–29 and 33; supero-stack-upgrade_phase_plan.md U8; U8 evidence/registry.json"]
+    deductions: "Full credit. Qualification measures the actual historic pipeline projection, uses the frozen bridge, checks bridge reindex/deprecations and restores the original searchable data and Kibana state before admitting normal writes."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence: ["plan.md lines 6–11; spec.md lines 33–35; docker-compose.yml lines 173–213; logstash/logstash.conf; nginx/nginx.conf and nginx/start.sh"]
+    deductions: "Full credit. Existing access.log remains available, the new stream has per-occurrence identity, the closed boundary is reconciled, and the trusted receipt binds a new store to the qualified instance. The discovered legacy projection is the oracle for field and UTC preservation."
+  - name: failure_handling
+    earned: 19
+    max: 20
+    evidence: ["plan.md lines 7–11; spec.md lines 25–29, 33 and 35"]
+    deductions: "One point for leaving the bridge writer's distinct repository location implicit after the first restore. Concrete refusal, retry and replay outcomes otherwise cover retained raw data, mapping and parse rejects, security restoration, bad mounts and interrupted output."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence: ["plan.md lines 5–6 and 9–12; spec.md lines 35 and 39; docker-compose.dev.yml and docker-compose.prod.yml ELK ports"]
+    deductions: "One point for arranging the target ingestion and ordinary-entrypoint checks together before the separate rollback step in the numbered sequence. Receipt issuance is explicitly conditioned on the rollback comparison, so the two traffic stages can be distinguished in execution without a design change."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence: ["plan.md lines 3, 5, 11–12; supero-stack-upgrade_phase_plan.md U8; spec.md lines 3 and 39"]
+    deductions: "Full credit. Isolated ELK data, pinned service configuration and sanitized Nginx logs cover this phase. Live deployment, retention policy, operating access and unrelated services remain outside the rehearsal."
+score: 98
+blockers: []
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u8/plan.md
+    sha256: bbf1712d4761ea3003e9f4132d59e24ff75cf9f6ed971400bd8792d9cfbe78b1
+  - path: docs/features/supero-stack-upgrade-u8/spec.md
+    sha256: eca04a7be0d69c166c46d80f0341a573574eb794ac99d0f8db8df7671406d505
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: The plan makes the read-only restore and post-rollback admission requirements explicit. Distinct bridge repository naming and the timing of a final normal-path request remain minor execution details.
