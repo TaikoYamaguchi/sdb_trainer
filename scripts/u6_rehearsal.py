@@ -694,6 +694,13 @@ def run_suite(directory):
         allocations[label] = vars(c)
         save(directory / "resources.json", allocations)
         return c
+    def check_history_preserved(cluster, expected):
+        previous = manifest(cluster)
+        rejected = cluster.app("alembic","stamp","--purge","base",check=False)
+        assert rejected.returncode and b"purging revision history is prohibited" in rejected.stderr
+        assert cluster.sql("SELECT version_num FROM alembic_version") == expected
+        identical(previous,manifest(cluster))
+
     migration = new("migration", PG19)
     report["heads"] = migration.app("alembic", "heads").stdout.decode().strip()
     assert report["heads"] == "d1f4a9c6e302 (head)"
@@ -703,6 +710,7 @@ def run_suite(directory):
     assert migration.sql("SELECT version_num FROM alembic_version") == "3de82dbf4ebd"
     migration.sql("INSERT INTO version (version_num) VALUES ('conflict'),('conflict')")
     before = manifest(migration)
+    check_history_preserved(migration, "3de82dbf4ebd")
     rejected = migration.app("alembic", "upgrade", "head", check=False)
     assert rejected.returncode and b"duplicate key in version.version_num" in rejected.stderr
     identical(manifest(migration), before)
@@ -731,12 +739,14 @@ def run_suite(directory):
     identical(stable, manifest(fresh))
     report["migrated_schema"] = json.loads(probe(fresh, "check_schema.py").stdout)
     report["migration_crud"] = json.loads(probe(fresh,"api.py","clean").stdout)
+    fresh.sql("INSERT INTO version VALUES ('head-marker')")
+    check_history_preserved(fresh, "d1f4a9c6e302")
     fresh.sql("DROP TABLE push_attempt")
     damaged = manifest(fresh)
     refused = fresh.app("alembic", "upgrade", "head", check=False)
     assert refused.returncode and b"missing=['push_attempt']" in refused.stderr
     identical(damaged, manifest(fresh))
-    report["refused_layouts"] = ["unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows"]
+    report["refused_layouts"] = ["unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "purge at predecessor and head"]
     fresh.clear()
     for label, pg in (("pg12",PG12),("pg19",PG19)):
         captures[label] = {}

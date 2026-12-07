@@ -91,6 +91,10 @@ def run_migrations_online():
             validate_layout(connection, revisions[0])
         context.configure(connection=connection, target_metadata=target_metadata,
                           on_version_apply=require_forward_step)
+        # Alembic can purge its version table before computing any migration
+        # step. A per-step callback cannot veto a zero-step stamp to base.
+        if context.get_context().opts.get("purge"):
+            raise RuntimeError("U6: purging revision history is prohibited")
         with context.begin_transaction():
             context.run_migrations()
 
