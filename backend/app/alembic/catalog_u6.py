@@ -53,6 +53,21 @@ def validate_layout(conn, revision):
     """).scalars().all()
     if objects:
         raise RuntimeError(f"U6: unrecognized application objects {sorted(objects)}")
+    serials = set(conn.exec_driver_sql("""
+        SELECT c.relname, n.nspname, t.relname, a.attname, d.deptype, format_type(s.seqtypid,NULL),
+               s.seqstart, s.seqincrement, s.seqmin, s.seqmax, s.seqcache, s.seqcycle
+        FROM pg_sequence s JOIN pg_class c ON c.oid=s.seqrelid
+        LEFT JOIN pg_depend d ON d.classid='pg_class'::regclass AND d.objid=c.oid
+             AND d.refclassid='pg_class'::regclass AND d.deptype IN ('a','i')
+        LEFT JOIN pg_class t ON t.oid=d.refobjid LEFT JOIN pg_namespace n ON n.oid=t.relnamespace
+        LEFT JOIN pg_attribute a ON a.attrelid=t.oid AND a.attnum=d.refobjsubid
+        WHERE c.relnamespace='public'::regnamespace
+    """).all())
+    id_tables = expected_tables - {"alembic_version", "version", "push_attempt"}
+    expected_serials = {(table + "_id_seq", "public", table, "id", "a", "integer",
+                         1, 1, 1, 2147483647, 1, False) for table in id_tables}
+    if serials != expected_serials:
+        raise RuntimeError("U6: unrecognized sequence ownership or parameters")
     parts = [sorted([list(r) for r in conn.exec_driver_sql(q)]) for q in (COLUMNS, KEYS, INDEXES)]
     fingerprint = hashlib.sha256(json.dumps(parts, separators=(",", ":")).encode()).hexdigest()
     wanted = CURRENT_SCHEMA_SHA256 if revision == CURRENT else LEGACY_SCHEMA_SHA256

@@ -735,6 +735,8 @@ def run_suite(directory):
     identical(manifest(migration), before)
     migration.sql("DELETE FROM version WHERE ctid=(SELECT ctid FROM version LIMIT 1)")
     for ddl, undo in (
+        ("ALTER SEQUENCE workout_id_seq OWNED BY history.id", "ALTER SEQUENCE workout_id_seq OWNED BY workout.id"),
+        ("ALTER SEQUENCE workout_id_seq INCREMENT BY 5", "ALTER SEQUENCE workout_id_seq INCREMENT BY 1"),
         ("ALTER TABLE version SET UNLOGGED", "ALTER TABLE version SET LOGGED"),
         ("CREATE VIEW u6_extra AS SELECT * FROM version", "DROP VIEW u6_extra"),
         ("CREATE SCHEMA audit; CREATE TABLE audit.log(id serial PRIMARY KEY); INSERT INTO audit.log DEFAULT VALUES",
@@ -745,6 +747,8 @@ def run_suite(directory):
         refused = migration.app("alembic", "upgrade", "head", check=False)
         assert refused.returncode and b"unrecognized" in refused.stderr
         identical(unchanged, manifest(migration))
+        if "ALTER SEQUENCE" in ddl:
+            assert b"unrecognized sequence ownership or parameters" in refused.stderr
         if "UNLOGGED" in ddl:
             assert migration.sql("SELECT version_num FROM version") == "conflict"
             assert migration.sql("SELECT relpersistence FROM pg_class WHERE oid='version'::regclass") == "u"
@@ -782,12 +786,20 @@ def run_suite(directory):
     report["migration_crud"] = json.loads(probe(fresh,"api.py","clean").stdout)
     fresh.sql("INSERT INTO version VALUES ('head-marker')")
     check_history_preserved(fresh, "d1f4a9c6e302")
+    fresh.sql("ALTER SEQUENCE push_intent_id_seq OWNED BY workout.id")
+    crossed = manifest(fresh)
+    refused = fresh.app("alembic", "upgrade", "head", check=False)
+    assert refused.returncode and b"unrecognized sequence ownership or parameters" in refused.stderr
+    identical(crossed, manifest(fresh))
+    fresh.sql("ALTER SEQUENCE push_intent_id_seq OWNED BY push_intent.id")
+    fresh.app("alembic", "upgrade", "head")
     fresh.sql("DROP TABLE push_attempt")
     damaged = manifest(fresh)
     refused = fresh.app("alembic", "upgrade", "head", check=False)
     assert refused.returncode and b"missing=['push_attempt']" in refused.stderr
     identical(damaged, manifest(fresh))
-    report["refused_layouts"] = ["unlogged populated table", "unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "incompatible JSON NULL", "lossy float-to-integer conversion",
+    report["refused_layouts"] = ["misbound sequence on both heads", "altered sequence increment",
+                                "unlogged populated table", "unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "incompatible JSON NULL", "lossy float-to-integer conversion",
                                 "purge at predecessor and head"]
     fresh.clear()
     for label, pg in (("pg12",PG12),("pg19",PG19)):
