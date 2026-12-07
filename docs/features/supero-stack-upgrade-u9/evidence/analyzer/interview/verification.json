@@ -1,0 +1,1066 @@
+{
+  "control": {
+    "revision": "f6d13de5f494d8d50592049378f9fb2a437a093b",
+    "lib_tree": "5a7e5c8ff8ca81614b64f80bfc76c4062b4c35ce",
+    "projector": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+    "projected_inputs": "cc530f0e7275dbfa348da71573a5414530fb4ecf0db58c97b4da4a84e20c724e",
+    "fixture_manifest": "13f91bf3589b49173236fd5712d91f20191e3c73d4ac46d1ae864270daec9932",
+    "sdk": {
+      "bin/flutter": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+      "bin/dart": "446e63e382b331c327cd17b001b025c2cb11c18ceddd2b34bfcd65cfb8cdecc2",
+      "bin/cache/dart-sdk/bin/dart": "0125f47cdcc30b9188b086ede0172db59e6928ba0c49539955f06b80ce7f17af"
+    },
+    "framework": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "sandbox_sha256": "8a12cfd33ed92142fc1935f4abbb65cda39ebfec1741da61489bac7a52100290",
+    "runner_sha256": "4ce5d37b432c58b07521fdef5ec25141ba8770d79e74536d61c326b8ab186b42",
+    "tracked": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "get": {
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after_get": {
+      "options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "before_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "analyze": {
+      "args": [
+        "flutter",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 1,
+      "stdout_sha256": "c4080acc532af891f763c51daf97cd1f1b1155e4b1d92b743827b14cedc091e2",
+      "stderr_sha256": "2903349e746de6aa5074eca9fd8ee0de53767223a084a97ec2af63f43eb37563"
+    },
+    "after_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "rules": {
+      "avoid_unnecessary_containers": 36,
+      "camel_case_types": 6,
+      "constant_identifier_names": 3,
+      "depend_on_referenced_packages": 2,
+      "deprecated_member_use": 12,
+      "file_names": 27,
+      "library_private_types_in_public_api": 32,
+      "non_constant_identifier_names": 110,
+      "sized_box_for_whitespace": 3,
+      "use_build_context_synchronously": 12,
+      "use_key_in_widget_constructors": 2
+    },
+    "severities": {
+      "info": 245
+    },
+    "ordinary": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d30b4785e3f0ed63fd24a6ff612c537a083a7fcf1a6358027de3677fef79beae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_sha256": "d30b4785e3f0ed63fd24a6ff612c537a083a7fcf1a6358027de3677fef79beae",
+      "passed_ids": [
+        "account_session_test.dart::a disappearing restore view preserves a previously verified pair during migration",
+        "account_session_test.dart::a transient verification error preserves the old store and an expired session clears only account fields",
+        "account_session_test.dart::an old pair becomes active only after an accepted restore and survives a new controller",
+        "account_session_test.dart::disposal during cold verification leaves the prior pair untouched",
+        "account_session_test.dart::disposal during native activation clears exactly the acknowledged generation",
+        "account_session_test.dart::disposal invalidates an exchange and ambiguous prior bytes stay unchanged",
+        "account_session_test.dart::failed clear keeps login closed until retry confirms a durable revoked record",
+        "account_session_test.dart::logout supersedes an exchange already awaiting the provider or server",
+        "account_session_test.dart::mismatched acknowledgement fails even when the native method returned success",
+        "account_session_test.dart::restore binds the accepted bearer to the requested email and distinguishes server outages",
+        "account_session_test.dart::stale invalidation cannot revoke another engine’s accepted session on retry",
+        "active_session_guard_test.dart::a refused action rechecks its bearer before closing the active account",
+        "ambiguous_feed_append_test.dart::lost feed reply: append",
+        "ambiguous_feed_edit_test.dart::lost feed reply: match",
+        "editor_route_test.dart::a failed external launch restores the editor selection",
+        "editor_route_test.dart::dropped create response permits list inspection without losing or reposting the editor draft",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 200 response",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 503 response",
+        "editor_route_test.dart::only local editor readiness and native gestures reach the picker, and late results are discarded",
+        "feed_text_edit_test.dart::retry after a rejected feed edit sends the corrected draft and preserves attachments",
+        "google_login_handoff_test.dart::real Google button coalesces gestures and publishes the verified account before FCM",
+        "like_recovery_test.dart::a lost response for a paginated history recovers via the author history",
+        "like_recovery_test.dart::a read preceding completion of an uncertain older write retains uncertainty without another append",
+        "login_disposal_test.dart::an accepted exchange after LoginPage disposal cannot activate the account",
+        "login_success_test.dart::real email button publishes the verified account before FCM",
+        "login_timer_reentry_test.dart::authenticated timer display recovery: reentry",
+        "login_timer_retry_test.dart::authenticated timer display recovery: retry",
+        "logout_workout_test.dart::shared logout discards a late workout response and closes login",
+        "messaging_opt_out_test.dart::opting out during registration keeps the token cleared and suppresses queued Android alerts",
+        "messaging_owner_test.dart::a queued foreground alert belongs to the durable registration generation",
+        "messaging_registration_test.dart::registration failure propagates and releases the listener",
+        "messaging_registration_test.dart::registration timeout covers the platform acknowledgement after an ID",
+        "messaging_registration_test.dart::waits for registration and its installation ID, including a synchronous callback",
+        "notification_detail_test.dart::reopening mixed content preserves text around media, table cells and explicit link actions",
+        "notification_routes_test.dart::initial and opened copies route once, foreground refreshes, disposal cancels listeners",
+        "notification_submission_test.dart::a lost create acknowledgement holds the same draft without a second POST",
+        "notification_submission_test.dart::an uncertain uploaded image requires inspection without replay",
+        "notification_submission_test.dart::create and retry a failed ordered multipart upload on loopback",
+        "notification_submission_test.dart::editor with no chosen image creates once and performs no upload",
+        "notification_submission_test.dart::inspection of opaque server URLs preserves the held upload and original order",
+        "notification_submission_test.dart::missing or refused create never attempts an upload",
+        "notification_submission_test.dart::reopened details resolve indexed and linked media and tolerate missing images",
+        "plugin_boundaries_test.dart::Android tries the official Play Store first, then generic market and HTTPS",
+        "plugin_boundaries_test.dart::Google initialization failure permits a fresh initialization on retry",
+        "plugin_boundaries_test.dart::Google initialization is shared; each gesture returns its own account",
+        "plugin_boundaries_test.dart::a canceled account prompt leaves the exchange untouched and SDK errors propagate",
+        "plugin_boundaries_test.dart::iOS uses the write-review link and propagates a declined handoff",
+        "plugin_boundaries_test.dart::only a successful native notification registration allows startup to continue",
+        "profile_image_error_test.dart::a session read failure gives feedback before opening the gallery",
+        "profile_image_lifetime_test.dart::a selection from a signed-out account cannot read another account or upload",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=true",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=true",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=false",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=true",
+        "routine_restore_test.dart::an unreadable timer preserves all prior preferences and the active notification",
+        "saved_history_test.dart::completed workout is recovered by a fresh account history provider",
+        "timer_handoff_test.dart::a refused chronometer display retries on the same restored ticker",
+        "timer_handoff_test.dart::two pending starts share one ticker and a refused cancellation is recovered at restart",
+        "weight_card_test.dart::weight card keeps actual data with a missing goal and releases its keyboard listener"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "after_tests": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    }
+  },
+  "control_widget": {
+    "stdout_sha256": "8c36103e21bf456601b6fcd34cc3c157be710c306d3f4b6bd6ef7eba329ecaf3",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit": 0,
+    "skipped": 0,
+    "passed": [
+      "interview submission / active",
+      "interview submission / covered",
+      "interview submission / disposed",
+      "interview submission / empty object"
+    ],
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "--dart-define=INTERVIEW_CONTROL=true",
+      "test/interview_submission_test.dart"
+    ]
+  },
+  "control_consumer": {
+    "args": [
+      "dart",
+      "analyze",
+      "--format",
+      "machine",
+      "test/external_provider.dart"
+    ],
+    "exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "superseded": {
+    "revision": "a219cf431d2c3dc34859646964ec3457281af0fe",
+    "lib_tree": "c60fdec94d126098f0446b9b38a0ef23825ebff1",
+    "projector": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+    "projected_inputs": "c18e966d6a43f6ee06bdaf2239314774f3ba0d2642e80e792a53ef06b4d8d08b",
+    "fixture_manifest": "50828021abb637cd8b1ae4b7f70151951536eb119512b6d9242c0a3076efe496",
+    "sdk": {
+      "bin/flutter": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+      "bin/dart": "446e63e382b331c327cd17b001b025c2cb11c18ceddd2b34bfcd65cfb8cdecc2",
+      "bin/cache/dart-sdk/bin/dart": "0125f47cdcc30b9188b086ede0172db59e6928ba0c49539955f06b80ce7f17af"
+    },
+    "framework": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "sandbox_sha256": "8a12cfd33ed92142fc1935f4abbb65cda39ebfec1741da61489bac7a52100290",
+    "runner_sha256": "4ce5d37b432c58b07521fdef5ec25141ba8770d79e74536d61c326b8ab186b42",
+    "tracked": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "get": {
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after_get": {
+      "options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "before_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "analyze": {
+      "args": [
+        "flutter",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 1,
+      "stdout_sha256": "09054c004b5ce3eca9367726c4ac38bc6fd72a78c954248af242a70c48465e61",
+      "stderr_sha256": "6e757cd4bae8b7e41e8edddb3ae50a5463fbfbc49da1ef478980313ffd6efeeb"
+    },
+    "after_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "rules": {
+      "avoid_unnecessary_containers": 36,
+      "camel_case_types": 6,
+      "constant_identifier_names": 3,
+      "depend_on_referenced_packages": 2,
+      "deprecated_member_use": 12,
+      "file_names": 27,
+      "invalid_internal_annotation": 1,
+      "library_private_types_in_public_api": 32,
+      "non_constant_identifier_names": 110,
+      "sized_box_for_whitespace": 3,
+      "use_build_context_synchronously": 11,
+      "use_key_in_widget_constructors": 2
+    },
+    "severities": {
+      "info": 244,
+      "warning": 1
+    },
+    "ordinary": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine"
+      ],
+      "exit": 0,
+      "stdout_sha256": "d3dd19d68faeb0dbc08ecb51772d5bdd26adced799005062ec9d32e4ba541618",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_sha256": "d3dd19d68faeb0dbc08ecb51772d5bdd26adced799005062ec9d32e4ba541618",
+      "passed_ids": [
+        "account_session_test.dart::a disappearing restore view preserves a previously verified pair during migration",
+        "account_session_test.dart::a transient verification error preserves the old store and an expired session clears only account fields",
+        "account_session_test.dart::an old pair becomes active only after an accepted restore and survives a new controller",
+        "account_session_test.dart::disposal during cold verification leaves the prior pair untouched",
+        "account_session_test.dart::disposal during native activation clears exactly the acknowledged generation",
+        "account_session_test.dart::disposal invalidates an exchange and ambiguous prior bytes stay unchanged",
+        "account_session_test.dart::failed clear keeps login closed until retry confirms a durable revoked record",
+        "account_session_test.dart::logout supersedes an exchange already awaiting the provider or server",
+        "account_session_test.dart::mismatched acknowledgement fails even when the native method returned success",
+        "account_session_test.dart::restore binds the accepted bearer to the requested email and distinguishes server outages",
+        "account_session_test.dart::stale invalidation cannot revoke another engine’s accepted session on retry",
+        "active_session_guard_test.dart::a refused action rechecks its bearer before closing the active account",
+        "ambiguous_feed_append_test.dart::lost feed reply: append",
+        "ambiguous_feed_edit_test.dart::lost feed reply: match",
+        "editor_route_test.dart::a failed external launch restores the editor selection",
+        "editor_route_test.dart::dropped create response permits list inspection without losing or reposting the editor draft",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 200 response",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 503 response",
+        "editor_route_test.dart::only local editor readiness and native gestures reach the picker, and late results are discarded",
+        "feed_text_edit_test.dart::retry after a rejected feed edit sends the corrected draft and preserves attachments",
+        "google_login_handoff_test.dart::real Google button coalesces gestures and publishes the verified account before FCM",
+        "like_recovery_test.dart::a lost response for a paginated history recovers via the author history",
+        "like_recovery_test.dart::a read preceding completion of an uncertain older write retains uncertainty without another append",
+        "login_disposal_test.dart::an accepted exchange after LoginPage disposal cannot activate the account",
+        "login_success_test.dart::real email button publishes the verified account before FCM",
+        "login_timer_reentry_test.dart::authenticated timer display recovery: reentry",
+        "login_timer_retry_test.dart::authenticated timer display recovery: retry",
+        "logout_workout_test.dart::shared logout discards a late workout response and closes login",
+        "messaging_opt_out_test.dart::opting out during registration keeps the token cleared and suppresses queued Android alerts",
+        "messaging_owner_test.dart::a queued foreground alert belongs to the durable registration generation",
+        "messaging_registration_test.dart::registration failure propagates and releases the listener",
+        "messaging_registration_test.dart::registration timeout covers the platform acknowledgement after an ID",
+        "messaging_registration_test.dart::waits for registration and its installation ID, including a synchronous callback",
+        "notification_detail_test.dart::reopening mixed content preserves text around media, table cells and explicit link actions",
+        "notification_routes_test.dart::initial and opened copies route once, foreground refreshes, disposal cancels listeners",
+        "notification_submission_test.dart::a lost create acknowledgement holds the same draft without a second POST",
+        "notification_submission_test.dart::an uncertain uploaded image requires inspection without replay",
+        "notification_submission_test.dart::create and retry a failed ordered multipart upload on loopback",
+        "notification_submission_test.dart::editor with no chosen image creates once and performs no upload",
+        "notification_submission_test.dart::inspection of opaque server URLs preserves the held upload and original order",
+        "notification_submission_test.dart::missing or refused create never attempts an upload",
+        "notification_submission_test.dart::reopened details resolve indexed and linked media and tolerate missing images",
+        "plugin_boundaries_test.dart::Android tries the official Play Store first, then generic market and HTTPS",
+        "plugin_boundaries_test.dart::Google initialization failure permits a fresh initialization on retry",
+        "plugin_boundaries_test.dart::Google initialization is shared; each gesture returns its own account",
+        "plugin_boundaries_test.dart::a canceled account prompt leaves the exchange untouched and SDK errors propagate",
+        "plugin_boundaries_test.dart::iOS uses the write-review link and propagates a declined handoff",
+        "plugin_boundaries_test.dart::only a successful native notification registration allows startup to continue",
+        "profile_image_error_test.dart::a session read failure gives feedback before opening the gallery",
+        "profile_image_lifetime_test.dart::a selection from a signed-out account cannot read another account or upload",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=true",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=true",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=false",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=true",
+        "routine_restore_test.dart::an unreadable timer preserves all prior preferences and the active notification",
+        "saved_history_test.dart::completed workout is recovered by a fresh account history provider",
+        "timer_handoff_test.dart::a refused chronometer display retries on the same restored ticker",
+        "timer_handoff_test.dart::two pending starts share one ticker and a refused cancellation is recovered at restart",
+        "weight_card_test.dart::weight card keeps actual data with a missing goal and releases its keyboard listener"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "after_tests": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    }
+  },
+  "superseded_widget": {
+    "stdout_sha256": "3bd0962f0937b157be29e089dca45ccb9436ca1ddefc07b10c3a21b4f5f9918b",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exit": 0,
+    "skipped": 0,
+    "passed": [
+      "interview submission / HTTP failure",
+      "interview submission / active",
+      "interview submission / changed content",
+      "interview submission / changed tags",
+      "interview submission / changed title",
+      "interview submission / covered",
+      "interview submission / detached before POST reply",
+      "interview submission / detached during refresh",
+      "interview submission / dismissed",
+      "interview submission / disposed",
+      "interview submission / edit undo",
+      "interview submission / empty input",
+      "interview submission / empty object",
+      "interview submission / malformed JSON",
+      "interview submission / new editor",
+      "interview submission / overlapping submits",
+      "interview submission / refresh error",
+      "interview submission / reopened identical",
+      "interview submission / stale before POST reply",
+      "interview submission / stale during refresh",
+      "interview submission / wrong JSON type"
+    ],
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/interview_submission_test.dart"
+    ],
+    "fixture_sha256": "5b5ac972f21ae295fa60b6d9115815f624706b646c2364920d288a185acb9953"
+  },
+  "product": {
+    "revision": "3d0177b31d12c620a99cad9b374d532955b7a937",
+    "lib_tree": "d3f68f4741b22fc984abc94a8f021b3f2041845f",
+    "projector": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+    "projected_inputs": "e9843f00a839333ee12bef8d83297b417e2a3676945a1111e16a90e41b086b5c",
+    "fixture_manifest": "0a27fbf9452a8626d6dc0bba5870b30c55268911fd2576bb8260670bbe48b1bc",
+    "sdk": {
+      "bin/flutter": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d",
+      "bin/dart": "446e63e382b331c327cd17b001b025c2cb11c18ceddd2b34bfcd65cfb8cdecc2",
+      "bin/cache/dart-sdk/bin/dart": "0125f47cdcc30b9188b086ede0172db59e6928ba0c49539955f06b80ce7f17af"
+    },
+    "framework": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "sandbox_sha256": "8a12cfd33ed92142fc1935f4abbb65cda39ebfec1741da61489bac7a52100290",
+    "runner_sha256": "4ce5d37b432c58b07521fdef5ec25141ba8770d79e74536d61c326b8ab186b42",
+    "tracked": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "get": {
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after_get": {
+      "options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "before_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "analyze": {
+      "args": [
+        "flutter",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 1,
+      "stdout_sha256": "172d71f575816ddf39d74ececb9cce254287106cb68830755393180c326e736a",
+      "stderr_sha256": "4868ad19ead8ca033e58660650de66fdaf5ea255c435c8490b50cebf99db88a3"
+    },
+    "after_analyze": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    },
+    "rules": {
+      "avoid_unnecessary_containers": 36,
+      "camel_case_types": 6,
+      "constant_identifier_names": 3,
+      "depend_on_referenced_packages": 2,
+      "deprecated_member_use": 12,
+      "file_names": 27,
+      "library_private_types_in_public_api": 32,
+      "non_constant_identifier_names": 110,
+      "sized_box_for_whitespace": 3,
+      "use_build_context_synchronously": 11,
+      "use_key_in_widget_constructors": 2
+    },
+    "severities": {
+      "info": 244
+    },
+    "ordinary": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine"
+      ],
+      "exit": 0,
+      "stdout_sha256": "1e2dcff6636ebb08354abeafdc1160dc4424b745368dae88d119c685cd387744",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_sha256": "1e2dcff6636ebb08354abeafdc1160dc4424b745368dae88d119c685cd387744",
+      "passed_ids": [
+        "account_session_test.dart::a disappearing restore view preserves a previously verified pair during migration",
+        "account_session_test.dart::a transient verification error preserves the old store and an expired session clears only account fields",
+        "account_session_test.dart::an old pair becomes active only after an accepted restore and survives a new controller",
+        "account_session_test.dart::disposal during cold verification leaves the prior pair untouched",
+        "account_session_test.dart::disposal during native activation clears exactly the acknowledged generation",
+        "account_session_test.dart::disposal invalidates an exchange and ambiguous prior bytes stay unchanged",
+        "account_session_test.dart::failed clear keeps login closed until retry confirms a durable revoked record",
+        "account_session_test.dart::logout supersedes an exchange already awaiting the provider or server",
+        "account_session_test.dart::mismatched acknowledgement fails even when the native method returned success",
+        "account_session_test.dart::restore binds the accepted bearer to the requested email and distinguishes server outages",
+        "account_session_test.dart::stale invalidation cannot revoke another engine’s accepted session on retry",
+        "active_session_guard_test.dart::a refused action rechecks its bearer before closing the active account",
+        "ambiguous_feed_append_test.dart::lost feed reply: append",
+        "ambiguous_feed_edit_test.dart::lost feed reply: match",
+        "editor_route_test.dart::a failed external launch restores the editor selection",
+        "editor_route_test.dart::dropped create response permits list inspection without losing or reposting the editor draft",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 200 response",
+        "editor_route_test.dart::editor holds a second submission after an uncertain HTTP 503 response",
+        "editor_route_test.dart::only local editor readiness and native gestures reach the picker, and late results are discarded",
+        "feed_text_edit_test.dart::retry after a rejected feed edit sends the corrected draft and preserves attachments",
+        "google_login_handoff_test.dart::real Google button coalesces gestures and publishes the verified account before FCM",
+        "like_recovery_test.dart::a lost response for a paginated history recovers via the author history",
+        "like_recovery_test.dart::a read preceding completion of an uncertain older write retains uncertainty without another append",
+        "login_disposal_test.dart::an accepted exchange after LoginPage disposal cannot activate the account",
+        "login_success_test.dart::real email button publishes the verified account before FCM",
+        "login_timer_reentry_test.dart::authenticated timer display recovery: reentry",
+        "login_timer_retry_test.dart::authenticated timer display recovery: retry",
+        "logout_workout_test.dart::shared logout discards a late workout response and closes login",
+        "messaging_opt_out_test.dart::opting out during registration keeps the token cleared and suppresses queued Android alerts",
+        "messaging_owner_test.dart::a queued foreground alert belongs to the durable registration generation",
+        "messaging_registration_test.dart::registration failure propagates and releases the listener",
+        "messaging_registration_test.dart::registration timeout covers the platform acknowledgement after an ID",
+        "messaging_registration_test.dart::waits for registration and its installation ID, including a synchronous callback",
+        "notification_detail_test.dart::reopening mixed content preserves text around media, table cells and explicit link actions",
+        "notification_routes_test.dart::initial and opened copies route once, foreground refreshes, disposal cancels listeners",
+        "notification_submission_test.dart::a lost create acknowledgement holds the same draft without a second POST",
+        "notification_submission_test.dart::an uncertain uploaded image requires inspection without replay",
+        "notification_submission_test.dart::create and retry a failed ordered multipart upload on loopback",
+        "notification_submission_test.dart::editor with no chosen image creates once and performs no upload",
+        "notification_submission_test.dart::inspection of opaque server URLs preserves the held upload and original order",
+        "notification_submission_test.dart::missing or refused create never attempts an upload",
+        "notification_submission_test.dart::reopened details resolve indexed and linked media and tolerate missing images",
+        "plugin_boundaries_test.dart::Android tries the official Play Store first, then generic market and HTTPS",
+        "plugin_boundaries_test.dart::Google initialization failure permits a fresh initialization on retry",
+        "plugin_boundaries_test.dart::Google initialization is shared; each gesture returns its own account",
+        "plugin_boundaries_test.dart::a canceled account prompt leaves the exchange untouched and SDK errors propagate",
+        "plugin_boundaries_test.dart::iOS uses the write-review link and propagates a declined handoff",
+        "plugin_boundaries_test.dart::only a successful native notification registration allows startup to continue",
+        "profile_image_error_test.dart::a session read failure gives feedback before opening the gallery",
+        "profile_image_lifetime_test.dart::a selection from a signed-out account cannot read another account or upload",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=false, dark=true",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=false",
+        "program_controls_test.dart::calendar month and buttons in statistics=true, dark=true",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=false",
+        "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=true",
+        "routine_restore_test.dart::an unreadable timer preserves all prior preferences and the active notification",
+        "saved_history_test.dart::completed workout is recovered by a fresh account history provider",
+        "timer_handoff_test.dart::a refused chronometer display retries on the same restored ticker",
+        "timer_handoff_test.dart::two pending starts share one ticker and a refused cancellation is recovered at restart",
+        "weight_card_test.dart::weight card keeps actual data with a missing goal and releases its keyboard listener"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "after_tests": {
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+      "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+    }
+  },
+  "final_suites": {
+    "revision": "3d0177b31d12c620a99cad9b374d532955b7a937",
+    "fixture_sha256": {
+      "interview_submission_test.dart": "3989e34d8b360a915612f5f173c37be67300f80ce15ba73afc87f413ca4a696f",
+      "external_provider_test.dart": "7534a353e3b84771446187907f03c46569b32d4215ff79903ade42b30bb6d5ff",
+      "external_provider.dart": "8e56ed67b638007908dbf66f8b8fe98ee2e1099a29f69735360f3e3cc80cc8ac",
+      "signup_progress_test.dart": "0926d369e3215de3ce195984ddb4fec5f236a0ada80c97d595f224161719c560",
+      "program_overflow_test.dart": "16f68ed3eb84e8101dcfc897de55fe24a615b1c53844a0179e4d2386926fe0fa"
+    },
+    "suites": {
+      "interview": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/interview_submission_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "50d095f8b83331eb24c82d22594529c7ee36bd893e465820de9b173676d72211",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "interview submission / HTTP failure",
+          "interview submission / active",
+          "interview submission / changed content",
+          "interview submission / changed tags",
+          "interview submission / changed title",
+          "interview submission / covered",
+          "interview submission / detached before POST reply",
+          "interview submission / detached during refresh",
+          "interview submission / dismissed",
+          "interview submission / dispose displaced provider before submit",
+          "interview submission / disposed",
+          "interview submission / edit undo",
+          "interview submission / empty input",
+          "interview submission / empty object",
+          "interview submission / malformed JSON",
+          "interview submission / new editor",
+          "interview submission / overlapping submits",
+          "interview submission / refresh error",
+          "interview submission / reopened identical",
+          "interview submission / replace after submit",
+          "interview submission / replace before submit",
+          "interview submission / stale before POST reply",
+          "interview submission / stale during refresh",
+          "interview submission / wrong JSON type"
+        ],
+        "skipped": 0
+      },
+      "consumer": {
+        "args": [
+          "dart",
+          "analyze",
+          "--format",
+          "machine",
+          "test/external_provider.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "consumer-runtime": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/external_provider_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "d45316fad49ebebe937f9e1b601beb33e99cd5f87a1bb4a7b8cdffce8d89008c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "concrete external provider reconciles a live epoch exactly once"
+        ],
+        "skipped": 0
+      },
+      "screens": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/signup_progress_test.dart",
+          "test/program_overflow_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9a4335b63d98095aa6b284d182c010656563bacbd1b37fd5ce07f641388f300c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "program description overflow at 240 words",
+          "program description overflow at 60 words",
+          "signup reaches body settings with selectFemale=false",
+          "signup reaches body settings with selectFemale=true"
+        ],
+        "skipped": 0
+      }
+    }
+  },
+  "mobile_supplements_and_focused": {
+    "revision": "3d0177b31d12c620a99cad9b374d532955b7a937",
+    "suites": {
+      "u4": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/apple_handoff_test.dart",
+          "test/kakao_handoff_test.dart",
+          "test/permission_transition_test.dart",
+          "test/denied_permission_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/apple_handoff_test.dart": "37b10b0e4d07ad4aa70062e44c1e25abd554a2190b5e0e2d91d21e07633f5e9f",
+          "test/kakao_handoff_test.dart": "86db011d5c46be3080a68bd4b9f3c490a183235f1e39d6d78d74c8b637ca81df",
+          "test/permission_transition_test.dart": "eaf284a2fdd4cb594859bffc5e17b17ed5bb3b6d8337f290e463fd45c2e13859",
+          "test/denied_permission_test.dart": "162f602dc4c71fef10eabba8308a5912e7a8961753fa05b705d75d35122e0d21"
+        },
+        "log_sha256": "b50f423ea8d189b2f46af2ed29b23e8bd96d4b2bb17913a1e91860a54669fed6",
+        "passed_ids": [
+          "apple_handoff_test.dart::Apple button receives a completed fixture credential from the provider before Firebase and local account handoff",
+          "denied_permission_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification",
+          "kakao_handoff_test.dart::Kakao button waits for the SDK to confirm a returning fixture account before publishing the verified profile",
+          "permission_transition_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-text": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=text",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "107ab9ed40d30343d392a313deeeb8abd515a3f1526c590606d5597442f8d4ce",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: text"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-missing-image": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=missing-image",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "f73904efe5fc1bee00e7591c2409735d98d2ffe84f2b83a787145d976f94e4d0",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: missing-image"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-order": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=order",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "d58b42d973a22594045634337b1f394e788d525721f29c2de85e081d8a8c92e4",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: order"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-wrong-id": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-id",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "e0fd62dc9bdf941f3c00e0f8030a78fd7a05604116a4fa8151ac7a3b3b140c6a",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: wrong-id"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-wrong-owner": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-owner",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "9a584fcb9e251506c714f7c6ef8f670942c326537370e10e694a4f09112298f2",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: wrong-owner"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-lookup-error": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=lookup-error",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "beb7f57db66969c35b6e37a7100bfce6a7f0ae86e4cffd5c57636c488ab95208",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: lookup-error"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-disposed": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=disposed",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "74da269d9ae107faa10892cda7b02f4c2d8cfe2729ee7ec150a74605883d74f3",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: disposed"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-replaced": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=replaced",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "13a63d7b86f3b61475d95fb892e63d36d113406e9696e553dbed902928f37ab9",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: replaced"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "timer-stale": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=stale",
+          "test/login_timer_retry_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "6f78e9278f8b6a5848f72b423fb6652d9f6c41c114b7f5a7544b2755ea81bd84",
+        "passed_ids": [
+          "login_timer_retry_test.dart::authenticated timer display recovery: stale"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "timer-disposed": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=disposed",
+          "test/login_timer_retry_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "46086055637f66cd1a6932b35221274e65bafa97d25a93e845707005d49eca69",
+        "passed_ids": [
+          "login_timer_retry_test.dart::authenticated timer display recovery: disposed"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "append-lost-reply": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/append_lost_reply_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/append_lost_reply_test.dart": "d56ad9914dd1b4e52b7b31d1389ba3fef9e02c0d4460c3e7293b3ffadfa760d2"
+        },
+        "log_sha256": "08469a88e8862ba84019918eedd6225bd4c70a7e48b6446395ed7d12cd404180",
+        "passed_ids": [
+          "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "focused": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/deferred_route_test.dart",
+          "test/fixed_scale_test.dart",
+          "test/painting_api_test.dart",
+          "test/permission_route_test.dart",
+          "test/share_parameters_test.dart",
+          "test/synchronous_log_test.dart",
+          "test/weight_entry_test.dart",
+          "test/workout_discard_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/deferred_route_test.dart": "eebf4333ab76e2dbae867256f3ca4e886badbbb29064d1370a86ec97d109116e",
+          "test/fixed_scale_test.dart": "89808e9276058999fecca840e14655b7cfcb51b2035900500c02d2d998380b83",
+          "test/painting_api_test.dart": "38f290e8086315d65b795ef92847cfffb444531e0c4748569e21daf8df8d9ce8",
+          "test/permission_route_test.dart": "9d5e5825ac532e2aa8b2e15175c2904d00e906c613d2284e9bb6e91d96eef9ad",
+          "test/share_parameters_test.dart": "4c6f5ff14bb3b98656acd8b206fa37840387387552babd2bb63907b96bd23e7a",
+          "test/synchronous_log_test.dart": "fc31dc330d24b7a7b4862b4c3dfda1c9aafcc44871d6ba1439f98348384271c6",
+          "test/weight_entry_test.dart": "82133ee2cabeed1061c13d08b05d105ff89352989b3551d769d5a84023022a81",
+          "test/workout_discard_test.dart": "0b962d8aadc1e233b42e6506b1bc78e5b8c95b826c4d9b1c04ffa2a4ab937578"
+        },
+        "log_sha256": "d27668986237eada0b062b9f7edaefb5f76805dc76da91b2fe3adcb98ae91343",
+        "passed_ids": [
+          "deferred_route_test.dart::deferred notification pop with disposeFirst=false",
+          "deferred_route_test.dart::deferred notification pop with disposeFirst=true",
+          "fixed_scale_test.dart::fixed text factors retain render scale and layout under ambient scaling",
+          "painting_api_test.dart::fixed alpha, SVG source-in filters, matrix scaling and button states match",
+          "permission_route_test.dart::denied notification permission with disposeFirst=false",
+          "permission_route_test.dart::denied notification permission with disposeFirst=true",
+          "share_parameters_test.dart::share API preserves platform payload, origin, order and result",
+          "synchronous_log_test.dart::diagnostics preserve synchronous zone output, including multiline messages",
+          "weight_entry_test.dart::weight card submission with missing prior weight = false",
+          "weight_entry_test.dart::weight card submission with missing prior weight = true",
+          "workout_discard_test.dart::workout discard dialog: confirm",
+          "workout_discard_test.dart::workout discard dialog: confirmAfterRemoval",
+          "workout_discard_test.dart::workout discard dialog: dismiss"
+        ],
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "compatibility": {
+    "revision": "3d0177b31d12c620a99cad9b374d532955b7a937",
+    "commands": [
+      {
+        "id": "setup",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline",
+          "--enforce-lockfile"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "public-control",
+        "args": [
+          "dart",
+          "../../control/consumer.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "public-renamed",
+        "args": [
+          "dart",
+          "../../renamed/consumer.dart"
+        ],
+        "exit": 254,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "49a958d1d4d73fdb41befe7be76a0b9cf62dff9b1ee9ac262f3d229fac534077"
+      },
+      {
+        "id": "forwarder-compile",
+        "args": [
+          "dart",
+          "../../forwarder/consumer.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "forwarder-lint",
+        "args": [
+          "dart",
+          "analyze",
+          "--format",
+          "machine",
+          "../../forwarder/lib/exSearch_navi.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "8643a7cd2485fd7b9d932fcce97ceda9caf01604ecb9435e0ad3e3a5f6ba9e2b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-enforced",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline",
+          "--enforce-lockfile"
+        ],
+        "exit": 0,
+        "stdout_sha256": "b6a64e7d96f2fce644bdbe4361b0b3aba5c7f72cfbe7a24660eb4a4fa5c055c6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-solve",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9070963c9ea7c02e216fa8d4b5290bd909581b67c1650b24224a27d00ab958b3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-analyze",
+        "args": [
+          "flutter",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit": 1,
+        "stdout_sha256": "02915543134b5e3e9bcdf9a9cd88e40d805f28645f87a4f19931ec94dfd7560e",
+        "stderr_sha256": "a6ce4515342129e19e08d925b7152b7552911e14cfde011646fc321f3ea7edd1"
+      }
+    ],
+    "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+    "locked_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "reclassified_lock_sha256": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+    "consumer_sha256": "fdd3a3b0547d88495a3e5ec99769e187d4f478cf901fe42ee86274f0e17b453e",
+    "model_original_sha256": "4b59a87b0e9e9b82b95c9c826980c18c7493a941938768be71fd95dcc57cd5ab",
+    "model_renamed_sha256": "b34d812d9d80772a0748ac20288c4ec3dc5312332a586b5d1067d4e50dd05370",
+    "forwarder_diagnostic": "INFO|LINT|FILE_NAMES|SCRATCH/forwarder/lib/exSearch_navi.dart|1|1|0|The file name 'exSearch_navi.dart' isn't a lower_case_with_underscores identifier.",
+    "direct_remaining": 242
+  },
+  "occurrence_archive_sha256": "40f03060f5ca01ad8db1f9377151fd3a8a0c106ec56c8222ac683d011a0a1eaa",
+  "superseded_replacement_failures": {
+    "revision": "a219cf431d2c3dc34859646964ec3457281af0fe",
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "--name",
+      "replace before submit|dispose displaced provider before submit|replace after submit",
+      "test/updated_interview_test.dart"
+    ],
+    "exit": 1,
+    "stdout_sha256": "a51ecd31d70ea4b91729d247a60caa75568a4582ba99986475ba3cbacb9cc3c1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixture_sha256": "3989e34d8b360a915612f5f173c37be67300f80ce15ba73afc87f413ca4a696f",
+    "cases": [
+      {
+        "name": "interview submission / replace before submit",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "name": "interview submission / dispose displaced provider before submit",
+        "result": "error",
+        "skipped": false
+      },
+      {
+        "name": "interview submission / replace after submit",
+        "result": "error",
+        "skipped": false
+      }
+    ]
+  }
+}

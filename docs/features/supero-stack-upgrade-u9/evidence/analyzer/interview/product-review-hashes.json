@@ -1,0 +1,80 @@
+{
+  "reviewer": "/root/interview_product_review",
+  "product": "3d0177b31d12c620a99cad9b374d532955b7a937",
+  "inputs": {
+    "flutter/lib/pages/profile/interview.dart": "d4ad2f09c83824c66b4a76406b2b0385f7dfbe5222c7de4ccf1174e96595768f",
+    "flutter/lib/providers/interviewdata.dart": "daf222f8d638b37195ff6ae6283de3ba93a1adb9f8ae387830138b0719d6cfb3"
+  },
+  "verified_author_inputs": {
+    "verification.json": "e88fd1e7bca75e404d64c0c0f8de6a9b68f8b9b03a51e26159052577cafb521f",
+    "occurrences.json.gz": "40f03060f5ca01ad8db1f9377151fd3a8a0c106ec56c8222ac683d011a0a1eaa",
+    "qualification.json": "f4de542bd82a107c14bfee4298d9a0e48da206c8a94d60591ec4d33d44bc2bbe",
+    "interview_submission_test.dart": "3989e34d8b360a915612f5f173c37be67300f80ce15ba73afc87f413ca4a696f",
+    "external_provider.dart": "8e56ed67b638007908dbf66f8b8fe98ee2e1099a29f69735360f3e3cc80cc8ac",
+    "external_provider_test.dart": "7534a353e3b84771446187907f03c46569b32d4215ff79903ade42b30bb6d5ff",
+    "plan.md": "16fc45a678e2f808ac599e6106ba3cd28f104c178c0c893502efce98b594d617"
+  },
+  "independent_outputs": {
+    "receipt.json": "7b06eabf6d711482b096822d0a19d75a610998f5d709ef055c9a6421e59d5239",
+    "occurrences.json": "b8c69e2ec48edf3cafa4380e36eef393b1bb15a0cf01aa351d89b47a8dae9264",
+    "supplements.json": "170868881205822937b761446e1c227fc9ae9aa769b2f30f4514b8f2d5681b87",
+    "verification.json": "fb6b4738e99e9b30896660f04ba6c850c2b98d32119a9b9a2be2fd87e140ddca",
+    "logs/ownership": "87793de424c62f9ee3dce0423e5bd4c685995ce89321e583f56cb2d5bd17982f",
+    "logs/reviewer-edges": "7d6308a4f93932bca05bc74daad2f447024d6f39deff80fa753bb3149179a47c",
+    "logs/author-interview": "4718206cec15817be34d9ef97edb6031c001497ef6119dceccacdd1d32481f14",
+    "logs/tests": "acdc05ee8411760d9f5fa21e209191ecda5bcc614e3d25fa969bc8ac2964c763",
+    "logs/analyze": "172d71f575816ddf39d74ececb9cce254287106cb68830755393180c326e736a",
+    "logs/author-consumer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs/author-consumer-test": "6a31d345620337d60e699d4933a64b3cf4dc6c5fdb1e96999fc2ca2301c9ce90",
+    "work/flutter/test/reviewer_swap_test.dart": "ee92cf68537a1a51fc0d459f5412f97080d9d8387b330c976151073b76269350",
+    "work/flutter/test/reviewer_edges_test.dart": "25d474ea53918ac82db8de6db8f79fedaba60b05b262fd685406725a97ffa707",
+    "compatibility": "eaf8ffbc39abb1796a42f875a703be49bc8b953f1363879c39a1eba230bab789",
+    "evidence_audit": "d288532ac74b11e4ad01aa0c51f62fe999c6ff5fbed0fb7b105ed98917ed175e"
+  },
+  "superseded_controls": {
+    "ownership": "7391e2471f3c10d4e1def1dd77337fd537475e0f7b26cc33bba6f821c8f1bd11",
+    "presubmit": "e975e96272964055c14589f04a2b3204873e5576908bc36ca19b37fd400e3451",
+    "swap": "0ddf2a2b28802cd2235fbca3e2440a045d456ef8b8eb959fa6d77869d75c3115",
+    "analyze": "09054c004b5ce3eca9367726c4ac38bc6fd72a78c954248af242a70c48465e61"
+  },
+  "worktree_gates": [
+    [
+      [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "negative"
+      ],
+      0,
+      "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df"
+    ],
+    [
+      [
+        "python3",
+        "-B",
+        "scripts/u8_rehearsal.py",
+        "negative"
+      ],
+      0,
+      "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5"
+    ],
+    [
+      [
+        "python3",
+        "-B",
+        "scripts/tests/test_u9_gate.py"
+      ],
+      0,
+      "0553528fa67f943827c5153de327449fd651055a54686b0fa097e9bc64163d6d"
+    ],
+    [
+      [
+        "python3",
+        "-B",
+        "scripts/u9_gate.py"
+      ],
+      1,
+      "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf"
+    ]
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "environment": "separate scratch index; verified restored Flutter subtree against the actual control projection",
+  "product": "3d0177b31d12c620a99cad9b374d532955b7a937",
+  "control": "f6d13de5f494d8d50592049378f9fb2a437a093b",
+  "reverse_order": [
+    "3d0177b31d12c620a99cad9b374d532955b7a937",
+    "a219cf431d2c3dc34859646964ec3457281af0fe"
+  ],
+  "restored_flutter_tree": "46ed59fdcb0ba56136d159d8b17d79b132bcf501",
+  "commands": [
+    [
+      "git",
+      "read-tree",
+      "3d0177b31d12c620a99cad9b374d532955b7a937"
+    ],
+    [
+      "git",
+      "diff",
+      "3d0177b31d12c620a99cad9b374d532955b7a937^",
+      "3d0177b31d12c620a99cad9b374d532955b7a937",
+      "--",
+      "flutter"
+    ],
+    [
+      "git",
+      "apply",
+      "--cached",
+      "--reverse",
+      "-"
+    ],
+    [
+      "git",
+      "diff",
+      "a219cf431d2c3dc34859646964ec3457281af0fe^",
+      "a219cf431d2c3dc34859646964ec3457281af0fe",
+      "--",
+      "flutter"
+    ],
+    [
+      "git",
+      "apply",
+      "--cached",
+      "--reverse",
+      "-"
+    ],
+    [
+      "git",
+      "write-tree"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "60d9c99c13d3abff7506b8ace6fb4acf2cc01f2d:flutter"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "f6d13de5f494d8d50592049378f9fb2a437a093b:flutter"
+    ],
+    [
+      "git",
+      "show",
+      "60d9c99c13d3abff7506b8ace6fb4acf2cc01f2d:flutter/lib/pages/profile/interview.dart"
+    ],
+    [
+      "git",
+      "show",
+      "60d9c99c13d3abff7506b8ace6fb4acf2cc01f2d:flutter/lib/providers/interviewdata.dart"
+    ],
+    [
+      "git",
+      "rev-parse",
+      "60d9c99c13d3abff7506b8ace6fb4acf2cc01f2d:flutter"
+    ]
+  ],
+  "widget_command": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "--dart-define=INTERVIEW_CONTROL=true",
+    "test/interview_submission_test.dart"
+  ],
+  "widget_exit": 0,
+  "widget_stdout_sha256": "16fcbf0b3ef054e1d151e71b4184ff5aa6f53556f81e06eca530559f65050e0e",
+  "widget_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": [
+    "interview submission / active",
+    "interview submission / empty object",
+    "interview submission / covered",
+    "interview submission / disposed"
+  ]
+}
