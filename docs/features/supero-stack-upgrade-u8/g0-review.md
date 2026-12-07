@@ -53,3 +53,20 @@ The negative CLI invocation was `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/u8
 | scripts/u8_recovery.py | `575d3abb683e78f005c7a453daf785e3b991a5e05e986341f80f436400e07400` |
 | scripts/u8_target.py | `5b89a6f754823a1357e4ddcb3c221c7a7cdaa4a659c38b43098fe1515de92cf4` |
 | scripts/u8_compose.py | `1dc16b8984b727c9677a6b300b0a7845b324827c627ef8d5b308e9839e6d62ce` |
+
+## Final pre-execution delta review
+
+**G0 approved for the same complete command at `5ba881bfa7f59243bccf337c9278ec95616d4aba`.** Session `/root/fixture_review` found no blocking or additional lower-severity safety findings. The reviewed 17-file manifest is [qualified-files.sha256](evidence/qualified-files.sha256), SHA-256 `f561b0cf2d2a74bd3952cd39fb9336e6e73b27119d3f480144e0ad27f0493eaa`. `shasum -a 256 -c` passed all 17 entries. The bytecode-disabled negative CLI exited 0 with 12 refusals.
+
+Compared against the approved `35a2a996` revision, the baseline adds an alias only while creating the owned synthetic empty index. Inventory reads mappings, aliases and document count through the same project ES service. The two separately identified outage events and their replay enter only the owned access log. The final readiness query uses the existing internal Kibana search and restored generated reader. The Java preflight compares the locally packaged Elasticsearch version with the committed Lucene metadata on the selected store. The health check adds a formatting option to its existing localhost URL. The socket, names, isolation, mount checks and cleanup path are unchanged.
+
+| Changed executable input | SHA-256 |
+|---|---|
+| elasticsearch/CheckCluster.java | `eaba8bf5a8a9ce51d5b040766bb1494ea8925789129af30972d810fbf278d5f5` |
+| elasticsearch/start-verified.sh | `5859c9896f130f39f7d31cef898fd0f316f791c68b768e75bc4e26164caabb49` |
+| scripts/u8_rehearsal.py | `f98341b4a8f4ca491b30bf254f6f8c1f340bcd4d8f573c15a5f7134d3054824c` |
+| scripts/u8_recovery.py | `dda9ad5bba50c94718260d3d58a7fe5bc17c2d8f71f132709d55201865d8bb23` |
+| scripts/u8_target.py | `2074f60eb1f5d93f22ecc5ed4737cdbd7cd152d1cc152067213d67487705b1ea` |
+| scripts/u8_compose.py | `e2e24c84a1d83c034be7cb7a91a6420bef1d22f8e24f931cba56548a7876a8a0` |
+
+This review exercised only the preconnection command and local Git/file checks. Runtime success, actual index restoration, failure recovery and focused tests require their own evidence.
