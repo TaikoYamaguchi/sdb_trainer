@@ -1,0 +1,137 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "native_revision": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+  "compatible_backend_revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "source_sha256": {
+    "native-freeze-3bef523e.json": "611a4f15009b01118944b8e4f1e25d2ee29b10344ee1f50be7fe4088a973cfac",
+    "ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b",
+    "ios-3bef523e.json": "d7197886ac4f235cd0108535115a52035f6ffea2fc5d283ff74044a790ceed16"
+  },
+  "members": {
+    "G1/native-freeze": {
+      "flutter-enforced-plugin-graph": {
+        "outcome": "PASS",
+        "all_packages": 90,
+        "platform_android": 30,
+        "platform_ios": 27,
+        "lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab"
+      },
+      "android-runtime-gav": {
+        "outcome": "PASS",
+        "observed_resolved_coordinates": 178,
+        "unclassified_edges": 0,
+        "graph_sha256": "0f23f927d71fd138b2c4addee97ab1f7c2157c41992b4652a3bc0ab0b6b68c68"
+      },
+      "android-package-and-floor": {
+        "outcome": "PASS",
+        "release_abis_and_shared_libraries": {
+          "arm64-v8a": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ],
+          "armeabi-v7a": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ],
+          "x86_64": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ]
+        },
+        "package": "com.tk_lck.supero",
+        "version_code": 122,
+        "version_name": "1.5.9",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "compile_sdk": 37,
+        "java_temurin": "17.0.21.1+2",
+        "gradle": "9.5.0",
+        "agp": "9.3.3",
+        "app_kotlin_source_pin": "2.4.20",
+        "ndk_source_pin": "28.2.13676358",
+        "aab_signature_fingerprint_matches_apk": true,
+        "approach": "SDK/identity observed by aapt and APK/AAB verifier. ABI shared-library filenames observed by bundletool validate; actual per-library Android ELF hashes and symbol/ABI execution on ARM hardware unavailable."
+      },
+      "ios-pods-resolution": {
+        "outcome": "PASS",
+        "pod_root_count": 52,
+        "pod_and_subspec_count": 71,
+        "dependency_count": 27,
+        "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+        "swiftpm_enabled": false
+      },
+      "ios-packaged-linkage-and-floor": {
+        "outcome": "PASS",
+        "simulator_images": 44,
+        "release_images": 42,
+        "registrant_class_count_per_architecture": 26,
+        "simulator_architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "release_architectures": [
+          "arm64"
+        ],
+        "floor": "15.0"
+      }
+    },
+    "G3/android-release": {
+      "release-apk": {
+        "sha256": "9bd68ea25d1de80767eb276461d9495d4cd1ce053ed11b4d51449abdfc67b9af",
+        "ephemeral_cert_sha256": "0bb273104b34d5e751d110100151fb1e444f614ad7dbc1ab7be9e3493aba1305",
+        "app_version_code": 122
+      },
+      "release-aab": {
+        "sha256": "37b67fd2747b551546780b68547c088697e459ad5a997df4d16634dfe5bf91b4",
+        "same_cert_as_apk": true
+      },
+      "bundle-package-contract": {
+        "universal_apk_sha256": "feeb1353e6b4915bb1ea7a955ebe0c7f8db596972a27c52b44de6bd5a5084d16",
+        "manifest_sha256": "73b132eec7fe201245907a26c21875033fe8d1326702910763223906897f0aba",
+        "min_sdk": 24,
+        "target_sdk": 36,
+        "compile_sdk": 37
+      },
+      "api24-first-cold": {
+        "observed": [
+          "U2_PRODUCT_LOGIN_READY first API24",
+          "U2_PRODUCT_LOGIN_READY cold API24",
+          "U2_KAKAO_CANCEL_PASS"
+        ],
+        "run": 47792887245
+      }
+    },
+    "G3/ios-simulator": {
+      "simulator-debug-build": {
+        "step": "Compile and verify the simulator product",
+        "conclusion": "success",
+        "configuration": "Debug",
+        "runner_sha256": "149517937b6c9ea4f608e2f81600474fa0a81388e556ca795b1cd81da4e7f620"
+      },
+      "simulator-mach-o-floor": {
+        "image_count": 44,
+        "unique_image_floors": [
+          "15.0"
+        ],
+        "runner_architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "input_drift": []
+      },
+      "simulator-plugin-linkage": {
+        "registered_classes": 26,
+        "ffi_asset_by_architecture": {
+          "arm64": "Frameworks/objective_c.framework/objective_c",
+          "x86_64": "Frameworks/objective_c.framework/objective_c"
+        }
+      }
+    }
+  }
+}

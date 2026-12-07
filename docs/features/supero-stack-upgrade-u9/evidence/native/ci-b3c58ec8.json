@@ -1,0 +1,109 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "product": "b3c58ec80a0f7d3dc87df7e3b9ac954a67234277",
+  "flutter_tree": "06e3c979e7c0221dc2e8883d884967032159551f",
+  "secure_storage_tree": "d1675153ead4c821370d9a318e5398af565b75a7",
+  "runs": [
+    {
+      "id": 47790515301,
+      "revision": "b3c58ec80a0f7d3dc87df7e3b9ac954a67234277",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790515301",
+      "name": "Supero U3 iOS native build",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:29:44Z",
+      "updated_utc": "2026-12-07T09:46:21Z",
+      "artifacts": [
+        {
+          "id": 16048240699,
+          "name": "ios-native-receipts",
+          "zip_sha256": "1176ae2902480862efe72516893bd5692e2f814ae6015654d08d724a60e6227c",
+          "zip_bytes": 737,
+          "files": {
+            "synthetic-inputs.json": "73f37dc134d6a63d4a4e7a4e6b127085c1e9915a434deeed0507eb2db6054c80"
+          }
+        },
+        {
+          "id": 16046707863,
+          "name": "ios-pods-lock",
+          "zip_sha256": "5e6e26e226675949f63fd8d04b167ce3adfea76e52e69f3114fa4525daa55608",
+          "zip_bytes": 3745,
+          "files": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "name": "ios",
+          "id": 146531331515,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Apple toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare the application and pinned SDK",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve locked Dart dependencies and install Pods in a clean tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save resolved lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run offline application tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and verify the simulator product",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Compile and verify the unsigned release",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Save verification receipts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 61,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          },
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "05cbedea909ef931c928e0b4db7dd02c9c21cf07c76b0a20bf0c59cd3c220943",
+      "failed_steps": [
+        {
+          "job": "ios",
+          "steps": [
+            "Compile and verify the simulator product",
+            "Compile and verify the unsigned release"
+          ]
+        }
+      ],
+      "compiler_diagnostic": "The method 'FilePickerDarwin.saveFile' doesn't have the named parameter 'allowedExtensions' of overridden method 'FilePickerPlatform.saveFile'."
+    }
+  ]
+}

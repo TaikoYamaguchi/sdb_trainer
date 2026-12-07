@@ -1,0 +1,233 @@
+{
+  "candidate": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "session": "/root/u9_plan_review",
+  "limits": "Six U7 services on synthetic internal projects. Operational G5, representative G7 and nine-service U9 integration require their own observations.",
+  "overlays": {
+    "prod": {
+      "overlay": "prod",
+      "architecture": "linux/arm64",
+      "project": "supero_u7_d92548f041d3",
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.2,
+        "drain_stop_start_seconds": [
+          12.35,
+          0.02,
+          0.34
+        ],
+        "old_postmaster": "2026-12-07 10:02:21.467675+00",
+        "new_postmaster": "2026-12-07 10:04:50.192694+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.1,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed",
+      "raw_receipt_sha256": "bd5267027f29c4cfd4db21606cfa20137d53bb76de0f5b07291858c38f3c1776",
+      "runtime_services": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ],
+      "published_ports": 0,
+      "internal_network": true,
+      "http_status": 200,
+      "tls_status": 200,
+      "upload": {
+        "bytes": 51380224,
+        "over": 413,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54"
+      },
+      "proxy_timeout_status": 504,
+      "worker": {
+        "drained": 5,
+        "ready_seconds": 21.19,
+        "drained_seconds": 82.37
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 6.137,
+          "during": [
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "592fe17d65bb45e3a747fb7cc1434821",
+            "4d8ac06d13094ea5916cd453f4e27adf"
+          ]
+        },
+        "redis": {
+          "seconds": 7.834,
+          "during": [
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "592fe17d65bb45e3a747fb7cc1434821",
+            "9a882e4353714e819876ad9a1827f309"
+          ]
+        },
+        "worker": {
+          "seconds": 10.704,
+          "during": [
+            "200",
+            "200",
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "d528def6b52b41d894b8f49a9cb1ffd5",
+            "f0c5fb66256445f59331d46992645ae3"
+          ]
+        }
+      }
+    },
+    "dev": {
+      "overlay": "dev",
+      "architecture": "linux/arm64",
+      "project": "supero_u7_2704ee7ba1cc",
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.61,
+        "drain_stop_start_seconds": [
+          12.88,
+          0.02,
+          0.35
+        ],
+        "old_postmaster": "2026-12-07 10:02:21.439579+00",
+        "new_postmaster": "2026-12-07 10:04:47.056668+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.1,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed",
+      "raw_receipt_sha256": "e2bd6d3aa059ad758a864e92b76782be8c8cdb981bbaf6089bd9aac9f9d5cdc8",
+      "runtime_services": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ],
+      "published_ports": 0,
+      "internal_network": true,
+      "http_status": 200,
+      "tls_status": 200,
+      "upload": {
+        "bytes": 51380224,
+        "over": 413,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54"
+      },
+      "proxy_timeout_status": 504,
+      "worker": {
+        "drained": 5,
+        "ready_seconds": 21.25,
+        "drained_seconds": 82.37
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 6.244,
+          "during": [
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "1450acc8bb324090ae7eec283d973b23",
+            "de3481ab560b4fe88285ca235221f6b1"
+          ]
+        },
+        "redis": {
+          "seconds": 7.038,
+          "during": [
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "1450acc8bb324090ae7eec283d973b23",
+            "90b920021a47419aad77f89120e9534b"
+          ]
+        },
+        "worker": {
+          "seconds": 10.456,
+          "during": [
+            "200",
+            "200",
+            "200"
+          ],
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "50e24c7d6d88473c859262d436e15fee",
+            "0c19447ec3cd423a88e46dec26f6d4fa"
+          ]
+        }
+      }
+    }
+  }
+}

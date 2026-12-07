@@ -1,0 +1,1310 @@
+{
+  "iphoneos": {
+    "revision": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+    "sdk": "iphoneos",
+    "configuration": "Release",
+    "bundle": "com.tklck.sdbTrainer",
+    "framework_minimum": "15.0",
+    "entitlements_sha256": "194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e",
+    "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+    "pub_lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "tracked_input_drift": [],
+    "registrant_classes": [
+      "FPPDeviceInfoPlusPlugin",
+      "FilePickerPlugin",
+      "FLTFirebaseCorePlugin",
+      "FirebaseAnalyticsPlugin",
+      "FLTFirebaseAuthPlugin",
+      "FLTFirebaseMessagingPlugin",
+      "FlutterEmailSenderPlugin",
+      "FlutterKeyboardVisibilityPlugin",
+      "FlutterLocalNotificationsPlugin",
+      "FlutterSecureStorageDarwinPlugin",
+      "FluttertoastPlugin",
+      "GoogleSignInPlugin",
+      "ImagePickerPlugin",
+      "InAppReviewPlugin",
+      "KakaoFlutterSdkCommonPlugin",
+      "KakaoFlutterSdkAuthPlugin",
+      "FPPPackageInfoPlusPlugin",
+      "PermissionHandlerPlugin",
+      "FPPSharePlusPlugin",
+      "SharedPreferencesPlugin",
+      "SignInWithApplePlugin",
+      "SqflitePlugin",
+      "URLLauncherPlugin",
+      "VibrationPlugin",
+      "WebViewFlutterPlugin",
+      "FLTGoogleMobileAdsPlugin"
+    ],
+    "mach_o": {
+      "Frameworks/App.framework/App": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "77decd6ba431b25ce76fee671ffe01f96d4f35684ce9fe3e3a3b96d72c6339a3"
+      },
+      "Frameworks/AppAuth.framework/AppAuth": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "9e7278b42a376d2502c42a2681247e227510b2a8a28cee8d40a3cb6447bb05cc"
+      },
+      "Frameworks/AppCheckCore.framework/AppCheckCore": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "5e8eee15e900a483bc2fa9f4c75f3018cd5f473118a0367fc8216fed43b36673"
+      },
+      "Frameworks/FBLPromises.framework/FBLPromises": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "026c90425b3be18aeb9e6cd51412868a57485733fc1eb5b089d53257ae949551"
+      },
+      "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "3e846f1a7a5c59a728c343073cb38ac02eddf52679c6125a965fa99f642fe09a"
+      },
+      "Frameworks/FirebaseAuth.framework/FirebaseAuth": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "5bdea7a7b799395b31c7e7cafe6fb55f415dedace24882596e9512a0bc9eedc7"
+      },
+      "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "99de376c8f7664a62259fc7de3ad182f1052237944b976457c9791f84e0c03a5"
+      },
+      "Frameworks/FirebaseCore.framework/FirebaseCore": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "76d5b4916e80de3a2d5bde0388872b38e62d3157ad7dc18c031ad9e04f473a61"
+      },
+      "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "dfc5a2d901104f3081c42b74d99d3cf9e801b4f1849603582f7cf348e14a68e6"
+      },
+      "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "8d8fb81516d8e78ff5c7713968589ede12ba7727b7e6254c8cdf7d0c8754ee30"
+      },
+      "Frameworks/FirebaseInstallations.framework/FirebaseInstallations": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "74611f14a4ac1849ea6069e923ebd519c2b567885714ed5fd500a9f0927a0060"
+      },
+      "Frameworks/FirebaseMessaging.framework/FirebaseMessaging": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "680a14512fce44fee207806ad65749d3b90eb4d27d3a1a48a3dfdcec20c0ab67"
+      },
+      "Frameworks/Flutter.framework/Flutter": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "bd1c58f4aba4795965d0cd1c05cae83c97c2806d40373b146dc6c620213d80bb"
+      },
+      "Frameworks/GTMAppAuth.framework/GTMAppAuth": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "261d04b7f2ecaf00111bd1da805e048a82bd223f78ac6c3699a8c265d5dab601"
+      },
+      "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "dda7cc5fb75dc48203a7425ba244c8a67b2bdc40271e09ba7228b072ac7e7d3a"
+      },
+      "Frameworks/GoogleDataTransport.framework/GoogleDataTransport": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "cd89639141c75bb2ad4d7696fd56ea7ef3455722236f0af9a872dd75fabc3048"
+      },
+      "Frameworks/GoogleSignIn.framework/GoogleSignIn": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "73e922706480ea7a390fc394840991f965c6ed238f035aff2d9ff8613c7433d1"
+      },
+      "Frameworks/GoogleUtilities.framework/GoogleUtilities": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "39488489841d2e3a8fc20d6d847dfca65ba34ccb1046779f60cbfba3a6df59cc"
+      },
+      "Frameworks/Promises.framework/Promises": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "e8215496752beb99ada52f8d3e14f583faa1713a1884dc9a37a71c293703017f"
+      },
+      "Frameworks/RecaptchaInterop.framework/RecaptchaInterop": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "24042960c71b995ee81bc4e9d2d8d557bd355ac0d92a2e750bcd7d53a0831bd3"
+      },
+      "Frameworks/device_info_plus.framework/device_info_plus": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "201f263b7722f5204842ed58531f2910ac861a24a214e81bf14501d93b513f83"
+      },
+      "Frameworks/file_picker_darwin.framework/file_picker_darwin": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "970bea715283d37c55adcaa91bbdabc52bae5dc8e521f401f12743b97c13ed2b"
+      },
+      "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "1622e779a8db171e8501a7f76254ade1ea3da721a9c6d4e8ea514f3139ecae7d"
+      },
+      "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "9f9d5fffa565c9aac943167cb3ee4c579af6613afeb94a5ad5d8747ce0b84df9"
+      },
+      "Frameworks/flutter_local_notifications.framework/flutter_local_notifications": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "194d147412daca6682b969dadcd659defb3c0b24361cb71a3eb5eb90534ac00e"
+      },
+      "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "2c0ea9cfd86a9d1ac64eece8708717c60887893cfe0fe9434cac010e2ab65f93"
+      },
+      "Frameworks/fluttertoast.framework/fluttertoast": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "2df8fccf8a2740e75b10fda5304ac6a11c1e9d239e8c89f68c044ef46a009286"
+      },
+      "Frameworks/image_picker_ios.framework/image_picker_ios": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "8e188edb84d934395b37f8212dd3f828557ef9706deadff7f33eda6861d6c5c4"
+      },
+      "Frameworks/in_app_review.framework/in_app_review": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "a7c8f965cf1446e62789fc252c40054a797e40d1d83cf0745e8e5ad1342b66a6"
+      },
+      "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "d1e9a1178989093276b8f8b2356b8bb280fed11ffb4381bd3f96dda1f50cd9fe"
+      },
+      "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "38cb526b435e9874c65627214a5c8c154db260943fea08982adc79a3abbcb9e4"
+      },
+      "Frameworks/nanopb.framework/nanopb": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "19b5bd128ff203e1d4ec4ada49e1a4ab61c0e83503ad475115ff4ac5a4f67be2"
+      },
+      "Frameworks/objective_c.framework/objective_c": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "6a9d7177fba57cad85644fa5dae2e960cd8108fbd92c9a74f40869aa57dc9939"
+      },
+      "Frameworks/package_info_plus.framework/package_info_plus": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "98ed67a2ed4e9104df2625be5331fadacff7de35d96b2e1692babff5b4fff2dc"
+      },
+      "Frameworks/share_plus.framework/share_plus": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "ea52cab0c1662fc7808c72994113260f36361f9c4c56bb085b36db81b176c5b2"
+      },
+      "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "1702386f342061958878012f6318154a02120ae93a1d767d9c41cddf7bb85539"
+      },
+      "Frameworks/sign_in_with_apple.framework/sign_in_with_apple": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "55529e58bec189d7d2b54375bafc4cb7608fce98062fbbf229e5f38661c358e4"
+      },
+      "Frameworks/sqflite_darwin.framework/sqflite_darwin": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "8d34b57e2179942c404664e2058719c80de0cd03ca8a8bbc048579e30548fef9"
+      },
+      "Frameworks/url_launcher_ios.framework/url_launcher_ios": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "df6bacfedb60555c31e93205b49307fb966b59229caddf07e52a56f7716f49fa"
+      },
+      "Frameworks/vibration.framework/vibration": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "6c33a831a5c1e1a2617302ee735a7ceebea1b58e5b4a7c5c72a521be3a14a3c6"
+      },
+      "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "835c03096d661a5faa60cf08b923e43b3bcb7825a90e40e7df3f538d5c4d4ceb"
+      },
+      "Runner": {
+        "archs": [
+          "arm64"
+        ],
+        "minos": [
+          "15.0"
+        ],
+        "platform": [
+          "IOS"
+        ],
+        "sha256": "a69b05fdd60252ad00841aaf276f8ab48a98820c64fb24ef51c7e86f551c2334"
+      }
+    },
+    "effective_build_settings": {
+      "Debug": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ],
+      "Profile": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ],
+      "Release": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ]
+    },
+    "architecture_linkage": {
+      "arm64": {
+        "asset": "Frameworks/objective_c.framework/objective_c",
+        "registrant_class_count": 26,
+        "linked_image_count": 40,
+        "ffi_asset_linked_image_count": 1
+      }
+    }
+  },
+  "iphonesimulator": {
+    "revision": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+    "sdk": "iphonesimulator",
+    "configuration": "Debug",
+    "bundle": "com.tklck.sdbTrainer",
+    "framework_minimum": "15.0",
+    "entitlements_sha256": "194400f31db6abd7c0fa181de74685f7615cdaaba23cbc319258614e820e819e",
+    "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+    "pub_lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "tracked_input_drift": [],
+    "registrant_classes": [
+      "FPPDeviceInfoPlusPlugin",
+      "FilePickerPlugin",
+      "FLTFirebaseCorePlugin",
+      "FirebaseAnalyticsPlugin",
+      "FLTFirebaseAuthPlugin",
+      "FLTFirebaseMessagingPlugin",
+      "FlutterEmailSenderPlugin",
+      "FlutterKeyboardVisibilityPlugin",
+      "FlutterLocalNotificationsPlugin",
+      "FlutterSecureStorageDarwinPlugin",
+      "FluttertoastPlugin",
+      "GoogleSignInPlugin",
+      "ImagePickerPlugin",
+      "InAppReviewPlugin",
+      "KakaoFlutterSdkCommonPlugin",
+      "KakaoFlutterSdkAuthPlugin",
+      "FPPPackageInfoPlusPlugin",
+      "PermissionHandlerPlugin",
+      "FPPSharePlusPlugin",
+      "SharedPreferencesPlugin",
+      "SignInWithApplePlugin",
+      "SqflitePlugin",
+      "URLLauncherPlugin",
+      "VibrationPlugin",
+      "WebViewFlutterPlugin",
+      "FLTGoogleMobileAdsPlugin"
+    ],
+    "mach_o": {
+      "Frameworks/App.framework/App": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "4b731f0388b165846a668c509760d05574f7b0745939727f0b2cc2cdc748122f"
+      },
+      "Frameworks/AppAuth.framework/AppAuth": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "8734c075bf04e143aeb6a365e868e0d1beaaf75ebe190f4f54eee42784a0ac12"
+      },
+      "Frameworks/AppCheckCore.framework/AppCheckCore": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "a7adf7c064fbb099b4af110b10b64058176d77ec3b920953114d8f8590472e3b"
+      },
+      "Frameworks/FBLPromises.framework/FBLPromises": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "f03562d3ed5894f80a56bde01485eb79c3d429b1347af7fb42ddc2dea66f5cd1"
+      },
+      "Frameworks/FirebaseAppCheckInterop.framework/FirebaseAppCheckInterop": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "195577e08750549d57a8ce5f2100acf6548f2751b2e9b183ff866046cca5636e"
+      },
+      "Frameworks/FirebaseAuth.framework/FirebaseAuth": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "8bc3c1eb5cb40a4640d0f5d14bcb5e6a4d868884729ca4947bf0cd8296a67836"
+      },
+      "Frameworks/FirebaseAuthInterop.framework/FirebaseAuthInterop": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "c55ec7761866120450ccc4d68f7724910c4cfb68e5ec28cd333bcf3eece6461f"
+      },
+      "Frameworks/FirebaseCore.framework/FirebaseCore": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "055b50f3c0d4b523f0b0e23827fde19747b5162cdabf9cc8a7fe0cd0707a1be1"
+      },
+      "Frameworks/FirebaseCoreExtension.framework/FirebaseCoreExtension": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "7f4b2c68106eab4e15549dc26347f33e0b69c8fa8257b4e77f90bcd801088216"
+      },
+      "Frameworks/FirebaseCoreInternal.framework/FirebaseCoreInternal": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "6fcca0fa31f23e81e84c004ddfcfc8b7f7aa34abb3cc2f217cbfab3dbff691c0"
+      },
+      "Frameworks/FirebaseInstallations.framework/FirebaseInstallations": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "5bfba0600752c2424f511efed8e3677d8e646c4825596bd83137b2010f2730d8"
+      },
+      "Frameworks/FirebaseMessaging.framework/FirebaseMessaging": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "7c90aea2f3f267bc392ba08e5433bb38ab2feb72ef32a2939f9e94a2a2a5000f"
+      },
+      "Frameworks/Flutter.framework/Flutter": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "52931f8b34d492e142d7ff170a50f9450fc4e5e1e08bcf508729039f22598774"
+      },
+      "Frameworks/GTMAppAuth.framework/GTMAppAuth": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "20453f4e0974f9c306553f11b3c481a84bb6a0fc859a675a23a153b373ad3f78"
+      },
+      "Frameworks/GTMSessionFetcher.framework/GTMSessionFetcher": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "96a96cd108593ee916defcda5334108c2c0f44c64ff272a635dd6e19f6cf63e8"
+      },
+      "Frameworks/GoogleDataTransport.framework/GoogleDataTransport": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "493b4ab0980b53f4f5153b4ab20cd9950980336081e97b646fd6000db28d8453"
+      },
+      "Frameworks/GoogleSignIn.framework/GoogleSignIn": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "04ce066cf71a9f89d6d4109ba44a92580c15785fc7f194fdc1bdbd938a644081"
+      },
+      "Frameworks/GoogleUtilities.framework/GoogleUtilities": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "13c9a9b84a198d48c5ced0966ae7ed502535847436f30ff9249ab2ebd73806c3"
+      },
+      "Frameworks/Promises.framework/Promises": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "e7975d999869c08e9b359a24f871ee63797861e25ec27f6e2139efd0462ef11e"
+      },
+      "Frameworks/RecaptchaInterop.framework/RecaptchaInterop": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "96610157aaa20c7371d1a8ee4e3008f0447ce9ddb2eb8d900f19bc745104f65e"
+      },
+      "Frameworks/device_info_plus.framework/device_info_plus": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "8a0255d25f38512da8c073ad29ed21c458fdcb1beafa8105b2d79952e99a7d45"
+      },
+      "Frameworks/file_picker_darwin.framework/file_picker_darwin": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "4b9d3fe10236ce46a7019ae5915585a4528988fa4814d9de0fe1c86a1ff81e48"
+      },
+      "Frameworks/flutter_email_sender_method_channel.framework/flutter_email_sender_method_channel": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "f4ebf3862a40b4d8ca0c4ae6df091e78dd7ae8f16dbd49f0e499e67736fcfa95"
+      },
+      "Frameworks/flutter_keyboard_visibility.framework/flutter_keyboard_visibility": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "42295e47fa016b7d17978a1386ab8e8a8189901f2b647616250600471d7ea512"
+      },
+      "Frameworks/flutter_local_notifications.framework/flutter_local_notifications": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "56bfc8dcf8dfb92021731dd54a4c391c8994248046e984d2c36c6639f43b582b"
+      },
+      "Frameworks/flutter_secure_storage_darwin.framework/flutter_secure_storage_darwin": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "1f457bc67a1e9134c55b2d49f4f3528cd6c1a93ce740f0cb9dee43120834678d"
+      },
+      "Frameworks/fluttertoast.framework/fluttertoast": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "b4e0bebad74b48b66ddb0c0d2ff46edacab7131ad8a8370dd0553863f3d7dce9"
+      },
+      "Frameworks/image_picker_ios.framework/image_picker_ios": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "ca1f499e62302883beb04dbd25d55be4b08e1f334d29192343bc444bb04879d7"
+      },
+      "Frameworks/in_app_review.framework/in_app_review": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "6298553c522b1a7f3f4440b5844129c858c64ab4e41d27204477be0a8d4136a7"
+      },
+      "Frameworks/kakao_flutter_sdk_auth.framework/kakao_flutter_sdk_auth": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "939cfef32e6acf50d56c68cd71ca19b3669be71ee3c3707dfad8d732bf369dce"
+      },
+      "Frameworks/kakao_flutter_sdk_common.framework/kakao_flutter_sdk_common": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "84f856f9bdb7f0f24abceaa25a3f54b93129f861e5ef7135cb1c5f2b935e94a4"
+      },
+      "Frameworks/nanopb.framework/nanopb": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "231c85aee735185523a60dbe91640a6d65e49ece7a452b3780ce9b60109dee71"
+      },
+      "Frameworks/objective_c.framework/objective_c": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "d93443dd2e5955cb66b164ee6a3f9efd4ced0de094b08af935c423c748a835d4"
+      },
+      "Frameworks/package_info_plus.framework/package_info_plus": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "6a731fd302f7ba21ca9e5e6978bb5e35a36328268806957cf9015592dddba68b"
+      },
+      "Frameworks/share_plus.framework/share_plus": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "2fff2565c971a7279c0a4414bb8b9b10981e6ce74959d94355eb01ef12638e9a"
+      },
+      "Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "036c6b9b6ea63105ef7f5cac2f8945b6835398fa42eb9bac4fb1b9259628e689"
+      },
+      "Frameworks/sign_in_with_apple.framework/sign_in_with_apple": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "9317c9c57835c59daa25d4ca3bf47ebd434347b948450b478ea73049f683858c"
+      },
+      "Frameworks/sqflite_darwin.framework/sqflite_darwin": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "584ba17ae704c2ff7462cee31ffb35e47afdb9ee6808a6a34e0663eeac4765ce"
+      },
+      "Frameworks/url_launcher_ios.framework/url_launcher_ios": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "1c6548662b84f810a1f56a8ff533224173905fd28bc1c13a1c9148df19c3e895"
+      },
+      "Frameworks/vibration.framework/vibration": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "de348207490cb31fa33410a1e5162fb61c414803ee0228c8b8e399642c71c26a"
+      },
+      "Frameworks/webview_flutter_wkwebview.framework/webview_flutter_wkwebview": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "0929fab1e0a9a5df3904523eafafc78af7661a6e7deec367671addf615a6df83"
+      },
+      "Runner": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "149517937b6c9ea4f608e2f81600474fa0a81388e556ca795b1cd81da4e7f620"
+      },
+      "Runner.debug.dylib": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "73fcfb087e3635d5d03254cdaff5b1c23a5d3462ab92a3b33b275bfc6e426ac0"
+      },
+      "__preview.dylib": {
+        "archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "minos": [
+          "15.0",
+          "15.0"
+        ],
+        "platform": [
+          "IOSSIMULATOR",
+          "IOSSIMULATOR"
+        ],
+        "sha256": "cdde8606c2630441b473dc40de751429b16da5dc54a2a910e9651dd5736f53fb"
+      }
+    },
+    "effective_build_settings": {
+      "Debug": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ],
+      "Profile": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ],
+      "Release": [
+        "15.0",
+        "1,2",
+        "Runner/Runner.entitlements",
+        "PERMISSION_NOTIFICATIONS=1"
+      ]
+    },
+    "architecture_linkage": {
+      "arm64": {
+        "asset": "Frameworks/objective_c.framework/objective_c",
+        "registrant_class_count": 26,
+        "linked_image_count": 41,
+        "ffi_asset_linked_image_count": 1
+      },
+      "x86_64": {
+        "asset": "Frameworks/objective_c.framework/objective_c",
+        "registrant_class_count": 26,
+        "linked_image_count": 41,
+        "ffi_asset_linked_image_count": 1
+      }
+    }
+  }
+}

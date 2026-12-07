@@ -1,0 +1,140 @@
+{
+  "u6": [
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "fresh",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "4acc8acdc8d7"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "migration",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "129822bc79a7"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "pg12capture",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "5cab1c8ba067"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "pg12capture_wire",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "1e562f8881cf"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "pg19capture",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "e368ca16e876"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "pg19capture_wire",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "162c6adbcc38"
+    },
+    {
+      "fixture": "u6-a5fdca7c812e",
+      "purpose": "pytest",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "afca4a74e33f"
+    },
+    {
+      "fixture": "u6-26b9b58f04e7",
+      "purpose": "candidate",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "edeca7212106"
+    },
+    {
+      "fixture": "u6-26b9b58f04e7",
+      "purpose": "failed",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "070a842fa6ac"
+    },
+    {
+      "fixture": "u6-26b9b58f04e7",
+      "purpose": "rollback",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "d6c551c4874b"
+    },
+    {
+      "fixture": "u6-26b9b58f04e7",
+      "purpose": "source",
+      "remaining_owned": {
+        "container": 0,
+        "volume": 0,
+        "network": 0
+      },
+      "token": "361e91c119ce"
+    }
+  ],
+  "u7": [
+    {
+      "fixture": "u7-15a7dc3929d3",
+      "token": "d92548f041d3",
+      "remaining_by_label": {
+        "supero.u7.run/container": 0,
+        "supero.u7.run/network": 0,
+        "supero.u7.run/volume": 0,
+        "supero.u6.run/container": 0,
+        "supero.u6.run/network": 0,
+        "supero.u6.run/volume": 0
+      }
+    },
+    {
+      "fixture": "u7-f47c1238b783",
+      "token": "2704ee7ba1cc",
+      "remaining_by_label": {
+        "supero.u7.run/container": 0,
+        "supero.u7.run/network": 0,
+        "supero.u7.run/volume": 0,
+        "supero.u6.run/container": 0,
+        "supero.u6.run/network": 0,
+        "supero.u6.run/volume": 0
+      }
+    }
+  ]
+}

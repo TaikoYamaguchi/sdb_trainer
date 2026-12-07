@@ -1,0 +1,188 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "product": "e49807e564e153bd702bb90c04e21b88fc81c386",
+  "flutter_tree": "fc872cab834a038fe383c8ade77b1504651182fd",
+  "secure_storage_tree": "d1675153ead4c821370d9a318e5398af565b75a7",
+  "runs": [
+    {
+      "id": 47791629323,
+      "revision": "e49807e564e153bd702bb90c04e21b88fc81c386",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47791629323",
+      "name": "Supero U2 Android application compile",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:36:07Z",
+      "updated_utc": "2026-12-07T09:43:51Z",
+      "artifacts": [],
+      "jobs": [
+        {
+          "name": "application",
+          "id": 146535019268,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select exact source and generate the synthetic provider configuration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve exact graph and run app regressions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile actual Android release APK and app bundle",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Preserve the release runtime dependency graph for U9",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify the emitted app bundle and its packaged application",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Inspect release identity and start the actual app on the isolated API 24 target",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 61,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {},
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "1e38d247ad579f7f02d8aaf1ddba5dd43153ede486005fd110a491763a3b37e9",
+      "failed_steps": [
+        {
+          "job": "application",
+          "steps": [
+            "Compile actual Android release APK and app bundle"
+          ]
+        }
+      ],
+      "compiler_diagnostic": "The method 'FilePickerDarwin.saveFile' doesn't have the named parameter 'allowedExtensions' of overridden method 'FilePickerPlatform.saveFile'."
+    },
+    {
+      "id": 47791629324,
+      "revision": "e49807e564e153bd702bb90c04e21b88fc81c386",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47791629324",
+      "name": "Supero U3 iOS native build",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:36:07Z",
+      "updated_utc": "2026-12-07T09:58:16Z",
+      "artifacts": [
+        {
+          "id": 16047917294,
+          "name": "ios-pods-lock",
+          "zip_sha256": "a42bc2021bf4eb1125601be44a2d1557fc3884dfc3304b08792d8942c1e716a0",
+          "zip_bytes": 3745,
+          "files": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          }
+        },
+        {
+          "id": 16047782987,
+          "name": "ios-native-receipts",
+          "zip_sha256": "433cb7d1150c6449fe8cf952d12aee2642103b5d7ef4a2552bfaf81fabba8e5f",
+          "zip_bytes": 738,
+          "files": {
+            "synthetic-inputs.json": "f949dde784dcdbea13bfea75d67211168031d3aa153d631ac33e637f13c1c86f"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "name": "ios",
+          "id": 146535019464,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Apple toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare the application and pinned SDK",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve locked Dart dependencies and install Pods in a clean tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save resolved lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run offline application tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and verify the simulator product",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Compile and verify the unsigned release",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Save verification receipts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 61,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          },
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "8ae27385ff246359eafd340a37b907b701520c7a3668ef8d256aba49c62bf129",
+      "failed_steps": [
+        {
+          "job": "ios",
+          "steps": [
+            "Compile and verify the simulator product",
+            "Compile and verify the unsigned release"
+          ]
+        }
+      ],
+      "compiler_diagnostic": "The method 'FilePickerDarwin.saveFile' doesn't have the named parameter 'allowedExtensions' of overridden method 'FilePickerPlatform.saveFile'."
+    }
+  ]
+}

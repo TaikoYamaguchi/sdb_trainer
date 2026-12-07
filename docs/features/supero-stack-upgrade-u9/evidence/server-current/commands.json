@@ -1,0 +1,114 @@
+{
+  "candidate": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "session": "/root/u9_plan_review",
+  "commands": [
+    {
+      "name": "u8-negative",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u8_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "raw_sha256": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5"
+    },
+    {
+      "name": "u6-negative",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "raw_sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df"
+    },
+    {
+      "name": "u0-negative",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u0_negative.py"
+      ],
+      "exit": 0,
+      "raw_sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+    },
+    {
+      "name": "data",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "data"
+      ],
+      "start": "2026-12-07T10:01:40.491738+00:00",
+      "end": "2026-12-07T10:03:59.041940+00:00",
+      "exit": 0,
+      "raw_sha256": "4dcedf9a6591d65f377ab03b992d795b79d563f8563354b5e06d8cb801d85fe3"
+    },
+    {
+      "name": "dev",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u7_stack.py",
+        "dev"
+      ],
+      "start": "2026-12-07T10:01:40.496612+00:00",
+      "end": "2026-12-07T10:07:57.965667+00:00",
+      "exit": 0,
+      "raw_sha256": "0bdfdcf2c755da40d92082550067aa7a1733cc6f147dab764064cdfbc90b77e7"
+    },
+    {
+      "name": "prod",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u7_stack.py",
+        "prod"
+      ],
+      "start": "2026-12-07T10:01:40.500023+00:00",
+      "end": "2026-12-07T10:08:01.809181+00:00",
+      "exit": 0,
+      "raw_sha256": "d47f7ca28d94b609292e261edf2a223f23838ece5144b983e27c8af07e4d08ac"
+    },
+    {
+      "name": "pytest",
+      "argv": [
+        "scripts/test.sh",
+        "-q"
+      ],
+      "start": "2026-12-07T10:01:40.496232+00:00",
+      "end": "2026-12-07T10:02:04.226816+00:00",
+      "exit": 0,
+      "raw_sha256": "8fe742ae3f23141479fba011465e392017329c3436dae3487cc70ef1d41efecb"
+    },
+    {
+      "name": "pytest-identities",
+      "argv": [
+        "scripts/test.sh",
+        "-vv",
+        "--tb=short"
+      ],
+      "start": "2026-12-07T10:01:40.491906+00:00",
+      "end": "2026-12-07T10:02:03.923540+00:00",
+      "exit": 0,
+      "raw_sha256": "c40e6ef451f2dc86f9559d24ab4a7490c7f73dd627a483becf5c337244b67187"
+    },
+    {
+      "name": "suite",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "suite"
+      ],
+      "start": "2026-12-07T10:01:40.491349+00:00",
+      "end": "2026-12-07T10:04:07.372709+00:00",
+      "exit": 0,
+      "raw_sha256": "943718e6c8dec5b56efe4d8aa7ad93e1e4e66f9530df8b4fb46493cb24234df4"
+    }
+  ],
+  "overlap": "Suite, data, verbose/quiet wrappers and dev/prod overlays ran in independent owned projects on a shared guarded Colima engine. Comparative performance was scheduled after their completion."
+}

@@ -1,0 +1,1193 @@
+{
+  "run": 47792887245,
+  "commit": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+  "configuration": "releaseRuntimeClasspath",
+  "checked_utc": "2026-12-07T10:00:44.996083+00:00",
+  "graph_bytes": 104570,
+  "graph_sha256": "0f23f927d71fd138b2c4addee97ab1f7c2157c41992b4652a3bc0ab0b6b68c68",
+  "tree_edge_rows": 1012,
+  "parsed_edges": 1012,
+  "maven_nodes_queried": 178,
+  "batch_sizes": [
+    100,
+    78
+  ],
+  "maven": [
+    {
+      "gav": "androidx.activity:activity-ktx:1.13.0",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.activity:activity:1.13.0",
+      "dependency_edges": 5,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.annotation:annotation-experimental:1.4.1",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.annotation:annotation-jvm:1.11.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.annotation:annotation:1.11.0",
+      "dependency_edges": 79,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.appcompat:appcompat-resources:1.4.1",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.appcompat:appcompat:1.2.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.arch.core:core-common:2.2.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.arch.core:core-runtime:2.2.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.biometric:biometric:1.1.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.browser:browser:1.9.0",
+      "dependency_edges": 7,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.collection:collection-jvm:1.5.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.collection:collection-ktx:1.5.0",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.collection:collection:1.5.0",
+      "dependency_edges": 26,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.compose.runtime:runtime-annotation-android:1.9.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.compose.runtime:runtime-annotation:1.9.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.concurrent:concurrent-futures:1.1.0",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.constraintlayout:constraintlayout-core:1.1.2",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.constraintlayout:constraintlayout:2.2.2",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.core:core-ktx:1.19.0",
+      "dependency_edges": 9,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.core:core-viewtree:1.0.0",
+      "dependency_edges": 6,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.core:core:1.19.0",
+      "dependency_edges": 41,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.credentials:credentials-play-services-auth:1.6.0",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.credentials:credentials:1.6.0",
+      "dependency_edges": 4,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.cursoradapter:cursoradapter:1.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.customview:customview:1.1.0",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-android:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-core-android:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-core-okio-jvm:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-core-okio:1.2.1",
+      "dependency_edges": 2,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-core:1.2.1",
+      "dependency_edges": 3,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences-android:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences-core-android:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences-core:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences-external-protobuf:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences-proto:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore-preferences:1.2.1",
+      "dependency_edges": 3,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.datastore:datastore:1.2.1",
+      "dependency_edges": 4,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.documentfile:documentfile:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.drawerlayout:drawerlayout:1.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.exifinterface:exifinterface:1.4.2",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.fragment:fragment-ktx:1.7.1",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.fragment:fragment:1.7.1",
+      "dependency_edges": 9,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.interpolator:interpolator:1.0.0",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.legacy:legacy-support-core-ui:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.legacy:legacy-support-core-utils:1.0.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-common-java8:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-common:2.11.0",
+      "dependency_edges": 8,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
+      "dependency_edges": 2,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+      "dependency_edges": 6,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-livedata:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-process:2.11.0",
+      "dependency_edges": 2,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-runtime:2.11.0",
+      "dependency_edges": 8,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-service:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
+      "dependency_edges": 2,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+      "dependency_edges": 2,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
+      "dependency_edges": 6,
+      "constraint_edges": 11,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.loader:loader:1.1.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.localbroadcastmanager:localbroadcastmanager:1.1.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.media:media:1.1.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.navigationevent:navigationevent-android:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.navigationevent:navigationevent:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.preference:preference:1.2.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.print:print:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.privacysandbox.ads:ads-adservices-java:1.1.0-beta11",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11",
+      "dependency_edges": 3,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.profileinstaller:profileinstaller:1.4.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.recyclerview:recyclerview:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.room:room-common:2.2.5",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.room:room-runtime:2.2.5",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.savedstate:savedstate-android:1.4.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.savedstate:savedstate-ktx:1.4.0",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.savedstate:savedstate:1.4.0",
+      "dependency_edges": 4,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.sqlite:sqlite-framework:2.1.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.sqlite:sqlite:2.1.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.startup:startup-runtime:1.1.1",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.tracing:tracing:1.2.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.transition:transition:1.4.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.vectordrawable:vectordrawable:1.1.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.versionedparcelable:versionedparcelable:1.1.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.viewpager:viewpager:1.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.webkit:webkit:1.15.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.window.extensions.core:core:1.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.window:window-java:1.2.0",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.window:window:1.2.0",
+      "dependency_edges": 3,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "androidx.work:work-runtime:2.7.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.getkeepsafe.relinker:relinker:1.4.5",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.datatransport:transport-api:5.0.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.datatransport:transport-backend-cct:5.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.datatransport:transport-runtime:5.0.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-ads-api:25.5.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-ads-identifier:18.0.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-ads:25.5.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-appset:16.0.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-auth-api-phone:18.0.2",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-auth-base:18.0.10",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-auth-blockstore:16.4.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-auth:22.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-base:18.9.0",
+      "dependency_edges": 12,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-basement:18.9.0",
+      "dependency_edges": 32,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-cloud-messaging:17.4.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-fido:21.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-identity-credentials:16.0.0-alpha08",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement-api:24.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement-base:24.0.0",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement-impl:24.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement-sdk-api:24.0.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement-sdk:24.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-measurement:24.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-stats:17.0.2",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.gms:play-services-tasks:18.4.0",
+      "dependency_edges": 25,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.libraries.identity.googleid:googleid:1.2.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.play:core-common:2.0.4",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.play:hsdp:2.0.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.play:integrity:1.3.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.play:review-ktx:2.0.2",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.play:review:2.0.2",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.recaptcha:recaptcha:18.6.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.android.ump:user-messaging-platform:4.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.code.findbugs:jsr305:3.0.2",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.code.gson:gson:2.13.2",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.crypto.tink:tink-android:1.23.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.errorprone:error_prone_annotations:2.50.0",
+      "dependency_edges": 6,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-analytics:24.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-annotations:18.0.0",
+      "dependency_edges": 7,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-appcheck-interop:17.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-auth-interop:20.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-auth:25.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-bom:35.2.0",
+      "dependency_edges": 4,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-common:23.0.0",
+      "dependency_edges": 6,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-components:20.0.0",
+      "dependency_edges": 5,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-datatransport:21.0.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-encoders-json:19.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-encoders-proto:17.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-encoders:18.0.0",
+      "dependency_edges": 5,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-iid-interop:17.1.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-installations-interop:18.0.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-installations:20.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-measurement-connector:19.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.firebase:firebase-messaging:26.0.2",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.guava:failureaccess:1.0.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.guava:guava:31.1-android",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": [
+        "GHSA-5mg8-w23w-74h3",
+        "GHSA-7g45-4rm6-3mm3",
+        "GHSA-xxph-c9ww-hj94"
+      ]
+    },
+    {
+      "gav": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+      "dependency_edges": 8,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.google.j2objc:j2objc-annotations:1.3",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.squareup.okio:okio-jvm:3.9.1",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "com.squareup.okio:okio:3.9.1",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "io.flutter:arm64_v8a_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "io.flutter:armeabi_v7a_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "io.flutter:flutter_embedding_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "dependency_edges": 29,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "io.flutter:x86_64_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "javax.inject:javax.inject:1",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.checkerframework:checker-qual:3.12.0",
+      "dependency_edges": 1,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.21",
+      "dependency_edges": 3,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.21",
+      "dependency_edges": 2,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "dependency_edges": 91,
+      "constraint_edges": 6,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0",
+      "dependency_edges": 13,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "dependency_edges": 3,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "dependency_edges": 23,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0",
+      "dependency_edges": 3,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+      "dependency_edges": 3,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3",
+      "dependency_edges": 1,
+      "constraint_edges": 1,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jetbrains:annotations:23.0.0",
+      "dependency_edges": 2,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    },
+    {
+      "gav": "org.jspecify:jspecify:1.0.0",
+      "dependency_edges": 9,
+      "constraint_edges": 0,
+      "known_affected_ids": []
+    }
+  ],
+  "project_nodes": [
+    ":android_file_picker",
+    ":device_info_plus",
+    ":firebase_analytics",
+    ":firebase_auth",
+    ":firebase_core",
+    ":firebase_messaging",
+    ":flutter_email_sender_method_channel",
+    ":flutter_keyboard_visibility",
+    ":flutter_local_notifications",
+    ":flutter_plugin_android_lifecycle",
+    ":flutter_secure_storage",
+    ":fluttertoast",
+    ":google_mobile_ads",
+    ":google_sign_in_android",
+    ":image_picker_android",
+    ":in_app_review",
+    ":jni",
+    ":jni_flutter",
+    ":kakao_flutter_sdk_auth",
+    ":kakao_flutter_sdk_common",
+    ":package_info_plus",
+    ":permission_handler_android",
+    ":share_plus",
+    ":shared_preferences_android",
+    ":sign_in_with_apple",
+    ":sqflite_android",
+    ":url_launcher_android",
+    ":vibration",
+    ":webview_flutter_android"
+  ],
+  "constraint_only": [],
+  "unparsed_edges": [],
+  "osv_endpoint": "https://api.osv.dev/v1/querybatch",
+  "advisory_details": {
+    "GHSA-5mg8-w23w-74h3": {
+      "id": "GHSA-5mg8-w23w-74h3",
+      "summary": "Information Disclosure in Guava",
+      "withdrawn": null,
+      "published": "2021-03-25T17:04:19Z",
+      "modified": "2026-09-10T03:49:26.651391253Z",
+      "aliases": [
+        "CVE-2020-8908",
+        "SNYK-JAVA-COMGOOGLEGUAVA-1015415"
+      ],
+      "database_severity": "LOW",
+      "score": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ]
+    },
+    "GHSA-7g45-4rm6-3mm3": {
+      "id": "GHSA-7g45-4rm6-3mm3",
+      "summary": "Guava vulnerable to insecure use of temporary directory",
+      "withdrawn": null,
+      "published": "2023-06-14T18:30:38Z",
+      "modified": "2026-09-10T03:49:53.859811124Z",
+      "aliases": [
+        "CVE-2023-2976"
+      ],
+      "database_severity": "MODERATE",
+      "score": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ]
+    },
+    "GHSA-xxph-c9ww-hj94": {
+      "id": "GHSA-xxph-c9ww-hj94",
+      "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
+      "withdrawn": null,
+      "published": "2026-10-27T14:27:53Z",
+      "modified": "2026-12-01T16:30:34.141113764Z",
+      "aliases": [
+        "CVE-2026-102554"
+      ],
+      "database_severity": "HIGH",
+      "score": [
+        {
+          "type": "CVSS_V3",
+          "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        {
+          "type": "CVSS_V4",
+          "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+        }
+      ]
+    }
+  },
+  "archive": {
+    "id": 16046844743,
+    "name": "android-release-runtime-graph",
+    "zip_sha256": "776d4269d9db743bd6dc7427e57109bfca794aab5002d2e3776d38d483b31ecc",
+    "zip_bytes": 9873,
+    "files": {
+      "u2-runtime.txt": "0f23f927d71fd138b2c4addee97ab1f7c2157c41992b4652a3bc0ab0b6b68c68"
+    }
+  },
+  "old_graph_sha256": "c00bf2220dffc6f52bb12a4fe66e80ddaca071fdf8eb1408b48f7114b8bdfd4d",
+  "coordinates_added": [],
+  "coordinates_removed": []
+}

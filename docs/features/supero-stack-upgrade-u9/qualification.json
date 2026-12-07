@@ -1,21 +1,21 @@
 {
-  "candidate": "7196ea2d470f911663276ad5907a807a2f8e57b43390e27b78a60efd5a75b3fb",
+  "candidate": "65295cd8730c9d84fab4461e099ef5c2732ab46793b8c95b41b7bd26c5314e54",
   "author_session": "/root",
   "cases": {
     "G0/preconnection": {
       "status": "PASS",
       "observation": "All effect counters were zero. U0 exercised 57 invalid cases and one disabled-provider check. U6 and U8 added 6 and 12 refusals.",
       "evidence": {
-        "evidence/server/suite.json": "b8d097b1e632933dd5efa71a36403b8ca9cfb3f5bfc60e86f86d2828e1c352ec",
-        "evidence/preconnection.json": "15214569fdc2e288ecf22caa456f438d2fa663c79de32dc8a8c5d0ab26374be3",
-        "evidence/server/preconnection-members.json": "0cbaf45c8f70fb672c8bbd2e07c1add37c4a54e0eeda566181851ca6bddec06c"
+        "evidence/server-current/suite.json": "34235682c925d287faedc06e1d75d9e180e73c3537c8e093424576457613067e",
+        "evidence/server-current/preconnection-members.json": "8eb9f7becd0b0c07455ac390db6fc16eb67b726ded3a8dc7d69d3454bdb12231",
+        "evidence/preconnection.json": "15214569fdc2e288ecf22caa456f438d2fa663c79de32dc8a8c5d0ab26374be3"
       },
       "counts": {
         "expected": 76,
         "executed": 76,
         "passed": 76,
-        "skipped": 0,
-        "failed": 0
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "u0:01-conftest",
@@ -99,16 +99,16 @@
     "G0/positive-binds": {
       "status": "PASS",
       "observation": "Seven positive safety tests and a real bind/DDL probe on PG19.",
+      "evidence": {
+        "evidence/server-current/suite.json": "34235682c925d287faedc06e1d75d9e180e73c3537c8e093424576457613067e",
+        "evidence/server-current/pytest-members.json": "722c4f2bc7c804726e20ca1a4ec5fc274e7905c303039cd363494e5d4b74634b"
+      },
       "counts": {
         "expected": 7,
         "executed": 7,
         "passed": 7,
-        "skipped": 0,
-        "failed": 0
-      },
-      "evidence": {
-        "evidence/server/suite.json": "b8d097b1e632933dd5efa71a36403b8ca9cfb3f5bfc60e86f86d2828e1c352ec",
-        "evidence/server/pytest-members.json": "3d8f2f88b7ba808ae315dcc6c3dfe35b4675d8f24a2ab5b33b8985914c9cde22"
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "app/tests/test_u0_safety.py::test_real_session_targets",
@@ -125,8 +125,8 @@
       "observation": "Selected Python graph passed pip check and offline Flutter resolution enforced the final 239-package lock.",
       "evidence": {
         "evidence/mobile-current/receipt-3bef523e.json": "ece6969468798b7eed5acc3b8ef0ccc4a7e6df62bfd72fa35e07610a39ef3f42",
-        "evidence/server/python-freeze.json": "f4e960a2a26de337c6a20f8c237ac02fb1c258527754d792da4e1eb295b6c9da",
-        "evidence/server/suite.json": "b8d097b1e632933dd5efa71a36403b8ca9cfb3f5bfc60e86f86d2828e1c352ec"
+        "evidence/server-current/python-freeze.json": "828f36debb9b74627b03c8438c59e0a528750026ce4f8308de43e7a5b1364bc2",
+        "evidence/server-current/suite.json": "34235682c925d287faedc06e1d75d9e180e73c3537c8e093424576457613067e"
       },
       "counts": {
         "expected": 2,
@@ -142,36 +142,50 @@
     },
     "G1/all-latest": {
       "status": "FAIL",
-      "observation": "The applied file_picker 13.5.0 graph matches all six updated archives. Strict HTTPX 0.29.0 remains incompatible with the published Firebase Admin 7.8.0 requirement for 0.28.1.",
+      "observation": "All seven changed picker archives match the selected lock and their published checksums. The strict resolver rejects HTTPX 0.29.0 with Firebase Admin 7.8.0, which pins HTTPX 0.28.1.",
       "evidence": {
         "evidence/python-strict.json": "fe9ca67d5c4fd6ab637cea9b184dc9a627b871a60970d7d051100c0ddf84f40c",
-        "evidence/freeze-current.json": "c0630f215ac443ae5bd67eb22d402291ae8394e230188edc06b7e595a1b10544",
-        "evidence/freeze-current-review.md": "6743042d39784d56dec01c4699ad27c8bd7d2f5fd668218be1c84a35f14b2134",
         "evidence/freeze-final.json": "75a6488c0fdb8abfde9f20474558aabcc541fb6887cf4cada1f718beba1288aa",
-        "evidence/darwin-picker.json": "e71a4c09f3e58923d6b442ff66ffc78a65c1fa160a0026d55228399534bd2914"
+        "evidence/freeze-final-review.md": "51a48555244cc7363de2d6873017fb3344e59d7fce6ad5fa01e79f4318e2ecdd"
       }
     },
     "G1/native-freeze": {
-      "status": "BLOCKED",
-      "observation": "Native identity, compatibility floors and field qualification remain open.",
+      "status": "PASS",
+      "observation": "The enforced graph contained 90 plugins, 178 resolved Android coordinates and 52 checksummed Pod roots (71 Pod/subspec entries). Android min 24, target 36, compile 37. Independent examination found all 44 simulator and 42 unsigned device Mach-O images at floor 15.0 with the registered classes linked.",
       "evidence": {
-        "evidence/freeze-platforms.json": "d02fdc1c5427c338c03aa79efc51c4639887d6b4f312dfe20953ed06309562cc",
-        "evidence/freeze-current-review.md": "6743042d39784d56dec01c4699ad27c8bd7d2f5fd668218be1c84a35f14b2134"
-      }
+        "evidence/native/native-members-3bef523e.json": "875550739f1fdda140d915e8e7960eccda926c252987e041c63df915cbf523a0",
+        "evidence/native/native-freeze-3bef523e.json": "611a4f15009b01118944b8e4f1e25d2ee29b10344ee1f50be7fe4088a973cfac",
+        "evidence/native/plugin-graph-3bef523e.json": "e4724eca5b788b6a39d60021ae856500733f7350e74715a4cd0ed3791a9a3260",
+        "evidence/native/maven-3bef523e.json": "0277ce307cebb331ad1f4f15dae47d7d22cf0d44684b025bc8153c989260de4c"
+      },
+      "counts": {
+        "expected": 5,
+        "executed": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "flutter-enforced-plugin-graph",
+        "android-runtime-gav",
+        "android-package-and-floor",
+        "ios-pods-resolution",
+        "ios-packaged-linkage-and-floor"
+      ]
     },
     "G2/backend-suite": {
       "status": "PASS",
-      "observation": "51/51 passed on a guarded synthetic PG19 fixture.",
-      "counts": {
-        "expected": 51,
-        "executed": 51,
-        "passed": 51,
-        "skipped": 0,
-        "failed": 0
-      },
+      "observation": "Guarded PG19 suite passed 52/52. All 51 previous tests and the new per-history comment test passed.",
       "evidence": {
-        "evidence/server/pytest-cases.json": "628a7926a877dd677618d02787210d932daf639fd56aade6be70e109641e315e",
-        "evidence/server/pytest-members.json": "3d8f2f88b7ba808ae315dcc6c3dfe35b4675d8f24a2ab5b33b8985914c9cde22"
+        "evidence/server-current/suite.json": "34235682c925d287faedc06e1d75d9e180e73c3537c8e093424576457613067e",
+        "evidence/server-current/pytest-members.json": "722c4f2bc7c804726e20ca1a4ec5fc274e7905c303039cd363494e5d4b74634b"
+      },
+      "counts": {
+        "expected": 52,
+        "executed": 52,
+        "passed": 52,
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "app/api/api_v1/routers/tests/test_auth.py::test_login",
@@ -187,6 +201,7 @@
         "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims3]",
         "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims4]",
         "app/api/api_v1/routers/tests/test_auth.py::test_old_long_utf8_password",
+        "app/api/api_v1/routers/tests/test_comments.py::test_per_history_comments_group_replies_and_exclude_other_histories",
         "app/api/api_v1/routers/tests/test_users.py::test_get_users",
         "app/api/api_v1/routers/tests/test_users.py::test_unauthenticated_routes",
         "app/api/api_v1/routers/tests/test_users.py::test_unauthorized_routes",
@@ -229,16 +244,17 @@
     },
     "G2/api-wire-contract": {
       "status": "PASS",
-      "observation": "PG12/19 and previously approved U1 references compared. The fixed workout fixture clock accounts for the timestamp difference.",
-      "counts": {
-        "expected": 6,
-        "executed": 6,
-        "passed": 6,
-        "skipped": 0,
-        "failed": 0
-      },
+      "observation": "The PG12/PG19 captures matched with the approved fixture-clock differences. An isolated ASGI probe observed HTTP 200 for collection, ordered thread, other history and empty history after the query repair.",
       "evidence": {
-        "evidence/server/api-comparison.json": "884a2eacabbd2beed441482fc1969c6d6bd97874822449076a60bac3c107cc7b"
+        "evidence/server-current/api-comparison.json": "884a2eacabbd2beed441482fc1969c6d6bd97874822449076a60bac3c107cc7b",
+        "evidence/server-current/comment-detail.json": "f2dcc2b30e787981ed521c573cd0506b77d427458490eef5d83d154bdca2a8a4"
+      },
+      "counts": {
+        "expected": 10,
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "pg12/openapi",
@@ -246,7 +262,11 @@
         "pg12/wire",
         "pg19/openapi",
         "pg19/responses",
-        "pg19/wire"
+        "pg19/wire",
+        "pg19/comments-collection",
+        "pg19/comments-ordered-thread",
+        "pg19/comments-other-history",
+        "pg19/comments-empty-history"
       ]
     },
     "G3/flutter-suite": {
@@ -338,29 +358,67 @@
       }
     },
     "G3/android-release": {
-      "status": "BLOCKED",
-      "observation": "Awaiting exact hosted build results."
+      "status": "PASS",
+      "observation": "The clean Android runner built the APK and AAB; the bundle met the package contract and the API 24 first/cold launch checks passed.",
+      "evidence": {
+        "evidence/native/native-members-3bef523e.json": "875550739f1fdda140d915e8e7960eccda926c252987e041c63df915cbf523a0",
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
+      },
+      "counts": {
+        "expected": 4,
+        "executed": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "release-apk",
+        "release-aab",
+        "bundle-package-contract",
+        "api24-first-cold"
+      ]
     },
     "G3/ios-simulator": {
-      "status": "BLOCKED",
-      "observation": "Awaiting exact hosted build results."
+      "status": "PASS",
+      "observation": "The hosted iOS simulator build passed. Its 44 images have an iOS 15.0 floor and its two architectures link all 26 registrant classes.",
+      "evidence": {
+        "evidence/native/native-members-3bef523e.json": "875550739f1fdda140d915e8e7960eccda926c252987e041c63df915cbf523a0",
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b",
+        "evidence/native/ios-3bef523e.json": "d7197886ac4f235cd0108535115a52035f6ffea2fc5d283ff74044a790ceed16"
+      },
+      "counts": {
+        "expected": 3,
+        "executed": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "simulator-debug-build",
+        "simulator-mach-o-floor",
+        "simulator-plugin-linkage"
+      ]
     },
     "G3/ios-signed-archive": {
       "status": "BLOCKED",
-      "observation": "No approved test signing/provisioning reference."
+      "observation": "The hosted run produced an unsigned iPhoneOS archive with 42 images. Authorized provisioning and a signed installation archive are outstanding.",
+      "evidence": {
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b",
+        "evidence/native/ios-3bef523e.json": "d7197886ac4f235cd0108535115a52035f6ffea2fc5d283ff74044a790ceed16"
+      }
     },
     "G4/android-old-new": {
       "status": "BLOCKED",
-      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "observation": "Two same-signer API 30 emulator cohorts passed all 13 update markers each. Prior and current installed clients on an authorized physical Android device with real sandbox providers still require verification.",
       "evidence": {
-        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
       }
     },
     "G4/ios-old-new": {
       "status": "BLOCKED",
-      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "observation": "The simulator and unsigned archive passed their build checks. Physical same-signer installed update and real sandbox providers require test assets.",
       "evidence": {
-        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
       }
     },
     "G4/real-oauth": {
@@ -439,15 +497,15 @@
     "G5/synthetic-restore": {
       "status": "PASS",
       "observation": "Generated dataset restored PG12\u2192PG19 and into fresh native PG12 recovery storage.",
+      "evidence": {
+        "evidence/server-current/restore.json": "b89b96801a909ac133f8af7dcdaa8a24868c905a257089b2859be75529dba058"
+      },
       "counts": {
         "expected": 2,
         "executed": 2,
         "passed": 2,
-        "skipped": 0,
-        "failed": 0
-      },
-      "evidence": {
-        "evidence/server/restore.json": "afb0e564aa014c1ecfb6ea2ed1aaa74f71ea303376c288e6176e62269295493d"
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "pg12-to-pg19",
@@ -457,15 +515,15 @@
     "G5/post-write-reconciliation": {
       "status": "PASS",
       "observation": "Second fence reconciled the new workout, spent slot and both sequence states.",
+      "evidence": {
+        "evidence/server-current/restore.json": "b89b96801a909ac133f8af7dcdaa8a24868c905a257089b2859be75529dba058"
+      },
       "counts": {
         "expected": 1,
         "executed": 1,
         "passed": 1,
-        "skipped": 0,
-        "failed": 0
-      },
-      "evidence": {
-        "evidence/server/restore.json": "afb0e564aa014c1ecfb6ea2ed1aaa74f71ea303376c288e6176e62269295493d"
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "second-fence-through-verified-crud"
@@ -473,7 +531,10 @@
     },
     "G5/representative-recovery": {
       "status": "BLOCKED",
-      "observation": "Representative size/load, extensions/roles and approved RPO, RTO and write interruption were not supplied."
+      "observation": "Representative size/load, extensions/roles and approved RPO, RTO and write interruption were not supplied.",
+      "evidence": {
+        "evidence/server-current/restore.json": "b89b96801a909ac133f8af7dcdaa8a24868c905a257089b2859be75529dba058"
+      }
     },
     "G6/worker-acceptances": {
       "status": "PASS",
@@ -558,15 +619,14 @@
       "status": "PASS",
       "observation": "Both six-service overlays passed checked restarts and post-recovery writes.",
       "evidence": {
-        "evidence/server/overlays.json": "8a891b67a3e24459cd75b2d882490a2d330cfa382c860a3caccf12dced0a2701",
-        "evidence/server/independent-review.md": "fede7892335af4610094c3bc7fe65487803b45cb59ddd272faccda4e4109e055"
+        "evidence/server-current/overlays.json": "dc99c5cca2cf09b7e6535f6a80ec330a65a1806910912d6966239518e9b96fa1"
       },
       "counts": {
         "expected": 2,
         "executed": 2,
         "passed": 2,
-        "skipped": 0,
-        "failed": 0
+        "failed": 0,
+        "skipped": 0
       },
       "executed_ids": [
         "dev",
@@ -587,27 +647,28 @@
     },
     "G7/representative-load": {
       "status": "BLOCKED",
-      "observation": "Synthetic matched workload passed, p95 +2.177%, zero errors in 600 measured requests per revision. Representative staging inputs missing.",
+      "observation": "Matched synthetic ABBA replay measured p95 20.751 ms baseline and 14.895 ms corrected candidate (-28.2203%); 600 measured requests per revision, zero errors. Representative staging hosts, data and workload remain unknown.",
       "evidence": {
-        "evidence/performance/comparison.json": "6306cebfcdea71b2b901a2e60510d09bb2b04d7e7921bb7fda245809bdb0b42c",
-        "evidence/performance/review.md": "5a839c42d607081a10c1c258827c38294073d8446e482c86ef9d6b85bda186d7"
+        "evidence/performance/requalification/b40234a6/comparison.json": "8dcc6adf526fb2eae9988d99fb0767fb657ccdd608a0e1243ded20e978039935",
+        "evidence/performance/requalification/b40234a6/verified.json": "0f3153de29637c2fc33fb77ad357455d3270b83677ed8135f7a68ac1c098bcaf"
       }
     },
     "G7/advisories": {
       "status": "BLOCKED",
-      "observation": "Eight public ARM64 images with 741 High and 11 Critical package/image matches. The separate app image has 402 High and 6 Critical matches; overlap is expected. Final applicability/remediation outstanding.",
+      "observation": "Public ARM64 images had 741 High and 11 Critical package/image observations. The corrected backend runtime had 402 High and six Critical. Android Guava 31.1-android has three advisories, including a High. Exact applicability, remaining platform coverage and remediation decisions are outstanding.",
       "evidence": {
-        "evidence/freeze.json": "6a4fb0a6869855745f42a8ae702ea88a55fab2b3fca1436404649291ceed1a4b",
+        "evidence/freeze-final.json": "75a6488c0fdb8abfde9f20474558aabcc541fb6887cf4cada1f718beba1288aa",
         "evidence/image-advisories.json": "675dacf2fc6bea25443efff645c40c2456d0b4773e85c474a4c325777775d200",
-        "evidence/runtime-image-advisories.json": "9bcb32cbb58f13d1515341495658635aedc8c8e44e0611f130a1d4b117ac9563",
-        "evidence/freeze-review.md": "6f20952067f070b837d4bea1c16219e36f994d07c4106226fbbdcd09ca0ec080",
-        "evidence/freeze-current-review.md": "6743042d39784d56dec01c4699ad27c8bd7d2f5fd668218be1c84a35f14b2134",
-        "evidence/freeze-final.json": "75a6488c0fdb8abfde9f20474558aabcc541fb6887cf4cada1f718beba1288aa"
+        "evidence/runtime-final-advisories.json": "cbc0a02329553bff714877c5dc6a7b266bf052305c7ee49ca5316a6fb9e886ba",
+        "evidence/native/maven-3bef523e.json": "0277ce307cebb331ad1f4f15dae47d7d22cf0d44684b025bc8153c989260de4c"
       }
     },
     "G7/old-client-backout": {
       "status": "BLOCKED",
-      "observation": "Physical prior/current clients, old-server compatibility and forward-fix disposition remain open."
+      "observation": "Two Android same-signer emulator cohorts passed their update markers. Physical prior/current client recovery through the old API and the forward-fix rehearsal remain outstanding.",
+      "evidence": {
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
+      }
     },
     "G7/operational-checklist": {
       "status": "BLOCKED",

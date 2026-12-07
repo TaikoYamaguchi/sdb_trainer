@@ -1,0 +1,38 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "reviewed_u0": "0568da14efab0c96c48b194e28f2eca9259cf93d",
+  "original_control_files": {
+    "client.py": "ce10ce173af5cfb4bd41505ff915b44ccb69e47827d1f95a59040e4fead9bbcd",
+    "rehearse.py": "fcfbb81ec594b5632542c242814e43452c224b0c7a8000b0a15f812c1b29beaa",
+    "comparison.json": "6306cebfcdea71b2b901a2e60510d09bb2b04d7e7921bb7fda245809bdb0b42c",
+    "verified.json": "34ac69cc6cd056366b7d83cfdd5a71faaa1c8bbd190cd3796fd1c41ac5c571a5"
+  },
+  "source_objects": {
+    "backend": "f50d4572a814abeed6fe58ee31c9e672e19e5002",
+    "scripts/u0_negative.py": "231ad3ea953b75ff4ded72e4cba412986f4c2384",
+    "scripts/u6_rehearsal.py": "9824d9cd4bb096d733f16b64bb295929d272bc89",
+    "scripts/u8_rehearsal.py": "a71b43f73253530640d7b74a35074e87bd1bd064",
+    "scripts/u0_baseline.py": "145bf739dfb8059331c6f63f67e0bccaef1a6cc7"
+  },
+  "original_context_changes": [
+    "app/api/api_v1/routers/tests/test_comments.py",
+    "app/db/crud_comment.py"
+  ],
+  "expected_observations": 1600,
+  "executed_observations": 1600,
+  "actual_rows": {
+    "candidate": 600,
+    "baseline": 600
+  },
+  "raw_hashes": {
+    "1-baseline.json": "84cc025b7a16db59c289bd624155553ce959f07818296efaa5000d7315aefebd",
+    "2-candidate.json": "b9b59269604d25542c723c6acbf529fdae990651aef55f25e3425c0a4e366444",
+    "3-candidate.json": "68c035634c0a01bd6a23c9c85a52401f764a89581509f230d299b80541d21444",
+    "4-baseline.json": "e75216c87130cec01985ac6b8c15be20d132eef6940a36218aabb4b94b712de8"
+  },
+  "candidate_context_sha256": "8259c5593fdf06de008edbebc07a2419c715a875baddd74b1c52fd029e282bc0",
+  "comparison_sha256": "8dcc6adf526fb2eae9988d99fb0767fb657ccdd608a0e1243ded20e978039935",
+  "staging": "BLOCKED",
+  "driver_reproduction": "Import reviewed evidence/performance/rehearse.py, set NEW to this full commit, call main(empty_absolute_PJ_scratch_directory). All four arms and all preflight and postcleanup checks execute."
+}

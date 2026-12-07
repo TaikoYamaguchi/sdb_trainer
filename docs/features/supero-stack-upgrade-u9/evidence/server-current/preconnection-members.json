@@ -1,0 +1,940 @@
+{
+  "session": "/root/u9_plan_review",
+  "revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "inputs_sha256": {
+    "scripts/u6_rehearsal.py": "f85e515212cf0d9a6ce45ad3c5c51e8af1125bf0e0cef331147656873a02f2bf",
+    "scripts/u8_fixture.py": "1ea83079bfdfe096ff96de07589cd6f7c9b7447e6033a41bf16dfe72da756e7a",
+    "scripts/u0_negative.py": "64e9e8b716de8c240c07f69e9d1baa66084a6fdc6e72a6586e203fa6b7baf1d6",
+    "scripts/u0_baseline.py": "62f3eda77c2cfbeeebf96d4a0b4b4030a565159da05d4ac03281ad5ef634f896",
+    "backend/app/alembic/env.py": "35f69150f4d0777fb9eb32115d836b43468cec5492b00cf40e1d21193a8793e6",
+    "backend/test_safety.py": "b6d6fb123e11dd28c62363d29e29a90a3f5efa347ca7b5ae56514e400c439978"
+  },
+  "observer_sha256": "9f35a375ae1689c23b810ee950737852f689219e516db565dacac3b2e6bc2c19",
+  "u0_native_raw_sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+  "parent_audit_observed_attempts": {
+    "socket.connect": 0,
+    "docker_process": 0
+  },
+  "members": {
+    "u0:01-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:02-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:03-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:04-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:05-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:06-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:07-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:08-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:09-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:10-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:11-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:12-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:13-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:14-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:15-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:16-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:17-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:18-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:19-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:20-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:21-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:22-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:23-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:24-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:25-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:26-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:27-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:28-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:29-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:30-config": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:31-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:32-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:33-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:34-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:35-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:36-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:37-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:38-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:39-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:40-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:41-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:42-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:43-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:44-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:45-session": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:46-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:47-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:48-conftest": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:49-bind": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:50-firebase": {
+      "rejected": false,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:51-dbapi_driver": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:52-dbapi_host": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:53-dbapi_dbname": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:54-dbapi_user": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:55-dbapi_password": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:56-dbapi_port": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:57-dbapi_options": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u0:58-dbapi_positional": {
+      "rejected": true,
+      "observation": "guard result and sentinel counters",
+      "passed": true,
+      "counters": {
+        "engine": 0,
+        "connect": 0,
+        "create": 0,
+        "drop": 0,
+        "app_main": 0,
+        "credential_read": 0,
+        "provider": 0
+      }
+    },
+    "u6:bad-host": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "target",
+      "error": "U6: unexpected database target"
+    },
+    "u6:bad-db-name": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "target",
+      "error": "U6: unexpected database target"
+    },
+    "u6:bad-token": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "target",
+      "error": "U6: unexpected database target"
+    },
+    "u6:foreign-label": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "ownership",
+      "error": "U6: resource ownership mismatch"
+    },
+    "u6:migration-target": {
+      "rejected": true,
+      "observation": "child caught UnsafeTestTarget and checked module sentinels",
+      "exit_code": 0
+    },
+    "u6:same-restore-target": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "restore",
+      "error": "U6: source and destination must be distinct"
+    },
+    "u8:workspace": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "runtime",
+      "error": "unexpected U8 workspace"
+    },
+    "u8:socket": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "runtime",
+      "error": "unexpected U8 socket"
+    },
+    "u8:project": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "project_name",
+      "error": "invalid U8 project"
+    },
+    "u8:volume-key": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "resource",
+      "error": "invalid fixture resource"
+    },
+    "u8:resource-kind": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "resource",
+      "error": "invalid fixture resource"
+    },
+    "u8:traversal": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "resource",
+      "error": "invalid fixture resource"
+    },
+    "u8:host": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target"
+    },
+    "u8:authority": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target"
+    },
+    "u8:scheme": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target"
+    },
+    "u8:newline": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target"
+    },
+    "u8:missing-label": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "owned",
+      "error": "unexpected resource ownership"
+    },
+    "u8:mismatched-name": {
+      "rejected": true,
+      "observation": "caught ValueError",
+      "function": "owned",
+      "error": "unexpected resource ownership"
+    }
+  },
+  "scope": "The observer recorded actual guard exceptions. The U0 child reports its own seven effect counters and the Alembic child checks import sentinels. The parent audit counts socket connections and Docker process creation in the parent only."
+}

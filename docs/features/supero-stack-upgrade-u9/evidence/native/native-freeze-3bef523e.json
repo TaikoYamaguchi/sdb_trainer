@@ -1,0 +1,99 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "native_revision": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+  "compatible_backend_revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "identical_inputs_in_both_revisions": {
+    "flutter": "709469d9b6c5d33e1c5aac7951c88aca1010ad7b",
+    "third_party/flutter_secure_storage": "d1675153ead4c821370d9a318e5398af565b75a7",
+    ".github/workflows/supero-u2-product.yml": "4cf2bd2526b69742c8fac881b5bc9c23f5c12afb",
+    ".github/workflows/supero-u2-update.yml": "3bee75b7e31dabee16b3ead59d7df5ccc640b2cc",
+    ".github/workflows/supero-u3-ios.yml": "4539154457dbcbbfc728b1747420a26fcb2a0516",
+    "docs/features/supero-stack-upgrade-u2/evidence": "d0225ff45506a8c1f4c20f6513d98842a83579e8",
+    "docs/features/supero-stack-upgrade-u3/evidence": "8b652d10697f54eab4f854534d4c1c115b3357a3"
+  },
+  "evidence_sha256": {
+    "plugin-graph-3bef523e.json": "e4724eca5b788b6a39d60021ae856500733f7350e74715a4cd0ed3791a9a3260",
+    "maven-3bef523e.json": "0277ce307cebb331ad1f4f15dae47d7d22cf0d44684b025bc8153c989260de4c",
+    "ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b",
+    "ios-3bef523e.json": "d7197886ac4f235cd0108535115a52035f6ffea2fc5d283ff74044a790ceed16"
+  },
+  "qualification": "PASS for observed native candidate freeze",
+  "members": {
+    "flutter-enforced-plugin-graph": {
+      "outcome": "PASS",
+      "all_packages": 90,
+      "platform_android": 30,
+      "platform_ios": 27,
+      "lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab"
+    },
+    "android-runtime-gav": {
+      "outcome": "PASS",
+      "observed_resolved_coordinates": 178,
+      "unclassified_edges": 0,
+      "graph_sha256": "0f23f927d71fd138b2c4addee97ab1f7c2157c41992b4652a3bc0ab0b6b68c68"
+    },
+    "android-package-and-floor": {
+      "outcome": "PASS",
+      "release_abis_and_shared_libraries": {
+        "arm64-v8a": [
+          "libapp.so",
+          "libdartjni.so",
+          "libdatastore_shared_counter.so",
+          "libflutter.so"
+        ],
+        "armeabi-v7a": [
+          "libapp.so",
+          "libdartjni.so",
+          "libdatastore_shared_counter.so",
+          "libflutter.so"
+        ],
+        "x86_64": [
+          "libapp.so",
+          "libdartjni.so",
+          "libdatastore_shared_counter.so",
+          "libflutter.so"
+        ]
+      },
+      "package": "com.tk_lck.supero",
+      "version_code": 122,
+      "version_name": "1.5.9",
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "compile_sdk": 37,
+      "java_temurin": "17.0.21.1+2",
+      "gradle": "9.5.0",
+      "agp": "9.3.3",
+      "app_kotlin_source_pin": "2.4.20",
+      "ndk_source_pin": "28.2.13676358",
+      "aab_signature_fingerprint_matches_apk": true,
+      "approach": "SDK/identity observed by aapt and APK/AAB verifier. ABI shared-library filenames observed by bundletool validate; actual per-library Android ELF hashes and symbol/ABI execution on ARM hardware unavailable."
+    },
+    "ios-pods-resolution": {
+      "outcome": "PASS",
+      "pod_root_count": 52,
+      "pod_and_subspec_count": 71,
+      "dependency_count": 27,
+      "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+      "swiftpm_enabled": false
+    },
+    "ios-packaged-linkage-and-floor": {
+      "outcome": "PASS",
+      "simulator_images": 44,
+      "release_images": 42,
+      "registrant_class_count_per_architecture": 26,
+      "simulator_architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "release_architectures": [
+        "arm64"
+      ],
+      "floor": "15.0"
+    }
+  },
+  "limits": [
+    "The freeze identifies applied versions, recorded release classpath and built package identity. The Android graph is an exact observed release resolution; the repository has no Gradle dependency lock or verification-metadata artifact for all AAR/JAR bytes. AAB file lists establish packaged ABIs; individual ELF bytes, runtime ARM ABI behavior, and arbitrary symbol/API availability were not independently extracted. Host certificates identify ephemeral test signers only.",
+    "iOS compiled simulator and unsigned device builds have per-image hashes and min-OS slice evidence. CocoaPods is the selected implementation; no SwiftPM product was integrated. The actual hardware floor support/population policy, live OS behavior, store signing/entitlements, and highest enforceable native versions across dependency managers have their own gates.",
+    "Public advisory applicability and remaining all-latest decisions are tracked separately. A component hash or matching version establishes presence, not runtime vulnerability reachability."
+  ]
+}

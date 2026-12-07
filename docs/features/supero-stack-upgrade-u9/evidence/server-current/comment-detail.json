@@ -1,0 +1,145 @@
+{
+  "candidate": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "image": "sha256:6d0295fc68a06afc101be1a4dd1c335d3a4a76f29b32ca84d45bb492b234105b",
+  "postgres": "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+  "source_sha256": "47c687e604a212a43d264b6b86d469be6a11543e4e2f086d7d14a2f88f2ad31b",
+  "raw_sha256": "8b135b22fefd8a5e872dffb1be579a7fa640d4b9b69a8fbf75b9cf93951da394",
+  "observations": {
+    "/api/comments": {
+      "status": 200,
+      "observed_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "history_id": 10,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-1"
+        },
+        {
+          "id": 2,
+          "history_id": 10,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-2"
+        },
+        {
+          "id": 3,
+          "history_id": 10,
+          "reply_id": 2,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-3"
+        },
+        {
+          "id": 4,
+          "history_id": 10,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-4"
+        },
+        {
+          "id": 5,
+          "history_id": 10,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-5"
+        },
+        {
+          "id": 6,
+          "history_id": 11,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-6"
+        }
+      ]
+    },
+    "/api/comments/10": {
+      "status": 200,
+      "observed_ids": [
+        1,
+        4,
+        5,
+        2,
+        3
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "history_id": 10,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-1"
+        },
+        {
+          "id": 4,
+          "history_id": 10,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-4"
+        },
+        {
+          "id": 5,
+          "history_id": 10,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-5"
+        },
+        {
+          "id": 2,
+          "history_id": 10,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-2"
+        },
+        {
+          "id": 3,
+          "history_id": 10,
+          "reply_id": 2,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-3"
+        }
+      ]
+    },
+    "/api/comments/11": {
+      "status": 200,
+      "observed_ids": [
+        6
+      ],
+      "rows": [
+        {
+          "id": 6,
+          "history_id": 11,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer",
+          "content": "comment-6"
+        }
+      ]
+    },
+    "/api/comments/12": {
+      "status": 200,
+      "observed_ids": [],
+      "rows": []
+    }
+  },
+  "cleanup_verified": true,
+  "independent_session": "/root/u9_plan_review"
+}

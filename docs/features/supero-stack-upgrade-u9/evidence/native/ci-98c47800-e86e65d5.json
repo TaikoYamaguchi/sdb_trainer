@@ -1,0 +1,430 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "product": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "flutter_tree": "36bc94edc84a8e19b6867047b81ba0bfc88e14dd",
+  "secure_storage_tree": "d1675153ead4c821370d9a318e5398af565b75a7",
+  "runs": [
+    {
+      "id": 47786506978,
+      "revision": "98c478007f51bff57f185112d5ef6398ca577702",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47786506978",
+      "name": "Supero U2 Android application compile",
+      "conclusion": "success",
+      "started_utc": "2026-12-07T09:05:46Z",
+      "updated_utc": "2026-12-07T09:19:50Z",
+      "artifacts": [],
+      "jobs": [
+        {
+          "name": "application",
+          "id": 146517926973,
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select exact source and generate the synthetic provider configuration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve exact graph and run app regressions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile actual Android release APK and app bundle",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the emitted app bundle and its packaged application",
+              "conclusion": "success"
+            },
+            {
+              "name": "Inspect release identity and start the actual app on the isolated API 24 target",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 57,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {
+            "app-release.apk": "cdd07603078a35c6f69883a29491cbd4327e0b325f8be16c3b5a0635e3964c31",
+            "app-release.aab": "89857718427c1fe85b2ae38faae42e2c19b93503093e48d40036baaee6994653",
+            "pubspec.lock": "b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca",
+            "bundle-manifest.xml": "73b132eec7fe201245907a26c21875033fe8d1326702910763223906897f0aba",
+            "bundle-universal.apk": "ae68476fc2c13c0804cd48572931b39be40b76d9b4271c1a802e6bb528dcccc7"
+          },
+          "signer_sha256_observations": [
+            "7eb8e6f18d99d5d8a5f354ae0c18c03058b1f31b1f3790d628fae7ed811e29e4",
+            "7eb8e6f18d99d5d8a5f354ae0c18c03058b1f31b1f3790d628fae7ed811e29e4"
+          ],
+          "observed_markers": [
+            "U2_PRODUCT_LOGIN_READY first API24 PID=2639",
+            "U2_PRODUCT_LOGIN_READY cold API24 PID=2746",
+            "U2_KAKAO_CANCEL_PASS"
+          ],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "7f36913950abb345d05090a459cc9680cf2ca7e8fad81800c60a5e35c83d092e"
+    },
+    {
+      "id": 47786506982,
+      "revision": "98c478007f51bff57f185112d5ef6398ca577702",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47786506982",
+      "name": "Supero U3 iOS native build",
+      "conclusion": "success",
+      "started_utc": "2026-12-07T09:05:46Z",
+      "updated_utc": "2026-12-07T09:29:57Z",
+      "artifacts": [
+        {
+          "id": 16045168786,
+          "name": "ios-native-receipts",
+          "zip_sha256": "c7b040ad59ad7eb9810e5fb0423130e1b5811ecedfc42f30e59dfddf5e5909be",
+          "zip_bytes": 16286,
+          "files": {
+            "iphonesimulator.json": "c1b7c4690ed5587cfdfc44535733441ebeeb9b78d7d7cfbeb288a86c18daf81e",
+            "synthetic-inputs.json": "3cf5bc2a18fde5f270d8ae764a2bb57b06ddd29d639250b53761e66176867650",
+            "iphoneos.json": "298688e351f1c4281bb89cd0fa3d10e7d626617585396fa3a4ed45be8dd1bc70"
+          }
+        },
+        {
+          "id": 16045046900,
+          "name": "ios-pods-lock",
+          "zip_sha256": "767d7c02c62c714c7c49f4dd21842e829656f2f3a04671a982486f0d09744edd",
+          "zip_bytes": 3745,
+          "files": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "name": "ios",
+          "id": 146517926618,
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Apple toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare the application and pinned SDK",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve locked Dart dependencies and install Pods in a clean tree",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save resolved lock",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run offline application tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and verify the simulator product",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile and verify the unsigned release",
+              "conclusion": "success"
+            },
+            {
+              "name": "Save verification receipts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 57,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          },
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "20c262407bebdbe137512729ef0b5827bc4632c2ec03758fed9626de7235a397"
+    },
+    {
+      "id": 47788449270,
+      "revision": "e86e65d5a610150726a6f4f998ab708f8a1bf0fd",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47788449270",
+      "name": "Supero U2 Android application compile",
+      "conclusion": "success",
+      "started_utc": "2026-12-07T09:17:31Z",
+      "updated_utc": "2026-12-07T09:32:15Z",
+      "artifacts": [
+        {
+          "id": 16047075331,
+          "name": "android-release-runtime-graph",
+          "zip_sha256": "a5f9bd239b8425e0cb1385a4e6fa610d54d781bf31698a916ae438e7cc043ab7",
+          "zip_bytes": 9874,
+          "files": {
+            "u2-runtime.txt": "c00bf2220dffc6f52bb12a4fe66e80ddaca071fdf8eb1408b48f7114b8bdfd4d"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "name": "application",
+          "id": 146524420617,
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select exact source and generate the synthetic provider configuration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve exact graph and run app regressions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile actual Android release APK and app bundle",
+              "conclusion": "success"
+            },
+            {
+              "name": "Preserve the release runtime dependency graph for U9",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify the emitted app bundle and its packaged application",
+              "conclusion": "success"
+            },
+            {
+              "name": "Inspect release identity and start the actual app on the isolated API 24 target",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 57,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {
+            "app-release.apk": "ecf33bbec8ea32c0cadb468f379a372dd980984521967d807f1b3d245942d534",
+            "app-release.aab": "4b7e11e3c6d3826696ffdbc8bda6efc974373bd5e7c8d074704300d4a703407e",
+            "pubspec.lock": "b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca",
+            "bundle-manifest.xml": "73b132eec7fe201245907a26c21875033fe8d1326702910763223906897f0aba",
+            "bundle-universal.apk": "1a6b081418cfd19bc19fff2b57c5c686fc710decaa9d661d24ee6541ee1039de"
+          },
+          "signer_sha256_observations": [
+            "f954d2f644443a77c45b6cb2bde6055142be84f191e991599be51211eb252dcf",
+            "f954d2f644443a77c45b6cb2bde6055142be84f191e991599be51211eb252dcf"
+          ],
+          "observed_markers": [
+            "U2_PRODUCT_LOGIN_READY first API24 PID=2629",
+            "U2_PRODUCT_LOGIN_READY cold API24 PID=2741",
+            "U2_KAKAO_CANCEL_PASS"
+          ],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "28472fcad13988c6eba6c7f643d1d6008a76e5b2c6a45392534b2d70f2ff2d75"
+    },
+    {
+      "id": 47788449627,
+      "revision": "e86e65d5a610150726a6f4f998ab708f8a1bf0fd",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47788449627",
+      "name": "Supero U2 full application update",
+      "conclusion": "success",
+      "started_utc": "2026-12-07T09:17:31Z",
+      "updated_utc": "2026-12-07T09:36:06Z",
+      "artifacts": [],
+      "jobs": [
+        {
+          "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+          "id": 146524421133,
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select prior and updated application inputs and generate an ephemeral signer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the coherent prior app with the locally issued synthetic credential",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the full updated product with the same signer and check package identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install over both prior account states and exercise the real protected routes",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [],
+          "runner_reported_sha256": {
+            "prior/app-release.apk": "5d238ca0a57875a758a40cf2ed1a6101b13d13eff1d9679e4a07e47a15b19a2a",
+            "app-release.apk": "809f297a40dae4d2fa36006e1546abcd6dcdd879ff88ffdad5025243c5a48d72"
+          },
+          "signer_sha256_observations": [
+            "d65b2d5349aca3370c759b015dd4f86c8a3b3f6f70a308bad42d0cf69d73c428",
+            "d65b2d5349aca3370c759b015dd4f86c8a3b3f6f70a308bad42d0cf69d73c428"
+          ],
+          "observed_markers": [
+            "U2_LAB_PRIOR_PASS seed",
+            "U2_LAB_PRIOR_PASS prior-cold",
+            "U2_PRODUCT_OUTAGE_CLOSED",
+            "U2_PRODUCT_UPDATE_PASS product-after-retry",
+            "U2_PRODUCT_UPDATE_PASS product-restore",
+            "U2_PRODUCT_UPDATE_PASS product-revoked",
+            "U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=0",
+            "U2_TIMER_OBSERVED id=0 present=false samples=5 elapsed_ms=605",
+            "U2_PRODUCT_UPDATE_PASS product-revoked",
+            "U2_LAB_PRIOR_PASS seed",
+            "U2_LAB_PRIOR_PASS prior-cold",
+            "U2_PRODUCT_UPDATE_PASS product-expired",
+            "U2_PRODUCT_UPDATE_PASS product-revoked"
+          ],
+          "start_counts": {
+            "seed": 2,
+            "prior-cold": 2,
+            "product-outage": 1,
+            "product-restore": 1,
+            "product-logout": 1,
+            "product-revoked": 2,
+            "product-expired": 1
+          }
+        },
+        {
+          "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+          "id": 146524421950,
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select prior and updated application inputs and generate an ephemeral signer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the coherent prior app with the locally issued synthetic credential",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the full updated product with the same signer and check package identity",
+              "conclusion": "success"
+            },
+            {
+              "name": "Install over both prior account states and exercise the real protected routes",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [],
+          "runner_reported_sha256": {
+            "prior/app-release.apk": "2b72d3cf6a1f86f43fa90748722cdb32e9e5104cd80d6e9a275c67f6577f9b20",
+            "app-release.apk": "c571cada4260f8978b6050228288b75bc922c10f8307dc507402df83e96277fa"
+          },
+          "signer_sha256_observations": [
+            "141f6fcd186369027a4b1670bb7b169370c34a246132924e6098304ea054751a",
+            "141f6fcd186369027a4b1670bb7b169370c34a246132924e6098304ea054751a"
+          ],
+          "observed_markers": [
+            "U2_LAB_PRIOR_PASS seed",
+            "U2_LAB_PRIOR_PASS prior-cold",
+            "U2_PRODUCT_OUTAGE_CLOSED",
+            "U2_PRODUCT_UPDATE_PASS product-after-retry",
+            "U2_PRODUCT_UPDATE_PASS product-restore",
+            "U2_PRODUCT_UPDATE_PASS product-revoked",
+            "U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=1",
+            "U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=454",
+            "U2_PRODUCT_UPDATE_PASS product-revoked",
+            "U2_LAB_PRIOR_PASS seed",
+            "U2_LAB_PRIOR_PASS prior-cold",
+            "U2_PRODUCT_UPDATE_PASS product-expired",
+            "U2_PRODUCT_UPDATE_PASS product-revoked"
+          ],
+          "start_counts": {
+            "seed": 2,
+            "prior-cold": 2,
+            "product-outage": 1,
+            "product-restore": 1,
+            "product-logout": 1,
+            "product-revoked": 2,
+            "product-expired": 1
+          }
+        }
+      ],
+      "raw_log_sha256": "8d008e30d7479c8df19b37c733f9f19fd196af8ba5b6f72b3ff43e27b4d98fb2"
+    }
+  ]
+}

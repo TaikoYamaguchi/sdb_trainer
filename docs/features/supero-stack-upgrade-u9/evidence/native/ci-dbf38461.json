@@ -1,0 +1,287 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "product": "dbf38461c509218c6e45993e828c3be359e74a22",
+  "flutter_tree": "06e3c979e7c0221dc2e8883d884967032159551f",
+  "secure_storage_tree": "d1675153ead4c821370d9a318e5398af565b75a7",
+  "runs": [
+    {
+      "id": 47790349749,
+      "revision": "dbf38461c509218c6e45993e828c3be359e74a22",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790349749",
+      "name": "Supero U2 full application update",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:28:44Z",
+      "updated_utc": "2026-12-07T09:40:14Z",
+      "artifacts": [],
+      "jobs": [
+        {
+          "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+          "id": 146530763744,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select prior and updated application inputs and generate an ephemeral signer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the coherent prior app with the locally issued synthetic credential",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the full updated product with the same signer and check package identity",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install over both prior account states and exercise the real protected routes",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [],
+          "runner_reported_sha256": {},
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        },
+        {
+          "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+          "id": 146530764166,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select prior and updated application inputs and generate an ephemeral signer",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the coherent prior app with the locally issued synthetic credential",
+              "conclusion": "success"
+            },
+            {
+              "name": "Build the full updated product with the same signer and check package identity",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Install over both prior account states and exercise the real protected routes",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [],
+          "runner_reported_sha256": {},
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "2eeb7ea332df3b359450539b276b6fc32791b74dd783f8118a6780b9a895cc9c",
+      "failed_steps": [
+        {
+          "job": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+          "steps": [
+            "Build the full updated product with the same signer and check package identity"
+          ]
+        },
+        {
+          "job": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+          "steps": [
+            "Build the full updated product with the same signer and check package identity"
+          ]
+        }
+      ],
+      "compiler_diagnostic": "The method 'FilePickerDarwin.saveFile' doesn't have the named parameter 'allowedExtensions' of overridden method 'FilePickerPlatform.saveFile'."
+    },
+    {
+      "id": 47790349768,
+      "revision": "dbf38461c509218c6e45993e828c3be359e74a22",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790349768",
+      "name": "Supero U3 iOS native build",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:28:44Z",
+      "updated_utc": "2026-12-07T09:35:56Z",
+      "artifacts": [
+        {
+          "id": 16046806929,
+          "name": "ios-native-receipts",
+          "zip_sha256": "f66b3133410cef0d139a6ca9c9e43abdc416ba90a2ebab723563b7897f2c808a",
+          "zip_bytes": 739,
+          "files": {
+            "synthetic-inputs.json": "d0b3ae188e6d7c9c140bdde6ad039ca29e7b61fe2fe8623003a597f1aea7ff4d"
+          }
+        }
+      ],
+      "jobs": [
+        {
+          "name": "ios",
+          "id": 146530764033,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify Apple toolchain",
+              "conclusion": "success"
+            },
+            {
+              "name": "Prepare the application and pinned SDK",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve locked Dart dependencies and install Pods in a clean tree",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Save resolved lock",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run offline application tests",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Compile and verify the simulator product",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Compile and verify the unsigned release",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Save verification receipts",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [],
+          "runner_reported_sha256": {},
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "efda6af50b6617d836c045a3eba674c4bf992bfadd4149997d196719c257da51",
+      "failed_steps": [
+        {
+          "job": "ios",
+          "steps": [
+            "Resolve locked Dart dependencies and install Pods in a clean tree"
+          ]
+        }
+      ],
+      "lock_comparison": "pubspec.lock: FAILED"
+    },
+    {
+      "id": 47790349787,
+      "revision": "dbf38461c509218c6e45993e828c3be359e74a22",
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790349787",
+      "name": "Supero U2 Android application compile",
+      "conclusion": "failure",
+      "started_utc": "2026-12-07T09:28:44Z",
+      "updated_utc": "2026-12-07T09:38:15Z",
+      "artifacts": [],
+      "jobs": [
+        {
+          "name": "application",
+          "id": 146530764152,
+          "conclusion": "failure",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "success"
+            },
+            {
+              "name": "Select exact source and generate the synthetic provider configuration",
+              "conclusion": "success"
+            },
+            {
+              "name": "Resolve exact graph and run app regressions",
+              "conclusion": "success"
+            },
+            {
+              "name": "Compile actual Android release APK and app bundle",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Preserve the release runtime dependency graph for U9",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify the emitted app bundle and its packaged application",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Inspect release identity and start the actual app on the isolated API 24 target",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Reuse public Maven artifacts for the isolated builds",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "tests": [
+            {
+              "passed": 61,
+              "other_counts": ""
+            }
+          ],
+          "runner_reported_sha256": {},
+          "signer_sha256_observations": [],
+          "observed_markers": [],
+          "start_counts": {}
+        }
+      ],
+      "raw_log_sha256": "0a05fccf84feb60c7f390d34592946c18881dca9ecddede9899fef9ca8ed2d62",
+      "failed_steps": [
+        {
+          "job": "application",
+          "steps": [
+            "Compile actual Android release APK and app bundle"
+          ]
+        }
+      ],
+      "compiler_diagnostic": "The method 'FilePickerDarwin.saveFile' doesn't have the named parameter 'allowedExtensions' of overridden method 'FilePickerPlatform.saveFile'."
+    }
+  ]
+}
