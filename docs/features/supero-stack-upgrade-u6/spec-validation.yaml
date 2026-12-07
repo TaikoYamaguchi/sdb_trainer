@@ -1,0 +1,60 @@
+version: 1
+taskId: supero-stack-upgrade-u6
+phaseId: tech_spec_validate
+summary: |
+  Blocker 1. Spec lines 9, 18, 20 and 26 require a prepared volume but leave the authority and durable identity for admission undecided. An interrupted restore already has an initialized PGDATA and a working PostgreSQL listener. Both overlays publish that listener and production restarts it automatically. Backend imports create_all and worker launches a scanner. A successful pg_isready, a volume name, or an approval left over from another attempt could expose a partial database. Specify who can authorize readiness after verification, what binds it to the exact cluster/volume and attempt, what normal startup verifies before exposing the listener to writers, and how replacement, failed restore, and an explicitly prepared fresh installation are handled. Recreate containers in both overlay policies with valid, missing, wrong-target and stale approval and verify externally observable admission/refusal on synthetic resources.
+
+  Blocker 2. Spec lines 19, 23–24 fence before the original capture, but rollback after cutover verifies just one distinct change. It does not establish a second durable write fence, the complete PG19 reference state or the condition for reopening PG12 after reconciliation. A second account edit or a push_attempt reservation can commit after the chosen change is read. Reapplying that change would pass the stated test while losing an acknowledged edit or making a spent send slot available. Specify a fenced, drained PG19 cutoff covering every writer, a bounded reconciliation method with conflict/refusal and interrupted-retry behavior, and equality against the complete cutoff before the PG12 writer is admitted. Exercise a second independent mutation including a journal or delete and show that omitting one prevents reopening. The runbook can require manual reconciliation for live incidents.
+
+  Medium. For clean Alembic installs, spec lines 12 and 21 allow documented drift and ask for functional CRUD. Revision acbb1ca8c773 creates workout.user_email without the ORM uniqueness rule and routinedatas nullable, while 1a2d1b08a456 creates version.version_num without its ORM primary key. Ordinary distinct-email workout CRUD passes both schemas, while duplicate workouts make the existing first-by-email read ambiguous. State which logical constraints must match the U5 models on clean installs, allow intentional JSONB storage distinctions explicitly and require inspection or a negative probe for these representative mismatches. For existing versioned data violating a new logical constraint, document pre-DDL refusal with retained rows.
+
+  Independent reviewer session /root/spec_review assessed e8a08a9c9ab447c5cea848f705d277a7225d2f1d. Git object and working file both hash to e8f157de1e9d25c0b78c36370584d5e30bfe3615dd68f3fe5007c5905606fc69. Issue 11 currently pins total spec 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Both checked files match. The linked local source_problem still names older hashes; its quoted U6 requirements agree with the current issue, which governs this review. GitHub confirms merged PR 21 and Git confirms merge e3d9e6359e4c85d65855813c9720dab8515c78d3 is an ancestor. Issue comment 7470382028 identifies the journal and acceptance contract. The U0 index manifest records the selected PG19 digest.
+
+  Static review of the issue, merge, code, checked-in source/evidence and PlaySpec rubric. No database, Compose startup, real environment files, provider, or runtime tests were accessed. Image pull, client/server compatibility, mutation guards, manifest equality, negative scenarios, recovery times and G5 remain execution checks. Deployed size, extensions and owner recovery targets remain unknown. UI, mobile, Redis changes and production rollout fall outside this feature.
+dimensions:
+  - name: correctness
+    earned: 26
+    max: 30
+    evidence:
+      - 'spec.md lines 3, 11–14 and 19–22 cover a populated U5 source, explicit clean Alembic run, two source schema paths and API CRUD. backend/app/db/models.py lines 40–45 and 99–101 versus versions/acbb1ca8c773 lines 26–33 and 1a2d1b08a456 lines 25–29 show differences in uniqueness, primary key and nullability semantics.'
+      - 'backend/app/db/crud_workout.py get_workouts_by_email uses first(); backend/app/db/notification_delivery.py _dispatch commits a reservation before delivery. A single reconciled change cannot establish the full cutoff.'
+    deductions: 'Two points for allowing a clean historical schema to retain behavioral drift without a precise acceptance rule. Two for the incomplete post-cutover recovery oracle.'
+  - name: contracts
+    earned: 20
+    max: 25
+    evidence:
+      - 'spec.md lines 9, 18, 20, 23 and 26; docker-compose.yml lines 54–100; docker-compose.dev.yml lines 13–15; docker-compose.prod.yml lines 15–25; backend/app/main.py line 29; backend/app/worker.py scanner and supervise.'
+      - 'backend/test_safety.py require_test_target, assert_test_engine and guarded_connect and backend/app/db/session.py lines 17–28 specify the actual disposable application bind. Alembic env.py lines 56–75 creates a separate engine.'
+    deductions: 'Three points for undefined issuer, identity and lifetime of normal-start authorization. Two for leaving rollback writer handoff and complete verification undefined.'
+  - name: failure_handling
+    earned: 16
+    max: 20
+    evidence:
+      - 'spec.md lines 18–24 preserve the original PG12 volume, quarantine a bad restore, use an old-format backup and block historical drops against unknown data. versions/2c2d1560dc31 line 25 and d6670fe01a23 line 34 confirm destructive paths.'
+      - 'docker-compose.prod.yml lines 15–25 automatically restarts services. backend/app/worker.py lines 36–63 and db/notification_delivery.py _dispatch show independent in-flight work.'
+    deductions: 'Two points for stale/failing startup authorization across restarts. Two for the missing drained cutoff and conflict/partial-apply behavior on rollback.'
+  - name: testability
+    earned: 13
+    max: 15
+    evidence:
+      - 'spec.md lines 13–14 and 18–24 require adverse target/DDL probes, checksums, distinct test databases, native rollback, measurements and real request-scoped CRUD. backend/conftest.py lines 18–28 drops model tables at session teardown.'
+      - 'backend/app/api/api_v1/routers/workout.py lines 11–49 and backend/app/main.py line 182 confirm API route wiring. scripts/u0_negative.py instruments create/drop, connect, import and provider effects.'
+    deductions: 'One point for missing normal-restart/wrong-approval negative cases. One point for a rollback test capable of passing with a second independent committed change missing.'
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - 'Issue 11 U5 handoff and merged PR 21; approved phase plan U6 lines 93–101; total spec G0/G2/G5; spec.md lines 3, 18–26. The synthetic-only qualification and explicit operational G5 hold preserve the requested boundaries.'
+    deductions: 'Full credit. G5 is separated from specification readiness and depends on independently measured evidence and owner objectives.'
+score: 85
+result: needs_revision
+blockers:
+  - 'Define and test persistent normal-start authorization bound to the specific verified cluster and restore attempt, including restart, stale/missing approval, failed attempts and initial preparation.'
+  - 'Define and test the post-cutover writer fence, consistent cutoff, conflict/retry rules, complete comparison and admission of the reconciled PG12 rollback target.'
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u6/spec.md
+    sha256: e8f157de1e9d25c0b78c36370584d5e30bfe3615dd68f3fe5007c5905606fc69
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: 'The requirements and phase rubric already require mutation ownership and lifecycle decisions. The draft names startup and rollback outcomes but leaves how to establish safe admission and an exhaustive post-cutover cutoff unresolved.'
