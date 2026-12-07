@@ -1,0 +1,24 @@
+{
+  "probe": "\nimport asyncio,json,httpx,sqlalchemy\nfrom test_safety import require_test_target\nrequire_test_target()\nfrom app.main import app\nfrom app.db import models\nfrom app.db.session import engine\nmodels.Base.metadata.create_all(engine)\nasync def get():\n async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app,raise_app_exceptions=False),base_url='http://fixture') as client:\n  a=await client.get('/api/comments')\n  b=await client.get('/api/comments/1')\n  return dict(sqlalchemy=sqlalchemy.__version__, collection_status=a.status_code,collection_empty=a.json()==[],detail_status=b.status_code)\nprint(json.dumps(asyncio.run(get())))\n",
+  "sha256": "e836c199e26fc050f7ddfdf533181c9710e096a5a13486d63db41454a6068ff0",
+  "observations": {
+    "baseline": {
+      "sqlalchemy": "2.0.40",
+      "collection_status": 200,
+      "collection_empty": true,
+      "detail_status": 500,
+      "runner": "sha256:5f65f165bbc7dfc6f460b7a6be959c22f5423f3b6a55c0d637596379605a5d5c",
+      "postgres": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+      "stdout_sha256": "7ea3bd1af3813cfa6cf71a6855c4604afa78c8680f784967cb2a1e2175a68d8b"
+    },
+    "candidate": {
+      "sqlalchemy": "2.1.10",
+      "collection_status": 200,
+      "collection_empty": true,
+      "detail_status": 500,
+      "runner": "sha256:5c26ee77224641ab23121bc87027857d75d49c9a67a0a8de87196f93ea76e393",
+      "postgres": "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "stdout_sha256": "0a21d55bf14ed7ec07d7f4b60b56eb0b4ba7964972bd46500c4280a2662e3452"
+    }
+  }
+}

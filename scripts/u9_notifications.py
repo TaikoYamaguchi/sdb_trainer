@@ -58,10 +58,12 @@ comments.raise_for_status()
 assert any(c["id"] == comment_id and c["history_id"] == history_id and c["writer_email"] == writer_email and
            c["content"] == "@" + writer_nick + " synthetic" for c in comments.json())
 
-# Preserve the separate historical detail-route result while measuring the receiver.
+# Also qualify the independently corrected per-history retrieval contract.
 detail = http.get(api + "/comments/" + str(history_id), headers=author_headers, timeout=15)
-detail_match = (any(c["id"] == comment_id and c["history_id"] == history_id for c in detail.json())
-                if detail.status_code == 200 else False)
+detail_match = detail.status_code == 200 and any(
+    c["id"] == comment_id and c["history_id"] == history_id and c["writer_email"] == writer_email
+    and c["content"] == "@" + writer_nick + " synthetic" for c in detail.json()
+)
 
 due = time.monotonic() + 75
 while True:

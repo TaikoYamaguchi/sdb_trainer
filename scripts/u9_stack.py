@@ -50,9 +50,10 @@ def negative_controls():
 
 
 class Joined(web.Fixture):
-    def __init__(self, stack, directory, image):
+    def __init__(self, stack, directory, image, receiver):
         super().__init__("prod", directory, image)
         self.stack = stack
+        self.receiver = receiver
         self.ids = {}
         self.network_id = None
 
@@ -69,7 +70,7 @@ class Joined(web.Fixture):
         context = self.directory / "build/context"
         hook = self.directory / "worker-observer"
         hook.mkdir()
-        shutil.copyfile(REPO / "scripts/u9_receiver.py", hook / "u9_receiver.py")
+        (hook / "u9_receiver.py").write_bytes(self.receiver)
         (hook / "sitecustomize.py").write_text("import u9_receiver\n")
         worker = self.model["services"]["worker"]
         worker["environment"].update(U9_WORKER_OBSERVER="1", PYTHONPATH="/u9-observer:/app")
@@ -161,7 +162,7 @@ class Joined(web.Fixture):
                 require(not remaining.stdout.strip(), f"preserved partial {kind} allocation ({label})")
 
 
-def joined(stack, receipt):
+def joined(stack, receipt, payloads):
     for name in PRODUCTS:
         stack.stop(name)
     stage = stack.directory / "server"
@@ -180,7 +181,12 @@ def joined(stack, receipt):
         for ref in (web.NGINX, web.PGADMIN, web.REDIS):
             base.local_service_image(ref, stage / (ref.split("@")[0].replace("/", "-") + ".image"))
         image = pg.prepare(stage / "build")
-        f = Joined(stack, stage, image)
+        build = stage / "build/context"
+        files = {str(p.relative_to(build)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(build.rglob("*")) if p.is_file()}
+        receipt["build_context_sha256"] = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+        receipt["comment_query_sha256"] = files["app/db/crud_comment.py"]
+        f = Joined(stack, stage, image, payloads["u9_receiver.py"])
         receipt["project"] = f.project
         try:
             f.stage()
@@ -192,7 +198,7 @@ def joined(stack, receipt):
                 time.sleep(.2)
             else:
                 raise RuntimeError("worker-local observer did not start")
-            probe = (Path(__file__).with_name("u9_client.py")).read_bytes()
+            probe = payloads["u9_client.py"]
             variables = {"U9_API_CA": (f.tls / "fullchain.pem").read_text(),
                          "U9_ELK_CA": (stack.directory / "ca.crt").read_text(),
                          "U9_READER": stack.passwords[READER]}
@@ -201,7 +207,7 @@ def joined(stack, receipt):
             (stage / "probe-private.log").write_bytes(result.stderr)
             receipt["media_search_exit"] = result.returncode
             receipt["journey"] = json.loads(result.stdout) if result.returncode == 0 else {}
-            pushes = (REPO / "scripts/u9_notifications.py").read_bytes()
+            pushes = payloads["u9_notifications.py"]
             outcome = pg.docker("exec", "-i", *args, f.ids["backend"], "python", "-", data=pushes, check=False)
             (stage / "push-probe-private.log").write_bytes(outcome.stderr)
             receipt["notifications_exit"] = outcome.returncode
@@ -212,6 +218,7 @@ def joined(stack, receipt):
             wanted = [item["destination"] for item in receipt["journey"]["notifications"]["intents"]]
             require(len(accepted) == 3 and sorted(accepted) == sorted(wanted), "receiver effects differed")
             receipt["journey"]["receiver_accepts"] = len(accepted)
+            require(receipt["journey"]["notifications"]["detail_match"], "per-history comment read failed")
             require(result.returncode == 0, "integrated HTTP/worker/search probe failed")
         finally:
             f.release()
@@ -227,7 +234,10 @@ def main(root):
                          ).read_text())["compose"]["observed"]["assets"]
     require(any(a["name"] == "docker-compose-darwin-aarch64" and a["digest"] ==
                 "sha256:" + hashlib.sha256(plugin.read_bytes()).hexdigest() for a in assets), "Compose digest")
-    result = {"source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip(),
+    source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
+    payloads = {name: subprocess.check_output(["git", "show", f"{source}:scripts/{name}"], cwd=REPO)
+                for name in ("u9_client.py", "u9_notifications.py", "u9_receiver.py")}
+    result = {"source": source, "payload_sha256": {n: hashlib.sha256(b).hexdigest() for n, b in payloads.items()},
               "elk": stack.report, "joined": {}}
     try:
         print("ELK baseline and restore", stack.project, flush=True)
@@ -236,7 +246,7 @@ def main(root):
         original, bridge, cluster = upgrade(stack, cut, hits)
         qualify(stack, cut, hits, original, bridge, cluster)
         print("Nine-service startup", flush=True)
-        joined(stack, result["joined"])
+        joined(stack, result["joined"], payloads)
     finally:
         try:
             stack.cleanup()

@@ -19,7 +19,7 @@ from . import models, schemas
 def get_comments_by_history_id(db: Session, history_id: int) -> t.List[schemas.CommentOut]:
     return db.query(models.Comment).order_by(
         sqlalchemy.sql.expression.case(
-            ((models.Comment.reply_id == 0, models.Comment.id),),
+            (models.Comment.reply_id == 0, models.Comment.id),
             else_=models.Comment.reply_id
         ), models.Comment.id
     ).filter(models.Comment.history_id == history_id).all()
