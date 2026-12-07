@@ -215,7 +215,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
           key: keyPlus,
           icon: SvgPicture.asset(
             "assets/svg/add_white.svg",
-            color: Theme.of(context).primaryColorLight,
+            colorFilter: ColorFilter.mode(Theme.of(context).primaryColorLight, BlendMode.srcIn),
           ),
           onPressed: () {
             _workoutProvider.dataBU(widget.rindex);
@@ -470,9 +470,9 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                     decoration: BoxDecoration(
                                         color: _routinetimeProvider.isstarted
                                             ? curItem
-                                                ? Color(0xffCEEC97).withOpacity(1)
-                                                : Colors.black.withOpacity(0.0)
-                                            : Colors.white.withOpacity(0.0),
+                                                ? Color(0xffCEEC97).withAlpha(0xff)
+                                                : Colors.black.withAlpha(0x00)
+                                            : Colors.white.withAlpha(0x00),
                                         borderRadius: BorderRadius.only(
                                             topRight: Radius.circular(top),
                                             bottomRight: Radius.circular(bottom),
@@ -762,14 +762,14 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         snap: false,
         floating: false,
         pinned: true,
-        backgroundColor: Theme.of(context).canvasColor.withOpacity(0.9),
+        backgroundColor: Theme.of(context).canvasColor.withAlpha(0xe6),
         actions: [
           IconButton(
             key: keyPlus,
             icon: SvgPicture.asset("assets/svg/add_white.svg",
                 width: 24,
                 height: 24,
-                color: Theme.of(context).primaryColorLight),
+                colorFilter: ColorFilter.mode(Theme.of(context).primaryColorLight, BlendMode.srcIn)),
             onPressed: () {
               _workoutProvider.dataBU(widget.rindex);
               _exProvider.resettags();

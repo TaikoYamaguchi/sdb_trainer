@@ -1115,7 +1115,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                         Navigator.of(context, rootNavigator: true).pop();
                       },
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
+                          backgroundColor: WidgetStateProperty.all(
                               Theme.of(context).primaryColor)),
                       child: Text('완료',
                           textScaler: TextScaler.linear(1.2),
@@ -1448,9 +1448,9 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
               children: [
                 ElevatedButton(
                     style: ButtonStyle(
-                      backgroundColor: MaterialStateProperty.all(
+                      backgroundColor: WidgetStateProperty.all(
                           Theme.of(context).primaryColorDark),
-                      padding: MaterialStateProperty.all(EdgeInsets.symmetric(
+                      padding: WidgetStateProperty.all(EdgeInsets.symmetric(
                           horizontal: MediaQuery.of(context).size.width / 6,
                           vertical: 16)),
                     ),
@@ -1479,8 +1479,8 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 ElevatedButton(
                     style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.all(Color(0xFffc60a8)),
-                      padding: MaterialStateProperty.all(EdgeInsets.symmetric(
+                          WidgetStateProperty.all(Color(0xFffc60a8)),
+                      padding: WidgetStateProperty.all(EdgeInsets.symmetric(
                           horizontal: MediaQuery.of(context).size.width / 6,
                           vertical: 16)),
                     ),

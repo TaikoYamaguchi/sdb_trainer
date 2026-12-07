@@ -625,7 +625,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                     Container(
                         width: 20,
                         child: SvgPicture.asset("assets/svg/multiply.svg",
-                            color: Colors.grey,
+                            colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn),
                             height: 16 * themeProvider.userFontSize / 0.8)),
                     Container(
                         width: 120,

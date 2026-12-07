@@ -301,12 +301,12 @@ class _AppState extends State<App> {
       icon: Padding(
         padding: const EdgeInsets.only(bottom: 4.0),
         child: SvgPicture.asset("assets/svg/$iconName.svg",
-            height: 20, width: 20, color: Theme.of(context).primaryColorDark),
+            height: 20, width: 20, colorFilter: ColorFilter.mode(Theme.of(context).primaryColorDark, BlendMode.srcIn)),
       ),
       activeIcon: Padding(
         padding: const EdgeInsets.only(bottom: 4.0),
         child: SvgPicture.asset("assets/svg/$iconName.svg",
-            height: 20, width: 20, color: Theme.of(context).primaryColorLight),
+            height: 20, width: 20, colorFilter: ColorFilter.mode(Theme.of(context).primaryColorLight, BlendMode.srcIn)),
       ),
       label: label,
     );
@@ -324,10 +324,10 @@ class _AppState extends State<App> {
                 child: Container(
                     width: double.maxFinite,
                     height: 55,
-                    color: Colors.black.withOpacity(0)))),
+                    color: Colors.black.withAlpha(0x00)))),
         Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).indicatorColor.withOpacity(0.618),
+            color: Theme.of(context).indicatorColor.withAlpha(0x9e),
             border: Border.all(width: 0.1, color: Colors.grey),
             borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(30), topLeft: Radius.circular(30)),

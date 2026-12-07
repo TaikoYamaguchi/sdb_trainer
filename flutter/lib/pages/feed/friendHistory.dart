@@ -459,7 +459,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                   width: 35,
                                   child: SvgPicture.asset(
                                       "assets/svg/multiply.svg",
-                                      color: Colors.grey,
+                                      colorFilter: ColorFilter.mode(Colors.grey, BlendMode.srcIn),
                                       height: 14 *
                                           _themeProvider.userFontSize /
                                           0.8)),

@@ -155,8 +155,8 @@ class ExerciseState extends State<Exercise> {
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 itemBuilder: (BuildContext _, int index) {
                   final List<Color> color = <Color>[];
-                  color.add(const Color(0xFffc60a8).withOpacity(1.0));
-                  color.add(Theme.of(context).primaryColor.withOpacity(1.0));
+                  color.add(const Color(0xFffc60a8).withAlpha(0xff));
+                  color.add(Theme.of(context).primaryColor.withAlpha(0xff));
                   final List<double> stops = <double>[];
                   stops.add(0.3);
                   stops.add(1.0);
@@ -171,7 +171,7 @@ class ExerciseState extends State<Exercise> {
                     viewportBuilder:
                         (BuildContext context, ViewportOffset position) => Card(
                           shadowColor: Colors.white,
-                          color: Colors.white.withOpacity(0.0),
+                          color: Colors.white.withAlpha(0x00),
                       elevation: 0.0,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(15.0)),
@@ -225,15 +225,15 @@ class ExerciseState extends State<Exercise> {
                                 child: BackdropFilter(
                                   filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
                                   child: Material(
-                                    color: Colors.grey.withOpacity(0.1),
+                                    color: Colors.grey.withAlpha(0x1a),
                                         borderRadius: BorderRadius.circular(15.0),
                                         child: Ink(
                                           decoration: BoxDecoration(
                                               color: provider.isstarted
                                                   ? curWorkout
-                                                      ? Color(0xffCEEC97).withOpacity(1)
-                                                      : Colors.black.withOpacity(0.0)
-                                                  : Colors.white.withOpacity(0.0),
+                                                      ? Color(0xffCEEC97).withAlpha(0xff)
+                                                      : Colors.black.withAlpha(0x00)
+                                                  : Colors.white.withAlpha(0x00),
                                               borderRadius:
                                                   BorderRadius.circular(15.0)),
                                           child: InkWell(
@@ -292,9 +292,9 @@ class ExerciseState extends State<Exercise> {
                                                               width: 25,
                                                               child: SvgPicture.asset(
                                                                   "assets/svg/dumbel_on.svg",
-                                                                  color: curWorkout
+                                                                  colorFilter: ColorFilter.mode(curWorkout
                                                                       ? Colors.black
-                                                                      : Theme.of(context).primaryColorLight,
+                                                                      : Theme.of(context).primaryColorLight, BlendMode.srcIn),
 
                                                               ),
                                                             ),

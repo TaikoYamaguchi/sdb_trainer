@@ -136,7 +136,7 @@ class _MyAppState extends State<MyApp> {
                     bodyColor: Colors.black,
                   ),
               scaffoldBackgroundColor: Colors.white,
-              hintColor: Colors.white.withOpacity(0.5),
+              hintColor: Colors.white.withAlpha(0x80),
               primaryColor: const Color(0xff7a28cb), //main color
               //primaryColorBrightness: Brightness.light,
               inputDecorationTheme:
@@ -168,7 +168,7 @@ class _MyAppState extends State<MyApp> {
               inputDecorationTheme:
                   const InputDecorationTheme(fillColor: Colors.white12),
               scaffoldBackgroundColor: Colors.black,
-              hintColor: Colors.black45.withOpacity(0.3),
+              hintColor: Colors.black45.withAlpha(0x4d),
               primaryColor: const Color(0xff7a28cb),
               cardColor: const Color(0xff25272c),
               canvasColor: const Color(0xFF101012),

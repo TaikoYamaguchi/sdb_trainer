@@ -471,8 +471,8 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                       width: 25,
                                       child: SvgPicture.asset(
                                           "assets/svg/dumbel_on.svg",
-                                          color: Theme.of(context)
-                                              .primaryColorLight),
+                                          colorFilter: ColorFilter.mode(Theme.of(context)
+                                              .primaryColorLight, BlendMode.srcIn)),
                                     ),
                                   )),
                               title: Text(
@@ -759,10 +759,10 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
 
   Widget _chartWidget(dynamic context) {
     final List<Color> color = <Color>[];
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
 
     final List<double> stops = <double>[];
     stops.add(0.0);
@@ -987,7 +987,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                       SizedBox(
                           width: 35,
                           child: SvgPicture.asset("assets/svg/multiply.svg",
-                              color: Theme.of(context).primaryColorLight,
+                              colorFilter: ColorFilter.mode(Theme.of(context).primaryColorLight, BlendMode.srcIn),
                               height: 14 * _themeProvider.userFontSize / 0.8)),
                       SizedBox(
                         width: 40,
@@ -1075,7 +1075,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                   floating: false,
                   pinned: true,
                   backgroundColor:
-                      Theme.of(context).canvasColor.withOpacity(0.9),
+                      Theme.of(context).canvasColor.withAlpha(0xe6),
                   actions: [
                     _exProvider.exercisesdata.exercises[widget.eindex].custom &&
                             !widget.isroutine

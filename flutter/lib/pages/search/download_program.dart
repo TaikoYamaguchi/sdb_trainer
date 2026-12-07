@@ -76,7 +76,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               snap: false,
               floating: false,
               pinned: true,
-              backgroundColor: Theme.of(context).canvasColor.withOpacity(0.9),
+              backgroundColor: Theme.of(context).canvasColor.withAlpha(0xe6),
               leading: IconButton(
                 icon: const Icon(Icons.arrow_back_ios_outlined),
                 color: Theme.of(context).primaryColorLight,
@@ -181,7 +181,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
           color: Theme.of(context).primaryColorLight,
         ),
       ),
-      backgroundColor: Theme.of(context).canvasColor.withOpacity(0.9),
+      backgroundColor: Theme.of(context).canvasColor.withAlpha(0xe6),
     );
   }
 

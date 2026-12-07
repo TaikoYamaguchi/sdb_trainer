@@ -80,7 +80,7 @@ class _CalendarCardState extends State<CalendarCard> {
                     width: MediaQuery.of(context).size.width * 0.87,
                     height: MediaQuery.of(context).size.height* 0.87 * 0.78,
                     decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.1),
+                        color: Colors.grey.withAlpha(0x1a),
                         borderRadius:
                         const BorderRadius.all(Radius.circular(15))),
                     child: Consumer<ChartIndexProvider>(

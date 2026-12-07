@@ -395,7 +395,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 width: 35,
                                 child: SvgPicture.asset(
                                     "assets/svg/multiply.svg",
-                                    color: Theme.of(context).primaryColorLight,
+                                    colorFilter: ColorFilter.mode(Theme.of(context).primaryColorLight, BlendMode.srcIn),
                                     height: 19 *
                                         _themeProvider.userFontSize /
                                         0.8)),

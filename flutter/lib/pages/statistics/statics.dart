@@ -275,10 +275,10 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
 
   Widget _weightWidget() {
     final List<Color> color = <Color>[];
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
 
     final List<double> stops = <double>[];
     stops.add(0.0);
@@ -569,10 +569,10 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
 
   Widget _bodyWeightChartWidget(dynamic context) {
     final List<Color> color = <Color>[];
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
 
     final List<double> stops = <double>[];
     stops.add(0.0);

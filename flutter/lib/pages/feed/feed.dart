@@ -35,7 +35,7 @@ class _FeedState extends State<Feed> {
   void initState() {
     super.initState();
     binding.addPostFrameCallback((_) async {
-      BuildContext context = binding.renderViewElement!;
+      BuildContext context = binding.rootElement!;
       _pageController.addListener(() {
         if (_pageController.position.maxScrollExtent ==
             _pageController.offset) {

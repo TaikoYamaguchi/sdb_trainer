@@ -199,7 +199,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                         Navigator.of(context, rootNavigator: true).pop();
                       },
                       style: ButtonStyle(
-                          backgroundColor: MaterialStateProperty.all(
+                          backgroundColor: WidgetStateProperty.all(
                               Theme.of(context).primaryColor)),
                       child: Text('완료',
                           textScaler: TextScaler.linear(1.2),
@@ -927,8 +927,8 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                   width: 30,
                                                   child: SvgPicture.asset(
                                                       "assets/svg/multiply.svg",
-                                                      color: Theme.of(context)
-                                                          .primaryColorDark,
+                                                      colorFilter: ColorFilter.mode(Theme.of(context)
+                                                          .primaryColorDark, BlendMode.srcIn),
                                                       height: 16 *
                                                           _themeProvider
                                                               .userFontSize /
@@ -1957,8 +1957,8 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                     width: 30,
                                                     child: SvgPicture.asset(
                                                         "assets/svg/multiply.svg",
-                                                        color: Theme.of(context)
-                                                            .primaryColorDark,
+                                                        colorFilter: ColorFilter.mode(Theme.of(context)
+                                                            .primaryColorDark, BlendMode.srcIn),
                                                         height: 16 *
                                                             _themeProvider
                                                                 .userFontSize /

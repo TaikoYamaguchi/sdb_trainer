@@ -87,7 +87,7 @@ class _WeightCardState extends State<WeightCard> {
                     width: MediaQuery.of(context).size.width * 0.87,
                     height: MediaQuery.of(context).size.height* 0.87 * 0.78,
                     decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.1),
+                        color: Colors.grey.withAlpha(0x1a),
                         borderRadius:
                         const BorderRadius.all(Radius.circular(15))),
                     child: _weightWidget()
@@ -105,10 +105,10 @@ class _WeightCardState extends State<WeightCard> {
 
   Widget _weightWidget() {
     final List<Color> color = <Color>[];
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(Theme.of(context).primaryColor.withOpacity(0.9));
-    color.add(const Color(0xFffc60a8).withOpacity(0.7));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(Theme.of(context).primaryColor.withAlpha(0xe6));
+    color.add(const Color(0xFffc60a8).withAlpha(0xb3));
 
     final List<double> stops = <double>[];
     stops.add(0.0);
