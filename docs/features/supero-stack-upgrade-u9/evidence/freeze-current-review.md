@@ -1,0 +1,28 @@
+# Independent release review for the corrected U9 candidate
+
+Reviewer session `/root/u9_plan_review` checked commit `dbf38461c509218c6e45993e828c3be359e74a22` against measured product `4d8c1d06775e44975a36cb0940be507ddfe38e85`. The corrected file picker matches its public release. Strict latest Python resolution and release advisory clearance remain **BLOCKED**.
+
+## Published dependencies and native lock
+
+At 2026-12-07 09:30 UTC, `python3 scripts/u9_freeze.py` ran on an isolated selection of exact Git blobs. Its SHA-256 was `830a4ebb2976f4d58103ba0cf7d9060cf4ecc4649330f8aa65f5b9f483075030`. An independent replay checked all 13 input hashes, all 90 current direct-version records and all 233 hosted package archive metadata hashes. Of the 90 comparisons, 85 equal the public version. The three established replacements and the local secure-storage fork retain the dispositions in the earlier review. Firebase Admin 7.8.0 still requires exactly HTTPX 0.28.1 with HTTP/2. The public HTTPX version is 0.29.0. [Freeze receipt](freeze-current.json) · [Firebase Admin metadata](https://pypi.org/pypi/firebase-admin/7.8.0/json) · [HTTPX metadata](https://pypi.org/pypi/httpx/json)
+
+The Pub lock retained the same 239 package names. Six entries changed. For each row the reviewer independently downloaded the public version archive and matched its byte digest against both the lock and the exact-version public API. The lock moved from SHA-256 `b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca` to `e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8`.
+
+| Package | Earlier | Applied | Archive bytes | Downloaded SHA-256 |
+| --- | --- | --- | ---: | --- |
+| android_file_picker | 2.2.2 | 2.3.0 | 39359 | `4c6ec5c5178a75566ac6eceb72dfc32891aac3cb2349b377b300401387d74d4e` |
+| file_picker | 13.4.1 | 13.5.0 | 31502 | `663dc22de86d21568065bf2d08bd284ea1838d7dbda6ab72e6035a79e1b21b49` |
+| file_picker_linux | 2.0.5 | 2.0.6 | 12105 | `ae371f2b6f4927774c30974dbcd7e97ad3905899833075b26b0802436d76e8a4` |
+| file_picker_platform_interface | 4.3.0 | 4.4.0 | 11154 | `0c45fa9950b79f5c1f0a0c35e3287ebe7ec72e2ab7649ed6412a6d9e44e6fed4` |
+| file_picker_web | 4.2.2 | 4.2.3 | 18010 | `b2fff8baba38b9d41cea0d5c39215e396d93d71b1f436e246530c64e19031acb` |
+| windows_file_picker | 2.0.2 | 2.1.0 | 12263 | `33e9617a28492932ec11519b55d324052daf7d1e1123ca379efdbf2b51354282` |
+
+The iOS Podfile.lock has identical bytes at both commits, SHA-256 `842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92`, including 71 Pod/subspec entries and 52 checksummed specs under CocoaPods 1.17.0. The reviewed equality establishes frozen resolution. Native compilation, platform pickers, physical devices and signed upgrade behavior require separate current observations.
+
+## Advisory scope and prior runtime evidence
+
+Two public OSV query batches independently returned zero matches for the 233 hosted Pub, 104 installed PyPI and three bundled npm exact versions. The eight earlier pinned Linux ARM64 image findings still cover the same image inputs and counted 741 High and 11 Critical observations. The generated G2 image's separate scan counted 402 High and six Critical observations, overlapping the base inventory. Outstanding applicability, fixed versions, native binary inventory and operational platform scope keep G7 open. [Prior advisory disposition](freeze-review.md) · [Eight images](image-advisories.json) · [G2 runtime](runtime-image-advisories.json) · [OSV](https://api.osv.dev/v1/querybatch)
+
+The earlier and corrected commits have identical backend Git tree `99b8e3393a00c5092590cb2ae281a7ca4f7c2a85` and unchanged U5–U7 evidence trees, Compose definitions and Nginx. All 38 hashes in the server input manifest independently match both revisions. The original verbose pytest receipt's 51 observed PASS members, including seven safety members, apply to this backend. The worker fixture evidence tree `bf1d99ee22d914dca9e3af0a4f285f4420e92486` and performance evidence tree `a9ccbd6f3e8ddba46ec9c0998b1614a5c2afdddd` are unchanged between evidence incorporation at `e86e65d5a610150726a6f4f998ab708f8a1bf0fd` and the correction. The U5 product/harness tree `f5d51b4f2b4b44dd9f7e28ec9c80d5fbca6ee6e0` under docs/features/supero-stack-upgrade-u5/evidence is unchanged across product revisions. The performance runner's own source selection, projection logic, negative guards and PG/input pins are unchanged. Its 88-entry candidate context manifest retains SHA-256 `952ab387a02b9bde622dfc6e56268d863b3d5712a99091279c5731e138dec417`. Of these, 86 are identical source bytes. The remaining two are the projected synthetic JWT and disabled SMS modules documented by the unchanged U0 projector. Reuse covers the recorded synthetic workload, broker, server and fixtures. Changed mobile behavior, the changed U8 stack harness, joined scenarios and representative staging need separate evidence. [Server inputs](server/inputs.json) · [Per-node pytest observations](server/pytest-members.json) · [Worker fixtures](worker/fixture-inputs.json) · [Measured performance scope](performance/review.md)
+
+The new public freeze receipt has SHA-256 `c0630f215ac443ae5bd67eb22d402291ae8394e230188edc06b7e595a1b10544`. Historical freeze and review bytes remain `6a4fb0a6869855745f42a8ae702ea88a55fab2b3fca1436404649291ceed1a4b` and `6f20952067f070b837d4bea1c16219e36f994d07c4106226fbbdcd09ca0ec080`. Review commands included `git show <revision>:<path>`, `git rev-parse <revision>:<tree>`, `git diff --quiet <earlier> <corrected> -- <inputs>` and the public release/OSV collector. All downloads used public service endpoints.

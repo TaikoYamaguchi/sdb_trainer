@@ -1,0 +1,367 @@
+{
+  "candidate": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "reviewer": "/root/u9_plan_review",
+  "observed_utc": "2026-12-07T09:23:02.566187+00:00",
+  "images": [
+    {
+      "ref": "nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "tag_source": "https://hub.docker.com/v2/repositories/library/nginx/tags/1.30.8",
+      "pinned_source": "https://hub.docker.com/v2/repositories/library/nginx/tags/1.30.8",
+      "current_tag_index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "linux": {
+        "amd64": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+        "arm64": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "7dfbb858768ee8829f61d5927191acefc9df804dd899727090adefc9b7935b81",
+      "critical_rows": 1,
+      "high_rows": 71,
+      "unique_ids": 30
+    },
+    {
+      "ref": "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "tag_source": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/9.19",
+      "pinned_source": "https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags/9.19",
+      "current_tag_index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "linux": {
+        "amd64": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+        "arm64": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "a9d5876571b83b557b1f559850bd091295a3a78c65c4cd01fc12f28ad2fc817e",
+      "critical_rows": 0,
+      "high_rows": 34,
+      "unique_ids": 30
+    },
+    {
+      "ref": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "tag_source": "https://hub.docker.com/v2/repositories/library/redis/tags/8.12.1",
+      "pinned_source": "https://hub.docker.com/v2/repositories/library/redis/tags/8.12.1",
+      "current_tag_index": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "linux": {
+        "amd64": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+        "arm64": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "5fffdf667bcd84551183ec933e91356b645842704d6a30e399d62674b1e9a9ea",
+      "critical_rows": 0,
+      "high_rows": 46,
+      "unique_ids": 11
+    },
+    {
+      "ref": "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "tag_source": "https://hub.docker.com/v2/repositories/library/postgres/tags/19.0",
+      "pinned_source": "https://hub.docker.com/v2/repositories/library/postgres/tags/19.0",
+      "current_tag_index": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "linux": {
+        "amd64": "sha256:3fb624f672a1cb628d0bdc0f533cffad31345421eedf16ab1f85ed1ea0d07d2e",
+        "arm64": "sha256:7a2d71c02bf63a2296900a86e9a2c889a3eea22f9004e1ea343ceb4586aa57e6"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "c81e0bfc6563fa88164cab72d3d3fa940b188b4f2ac28b51546106aeb5581c8d",
+      "critical_rows": 2,
+      "high_rows": 98,
+      "unique_ids": 48
+    },
+    {
+      "ref": "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+      "tag_source": "https://hub.docker.com/v2/repositories/library/python/tags/3.15.2",
+      "pinned_source": "https://registry-1.docker.io/v2/library/python/manifests/sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+      "current_tag_index": "sha256:011aa1ec1331c5ebb4a68eb52c64fe5c8d086f3cd7c2b3ea059cf73e17a7a054",
+      "linux": {
+        "amd64": "sha256:e5023b583e6b01a5f4b65bda124eea005e41217fe262699a27a8a05ede521708",
+        "arm64": "sha256:21f172649727325a720a802f65612b6cad4871166cb91a1013ff250f4c1bd81c"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "3064366db43adde6ed8879ea2e399bb4e8c7446b82088ccccca097b1990767b0",
+      "critical_rows": 6,
+      "high_rows": 402,
+      "unique_ids": 225
+    },
+    {
+      "ref": "docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91",
+      "tag_source": "https://docker.elastic.co/v2/elasticsearch/elasticsearch/manifests/9.5.7",
+      "pinned_source": "https://docker.elastic.co/v2/elasticsearch/elasticsearch/manifests/9.5.7",
+      "current_tag_index": "sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91",
+      "linux": {
+        "amd64": "sha256:b1afeff2d9675608c0a02c08af0086b2fba24a50a24f199d5be896403bce591e",
+        "arm64": "sha256:7b17befe6eaf7ef0b4e2f769716cce7fdefd50f4e4d7037b0b9673ab00e63136"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "b3506da923f83380d1c3bda0ab4fdbdd2790e73d069fe09c419ec55b0b75d16a",
+      "critical_rows": 0,
+      "high_rows": 23,
+      "unique_ids": 17
+    },
+    {
+      "ref": "docker.elastic.co/logstash/logstash:9.5.7@sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21",
+      "tag_source": "https://docker.elastic.co/v2/logstash/logstash/manifests/9.5.7",
+      "pinned_source": "https://docker.elastic.co/v2/logstash/logstash/manifests/9.5.7",
+      "current_tag_index": "sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21",
+      "linux": {
+        "amd64": "sha256:5d68bbb4dbce1190db9fe925ccbccd38313c8403ca628c70e7b86c9b04e5cb83",
+        "arm64": "sha256:7b790f07d2d2ff23acecae72428fdb040c19677edb432195b34ade6fb6fbf697"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "47284c13bf471fbd461700baeaad069474f808150b59c0c524aaaed11c5751d9",
+      "critical_rows": 1,
+      "high_rows": 19,
+      "unique_ids": 14
+    },
+    {
+      "ref": "docker.elastic.co/kibana/kibana:9.5.7@sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5",
+      "tag_source": "https://docker.elastic.co/v2/kibana/kibana/manifests/9.5.7",
+      "pinned_source": "https://docker.elastic.co/v2/kibana/kibana/manifests/9.5.7",
+      "current_tag_index": "sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5",
+      "linux": {
+        "amd64": "sha256:19a45a3ef66233e8d4bbace6dc8dc13ef7655b7ec40e2bbe91b3f68e81cf0d84",
+        "arm64": "sha256:31bfff5a48c918dd2b5e72dc02e0d9d6b0e7ff5f2b5fe14f636c5fe95ad51e96"
+      },
+      "scan_architecture": "arm64",
+      "raw_scan_sha256": "e233698a45ef1bd3bc3ad4ba52ddb2a24ddfad664749e7c8705322c14cc1b039",
+      "critical_rows": 1,
+      "high_rows": 48,
+      "unique_ids": 43
+    }
+  ],
+  "registries": {
+    "direct_live_count": 90,
+    "archive_sha256_count": 233,
+    "osv_count": 340,
+    "osv_matches": [],
+    "matched_source_hashes": {
+      "flutter/pubspec.lock": true,
+      "flutter/ios/Podfile.lock": true,
+      "flutter/pubspec.yaml": true,
+      "flutter/.flutter-version": true,
+      "backend/Dockerfile": true,
+      "backend/requirements.txt": true,
+      "docker-compose.yml": true,
+      "docker-compose.dev.yml": true,
+      "docker-compose.prod.yml": true,
+      "flutter/android/settings.gradle": true,
+      "flutter/android/app/build.gradle": true,
+      "flutter/android/gradle/wrapper/gradle-wrapper.properties": true,
+      "flutter/android/app/gradle/wrapper/gradle-wrapper.properties": true
+    }
+  },
+  "native": {
+    "flutter": {
+      "sdk": "3.50.2",
+      "dart": "3.14.2",
+      "source": "https://github.com/flutter/flutter/tree/7ba05ddf9b7af365a5d690bd7c42718d74a17a75"
+    },
+    "android": {
+      "agp": "9.3.3",
+      "gradle": "9.5.0",
+      "kotlin": "2.4.20",
+      "jdk_major": 17,
+      "ndk": "28.2.13676358",
+      "compile_sdk": 37,
+      "min_sdk": 24,
+      "target_sdk": 36,
+      "gradle_distribution": "https://services.gradle.org/distributions/gradle-9.5.0-bin.zip",
+      "distribution_sha256": "553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746",
+      "inputs": [
+        "flutter/android/settings.gradle",
+        "flutter/android/app/build.gradle",
+        "flutter/android/gradle/wrapper/gradle-wrapper.properties",
+        "flutter/android/app/gradle/wrapper/gradle-wrapper.properties"
+      ],
+      "historical_maven_observations": {
+        "source_job": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47702967803/job/146250985657",
+        "scope": "Historical selected dependencyInsight and dependency-report lines, limited to five module groups. Multiple observations can include configuration or build tooling and do not certify the final packaged dependency graph.",
+        "queries": [
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "androidx.room:room-runtime"
+            },
+            "version": "2.2.5"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "androidx.work:work-runtime"
+            },
+            "version": "2.7.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-ads"
+            },
+            "version": "25.5.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-ads-api"
+            },
+            "version": "25.5.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-ads-identifier"
+            },
+            "version": "18.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-measurement"
+            },
+            "version": "24.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-measurement-api"
+            },
+            "version": "24.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-measurement-impl"
+            },
+            "version": "24.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.android.gms:play-services-measurement-sdk"
+            },
+            "version": "24.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.firebase:firebase-analytics"
+            },
+            "version": "24.0.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.firebase:firebase-bom"
+            },
+            "version": "35.2.0"
+          },
+          {
+            "package": {
+              "ecosystem": "Maven",
+              "name": "com.google.firebase:firebase-messaging"
+            },
+            "version": "26.0.2"
+          }
+        ],
+        "matches": []
+      }
+    },
+    "ios": {
+      "floor": "15.0",
+      "xcode": "27.2 (27B52)",
+      "sdk": "27.2",
+      "cocoapods": "1.17.0",
+      "locked_name_count": 52,
+      "pods_and_subspecs": 71,
+      "lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+      "source": "flutter/ios/Podfile.lock",
+      "build_record": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47702967797"
+    }
+  },
+  "editor_assets_sha256": {
+    "jquery.min.js": "86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339",
+    "jquery-migrate.min.js": "3bf3d2b2fd7dd169fe1897f0e5eb18aff602e6d75b0318ad6dc598d98c07c7b8",
+    "summernote-lite.min.js": "584d79169efb7ab0b91acaa00b34e83aaa2fedbcaf912a48b73da4a947c97a47"
+  },
+  "other_input_sha256": {
+    "flutter/android/gradle/wrapper/gradle-wrapper.jar": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+    "flutter/android/app/gradle/wrapper/gradle-wrapper.jar": "497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7",
+    "third_party/flutter_secure_storage/pubspec.yaml": "a400401770d0c55a42fa9fbcce3dcd4f8ab5d10f095b940808551add2ca4dbf1"
+  },
+  "recovery_only_images": [
+    {
+      "role": "original and rollback ELK on ARM64",
+      "image": "arm64v8/elasticsearch:8.14.3@sha256:652bb499ec256ace38f5b453abcacf591cfb8733bde3aaf2af8ace2c3a9e61dc",
+      "linux": {
+        "arm64": "sha256:c36e6d78c75781986589729963e3a7bfb08ddea67d862f6bd2cfe319ce5ab1e0"
+      },
+      "source": "https://registry-1.docker.io/v2/arm64v8/elasticsearch/manifests/8.14.3",
+      "verified": "U8 baseline-images.json historical"
+    },
+    {
+      "role": "original and rollback ELK on ARM64",
+      "image": "arm64v8/logstash:8.14.3@sha256:8a4569066afa16ea0bcb3c4c0e4b86cd29f4c815c82f6272c25b58e61c7387ed",
+      "linux": {
+        "arm64": "sha256:f7b0ab46c15ec1c81a0969ca5779332911389d54026fa09d8c126660e6bcdf97"
+      },
+      "source": "https://registry-1.docker.io/v2/arm64v8/logstash/manifests/8.14.3",
+      "verified": "U8 baseline-images.json historical"
+    },
+    {
+      "role": "original and rollback ELK on ARM64",
+      "image": "arm64v8/kibana:8.14.3@sha256:23cb94d5ade3ce853de7ffaa4a1d6000b5cf090471c0a023a94948fcdc0fab9b",
+      "linux": {
+        "arm64": "sha256:6584a54457f40b1e74f87829d19e9f681afe5845b2c2b8531d8079d7cd6ef33e"
+      },
+      "source": "https://registry-1.docker.io/v2/arm64v8/kibana/manifests/8.14.3",
+      "verified": "U8 baseline-images.json historical"
+    },
+    {
+      "role": "ELK bridge",
+      "image": "elasticsearch/elasticsearch:8.19.26@sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d",
+      "registry": "docker.elastic.co",
+      "linux": {
+        "amd64": "sha256:7f20b81909a4c13f10ebda79fc9b70a877a018c250a6b9627bf69e6e6a745570",
+        "arm64": "sha256:879e0e20d1b69f14f520ee473771409fdf7441bb399154cf02a9c481003e1ba6"
+      },
+      "source": "https://docker.elastic.co/v2/elasticsearch/elasticsearch/manifests/8.19.26",
+      "verified": "U8 registry.json historical"
+    },
+    {
+      "role": "ELK bridge",
+      "image": "logstash/logstash:8.19.26@sha256:55e27795183bec8012d3d1dafee52459023a3ac57bd9b6e70743ca6dd824015f",
+      "registry": "docker.elastic.co",
+      "linux": {
+        "amd64": "sha256:0952f715e2e46b1ae8f73af600000efe1759a2fc5b5e916aa9a4a1bafab8c2ee",
+        "arm64": "sha256:0ab9f85685f42d87511a3e244352f827d38c23c788c886ee993da505870aaf64"
+      },
+      "source": "https://docker.elastic.co/v2/logstash/logstash/manifests/8.19.26",
+      "verified": "U8 registry.json historical"
+    },
+    {
+      "role": "ELK bridge",
+      "image": "kibana/kibana:8.19.26@sha256:3ff057f04ac13fae8eab48d6785b0635b076a064f672b64053252e2b2f42c13e",
+      "registry": "docker.elastic.co",
+      "linux": {
+        "amd64": "sha256:ec3370f06f49f003a6950554a23daab62be1b23ab0eb06ab95b4171589536510",
+        "arm64": "sha256:0ade5beca2bb147390aa55e177c2c87162a88b9aab97fed08652c988a84ff3a0"
+      },
+      "source": "https://docker.elastic.co/v2/kibana/kibana/manifests/8.19.26",
+      "verified": "U8 registry.json historical"
+    },
+    {
+      "role": "historical database/broker fixture",
+      "image": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+      "linux": {
+        "amd64": "sha256:4bf4eb8e5932534db5fb9d3d91a212a91406aecf1fa626a60df4a9e2781d73ae",
+        "arm64": "sha256:9fc57848f07313edb7e40e2f659b5e7ac7f59fe70885dff51f0c0b4e7b16d4d7"
+      },
+      "source": "https://registry-1.docker.io/v2/library/postgres/manifests/sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+      "verified": "public pinned manifest bytes"
+    },
+    {
+      "role": "historical database/broker fixture",
+      "image": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+      "linux": {
+        "amd64": "sha256:db5f4f7bb77caf012de2902f3b4667ff020a9e6b67e4216a027b58f72ba90eb4",
+        "arm64": "sha256:df04e13396da9c0e281d6aa446c9546050659f4d57c1b6b1bc5010822da37020"
+      },
+      "source": "https://registry-1.docker.io/v2/library/redis/manifests/sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+      "verified": "public pinned manifest bytes"
+    }
+  ]
+}

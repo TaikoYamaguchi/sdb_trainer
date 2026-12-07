@@ -1,0 +1,50 @@
+{
+  "source": "3c4f2da6d834c44a79541baa762909be8a341203",
+  "phase": "preliminary control",
+  "raw_sha256": "28dce06c519fbf140122b036cb26d71c3a6cec74caba0a3dae33333a2d6aba65",
+  "joined": {
+    "project": "supero_u7_7c8d0c19fd0c",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.803,
+      "exit": 0
+    },
+    "health": {
+      "backend": "healthy",
+      "elasticsearch": "healthy",
+      "kibana": "healthy",
+      "logstash": "healthy",
+      "nginx": "healthy",
+      "pgadmin": "healthy",
+      "postgres": "healthy",
+      "redis": "healthy",
+      "worker": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 51.446,
+      "exit": 0
+    },
+    "server_cleanup": "removed and ownership checked"
+  },
+  "elk_rollback": {
+    "version": "8.14.3",
+    "count": 14,
+    "raw_bytes": 2356,
+    "segment_sha256": "6c93c844f5e2d68f3cd113ff656379a39f55498894c3bc178480a48f472cb508",
+    "repeat_replay": true,
+    "snapshot": "av_TynUEQ26J9k0mAiM2ww"
+  },
+  "elk_normal": {
+    "health": [
+      "elasticsearch",
+      "kibana",
+      "logstash"
+    ],
+    "visible": 15,
+    "published_ports": []
+  },
+  "probe_exit": 1,
+  "failure": "requests rejected the Kibana certificate during hostname-verified HTTPS with SSL_CERTIFICATE_VERIFY_FAILED: Missing Authority Key Identifier",
+  "client_and_receiver_verdict": "unqualified"
+}

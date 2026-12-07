@@ -1,0 +1,355 @@
+{
+  "revision": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "source_sha256": "64e9e8b716de8c240c07f69e9d1baa66084a6fdc6e72a6586e203fa6b7baf1d6",
+  "raw_sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+  "observations": [
+    {
+      "id": "01-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "02-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "03-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "04-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "05-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "06-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "07-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "08-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "09-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "10-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "11-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "12-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "13-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "14-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "15-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "16-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "17-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "18-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "19-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "20-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "21-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "22-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "23-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "24-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "25-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "26-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "27-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "28-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "29-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "30-config",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "31-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "32-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "33-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "34-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "35-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "36-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "37-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "38-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "39-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "40-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "41-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "42-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "43-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "44-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "45-session",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "46-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "47-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "48-conftest",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "49-bind",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "50-firebase",
+      "rejected": false,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "51-dbapi_driver",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "52-dbapi_host",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "53-dbapi_dbname",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "54-dbapi_user",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "55-dbapi_password",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "56-dbapi_port",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "57-dbapi_options",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    },
+    {
+      "id": "58-dbapi_positional",
+      "rejected": true,
+      "passed": true,
+      "effect_count": 0
+    }
+  ]
+}
