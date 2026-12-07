@@ -53,7 +53,7 @@ class ExSearchState extends State<ExSearch> {
             children: [
               Text(
                 "운동 찾기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
             ],
@@ -90,7 +90,7 @@ class ExSearchState extends State<ExSearch> {
           0: Padding(
             padding: const EdgeInsets.all(5.0),
             child: Text("개별 운동",
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(
                     color: provider.menustate == 0
                         ? Theme.of(context).highlightColor
@@ -99,7 +99,7 @@ class ExSearchState extends State<ExSearch> {
           1: Padding(
               padding: const EdgeInsets.all(5.0),
               child: Text("루틴 찾기",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(
                       color: provider.menustate == 1
                           ? Theme.of(context).highlightColor
@@ -239,7 +239,7 @@ class ExSearchState extends State<ExSearch> {
                           alignment: Alignment.center,
                           child: Text(
                             '${keyList[index]}',
-                            textScaleFactor: 1.3,
+                            textScaler: TextScaler.linear(1.3),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.bold),

@@ -78,7 +78,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
           children: [
             const Text(
               "+버튼을 눌러 원하는 운동을 추가 하세요",
-              textScaleFactor: 1.7,
+              textScaler: TextScaler.linear(1.7),
               style: TextStyle(color: Colors.white),
             ),
             const SizedBox(
@@ -101,7 +101,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
         children: [
           const Text(
             "이곳에 검색하여 원하는 운동을 찾고,",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -125,7 +125,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
         children: [
           const Text(
             "운동을 클릭하여 원하는 운동을 추가한 뒤,",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -149,7 +149,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
         children: [
           const Text(
             "이곳을 눌러 Routine 수정을 완료하세요",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -350,19 +350,19 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                       ),
                       Text(
                         '커스텀 운동을 만들어보세요',
-                        textScaleFactor: 2.0,
+                        textScaler: TextScaler.linear(2.0),
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight),
                       ),
                       const SizedBox(height: 4),
                       Text('운동의 이름을 입력해 주세요',
-                          textScaleFactor: 1.3,
+                          textScaler: TextScaler.linear(1.3),
                           textAlign: TextAlign.center,
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                       const Text('외부를 터치하면 취소 할 수 있어요',
-                          textScaleFactor: 1.0,
+                          textScaler: TextScaler.linear(1.0),
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Colors.grey)),
                       const SizedBox(height: 20),
@@ -405,7 +405,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                           const SizedBox(width: 16),
                           Text(
                             '운동부위:',
-                            textScaleFactor: 2.0,
+                            textScaler: TextScaler.linear(2.0),
                             textAlign: TextAlign.start,
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight),
@@ -419,7 +419,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                           const SizedBox(width: 16),
                           Text(
                             '카테고리:',
-                            textScaleFactor: 2.0,
+                            textScaler: TextScaler.linear(2.0),
                             textAlign: TextAlign.center,
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight),
@@ -528,7 +528,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
               }
             },
             child: Text(_customExUsed == true ? "존재하는 운동" : "커스텀 운동 추가",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -655,7 +655,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                             Expanded(
                                               child: Text(
                                                 exlist[index].name,
-                                                textScaleFactor: 1.2,
+                                                textScaler: TextScaler.linear(1.2),
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                     color: index ==
@@ -737,7 +737,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                                 CrossAxisAlignment.start,
                                             children: [
                                               Text("운동 추가",
-                                                  textScaleFactor: 1.5,
+                                                  textScaler: TextScaler.linear(1.5),
                                                   style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight,
@@ -749,12 +749,12 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                             const SizedBox(height: 4),
                             _isExListShow
                                 ? Text("오른쪽 클릭",
-                                    textScaleFactor: 1.0,
+                                    textScaler: TextScaler.linear(1.0),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight))
                                 : Text("오른쪽을 눌러서 추가 할 수 있어요",
-                                    textScaleFactor: 1.0,
+                                    textScaler: TextScaler.linear(1.0),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
@@ -803,7 +803,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                             provider.tags.indexOf("All") != -1
                                 ? "운동부위"
                                 : provider.tags.toString().replaceAll('[', '').replaceAll(']', ''),
-                            textScaleFactor: 1.5,
+                            textScaler: TextScaler.linear(1.5),
                             style: TextStyle(
                                 color: provider.filtmenu == 1
                                     ? Theme.of(context).highlightColor
@@ -831,7 +831,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                             provider.tags2.indexOf("All") != -1
                                 ? "운동유형"
                                 : provider.tags2.toString().replaceAll('[', '').replaceAll(']', ''),
-                            textScaleFactor: 1.5,
+                            textScaler: TextScaler.linear(1.5),
                             style: TextStyle(
                                 color: provider.filtmenu == 2
                                     ? Theme.of(context).highlightColor
@@ -891,7 +891,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                           },
                           child: Center(
                             child: Text("현재 루틴",
-                                textScaleFactor: 1.6,
+                                textScaler: TextScaler.linear(1.6),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColor,
                                 )),
@@ -938,7 +938,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                 },
                                 child: Center(
                                   child: Text("운동 종목",
-                                      textScaleFactor: 1.6,
+                                      textScaler: TextScaler.linear(1.6),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .primaryColorLight)),
@@ -1001,8 +1001,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                                                       .start,
                                                               children: [
                                                                 Text("커스텀 운동",
-                                                                    textScaleFactor:
-                                                                        1.5,
+                                                                    textScaler: TextScaler.linear(1.5),
                                                                     style:
                                                                         TextStyle(
                                                                       color: Theme.of(
@@ -1017,13 +1016,13 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                               const SizedBox(height: 4),
                                               _isExListShow
                                                   ? Text("개인 운동을 추가 할 수 있어요",
-                                                      textScaleFactor: 1.0,
+                                                      textScaler: TextScaler.linear(1.0),
                                                       style: TextStyle(
                                                         color: Theme.of(context)
                                                             .primaryColorLight,
                                                       ))
                                                   : Text("커스텀",
-                                                      textScaleFactor: 1.0,
+                                                      textScaler: TextScaler.linear(1.0),
                                                       style: TextStyle(
                                                         color: Theme.of(context)
                                                             .primaryColorLight,
@@ -1160,7 +1159,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                                     Expanded(
                                       child: Text(
                                         exuniq[index].name,
-                                        textScaleFactor: 1.2,
+                                        textScaler: TextScaler.linear(1.2),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight),

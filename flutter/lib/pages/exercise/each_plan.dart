@@ -151,7 +151,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                   builder: (builder, provider, child) {
                 return Text(
                   provider.workoutdata.routinedatas[widget.rindex].name,
-                  textScaleFactor: 1.5,
+                  textScaler: TextScaler.linear(1.5),
                   style: TextStyle(
                     color: Theme.of(context).primaryColorLight,
                     overflow: TextOverflow.ellipsis,
@@ -296,7 +296,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
         child: ChoiceChip(
             label: Text('${i + 1}일\n' + planLength,
                 textAlign: TextAlign.center,
-                textScaleFactor: 1.4,
+                textScaler: TextScaler.linear(1.4),
                 maxLines: 10,
                 softWrap: true),
             labelStyle: TextStyle(
@@ -366,7 +366,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                       size: 20,
                     ))),
             Text('/',
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
             Transform.scale(
                 scale: 1.2,
@@ -417,13 +417,13 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
         Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
           Container(height: 30),
           Text('오늘은 휴식데이!',
-              textScaleFactor: 2.0,
+              textScaler: TextScaler.linear(2.0),
               style: TextStyle(
                   color: Theme.of(context).primaryColorLight,
                   fontWeight: FontWeight.bold)),
           Container(height: 20),
           Text('운동을 추가 하지 않으면 휴식일입니다.',
-              textScaleFactor: 1.2,
+              textScaler: TextScaler.linear(1.2),
               style: TextStyle(
                   color: Theme.of(context).primaryColorLight,
                   fontWeight: FontWeight.bold)),
@@ -510,7 +510,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                                   index: index_,
                                                   child: Text(
                                                       planEachExercise.name,
-                                                      textScaleFactor: 1.5,
+                                                      textScaler: TextScaler.linear(1.5),
                                                       maxLines: 2,
                                                       overflow:
                                                           TextOverflow.fade,
@@ -532,7 +532,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                     GestureDetector(
                                         child: Text(
                                           '기준: ${planEachExercise.ref_name}',
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           textAlign: TextAlign.right,
                                           style: const TextStyle(
                                               color: Colors.grey,
@@ -545,7 +545,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                             ),
                             Text(
                                 "${checkedSets.length}/${planEachExercise.sets.length}",
-                                textScaleFactor: 1.0,
+                                textScaler: TextScaler.linear(1.0),
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold))
@@ -588,7 +588,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                       GestureDetector(
                                           child: Text(
                                               '${(eachSetWeight).toStringAsFixed(1)}kg  X  ${planEachExercise.sets[setIndex_].reps}',
-                                              textScaleFactor: 1.6,
+                                              textScaler: TextScaler.linear(1.6),
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .primaryColorLight)),
@@ -685,7 +685,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                         ),
                         Text(
                           ' /',
-                          textScaleFactor: 1.7,
+                          textScaler: TextScaler.linear(1.7),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight),
                         ),
@@ -735,7 +735,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
             ),
             Container(width: 10),
             Text('/',
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
             Container(width: 10),
             Transform.scale(
@@ -756,7 +756,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
       const Center(
           child: Text(
         '운동 제거/추가',
-        textScaleFactor: 1.2,
+        textScaler: TextScaler.linear(1.2),
         style: TextStyle(color: Colors.grey),
       ))
     ]));
@@ -814,7 +814,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                               Padding(
                                 padding: const EdgeInsets.only(top: 8),
                                 child: Text(userest ? "휴식 시간 :" : "운동 시간 :",
-                                    textScaleFactor: 1.4,
+                                    textScaler: TextScaler.linear(1.4),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
@@ -826,7 +826,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                           ? '-${(-timeron / 60).floor()}:${((-timeron % 60) / 10).floor()}${((-timeron % 60) % 10)}'
                                           : '${(timeron / 60).floor()}:${((timeron % 60) / 10).floor()}${((timeron % 60) % 10)}'
                                       : '${(routineTime / 60).floor()}:${((routineTime % 60) / 10).floor()}${((routineTime % 60) % 10)}',
-                                  textScaleFactor: 2.0,
+                                  textScaler: TextScaler.linear(2.0),
                                   style: TextStyle(
                                       color: (provider_.userest &&
                                               provider_.timeron < 0)
@@ -859,7 +859,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                       top: 4.0, bottom: 4.0, right: 4.0),
                                   child: Text(
                                     "휴식 설정 : ${plan.exercises[0].rest}초",
-                                    textScaleFactor: 1.2,
+                                    textScaler: TextScaler.linear(1.2),
                                     style: TextStyle(
                                       color: Theme.of(context).primaryColorDark,
                                       fontWeight: FontWeight.bold,
@@ -892,7 +892,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                       provider.userest
                                           ? 'Rest Timer on'
                                           : 'Rest Timer off',
-                                      textScaleFactor: 1.6,
+                                      textScaler: TextScaler.linear(1.6),
                                       style: TextStyle(
                                         color: provider.userest
                                             ? Theme.of(context)
@@ -923,7 +923,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                           horizontal: 12.0, vertical: 6.0),
                                       child: Text(
                                         "-10초",
-                                        textScaleFactor: 1.2,
+                                        textScaler: TextScaler.linear(1.2),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .highlightColor,
@@ -948,7 +948,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                           horizontal: 12.0, vertical: 6.0),
                                       child: Text(
                                         "+10초",
-                                        textScaleFactor: 1.2,
+                                        textScaler: TextScaler.linear(1.2),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .highlightColor,
@@ -1117,7 +1117,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                           backgroundColor: MaterialStateProperty.all(
                               Theme.of(context).primaryColor)),
                       child: Text('완료',
-                          textScaleFactor: 1.2,
+                          textScaler: TextScaler.linear(1.2),
                           style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).primaryColorLight)))),
@@ -1192,7 +1192,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 )),
             Container(height: 8),
             Text('기준 운동: ${eachExInfo.name}',
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(
                     color: Theme.of(context).primaryColorLight,
                     fontWeight: FontWeight.bold)),
@@ -1202,7 +1202,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                   width: MediaQuery.of(context).size.width / 4,
                   child: Center(
                       child: Text('기준 1rm',
-                          textScaleFactor: 1.5,
+                          textScaler: TextScaler.linear(1.5),
                           style: TextStyle(
                             color: Theme.of(context).primaryColorDark,
                           )))),
@@ -1211,7 +1211,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                   child: Center(
                       child: Text(
                     '강도(%)',
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).primaryColorDark),
                   ))),
               SizedBox(
@@ -1219,7 +1219,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                   child: Center(
                       child: Text(
                     '무게',
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).primaryColorDark),
                   ))),
               SizedBox(
@@ -1227,7 +1227,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                   child: Center(
                       child: Text(
                     '횟수',
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).primaryColorDark),
                   )))
             ]),
@@ -1248,7 +1248,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                       return Center(
                           child: Text(
                         eachExInfo.onerm.toStringAsFixed(1),
-                        textScaleFactor: 1.7,
+                        textScaler: TextScaler.linear(1.7),
                         style: TextStyle(
                           color: Theme.of(context).primaryColorLight,
                         ),
@@ -1470,7 +1470,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                     },
                     child: Text(
                       '저장',
-                      textScaleFactor: 1.4,
+                      textScaler: TextScaler.linear(1.4),
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).highlightColor),
@@ -1523,7 +1523,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                     },
                     child: Text(
                       '세트 완료',
-                      textScaleFactor: 1.4,
+                      textScaler: TextScaler.linear(1.4),
                       style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Theme.of(context).highlightColor),
@@ -1586,7 +1586,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
         ),
         Text(
           isex ? '운동을 선택해주세요' : '1RM 기준 운동을 선택해주세요',
-          textScaleFactor: 1.7,
+          textScaler: TextScaler.linear(1.7),
           style: TextStyle(
               color: Theme.of(context).primaryColorLight,
               fontWeight: FontWeight.bold),
@@ -1760,14 +1760,14 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                       Expanded(
                         child: Text(
                           exuniq[index].name,
-                          textScaleFactor: 1.7,
+                          textScaler: TextScaler.linear(1.7),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight),
                         ),
                       ),
                       Text(
                           "1RM: ${exuniq[index].onerm.toStringAsFixed(1)}/${exuniq[index].goal.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
-                          textScaleFactor: 1.0,
+                          textScaler: TextScaler.linear(1.0),
                           style: const TextStyle(color: Color(0xFF717171)))
                     ],
                   ),

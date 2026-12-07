@@ -203,13 +203,13 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text("커스텀 운동을 추가 해보세요",
-                                          textScaleFactor: 1.5,
+                                          textScaler: TextScaler.linear(1.5),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight,
                                           )),
                                       const Text("개인 운동을 추가 할 수 있어요",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Colors.grey,
                                           )),
@@ -303,19 +303,19 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                           children: [
                             Text(
                               '커스텀 운동을 만들어보세요',
-                              textScaleFactor: 2.0,
+                              textScaler: TextScaler.linear(2.0),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
                             Text('운동의 이름을 입력해 주세요',
-                                textScaleFactor: 1.3,
+                                textScaler: TextScaler.linear(1.3),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color:
                                         Theme.of(context).primaryColorLight)),
                             const Text('외부를 터치하면 취소 할 수 있어요',
-                                textScaleFactor: 1.0,
+                                textScaler: TextScaler.linear(1.0),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(color: Colors.grey)),
                             const SizedBox(height: 20),
@@ -366,7 +366,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                                 const SizedBox(width: 16),
                                 Text(
                                   '운동부위:',
-                                  textScaleFactor: 2.0,
+                                  textScaler: TextScaler.linear(2.0),
                                   textAlign: TextAlign.start,
                                   style: TextStyle(
                                       color:
@@ -381,7 +381,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                                 const SizedBox(width: 16),
                                 Text(
                                   '카테고리:',
-                                  textScaleFactor: 2.0,
+                                  textScaler: TextScaler.linear(2.0),
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                       color:
@@ -499,7 +499,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
               }
             },
             child: Text(_customExUsed == true ? "존재하는 운동" : "커스텀 운동 추가",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
@@ -584,7 +584,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                           Expanded(
                             child: Text(
                               exuniq[index].name,
-                              textScaleFactor: 1.4,
+                              textScaler: TextScaler.linear(1.4),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
@@ -748,7 +748,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                                 provider.tags.indexOf("All") != -1
                                     ? "운동부위"
                                     : provider.tags.toString().replaceAll('[', '').replaceAll(']', ''),
-                                textScaleFactor: 1.5,
+                                textScaler: TextScaler.linear(1.5),
                                 style: TextStyle(
                                     color: provider.filtmenu == 1
                                         ? Theme.of(context).highlightColor
@@ -777,7 +777,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                                 provider.tags2.indexOf("All") != -1
                                     ? "운동유형"
                                     : provider.tags2.toString().replaceAll('[', '').replaceAll(']', ''),
-                                textScaleFactor: 1.5,
+                                textScaler: TextScaler.linear(1.5),
                                 style: TextStyle(
                                     color: provider.filtmenu == 2
                                         ? Theme.of(context).highlightColor

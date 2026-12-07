@@ -82,13 +82,13 @@ class _SignUpPageState extends State<SignUpPage> {
 
     _heightUnitList = <String, Widget>{
       "cm": Text("cm",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userHeightUnitCtrl == "cm"
                   ? Theme.of(context).highlightColor
                   : Theme.of(context).primaryColorLight)),
       "inch": Text("inch",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userHeightUnitCtrl == "inch"
                   ? Theme.of(context).highlightColor
@@ -96,13 +96,13 @@ class _SignUpPageState extends State<SignUpPage> {
     };
     _weightUnitList = <String, Widget>{
       "kg": Text("kg",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userWeightUnitCtrl == "kg"
                   ? Theme.of(context).highlightColor
                   : Theme.of(context).primaryColorLight)),
       "lb": Text("lb",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userWeightUnitCtrl == "lb"
                   ? Theme.of(context).highlightColor
@@ -111,13 +111,13 @@ class _SignUpPageState extends State<SignUpPage> {
 
     _genderList = <bool, Widget>{
       true: Text("남성",
-          textScaleFactor: 2.5,
+          textScaler: TextScaler.linear(2.5),
           style: TextStyle(
               color: _userGenderCtrl == true
                   ? Theme.of(context).highlightColor
                   : Theme.of(context).primaryColorLight)),
       false: Text("여성",
-          textScaleFactor: 2.5,
+          textScaler: TextScaler.linear(2.5),
           style: TextStyle(
               color: _userGenderCtrl == false
                   ? Theme.of(context).highlightColor
@@ -221,10 +221,10 @@ class _SignUpPageState extends State<SignUpPage> {
               child: SizedBox(),
             ),
             Text("회원가입을 진행할게요",
-                textScaleFactor: 2.5,
+                textScaler: TextScaler.linear(2.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
             Text("어떻게 불러드릴까요?",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorDark)),
             const SizedBox(
               height: 12,
@@ -264,11 +264,11 @@ class _SignUpPageState extends State<SignUpPage> {
                     child: SizedBox(),
                   ),
                   Text("성별을 선택해주세요",
-                      textScaleFactor: 2.5,
+                      textScaler: TextScaler.linear(2.5),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   Text("성별에 따라 추천 무게가 달라져요",
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorDark)),
                   const SizedBox(
@@ -299,11 +299,11 @@ class _SignUpPageState extends State<SignUpPage> {
                     child: SizedBox(),
                   ),
                   Text("키, 몸무게를 입력해주세요",
-                      textScaleFactor: 2.5,
+                      textScaler: TextScaler.linear(2.5),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   Text("신체에 따라 추천 프로그램이 달라져요",
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorDark)),
                   const SizedBox(
@@ -358,11 +358,11 @@ class _SignUpPageState extends State<SignUpPage> {
                     child: SizedBox(),
                   ),
                   Text("사진을 설정해주세요",
-                      textScaleFactor: 2.5,
+                      textScaler: TextScaler.linear(2.5),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   Text("사진을 클릭하면 변경 할 수 있어요",
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorDark)),
                   const SizedBox(
@@ -416,11 +416,11 @@ class _SignUpPageState extends State<SignUpPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: <Widget>[
                   Text("추천 목표치를 설정했어요",
-                      textScaleFactor: 2.0,
+                      textScaler: TextScaler.linear(2.0),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   Text("1RM 입력은 추후 가능해요",
-                      textScaleFactor: 1.5,
+                      textScaler: TextScaler.linear(1.5),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorDark)),
                   const SizedBox(
@@ -437,7 +437,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             width: 120,
                             child: Text(
                               "운동",
-                              textScaleFactor: 1.5,
+                              textScaler: TextScaler.linear(1.5),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                               ),
@@ -445,7 +445,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         SizedBox(
                             width: 70,
                             child: Text("1RM",
-                                textScaleFactor: 1.5,
+                                textScaler: TextScaler.linear(1.5),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -453,7 +453,7 @@ class _SignUpPageState extends State<SignUpPage> {
                         SizedBox(
                             width: 80,
                             child: Text("목표",
-                                textScaleFactor: 1.5,
+                                textScaler: TextScaler.linear(1.5),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -510,7 +510,7 @@ class _SignUpPageState extends State<SignUpPage> {
               width: 120,
               child: Text(
                 Exercises.name,
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
             ),

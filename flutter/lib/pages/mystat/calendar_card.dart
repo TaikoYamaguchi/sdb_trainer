@@ -400,7 +400,7 @@ class _CalendarCardState extends State<CalendarCard> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text("훈련 ${index + 1}",
-                  textScaleFactor: 1.5,
+                  textScaler: TextScaler.linear(1.5),
                   style: TextStyle(color: Theme.of(context).primaryColorLight)),
             ),
             Padding(
@@ -517,7 +517,7 @@ class _CalendarCardState extends State<CalendarCard> {
                           children: [
                             Text(
                               exuniq[index].name,
-                              textScaleFactor: 1.3,
+                              textScaler: TextScaler.linear(1.3),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
@@ -529,7 +529,7 @@ class _CalendarCardState extends State<CalendarCard> {
                                     exuniq[index].isCardio
                                         ? "Total: ${totalDistance}km/${Duration(seconds: totalTime.toInt()).toString().split('.')[0]}"
                                         : "${"1RM: " + exuniq[index].onerm.toStringAsFixed(1)}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
-                                    textScaleFactor: 1.0,
+                                    textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(
                                         color: Color(0xFF717171))),
                               ],

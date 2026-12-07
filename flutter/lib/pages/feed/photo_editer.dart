@@ -103,7 +103,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
             children: [
               Text(
                 "사진 편집",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
             ],
@@ -499,7 +499,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                       padding:
                           const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 20.0),
                       child: Text("사진을 올릴 방법을 고를 수 있어요",
-                          textScaleFactor: 1.3,
+                          textScaler: TextScaler.linear(1.3),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                     ),
@@ -532,7 +532,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                                       size: 24,
                                       color: Theme.of(context).highlightColor),
                                   Text('촬영',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .highlightColor)),
@@ -566,7 +566,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
                                       size: 24,
                                       color: Theme.of(context).highlightColor),
                                   Text('갤러리',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .highlightColor)),

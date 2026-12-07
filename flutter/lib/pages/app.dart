@@ -147,7 +147,7 @@ class _AppState extends State<App> {
                                           children: [
                                             Text(
                                               notificationdata.title,
-                                              textScaleFactor: 1.8,
+                                              textScaler: TextScaler.linear(1.8),
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .primaryColorLight),
@@ -155,7 +155,7 @@ class _AppState extends State<App> {
                                             Text(
                                               notificationdata.date!
                                                   .substring(2, 10),
-                                              textScaleFactor: 1.0,
+                                              textScaler: TextScaler.linear(1.0),
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .primaryColorDark),
@@ -195,7 +195,7 @@ class _AppState extends State<App> {
                                       Column(
                                         children: [
                                           Text('Supero를 사랑해 주심에 감사합니다🤗',
-                                              textScaleFactor: 1.2,
+                                              textScaler: TextScaler.linear(1.2),
                                               textAlign: TextAlign.center,
                                               style: TextStyle(
                                                   color: Theme.of(context)
@@ -233,7 +233,7 @@ class _AppState extends State<App> {
                                     },
                                   ),
                                   Text('다음부터 보지 않기',
-                                      textScaleFactor: 1.2,
+                                      textScaler: TextScaler.linear(1.2),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: Theme.of(context)

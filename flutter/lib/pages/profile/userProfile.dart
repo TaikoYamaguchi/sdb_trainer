@@ -141,7 +141,7 @@ class _UserProfileState extends State<UserProfile> {
               }
             },
             child: Text("탈퇴",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
@@ -181,7 +181,7 @@ class _UserProfileState extends State<UserProfile> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(_userProvider.userdata.nickname,
-                                textScaleFactor: 1.1,
+                                textScaler: TextScaler.linear(1.1),
                                 style: TextStyle(
                                     color:
                                         Theme.of(context).primaryColorLight)),
@@ -210,7 +210,7 @@ class _UserProfileState extends State<UserProfile> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text("소개글 변경하기",
-                                textScaleFactor: 1.1,
+                                textScaler: TextScaler.linear(1.1),
                                 style: TextStyle(
                                     color:
                                         Theme.of(context).primaryColorLight)),
@@ -240,7 +240,7 @@ class _UserProfileState extends State<UserProfile> {
                               "${_userProvider.userdata.height.toString() +
                                   _userProvider.userdata.height_unit}/${_userProvider.userdata.bodyStats.last.weight}" +
                                   _userProvider.userdata.weight_unit,
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -260,7 +260,7 @@ class _UserProfileState extends State<UserProfile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(_userProvider.userdata.isMan ? "남성" : "여성",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Container(),
@@ -281,7 +281,7 @@ class _UserProfileState extends State<UserProfile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           const Text("회원탈퇴",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(color: Colors.grey)),
                           Icon(Icons.chevron_right,
                               color: Theme.of(context).primaryColorDark),

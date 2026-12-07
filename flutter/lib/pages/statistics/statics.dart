@@ -88,7 +88,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
           0: Padding(
               padding: const EdgeInsets.all(5.0),
               child: Text("달력",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(
                     color: page == 0
                         ? Theme.of(context).highlightColor
@@ -97,7 +97,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
           1: Padding(
               padding: const EdgeInsets.all(5.0),
               child: Text("몸무게",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(
                     color: page == 1
                         ? Theme.of(context).highlightColor
@@ -262,7 +262,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
             return Row(
               children: [
                 Text("기록",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight)),
               ],
@@ -326,12 +326,12 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text("몸무게를 기록해 보세요",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
                                 const Text("목표치를 기록하고 달성 할 수 있어요",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(color: Colors.grey)),
                               ],
                             ),
@@ -361,7 +361,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                         padding: const EdgeInsets.only(
                             left: 24.0, top: 4.0, bottom: 4.0),
                         child: Text("몸무게 차트",
-                            textScaleFactor: 1.7,
+                            textScaler: TextScaler.linear(1.7),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                       ),
@@ -521,7 +521,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
             contentPadding: const EdgeInsets.all(12.0),
             title: Text(
               weightChange,
-              textScaleFactor: 2.0,
+              textScaler: TextScaler.linear(2.0),
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).primaryColorLight),
             ),
@@ -529,7 +529,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(weightSuccess,
-                    textScaleFactor: 1.3,
+                    textScaler: TextScaler.linear(1.3),
                     textAlign: TextAlign.center,
                     style: const TextStyle(color: Colors.grey)),
                 _bodyWeightChartWidget(context),
@@ -553,7 +553,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                     padding: const EdgeInsets.all(12.0),
                   ),
                   child: Text('닫기',
-                      textScaleFactor: 1.7,
+                      textScaler: TextScaler.linear(1.7),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   onPressed: () {
@@ -790,7 +790,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   width: deviceWidth / 3 - 20,
                   child: const Text(
                     "날짜",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Colors.grey,
                       fontWeight: FontWeight.bold,
@@ -804,7 +804,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                     padding: EdgeInsets.all(8.0),
                     child: Text(
                       "몸무게",
-                      textScaleFactor: 1.1,
+                      textScaler: TextScaler.linear(1.1),
                       style: TextStyle(
                         color: Colors.grey,
                         fontWeight: FontWeight.bold,
@@ -817,7 +817,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   width: deviceWidth / 3 - 20,
                   child: const Text(
                     "목표",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Colors.grey,
                       fontWeight: FontWeight.bold,
@@ -883,7 +883,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                 SizedBox(
                   width: deviceWidth / 3 - 20,
                   child: Text(bodyStat.date.substring(0, 10),
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style: const TextStyle(color: Colors.grey),
                       textAlign: TextAlign.center),
                 ),
@@ -894,7 +894,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                     child: Text(
                         bodyStat.weight.toStringAsFixed(1) +
                             "${userdata.weight_unit}",
-                        textScaleFactor: 1.3,
+                        textScaler: TextScaler.linear(1.3),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight),
                         textAlign: TextAlign.center),
@@ -905,7 +905,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                   child: Text(
                       (bodyStat.weight_goal?.toStringAsFixed(1) ?? '—') +
                           "${userdata.weight_unit}",
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorLight),
                       textAlign: TextAlign.center),
@@ -984,7 +984,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text("훈련 ${index + 1}",
-                  textScaleFactor: 1.5,
+                  textScaler: TextScaler.linear(1.5),
                   style: TextStyle(color: Theme.of(context).primaryColorLight)),
             ),
             Padding(
@@ -1100,7 +1100,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                           children: [
                             Text(
                               exuniq[index].name,
-                              textScaleFactor: 1.3,
+                              textScaler: TextScaler.linear(1.3),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
@@ -1112,7 +1112,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                                     exuniq[index].isCardio
                                         ? "Total: ${totalDistance}km/${Duration(seconds: totalTime.toInt()).toString().split('.')[0]}"
                                         : "${"1RM: " + exuniq[index].onerm.toStringAsFixed(1)}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
-                                    textScaleFactor: 1.0,
+                                    textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(
                                         color: Color(0xFF717171))),
                               ],

@@ -54,7 +54,7 @@ class _FriendHistoryState extends State<FriendHistory>
           ),
           title: Text(
             widget.sdbdata.nickname!,
-            textScaleFactor: 2.0,
+            textScaler: TextScaler.linear(2.0),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           actions: [
@@ -84,7 +84,7 @@ class _FriendHistoryState extends State<FriendHistory>
                         padding: const EdgeInsets.only(
                             right: 12.0, left: 8.0, bottom: 4.0, top: 8.0),
                         child: Text(_isEdited == false ? "수정" : "완료",
-                            textScaleFactor: 1.8,
+                            textScaler: TextScaler.linear(1.8),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColor)),
                       ),
@@ -280,7 +280,7 @@ class _FriendHistoryState extends State<FriendHistory>
                       const SizedBox(width: 8.0),
                       Expanded(
                         child: Text(exuniq[index].name,
-                            textScaleFactor: 1.4,
+                            textScaler: TextScaler.linear(1.4),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                       ),
@@ -363,7 +363,7 @@ class _FriendHistoryState extends State<FriendHistory>
                         width: 25,
                         child: Text(
                           "Set",
-                          textScaleFactor: 1.0,
+                          textScaler: TextScaler.linear(1.0),
                           style: TextStyle(
                             color: Colors.grey,
                           ),
@@ -377,7 +377,7 @@ class _FriendHistoryState extends State<FriendHistory>
                     width: 70,
                     child: Text(
                       "Weight(${_userProvider.userdata.weight_unit})",
-                      textScaleFactor: 1.0,
+                      textScaler: TextScaler.linear(1.0),
                       style: const TextStyle(
                         color: Colors.grey,
                       ),
@@ -388,7 +388,7 @@ class _FriendHistoryState extends State<FriendHistory>
                     width: 40,
                     child: Text(
                       "Reps",
-                      textScaleFactor: 1.0,
+                      textScaler: TextScaler.linear(1.0),
                       style: TextStyle(
                         color: Colors.grey,
                       ),
@@ -398,7 +398,7 @@ class _FriendHistoryState extends State<FriendHistory>
                     width: 70,
                     child: Text(
                       "1RM",
-                      textScaleFactor: 1.0,
+                      textScaler: TextScaler.linear(1.0),
                       style: TextStyle(
                         color: Colors.grey,
                       ),
@@ -432,7 +432,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                       width: 25,
                                       child: Text(
                                         "${index + 1}",
-                                        textScaleFactor: 1.7,
+                                        textScaler: TextScaler.linear(1.7),
                                         style: TextStyle(
                                           color: Theme.of(context)
                                               .primaryColorLight,
@@ -447,7 +447,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                 width: 70,
                                 child: Text(
                                   sets[index].weight.toStringAsFixed(1),
-                                  textScaleFactor: 1.7,
+                                  textScaler: TextScaler.linear(1.7),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                   ),
@@ -466,7 +466,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                 width: 40,
                                 child: Text(
                                   sets[index].reps.toString(),
-                                  textScaleFactor: 1.7,
+                                  textScaler: TextScaler.linear(1.7),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                   ),
@@ -478,7 +478,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                   child: (sets[index].reps != 1)
                                       ? Text(
                                           "${(sets[index].weight * (1 + sets[index].reps / 30)).toStringAsFixed(1)}",
-                                          textScaleFactor: 1.7,
+                                          textScaler: TextScaler.linear(1.7),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight),
@@ -486,7 +486,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                         )
                                       : Text(
                                           "${sets[index].weight}",
-                                          textScaleFactor: 1.7,
+                                          textScaler: TextScaler.linear(1.7),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight),
@@ -516,14 +516,14 @@ class _FriendHistoryState extends State<FriendHistory>
           //mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             const Text("",
-                textScaleFactor: 1.0,
+                textScaler: TextScaler.linear(1.0),
                 style: TextStyle(color: Color(0xFF717171))),
             const Expanded(child: SizedBox()),
             Text(
                 "1RM: " +
                     onerm.toStringAsFixed(1) +
                     "/${goal.toStringAsFixed(1)}${userdata.weight_unit}",
-                textScaleFactor: 1.2,
+                textScaler: TextScaler.linear(1.2),
                 style: const TextStyle(color: Color(0xFF717171)))
           ],
         ),
@@ -557,7 +557,7 @@ class _FriendHistoryState extends State<FriendHistory>
                         width: 25,
                         child: Text(
                           "Set",
-                          textScaleFactor: 1.0,
+                          textScaler: TextScaler.linear(1.0),
                           style: TextStyle(
                             color: Colors.grey,
                           ),
@@ -576,7 +576,7 @@ class _FriendHistoryState extends State<FriendHistory>
                           width: MediaQuery.of(context).size.width / 4,
                           child: const Text(
                             "거리(km)",
-                            textScaleFactor: 1.0,
+                            textScaler: TextScaler.linear(1.0),
                             style: TextStyle(
                               color: Colors.grey,
                             ),
@@ -586,7 +586,7 @@ class _FriendHistoryState extends State<FriendHistory>
                           width: MediaQuery.of(context).size.width / 4,
                           child: const Text(
                             "운동 시간(시:분:초)",
-                            textScaleFactor: 1.0,
+                            textScaler: TextScaler.linear(1.0),
                             style: TextStyle(
                               color: Colors.grey,
                             ),
@@ -616,7 +616,7 @@ class _FriendHistoryState extends State<FriendHistory>
                               width: 25,
                               child: Text(
                                 "${index + 1}",
-                                textScaleFactor: 1.7,
+                                textScaler: TextScaler.linear(1.7),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -635,7 +635,7 @@ class _FriendHistoryState extends State<FriendHistory>
                               width: MediaQuery.of(context).size.width / 4,
                               child: Text(
                                 sets[index].weight.toStringAsFixed(1),
-                                textScaleFactor: 1.7,
+                                textScaler: TextScaler.linear(1.7),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -648,7 +648,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                 Duration(seconds: sets[index].reps.toInt())
                                     .toString()
                                     .split('.')[0],
-                                textScaleFactor: 1.7,
+                                textScaler: TextScaler.linear(1.7),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -684,7 +684,7 @@ class _FriendHistoryState extends State<FriendHistory>
             const Expanded(child: SizedBox()),
             Text(
                 "Total: ${totalDistance}km/${Duration(seconds: totalTime.toInt()).toString().split('.')[0]}",
-                textScaleFactor: 1.0,
+                textScaler: TextScaler.linear(1.0),
                 style: const TextStyle(color: Color(0xFF717171))),
           ],
         ),

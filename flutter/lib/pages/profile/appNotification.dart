@@ -74,7 +74,7 @@ class _AppNotificationState extends State<AppNotification> {
           ),
           title: Text(
             "공지사항",
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           actions: [
@@ -136,7 +136,7 @@ class _AppNotificationState extends State<AppNotification> {
                                   padding: const EdgeInsets.all(12.0),
                                   child: Text(
                                     '''공지를 참고해주세요''',
-                                    textScaleFactor: 1.4,
+                                    textScaler: TextScaler.linear(1.4),
                                     style: TextStyle(
                                         height: 1.5,
                                         color: Theme.of(context)
@@ -188,8 +188,7 @@ class _AppNotificationState extends State<AppNotification> {
                                                                 .title,
                                                             textAlign:
                                                                 TextAlign.start,
-                                                            textScaleFactor:
-                                                                1.5,
+                                                            textScaler: TextScaler.linear(1.5),
                                                             overflow:
                                                                 TextOverflow
                                                                     .fade,
@@ -216,8 +215,7 @@ class _AppNotificationState extends State<AppNotification> {
                                                                   .date
                                                                   .substring(
                                                                       2, 10),
-                                                              textScaleFactor:
-                                                                  1.0,
+                                                              textScaler: TextScaler.linear(1.0),
                                                               style: TextStyle(
                                                                   color: Theme.of(
                                                                           context)
@@ -320,14 +318,14 @@ class _AppNotificationState extends State<AppNotification> {
                                     children: [
                                       Text(
                                         notificationdata.title,
-                                        textScaleFactor: 1.8,
+                                        textScaler: TextScaler.linear(1.8),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight),
                                       ),
                                       Text(
                                         notificationdata.date!.substring(2, 10),
-                                        textScaleFactor: 1.0,
+                                        textScaler: TextScaler.linear(1.0),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark),
@@ -361,7 +359,7 @@ class _AppNotificationState extends State<AppNotification> {
                         Column(
                           children: [
                             Text('Supero를 사랑해 주심에 감사합니다🤗',
-                                textScaleFactor: 1.2,
+                                textScaler: TextScaler.linear(1.2),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorDark)),

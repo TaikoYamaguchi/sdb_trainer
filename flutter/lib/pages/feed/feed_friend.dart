@@ -95,11 +95,11 @@ class _FeedFriendState extends State<FeedFriend> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text("친구를 찾고 추가해 보세요",
-                              textScaleFactor: 2.0,
+                              textScaler: TextScaler.linear(2.0),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Text("오른쪽 위 친구찾기를 클릭하세요",
-                              textScaleFactor: 1.3,
+                              textScaler: TextScaler.linear(1.3),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColor,
                               )),
@@ -183,7 +183,7 @@ class _FeedFriendState extends State<FeedFriend> {
                             ),
                     ),
                     Text(user.nickname,
-                        textScaleFactor: 1.5,
+                        textScaler: TextScaler.linear(1.5),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight)),
                   ])),

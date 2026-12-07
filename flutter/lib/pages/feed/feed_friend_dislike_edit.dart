@@ -51,7 +51,7 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
           ),
           title: Text(
             "차단 친구 관리",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -80,11 +80,11 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text("차단 친구가 없어요",
-                              textScaleFactor: 2.0,
+                              textScaler: TextScaler.linear(2.0),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Text("차단 친구는 여기서 관리 해요",
-                              textScaleFactor: 1.3,
+                              textScaler: TextScaler.linear(1.3),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColor,
                               ))
@@ -149,7 +149,7 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
                     ),
             ),
             Text(user.nickname,
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
           ]),
           _dislikeEditButton(user)

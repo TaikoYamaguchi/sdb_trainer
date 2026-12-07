@@ -156,12 +156,12 @@ class _WeightCardState extends State<WeightCard> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text("몸무게를 기록해 보세요",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
                                 const Text("목표치를 기록하고 달성 할 수 있어요",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(color: Colors.grey)),
                               ],
                             ),
@@ -191,7 +191,7 @@ class _WeightCardState extends State<WeightCard> {
                         padding: const EdgeInsets.only(
                             left: 24.0, top: 4.0, bottom: 4.0),
                         child: Text("몸무게 차트",
-                            textScaleFactor: 1.7,
+                            textScaler: TextScaler.linear(1.7),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                       ),
@@ -283,7 +283,7 @@ class _WeightCardState extends State<WeightCard> {
                       width: deviceWidth / 3 - 20,
                       child: const Text(
                         "날짜",
-                        textScaleFactor: 1.1,
+                        textScaler: TextScaler.linear(1.1),
                         style: TextStyle(
                           color: Colors.grey,
                           fontWeight: FontWeight.bold,
@@ -297,7 +297,7 @@ class _WeightCardState extends State<WeightCard> {
                         padding: EdgeInsets.all(8.0),
                         child: Text(
                           "몸무게",
-                          textScaleFactor: 1.1,
+                          textScaler: TextScaler.linear(1.1),
                           style: TextStyle(
                             color: Colors.grey,
                             fontWeight: FontWeight.bold,
@@ -310,7 +310,7 @@ class _WeightCardState extends State<WeightCard> {
                       width: deviceWidth / 3 - 20,
                       child: const Text(
                         "목표",
-                        textScaleFactor: 1.1,
+                        textScaler: TextScaler.linear(1.1),
                         style: TextStyle(
                           color: Colors.grey,
                           fontWeight: FontWeight.bold,
@@ -374,7 +374,7 @@ class _WeightCardState extends State<WeightCard> {
                 SizedBox(
                   width: deviceWidth / 3 - 20,
                   child: Text(bodyStat.date.substring(0, 10),
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style: const TextStyle(color: Colors.grey),
                       textAlign: TextAlign.center),
                 ),
@@ -385,7 +385,7 @@ class _WeightCardState extends State<WeightCard> {
                     child: Text(
                         bodyStat.weight.toStringAsFixed(1) +
                             "${userdata.weight_unit}",
-                        textScaleFactor: 1.3,
+                        textScaler: TextScaler.linear(1.3),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight),
                         textAlign: TextAlign.center),
@@ -396,7 +396,7 @@ class _WeightCardState extends State<WeightCard> {
                   child: Text(
                       (bodyStat.weight_goal?.toStringAsFixed(1) ?? '—') +
                           "${userdata.weight_unit}",
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       style:
                       TextStyle(color: Theme.of(context).primaryColorLight),
                       textAlign: TextAlign.center),

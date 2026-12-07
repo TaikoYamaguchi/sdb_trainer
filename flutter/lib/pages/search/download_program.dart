@@ -123,12 +123,12 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(widget.program.category.toString(),
-                                    textScaleFactor: 0.5,
+                                    textScaler: TextScaler.linear(0.5),
                                     style: TextStyle(
                                         color: Theme.of(context).primaryColor,
                                         fontWeight: FontWeight.bold)),
                                 Text(widget.program.routinedata.name,
-                                    textScaleFactor: 0.7,
+                                    textScaler: TextScaler.linear(0.7),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -175,7 +175,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
       ),
       title: Text(
         "",
-        textScaleFactor: 2.7,
+        textScaler: TextScaler.linear(2.7),
         style: TextStyle(
           color: Theme.of(context).primaryColorLight,
         ),
@@ -220,7 +220,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                           width: MediaQuery.of(context).size.width / 5,
                           child: Center(
                             child: Text("기간",
-                                textScaleFactor: 1.3,
+                                textScaler: TextScaler.linear(1.3),
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold)),
@@ -231,7 +231,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                         child: Center(
                           child: Text(
                               '${widget.program.routinedata.exercises[0].plans.length.toString()}일',
-                              textScaleFactor: 1.2,
+                              textScaler: TextScaler.linear(1.2),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                         ),
@@ -245,7 +245,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                           width: MediaQuery.of(context).size.width / 5,
                           child: Center(
                             child: Text("난이도",
-                                textScaleFactor: 1.3,
+                                textScaler: TextScaler.linear(1.3),
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold)),
@@ -255,7 +255,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                         width: MediaQuery.of(context).size.width / 5,
                         child: Center(
                           child: Text('${item_map[widget.program.level]}',
-                              textScaleFactor: 1.2,
+                              textScaler: TextScaler.linear(1.2),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                         ),
@@ -285,7 +285,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                             child: Center(
                                 child: Text(
                                     " ${widget.program.subscribe.toString()}",
-                                    textScaleFactor: 1.3,
+                                    textScaler: TextScaler.linear(1.3),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)))),
@@ -302,7 +302,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
         padding: const EdgeInsets.all(12.0),
         alignment: Alignment.centerLeft,
         child: Text("프로그램 설명",
-            textScaleFactor: 1.6,
+            textScaler: TextScaler.linear(1.6),
             style: TextStyle(
                 color: Theme.of(context).primaryColorLight,
                 fontWeight: FontWeight.bold)),
@@ -314,7 +314,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
         child: Text(widget.program.routinedata.routine_time,
             maxLines: _isTextExpanded ? null : 5,
             overflow: TextOverflow.fade,
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight)),
       ),
       if (isTextOverflow)
@@ -340,7 +340,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                             size: 24, color: Theme.of(context).primaryColor),
                     Text(
                       _isTextExpanded ? '접기' : '더 보기',
-                      textScaleFactor: 1.4,
+                      textScaler: TextScaler.linear(1.4),
                       style: TextStyle(
                         color: Theme.of(context).primaryColor,
                         fontWeight: FontWeight.bold,
@@ -359,7 +359,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
         padding: const EdgeInsets.all(12.0),
         alignment: Alignment.centerLeft,
         child: Text("프로그램 세부사항",
-            textScaleFactor: 1.6,
+            textScaler: TextScaler.linear(1.6),
             style: TextStyle(
                 color: Theme.of(context).primaryColorLight,
                 fontWeight: FontWeight.bold)),
@@ -423,7 +423,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                   ),
                   Text(
                     '${plandata.progress % 7 + 1}일',
-                    textScaleFactor: 1.8,
+                    textScaler: TextScaler.linear(1.8),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight),
                   ),
@@ -479,7 +479,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                           ),
                           Text(
                             '오늘은 휴식데이!',
-                            textScaleFactor: 2.0,
+                            textScaler: TextScaler.linear(2.0),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight),
                           ),
@@ -521,7 +521,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                       children: [
                                         Text(
                                           inplandata[index].name,
-                                          textScaleFactor: 1.6,
+                                          textScaler: TextScaler.linear(1.6),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight),
@@ -529,7 +529,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                         Expanded(
                                           child: Text(
                                             '기준: ${inplandata[index].ref_name}',
-                                            textScaleFactor: 1.1,
+                                            textScaler: TextScaler.linear(1.1),
                                             overflow: TextOverflow.ellipsis,
                                             textAlign: TextAlign.right,
                                             style: TextStyle(
@@ -553,7 +553,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                                   const EdgeInsets.all(8.0),
                                               child: Text(
                                                 '각자의 기준 운동 1rm X 무게비(%)로 운동 중량이 설정됩니다. 내 ${inplandata[index].ref_name} 1rm: ${refinfo.onerm.toStringAsFixed(0)}',
-                                                textScaleFactor: 1.2,
+                                                textScaler: TextScaler.linear(1.2),
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight),
@@ -612,7 +612,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                             return Text(
                                               '기준 1rm   X   ${(inplandata[index].sets[setindex].weight).toStringAsFixed(0)}%    X    ${inplandata[index].sets[setindex].reps}회',
                                               textAlign: TextAlign.right,
-                                              textScaleFactor: 1.4,
+                                              textScaler: TextScaler.linear(1.4),
                                               style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorLight,
@@ -673,7 +673,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
         child: ChoiceChip(
           label: Text(
             '${i + 1}주차',
-            textScaleFactor: 1.2,
+            textScaler: TextScaler.linear(1.2),
           ),
           labelStyle: TextStyle(
               color: _famousdataProvider.week == i
@@ -729,13 +729,13 @@ class _ProgramDownloadState extends State<ProgramDownload> {
           if (count == 0) {
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
           } else
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
           return result;
@@ -857,7 +857,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                 _showMyDialog();
               },
               child: Text("시작하기",
-                  textScaleFactor: 1.7,
+                  textScaler: TextScaler.linear(1.7),
                   style: TextStyle(color: Theme.of(context).highlightColor)))),
     );
   }
@@ -905,17 +905,17 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               Container(
                 child: Text(
                   '본인의 1rm이 맞나요? ',
-                  textScaleFactor: 2.0,
+                  textScaler: TextScaler.linear(2.0),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).primaryColorLight),
                 ),
               ),
               Text('아니라면 값을 수정 해주세요',
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).primaryColorLight)),
               Text('외부를 터치하면 취소 할 수 있어요',
-                  textScaleFactor: 1.0,
+                  textScaler: TextScaler.linear(1.0),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).primaryColorDark)),
               Row(
@@ -927,7 +927,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                       child: Center(
                         child: Text(
                           "운동",
-                          textScaleFactor: 1.5,
+                          textScaler: TextScaler.linear(1.5),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight,
                               fontWeight: FontWeight.bold),
@@ -938,7 +938,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                       width: MediaQuery.of(context).size.width * 1 / 4,
                       child: Center(
                         child: Text("1rm",
-                            textScaleFactor: 1.5,
+                            textScaler: TextScaler.linear(1.5),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.bold),
@@ -975,12 +975,12 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               children: [
                 Text(
                   '프로그램 이름을 정해주세요',
-                  textScaleFactor: 2.0,
+                  textScaler: TextScaler.linear(2.0),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Theme.of(context).primaryColorLight),
                 ),
                 Text('외부를 터치하면 취소 할 수 있어요',
-                    textScaleFactor: 1.0,
+                    textScaler: TextScaler.linear(1.0),
                     textAlign: TextAlign.center,
                     style:
                         TextStyle(color: Theme.of(context).primaryColorDark)),
@@ -1060,7 +1060,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               }
             },
             child: Text(_customRuUsed == true ? "존재하는 이름" : "이 이름으로 저장",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -1094,7 +1094,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                 child: Center(
                   child: Text(
                     Exercises.name,
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight),
                   ),
@@ -1191,7 +1191,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               titleSetting();
             },
             child: Text("1rm 확인",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 

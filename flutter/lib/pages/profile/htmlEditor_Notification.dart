@@ -123,7 +123,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
           ),
           title: Text(
             "공지사항",
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -132,7 +132,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
 
   Widget _titleWidget() {
     return MediaQuery(
-      data: const MediaQueryData(textScaleFactor: 1.5),
+      data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
       child: TextField(
         onChanged: (value) {},
         style: TextStyle(
@@ -169,7 +169,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text("Title:",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(
                         color: Theme.of(context).primaryColorLight,
                         fontWeight: FontWeight.bold)),
@@ -182,7 +182,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text("Contents:",
-                  textScaleFactor: 1.5,
+                  textScaler: TextScaler.linear(1.5),
                   style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold)),

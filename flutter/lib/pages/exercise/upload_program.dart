@@ -103,7 +103,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
           ),
           title: Text(
             "나의 Program 공유",
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             style: TextStyle(
               color: Theme.of(context).primaryColorLight,
             ),
@@ -122,7 +122,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                 padding: const EdgeInsets.all(12.0),
                 alignment: Alignment.centerLeft,
                 child: Text("Program 이름:",
-                    textScaleFactor: 2.1,
+                    textScaler: TextScaler.linear(2.1),
                     style: TextStyle(
                         color: Theme.of(context).primaryColorLight,
                         fontWeight: FontWeight.bold)),
@@ -134,7 +134,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("Program 난이도:",
-                        textScaleFactor: 2.1,
+                        textScaler: TextScaler.linear(2.1),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
                             fontWeight: FontWeight.bold)),
@@ -186,7 +186,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("Program 목적:",
-                        textScaleFactor: 2.1,
+                        textScaler: TextScaler.linear(2.1),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
                             fontWeight: FontWeight.bold)),
@@ -198,7 +198,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                 padding: const EdgeInsets.all(12.0),
                 alignment: Alignment.centerLeft,
                 child: Text("Program 설명:",
-                    textScaleFactor: 1.7,
+                    textScaler: TextScaler.linear(1.7),
                     style: TextStyle(
                         color: Theme.of(context).primaryColorLight,
                         fontWeight: FontWeight.bold)),
@@ -334,7 +334,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                       padding:
                           const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 20.0),
                       child: Text("사진을 올릴 방법을 고를 수 있어요",
-                          textScaleFactor: 1.3,
+                          textScaler: TextScaler.linear(1.3),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                     ),
@@ -367,7 +367,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                                     color: Theme.of(context).primaryColorLight,
                                   ),
                                   Text('촬영',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                         color:
                                             Theme.of(context).primaryColorLight,
@@ -400,7 +400,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
                                       color:
                                           Theme.of(context).primaryColorLight),
                                   Text('갤러리',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .primaryColorLight)),
@@ -463,7 +463,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
               ),
               onPressed: _busy || _needsInspection ? null : _submitProgram,
               child: _busy ? LinearProgressIndicator(value: _progress) : Text(_createdId == null ? "운동 등록" : "이미지 업로드 재시도",
-                  textScaleFactor: 1.7,
+                  textScaler: TextScaler.linear(1.7),
                   style:
                       TextStyle(color: Theme.of(context).primaryColorLight)))),
     );

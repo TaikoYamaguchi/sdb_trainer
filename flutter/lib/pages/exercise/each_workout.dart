@@ -75,7 +75,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
           children: [
             const Text(
               "+버튼을 눌러 원하는 운동을 추가 하세요",
-              textScaleFactor: 1.7,
+              textScaler: TextScaler.linear(1.7),
               style: TextStyle(color: Colors.white),
             ),
             const SizedBox(
@@ -98,7 +98,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         children: [
           const Text(
             "이곳에 검색하여 원하는 운동을 찾고,",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -122,7 +122,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         children: [
           const Text(
             "운동을 클릭하여 원하는 운동을 추가한 뒤,",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -146,7 +146,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         children: [
           const Text(
             "이곳을 눌러 Routine 수정을 완료하세요",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Colors.white),
           ),
           const SizedBox(
@@ -202,7 +202,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                 builder: (builder, provider, child) {
               return Text(
                 provider.workoutdata.routinedatas[widget.rindex].name,
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               );
             }),
@@ -555,7 +555,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                                       children: [
                                                         Text(
                                                           exlist[index].name,
-                                                          textScaleFactor: 1.7,
+                                                          textScaler: TextScaler.linear(1.7),
                                                           style: TextStyle(
                                                               color: curItem
                                                                   ? Colors.black
@@ -571,8 +571,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                                                 children: [
                                                                   Text(
                                                                       "휴식: ${exlist[index].rest}",
-                                                                      textScaleFactor:
-                                                                          1.0,
+                                                                      textScaler: TextScaler.linear(1.0),
                                                                       style: const TextStyle(
                                                                           color: Color(
                                                                               0xFF717171))),
@@ -702,13 +701,13 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text("이곳을 눌러보세요",
-                                      textScaleFactor: 1.5,
+                                      textScaler: TextScaler.linear(1.5),
                                       style: TextStyle(
                                         color:
                                             Theme.of(context).primaryColorLight,
                                       )),
                                   const Text("운동을 추가 할 수 있어요",
-                                      textScaleFactor: 1.1,
+                                      textScaler: TextScaler.linear(1.1),
                                       style: TextStyle(
                                         color: Colors.grey,
                                       )),
@@ -829,7 +828,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                     builder: (builder, provider, child) {
                   return Text(
                     provider.workoutdata.routinedatas[widget.rindex].name,
-                    textScaleFactor: 1.3,
+                    textScaler: TextScaler.linear(1.3),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight),
                   );

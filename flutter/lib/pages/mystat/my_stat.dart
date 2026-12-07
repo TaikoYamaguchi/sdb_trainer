@@ -62,7 +62,7 @@ class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
             return Row(
               children: [
                 Text("분석",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight)),
               ],

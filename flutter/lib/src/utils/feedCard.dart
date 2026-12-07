@@ -229,7 +229,7 @@ class FeedCardState extends State<FeedCard> {
                       ? const Padding(
                           padding: EdgeInsets.only(left: 4.0),
                           child: Text("차단된 사용자 입니다",
-                              textScaleFactor: 1.0,
+                              textScaler: TextScaler.linear(1.0),
                               style: TextStyle(color: Colors.grey)))
                       : RepaintBoundary(
                           key: repaintkey,
@@ -311,7 +311,7 @@ class FeedCardState extends State<FeedCard> {
                                                         children: [
                                                           Text(
                                                             SDBdata.nickname,
-                                                            textScaleFactor: 1.6,
+                                                            textScaler: TextScaler.linear(1.6),
                                                             style: TextStyle(
                                                                 color: Theme.of(
                                                                         context)
@@ -324,8 +324,7 @@ class FeedCardState extends State<FeedCard> {
                                                                     right: 4.0),
                                                             child: Text(
                                                                 time_calculate,
-                                                                textScaleFactor:
-                                                                    1.1,
+                                                                textScaler: TextScaler.linear(1.1),
                                                                 style:
                                                                     const TextStyle(
                                                                         color: Colors
@@ -375,7 +374,7 @@ class FeedCardState extends State<FeedCard> {
                                           Expanded(
                                             child: Text(
                                               "운동",
-                                              textScaleFactor: 1.1,
+                                              textScaler: TextScaler.linear(1.1),
                                               style: TextStyle(
                                                 color: Colors.grey,
                                               ),
@@ -384,7 +383,7 @@ class FeedCardState extends State<FeedCard> {
                                           SizedBox(
                                               width: 50,
                                               child: Text("세트",
-                                                  textScaleFactor: 1.1,
+                                                  textScaler: TextScaler.linear(1.1),
                                                   style: TextStyle(
                                                     color: Colors.grey,
                                                   ),
@@ -392,7 +391,7 @@ class FeedCardState extends State<FeedCard> {
                                           SizedBox(
                                               width: 70,
                                               child: Text("1rm",
-                                                  textScaleFactor: 1.1,
+                                                  textScaler: TextScaler.linear(1.1),
                                                   style: TextStyle(
                                                     color: Colors.grey,
                                                   ),
@@ -444,7 +443,7 @@ class FeedCardState extends State<FeedCard> {
                                         children: [
                                           SDBdata.isVisible == false
                                               ? const Text("숨겨진 피드",
-                                                  textScaleFactor: 1.1,
+                                                  textScaler: TextScaler.linear(1.1),
                                                   style:
                                                       TextStyle(color: Colors.grey))
                                               : Container(),
@@ -491,7 +490,7 @@ class FeedCardState extends State<FeedCard> {
                                                                   .toList()[0]
                                                                   .nickname +
                                                               "님 외 ${SDBdata.like.length - 1}명이 좋아합니다",
-                                                      textScaleFactor: 1.1,
+                                                      textScaler: TextScaler.linear(1.1),
                                                       style: const TextStyle(
                                                           color: Colors.grey))
                                                 ],
@@ -570,7 +569,7 @@ class FeedCardState extends State<FeedCard> {
               ),
               onPressed: _editing || _inspectEdit ? null : submitExChange,
               child: _editing ? LinearProgressIndicator(value: _uploadProgress) : Text("운동 제출",
-                  textScaleFactor: 1.1,
+                  textScaler: TextScaler.linear(1.1),
                   style: TextStyle(color: Theme.of(context).highlightColor)))),
     );
   }
@@ -1205,7 +1204,7 @@ class FeedCardState extends State<FeedCard> {
                       padding:
                           const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 20.0),
                       child: Text("사진을 올릴 방법을 고를 수 있어요",
-                          textScaleFactor: 1.3,
+                          textScaler: TextScaler.linear(1.3),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                     ),
@@ -1245,7 +1244,7 @@ class FeedCardState extends State<FeedCard> {
                                       size: 24,
                                       color: Theme.of(context).highlightColor),
                                   Text('촬영',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .highlightColor)),
@@ -1287,7 +1286,7 @@ class FeedCardState extends State<FeedCard> {
                                       size: 24,
                                       color: Theme.of(context).highlightColor),
                                   Text('갤러리',
-                                      textScaleFactor: 1.3,
+                                      textScaler: TextScaler.linear(1.3),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .highlightColor)),
@@ -1342,7 +1341,7 @@ class FeedCardState extends State<FeedCard> {
         ? const Padding(
             padding: EdgeInsets.only(left: 4.0),
             child: Text("차단된 사용자 입니다",
-                textScaleFactor: 1.0, style: TextStyle(color: Colors.grey)))
+                textScaler: TextScaler.linear(1.0), style: TextStyle(color: Colors.grey)))
         : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1389,10 +1388,10 @@ class FeedCardState extends State<FeedCard> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(Comment.writer_nickname,
-                                textScaleFactor: 1.0,
+                                textScaler: TextScaler.linear(1.0),
                                 style: const TextStyle(color: Colors.grey)),
                             Text(Comment.content,
-                                textScaleFactor: 1.1,
+                                textScaler: TextScaler.linear(1.1),
                                 style: TextStyle(
                                     color:
                                         Theme.of(context).primaryColorLight)),
@@ -1415,7 +1414,7 @@ class FeedCardState extends State<FeedCard> {
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 0.0, vertical: 6.0),
                                 child: Text("답글 달기",
-                                    textScaleFactor: 0.9,
+                                    textScaler: TextScaler.linear(0.9),
                                     style: TextStyle(color: Colors.grey)),
                               ),
                             ),
@@ -1518,7 +1517,7 @@ class FeedCardState extends State<FeedCard> {
             padding:
                 const EdgeInsets.symmetric(horizontal: 10.0, vertical: 10.0),
             child: Text(text,
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
           ),
         )
@@ -1542,7 +1541,7 @@ class FeedCardState extends State<FeedCard> {
                         color: Theme.of(context).primaryColorLight,
                         size: 24.0)),
                 Text(_commentListbyId.length.toString(),
-                    textScaleFactor: 1.3,
+                    textScaler: TextScaler.linear(1.3),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight))
               ],
@@ -1669,7 +1668,7 @@ class FeedCardState extends State<FeedCard> {
                         color: Theme.of(context).primaryColorLight,
                         size: 24.0)),
                 Text(SDBdata.image.length.toString(),
-                    textScaleFactor: 1.3,
+                    textScaler: TextScaler.linear(1.3),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight))
               ],
@@ -1713,13 +1712,13 @@ class FeedCardState extends State<FeedCard> {
           if (count == 0) {
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
           } else
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
           return result;
@@ -1810,7 +1809,7 @@ class FeedCardState extends State<FeedCard> {
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: Text("차단하기",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
@@ -1824,7 +1823,7 @@ class FeedCardState extends State<FeedCard> {
             ),
             backgroundColor: Theme.of(context).cardColor,
             title: Text('사용자를 차단 할 수 있어요',
-                textScaleFactor: 2.0,
+                textScaler: TextScaler.linear(2.0),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
             content: Container(
@@ -1832,13 +1831,13 @@ class FeedCardState extends State<FeedCard> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('피드와 댓글을 모두 차단 할 수 있어요',
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   const Text(
                     '친구 관리에서 다시 차단 해제 할 수 있어요',
-                    textScaleFactor: 1.0,
+                    textScaler: TextScaler.linear(1.0),
                     style: TextStyle(color: Colors.grey),
                   )
                 ],
@@ -1949,7 +1948,7 @@ class FeedCardState extends State<FeedCard> {
               child: Container(
                 child: Text(
                   Exercises.name,
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(color: Theme.of(context).primaryColorLight),
                 ),
               ),
@@ -1958,7 +1957,7 @@ class FeedCardState extends State<FeedCard> {
               width: 50,
               child: Text(
                 Exercises.sets.length.toString(),
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
                 textAlign: TextAlign.center,
               ),
@@ -1971,7 +1970,7 @@ class FeedCardState extends State<FeedCard> {
                         ? "${cardioValueSec ~/ 60}분"
                         : "$cardioValueSec초"
                     : Exercises.onerm.toStringAsFixed(1),
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
                 textAlign: TextAlign.center,
               ),
@@ -2090,7 +2089,7 @@ class FeedCardState extends State<FeedCard> {
                                                             left: 5.0),
                                                     child: Text(
                                                       userLikesEmail.nickname,
-                                                      textScaleFactor: 1.5,
+                                                      textScaler: TextScaler.linear(1.5),
                                                       style: TextStyle(
                                                           color: Theme.of(
                                                                   context)

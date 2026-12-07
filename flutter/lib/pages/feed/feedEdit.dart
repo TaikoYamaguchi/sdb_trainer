@@ -59,7 +59,7 @@ class _FeedEditState extends State<FeedEdit> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text("피드 수정",
-                      textScaleFactor: 1.7,
+                      textScaler: TextScaler.linear(1.7),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                 ],
@@ -73,7 +73,7 @@ class _FeedEditState extends State<FeedEdit> {
             globalKey.currentState!.submitExChange();
             // Respond to button press
           },
-          label: const Text("운동 제출 하기", textScaleFactor: 1.5),
+          label: const Text("운동 제출 하기", textScaler: TextScaler.linear(1.5)),
         ),
         floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
         body: Center(

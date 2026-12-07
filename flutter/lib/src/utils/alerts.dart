@@ -230,7 +230,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               _bodyStater.change(1);
             },
             child: Text("바로 운동 하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -270,7 +270,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: Text("삭제",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -293,7 +293,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text("편집 취소 하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -317,7 +317,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text("운동 시작 하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -341,7 +341,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text(eindex == 1 ? "운동을 업로드 하는 중..." : "모든 운동 종료",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -365,7 +365,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text("커스텀 운동 삭제 하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -388,7 +388,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text("삭제",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -410,7 +410,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               Navigator.of(context, rootNavigator: true).pop(true);
             },
             child: Text("탈퇴",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
@@ -547,7 +547,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: Text("계속 운동 하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -569,7 +569,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
       contentPadding: const EdgeInsets.all(12.0),
       title: Text(
         '신기록을 달성했어요!',
-        textScaleFactor: 1.5,
+        textScaler: TextScaler.linear(1.5),
         textAlign: TextAlign.center,
         style: TextStyle(color: Theme.of(context).primaryColorLight),
       ),
@@ -583,7 +583,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                 widget.exercise.name.length < 8
                     ? Text(
                         widget.exercise.name,
-                        textScaleFactor: 1.9,
+                        textScaler: TextScaler.linear(1.9),
                         style: const TextStyle(
                             fontWeight: FontWeight.w600,
                             color: Color(0xFffc60a8)),
@@ -591,7 +591,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                     : Flexible(
                         child: Text(
                           widget.exercise.name,
-                          textScaleFactor: 1.7,
+                          textScaler: TextScaler.linear(1.7),
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                               fontWeight: FontWeight.w600,
@@ -602,7 +602,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                   child: Text(
                       widget.onerm.toStringAsFixed(1) +
                           _userProvider.userdata.weight_unit,
-                      textScaleFactor: 1.7,
+                      textScaler: TextScaler.linear(1.7),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
@@ -619,7 +619,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                         child: Center(
                             child: Text(
                           "${widget.sets.weight.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
-                          textScaleFactor: 1.5,
+                          textScaler: TextScaler.linear(1.5),
                           style: const TextStyle(
                             color: Colors.grey,
                           ),
@@ -634,7 +634,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                         child: Center(
                             child: Text(
                           "${widget.sets.reps}회",
-                          textScaleFactor: 1.5,
+                          textScaler: TextScaler.linear(1.5),
                           style: const TextStyle(
                             color: Colors.grey,
                           ),
@@ -708,7 +708,7 @@ Future<dynamic> exGoalEditAlert(context, exercise) async {
           contentPadding: const EdgeInsets.all(12.0),
           title: Text(
             '목표를 달성하셨나요?',
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             textAlign: TextAlign.center,
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
@@ -716,7 +716,7 @@ Future<dynamic> exGoalEditAlert(context, exercise) async {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Text("더 높은 목표를 설정해보세요!",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 20),
@@ -803,7 +803,7 @@ Future<dynamic> exGoalEditAlert(context, exercise) async {
                   padding: const EdgeInsets.all(12.0),
                 ),
                 child: Text('수정하기',
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).highlightColor)),
                 onPressed: () {
                   _exProvider.putOnermGoalValue(
@@ -850,7 +850,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
           0: Padding(
             padding: const EdgeInsets.all(5.0),
             child: Text("중량 추가",
-                textScaleFactor: 1.3,
+                textScaler: TextScaler.linear(1.3),
                 style: TextStyle(
                     color: provider.ispositive
                         ? Theme.of(context).highlightColor
@@ -859,7 +859,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
           1: Padding(
               padding: const EdgeInsets.all(5.0),
               child: Text("중량 제거",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(
                       color: provider.ispositive
                           ? Theme.of(context).primaryColorLight
@@ -934,7 +934,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
       contentPadding: const EdgeInsets.all(12.0),
       title: Text(
         '중량 추가/제거 가능해요',
-        textScaleFactor: 1.5,
+        textScaler: TextScaler.linear(1.5),
         textAlign: TextAlign.center,
         style: TextStyle(color: Theme.of(context).primaryColorLight),
       ),
@@ -942,7 +942,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text('피드에는 추가 중량만 기록돼요(몸무게제외)',
-              textScaleFactor: 1.2,
+              textScaler: TextScaler.linear(1.2),
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).primaryColorLight)),
           const SizedBox(height: 12),
@@ -1016,7 +1016,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
               padding: const EdgeInsets.all(12.0),
             ),
             child: Text('중량 추가/제거 하기',
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor)),
             onPressed: () {
               _workoutProvider.weightcheck(
@@ -1073,7 +1073,7 @@ Future<dynamic> bodyWeightCtrlAlert(context, layer) async {
           contentPadding: const EdgeInsets.all(12.0),
           title: Text(
             title,
-            textScaleFactor: 1.5,
+            textScaler: TextScaler.linear(1.5),
             textAlign: TextAlign.center,
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
@@ -1081,7 +1081,7 @@ Future<dynamic> bodyWeightCtrlAlert(context, layer) async {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(subtitle,
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.grey)),
               const SizedBox(height: 20),
@@ -1162,7 +1162,7 @@ Future<dynamic> bodyWeightCtrlAlert(context, layer) async {
                   padding: const EdgeInsets.all(12.0),
                 ),
                 child: Text(comment,
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).highlightColor)),
                 onPressed: () {
                   Navigator.of(context, rootNavigator: true)

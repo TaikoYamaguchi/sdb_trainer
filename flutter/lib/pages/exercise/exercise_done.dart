@@ -52,7 +52,7 @@ class _ExerciseDoneState extends State<ExerciseDone> {
           ),
           title: Text(
             "운동 기록",
-            textScaleFactor: 1.7,
+            textScaler: TextScaler.linear(1.7),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -213,7 +213,7 @@ class _ExerciseDoneState extends State<ExerciseDone> {
           _cardKey.currentState!.submitExChange();
           // Respond to button press
         },
-        label: const Text("운동 제출 하기", textScaleFactor: 1.5),
+        label: const Text("운동 제출 하기", textScaler: TextScaler.linear(1.5)),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.miniEndFloat,
     ));

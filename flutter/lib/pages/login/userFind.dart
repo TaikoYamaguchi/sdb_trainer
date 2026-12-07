@@ -36,7 +36,7 @@ class _UserFindPageState extends State<UserFindPage> {
           elevation: 0,
           title: Text(
             "회원 찾기",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -55,7 +55,7 @@ class _UserFindPageState extends State<UserFindPage> {
                     child: SizedBox(),
                   ),
                   Text("휴대폰으로 계정 찾기(현재 사용이 어렵습니다. 고객센터로 문의 부탁드립니다)",
-                      textScaleFactor: 2.1,
+                      textScaler: TextScaler.linear(2.1),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight,
                           fontWeight: FontWeight.w800)),
@@ -204,7 +204,7 @@ class _UserFindPageState extends State<UserFindPage> {
                     : _isVerification == false
                         ? "휴대폰 입력"
                         : "인증번호 입력",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 

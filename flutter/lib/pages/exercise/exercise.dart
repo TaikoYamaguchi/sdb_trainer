@@ -83,7 +83,7 @@ class ExerciseState extends State<Exercise> {
             children: [
               Text(
                 "운동",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
             ],
@@ -317,7 +317,7 @@ class ExerciseState extends State<Exercise> {
                                                                     1),
                                                             center: Text(
                                                               "${routinelist[index].exercises[0].progress + 1}/${routinelist[index].exercises[0].plans.length + 1}",
-                                                              textScaleFactor: 0.8,
+                                                              textScaler: TextScaler.linear(0.8),
                                                               style: TextStyle(
                                                                 color: Theme.of(
                                                                         context)
@@ -333,7 +333,7 @@ class ExerciseState extends State<Exercise> {
                                                   ),
                                                   title: Text(
                                                     routinelist[index].name,
-                                                    textScaleFactor: 1.5,
+                                                    textScaler: TextScaler.linear(1.5),
                                                     style: TextStyle(
                                                         color: curWorkout
                                                             ? Colors.black
@@ -346,7 +346,7 @@ class ExerciseState extends State<Exercise> {
                                                       routinelist[index].mode == 0
                                                           ? "리스트 모드 - ${routinelist[index].exercises.length}개 운동"
                                                           : "플랜 모드",
-                                                      textScaleFactor: 1.0,
+                                                      textScaler: TextScaler.linear(1.0),
                                                       style: TextStyle(
                                                           color: curWorkout
                                                               ? Colors.black
@@ -364,8 +364,7 @@ class ExerciseState extends State<Exercise> {
                                                                           ? '-${(-provider.timeron / 60).floor().toString()}:${((-provider.timeron % 60) / 10).floor().toString()}${((-provider.timeron % 60) % 10).toString()}'
                                                                           : '${(provider.timeron / 60).floor().toString()}:${((provider.timeron % 60) / 10).floor().toString()}${((provider.timeron % 60) % 10).toString()}'
                                                                       : '${(provider.routineTime / 60).floor().toString()}:${((provider.routineTime % 60) / 10).floor().toString()}${((provider.routineTime % 60) % 10).toString()}',
-                                                                  textScaleFactor:
-                                                                      1.4,
+                                                                  textScaler: TextScaler.linear(1.4),
                                                                   style: TextStyle(
                                                                       fontWeight:
                                                                           FontWeight
@@ -472,12 +471,12 @@ class ExerciseState extends State<Exercise> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text("이곳을 눌러보세요",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
                                 const Text("원하는 운동 플랜을 만들 수 있어요",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(color: Colors.grey)),
                               ],
                             ),
@@ -571,7 +570,7 @@ class ExerciseState extends State<Exercise> {
                       alignment: Alignment.center,
                       child: Text(
                         '${key_list[index]}',
-                        textScaleFactor: 1.3,
+                        textScaler: TextScaler.linear(1.3),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
                             fontWeight: FontWeight.bold),

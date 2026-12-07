@@ -119,7 +119,7 @@ class _InterviewState extends State<Interview> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text("기능 제안하기",
-                      textScaleFactor: 1.5,
+                      textScaler: TextScaler.linear(1.5),
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                 ],
@@ -190,7 +190,7 @@ class _InterviewState extends State<Interview> {
                                     children: [
                                       Text(
                                         '''필요한 부분을 마음껏 알려주세요\nSupero는 여러분의 의견을 좋아해요👏''',
-                                        textScaleFactor: 1.4,
+                                        textScaler: TextScaler.linear(1.4),
                                         style: TextStyle(
                                             height: 1.5,
                                             color: Theme.of(context)
@@ -271,8 +271,7 @@ class _InterviewState extends State<Interview> {
                                                                 .title,
                                                             textAlign:
                                                                 TextAlign.start,
-                                                            textScaleFactor:
-                                                                1.5,
+                                                            textScaler: TextScaler.linear(1.5),
                                                             overflow:
                                                                 TextOverflow
                                                                     .fade,
@@ -299,8 +298,7 @@ class _InterviewState extends State<Interview> {
                                                                   .date
                                                                   .substring(
                                                                       2, 10),
-                                                              textScaleFactor:
-                                                                  1.0,
+                                                              textScaler: TextScaler.linear(1.0),
                                                               style: TextStyle(
                                                                   color: Theme.of(
                                                                           context)
@@ -346,8 +344,7 @@ class _InterviewState extends State<Interview> {
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
-                                                                textScaleFactor:
-                                                                    1.1,
+                                                                textScaler: TextScaler.linear(1.1),
                                                                 style: TextStyle(
                                                                     color: Theme.of(
                                                                             context)
@@ -359,8 +356,7 @@ class _InterviewState extends State<Interview> {
                                                                 overflow:
                                                                     TextOverflow
                                                                         .ellipsis,
-                                                                textScaleFactor:
-                                                                    0.9,
+                                                                textScaler: TextScaler.linear(0.9),
                                                                 style: TextStyle(
                                                                     color: Theme.of(
                                                                             context)
@@ -374,7 +370,7 @@ class _InterviewState extends State<Interview> {
                                                           maxLines: 2,
                                                           overflow: TextOverflow
                                                               .ellipsis,
-                                                          textScaleFactor: 1.1,
+                                                          textScaler: TextScaler.linear(1.1),
                                                           style: TextStyle(
                                                               color: Theme.of(
                                                                       context)
@@ -583,14 +579,14 @@ class _InterviewState extends State<Interview> {
                                       children: [
                                         Text(
                                           interviewData.user_nickname,
-                                          textScaleFactor: 1.5,
+                                          textScaler: TextScaler.linear(1.5),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight),
                                         ),
                                         Text(
                                           interviewData.date!.substring(2, 10),
-                                          textScaleFactor: 1.0,
+                                          textScaler: TextScaler.linear(1.0),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorDark),
@@ -757,7 +753,7 @@ class _InterviewState extends State<Interview> {
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     Text("공감하기",
-                                        textScaleFactor: 1.5,
+                                        textScaler: TextScaler.linear(1.5),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark)),
@@ -770,7 +766,7 @@ class _InterviewState extends State<Interview> {
                         Column(
                           children: [
                             Text('의견 주심에 감사합니다🤗 소중한 의견으로 발전해볼게요!',
-                                textScaleFactor: 1.2,
+                                textScaler: TextScaler.linear(1.2),
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorDark)),
@@ -817,7 +813,7 @@ class _InterviewState extends State<Interview> {
               Navigator.of(context).pop();
             },
             child: Text("닫기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -1178,7 +1174,7 @@ class _InterviewState extends State<Interview> {
                               children: [
                                 Container(
                                   child: Text('의견 주심에 감사합니다🤗 소중한 의견으로 발전해볼게요!',
-                                      textScaleFactor: 1.2,
+                                      textScaler: TextScaler.linear(1.2),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: Theme.of(context)
@@ -1186,7 +1182,7 @@ class _InterviewState extends State<Interview> {
                                 ),
                                 Container(
                                   child: Text('삭제 및 수정이 안됨을 양해 부탁드려요🙏',
-                                      textScaleFactor: 1.2,
+                                      textScaler: TextScaler.linear(1.2),
                                       textAlign: TextAlign.center,
                                       style: TextStyle(
                                           color: Theme.of(context)
@@ -1246,7 +1242,7 @@ class _InterviewState extends State<Interview> {
               }
             },
             child: Text("제안하기",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -1282,13 +1278,13 @@ class _InterviewState extends State<Interview> {
           if (count == 0) {
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
           } else
             result = Text(
               text,
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
           return result;
@@ -1364,7 +1360,7 @@ class _InterviewState extends State<Interview> {
             child: const Padding(
                 padding: EdgeInsets.only(left: 4.0),
                 child: Text("차단된 사용자 입니다",
-                    textScaleFactor: 1.0,
+                    textScaler: TextScaler.linear(1.0),
                     style: TextStyle(color: Colors.grey))))
         : Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1411,10 +1407,10 @@ class _InterviewState extends State<Interview> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(Comment.writer_nickname,
-                                    textScaleFactor: 1.0,
+                                    textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(color: Colors.grey)),
                                 Text(Comment.content,
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
@@ -1582,7 +1578,7 @@ class _InterviewState extends State<Interview> {
             ),
             backgroundColor: Theme.of(context).cardColor,
             title: Text('사용자를 차단 할 수 있어요',
-                textScaleFactor: 2.0,
+                textScaler: TextScaler.linear(2.0),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Theme.of(context).primaryColorLight)),
             content: Container(
@@ -1590,13 +1586,13 @@ class _InterviewState extends State<Interview> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('피드와 댓글을 모두 차단 할 수 있어요',
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   const Text(
                     '친구 관리에서 다시 차단 해제 할 수 있어요',
-                    textScaleFactor: 1.0,
+                    textScaler: TextScaler.linear(1.0),
                     style: TextStyle(color: Colors.grey),
                   )
                 ],
@@ -1637,7 +1633,7 @@ class _InterviewState extends State<Interview> {
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: Text("차단하기",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 

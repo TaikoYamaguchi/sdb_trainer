@@ -69,7 +69,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
           ),
           title: Text(
             "",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -100,12 +100,12 @@ class _ProfileGoalState extends State<ProfileGoal> {
                         child: SizedBox(),
                       ),
                       Text("운동 정보 수정",
-                          textScaleFactor: 2.7,
+                          textScaler: TextScaler.linear(2.7),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight,
                               fontWeight: FontWeight.w600)),
                       Text("목표치와 1rm을 설정해보세요",
-                          textScaleFactor: 1.3,
+                          textScaler: TextScaler.linear(1.3),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                       const SizedBox(
@@ -122,7 +122,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                                 width: 120,
                                 child: Text(
                                   "운동",
-                                  textScaleFactor: 1.5,
+                                  textScaler: TextScaler.linear(1.5),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                   ),
@@ -130,7 +130,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                             SizedBox(
                                 width: 70,
                                 child: Text("1rm",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight,
@@ -139,7 +139,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                             SizedBox(
                                 width: 80,
                                 child: Text("목표",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight,
@@ -195,7 +195,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
               width: 120,
               child: Text(
                 Exercises.name,
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
             ),
@@ -276,7 +276,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
             ),
             onPressed: () => _postExerciseCheck(),
             child: Text(isLoading ? 'loggin in.....' : "운동 정보 수정",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 

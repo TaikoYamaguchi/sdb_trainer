@@ -120,7 +120,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                   ? provier.exercisesdata
                                       .exercises[widget.eindex].target[0]
                                   : provier.exercisesdata.exercises[widget.eindex].target.toString().substring(1, provier.exercisesdata.exercises[widget.eindex].target.toString().length - 1),
-                              textScaleFactor: 1.2,
+                              textScaler: TextScaler.linear(1.2),
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
@@ -145,7 +145,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         child: Center(
                           child: Text(
                               '${provier.exercisesdata.exercises[widget.eindex].category}',
-                              textScaleFactor: 1.2,
+                              textScaler: TextScaler.linear(1.2),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                         ),
@@ -171,7 +171,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                             child: Center(
                               child: Text(
                                   '${provier.exercisesdata.exercises[widget.eindex].onerm.toStringAsFixed(0)}${_userProvider.userdata.weight_unit}',
-                                  textScaleFactor: 1.2,
+                                  textScaler: TextScaler.linear(1.2),
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight)),
@@ -202,7 +202,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                             child: Center(
                               child: Text(
                                   '${provier.exercisesdata.exercises[widget.eindex].goal.toStringAsFixed(0)}${_userProvider.userdata.weight_unit}',
-                                  textScaleFactor: 1.2,
+                                  textScaler: TextScaler.linear(1.2),
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight)),
@@ -239,7 +239,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         padding: const EdgeInsets.all(12.0),
                         alignment: Alignment.centerLeft,
                         child: Text("나만의 운동 노트",
-                            textScaleFactor: 1.5,
+                            textScaler: TextScaler.linear(1.5),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorDark,
                                 fontWeight: FontWeight.bold)),
@@ -287,7 +287,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                 provier.exercisesdata.exercises[widget.eindex]
                                         .note ??
                                     '나만의 운동노트를 적어주세요',
-                                textScaleFactor: 1.3,
+                                textScaler: TextScaler.linear(1.3),
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold));
@@ -358,7 +358,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 planlist();
               },
               child: Text("플랜에 운동 추가하기",
-                  textScaleFactor: 1.7,
+                  textScaler: TextScaler.linear(1.7),
                   style: TextStyle(color: Theme.of(context).highlightColor)))),
     );
   }
@@ -388,14 +388,14 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
           Center(
             child: Text(
               '추가할 플랜을 선택하세요',
-              textScaleFactor: 2.0,
+              textScaler: TextScaler.linear(2.0),
               style: TextStyle(
                   color: Theme.of(context).primaryColorLight,
                   fontWeight: FontWeight.bold),
             ),
           ),
           Text('외부를 터치하면 취소 할 수 있어요',
-              textScaleFactor: 1.0,
+              textScaler: TextScaler.linear(1.0),
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).primaryColorDark)),
           Container(
@@ -477,7 +477,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                   )),
                               title: Text(
                                 routinelist[index].name,
-                                textScaleFactor: 1.5,
+                                textScaler: TextScaler.linear(1.5),
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold),
@@ -487,12 +487,12 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                   routinelist[index].mode == 0
                                       ? Text(
                                           "${routinelist[index].exercises.length}개 운동",
-                                          textScaleFactor: 1.0,
+                                          textScaler: TextScaler.linear(1.0),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight))
                                       : Text("루틴 모드",
-                                          textScaleFactor: 1.0,
+                                          textScaler: TextScaler.linear(1.0),
                                           style: TextStyle(
                                               color: Theme.of(context)
                                                   .primaryColorLight)),
@@ -545,12 +545,12 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text("운동 플랜을 만들어 보세요",
-                                    textScaleFactor: 1.5,
+                                    textScaler: TextScaler.linear(1.5),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight)),
                                 Text("원하는 이름, 종류의 플랜을 만들 수 있어요",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorDark)),
@@ -598,7 +598,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
               contentPadding: const EdgeInsets.all(12.0),
               title: Text(
                 '운동 루틴을 추가 할게요',
-                textScaleFactor: 2.0,
+                textScaler: TextScaler.linear(2.0),
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
@@ -606,12 +606,12 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('운동 루틴의 이름을 입력해 주세요',
-                      textScaleFactor: 1.3,
+                      textScaler: TextScaler.linear(1.3),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                           color: Theme.of(context).primaryColorLight)),
                   Text('외부를 터치하면 취소 할 수 있어요',
-                      textScaleFactor: 1.0,
+                      textScaler: TextScaler.linear(1.0),
                       textAlign: TextAlign.center,
                       style:
                           TextStyle(color: Theme.of(context).primaryColorDark)),
@@ -697,7 +697,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
               ;
             },
             child: Text(_customExUsed == true ? "존재하는 루틴 이름" : "새 루틴 추가",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).primaryColorLight))));
   }
 
@@ -837,7 +837,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Text(exuniq.date,
-                  textScaleFactor: 1.5,
+                  textScaler: TextScaler.linear(1.5),
                   style: TextStyle(color: Theme.of(context).primaryColorLight)),
             ),
           ],
@@ -862,14 +862,14 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                   //mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     const Text("",
-                        textScaleFactor: 1.0,
+                        textScaler: TextScaler.linear(1.0),
                         style: TextStyle(color: Color(0xFF717171))),
                     const Expanded(child: SizedBox()),
                     Text(
                         "1RM: " +
                             exuniq.onerm.toStringAsFixed(1) +
                             "/${exuniq.goal?.toStringAsFixed(1) ?? '—'}${userdata.weight_unit}",
-                        textScaleFactor: 0.8,
+                        textScaler: TextScaler.linear(0.8),
                         style: const TextStyle(color: Color(0xFF717171))),
                   ],
                 )
@@ -900,7 +900,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         width: 25,
                         child: Text(
                           "Set",
-                          textScaleFactor: 1.1,
+                          textScaler: TextScaler.linear(1.1),
                           style: TextStyle(
                             color: Theme.of(context).primaryColorDark,
                             fontWeight: FontWeight.bold,
@@ -915,7 +915,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                     width: 70,
                     child: Text(
                       "Weight(${_userProvider.userdata.weight_unit})",
-                      textScaleFactor: 1.1,
+                      textScaler: TextScaler.linear(1.1),
                       style: TextStyle(
                         color: Theme.of(context).primaryColorDark,
                         fontWeight: FontWeight.bold,
@@ -927,7 +927,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                     width: 40,
                     child: Text(
                       "Reps",
-                      textScaleFactor: 1.1,
+                      textScaler: TextScaler.linear(1.1),
                       style: TextStyle(
                         color: Theme.of(context).primaryColorDark,
                         fontWeight: FontWeight.bold,
@@ -938,7 +938,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                     width: 70,
                     child: Text(
                       "1RM",
-                      textScaleFactor: 1.1,
+                      textScaler: TextScaler.linear(1.1),
                       style: TextStyle(
                         color: Theme.of(context).primaryColorDark,
                         fontWeight: FontWeight.bold,
@@ -964,7 +964,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                               width: 25,
                               child: Text(
                                 "${index + 1}",
-                                textScaleFactor: 1.7,
+                                textScaler: TextScaler.linear(1.7),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColorLight,
                                 ),
@@ -978,7 +978,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         width: 70,
                         child: Text(
                           sets[index].weight.toStringAsFixed(1),
-                          textScaleFactor: 1.7,
+                          textScaler: TextScaler.linear(1.7),
                           style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
                           ),
@@ -994,7 +994,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         width: 40,
                         child: Text(
                           sets[index].reps.toString(),
-                          textScaleFactor: 1.7,
+                          textScaler: TextScaler.linear(1.7),
                           style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
                           ),
@@ -1006,7 +1006,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                           child: (sets[index].reps != 1)
                               ? Text(
                                   "${(sets[index].weight * (1 + sets[index].reps / 30)).toStringAsFixed(1)}",
-                                  textScaleFactor: 1.7,
+                                  textScaler: TextScaler.linear(1.7),
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight),
@@ -1014,7 +1014,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                 )
                               : Text(
                                   "${sets[index].weight}",
-                                  textScaleFactor: 1.7,
+                                  textScaler: TextScaler.linear(1.7),
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight),
@@ -1119,7 +1119,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                             child: Text(
                           _exProvider
                               .exercisesdata.exercises[widget.eindex].name,
-                          textScaleFactor: 1.1,
+                          textScaler: TextScaler.linear(1.1),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight),
                         )),

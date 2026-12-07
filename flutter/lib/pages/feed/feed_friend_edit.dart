@@ -201,7 +201,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
                         ),
                 ),
                 Text(user.nickname,
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight)),
               ])),

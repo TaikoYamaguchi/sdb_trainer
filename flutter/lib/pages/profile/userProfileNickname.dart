@@ -54,7 +54,7 @@ class _ProfileNicknameState extends State<ProfileNickname> {
           ),
           title: Text(
             "",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -86,12 +86,12 @@ class _ProfileNicknameState extends State<ProfileNickname> {
                           child: SizedBox(),
                         ),
                         Text("닉네임 변경",
-                            textScaleFactor: 2.7,
+                            textScaler: TextScaler.linear(2.7),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.w600)),
                         const Text("닉네임을 수정 할 수 있어요",
-                            textScaleFactor: 1.3,
+                            textScaler: TextScaler.linear(1.3),
                             style: TextStyle(
                               color: Colors.grey,
                             )),
@@ -171,7 +171,7 @@ class _ProfileNicknameState extends State<ProfileNickname> {
             ),
             onPressed: () => _editCheck(),
             child: Text(isLoading ? 'loggin in.....' : "닉네임 수정",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 

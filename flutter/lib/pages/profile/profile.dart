@@ -48,7 +48,7 @@ class _ProfileState extends State<Profile> {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Text("설정",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight)),
               ],
@@ -151,7 +151,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("프로필 편집하기",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -176,7 +176,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("공지사항📢",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -201,7 +201,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("알림 설정하기",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -226,7 +226,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("목표 설정하기",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -246,7 +246,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("오류 알려주기",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -274,7 +274,7 @@ class _ProfileState extends State<Profile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("친구와 운동하기👍",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           Icon(Icons.chevron_right,
@@ -305,7 +305,7 @@ class _ProfileState extends State<Profile> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text("평점 남기기🙏",
-                            textScaleFactor: 1.1,
+                            textScaler: TextScaler.linear(1.1),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                         Icon(Icons.open_in_new,
@@ -334,7 +334,7 @@ class _ProfileState extends State<Profile> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text("기능 제안하기👏",
-                            textScaleFactor: 1.1,
+                            textScaler: TextScaler.linear(1.1),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                         Icon(Icons.chevron_right,
@@ -351,7 +351,7 @@ class _ProfileState extends State<Profile> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("글자 변경하기",
-                        textScaleFactor: 1.1,
+                        textScaler: TextScaler.linear(1.1),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight)),
                   ]),
@@ -414,7 +414,7 @@ class _ProfileState extends State<Profile> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text("테마 변경하기",
-                        textScaleFactor: 1.1,
+                        textScaler: TextScaler.linear(1.1),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight)),
                   ]),
@@ -432,11 +432,11 @@ class _ProfileState extends State<Profile> {
                     initialValue: _themeProvider.userThemeDark,
                     children: {
                       "white": Text("화이트",
-                          textScaleFactor: 1.1,
+                          textScaler: TextScaler.linear(1.1),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                       "dark": Text("블랙",
-                          textScaleFactor: 1.1,
+                          textScaler: TextScaler.linear(1.1),
                           style: TextStyle(
                               color: Theme.of(context).primaryColorLight)),
                     },
@@ -467,7 +467,7 @@ class _ProfileState extends State<Profile> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text("로그아웃",
-                            textScaleFactor: 1.1,
+                            textScaler: TextScaler.linear(1.1),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                         Icon(Icons.chevron_right,

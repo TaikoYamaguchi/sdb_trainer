@@ -110,7 +110,7 @@ class _FeedState extends State<Feed> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text("피드",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight)),
                 TextButton(
@@ -236,7 +236,7 @@ class _FeedState extends State<Feed> {
       1: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Text("모두 보기",
-            textScaleFactor: 1.3,
+            textScaler: TextScaler.linear(1.3),
             style: TextStyle(
               color: _feedListCtrl == 1
                   ? Theme.of(context).highlightColor
@@ -246,7 +246,7 @@ class _FeedState extends State<Feed> {
       2: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Text("친구 보기",
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(
                 color: _feedListCtrl == 2
                     ? Theme.of(context).highlightColor
@@ -255,7 +255,7 @@ class _FeedState extends State<Feed> {
       3: Padding(
           padding: const EdgeInsets.all(5.0),
           child: Text("내 피드",
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               style: TextStyle(
                 color: _feedListCtrl == 3
                     ? Theme.of(context).highlightColor
@@ -290,11 +290,11 @@ class _FeedState extends State<Feed> {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             Text(
               "친구를 추가 할 수 있어요",
-              textScaleFactor: 2.0,
+              textScaler: TextScaler.linear(2.0),
               style: TextStyle(color: Theme.of(context).primaryColorLight),
             ),
             const Text("아래를 눌러 친구를 추가해보세요",
-                textScaleFactor: 1.3, style: TextStyle(color: Colors.grey)),
+                textScaler: TextScaler.linear(1.3), style: TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             SizedBox(
                 width: MediaQuery.of(context).size.width * 2 / 3,
@@ -319,7 +319,7 @@ class _FeedState extends State<Feed> {
                                   TransitionEffect.RIGHT_TO_LEFT));
                     },
                     child: Text("친구 찾기",
-                        textScaleFactor: 1.5,
+                        textScaler: TextScaler.linear(1.5),
                         style: TextStyle(
                             color: Theme.of(context).highlightColor))))
           ]),
@@ -334,11 +334,11 @@ class _FeedState extends State<Feed> {
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         Text(
           "첫 운동을 시작해보세요",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(color: Theme.of(context).primaryColorLight),
         ),
         const Text("아래를 눌러서 운동 할 수 있어요",
-            textScaleFactor: 1.3, style: TextStyle(color: Colors.grey)),
+            textScaler: TextScaler.linear(1.3), style: TextStyle(color: Colors.grey)),
         const SizedBox(height: 24),
         SizedBox(
             width: MediaQuery.of(context).size.width * 2 / 3,
@@ -358,7 +358,7 @@ class _FeedState extends State<Feed> {
                   bodyStater.change(0);
                 },
                 child: Text("첫 운동 하기",
-                    textScaleFactor: 1.5,
+                    textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).highlightColor))))
       ]),
     );

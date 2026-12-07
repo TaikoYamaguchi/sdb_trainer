@@ -43,13 +43,13 @@ class _ProfileBodyState extends State<ProfileBody> {
         TextPosition(offset: _userWeightCtrl.text.length));
     _heightUnitList = <String, Widget>{
       "cm": Text("cm",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userHeightUnitCtrl == "cm"
                   ? Theme.of(context).highlightColor
                   : Theme.of(context).primaryColorLight)),
       "inch": Text("inch",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userHeightUnitCtrl == "inch"
                   ? Theme.of(context).highlightColor
@@ -57,13 +57,13 @@ class _ProfileBodyState extends State<ProfileBody> {
     };
     _weightUnitList = <String, Widget>{
       "kg": Text("kg",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userWeightUnitCtrl == "kg"
                   ? Theme.of(context).highlightColor
                   : Theme.of(context).primaryColorLight)),
       "lb": Text("lb",
-          textScaleFactor: 2.0,
+          textScaler: TextScaler.linear(2.0),
           style: TextStyle(
               color: _userWeightUnitCtrl == "lb"
                   ? Theme.of(context).highlightColor
@@ -96,7 +96,7 @@ class _ProfileBodyState extends State<ProfileBody> {
           ),
           title: Text(
             "",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -128,12 +128,12 @@ class _ProfileBodyState extends State<ProfileBody> {
                           child: SizedBox(),
                         ),
                         Text("키, 몸무게 수정",
-                            textScaleFactor: 2.7,
+                            textScaler: TextScaler.linear(2.7),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.w600)),
                         const Text("체형을 입력 할 수 있어요",
-                            textScaleFactor: 1.3,
+                            textScaler: TextScaler.linear(1.3),
                             style: TextStyle(
                               color: Colors.grey,
                             )),
@@ -285,7 +285,7 @@ class _ProfileBodyState extends State<ProfileBody> {
               Navigator.pop(context);
             },
             child: Text(isLoading ? 'loggin in.....' : "프로필 수정",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 

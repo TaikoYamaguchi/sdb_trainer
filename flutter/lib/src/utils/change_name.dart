@@ -50,7 +50,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
               }
             },
             child: Text(_customRuUsed == true ? "존재하는 루틴 이름" : "루틴 이름 수정",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -102,7 +102,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
               ;
             },
             child: Text(_customRuUsed == true ? "존재하는 루틴 이름" : "새 루틴 추가",
-                textScaleFactor: 1.7,
+                textScaler: TextScaler.linear(1.7),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
@@ -130,17 +130,17 @@ class _NameInputDialogState extends State<NameInputDialog> {
         contentPadding: const EdgeInsets.all(12.0),
         title: Text(
           title,
-          textScaleFactor: 1.5,
+          textScaler: TextScaler.linear(1.5),
           textAlign: TextAlign.center,
           style: TextStyle(color: Theme.of(context).primaryColorLight),
         ),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('운동 루틴의 이름을 입력해 주세요',
-              textScaleFactor: 1.3,
+              textScaler: TextScaler.linear(1.3),
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).primaryColorLight)),
           const Text('외부를 터치하면 취소 할 수 있어요',
-              textScaleFactor: 1.0,
+              textScaler: TextScaler.linear(1.0),
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.grey)),
           const SizedBox(height: 20),
@@ -185,7 +185,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
                   children: [
                     Text(
                       '플랜 모드',
-                      textScaleFactor: 1.2,
+                      textScaler: TextScaler.linear(1.2),
                       style:
                           TextStyle(color: Theme.of(context).primaryColorLight),
                     ),

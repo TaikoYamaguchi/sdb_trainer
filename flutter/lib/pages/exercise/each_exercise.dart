@@ -202,7 +202,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                           backgroundColor: MaterialStateProperty.all(
                               Theme.of(context).primaryColor)),
                       child: Text('완료',
-                          textScaleFactor: 1.2,
+                          textScaler: TextScaler.linear(1.2),
                           style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).primaryColorLight)))),
@@ -242,7 +242,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
           ),
           title: Text(
             "",
-            textScaleFactor: 2.7,
+            textScaler: TextScaler.linear(2.7),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           actions: [
@@ -262,7 +262,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                     padding: const EdgeInsets.only(right: 4.0),
                     child: Text(
                       provider.userest ? 'Rest Timer on' : 'Rest Timer off',
-                      textScaleFactor: 1.7,
+                      textScaler: TextScaler.linear(1.7),
                       style: TextStyle(
                         color: provider.userest
                             ? Theme.of(context).primaryColorLight
@@ -431,7 +431,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                         children: [
                           Text(
                             userest ? ' 휴식 시간 : ' : " 운동 시간 :",
-                            textScaleFactor: 1.7,
+                            textScaler: TextScaler.linear(1.7),
                             style: TextStyle(
                               color: Theme.of(context).primaryColorLight,
                               fontWeight: FontWeight.bold,
@@ -443,7 +443,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       ? '-${(-timeron / 60).floor()}:${((-timeron % 60) / 10).floor()}${((-timeron % 60) % 10)}'
                                       : '${(timeron / 60).floor()}:${((timeron % 60) / 10).floor()}${((timeron % 60) % 10)}'
                                   : '${(routineTime / 60).floor()}:${((routineTime % 60) / 10).floor()}${((routineTime % 60) % 10)}',
-                              textScaleFactor: 1.7,
+                              textScaler: TextScaler.linear(1.7),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: (userest && isNegativeTimer)
@@ -464,7 +464,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                         return Row(children: [
                           Text(
                             userest ? ' 휴식 시간 : ' : " 운동 시간 : ",
-                            textScaleFactor: 1.4,
+                            textScaler: TextScaler.linear(1.4),
                             style: TextStyle(
                               color: Theme.of(context).primaryColorLight,
                               fontWeight: FontWeight.bold,
@@ -476,7 +476,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       ? '-${(-timeron / 60).floor()}:${((-timeron % 60) / 10).floor()}${((-timeron % 60) % 10)}'
                                       : '${(timeron / 60).floor()}:${((timeron % 60) / 10).floor()}${((timeron % 60) % 10)}'
                                   : '${(routineTime / 60).floor()}:${((routineTime % 60) / 10).floor()}${((routineTime % 60) % 10)}',
-                              textScaleFactor: 1.4,
+                              textScaler: TextScaler.linear(1.4),
                               style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   color: (userest && timeron < 0)
@@ -502,7 +502,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                           },
                           child: Text(
                             "Rest: ${exercise.rest}초",
-                            textScaleFactor: 1.4,
+                            textScaler: TextScaler.linear(1.4),
                             style: TextStyle(
                               color: Theme.of(context).primaryColorDark,
                               fontWeight: FontWeight.bold,
@@ -568,7 +568,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       if (isKeyboardVisible)
                                         Text(
                                           exercise.name,
-                                          textScaleFactor: 2.0,
+                                          textScaler: TextScaler.linear(2.0),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight,
@@ -577,7 +577,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       else if (exercise.name.length < 8)
                                         Text(
                                           exercise.name,
-                                          textScaleFactor: 3.2,
+                                          textScaler: TextScaler.linear(3.2),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight,
@@ -587,7 +587,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         Flexible(
                                           child: Text(
                                             exercise.name,
-                                            textScaleFactor: 2.4,
+                                            textScaler: TextScaler.linear(2.4),
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
                                               color: Theme.of(context)
@@ -623,7 +623,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                     },
                                     child: Text(
                                         "1RM/목표: ${info.onerm.toStringAsFixed(1)}/${info.goal.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
-                                        textScaleFactor: 1.3,
+                                        textScaler: TextScaler.linear(1.3),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark)));
@@ -640,7 +640,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                   width: 60,
                                   padding: const EdgeInsets.only(right: 4),
                                   child: Text("완료",
-                                      textScaleFactor: 1.1,
+                                      textScaler: TextScaler.linear(1.1),
                                       style: TextStyle(
                                           color: Theme.of(context)
                                               .primaryColorDark,
@@ -656,7 +656,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         padding:
                                             const EdgeInsets.only(right: 4),
                                         child: Text("세트",
-                                            textScaleFactor: 1.1,
+                                            textScaler: TextScaler.linear(1.1),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorDark,
@@ -666,7 +666,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         width: 70,
                                         child: Text(
                                             "무게(${_userProvider.userdata.weight_unit})",
-                                            textScaleFactor: 1.1,
+                                            textScaler: TextScaler.linear(1.1),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorDark,
@@ -676,7 +676,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                     SizedBox(
                                         width: 40,
                                         child: Text("회",
-                                            textScaleFactor: 1.1,
+                                            textScaler: TextScaler.linear(1.1),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorDark,
@@ -685,7 +685,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                     SizedBox(
                                         width: 70,
                                         child: Text("1RM",
-                                            textScaleFactor: 1.1,
+                                            textScaler: TextScaler.linear(1.1),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorDark,
@@ -865,7 +865,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                 width: 40,
                                                 child: Text(
                                                   "${index + 1}",
-                                                  textScaleFactor: 1.7,
+                                                  textScaler: TextScaler.linear(1.7),
                                                   style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight,
@@ -982,7 +982,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                     (sets[index].reps != 1)
                                                         ? "${(sets[index].weight * (1 + sets[index].reps / 30)).toStringAsFixed(1)}"
                                                         : "${sets[index].weight}",
-                                                    textScaleFactor: 1.7,
+                                                    textScaler: TextScaler.linear(1.7),
                                                     style: TextStyle(
                                                         color: Theme.of(context)
                                                             .primaryColorLight),
@@ -1401,7 +1401,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                           children: [
                             Text(
                               provider.userest ? ' 휴식 시간 : ' : " 운동 시간 : ",
-                              textScaleFactor: 1.4,
+                              textScaler: TextScaler.linear(1.4),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.bold,
@@ -1413,7 +1413,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         ? '-${(-provider.timeron / 60).floor().toString()}:${((-provider.timeron % 60) / 10).floor().toString()}${((-provider.timeron % 60) % 10).toString()}'
                                         : '${(provider.timeron / 60).floor().toString()}:${((provider.timeron % 60) / 10).floor().toString()}${((provider.timeron % 60) % 10).toString()}'
                                     : '${(provider.routineTime / 60).floor().toString()}:${((provider.routineTime % 60) / 10).floor().toString()}${((provider.routineTime % 60) % 10).toString()}',
-                                textScaleFactor: 1.4,
+                                textScaler: TextScaler.linear(1.4),
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     color: (provider.userest &&
@@ -1434,7 +1434,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                               return Row(children: [
                                 Text(
                                   provider.userest ? ' 휴식 시간 : ' : " 운동 시간 : ",
-                                  textScaleFactor: 1.4,
+                                  textScaler: TextScaler.linear(1.4),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold,
@@ -1446,7 +1446,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                             ? '-${(-provider.timeron / 60).floor().toString()}:${((-provider.timeron % 60) / 10).floor().toString()}${((-provider.timeron % 60) % 10).toString()}'
                                             : '${(provider.timeron / 60).floor().toString()}:${((provider.timeron % 60) / 10).floor().toString()}${((provider.timeron % 60) % 10).toString()}'
                                         : '${(provider.routineTime / 60).floor().toString()}:${((provider.routineTime % 60) / 10).floor().toString()}${((provider.routineTime % 60) % 10).toString()}',
-                                    textScaleFactor: 1.4,
+                                    textScaler: TextScaler.linear(1.4),
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         color: (provider.userest &&
@@ -1476,7 +1476,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                 },
                                 child: Text(
                                   "Rest: ${_exercise.rest}초",
-                                  textScaleFactor: 1.4,
+                                  textScaler: TextScaler.linear(1.4),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorDark,
                                     fontWeight: FontWeight.bold,
@@ -1544,7 +1544,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       isKeyboardVisible
                                           ? Text(
                                               exercise.name,
-                                              textScaleFactor: 2.0,
+                                              textScaler: TextScaler.linear(2.0),
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .primaryColorLight),
@@ -1552,7 +1552,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                           : exercise.name.length < 8
                                               ? Text(
                                                   exercise.name,
-                                                  textScaleFactor: 3.2,
+                                                  textScaler: TextScaler.linear(3.2),
                                                   style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight,
@@ -1561,7 +1561,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                               : Flexible(
                                                   child: Text(
                                                     exercise.name,
-                                                    textScaleFactor: 2.4,
+                                                    textScaler: TextScaler.linear(2.4),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                     style: TextStyle(
@@ -1596,7 +1596,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                 ? Container()
                                 : Text(
                                     "1RM/목표: ${info.onerm.toStringAsFixed(1)}/${info.goal.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
-                                    textScaleFactor: 1.7,
+                                    textScaler: TextScaler.linear(1.7),
                                     style: TextStyle(
                                         color:
                                             Theme.of(context).primaryColorDark),
@@ -1616,7 +1616,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                   padding: const EdgeInsets.only(right: 4),
                                   child: Text(
                                     "완료",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(
                                       color: Theme.of(context).primaryColorDark,
                                       fontWeight: FontWeight.bold,
@@ -1634,7 +1634,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                             const EdgeInsets.only(right: 4),
                                         child: Text(
                                           "세트",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -1650,7 +1650,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                           children: [
                                             Text(
                                               "무게",
-                                              textScaleFactor: 1.1,
+                                              textScaler: TextScaler.linear(1.1),
                                               style: TextStyle(
                                                 color: Theme.of(context)
                                                     .primaryColorDark,
@@ -1694,7 +1694,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         width: 40,
                                         child: Text(
                                           "회",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -1706,7 +1706,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         width: 70,
                                         child: Text(
                                           "1RM",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -1917,7 +1917,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                   width: 40,
                                                   child: Text(
                                                     "${index + 1}",
-                                                    textScaleFactor: 1.7,
+                                                    textScaler: TextScaler.linear(1.7),
                                                     style: TextStyle(
                                                       color: Theme.of(context)
                                                           .primaryColorLight,
@@ -1945,8 +1945,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                       child: Center(
                                                         child: Text(
                                                             "${sets[index].index + sets[index].weight}",
-                                                            textScaleFactor:
-                                                                1.7,
+                                                            textScaler: TextScaler.linear(1.7),
                                                             style: TextStyle(
                                                               color: Theme.of(
                                                                       context)
@@ -2017,8 +2016,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                             1)
                                                         ? Text(
                                                             "${((sets[index].weight + sets[index].index) * (1 + sets[index].reps / 30)).toStringAsFixed(1)}",
-                                                            textScaleFactor:
-                                                                1.8,
+                                                            textScaler: TextScaler.linear(1.8),
                                                             style: TextStyle(
                                                                 color: Theme.of(
                                                                         context)
@@ -2028,8 +2026,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                           )
                                                         : Text(
                                                             "${sets[index].weight + sets[index].index}",
-                                                            textScaleFactor:
-                                                                1.8,
+                                                            textScaler: TextScaler.linear(1.8),
                                                             style: TextStyle(
                                                                 color: Theme.of(
                                                                         context)
@@ -2148,7 +2145,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                           children: [
                             Text(
                               provider.userest ? ' 휴식 시간 : ' : ' 운동 시간 : ',
-                              textScaleFactor: 1.4,
+                              textScaler: TextScaler.linear(1.4),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.bold,
@@ -2160,7 +2157,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         ? '-${(-provider.timeron / 60).floor().toString()}:${((-provider.timeron % 60) / 10).floor().toString()}${((-provider.timeron % 60) % 10).toString()}'
                                         : '${(provider.timeron / 60).floor().toString()}:${((provider.timeron % 60) / 10).floor().toString()}${((provider.timeron % 60) % 10).toString()}'
                                     : '${(provider.routineTime / 60).floor().toString()}:${((provider.routineTime % 60) / 10).floor().toString()}${((provider.routineTime % 60) % 10).toString()}',
-                                textScaleFactor: 1.4,
+                                textScaler: TextScaler.linear(1.4),
                                 style: TextStyle(
                                     fontWeight: FontWeight.bold,
                                     color: (provider.userest &&
@@ -2181,7 +2178,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                               return Row(children: [
                                 Text(
                                   provider.userest ? ' 휴식 시간 : ' : ' 운동 시간 : ',
-                                  textScaleFactor: 1.4,
+                                  textScaler: TextScaler.linear(1.4),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,
                                     fontWeight: FontWeight.bold,
@@ -2193,7 +2190,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                             ? '-${(-provider.timeron / 60).floor().toString()}:${((-provider.timeron % 60) / 10).floor().toString()}${((-provider.timeron % 60) % 10).toString()}'
                                             : '${(provider.timeron / 60).floor().toString()}:${((provider.timeron % 60) / 10).floor().toString()}${((provider.timeron % 60) % 10).toString()}'
                                         : '${(provider.routineTime / 60).floor().toString()}:${((provider.routineTime % 60) / 10).floor().toString()}${((provider.routineTime % 60) % 10).toString()}',
-                                    textScaleFactor: 1.4,
+                                    textScaler: TextScaler.linear(1.4),
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         color: (provider.userest &&
@@ -2223,7 +2220,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                             },
                             child: Text(
                               "Rest: ${_exercise.rest}초",
-                              textScaleFactor: 1.4,
+                              textScaler: TextScaler.linear(1.4),
                               style: TextStyle(
                                 color: Theme.of(context).primaryColorDark,
                                 fontWeight: FontWeight.bold,
@@ -2287,7 +2284,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                       isKeyboardVisible
                                           ? Text(
                                               exercise.name,
-                                              textScaleFactor: 2.0,
+                                              textScaler: TextScaler.linear(2.0),
                                               style: TextStyle(
                                                   color: Theme.of(context)
                                                       .primaryColorLight),
@@ -2295,7 +2292,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                           : exercise.name.length < 8
                                               ? Text(
                                                   exercise.name,
-                                                  textScaleFactor: 3.2,
+                                                  textScaler: TextScaler.linear(3.2),
                                                   style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight,
@@ -2304,7 +2301,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                               : Flexible(
                                                   child: Text(
                                                     exercise.name,
-                                                    textScaleFactor: 2.4,
+                                                    textScaler: TextScaler.linear(2.4),
                                                     overflow:
                                                         TextOverflow.ellipsis,
                                                     style: TextStyle(
@@ -2342,7 +2339,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                   padding: const EdgeInsets.only(right: 4),
                                   child: Text(
                                     "완료",
-                                    textScaleFactor: 1.1,
+                                    textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(
                                       color: Theme.of(context).primaryColorDark,
                                       fontWeight: FontWeight.bold,
@@ -2360,7 +2357,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                             const EdgeInsets.only(right: 4),
                                         child: Text(
                                           "세트",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -2372,7 +2369,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         width: 80,
                                         child: Text(
                                           "거리(Km)",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -2384,7 +2381,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                         width: 110,
                                         child: Text(
                                           "시간(시:분:초)",
-                                          textScaleFactor: 1.1,
+                                          textScaler: TextScaler.linear(1.1),
                                           style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorDark,
@@ -2583,7 +2580,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                   width: 40,
                                                   child: Text(
                                                     "${index + 1}",
-                                                    textScaleFactor: 1.7,
+                                                    textScaler: TextScaler.linear(1.7),
                                                     style: TextStyle(
                                                       color: Theme.of(context)
                                                           .primaryColorLight,

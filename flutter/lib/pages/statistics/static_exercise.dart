@@ -125,7 +125,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   child: Padding(
                     padding: const EdgeInsets.only(right: 5),
                     child: Text("운동 삭제",
-                        textScaleFactor: 1.3,
+                        textScaler: TextScaler.linear(1.3),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight)),
                   )),
@@ -175,19 +175,19 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                       _exampleex.name.length < 8
                           ? Text(
                               _exampleex.name,
-                              textScaleFactor: 4.0,
+                              textScaler: TextScaler.linear(4.0),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             )
                           : Text(
                               _exampleex.name,
-                              textScaleFactor: 2.7,
+                              textScaler: TextScaler.linear(2.7),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
                       Text(
                         "Best 1RM: ${widget.exercise.onerm!.toStringAsFixed(1)}/${widget.exercise.goal!.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
-                        textScaleFactor: 1.7,
+                        textScaler: TextScaler.linear(1.7),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorDark),
                       )
@@ -241,7 +241,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   padding: const EdgeInsets.only(right: 4),
                   child: Text(
                     "Set",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -252,7 +252,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   width: 70,
                   child: Text(
                     "Weight(${_userProvider.userdata.weight_unit})",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -264,7 +264,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   width: 40,
                   child: Text(
                     "Reps",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -275,7 +275,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   width: 70,
                   child: Text(
                     "1RM",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -343,7 +343,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                     width: 25,
                                     child: Text(
                                       "${index + 1}",
-                                      textScaleFactor: 1.7,
+                                      textScaler: TextScaler.linear(1.7),
                                       style: TextStyle(
                                         color:
                                             Theme.of(context).primaryColorLight,
@@ -439,7 +439,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 child: (widget.exercise.sets[index].reps != 1)
                                     ? Text(
                                         (widget.exercise.sets[index].weight * (1 + widget.exercise.sets[index].reps / 30)).toStringAsFixed(1),
-                                        textScaleFactor: 1.7,
+                                        textScaler: TextScaler.linear(1.7),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight),
@@ -447,7 +447,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                       )
                                     : Text(
                                         "${widget.exercise.sets[index].weight}",
-                                        textScaleFactor: 1.7,
+                                        textScaler: TextScaler.linear(1.7),
                                         style: TextStyle(
                                             color: Theme.of(context)
                                                 .primaryColorLight),
@@ -518,7 +518,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   padding: const EdgeInsets.only(right: 4),
                   child: Text(
                     "Set",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -529,7 +529,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   width: 80,
                   child: Text(
                     "거리(Km)",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -540,7 +540,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   width: 140,
                   child: Text(
                     "시간(시:분:초)",
-                    textScaleFactor: 1.1,
+                    textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
                       fontWeight: FontWeight.bold,
@@ -609,7 +609,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                     width: 25,
                                     child: Text(
                                       "${index + 1}",
-                                      textScaleFactor: 1.7,
+                                      textScaler: TextScaler.linear(1.7),
                                       style: TextStyle(
                                         color:
                                             Theme.of(context).primaryColorLight,

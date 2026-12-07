@@ -70,7 +70,7 @@ class _FriendProfileState extends State<FriendProfile> {
               Consumer<UserdataProvider>(builder: (builder, provider, child) {
             return Text(
               widget.user.nickname,
-              textScaleFactor: 1.7,
+              textScaler: TextScaler.linear(1.7),
               style: TextStyle(color: Theme.of(context).primaryColorLight),
             );
           }),
@@ -135,7 +135,7 @@ class _FriendProfileState extends State<FriendProfile> {
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
                         child: Text(widget.user.selfIntroduce,
                             textAlign: TextAlign.left,
-                            textScaleFactor: 1.3,
+                            textScaler: TextScaler.linear(1.3),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight)),
                       ),
@@ -157,13 +157,13 @@ class _FriendProfileState extends State<FriendProfile> {
                               children: [
                                 Text(
                                   widget.user.liked.length.toString(),
-                                  textScaleFactor: 2.0,
+                                  textScaler: TextScaler.linear(2.0),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColor,
                                   ),
                                 ),
                                 Text("팔로워",
-                                    textScaleFactor: 1.3,
+                                    textScaler: TextScaler.linear(1.3),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight))
@@ -184,13 +184,13 @@ class _FriendProfileState extends State<FriendProfile> {
                               children: [
                                 Text(
                                   widget.user.like.length.toString(),
-                                  textScaleFactor: 2.0,
+                                  textScaler: TextScaler.linear(2.0),
                                   style: TextStyle(
                                     color: Theme.of(context).primaryColor,
                                   ),
                                 ),
                                 Text("팔로잉",
-                                    textScaleFactor: 1.3,
+                                    textScaler: TextScaler.linear(1.3),
                                     style: TextStyle(
                                         color: Theme.of(context)
                                             .primaryColorLight))
@@ -205,13 +205,13 @@ class _FriendProfileState extends State<FriendProfile> {
                             children: [
                               Text(
                                 widget.user.history_cnt.toString(),
-                                textScaleFactor: 2.0,
+                                textScaler: TextScaler.linear(2.0),
                                 style: TextStyle(
                                   color: Theme.of(context).primaryColor,
                                 ),
                               ),
                               Text("운동기록",
-                                  textScaleFactor: 1.3,
+                                  textScaler: TextScaler.linear(1.3),
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight))
@@ -249,7 +249,7 @@ class _FriendProfileState extends State<FriendProfile> {
                       : isLiked
                           ? "팔로잉 중 "
                           : "팔로우 하기 ",
-                  textScaleFactor: 1.3,
+                  textScaler: TextScaler.linear(1.3),
                   style: TextStyle(color: Theme.of(context).highlightColor)),
             ],
           ),
@@ -364,7 +364,7 @@ class _FriendProfileState extends State<FriendProfile> {
                                                           left: 5.0),
                                                   child: Text(
                                                     userLikesEmail.nickname,
-                                                    textScaleFactor: 1.5,
+                                                    textScaler: TextScaler.linear(1.5),
                                                     style: TextStyle(
                                                         color: Theme.of(context)
                                                             .primaryColorLight),

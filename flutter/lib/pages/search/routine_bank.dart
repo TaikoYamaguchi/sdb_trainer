@@ -37,7 +37,7 @@ class _RoutineBankState extends State<RoutineBank> {
               padding: const EdgeInsets.all(10),
               child: Text(
                 '유명 운동 Programs',
-                textScaleFactor: 1.9,
+                textScaler: TextScaler.linear(1.9),
                 style: TextStyle(
                     color: Theme.of(context).primaryColorLight,
                     fontWeight: FontWeight.bold),
@@ -124,7 +124,7 @@ class _RoutineBankState extends State<RoutineBank> {
                                               child: Text(
                                                 userFamous[index].routinedata.name,
                                                 overflow: TextOverflow.ellipsis,
-                                                textScaleFactor: 1.3,
+                                                textScaler: TextScaler.linear(1.3),
                                                 style: TextStyle(
                                                     color: Theme.of(context)
                                                         .primaryColorLight,
@@ -169,7 +169,7 @@ class _RoutineBankState extends State<RoutineBank> {
                                                         size: 18),
                                                     Text(
                                                       ' ${userFamous[index].subscribe.toString()}',
-                                                      textScaleFactor: 1.1,
+                                                      textScaler: TextScaler.linear(1.1),
                                                       overflow: TextOverflow.ellipsis,
                                                       style: TextStyle(
                                                           color: Theme.of(context)
@@ -211,7 +211,7 @@ class _RoutineBankState extends State<RoutineBank> {
               padding: const EdgeInsets.all(10),
               child: Text(
                 '유저가 만든 Programs',
-                textScaleFactor: 1.9,
+                textScaler: TextScaler.linear(1.9),
                 style: TextStyle(
                     color: Theme.of(context).primaryColorLight,
                     fontWeight: FontWeight.bold),
@@ -298,7 +298,7 @@ class _RoutineBankState extends State<RoutineBank> {
                                             Expanded(
                                               child: Text(
                                                 userFamous[index].routinedata.name,
-                                                textScaleFactor: 1.3,
+                                                textScaler: TextScaler.linear(1.3),
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
                                                     color: Theme.of(context)
@@ -344,7 +344,7 @@ class _RoutineBankState extends State<RoutineBank> {
                                                         size: 18),
                                                     Text(
                                                       ' ${userFamous[index].subscribe.toString()}',
-                                                      textScaleFactor: 1.1,
+                                                      textScaler: TextScaler.linear(1.1),
                                                       overflow: TextOverflow.ellipsis,
                                                       style: TextStyle(
                                                           color: Theme.of(context)
@@ -421,13 +421,13 @@ class _RoutineBankState extends State<RoutineBank> {
           if (count == 0) {
             result = Text(
               text,
-              textScaleFactor: 1.2,
+              textScaler: TextScaler.linear(1.2),
               style: TextStyle(color: color),
             );
           } else
             result = Text(
               text,
-              textScaleFactor: 1.1,
+              textScaler: TextScaler.linear(1.1),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
           return result;

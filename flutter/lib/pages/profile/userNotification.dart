@@ -61,7 +61,7 @@ class _UserNotificationState extends State<UserNotification> {
           ),
           title: Text(
             "",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -94,7 +94,7 @@ class _UserNotificationState extends State<UserNotification> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text("댓글 알람 받기",
-                              textScaleFactor: 1.1,
+                              textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),
                           SizedBox(

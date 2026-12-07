@@ -54,7 +54,7 @@ class _ProfileIntroduceState extends State<ProfileIntroduce> {
           ),
           title: Text(
             "",
-            textScaleFactor: 2.5,
+            textScaler: TextScaler.linear(2.5),
             style: TextStyle(color: Theme.of(context).primaryColorLight),
           ),
           backgroundColor: Theme.of(context).canvasColor,
@@ -86,12 +86,12 @@ class _ProfileIntroduceState extends State<ProfileIntroduce> {
                           child: SizedBox(),
                         ),
                         Text("자기소개 편집",
-                            textScaleFactor: 2.7,
+                            textScaler: TextScaler.linear(2.7),
                             style: TextStyle(
                                 color: Theme.of(context).primaryColorLight,
                                 fontWeight: FontWeight.w600)),
                         const Text("자기소개를 편집 할 수 있어요",
-                            textScaleFactor: 1.3,
+                            textScaler: TextScaler.linear(1.3),
                             style: TextStyle(
                               color: Colors.grey,
                             )),
@@ -154,7 +154,7 @@ class _ProfileIntroduceState extends State<ProfileIntroduce> {
             ),
             onPressed: () => _editCheck(),
             child: Text(isLoading ? 'loggin in.....' : "소개글 수정",
-                textScaleFactor: 1.5,
+                textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
