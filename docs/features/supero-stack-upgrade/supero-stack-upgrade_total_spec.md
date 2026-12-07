@@ -128,7 +128,7 @@ U0 담당자는 코드·notebook import와 호출 경로만 정적으로 조사�
 | G2 API | pytest backend 전체, OpenAPI/응답 fixture diff, 권한 없는 요청·expired JWT·invalid input·multipart·pagination·nested workout 비교. 미승인 계약 변경 0, 실패 테스트 0 |
 | G3 mobile | 전체 G3는 flutter analyze, flutter test(새 feature 회귀 포함), Android release APK/AAB, iOS simulator 및 device archive. U2의 부분 G3-Android는 U2가 작성할 최소 의미 있는 Dart/widget 회귀 테스트와 Android compile만, U3의 부분 G3-iOS는 iOS compile만 담당하며 전체 G3를 대체하지 않는다. U2 최소 테스트는 SDK/plugin 경계의 adapter 성공·취소·오류와 token/provider clear 동작을 외부 네트워크 없이 검증하며 빈 suite나 앱 골격 smoke만으로 통과 불가. U4가 전체 기능 테스트, U9가 통합 전체 G3를 책임진다. 신규 진단/빌드 실패 0; 기존 진단은 baseline과 원인별 처리. 빈 테스트 suite를 통과로 계산 금지 |
 | G4 사용자 흐름 | 실제 시험 계정으로 email/Google/Kakao/Apple 로그인, 실패/취소·재로그인·logout token clear, 운동 저장/재실행 복원, 통계/피드/좋아요·댓글, 업로드/선택·권한 거절, FCM foreground/background/terminated 수신 및 tap, local alarm, review/share/ads smoke. Android+iOS 결과 기록 |
-| G5 data | 합성 DB Alembic upgrade head와 PG major restore, row count/content checksum/sequence/권한 비교, 취소/복구 rehearsal. 데이터 손실·중복 0; migration head 충돌 0 |
+| G5 data | 합성 DB Alembic upgrade head와 PG major restore, row count/content checksum/sequence/권한 비교, 취소/복구 rehearsal. 데이터 손실·중복 0, migration head 충돌 0. U6는 격리 결과와 게시된 PR의 독립 검토를 개발 통합 기준으로 삼는다. U9 전체 완료·배포 준비에는 대표 규모·필수 확장과 권한에서 승인된 RPO/RTO·최대 쓰기 중단 시간 충족 증거가 추가로 필요하다 |
 | G6 async/infra | real Redis broker enqueue→worker→결과/외부 부작용 mock, retry/kill/restart/중복 delivery; Nginx→API, ELK log ingestion/search; base+dev/base+prod Compose config와 health. broker 중단 후 유실/중복 부작용 0 |
 | G7 운영 준비 | 비교 가능한 staging 부하에서 API p95가 baseline 대비 10% 초과 악화하거나 오류율이 0.1%p 초과 증가하면 차단(계획 기준). 관련 critical/high exploitable advisory 미해결 0. 서명·비밀·DB 접근과 롤백 증거 완비 전 배포 불가 |
 

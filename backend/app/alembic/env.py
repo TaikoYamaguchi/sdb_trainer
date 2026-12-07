@@ -2,8 +2,14 @@ import os
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
+from test_safety import require_test_target, test_mode
+
+if test_mode():
+    require_test_target()
+
+import sqlalchemy as sa
+from app.db.session import engine
+from app.alembic.catalog_u6 import CURRENT, LEGACY, check_namespaces, validate_layout
 
 from app.db.models import Base
 
@@ -53,24 +59,42 @@ def run_migrations_offline():
         context.run_migrations()
 
 
+def require_forward_step(*, step, **kwargs):
+    if not step.is_upgrade or step.is_stamp:
+        raise RuntimeError("U6: downgrade or stamp refused; preserve snapshot and reconcile writes")
+
+
 def run_migrations_online():
     """Run migrations in 'online' mode.
     In this scenario we need to create an Engine
     and associate a connection with the context.
     """
-    configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = get_url()
-    connectable = engine_from_config(
-        configuration,
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
-
-    with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
-
+    with engine.begin() as connection:
+        connection.exec_driver_sql("SELECT pg_advisory_xact_lock(704611928516)")
+        if connection.exec_driver_sql("SELECT current_schema()").scalar_one() != "public":
+            raise RuntimeError("U6: expected application schema public")
+        check_namespaces(connection)
+        objects = set(connection.exec_driver_sql("""
+            SELECT n.nspname, c.relname FROM pg_class c
+            JOIN pg_namespace n ON n.oid=c.relnamespace
+            WHERE n.nspname !~ '^pg_' AND n.nspname <> 'information_schema'
+              AND c.relkind IN ('r','p','v','m','S','f')
+        """).all())
+        if objects:
+            if ("public", "alembic_version") not in objects:
+                raise RuntimeError("U6: populated unversioned database requires reviewed adoption")
+            revisions = connection.execute(sa.text(
+                "SELECT version_num FROM public.alembic_version"
+            )).scalars().all()
+            if revisions not in ([LEGACY], [CURRENT]):
+                raise RuntimeError("U6: unrecognized or partial migration history; preserve database")
+            validate_layout(connection, revisions[0])
+        context.configure(connection=connection, target_metadata=target_metadata,
+                          on_version_apply=require_forward_step)
+        # Alembic can purge its version table before computing any migration
+        # step. A per-step callback cannot veto a zero-step stamp to base.
+        if context.get_context().opts.get("purge"):
+            raise RuntimeError("U6: purging revision history is prohibited")
         with context.begin_transaction():
             context.run_migrations()
 
