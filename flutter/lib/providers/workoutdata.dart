@@ -32,8 +32,8 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic boolplancheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic progress_day, dynamic newvalue) {
-    _workoutdata.routinedatas[rindex].exercises[0].plans[progress_day]
+  dynamic boolplancheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic progressDay, dynamic newvalue) {
+    _workoutdata.routinedatas[rindex].exercises[0].plans[progressDay]
         .exercises[eindex].sets[sindex].ischecked = newvalue;
     notifyListeners();
   }

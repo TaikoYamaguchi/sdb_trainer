@@ -14,8 +14,8 @@ class InterviewdataProvider extends AccountDataNotifier {
     });
   }
 
-  dynamic addInterviewdataPage(dynamic InterviewDataList) {
-    _interviewdataAll.interviewDatas.addAll(InterviewDataList.interviewDatas);
+  dynamic addInterviewdataPage(dynamic interviewPage) {
+    _interviewdataAll.interviewDatas.addAll(interviewPage.interviewDatas);
     notifyListeners();
   }
 
@@ -57,10 +57,10 @@ class InterviewdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic deleteInterviewdata(dynamic interview_id) {
+  dynamic deleteInterviewdata(dynamic interviewId) {
     _interviewdataAll.interviewDatas
         .removeAt(_interviewdataAll.interviewDatas.indexWhere((interviewData) {
-      if (interviewData.id == interview_id) {
+      if (interviewData.id == interviewId) {
         return true;
       } else {
         return false;

@@ -194,24 +194,24 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
     }
   }
 
-  bool onLikeButtonTapped(bool isLiked, User) {
+  bool onLikeButtonTapped(bool isLiked, user) {
     if (isLiked == true) {
       UserLike(
-              liked_email: User.email,
+              liked_email: user.email,
               user_email: _userProvider.userdata.email,
               status: "remove",
               disorlike: "dislike")
           .patchUserLike();
-      _userProvider.patchUserDislikedata(User.email, "remove");
+      _userProvider.patchUserDislikedata(user.email, "remove");
       return false;
     } else {
       UserLike(
-              liked_email: User.email,
+              liked_email: user.email,
               user_email: _userProvider.userdata.email,
               status: "append",
               disorlike: "dislike")
           .patchUserLike();
-      _userProvider.patchUserDislikedata(User.email, "append");
+      _userProvider.patchUserDislikedata(user.email, "append");
       return !isLiked;
     }
   }

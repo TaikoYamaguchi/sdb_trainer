@@ -42,7 +42,7 @@ Future<void> initLocalNotificationPlugin({
   }
 }
 
-Future<void> showNotificationWithChronometer(DateTime _starttime) async {
+Future<void> showNotificationWithChronometer(DateTime startTime) async {
   final AndroidNotificationDetails androidPlatformChannelSpecifics =
       AndroidNotificationDetails(
         'Supero',
@@ -50,7 +50,7 @@ Future<void> showNotificationWithChronometer(DateTime _starttime) async {
         channelDescription: 'Supero에서는 운동을 지원합니다',
         importance: Importance.max,
         priority: Priority.high,
-        when: _starttime.millisecondsSinceEpoch,
+        when: startTime.millisecondsSinceEpoch,
         usesChronometer: true,
         ongoing: true,
         autoCancel: false,

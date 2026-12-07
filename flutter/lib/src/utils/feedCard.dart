@@ -201,22 +201,22 @@ class FeedCardState extends State<FeedCard> {
                     const EdgeInsets.symmetric(horizontal: 4.0, vertical: 3.0),
                 child: Consumer2<HistorydataProvider, UserdataProvider>(
                     builder: (builder, provider, provider2, child) {
-                  var time_diff = DateTime.now()
+                  var elapsedMinutes = DateTime.now()
                       .difference(DateTime.parse(sdbData.date))
                       .inMinutes;
                   String timeCalculate;
-                  if (time_diff < 1) {
-                    var time_diff = DateTime.now()
+                  if (elapsedMinutes < 1) {
+                    var elapsedSeconds = DateTime.now()
                         .difference(DateTime.parse(sdbData.date))
                         .inSeconds;
-                    timeCalculate = "$time_diff초 전";
-                  } else if (time_diff < 60) {
-                    timeCalculate = "$time_diff분 전";
-                  } else if (time_diff < 1440) {
-                    var time_diff = DateTime.now()
+                    timeCalculate = "$elapsedSeconds초 전";
+                  } else if (elapsedMinutes < 60) {
+                    timeCalculate = "$elapsedMinutes분 전";
+                  } else if (elapsedMinutes < 1440) {
+                    var elapsedHours = DateTime.now()
                         .difference(DateTime.parse(sdbData.date))
                         .inHours;
-                    timeCalculate = "$time_diff시간 전";
+                    timeCalculate = "$elapsedHours시간 전";
                   } else {
                     timeCalculate =
                         DateTime.now().toString().substring(2, 4) ==
@@ -1731,8 +1731,8 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  bool onIsLikedCheck(dynamic SDBdata) {
-    if (SDBdata.like.contains(_userProvider.userdata.email)) {
+  bool onIsLikedCheck(dynamic historyEntry) {
+    if (historyEntry.like.contains(_userProvider.userdata.email)) {
       return true;
     } else {
       return false;

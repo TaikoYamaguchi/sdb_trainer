@@ -58,10 +58,10 @@ class FamousdataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  dynamic patchFamousLikedata(dynamic Fdata, dynamic email, dynamic status) {
+  dynamic patchFamousLikedata(dynamic famousEntry, dynamic email, dynamic status) {
     if (status == "remove") {
       _famousdata.famouss.indexWhere((fdata) {
-        if (fdata.id == Fdata.id) {
+        if (fdata.id == famousEntry.id) {
           fdata.like.remove(email);
           return true;
         } else {
@@ -71,7 +71,7 @@ class FamousdataProvider extends AccountDataNotifier {
       notifyListeners();
     } else if (status == "append") {
       _famousdata.famouss.indexWhere((fdata) {
-        if (fdata.id == Fdata.id) {
+        if (fdata.id == famousEntry.id) {
           fdata.like.add(email);
           return true;
         } else {

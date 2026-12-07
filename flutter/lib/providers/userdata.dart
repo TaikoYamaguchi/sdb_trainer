@@ -138,12 +138,12 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic patchUserLikedata(dynamic User, dynamic status) {
+  dynamic patchUserLikedata(dynamic user, dynamic status) {
     if (status == "remove") {
-      _userdata.like.remove(User.email);
+      _userdata.like.remove(user.email);
       _userFriends.userdatas
           .removeAt(_userFriends.userdatas.indexWhere((userdata) {
-        if (userdata.email == User.email) {
+        if (userdata.email == user.email) {
           return true;
         } else {
           return false;
@@ -151,7 +151,7 @@ class UserdataProvider extends AccountDataNotifier {
       }));
       _userFriendsAll
           .userdatas[_userFriendsAll.userdatas.indexWhere((userdata) {
-        if (userdata.email == User.email) {
+        if (userdata.email == user.email) {
           return true;
         } else {
           return false;
@@ -162,12 +162,12 @@ class UserdataProvider extends AccountDataNotifier {
 
       notifyListeners();
     } else if (status == "append") {
-      _userdata.like.add(User.email);
+      _userdata.like.add(user.email);
       notifyListeners();
-      _userFriends.userdatas.add(User);
+      _userFriends.userdatas.add(user);
       _userFriendsAll
           .userdatas[_userFriendsAll.userdatas.indexWhere((userdata) {
-        if (userdata.email == User.email) {
+        if (userdata.email == user.email) {
           return true;
         } else {
           return false;

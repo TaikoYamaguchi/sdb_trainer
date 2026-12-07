@@ -73,8 +73,8 @@ class HistorydataProvider extends AccountDataNotifier {
     });
   }
 
-  dynamic addHistorydataPage(dynamic SDBdataList) {
-    _historydataAll.sdbdatas.addAll(SDBdataList.sdbdatas);
+  dynamic addHistorydataPage(dynamic historyPage) {
+    _historydataAll.sdbdatas.addAll(historyPage.sdbdatas);
     notifyListeners();
   }
 
@@ -88,8 +88,8 @@ class HistorydataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  dynamic addCommentAll(dynamic Comment) {
-    _commentAll.comments.add(Comment);
+  dynamic addCommentAll(dynamic comment) {
+    _commentAll.comments.add(comment);
     notifyListeners();
   }
 
@@ -124,10 +124,10 @@ class HistorydataProvider extends AccountDataNotifier {
     });
   }
 
-  dynamic getUserEmailHistorydata(dynamic user_email) {
+  dynamic getUserEmailHistorydata(dynamic userEmail) {
     final epoch = sessionEpoch;
     _historydataUserEmail = [];
-    HistorydataUserEmail(user_email: user_email)
+    HistorydataUserEmail(user_email: userEmail)
         .loadSDBdataUserEmail()
         .then((value) {
       if (!accepts(epoch)) return;
@@ -200,9 +200,9 @@ class HistorydataProvider extends AccountDataNotifier {
     }
   }
 
-  dynamic patchHistoryCommentdata(dynamic SDBdata, dynamic comment) {
+  dynamic patchHistoryCommentdata(dynamic historyEntry, dynamic comment) {
     _historydata.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.comment = comment;
         return true;
       } else {
@@ -210,7 +210,7 @@ class HistorydataProvider extends AccountDataNotifier {
       }
     });
     _historydataFriends.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.comment = comment;
         return true;
       } else {
@@ -218,7 +218,7 @@ class HistorydataProvider extends AccountDataNotifier {
       }
     });
     _historydataAll.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.comment = comment;
         return true;
       } else {
@@ -227,7 +227,7 @@ class HistorydataProvider extends AccountDataNotifier {
     });
     try {
       _historydataUserEmail.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
+        if (sdbdata.id == historyEntry.id) {
           sdbdata.comment = comment;
           return true;
         } else {
@@ -241,9 +241,9 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic patchHistoryExdata(dynamic history_id, dynamic exercises) {
+  dynamic patchHistoryExdata(dynamic historyId, dynamic exercises) {
     _historydata.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         sdbdata.exercises = exercises;
         return true;
       } else {
@@ -252,7 +252,7 @@ class HistorydataProvider extends AccountDataNotifier {
     });
 
     _historydataAll.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         sdbdata.exercises = exercises;
         return true;
       } else {
@@ -263,9 +263,9 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic patchHistoryVisible(dynamic SDBdata, bool status) {
+  dynamic patchHistoryVisible(dynamic historyEntry, bool status) {
     _historydataFriends.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.isVisible = status;
         return true;
       } else {
@@ -273,7 +273,7 @@ class HistorydataProvider extends AccountDataNotifier {
       }
     });
     _historydataAll.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.isVisible = status;
         return true;
       } else {
@@ -282,7 +282,7 @@ class HistorydataProvider extends AccountDataNotifier {
     });
 
     _historydata.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == SDBdata.id) {
+      if (sdbdata.id == historyEntry.id) {
         sdbdata.isVisible = status;
         return true;
       } else {
@@ -291,7 +291,7 @@ class HistorydataProvider extends AccountDataNotifier {
     });
     try {
       _historydataUserEmail.sdbdatas.indexWhere((sdbdata) {
-        if (sdbdata.id == SDBdata.id) {
+        if (sdbdata.id == historyEntry.id) {
           sdbdata.isVisible = status;
           return true;
         } else {
@@ -305,10 +305,10 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic deleteHistorydata(dynamic history_id) {
+  dynamic deleteHistorydata(dynamic historyId) {
     _historydataAll.sdbdatas
         .removeAt(_historydataAll.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         return true;
       } else {
         return false;
@@ -316,7 +316,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }));
 
     _historydata.sdbdatas.removeAt(_historydata.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         return true;
       } else {
         return false;
@@ -325,28 +325,28 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic deleteExercisedata(dynamic history_id, dynamic exercise_index) {
+  dynamic deleteExercisedata(dynamic historyId, dynamic exerciseIndex) {
     _historydataAll
         .sdbdatas[_historydataAll.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         return true;
       } else {
         return false;
       }
     })]
         .exercises
-        .removeAt(exercise_index);
+        .removeAt(exerciseIndex);
 
     _historydata
         .sdbdatas[_historydata.sdbdatas.indexWhere((sdbdata) {
-      if (sdbdata.id == history_id) {
+      if (sdbdata.id == historyId) {
         return true;
       } else {
         return false;
       }
     })]
         .exercises
-        .removeAt(exercise_index);
+        .removeAt(exerciseIndex);
     notifyListeners();
   }
 }

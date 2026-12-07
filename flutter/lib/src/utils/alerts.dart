@@ -29,8 +29,8 @@ Future<void> _openUpdateListing({required bool requiredUpdate}) async {
   showToast('스토어를 열 수 없습니다. 다시 시도해주세요.');
 }
 
-Future<dynamic> showUpdateVersion(dynamic _appUpdateVersion, dynamic context) {
-  var type = _appUpdateVersion[_appUpdateVersion.length - 1];
+Future<dynamic> showUpdateVersion(dynamic appUpdateVersion, dynamic context) {
+  var type = appUpdateVersion[appUpdateVersion.length - 1];
   return showDialog(
     barrierDismissible: false,
     context: context,

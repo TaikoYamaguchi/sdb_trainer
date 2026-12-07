@@ -228,7 +228,7 @@ class _FriendHistoryState extends State<FriendHistory>
   }
 
   Widget _onechartExerciseWidget(
-      dynamic exuniq, dynamic history_id, dynamic userdata, bool shirink, index) {
+      dynamic exuniq, dynamic historyId, dynamic userdata, bool shirink, index) {
     dynamic exImage;
     final exerciseIndex = _exProvider.exercisesdata.exercises
         .indexWhere((element) => element.name == exuniq[index].name);
@@ -300,7 +300,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                         exercise: exuniq[index],
                                         index: index,
                                         origin_exercises: exuniq,
-                                        history_id: history_id),
+                                        history_id: historyId),
                                     transitionEffect:
                                         TransitionEffect.RIGHT_TO_LEFT));
                           },

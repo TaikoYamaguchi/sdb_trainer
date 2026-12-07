@@ -1081,9 +1081,9 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     );
   }
 
-  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
+  Widget _exerciseWidget(dynamic exercise, dynamic index) {
     _onermController
-        .add(TextEditingController(text: Exercises.onerm.toStringAsFixed(1)));
+        .add(TextEditingController(text: exercise.onerm.toStringAsFixed(1)));
     return Center(
       child: Column(
         children: [
@@ -1094,7 +1094,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                 width: MediaQuery.of(context).size.width * 2 / 4,
                 child: Center(
                   child: Text(
-                    Exercises.name,
+                    exercise.name,
                     textScaler: TextScaler.linear(1.5),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight),
@@ -1124,7 +1124,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                 color: Theme.of(context).primaryColor,
                                 width: 1.5),
                           ),
-                          hintText: Exercises.onerm.toStringAsFixed(1),
+                          hintText: exercise.onerm.toStringAsFixed(1),
                           hintStyle: TextStyle(
                               fontSize: 18,
                               color: Theme.of(context).primaryColorLight)),

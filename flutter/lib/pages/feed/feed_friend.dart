@@ -221,32 +221,32 @@ class _FeedFriendState extends State<FeedFriend> {
     );
   }
 
-  bool onIsLikedCheck(dynamic provider, dynamic User) {
-    if (provider.userdata.like.contains(User.email)) {
+  bool onIsLikedCheck(dynamic provider, dynamic user) {
+    if (provider.userdata.like.contains(user.email)) {
       return true;
     } else {
       return false;
     }
   }
 
-  bool onLikeButtonTapped(bool isLiked, User) {
+  bool onLikeButtonTapped(bool isLiked, user) {
     if (isLiked == true) {
       UserLike(
-              liked_email: User.email,
+              liked_email: user.email,
               user_email: _userProvider.userdata.email,
               status: "remove",
               disorlike: "like")
           .patchUserLike();
-      _userProvider.patchUserLikedata(User, "remove");
+      _userProvider.patchUserLikedata(user, "remove");
       return false;
     } else {
       UserLike(
-              liked_email: User.email,
+              liked_email: user.email,
               user_email: _userProvider.userdata.email,
               status: "append",
               disorlike: "like")
           .patchUserLike();
-      _userProvider.patchUserLikedata(User, "append");
+      _userProvider.patchUserLikedata(user, "append");
       return !isLiked;
     }
   }

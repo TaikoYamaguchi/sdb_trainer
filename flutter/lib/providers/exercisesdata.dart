@@ -77,8 +77,8 @@ class ExercisesdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic addExdata(dynamic Exercises) {
-    _exercisesdata.exercises.add(Exercises);
+  dynamic addExdata(dynamic exercise) {
+    _exercisesdata.exercises.add(exercise);
     notifyListeners();
   }
 
