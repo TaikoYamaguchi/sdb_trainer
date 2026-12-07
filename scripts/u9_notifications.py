@@ -22,6 +22,7 @@ with SessionLocal() as db:
     for user in (author, follower, writer):
         user.fcm_token = user.username
     db.commit()
+    owners = {"history": follower.id, "comment": author.id, "mention": writer.id}
     destinations = {user.id: user.fcm_token for user in (author, follower, writer)}
     email, nick = author.email, author.nickname
     writer_email, writer_nick = writer.email, writer.nickname
@@ -50,7 +51,11 @@ comment.raise_for_status()
 comment_id = comment.json()["id"]
 refresh = http.get(api + "/history/" + email, headers=author_headers, timeout=15)
 refresh.raise_for_status()
-assert any(h["id"] == history_id and h["comment"] == prefix for h in refresh.json())
+assert any(h["id"] == history_id and h["user_email"] == email and h["nickname"] == nick for h in refresh.json())
+comments = http.get(api + "/comments/" + str(history_id), headers=author_headers, timeout=15)
+comments.raise_for_status()
+assert any(c["id"] == comment_id and c["writer_email"] == writer_email and
+           c["content"] == "@" + writer_nick + " synthetic" for c in comments.json())
 
 due = time.monotonic() + 75
 while True:
@@ -61,7 +66,7 @@ while True:
             rows = []
             for i in intents:
                 source = history_id if i.kind == "history" else comment_id
-                assert i.source_id == source
+                assert i.source_id == source and i.recipient_id == owners[i.kind]
                 slots = list(db.scalars(select(PushAttempt).where(PushAttempt.intent_id == i.id)))
                 assert len(slots) == 1 and slots[0].slot == 1 and slots[0].outcome == "accepted"
                 rows.append(dict(intent=i.id, source=source, kind=i.kind, recipient=i.recipient_id,
