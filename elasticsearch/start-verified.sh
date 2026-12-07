@@ -26,7 +26,7 @@ case "$cut" in *[!0-9a-f]*) refuse ;; esac
 if [ "${1:-}" = health ]; then
     doc=$(curl -fsS --max-time 5 --cacert /usr/share/elasticsearch/config/tls/ca.crt \
         -u "supero_health:${SUPERO_ES_HEALTH_PASSWORD:?}" \
-        'https://localhost:9200/?filter_path=cluster_uuid,version.number') || exit 1
+        'https://localhost:9200/?pretty=false&filter_path=cluster_uuid,version.number') || exit 1
     case "$doc" in *'"cluster_uuid":"'"$cluster"'"'*) : ;; *) exit 1 ;; esac
     case "$doc" in *'"number":"9.5.7"'*) exit 0 ;; *) exit 1 ;; esac
 fi
