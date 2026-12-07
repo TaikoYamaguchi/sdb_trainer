@@ -18,7 +18,7 @@ from app.core import config
 url = make_url(config.SQLALCHEMY_DATABASE_URI)
 if url.drivername == "postgresql":
     url = url.set(drivername="postgresql+psycopg2")
-engine = create_engine(url, pool_size=20, pool_recycle=500, max_overflow=20)
+engine = create_engine(url, pool_pre_ping=True, pool_size=20, pool_recycle=500, max_overflow=20)
 
 if test_mode():
     assert_test_engine(engine)

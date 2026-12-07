@@ -48,7 +48,24 @@ def scanner():
         time.sleep(2)
 
 
+READY = Path("/tmp/supero-worker-ready")
+
+
+def healthy():
+    try:
+        # PID 1 start time changes on a Docker restart, even on the same writable layer.
+        identity, seen = READY.read_text().split()
+        return identity == pid1_start() and 0 <= time.monotonic() - float(seen) < 55
+    except (OSError, ValueError, IndexError):
+        return False
+
+
+def pid1_start():
+    return Path("/proc/1/stat").read_text().rsplit(")", 1)[1].split()[19]
+
+
 def supervise():
+    READY.unlink(missing_ok=True)
     boot = uuid4().hex
     env = dict(os.environ, SUPERO_WORKER_BOOT=boot)
     command = [sys.executable, "-m", "celery", "-A", "app.tasks", "worker",
@@ -71,6 +88,9 @@ def supervise():
                         celery_app.send_task("app.tasks.worker_probe", args=[boot, nonce],
                                              expires=55, retry=False)
                     if broker.get(f"supero:worker:{boot}:{nonce}") == b"ready":
+                        pending = READY.with_suffix(".tmp")
+                        pending.write_text(f"{pid1_start()} {time.monotonic()}")
+                        pending.replace(READY)
                         LOG.info("Consumer ready, boot=%s probe=%s", boot, nonce)
                         nonce = None
                         time.sleep(2)
@@ -82,9 +102,11 @@ def supervise():
                         LOG.error("Consumer missed probe, boot=%s", boot)
                         break
                 except RedisError:
+                    READY.unlink(missing_ok=True)
                     nonce = None
                 time.sleep(.5)
     finally:
+        READY.unlink(missing_ok=True)
         if relay:
             fence(relay)
         fence(worker)
@@ -93,6 +115,8 @@ def supervise():
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO)
+    if sys.argv[1:] == ["health"]:
+        sys.exit(0 if healthy() else 1)
     if sys.argv[1:] == ["scan"]:
         scanner()
     else:

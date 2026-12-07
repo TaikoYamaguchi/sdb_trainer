@@ -191,4 +191,4 @@ app.include_router(interview_router, prefix="/api", tags=["interview"])
 app.include_router(notification_router, prefix="/api", tags=["notification"])
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", reload=True, port=8888)
+    uvicorn.run("main:app", host="0.0.0.0", reload=True, port=8888, access_log=False)
