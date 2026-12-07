@@ -30,3 +30,7 @@ The independent implementation review identifies the exact tested code, raw hash
 ### Focused migration tests
 
 The suite at `8fc5f5b5d341b4b0ad4792bb7d4fc87c78b7a170` also exercised two populated predecessor rows: SQL NULL in workout.routinedatas and a nonintegral exercises.modified_number. Both upgrades stopped with the expected diagnostic. The entire manifest and the 3de82dbf4ebd marker matched the state before each attempt. After correcting only the synthetic fixture rows, upgrade succeeded and retained the repaired values. The repeated full suite, six positive safety checks and paired HTTP comparisons passed.
+
+### Branch review
+
+The independent focused reviewer repeated the updated suite and the restore rehearsal and verified cleanup of all eleven resource groups. The branch diff against the U5 merge keeps the U6 implementation and verification changes together. Further rearrangement of historical revisions or the existing baseline harness would invalidate independently tested inputs without improving data preservation. [Focused-test review](focused-tests-review.md)
