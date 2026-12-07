@@ -3,44 +3,44 @@ taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
 result: approved
 summary: |
-  Findings in severity order. No blocking plan defect. Low: the amendment identifies the new Darwin version and selective lock but leaves the expected new byte digest in the operator evidence. This report binds it explicitly. The joined-runtime observer service remains an implementation receipt detail.
-  Independent reviewer /root/u9_plan_review examined commit 04f600857e3690f9d9c4820a3d683755740bb5e9, exact plan and spec below, and the diff from fc3e398c0d80a701c36c4240f4467fd0865c4042. Only the final plan paragraph was added. The original U8 control, issue #14 owner dispositions 7477182012 and 7477329324, separate CI correction 7477251810, and independent requirements remain in force. Issue comments 7477942560 and 7477957953 document the native failure and narrow follow-up within the previously authorized picker upgrade.
-  GitHub Actions run 47790349787 at dbf38461c509218c6e45993e828c3be359e74a22 failed at Android release compilation, job 146530764152. Its kernel log explicitly reports FilePickerDarwin.saveFile missing allowedExtensions from FilePickerPlatform.saveFile 4.4.0. Independently downloaded exact public archives matched official and locked digests. Darwin 2.5.2 lacks the parameter and declares interface ^4.2.0. Darwin 2.6.0 implements the parameter, declares ^4.4.0 and remains inside file_picker 13.5.0's ^2.4.3 range. The exact 2.6.0 archive SHA-256 is c35394871f095d277bfd44b6c97ab2f9318707a30b42cfe809aa776cea143cf0. The Darwin podspec SHA-256 in both archives is ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7. The existing Podfile.lock SHA-256 is 842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92.
-  The source lock and the operator solve each contain 239 packages. The full diff changes only the transitive Darwin version and archive digest, from lock SHA-256 e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8 to e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab. The audit diff SHA-256 is 35f143635b206faebd0c2e1759da70e23884e124eb102d106b70a8f1d07e8abb. The old/new operator probe exits were 1/0, observed in darwin-result.json SHA-256 bc74138c38d400d7816f82a988acd168019467681fef056af540e0b7098e8602. The verifier independently checked the source signatures and archive bytes. A fresh native compile, enforced resolve, app suite, freeze, advisory review and platform qualification remain future evidence. Approval covers implementation readiness of the plan.
+  Findings, highest severity first. No unresolved blocker for the amended plan. Low: the expected final picker lock hash remains in the earlier reviewed decision and the exact nine-service observer remains bound by the runtime receipt. The new SQL correction is narrow, with an explicit real-PostgreSQL acceptance test.
+  Reviewer /root/u9_plan_review verified exact commit 3508fe7a917a301b1fb0e62fdf03c389ee1b2893 and the plan and approved spec hashes below. Only the final paragraph changed from 04f600857e3690f9d9c4820a3d683755740bb5e9. Issue author cksdnr1 in comment 7478327056 authorized the scoped per-history CASE repair, thread ordering and history filter tests, and retention of the app's collection read. Earlier issue decisions 7477182012, 7477329324, 7477251810, 7477942560 and 7477957953 and the G0–G7 and staging/operational conditions remain in force.
+  The pre-correction crud_comment.py SHA-256 is 3da54c0ecf58c7ddf334a4ee9b8e1cf83d00389046c1b28d4659167d003574dd. At lines 19–25, get_comments_by_history_id passes case a single nested one-item tuple. The SQL sort keys are the root ID for roots or reply_id for replies, then comment ID, plus the history_id filter. The current repair calls for the direct (predicate, result) pair only. The plan covers isolated history, empty history, interleaved roots/replies and returned fields, with operator fixture control orders [1,4,5,2,3], [6] and []. The post-commit joined probe must compare comment/history IDs, writer and content in both authenticated reads. flutter/lib/repository/comment_repository.dart actually reads /api/comments. The separate per-history route calls the affected CRUD method.
+  Baseline and candidate real-PostgreSQL control evidence in comment-detail-control.json (SHA-256 a8493e91d4351ca4e7e2dab8f73239042381641f85e60beb916d9c2dae29c8a1) separately reports collection HTTP 200 and detail HTTP 500 on SQLAlchemy 2.0.40/PG12 and 2.1.10/PG19. This phase inspected the controls, route, planner and traces. It makes no claim of a fresh corrected outcome. Fresh G0-first full backend/wire, updated runtime inventory/advisories, recovery/performance and integrated broker/receiver/search observations are specified. Unchanged evidence requires matching inputs; all device, provider, physical and operational gates keep their own criteria.
 dimensions:
   - name: correctness
     earned: 30
     max: 30
-    evidence: ["plan.md final paragraph and earlier correction", "Actions 47790349787/application 146530764152", "pub.dev exact archives for file_picker_darwin 2.5.2 and 2.6.0, file_picker 13.5.0, file_picker_platform_interface 4.4.0"]
-    deductions: "Full credit. The minimal supported transitive update resolves the observed Dart method mismatch and the plan requires native compilation as acceptance."
+    evidence: ["plan.md concluding corrective paragraph and steps 2–5", "issue #14 comment 7478327056", "backend/app/db/crud_comment.py get_comments_by_history_id", "backend/app/api/api_v1/routers/comment.py", "flutter/lib/repository/comment_repository.dart"]
+    deductions: "Full credit. The direct pair restores SQLAlchemy's supported CASE form and preserves root grouping, tiebreaker and history filter. The collection and detail reads are separately covered."
   - name: contracts
     earned: 25
     max: 25
-    evidence: ["plan.md steps 1–5 and corrective section", "issue #14 comments 7477182012, 7477329324, 7477251810 and 7477942560", "approved spec Required gate observations"]
-    deductions: "Full credit. The direct graph, interface, Pod spec bytes, two mobile recovery contracts, U5 send semantics and independent CI member expectations keep their original boundaries."
+    evidence: ["plan.md prior and latest corrective sections", "scripts/u9_notifications.py", "spec.md Required gate observations", "issue #14 owner comments 7477182012, 7477329324 and 7478327056"]
+    deductions: "Full credit. API path, existing order expression, returned identities, history filtering and the actual app refresh are specified. Unrelated mutations, schemas, notification policy and credentials stay within the previously reviewed scope."
   - name: failure_handling
     earned: 20
     max: 20
-    evidence: ["plan.md final paragraph", "Actions 47790349787 and 47790349749", "operator Darwin registration probe 1/0", "plan.md Joined fixture ownership"]
-    deductions: "Full credit. The six-archive graph and native failure are retained. Release recompilation and requalification are mandatory before any affected pass. Earlier recovery and ownership failure paths remain specified."
+    evidence: ["comment-detail-control.json baseline/candidate observations", "issue #14 comment 7478327056", "plan.md guarded server and joined stages"]
+    deductions: "Full credit. Both historical failures, empty results, unrelated records, preserved positive collection flow, bounded writes and current-image reruns have specific evidence obligations."
   - name: testability
     earned: 13
     max: 15
-    evidence: ["plan.md steps 2–6 and native amendment", "darwin-lock.diff and both actual locks", "native CI enforced-lock checks and separate Podfile.lock checks"]
-    deductions: "One point each for leaving the new expected lock digest in the operator packet and the existing joined-client observer identity to its eventual receipt. The tests otherwise specify independently checkable inputs, outcomes and affected platforms."
+    evidence: ["plan.md steps 1–6 and both corrective amendments", "server controls on actual PG12 and PG19", "separate database-backed API and joined integration gates"]
+    deductions: "One point each for earlier indirect final picker digest and observer identity. The API amendment adds fully checkable real-PostgreSQL order, fields, collection/detail behavior, filtering, fresh image and existing G0/server/worker/recovery requirements."
   - name: scope
     earned: 10
     max: 10
-    evidence: ["plan.md original source and correction paragraphs", "issue #14 author comments 7477329324, 7477942560 and 7477957953", "public umbrella and interface constraints"]
-    deductions: "Full credit. A single transitive public release fits the authorized compatible picker correction. Deployment, credentials, operational G5 and all other U9 gates retain their own decisions."
+    evidence: ["issue #14 owner comment 7478327056", "plan.md final paragraph", "original issue and approved U9 spec"]
+    deductions: "Full credit. The owner explicitly authorizes this bounded legacy behavior correction. Earlier mobile, provider, same-signer, representative G5/G7, auxiliary and release decisions remain in force."
 score: 98
 blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: bebd4be7cbe6c3f67d0077098650de948290d24d6824fbd95258bee3aaa5aa80
+    sha256: b2c0aa9328917e8e5e8e4247c0cb3d264816042444266818cd95bd87ecce2d1a
   - path: docs/features/supero-stack-upgrade-u9/spec.md
     sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The prior six-archive lock failed on native registration. The reviewed amendment specifies a compatible one-entry transitive correction and fresh native and package verification."
+  summary: "The real per-history read failed in both historical releases. The user-authorized amendment identifies the localized SQL defect, separate app read path, real regression and renewed evidence required on the corrected backend."
