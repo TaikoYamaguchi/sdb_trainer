@@ -426,6 +426,10 @@ def run_data(directory):
     assert refusal.returncode and b"unversioned" in refusal.stderr
     identical(before, manifest(candidate))
 
+    report["admission"] = check_admission(candidate, before, directory, failed)
+    identical(before, manifest(candidate))
+    report["forward_normal_service_seconds"] = round(time.monotonic() - start, 3)
+
     rollback_start = time.monotonic()
     recovery = allocate("rollback", PG12, True)
     assert restore(recovery, PG12, load_backup(directory/"rollback-backup", captured["rollback"])) == ["7s", "2"]
@@ -435,7 +439,7 @@ def run_data(directory):
     report["pg12_recovery_through_crud_seconds"] = round(time.monotonic()-rollback_start, 3)
     recovery.sql("SELECT setval('workout_id_seq',20,false)", admin=APP)
     identical(before, manifest(recovery))
-    final = reconcile(candidate, recovery, before, report)
+    reconcile(candidate, recovery, before, report)
     assert not baseline.inspect("container",source.server)["State"]["Running"]
     docker("start",source.server)
     for _ in range(60):
@@ -445,7 +449,6 @@ def run_data(directory):
     identical(manifest(source),before)
     report["source_offline_during_both_restores"] = True
     report["ordinary_writer_denied"] = ["pg12 source", "pg19 final cutoff", "pg12 reconciliation"]
-    report["admission"] = check_admission(candidate, final, directory, failed)
     report["no_unreconciled_rows"] = True
     report["recovery_targets"] = "Awaiting operator RPO, RTO, write window and representative workload."
     save(directory / "data-result.json", report)
@@ -566,7 +569,8 @@ def check_admission(candidate, final, directory, failed):
         assert Path(script) == ROOT/"postgres/start-verified.sh"
         server = candidate.prefix + "_gate"
         assert baseline.inspect("container", server) is None
-        args = ["create", "--name", server, "--network", candidate.network, "--label", candidate.label,
+        args = ["create", "--name", server, "--network", candidate.network,
+                "--network-alias", candidate.host, "--label", candidate.label,
                 "--restart", service.get("restart","no"), "--mount", f"src={candidate.volume},dst={candidate.mount}",
                 "--mount", f"src={name},dst=/run/supero-admission,readonly",
                 "--mount", f"type=bind,src={script},dst=/usr/local/bin/supero-start-verified,readonly",
@@ -584,9 +588,24 @@ def check_admission(candidate, final, directory, failed):
                     time.sleep(.1)
                 else:
                     raise ValueError("admitted DB failed to start")
-                slots = docker("exec",cid,"psql","-XqAt","-U",APP,"-d",candidate.db,
-                               "-c","SELECT count(*) FROM push_attempt").stdout.strip()
-                assert slots == b"3"
+                # A Unix socket or pg_isready alone cannot demonstrate that an
+                # authenticated application on another container is admitted.
+                net = baseline.inspect("network",candidate.network)
+                assert set(net["Containers"]) == {cid}
+                target(candidate.token,candidate.host,candidate.db)
+                url = f"postgresql://{APP}:{PASSWORD}@{candidate.host}:5432/{candidate.db}"
+                result = docker("run","--rm","-i","--network",candidate.network,"--label",candidate.label,
+                                "-e","SUPERO_TEST_MODE=1","-e",f"SUPERO_TEST_RUN_ID={candidate.token}",
+                                "-e",f"DATABASE_URL={url}",candidate.runner_image,"python","-",
+                                data=b"from fastapi.testclient import TestClient\n"
+                                     b"from app.main import app\nfrom app.db.session import engine\n"
+                                     b"with TestClient(app) as client:\n"
+                                     b" r=client.get('/api/workout/first@example.invalid')\n"
+                                     b" assert r.status_code==200 and r.json()['routinedatas'][0]['sets']==[3,2]\n"
+                                     b"with engine.begin() as db:\n"
+                                     b" assert db.exec_driver_sql('SELECT count(*) FROM push_attempt').scalar_one()==2\n"
+                                     b" assert db.exec_driver_sql('UPDATE workout SET date=date WHERE id=1').rowcount==1\n")
+                assert result.returncode == 0
             else:
                 for _ in range(100):
                     state = baseline.inspect("container",cid)["State"]
@@ -616,7 +635,7 @@ def check_admission(candidate, final, directory, failed):
         file_op(name, "/admit", "rm /admit/sha256")
         ownership(baseline.inspect("container", server), candidate.token)
         docker("rm", cid)
-        results[env] = ["missing refused", "verified ready", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
+        results[env] = ["missing refused", "verified external application read and committed write", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
     # Feed the quarantined partial restore the valid target's external approval.
     # It must not open the database or initialize a replacement.
     failed.verify()
@@ -633,6 +652,10 @@ def check_admission(candidate, final, directory, failed):
     ownership(baseline.inspect("volume", name), candidate.token)
     docker("volume", "rm", name)
     docker("start", candidate.server)
+    for _ in range(90):
+        if not docker("exec",candidate.server,"pg_isready","-h","127.0.0.1",check=False).returncode:
+            break
+        time.sleep(.1)
     return results
 
 
