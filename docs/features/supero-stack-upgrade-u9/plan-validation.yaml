@@ -1,46 +1,61 @@
 version: 1
 taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
-result: approved
 summary: |
-  Findings, highest severity first. No unresolved blocker for the amended plan. Low: the expected final picker lock hash remains in the earlier reviewed decision and the exact nine-service observer remains bound by the runtime receipt. The new SQL correction is narrow, with an explicit real-PostgreSQL acceptance test.
-  Reviewer /root/u9_plan_review verified exact commit 3508fe7a917a301b1fb0e62fdf03c389ee1b2893 and the plan and approved spec hashes below. Only the final paragraph changed from 04f600857e3690f9d9c4820a3d683755740bb5e9. Issue author cksdnr1 in comment 7478327056 authorized the scoped per-history CASE repair, thread ordering and history filter tests, and retention of the app's collection read. Earlier issue decisions 7477182012, 7477329324, 7477251810, 7477942560 and 7477957953 and the G0–G7 and staging/operational conditions remain in force.
-  The pre-correction crud_comment.py SHA-256 is 3da54c0ecf58c7ddf334a4ee9b8e1cf83d00389046c1b28d4659167d003574dd. At lines 19–25, get_comments_by_history_id passes case a single nested one-item tuple. The SQL sort keys are the root ID for roots or reply_id for replies, then comment ID, plus the history_id filter. The current repair calls for the direct (predicate, result) pair only. The plan covers isolated history, empty history, interleaved roots/replies and returned fields, with operator fixture control orders [1,4,5,2,3], [6] and []. The post-commit joined probe must compare comment/history IDs, writer and content in both authenticated reads. flutter/lib/repository/comment_repository.dart actually reads /api/comments. The separate per-history route calls the affected CRUD method.
-  Baseline and candidate real-PostgreSQL control evidence in comment-detail-control.json (SHA-256 a8493e91d4351ca4e7e2dab8f73239042381641f85e60beb916d9c2dae29c8a1) separately reports collection HTTP 200 and detail HTTP 500 on SQLAlchemy 2.0.40/PG12 and 2.1.10/PG19. This phase inspected the controls, route, planner and traces. It makes no claim of a fresh corrected outcome. Fresh G0-first full backend/wire, updated runtime inventory/advisories, recovery/performance and integrated broker/receiver/search observations are specified. Unchanged evidence requires matching inputs; all device, provider, physical and operational gates keep their own criteria.
+  BLOCKER 1. The historical archive contains the Gradle dependency tree alone. It identifies versions and dependency edges. It cannot tell which original file, classifier, variant or bytes the old application resolved. Plan line 37 collects that information for the candidate and calls for comparing every artifact change to the downloaded graph and public originals. If a module retains its GAV while the selected artifact changes, both versions can produce identical tree lines. Matching the candidate file to its public digest leaves the control selection unknown.
+
+  Smallest patch. Specify a paired collection from the real app's releaseRuntimeClasspath at the unchanged pre-constraint product and at the candidate with the same instrument, resolution attributes, SDK and toolchain. Verify the reconstructed control's selected coordinates against all 178 in the retained graph. Capture selected component/variant and original file identity (including extension/classifier where applicable) and digest, or explicit metadata-only status on both sides. Preserve the replay separately from the historical archive. Fail closed on an unmatched control or missing evidence before accepting the candidate delta. Other implementation choices are bounded.
+
+  Independent reviewer /root/android_plan_review reviewed commit 710da5ba754122bdf2bc0190c0ed3978b113dc7c. Compared the issue body and owner continuation 7479581700 to the plan, spec, product and update workflows, API 24/30 device scripts, app dependencies, U9 case registry and historical qualification. Verified plan/spec raw digests. Verified retained graph bytes and the candidate JAR digest from scratch/u9-operator-guava-tvecr651. The historical matrix at db32ba0ec848743e82e9f6db6f63e92edfc235b1 has 19 PASS, 2 FAIL and 13 BLOCKED. The historical matrix and independent report have raw SHA-256 63b735caf24cede8bd85c0e3ee7aa848f2b61d47d9b4264fd9b166cb03627c92 and 7fe406c8a2c2b41c3e371a4cbe2dd3680b4d82ea51b0f8e15e0abd5153ec3ee9.
+
+  Verification limits. This plan review evaluated the proposed collection and acceptance procedures. Guava has not been applied, built, queried for current advisories or exercised on devices in this review. The synthetic resolver and class-symbol comparison do not verify AGP selection, runtime linkage or provider behavior. Existing field and operational requirements remain open. No product, release or matrix approval. Score 93/100, one unresolved blocker, needs_revision.
 dimensions:
   - name: correctness
-    earned: 30
+    earned: 28
     max: 30
-    evidence: ["plan.md concluding corrective paragraph and steps 2–5", "issue #14 comment 7478327056", "backend/app/db/crud_comment.py get_comments_by_history_id", "backend/app/api/api_v1/routers/comment.py", "flutter/lib/repository/comment_repository.dart"]
-    deductions: "Full credit. The direct pair restores SQLAlchemy's supported CASE form and preserves root grouping, tiebreaker and history filter. The collection and detail reads are separately covered."
+    evidence:
+      - "plan.md lines 34–39 and flutter/android/app/build.gradle lines 19–25, 44–48. The app module owns the conditional dependency constraint and already declares minSdk 24. The candidate must select the specified Android JAR through normal resolution."
+      - "docs/features/supero-stack-upgrade-u9/evidence/native/maven-3bef523e.json lines 2–20 and its archive.files. The 178 control GAVs and their OSV matches are retained. The archive contains only u2-runtime.txt. Its independently recomputed SHA-256 matches plan line 34."
+    deductions: "2 points. The proposed comparison admits a false unchanged-artifact conclusion when graph coordinates match but the selected files differ."
   - name: contracts
-    earned: 25
+    earned: 22
     max: 25
-    evidence: ["plan.md prior and latest corrective sections", "scripts/u9_notifications.py", "spec.md Required gate observations", "issue #14 owner comments 7477182012, 7477329324 and 7478327056"]
-    deductions: "Full credit. API path, existing order expression, returned identities, history filtering and the actual app refresh are specified. Unrelated mutations, schemas, notification policy and credentials stay within the previously reviewed scope."
+    evidence:
+      - "Issue 14 comment 7479581700 and plan.md lines 36–39 require the real app graph, each changed coordinate and actual artifact, public original checks, coverage of both selected and changed old versions, and an independent disposition."
+      - ".github/workflows/supero-u2-product.yml lines 62–94 uploads the dependencies text and logs insights for several modules. The historical output has no original artifact inventory. The scratch all-root-probe/build.gradle uses java-base and its own configurations."
+    deductions: "3 points. Control-side ownership and provenance of the original artifact/variant evidence needed by the comparison are unspecified."
   - name: failure_handling
     earned: 20
     max: 20
-    evidence: ["comment-detail-control.json baseline/candidate observations", "issue #14 comment 7478327056", "plan.md guarded server and joined stages"]
-    deductions: "Full credit. Both historical failures, empty results, unrelated records, preserved positive collection flow, bounded writes and current-image reruns have specific evidence obligations."
+    evidence:
+      - "plan.md lines 6, 11, 37–39 and spec.md lines 20, 28–35 require explicit failures on wrong resolution/digest, escalation of unexpected deltas, preservation of failures, correction/review or revert and continued overall blocking."
+      - "scripts/u9_gate.py lines 12–35, 69–116 and the historical qualification.json preserve the required IDs, candidate fingerprint, nonpassing statuses, evidence counts and member confirmation. The two FAIL rows are G1/all-latest and G3/analyzer."
+    deductions: ""
   - name: testability
     earned: 13
     max: 15
-    evidence: ["plan.md steps 1–6 and both corrective amendments", "server controls on actual PG12 and PG19", "separate database-backed API and joined integration gates"]
-    deductions: "One point each for earlier indirect final picker digest and observer identity. The API amendment adds fully checkable real-PostgreSQL order, fields, collection/detail behavior, filtering, fresh image and existing G0/server/worker/recovery requirements."
+    evidence:
+      - ".github/workflows/supero-u2-product.yml lines 48–87, 95–138 and android-rehearsal/product_device.sh lines 66 onward cover ordinary Flutter tests, APK/AAB checks, verified binary identity and first/cold API 24 starts."
+      - ".github/workflows/supero-u2-update.yml lines 30–47, 92–121 and android-rehearsal/product_update_device.sh lines 64–118 cover same certificate, version transition, in-place installation, retained and expired sessions on CBC 9.2.2 and GCM 10.0.0 at API 30."
+      - "The independently hashed scratch candidate JAR matches c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e. The retained graph receipt does not define the historical binary observation against which a same-GAV variant change could be tested."
+    deductions: "2 points. There is no specified paired oracle for same-GAV original-artifact differences."
   - name: scope
     earned: 10
     max: 10
-    evidence: ["issue #14 owner comment 7478327056", "plan.md final paragraph", "original issue and approved U9 spec"]
-    deductions: "Full credit. The owner explicitly authorizes this bounded legacy behavior correction. Earlier mobile, provider, same-signer, representative G5/G7, auxiliary and release decisions remain in force."
-score: 98
-blockers: []
-artifacts:
-  - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: b2c0aa9328917e8e5e8e4247c0cb3d264816042444266818cd95bd87ecce2d1a
-  - path: docs/features/supero-stack-upgrade-u9/spec.md
-    sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
+    evidence:
+      - "Issue 14, comment 7479581700, spec.md lines 18–35 and plan.md lines 34–39 keep this product edit limited to Android, preserve historical controls and stable Dart/iOS locks and require current independent evidence for each changed result."
+      - "The case registry in scripts/u9_gate.py, historical matrix and preserved required field, provider, auxiliary, recovery and advisory rows agree. The plan authorizes synthetic qualification with existing release safeguards. Draft/production/merge permissions remain subject to the issue and spec."
+    deductions: ""
+score: 93
+result: needs_revision
+blockers:
+  - "Plan line 37 lacks a real, comparable control-side original artifact/variant inventory. Collect it on the pre-constraint app and verify the reproduced GAVs against the historical receipt before comparing candidate artifact identities and digests."
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The real per-history read failed in both historical releases. The user-authorized amendment identifies the localized SQL defect, separate app read path, real regression and renewed evidence required on the corrected backend."
+  summary: "The plan assigns an artifact-level comparison to a historical control whose sole retained output is a coordinate/edge report. The review prompt supplies the applicable artifact and verification checks."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u9/plan.md
+    sha256: 76a92fcefdabed5a3299f3fe0931e27bd69a0b9b1b2ca0d5a2bd95eb4dd541a1
+  - path: docs/features/supero-stack-upgrade-u9/spec.md
+    sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
