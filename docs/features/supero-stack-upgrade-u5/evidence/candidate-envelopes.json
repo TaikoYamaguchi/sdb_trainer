@@ -1,6 +1,6 @@
 {
-  "candidate": "2f182248c1b53cff14c78cbdbe8d583173bcbdb5",
-  "project": "supero_u0_4835edcf1fc6",
+  "candidate": "7968b187460fa6959ec9eeae9076c24b490dd952",
+  "project": "supero_u0_2161d930504d",
   "source_hashes": {
     "broker_trace.py": "18d9f917a2f27989bdbf0782851b471e3a9a50f3707c8e63e3fe43d16e08e3eb",
     "product_fixture.py": "234ceedccb78ca42925dc8720af275275e010643fb499bc501301aa144f4a621",
@@ -14,22 +14,22 @@
     "status": 200,
     "queue": "main-queue",
     "content_type": "application/json",
-    "legacy": "23bcde7a-58c7-4ba9-aefd-ea1fc15c4119",
-    "expired": "cf40d2e8-4bd3-4f1f-a98f-22b4e5dba32e",
-    "invalid": "e3363fde-3974-44d9-93d2-aebc5657b628",
+    "legacy": "98b84be1-d3b2-4050-95c9-e41f10fa1daf",
+    "expired": "2b42707f-e828-4214-abba-eda66e41a612",
+    "invalid": "6bfffcb5-a733-469a-9e59-95a9a22af77f",
     "events": [
       {
         "event": "reserved",
-        "id": "23bcde7a-58c7-4ba9-aefd-ea1fc15c4119",
-        "time": 10958803.346883167,
+        "id": "98b84be1-d3b2-4050-95c9-e41f10fa1daf",
+        "time": 10959681.9183501,
         "pid": 169,
-        "tag": "2cb1c337-f5a6-4fe8-b69b-5b7cde208169",
+        "tag": "d43afe52-71de-40de-8332-f9edff155552",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "23bcde7a-58c7-4ba9-aefd-ea1fc15c4119",
-        "time": 10958803.347676871,
+        "id": "98b84be1-d3b2-4050-95c9-e41f10fa1daf",
+        "time": 10959681.919238968,
         "pid": 171,
         "retries": 0,
         "redelivered": false,
@@ -37,53 +37,53 @@
       },
       {
         "event": "outcome",
-        "id": "23bcde7a-58c7-4ba9-aefd-ea1fc15c4119",
-        "time": 10958803.348098911,
+        "id": "98b84be1-d3b2-4050-95c9-e41f10fa1daf",
+        "time": 10959681.919725714,
         "pid": 171,
         "state": "SUCCESS",
         "result": "test task returns Hello World"
       },
       {
         "event": "reserved",
-        "id": "cf40d2e8-4bd3-4f1f-a98f-22b4e5dba32e",
-        "time": 10958803.348851118,
+        "id": "2b42707f-e828-4214-abba-eda66e41a612",
+        "time": 10959681.920058051,
         "pid": 169,
-        "tag": "ea776603-e88e-430c-8da5-8dd4f097acff",
+        "tag": "f114fc75-c1dd-4739-ab45-8c1e3d8269c9",
         "type": "application/json"
       },
       {
         "event": "revoked",
-        "id": "cf40d2e8-4bd3-4f1f-a98f-22b4e5dba32e",
-        "time": 10958803.3492312,
+        "id": "2b42707f-e828-4214-abba-eda66e41a612",
+        "time": 10959681.92048312,
         "pid": 169,
         "expired": true
       },
       {
         "event": "ack",
-        "id": "cf40d2e8-4bd3-4f1f-a98f-22b4e5dba32e",
-        "time": 10958803.34973578,
+        "id": "2b42707f-e828-4214-abba-eda66e41a612",
+        "time": 10959681.92111842,
         "pid": 169,
-        "tag": "ea776603-e88e-430c-8da5-8dd4f097acff"
+        "tag": "f114fc75-c1dd-4739-ab45-8c1e3d8269c9"
       },
       {
         "event": "ack",
-        "id": "23bcde7a-58c7-4ba9-aefd-ea1fc15c4119",
-        "time": 10958803.350493612,
+        "id": "98b84be1-d3b2-4050-95c9-e41f10fa1daf",
+        "time": 10959681.92187123,
         "pid": 169,
-        "tag": "2cb1c337-f5a6-4fe8-b69b-5b7cde208169"
+        "tag": "d43afe52-71de-40de-8332-f9edff155552"
       },
       {
         "event": "reserved",
-        "id": "e3363fde-3974-44d9-93d2-aebc5657b628",
-        "time": 10958803.3513014,
+        "id": "6bfffcb5-a733-469a-9e59-95a9a22af77f",
+        "time": 10959681.922418902,
         "pid": 169,
-        "tag": "0ff53859-a1ef-4532-8016-5bb0b4f6219c",
+        "tag": "b077f695-b64d-45c9-ac87-b3073318a1fe",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "e3363fde-3974-44d9-93d2-aebc5657b628",
-        "time": 10958803.351707192,
+        "id": "6bfffcb5-a733-469a-9e59-95a9a22af77f",
+        "time": 10959681.922809953,
         "pid": 171,
         "retries": 0,
         "redelivered": false,
@@ -91,18 +91,18 @@
       },
       {
         "event": "outcome",
-        "id": "e3363fde-3974-44d9-93d2-aebc5657b628",
-        "time": 10958803.612666538,
+        "id": "6bfffcb5-a733-469a-9e59-95a9a22af77f",
+        "time": 10959682.167729732,
         "pid": 171,
         "state": "FAILURE",
         "result": "Invalid notification envelope"
       },
       {
         "event": "ack",
-        "id": "e3363fde-3974-44d9-93d2-aebc5657b628",
-        "time": 10958803.615408404,
+        "id": "6bfffcb5-a733-469a-9e59-95a9a22af77f",
+        "time": 10959682.170171,
         "pid": 169,
-        "tag": "0ff53859-a1ef-4532-8016-5bb0b4f6219c"
+        "tag": "b077f695-b64d-45c9-ac87-b3073318a1fe"
       }
     ],
     "pending": [

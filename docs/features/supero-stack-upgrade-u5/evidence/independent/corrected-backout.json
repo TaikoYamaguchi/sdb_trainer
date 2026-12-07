@@ -1,0 +1,182 @@
+{
+  "owner": "u5-backout-68a68c6bf2f5dddaa26f",
+  "old_worker": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
+  "old_server": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+  "server": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "worker": "sha256:27d92b4d00cec2848da4e6f03bf5b89dccf19510785a062028636d15ff9a95e7",
+  "original_id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+  "pre_backup_sha256": "aa3f993590b021944500ac0bad332b82c9a934bc4f751d6d3fbb46ecd397422c",
+  "unconverted_exit": "1",
+  "preserved_sha256": "9202e557dfce7775c175d8d91ddca6c859b2a885ab4211705cf4461526c23f4d",
+  "candidate_legacy": [
+    {
+      "event": "reserved",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959593.198326198,
+      "pid": 37,
+      "tag": "8e835fa2-4cfe-4ade-9e99-a2c0260eddcc",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959593.199087156,
+      "pid": 39,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959593.199432334,
+      "pid": 39,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959593.200111983,
+      "pid": 37,
+      "tag": "8e835fa2-4cfe-4ade-9e99-a2c0260eddcc"
+    }
+  ],
+  "partial_manifest": {
+    "id": "166ca083-77f7-4797-919f-b9717e18d8ff",
+    "previous_ready": [
+      "8adfa997-0db8-4a79-a3d9-561701299b5b"
+    ],
+    "prior_revision": "d0e9387e",
+    "rejected_exit": "1",
+    "dangling_exit": "1",
+    "retained_segments": {
+      "appendonly.aof.1.incr.aof": "59ab61ad56aa1ce0576b88bb56e58134965fbea9cc18110b11bbea996e08ba00"
+    },
+    "intact_manifest": [
+      "file appendonly.aof.1.base.rdb seq 1 type b",
+      "file appendonly.aof.1.incr.aof seq 1 type i startoffset 0 endoffset 18"
+    ],
+    "intact_control": [
+      {
+        "event": "reserved",
+        "id": "166ca083-77f7-4797-919f-b9717e18d8ff",
+        "time": 10959597.973409818,
+        "pid": 65,
+        "tag": "deecf2fc-9c5f-468c-b027-37f5e3dfe78d",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "166ca083-77f7-4797-919f-b9717e18d8ff",
+        "time": 10959597.974213194,
+        "pid": 67,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "166ca083-77f7-4797-919f-b9717e18d8ff",
+        "time": 10959597.974558465,
+        "pid": 67,
+        "state": "SUCCESS",
+        "result": "test task returns incremental queue"
+      },
+      {
+        "event": "ack",
+        "id": "166ca083-77f7-4797-919f-b9717e18d8ff",
+        "time": 10959597.975436939,
+        "pid": 65,
+        "tag": "deecf2fc-9c5f-468c-b027-37f5e3dfe78d"
+      }
+    ]
+  },
+  "restored_legacy": [
+    {
+      "event": "reserved",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959602.416400844,
+      "pid": 42,
+      "tag": "8e835fa2-4cfe-4ade-9e99-a2c0260eddcc",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959602.4268949,
+      "pid": 44,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959602.427309388,
+      "pid": 44,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "8adfa997-0db8-4a79-a3d9-561701299b5b",
+      "time": 10959602.427988432,
+      "pid": 42,
+      "tag": "8e835fa2-4cfe-4ade-9e99-a2c0260eddcc"
+    }
+  ],
+  "old_registry": {
+    "app.tasks.deliver_notification": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "9ca34983-e1b4-4997-8e67-873470d0e10b",
+          "time": 10959605.7093295,
+          "pid": 50,
+          "tag": "114211aa-d7d4-4092-8525-85411531e3b9",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "9ca34983-e1b4-4997-8e67-873470d0e10b",
+          "time": 10959605.710760256,
+          "pid": 50,
+          "tag": "114211aa-d7d4-4092-8525-85411531e3b9",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "app.tasks.worker_probe": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "1ae6e85e-596c-4995-bda8-90e92e4452d2",
+          "time": 10959609.290761754,
+          "pid": 59,
+          "tag": "91d84440-2c80-4821-b8a9-8fb9cad4053e",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "1ae6e85e-596c-4995-bda8-90e92e4452d2",
+          "time": 10959609.291454468,
+          "pid": 59,
+          "tag": "91d84440-2c80-4821-b8a9-8fb9cad4053e",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    }
+  },
+  "owned_cleanup_verified": true
+}
