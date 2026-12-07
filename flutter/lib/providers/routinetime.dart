@@ -100,7 +100,7 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   dynamic getstarttime() async {
-    _starttime = await DateTime.now();
+    _starttime = await Future<DateTime>.value(DateTime.now());
     return _starttime;
   }
 

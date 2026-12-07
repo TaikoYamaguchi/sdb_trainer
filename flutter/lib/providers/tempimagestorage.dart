@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter/widgets.dart';
-import 'package:cross_file/cross_file.dart';
+import 'package:image_picker/image_picker.dart' show XFile;
 
 class TempImgStorage extends ChangeNotifier {
   List<XFile> _images = [];

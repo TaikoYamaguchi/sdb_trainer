@@ -15,7 +15,7 @@ import 'package:sdb_trainer/repository/exercises_repository.dart';
 import 'package:sdb_trainer/repository/workout_repository.dart';
 import 'package:sdb_trainer/src/model/exerciseList.dart';
 import 'package:sdb_trainer/src/utils/alerts.dart';
-import '../../src/model/historydata.dart' as historyModel;
+import '../../src/model/historydata.dart' as history_model;
 import 'package:sdb_trainer/src/model/workoutdata.dart' as wod;
 import 'package:sdb_trainer/src/utils/my_flexible_space_bar.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
@@ -32,7 +32,7 @@ class ExerciseGuide extends StatefulWidget {
 
 class _ExerciseGuideState extends State<ExerciseGuide> {
   dynamic btnDisabled;
-  late Map<DateTime, List<historyModel.SDBdata>> selectedEvents;
+  late Map<DateTime, List<history_model.SDBdata>> selectedEvents;
   dynamic _userProvider;
   dynamic _exProvider;
   dynamic _chartIndexProvider;
@@ -46,7 +46,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   var selectedItem2 = '기타';
   var _customExUsed = false;
   var _delete = false;
-  List<historyModel.Exercises>? _sdbChartData = [];
+  List<history_model.Exercises>? _sdbChartData = [];
   final TextEditingController _workoutNameCtrl =
       TextEditingController(text: "");
   String? _chartContent;
@@ -710,7 +710,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     final name = _exProvider.exercisesdata!.exercises[widget.eindex].name;
     _sdbChartData = [
       for (final day in history.sdbdatas)
-        for (final historyModel.Exercises row in day.exercises)
+        for (final history_model.Exercises row in day.exercises)
           if (row.name == name) row
     ];
     final snapshot = jsonEncode(_sdbChartData);

@@ -5,7 +5,7 @@ class CircleNumberWidget extends StatelessWidget {
   final int number;
   final Color color;
 
-  const CircleNumberWidget({required this.number, required this.color});
+  const CircleNumberWidget({super.key, required this.number, required this.color});
 
   @override
   Widget build(BuildContext context) {

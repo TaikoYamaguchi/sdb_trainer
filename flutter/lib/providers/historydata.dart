@@ -234,7 +234,9 @@ class HistorydataProvider extends AccountDataNotifier {
           return false;
         }
       });
-    } catch (e) {}
+    } catch (_) {
+      // Profile history is optional. Publish the changes to the other loaded feeds.
+    }
 
     notifyListeners();
   }
@@ -296,7 +298,9 @@ class HistorydataProvider extends AccountDataNotifier {
           return false;
         }
       });
-    } catch (e) {}
+    } catch (_) {
+      // Profile history is optional. Publish the changes to the other loaded feeds.
+    }
 
     notifyListeners();
   }

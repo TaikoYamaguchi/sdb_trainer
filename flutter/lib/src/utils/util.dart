@@ -444,6 +444,7 @@ class CustomIconButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   const CustomIconButton({
+    super.key,
     required this.icon,
     required this.backgroundColor,
     required this.onPressed,
