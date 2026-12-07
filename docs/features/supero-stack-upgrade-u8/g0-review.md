@@ -36,3 +36,20 @@ The negative CLI invocation was `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/u8
 | scripts/u8_recovery.py | `37b5fe4abb716266f9d4446652600d30232928466262ada8108d1eec25da5e9f` |
 | scripts/u8_target.py | `2c3ad865158e9747d402742c5158690239cdfb6cef29ea655b3392060b7a1ac2` |
 | scripts/u8_compose.py | `90461907c74d1a780529e3a484179ca8355cf253fcbf6a9c6219ef76bd9df8f4` |
+
+## Re-review with the original Docker Hub images
+
+**G0 approved for the same complete command at `35a2a996d60142f7cf106cebeda3bf8ee2bc52e9`.** Session `/root/fixture_review` independently checked the changes since `47b4974d`, including the semantic diff of all six Python files, the Compose mounts and registry receipt. No unresolved pre-execution safety findings.
+
+- The historical Compose file at `a677353c` names the 8.14.3 images from the Docker Hub `arm64v8` namespace. The revised fixture selects those three products by immutable tag-manifest digest from `evidence/baseline-images.json` (SHA-256 `f01804e9d729f9ad680d2961ae0bb50196e5b8267e0308deb41a68ffcc3357e0`). Bridge and target stay pinned to the Elastic registry indexes. The harness uses the dedicated ARM64 daemon and starts containers with pulling disabled. New version probes query the same internal Elasticsearch/Kibana endpoints and the Logstash container's loopback API.
+- The DLQ reader mounts the project's queue read-only, runs offline, and disables offset commits. The outage test reads local pipeline statistics and checkpoint state, appending only the known generated event. The copied-receipt and revocation cases operate on the preallocated working, wrong and control volumes. Compose disables image-to-volume copying for the data/admission mounts and the maintenance helper disables it for its test mounts. The changed probes preserve the host, network, bind-source and cleanup restrictions.
+- The negative CLI exited 0 with 12 refusals. This re-review made no registry, Docker, database or service requests. It establishes the safety of the selected inputs and operations. Successful pull, actual product versions, runtime restore and G6 remain matters for runtime validation.
+
+| File | Reviewed SHA-256 at 35a2a996 |
+|---|---|
+| scripts/u8_fixture.py | `1ea83079bfdfe096ff96de07589cd6f7c9b7447e6033a41bf16dfe72da756e7a` |
+| scripts/u8_stack.py | `2bcd1068d86f72ceb33c0cf750465ebdc67b6331a79b9669850e47911a44ac76` |
+| scripts/u8_rehearsal.py | `79f7f1919bc6884d364867c54db3b179c911f6f9235e873005a38e3fd3212b68` |
+| scripts/u8_recovery.py | `575d3abb683e78f005c7a453daf785e3b991a5e05e986341f80f436400e07400` |
+| scripts/u8_target.py | `5b89a6f754823a1357e4ddcb3c221c7a7cdaa4a659c38b43098fe1515de92cf4` |
+| scripts/u8_compose.py | `1dc16b8984b727c9677a6b300b0a7845b324827c627ef8d5b308e9839e6d62ce` |

@@ -1,0 +1,61 @@
+{
+  "checked_utc_date": "2026-12-07",
+  "matrix": {
+    "url": "https://assets.contentstack.io/v3/assets/bltefdd0b53724fa2ce/bltc6e786206efddc83/6a5ea82d335caa1510a27857/support-matrix-compatibility-elasticsearch.csv",
+    "sha256": "738295c89d137187117621840eec4dd6f23372aea891384b4f95a1e1c91d1b94",
+    "rows": [
+      {
+        "elasticsearch": "8.14.x",
+        "kibana": "8.14.x",
+        "logstash": "7.17.x - 8.16.x"
+      },
+      {
+        "elasticsearch": "8.19.x",
+        "kibana": "8.19.x",
+        "logstash": "7.17.x - 8.19.x"
+      },
+      {
+        "elasticsearch": "9.5.x",
+        "kibana": "9.5.x",
+        "logstash": "8.19.x - 9.5.x"
+      }
+    ]
+  },
+  "upgrade_plan": {
+    "url": "https://www.elastic.co/docs/deploy-manage/upgrade/plan-upgrade.md",
+    "sha256": "5838c532b09c31be256675f672d07afb29cb679650367ee9d42e0da969aa65d6"
+  },
+  "release_dates": {
+    "8.14.3": {
+      "url": "https://www.elastic.co/downloads/past-releases/elasticsearch-8-14-3",
+      "release_date": "2024-07-11"
+    },
+    "8.19.26": {
+      "url": "https://www.elastic.co/downloads/past-releases/elasticsearch-8-19-26",
+      "release_date": "2026-11-23"
+    },
+    "9.5.7": {
+      "url": "https://www.elastic.co/downloads/past-releases/elasticsearch-9-5-7",
+      "release_date": "2026-11-23"
+    }
+  },
+  "latest_published_8_19": {
+    "url": "https://www.elastic.co/guide/en/elasticsearch/reference/8.19/es-release-notes.html",
+    "sha256": "08ac887b53d2660baf8334571513561295759eb6f0c93b559a99f9b7c1364b2b",
+    "version": "8.19.26"
+  },
+  "backward_compatibility_inputs": [
+    {
+      "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v8.19.26/.ci/bwcVersions",
+      "sha256": "45c4baa74a0a6be33eab6887c5c379d01d575bed908df9c07a2199adff76b1ba",
+      "version": "8.19.26",
+      "contains": "8.14.3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.5.7/.ci/bwcVersions",
+      "sha256": "60a199502b3b215da9d3c92f53c24b2205aa6e553dbe6e6ad595c7f0623657e9",
+      "version": "9.5.7",
+      "contains": "8.19.26"
+    }
+  ]
+}
