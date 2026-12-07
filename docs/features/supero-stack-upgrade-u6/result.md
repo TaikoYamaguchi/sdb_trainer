@@ -37,3 +37,5 @@ The independent focused reviewer repeated the updated suite and the restore rehe
 
 
 Final branch qualification at `53a215c18b40e9daeb18f1e61c424790c4c3c169` added two refusal checks. Normal startup verifies that the configured names and the mounted data/control directories are distinct. A data volume carrying its own matching digest was rejected with both equal and misleadingly different names. The migration guard rejects nonpermanent application relations. On a populated UNLOGGED predecessor table, the upgrade refused before changing revision, data or sequence state. Both complete guarded replays passed again. The timing and suite receipts above are from this revision.
+
+[Draft PR #22](https://github.com/TaikoYamaguchi/sdb_trainer/pull/22) targets master. The independent branch review approved the synthetic scope at fa8fdb27. The U6 runbook contains the project-specific operating instructions. The operator retains the G5 decision and any future merge authorization.
