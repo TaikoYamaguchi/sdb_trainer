@@ -1,0 +1,105 @@
+{
+  "revision": "5dc09dd8ba11078c0f0d6b89b277fb85aee5fbb9",
+  "commands": [
+    {
+      "id": "setup",
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "public-control",
+      "args": [
+        "dart",
+        "../../control/consumer.dart"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "public-renamed",
+      "args": [
+        "dart",
+        "../../renamed/consumer.dart"
+      ],
+      "exit": 254,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "49a958d1d4d73fdb41befe7be76a0b9cf62dff9b1ee9ac262f3d229fac534077"
+    },
+    {
+      "id": "forwarder-compile",
+      "args": [
+        "dart",
+        "../../forwarder/consumer.dart"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "forwarder-lint",
+      "args": [
+        "dart",
+        "analyze",
+        "--format",
+        "machine",
+        "../../forwarder/lib/exSearch_navi.dart"
+      ],
+      "exit": 0,
+      "stdout_sha256": "5e135ba0ae8cc01b479961c9b892393e498f82c9a9e6ce342508a859214e10b9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "direct-enforced",
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline",
+        "--enforce-lockfile"
+      ],
+      "exit": 0,
+      "stdout_sha256": "b6a64e7d96f2fce644bdbe4361b0b3aba5c7f72cfbe7a24660eb4a4fa5c055c6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "direct-solve",
+      "args": [
+        "flutter",
+        "pub",
+        "get",
+        "--offline"
+      ],
+      "exit": 0,
+      "stdout_sha256": "9070963c9ea7c02e216fa8d4b5290bd909581b67c1650b24224a27d00ab958b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "id": "direct-analyze",
+      "args": [
+        "flutter",
+        "analyze",
+        "--no-pub"
+      ],
+      "exit": 1,
+      "stdout_sha256": "0d13aa817437e31e84c924b38888df349f47777de0a45312bc5d9f19b4efce71",
+      "stderr_sha256": "2b850a448ac3dadcadf7246e141cc4fa3299a319667f3047a13988a8b91064b2"
+    }
+  ],
+  "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+  "locked_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+  "reclassified_lock_sha256": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+  "consumer_sha256": "fdd3a3b0547d88495a3e5ec99769e187d4f478cf901fe42ee86274f0e17b453e",
+  "model_original_sha256": "4b59a87b0e9e9b82b95c9c826980c18c7493a941938768be71fd95dcc57cd5ab",
+  "model_renamed_sha256": "b34d812d9d80772a0748ac20288c4ec3dc5312332a586b5d1067d4e50dd05370",
+  "forwarder_diagnostic": "INFO|LINT|FILE_NAMES|SCRATCH/forwarder/lib/exSearch_navi.dart|1|1|0|The file name 'exSearch_navi.dart' isn't a lower_case_with_underscores identifier.",
+  "direct_remaining": 243
+}

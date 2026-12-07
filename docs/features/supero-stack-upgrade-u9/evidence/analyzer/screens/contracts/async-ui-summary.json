@@ -1,0 +1,606 @@
+{
+  "source_revision": "440069ef1474013cf0d1acd69ecf61d728636049",
+  "session": "/root/remaining_contract_review",
+  "fixture": "actual U3 projected source libraries extended in scratch by test subclasses; unmodified callbacks and repository with delayed HTTP test receiver, material navigation, recording provider and synthetic storage, no real provider. Workout follow-up write helper invocation recorded where overridden.",
+  "commands": [
+    [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/review_async_test.dart"
+    ]
+  ],
+  "exit": 0,
+  "cases": 32,
+  "skips": 0,
+  "logs_sha256": "fa4d214a3656802325de2653517022216a86adc0cd074a70f264fdb1edbb6e1c",
+  "fixture_sha256": "3c09aa913899923590f9f3942245762fc2098e7bae35566432e64809e3f5d2a4",
+  "source_and_instrumented_library_hashes": {
+    "pages/app": {
+      "source": "9ee469efa349d0f4758f37c3a8fbe5317713f1a0b7a8bf6cbfb7cea2971489ac",
+      "harness": "60f74bc54463748d7a30b6e67737b71a08cc5e92b8ace80643fe70b14659f094"
+    },
+    "pages/exercise/each_exercise": {
+      "source": "f0e091faaa203f8d6325a583cfe0bc7d52afda2ea38848cb924414072fee872d",
+      "harness": "cbf6febc41b0a1b77dbdc0b3d2fcf701c9405b1fe48a465e781df9927bd26ef8"
+    },
+    "pages/exercise/each_plan": {
+      "source": "65d54308a23a51af66797b48d3a611b4a7364e5b46760b1b6c480484a6b2a53a",
+      "harness": "2cf463841cf36c657cb39be02416812304a550625a364c13fa297889c6f2b3d5"
+    },
+    "src/utils/exStartButton": {
+      "source": "703d691c52179afb0f592f46506e483abd30b66e371d8907e4fc0cf925d0be2b",
+      "harness": "6173234455b59a7afce410afd90f043f8548509c47fa0ead1ff62c540443b26e"
+    },
+    "pages/profile/interview": {
+      "source": "345f346657e18257829787d5a2ff0ced304631c4073b9890f67c29d0c25a7d21",
+      "harness": "c38d5dc3a667854533f055c909552ee82bbac45d6c65c194ddad7b4547078410"
+    },
+    "pages/statistics/static_exercise": {
+      "source": "462a594610fd0720a9a5494045963ff6031febc42786bbb4763ebe70f135a9c7",
+      "harness": "110c032229e7741d924db06a650d65e8ba592d4d18396b7f8c2466b5356c135d"
+    }
+  },
+  "observations": [
+    {
+      "flow": "app",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "editWorkoutwo",
+        "routinecheck",
+        "getprefs",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "app",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "editWorkoutwo",
+        "routinecheck",
+        "getprefs",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "app",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "app",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "exercise",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "editWorkoutwo",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "exercise",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "editWorkoutwo",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "exercise",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "exercise",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "plan",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "plan",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "plan",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "plan",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "start",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "editWorkoutwo",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "start",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "editWorkoutwo",
+        "routinecheck",
+        "lastplan",
+        "getdata",
+        "getHistorydataAll"
+      ],
+      "navigator_events": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "start",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "start",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "interview",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getInterviewdataFirst",
+        "initTags"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "interview",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getInterviewdataFirst",
+        "initTags"
+      ],
+      "navigator_events": [
+        "pop:unrelated"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "interview",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getInterviewdataFirst"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": "preserved"
+    },
+    {
+      "flow": "interview",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "POST",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "getInterviewdataFirst",
+        "initTags"
+      ],
+      "navigator_events": [
+        "pop:owned-overlay"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": "cleared"
+    },
+    {
+      "flow": "stats-edit",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast",
+        "patchHistoryExdata"
+      ],
+      "navigator_events": [
+        "pop:source"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-edit",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast",
+        "patchHistoryExdata"
+      ],
+      "navigator_events": [
+        "pop:unrelated"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-edit",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-edit",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-some",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [
+        "pop:source"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-some",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [
+        "pop:unrelated"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-some",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-some",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "PATCH",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-last",
+      "case": "approved response with submitting page or its own overlay",
+      "request_count": 1,
+      "http_method": "DELETE",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata",
+        "deleteHistorydata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [
+        "pop:source"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-last",
+      "case": "approved response after unrelated route covers source",
+      "request_count": 1,
+      "http_method": "DELETE",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata",
+        "deleteHistorydata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [
+        "pop:unrelated",
+        "pop:source"
+      ],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-last",
+      "case": "approved response after replacement disposes source",
+      "request_count": 1,
+      "http_method": "DELETE",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata",
+        "deleteHistorydata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": false,
+      "state_context_error": true,
+      "draft_or_list_after": null
+    },
+    {
+      "flow": "stats-last",
+      "case": "HTTP 200 empty JSON object",
+      "request_count": 1,
+      "http_method": "DELETE",
+      "provider_calls_and_toast_before_reply": [
+        "deleteExercisedata",
+        "deleteHistorydata"
+      ],
+      "provider_calls_and_toast_after_reply": [
+        "toast"
+      ],
+      "navigator_events": [],
+      "state_mounted_at_capture": true,
+      "state_context_error": false,
+      "draft_or_list_after": null
+    }
+  ]
+}

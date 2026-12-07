@@ -1,0 +1,83 @@
+{
+  "revision": "5dc09dd8ba11078c0f0d6b89b277fb85aee5fbb9",
+  "commands": [
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "stdout_sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "G0: existing 58 and six U6 preconnection rejections passed"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u8_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "stdout_sha256": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "12 preconnection refusals"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/tests/test_u9_gate.py"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "6009f5b2f49fac2b061c165dc846394f5aac0ac4d6b20653331aa7c86f9bf954",
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.069s\n\nOK"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u9_gate.py"
+      ],
+      "exit": 1,
+      "stdout_sha256": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output": "U9 qualification withheld\ncandidate changed\nindependent qualification pending\nG1/all-latest FAIL\nG3/analyzer FAIL\nG3/ios-signed-archive BLOCKED\nG4/android-old-new BLOCKED\nG4/clear-logout-retry BLOCKED\nG4/identity-assurance BLOCKED\nG4/ios-old-new BLOCKED\nG4/real-oauth BLOCKED\nG4/real-push BLOCKED\nG5/representative-recovery BLOCKED\nG7/advisories BLOCKED\nG7/old-client-backout BLOCKED\nG7/operational-checklist BLOCKED\nG7/representative-load BLOCKED\nauxiliary/usage-and-qualification BLOCKED"
+    }
+  ],
+  "unchanged_git_objects": {
+    "flutter/analysis_options.yaml": "6ee5962207ada31480d75ae2036ac9699cf760d4",
+    "flutter/pubspec.yaml": "895eef0135a6c598f76942244e3266b9c0725b0d",
+    "flutter/pubspec.lock": "abd389994f71f389acb2b90368216b60fe29e75e",
+    "flutter/test": "4875ab4dafd22c0a333a358023479a8c5ca55cfa",
+    "flutter/android": "2cc914a0caf8457330ec25ba3d150a702b74fccd",
+    "flutter/ios": "0e07aeb7ba63b81b46d26c32843f316e565f58a2",
+    "third_party/flutter_secure_storage": "d1675153ead4c821370d9a318e5398af565b75a7",
+    "scripts": "fd82f25c90112a98d419e4e406031cf6873dc991",
+    ".github/workflows": "9e2958ce3d95d4282b7caa468157655c07526ed2",
+    "backend": "f50d4572a814abeed6fe58ee31c9e672e19e5002",
+    "nginx": "a16ad4fb1cab8279e99d759dc71ace51608a3672",
+    "postgres": "5b890f9f56ee80445a811b9403daa6eda7a6af71"
+  },
+  "published_package_metadata": {
+    "httpx": {
+      "url": "https://pypi.org/pypi/httpx/json",
+      "observed": "2026-12-07T16:20:33.779447+00:00",
+      "sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+      "version": "0.29.0",
+      "httpx_requirements": []
+    },
+    "firebase-admin": {
+      "url": "https://pypi.org/pypi/firebase-admin/json",
+      "observed": "2026-12-07T16:20:34.033649+00:00",
+      "sha256": "c64d813be08d6e41ac3bf43654189789049ddf0e82f7e6b01fb06dca211782fb",
+      "version": "7.8.0",
+      "httpx_requirements": [
+        "httpx[http2]==0.28.1"
+      ]
+    }
+  }
+}

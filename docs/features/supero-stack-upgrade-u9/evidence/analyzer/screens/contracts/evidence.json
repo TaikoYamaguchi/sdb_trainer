@@ -1,0 +1,75 @@
+{
+  "reviewer": "/root/remaining_contract_review",
+  "revision": "440069ef1474013cf0d1acd69ecf61d728636049",
+  "baseline_comparison_sha256": "5ca9cb1fcf345aa009e92d0133d4fc357c8489de53536ccd2c60e403a2d3b76a",
+  "scope": {
+    "deprecated_member_use": 13,
+    "file_names": 27,
+    "non_constant_identifier_names": 110,
+    "use_build_context_synchronously": 12,
+    "library_private_types_in_public_api": 32,
+    "avoid_unnecessary_containers": 36,
+    "depend_on_referenced_packages": 2,
+    "unrelated_type_equality_checks": 2,
+    "camel_case_types": 6,
+    "sized_box_for_whitespace": 3,
+    "use_key_in_widget_constructors": 2,
+    "constant_identifier_names": 3
+  },
+  "state_count": 32,
+  "states_with_additional_selectors": 25,
+  "controls": {
+    "boundary-test.log": [
+      {
+        "name": "public actual flexible bar dispatches the themed title colour",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "name": "unmodified external inference sees a type change, even without extra State members",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "name": "painter legacy estimate and direct nonlinear scaler disagree on five-line overflow",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "remaining-tests-retry.log": [
+      {
+        "name": "four private state class names are observable through their public widgets",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "name": "both published widgets discard incoming keys, and Indicator accepts a non-Key",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "name": "removing Container changes the ancestor chain; switching Container to SizedBox changes widget identity",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "name": "setting TabBarTheme replaces a real TabBar default indicator colour",
+        "result": "success",
+        "skipped": false
+      }
+    ]
+  },
+  "hashes": {
+    "inspect.dart": "3cfc344ebd567e20b633c91dfa51938e56e2dd589fe7d48cd11ea602b2b03921",
+    "state-output.json": "09e0a47f1f0275437bd179e4ec21d206be2dd3c3e3c96017007f172a33cdeac6",
+    "occurrence-dispositions.json": "67dce4a30e1c37e78ac885845e1b2c267cc1ba0c5285f2753ad13423e4d74612",
+    "work/flutter/test/contract_boundary_check_test.dart": "08d5f64d16dcfd78e2e7b35b29ae66c62fb7aebe2d7b42d247bf44290587d319",
+    "work/flutter/test/remaining_contracts_test.dart": "abc637ad78107642ec5915c4a97707e16e5a5af9786846ba63d68dd1ad84c3ab",
+    "boundary-test.log": "8ef5bd6c9e57617bebd309236f5ca75d41617b5bad7cd7365261290770cc11c1",
+    "remaining-tests.log": "0c92912230aac13c0485f67a8c022828003f3283f4496a73d27953d4406483f5",
+    "remaining-tests-retry.log": "3d10a898d9384e14dc51604e76367588c42d85248c54ec81a41db34d22c01382",
+    "alias-analyze.log": "707eec00c2d8b803db5650859e0f1833b637d2b1aff5ddc92e3e61c9d85d7b77",
+    "work/flutter/analysis_options.yaml": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+    "work/flutter/pubspec.lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab"
+  }
+}

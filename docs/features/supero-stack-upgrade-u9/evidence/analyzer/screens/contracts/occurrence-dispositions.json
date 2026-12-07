@@ -1,0 +1,2978 @@
+[
+  {
+    "published_index": 0,
+    "diagnostic": [
+      "lib/main.dart",
+      150,
+      15,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 1,
+    "diagnostic": [
+      "lib/main.dart",
+      178,
+      15,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 2,
+    "diagnostic": [
+      "lib/navigators/exSearch_navi.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'exSearch_navi.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 4,
+    "diagnostic": [
+      "lib/pages/app.dart",
+      332,
+      38,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 5,
+    "diagnostic": [
+      "lib/pages/app.dart",
+      485,
+      8,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'recordExercise_plan' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 6,
+    "diagnostic": [
+      "lib/pages/app.dart",
+      581,
+      32,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 7,
+    "diagnostic": [
+      "lib/pages/app.dart",
+      583,
+      23,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 8,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      44,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 34 additional interface members"
+  },
+  {
+    "published_index": 9,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      196,
+      15,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 10,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      1145,
+      64,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 11,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      1397,
+      21,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 12,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      2826,
+      22,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 13,
+    "diagnostic": [
+      "lib/pages/exercise/each_exercise.dart",
+      2828,
+      13,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 14,
+    "diagnostic": [
+      "lib/pages/exercise/each_plan.dart",
+      1112,
+      15,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 15,
+    "diagnostic": [
+      "lib/pages/exercise/each_plan.dart",
+      1553,
+      40,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 16,
+    "diagnostic": [
+      "lib/pages/exercise/each_plan.dart",
+      1852,
+      32,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 17,
+    "diagnostic": [
+      "lib/pages/exercise/each_plan.dart",
+      1854,
+      23,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 18,
+    "diagnostic": [
+      "lib/pages/exercise/each_workout.dart",
+      32,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 35 additional interface members"
+  },
+  {
+    "published_index": 20,
+    "diagnostic": [
+      "lib/pages/exercise/each_workout.dart",
+      612,
+      56,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 21,
+    "diagnostic": [
+      "lib/pages/exercise/each_workout_search.dart",
+      29,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 33 additional interface members"
+  },
+  {
+    "published_index": 23,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      59,
+      23,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'UNIT_ID' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 24,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      127,
+      12,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 25,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      394,
+      64,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 26,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      517,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'group_by_target' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 27,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      518,
+      12,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 28,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      544,
+      22,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 29,
+    "diagnostic": [
+      "lib/pages/exercise/exercise.dart",
+      680,
+      18,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 30,
+    "diagnostic": [
+      "lib/pages/exercise/exercise_done.dart",
+      21,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 31,
+    "diagnostic": [
+      "lib/pages/exercise/upload_program.dart",
+      24,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 15 additional interface members"
+  },
+  {
+    "published_index": 32,
+    "diagnostic": [
+      "lib/pages/exercise/upload_program.dart",
+      49,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'item_map' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 33,
+    "diagnostic": [
+      "lib/pages/exercise/upload_program.dart",
+      53,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'item_map2' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 35,
+    "diagnostic": [
+      "lib/pages/feed/feed.dart",
+      148,
+      12,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 36,
+    "diagnostic": [
+      "lib/pages/feed/feedEdit.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'feedEdit.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 37,
+    "diagnostic": [
+      "lib/pages/feed/feed_friend.dart",
+      16,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 38,
+    "diagnostic": [
+      "lib/pages/feed/feed_friend_dislike_edit.dart",
+      14,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 39,
+    "diagnostic": [
+      "lib/pages/feed/feed_friend_edit.dart",
+      16,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 5 additional interface members"
+  },
+  {
+    "published_index": 40,
+    "diagnostic": [
+      "lib/pages/feed/feed_friend_edit.dart",
+      95,
+      14,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 41,
+    "diagnostic": [
+      "lib/pages/feed/feed_friend_edit.dart",
+      166,
+      12,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 42,
+    "diagnostic": [
+      "lib/pages/feed/friendHistory.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'friendHistory.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 43,
+    "diagnostic": [
+      "lib/pages/feed/friendHistory.dart",
+      23,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 1 additional interface members"
+  },
+  {
+    "published_index": 44,
+    "diagnostic": [
+      "lib/pages/feed/friendProfile.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'friendProfile.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 45,
+    "diagnostic": [
+      "lib/pages/feed/friendProfile.dart",
+      19,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 46,
+    "diagnostic": [
+      "lib/pages/feed/photo_editer.dart",
+      10,
+      8,
+      "info",
+      "depend_on_referenced_packages",
+      "The imported package 'path_provider' isn't a dependency of the importing package. Try adding a dependency for 'path_provider' in the 'pubspec.yaml' file"
+    ],
+    "disposition": "change requires manifest/lock classification"
+  },
+  {
+    "published_index": 47,
+    "diagnostic": [
+      "lib/pages/feed/photo_editer.dart",
+      361,
+      53,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 48,
+    "diagnostic": [
+      "lib/pages/feed/photo_editer.dart",
+      440,
+      53,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 49,
+    "diagnostic": [
+      "lib/pages/feed/photo_editer.dart",
+      619,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 50,
+    "diagnostic": [
+      "lib/pages/login/signup.dart",
+      29,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 6 additional interface members"
+  },
+  {
+    "published_index": 52,
+    "diagnostic": [
+      "lib/pages/login/signup.dart",
+      1117,
+      27,
+      "info",
+      "unrelated_type_equality_checks",
+      "The type of the right operand ('String') isn't a subtype or a supertype of the left operand ('bool'). Try changing one or both of the operands"
+    ],
+    "disposition": "simplify always-true predicate with no selection behavior change"
+  },
+  {
+    "published_index": 53,
+    "diagnostic": [
+      "lib/pages/login/signup.dart",
+      1136,
+      25,
+      "info",
+      "unrelated_type_equality_checks",
+      "The type of the right operand ('String') isn't a subtype or a supertype of the left operand ('bool'). Try changing one or both of the operands"
+    ],
+    "disposition": "simplify always-true predicate with no selection behavior change"
+  },
+  {
+    "published_index": 54,
+    "diagnostic": [
+      "lib/pages/login/userFind.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userFind.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 55,
+    "diagnostic": [
+      "lib/pages/login/userFind.dart",
+      10,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 4 additional interface members"
+  },
+  {
+    "published_index": 56,
+    "diagnostic": [
+      "lib/pages/mystat/calendar_card.dart",
+      60,
+      14,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 57,
+    "diagnostic": [
+      "lib/pages/mystat/my_stat.dart",
+      19,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 9 additional interface members"
+  },
+  {
+    "published_index": 58,
+    "diagnostic": [
+      "lib/pages/mystat/my_stat.dart",
+      88,
+      13,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 59,
+    "diagnostic": [
+      "lib/pages/mystat/weight_card.dart",
+      67,
+      14,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 60,
+    "diagnostic": [
+      "lib/pages/profile/appNotification.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'appNotification.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 61,
+    "diagnostic": [
+      "lib/pages/profile/appNotification.dart",
+      18,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 63,
+    "diagnostic": [
+      "lib/pages/profile/appNotification.dart",
+      208,
+      57,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 64,
+    "diagnostic": [
+      "lib/pages/profile/htmlEditor_Notification.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'htmlEditor_Notification.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 65,
+    "diagnostic": [
+      "lib/pages/profile/htmlEditor_Notification.dart",
+      15,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 67,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      290,
+      57,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 68,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      383,
+      53,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 69,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1045,
+      29,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 70,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1078,
+      29,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 71,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1116,
+      38,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 72,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1176,
+      33,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 73,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1184,
+      33,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 74,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1238,
+      41,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 75,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1361,
+      11,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 76,
+    "diagnostic": [
+      "lib/pages/profile/interview.dart",
+      1586,
+      22,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 78,
+    "diagnostic": [
+      "lib/pages/profile/profile.dart",
+      395,
+      48,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 79,
+    "diagnostic": [
+      "lib/pages/profile/profile.dart",
+      446,
+      48,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 80,
+    "diagnostic": [
+      "lib/pages/profile/userNotification.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userNotification.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 81,
+    "diagnostic": [
+      "lib/pages/profile/userNotification.dart",
+      15,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 82,
+    "diagnostic": [
+      "lib/pages/profile/userNotification.dart",
+      124,
+      62,
+      "info",
+      "deprecated_member_use",
+      "'indicatorColor' is deprecated and shouldn't be used. Use TabBarThemeData.indicatorColor instead. This feature was deprecated after v3.28.0-1.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "ambient legacy theme slot differs from tab-indicator slot"
+  },
+  {
+    "published_index": 83,
+    "diagnostic": [
+      "lib/pages/profile/userProfile.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userProfile.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 84,
+    "diagnostic": [
+      "lib/pages/profile/userProfile.dart",
+      20,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 86,
+    "diagnostic": [
+      "lib/pages/profile/userProfileBody.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userProfileBody.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 87,
+    "diagnostic": [
+      "lib/pages/profile/userProfileBody.dart",
+      12,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 88,
+    "diagnostic": [
+      "lib/pages/profile/userProfileBody.dart",
+      120,
+      16,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 89,
+    "diagnostic": [
+      "lib/pages/profile/userProfileGoal.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userProfileGoal.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 90,
+    "diagnostic": [
+      "lib/pages/profile/userProfileGoal.dart",
+      15,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 91,
+    "diagnostic": [
+      "lib/pages/profile/userProfileIntroduce.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userProfileIntroduce.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 92,
+    "diagnostic": [
+      "lib/pages/profile/userProfileIntroduce.dart",
+      14,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 93,
+    "diagnostic": [
+      "lib/pages/profile/userProfileIntroduce.dart",
+      78,
+      16,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 94,
+    "diagnostic": [
+      "lib/pages/profile/userProfileNickname.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'userProfileNickname.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 95,
+    "diagnostic": [
+      "lib/pages/profile/userProfileNickname.dart",
+      15,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 96,
+    "diagnostic": [
+      "lib/pages/profile/userProfileNickname.dart",
+      78,
+      16,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 97,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      33,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 21 additional interface members"
+  },
+  {
+    "published_index": 98,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      47,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'item_map' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 99,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      48,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'item_map2' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 100,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      57,
+      30,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'Controllerlist' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 101,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      58,
+      8,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'ref_exercise' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 102,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      59,
+      8,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'do_exercise' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 103,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      60,
+      8,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'exercise_names' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 104,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      61,
+      8,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'ref_exercise_index' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 105,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      197,
+      7,
+      "info",
+      "deprecated_member_use",
+      "'textScaleFactor' is deprecated and shouldn't be used. Use textScaler instead. Use of textScaleFactor was deprecated in preparation for the upcoming nonlinear text scaling support. This feature was deprecated after v3.12.0-2.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "use TextScaler.linear with the existing estimate"
+  },
+  {
+    "published_index": 106,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      197,
+      47,
+      "info",
+      "deprecated_member_use",
+      "'textScaleFactor' is deprecated and shouldn't be used. Use textScaler instead. Use of textScaleFactor was deprecated in preparation for the upcoming nonlinear text scaling support. This feature was deprecated after v3.12.0-2.0.pre. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "preserve nonlinear scaler legacy estimate"
+  },
+  {
+    "published_index": 107,
+    "diagnostic": [
+      "lib/pages/search/download_program.dart",
+      906,
+      15,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 108,
+    "diagnostic": [
+      "lib/pages/search/exSearch.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'exSearch.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 111,
+    "diagnostic": [
+      "lib/pages/search/exSearch.dart",
+      156,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'group_by_target' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 113,
+    "diagnostic": [
+      "lib/pages/search/exercise_guide.dart",
+      87,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'Status' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 114,
+    "diagnostic": [
+      "lib/pages/search/exercise_guide.dart",
+      1081,
+      27,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 115,
+    "diagnostic": [
+      "lib/pages/search/exercise_guide.dart",
+      1116,
+      25,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 116,
+    "diagnostic": [
+      "lib/pages/search/exercise_guide.dart",
+      1144,
+      30,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 118,
+    "diagnostic": [
+      "lib/pages/search/routine_bank.dart",
+      31,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'famous_pg' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 119,
+    "diagnostic": [
+      "lib/pages/search/routine_bank.dart",
+      205,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_pg' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 120,
+    "diagnostic": [
+      "lib/pages/search/routine_bank.dart",
+      380,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'famous_body' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 121,
+    "diagnostic": [
+      "lib/pages/search/tempCodeRunnerFile.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'tempCodeRunnerFile.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 122,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      20,
+      27,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'origin_exercises' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 123,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      21,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 124,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      31,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 21 additional interface members"
+  },
+  {
+    "published_index": 125,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      207,
+      27,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 126,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      800,
+      32,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 127,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      819,
+      51,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 128,
+    "diagnostic": [
+      "lib/pages/statistics/static_exercise.dart",
+      827,
+      32,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 129,
+    "diagnostic": [
+      "lib/pages/statistics/statics.dart",
+      31,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 9 additional interface members"
+  },
+  {
+    "published_index": 130,
+    "diagnostic": [
+      "lib/providers/chartIndexState.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'chartIndexState.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 132,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      11,
+      15,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'testdata_s' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 134,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      13,
+      15,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'testdata_f1' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 136,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      15,
+      15,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'testdata_f2' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 137,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      60,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'getdata_all' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 138,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      139,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'settestdata_d' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 139,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      147,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'settestdata_s' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 140,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      155,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'settestdata_f1' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 141,
+    "diagnostic": [
+      "lib/providers/exercisesdata.dart",
+      165,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'settestdata_f2' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 142,
+    "diagnostic": [
+      "lib/providers/loginState.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'loginState.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 143,
+    "diagnostic": [
+      "lib/providers/staticPageState.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'staticPageState.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 144,
+    "diagnostic": [
+      "lib/providers/themeMode.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'themeMode.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 145,
+    "diagnostic": [
+      "lib/repository/comment_repository.dart",
+      12,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 146,
+    "diagnostic": [
+      "lib/repository/comment_repository.dart",
+      13,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'reply_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 147,
+    "diagnostic": [
+      "lib/repository/comment_repository.dart",
+      14,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'writer_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 148,
+    "diagnostic": [
+      "lib/repository/comment_repository.dart",
+      15,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'writer_nickname' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 149,
+    "diagnostic": [
+      "lib/repository/comment_repository.dart",
+      76,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'comment_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 150,
+    "diagnostic": [
+      "lib/repository/exercises_repository.dart",
+      53,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 151,
+    "diagnostic": [
+      "lib/repository/exercises_repository.dart",
+      86,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 152,
+    "diagnostic": [
+      "lib/repository/famous_repository.dart",
+      33,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'famous_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 153,
+    "diagnostic": [
+      "lib/repository/famous_repository.dart",
+      34,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 154,
+    "diagnostic": [
+      "lib/repository/famous_repository.dart",
+      101,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 155,
+    "diagnostic": [
+      "lib/repository/famous_repository.dart",
+      150,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 156,
+    "diagnostic": [
+      "lib/repository/famous_repository.dart",
+      210,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'famous_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 157,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      81,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'final_history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 158,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      132,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 159,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      158,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 160,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      161,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'new_record' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 161,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      162,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'workout_time' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 162,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      203,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 163,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      204,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 164,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      242,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 165,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      243,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 166,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      277,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 167,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      278,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 168,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      312,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 169,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      350,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 170,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      384,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 171,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      415,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 172,
+    "diagnostic": [
+      "lib/repository/history_repository.dart",
+      460,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 173,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      56,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'final_interview_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 174,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      83,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 175,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      84,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_nickname' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 176,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      124,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'interview_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 177,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      125,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 178,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      162,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'interview_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 179,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      163,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 180,
+    "diagnostic": [
+      "lib/repository/interview_repository.dart",
+      197,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'interview_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 181,
+    "diagnostic": [
+      "lib/repository/notification_repository.dart",
+      149,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'notification_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 182,
+    "diagnostic": [
+      "lib/repository/user_repository.dart",
+      332,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'liked_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 183,
+    "diagnostic": [
+      "lib/repository/user_repository.dart",
+      333,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 184,
+    "diagnostic": [
+      "lib/repository/user_repository.dart",
+      509,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'phone_number' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 185,
+    "diagnostic": [
+      "lib/repository/user_repository.dart",
+      541,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'phone_number' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 186,
+    "diagnostic": [
+      "lib/repository/user_repository.dart",
+      542,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'verify_code' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 187,
+    "diagnostic": [
+      "lib/repository/workout_repository.dart",
+      33,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 188,
+    "diagnostic": [
+      "lib/repository/workout_repository.dart",
+      67,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 189,
+    "diagnostic": [
+      "lib/src/model/exerciseList.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'exerciseList.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 190,
+    "diagnostic": [
+      "lib/src/model/exerciseList.dart",
+      3,
+      17,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'extra_completely_new_Ex' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 191,
+    "diagnostic": [
+      "lib/src/model/exercisesdata.dart",
+      21,
+      15,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 192,
+    "diagnostic": [
+      "lib/src/model/exercisesdata.dart",
+      24,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'modified_number' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 193,
+    "diagnostic": [
+      "lib/src/model/exercisesdata.dart",
+      151,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'body_part_image' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 194,
+    "diagnostic": [
+      "lib/src/model/exercisesdata.dart",
+      168,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'body_part_image' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 195,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      8,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 196,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      11,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'new_record' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 197,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      12,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'workout_time' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 198,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      17,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'comment_length' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 199,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      74,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 200,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      75,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'reply_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 201,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      76,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'writer_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 202,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      77,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'writer_nickname' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 203,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      80,
+      17,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'comment_created_at' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 204,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      81,
+      17,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'comment_modified_at' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 205,
+    "diagnostic": [
+      "lib/src/model/historydata.dart",
+      173,
+      12,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'setslist_his' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 206,
+    "diagnostic": [
+      "lib/src/model/interviewdata.dart",
+      3,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 207,
+    "diagnostic": [
+      "lib/src/model/interviewdata.dart",
+      4,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_nickname' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 208,
+    "diagnostic": [
+      "lib/src/model/interviewdata.dart",
+      11,
+      14,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'reply_id' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 209,
+    "diagnostic": [
+      "lib/src/model/pre_exerciseList.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'pre_exerciseList.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 210,
+    "diagnostic": [
+      "lib/src/model/pre_exerciseList.dart",
+      3,
+      17,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'new_Ex' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 211,
+    "diagnostic": [
+      "lib/src/model/pre_exerciseList.dart",
+      42,
+      14,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'delete_Ex' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 212,
+    "diagnostic": [
+      "lib/src/model/pre_exerciseList.dart",
+      67,
+      5,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'image_dir' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 213,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      10,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'height_unit' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 214,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      11,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'weight_unit' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 215,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      12,
+      14,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'is_active' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 216,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      14,
+      14,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'is_superuser' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 217,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      17,
+      13,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'history_cnt' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 218,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      18,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'created_at' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 219,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      25,
+      14,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'favor_exercise' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 220,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      110,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'weight_goal' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 221,
+    "diagnostic": [
+      "lib/src/model/userdata.dart",
+      112,
+      17,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'height_goal' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 222,
+    "diagnostic": [
+      "lib/src/model/workoutdata.dart",
+      7,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 223,
+    "diagnostic": [
+      "lib/src/model/workoutdata.dart",
+      51,
+      16,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'user_email' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 224,
+    "diagnostic": [
+      "lib/src/model/workoutdata.dart",
+      96,
+      11,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'routine_time' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 225,
+    "diagnostic": [
+      "lib/src/model/workoutdata.dart",
+      162,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name 'Plan_Exercises' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "public class name"
+  },
+  {
+    "published_index": 226,
+    "diagnostic": [
+      "lib/src/model/workoutdata.dart",
+      164,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'ref_name' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 227,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      200,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 6 additional interface members"
+  },
+  {
+    "published_index": 228,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      203,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name '_showsimpleAlertsState' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "private backing State runtime/diagnostic name"
+  },
+  {
+    "published_index": 229,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      524,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 230,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      527,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name '_newOnermAlertsState' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "private backing State runtime/diagnostic name"
+  },
+  {
+    "published_index": 231,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      615,
+      21,
+      "info",
+      "sized_box_for_whitespace",
+      "Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container'"
+    ],
+    "disposition": "replacement changes widget class"
+  },
+  {
+    "published_index": 232,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      625,
+      21,
+      "info",
+      "sized_box_for_whitespace",
+      "Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container'"
+    ],
+    "disposition": "replacement changes widget class"
+  },
+  {
+    "published_index": 233,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      630,
+      21,
+      "info",
+      "sized_box_for_whitespace",
+      "Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container'"
+    ],
+    "disposition": "replacement changes widget class"
+  },
+  {
+    "published_index": 234,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      828,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type"
+  },
+  {
+    "published_index": 235,
+    "diagnostic": [
+      "lib/src/utils/alerts.dart",
+      831,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name '_setWeightAlertState' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "private backing State runtime/diagnostic name"
+  },
+  {
+    "published_index": 236,
+    "diagnostic": [
+      "lib/src/utils/change_name.dart",
+      16,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 3 additional interface members"
+  },
+  {
+    "published_index": 237,
+    "diagnostic": [
+      "lib/src/utils/change_name.dart",
+      120,
+      10,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'NameInput' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 238,
+    "diagnostic": [
+      "lib/src/utils/circleNumberPainter.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'circleNumberPainter.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 239,
+    "diagnostic": [
+      "lib/src/utils/customMotion.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'customMotion.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 240,
+    "diagnostic": [
+      "lib/src/utils/customMotion.dart",
+      17,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 7 additional interface members"
+  },
+  {
+    "published_index": 241,
+    "diagnostic": [
+      "lib/src/utils/exStartButton.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'exStartButton.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 242,
+    "diagnostic": [
+      "lib/src/utils/exStartButton.dart",
+      61,
+      12,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 243,
+    "diagnostic": [
+      "lib/src/utils/exStartButton.dart",
+      193,
+      32,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 244,
+    "diagnostic": [
+      "lib/src/utils/exStartButton.dart",
+      195,
+      23,
+      "info",
+      "use_build_context_synchronously",
+      "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+    ],
+    "disposition": "local delayed-reply tests required before lifecycle and data ordering changes"
+  },
+  {
+    "published_index": 245,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'feedCard.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 246,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      6,
+      8,
+      "info",
+      "depend_on_referenced_packages",
+      "The imported package 'path_provider' isn't a dependency of the importing package. Try adding a dependency for 'path_provider' in the 'pubspec.yaml' file"
+    ],
+    "disposition": "change requires manifest/lock classification"
+  },
+  {
+    "published_index": 247,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      91,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'num_ad' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 248,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      92,
+      7,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'ad_index' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 249,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      94,
+      23,
+      "info",
+      "non_constant_identifier_names",
+      "The variable name 'UNIT_ID' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public selector or top-level name"
+  },
+  {
+    "published_index": 250,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      1833,
+      22,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 251,
+    "diagnostic": [
+      "lib/src/utils/feedCard.dart",
+      1952,
+      22,
+      "info",
+      "avoid_unnecessary_containers",
+      "Unnecessary instance of 'Container'. Try removing the 'Container' (but not its children) from the widget tree"
+    ],
+    "disposition": "removal changes widget ancestry"
+  },
+  {
+    "published_index": 252,
+    "diagnostic": [
+      "lib/src/utils/firebaseAnalyticsService.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'firebaseAnalyticsService.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 253,
+    "diagnostic": [
+      "lib/src/utils/hhmmss.dart",
+      22,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 2 additional interface members"
+  },
+  {
+    "published_index": 254,
+    "diagnostic": [
+      "lib/src/utils/imageFullViewer.dart",
+      1,
+      1,
+      "info",
+      "file_names",
+      "The file name 'imageFullViewer.dart' isn't a lower_case_with_underscores identifier. Try changing the name to follow the lower_case_with_underscores style"
+    ],
+    "disposition": "published package import path"
+  },
+  {
+    "published_index": 255,
+    "diagnostic": [
+      "lib/src/utils/indicator.dart",
+      4,
+      9,
+      "info",
+      "use_key_in_widget_constructors",
+      "Constructors for public widgets should have a named 'key' parameter. Try adding a named parameter to the constructor"
+    ],
+    "disposition": "incoming key currently discarded"
+  },
+  {
+    "published_index": 256,
+    "diagnostic": [
+      "lib/src/utils/my_flexible_space_bar.dart",
+      69,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name 'myFlexibleSpaceBar' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "public class name"
+  },
+  {
+    "published_index": 257,
+    "diagnostic": [
+      "lib/src/utils/my_flexible_space_bar.dart",
+      73,
+      9,
+      "info",
+      "use_key_in_widget_constructors",
+      "Constructors for public widgets should have a named 'key' parameter. Try adding a named parameter to the constructor"
+    ],
+    "disposition": "incoming key currently discarded"
+  },
+  {
+    "published_index": 258,
+    "diagnostic": [
+      "lib/src/utils/my_flexible_space_bar.dart",
+      172,
+      7,
+      "info",
+      "camel_case_types",
+      "The type name '_myFlexibleSpaceBarState' isn't an UpperCamelCase identifier. Try changing the name to follow the UpperCamelCase style"
+    ],
+    "disposition": "private backing State runtime/diagnostic name"
+  },
+  {
+    "published_index": 259,
+    "diagnostic": [
+      "lib/src/utils/my_flexible_space_bar.dart",
+      320,
+      40,
+      "info",
+      "deprecated_member_use",
+      "'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement"
+    ],
+    "disposition": "virtual withOpacity dispatch differs for custom input color"
+  },
+  {
+    "published_index": 260,
+    "diagnostic": [
+      "lib/src/utils/util.dart",
+      19,
+      7,
+      "info",
+      "constant_identifier_names",
+      "The constant name 'USER_NICK_NAME' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public constant name"
+  },
+  {
+    "published_index": 261,
+    "diagnostic": [
+      "lib/src/utils/util.dart",
+      20,
+      7,
+      "info",
+      "constant_identifier_names",
+      "The constant name 'STATUS_LOGIN' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public constant name"
+  },
+  {
+    "published_index": 262,
+    "diagnostic": [
+      "lib/src/utils/util.dart",
+      21,
+      7,
+      "info",
+      "constant_identifier_names",
+      "The constant name 'STATUS_LOGOUT' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style"
+    ],
+    "disposition": "public constant name"
+  },
+  {
+    "published_index": 263,
+    "diagnostic": [
+      "lib/src/utils/util.dart",
+      507,
+      3,
+      "info",
+      "library_private_types_in_public_api",
+      "Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private"
+    ],
+    "disposition": "inferred narrow return type and 1 additional interface members"
+  }
+]

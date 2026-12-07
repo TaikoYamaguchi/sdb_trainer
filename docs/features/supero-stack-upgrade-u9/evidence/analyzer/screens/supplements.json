@@ -1,0 +1,290 @@
+{
+  "revision": "5dc09dd8ba11078c0f0d6b89b277fb85aee5fbb9",
+  "suites": {
+    "u4": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/apple_handoff_test.dart",
+        "test/kakao_handoff_test.dart",
+        "test/permission_transition_test.dart",
+        "test/denied_permission_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {
+        "test/apple_handoff_test.dart": "37b10b0e4d07ad4aa70062e44c1e25abd554a2190b5e0e2d91d21e07633f5e9f",
+        "test/kakao_handoff_test.dart": "86db011d5c46be3080a68bd4b9f3c490a183235f1e39d6d78d74c8b637ca81df",
+        "test/permission_transition_test.dart": "eaf284a2fdd4cb594859bffc5e17b17ed5bb3b6d8337f290e463fd45c2e13859",
+        "test/denied_permission_test.dart": "162f602dc4c71fef10eabba8308a5912e7a8961753fa05b705d75d35122e0d21"
+      },
+      "log_sha256": "b1fd26115b42e463d7bb18dc28da9f5828a5da508e28e70429343a47885b5913",
+      "passed_ids": [
+        "apple_handoff_test.dart::Apple button receives a completed fixture credential from the provider before Firebase and local account handoff",
+        "denied_permission_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification",
+        "kakao_handoff_test.dart::Kakao button waits for the SDK to confirm a returning fixture account before publishing the verified profile",
+        "permission_transition_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-text": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=text",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "48d02bb0e333ab0d76b14a4625e900fe86def9e47bbf8b955482be09838495f6",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: text"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-missing-image": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=missing-image",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "0cdde417d9833355ec84923024e24d1865a5a23393885deaad41dbe777b45e83",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: missing-image"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-order": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=order",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "f23a487f79ae5a8fcd6d63f793ccdd3263a619b11acac637b31630886c9c2605",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: order"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-wrong-id": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=wrong-id",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "e61da194c94628a483fd80ffaa9c911c1fc440dfc81e5ce4c0057c3fecac56af",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: wrong-id"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-wrong-owner": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=wrong-owner",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "3693e581020ef12c7ddb0856c30666d46414017033c8c2eead9f2ff52da1f08f",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: wrong-owner"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-lookup-error": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=lookup-error",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "28c88ac0c13f8ec99508fb4063ceae95311b8140b4affffe7d71cc9de789f8ce",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: lookup-error"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-disposed": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=disposed",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "8142f0f724facd7a061a19a487cc0420c8399de5f5571e21e254c28717057887",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: disposed"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "feed-replaced": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_CASE=replaced",
+        "test/ambiguous_feed_edit_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "d1acbb33bb62b93158585a5d2e5d02e62d3f495ff43f49cf2b5cad655dcb614d",
+      "passed_ids": [
+        "ambiguous_feed_edit_test.dart::lost feed reply: replaced"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "timer-stale": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_TIMER_CASE=stale",
+        "test/login_timer_retry_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "ea8238db0cfa262d90029be6e996c867528cc6701fce0802aa23524605334093",
+      "passed_ids": [
+        "login_timer_retry_test.dart::authenticated timer display recovery: stale"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "timer-disposed": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--dart-define=U9_TIMER_CASE=disposed",
+        "test/login_timer_retry_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {},
+      "log_sha256": "97068a6cb8e1392a4df8eeffdb00b3d4a66926dc7e33bae9f2f27ce35e4b79a0",
+      "passed_ids": [
+        "login_timer_retry_test.dart::authenticated timer display recovery: disposed"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "append-lost-reply": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/append_lost_reply_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {
+        "test/append_lost_reply_test.dart": "d56ad9914dd1b4e52b7b31d1389ba3fef9e02c0d4460c3e7293b3ffadfa760d2"
+      },
+      "log_sha256": "276a4c5d050fa48a693ac49ec9fc3ecb09036d0aa59d1eea3a9f2c7d9ac7440b",
+      "passed_ids": [
+        "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send"
+      ],
+      "failed": 0,
+      "skipped": 0
+    },
+    "focused": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/deferred_route_test.dart",
+        "test/fixed_scale_test.dart",
+        "test/painting_api_test.dart",
+        "test/permission_route_test.dart",
+        "test/share_parameters_test.dart",
+        "test/synchronous_log_test.dart",
+        "test/weight_entry_test.dart",
+        "test/workout_discard_test.dart"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixtures": {
+        "test/deferred_route_test.dart": "eebf4333ab76e2dbae867256f3ca4e886badbbb29064d1370a86ec97d109116e",
+        "test/fixed_scale_test.dart": "89808e9276058999fecca840e14655b7cfcb51b2035900500c02d2d998380b83",
+        "test/painting_api_test.dart": "38f290e8086315d65b795ef92847cfffb444531e0c4748569e21daf8df8d9ce8",
+        "test/permission_route_test.dart": "9d5e5825ac532e2aa8b2e15175c2904d00e906c613d2284e9bb6e91d96eef9ad",
+        "test/share_parameters_test.dart": "4c6f5ff14bb3b98656acd8b206fa37840387387552babd2bb63907b96bd23e7a",
+        "test/synchronous_log_test.dart": "fc31dc330d24b7a7b4862b4c3dfda1c9aafcc44871d6ba1439f98348384271c6",
+        "test/weight_entry_test.dart": "82133ee2cabeed1061c13d08b05d105ff89352989b3551d769d5a84023022a81",
+        "test/workout_discard_test.dart": "0b962d8aadc1e233b42e6506b1bc78e5b8c95b826c4d9b1c04ffa2a4ab937578"
+      },
+      "log_sha256": "544a9b7198ab5e0410c0444e431bb192bd0afd9117035090b3734c436f18301a",
+      "passed_ids": [
+        "deferred_route_test.dart::deferred notification pop with disposeFirst=false",
+        "deferred_route_test.dart::deferred notification pop with disposeFirst=true",
+        "fixed_scale_test.dart::fixed text factors retain render scale and layout under ambient scaling",
+        "painting_api_test.dart::fixed alpha, SVG source-in filters, matrix scaling and button states match",
+        "permission_route_test.dart::denied notification permission with disposeFirst=false",
+        "permission_route_test.dart::denied notification permission with disposeFirst=true",
+        "share_parameters_test.dart::share API preserves platform payload, origin, order and result",
+        "synchronous_log_test.dart::diagnostics preserve synchronous zone output, including multiline messages",
+        "weight_entry_test.dart::weight card submission with missing prior weight = false",
+        "weight_entry_test.dart::weight card submission with missing prior weight = true",
+        "workout_discard_test.dart::workout discard dialog: confirm",
+        "workout_discard_test.dart::workout discard dialog: confirmAfterRemoval",
+        "workout_discard_test.dart::workout discard dialog: dismiss"
+      ],
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}
