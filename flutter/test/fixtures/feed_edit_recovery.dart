@@ -164,8 +164,9 @@ void checkFeedEdit(String mode) {
           await tester.tap(submit);
           await tester.pump();
           expect(calls, before);
-          if (localPath != null)
+          if (localPath != null) {
             expect(selection.images.single.path, localPath);
+          }
         }
         await tester.pumpWidget(const SizedBox());
       },
