@@ -61,3 +61,33 @@ The prior medium DLQ finding is resolved. The offline reader mounts the queue re
 The three Compose configurations use the same guarded ES and service pipeline. With a shell-only Docker shim I executed both `scripts/build.sh dev` and `scripts/build.sh prod`. They selected the correct project and overlay, propagated a synthetic Compose failure with exit 37, and rejected an invalid environment with exit 2. I also ran Bash/sh syntax checks on the build and service entrypoints, parsed the six U8 Python modules with `ast.parse`, ran `python3 -B scripts/u8_rehearsal.py negative` (12 preconnection refusals), and checked the diff with `core.whitespace=cr-at-eol`.
 
 The final runbook hashes to `5009e1887e0a2a833e7dbbd539776b9791c52ad5b40b50499521ccdae2991527`; the G0 review hashes to `6800bfe7252e1585481963d1eabc061e6990445d3cf7c68feed3ded8c7445043`. This session used public registry metadata, Git objects, source and isolated process-only checks. Runtime outcomes, cleanup, AMD64 execution, production data and deployment remain outside this static verdict.
+
+
+## Independent review of the issue #13 follow-up
+
+**Approved for runtime verification at `83977710ceef9fb13ad6a6778e3f821ce84715df`, tree `2b518ac2ac10299c5f6c3f8bd5d5a317af48e6c9`.** The follow-up requires catalog evidence at each fresh restore and independent counts for the in-flight and unread requests before replay. I reviewed the requests, the intervening independent findings and the proposed equivalent patch. Original qualifications and the 240-second build-wrapper limit above still apply. [Restore request](https://github.com/TaikoYamaguchi/sdb_trainer/issues/13#issuecomment-7475431026) · [Distinct-event request](https://github.com/TaikoYamaguchi/sdb_trainer/issues/13#issuecomment-7475633086) · [Independent review](https://github.com/TaikoYamaguchi/sdb_trainer/issues/13#issuecomment-7475885158) · [Patch handoff](https://github.com/TaikoYamaguchi/sdb_trainer/issues/13#issuecomment-7476135949)
+
+At `5ba881bfa7f59243bccf337c9278ec95616d4aba` (manifest `f561b0cf2d2a74bd3952cd39fb9336e6e73b27119d3f480144e0ad27f0493eaa`), I reproduced two false positives with controlled responses. The snapshot predicate accepted an additional matching index, and implicit wildcard expansion hid the loss of a hidden empty index. Both were medium-severity gaps in the full-catalog verification. The corrected revision queries mappings and aliases with `expand_wildcards=all`, compares sorted source membership to exactly the matching snapshot names and checks complete alias dictionaries and canonical mapping hashes on each restored cluster. It separately asserts the zero-document sentinel, its alias and its `source.address` type. Selected log plus Kibana/security restore and whole-snapshot shard counts can differ because additional feature states exist in the snapshot.
+
+I loaded Git blob contents into Python with synthetic transport objects. The inventory tests called the actual snapshot and restore functions. The outage tests executed the exact pre-replay assignment and ES/Kibana loop extracted from the committed function, with no source append in the extracted block. I checked in the enclosing function that EOF checkpointing precedes the kill and that the first source replay follows completion of both per-service comparisons. The expected request IDs, paths and UTC times differ. Each lookup requires one matching ID, the expected daily index and all eight projected values.
+
+| In-memory cases at the corrected revision | Observed outcome |
+|---|---|
+| Matching inventory and exact A/B in both services | Both accepted |
+| Missing required snapshot name, extra matching snapshot name, missing restored empty index, extra restored visible index, missing restored hidden index | All five refused |
+| Altered ordinary mapping, altered sentinel mapping, missing sentinel alias, changed ordinary alias, nonzero sentinel count | All five refused |
+| Missing A only from Elasticsearch, missing B only from Kibana, duplicate A, wrong index, wrong time, swapped IDs | All six refused |
+
+**Score 99/100.** Correctness 30/30, contracts 25/25, failure handling 20/20, testability 14/15, scope 10/10. The prior one-point timing qualification remains. No unresolved static findings or blockers. These comparisons check the rehearsal's assertions; actual per-store receipts, per-ID search outcomes, snapshot selection and cleanup require the separate runtime review.
+
+Session `/root/plan_review` verified all 17 qualified Git blobs and working-file hashes against manifest `24bf50db9e0f89c2980febb866b9d6c98c4e5094bf696317b3065e1f3556a9ac`. The behavioral changes are confined to the rehearsal and qualification evidence. The CRLF-aware Git diff check passed. No cluster or production data was accessed during this review.
+
+| Reviewed follow-up artifact | Raw SHA-256 |
+|---|---|
+| scripts/u8_recovery.py | `77cc5efb6b1bcc932af286179865e5aea88d469971d27123beee6ec25bb83960` |
+| scripts/u8_target.py | `2074f60eb1f5d93f22ecc5ed4737cdbd7cd152d1cc152067213d67487705b1ea` |
+| scripts/u8_rehearsal.py | `f98341b4a8f4ca491b30bf254f6f8c1f340bcd4d8f573c15a5f7134d3054824c` |
+| scripts/u8_compose.py | `e2e24c84a1d83c034be7cb7a91a6420bef1d22f8e24f931cba56548a7876a8a0` |
+| docs/features/supero-stack-upgrade-u8/spec.md | `eca04a7be0d69c166c46d80f0341a573574eb794ac99d0f8db8df7671406d505` |
+| docs/features/supero-stack-upgrade-u8/plan.md | `bbf1712d4761ea3003e9f4132d59e24ff75cf9f6ed971400bd8792d9cfbe78b1` |
+| docs/features/supero-stack-upgrade-u8/runbook.md | `bd8c7f2ba430752e2831057a5a5f8e1d8139cf0bfad7d641f994b529fdfb9b66` |
