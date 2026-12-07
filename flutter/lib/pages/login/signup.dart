@@ -901,7 +901,7 @@ class _SignUpPageState extends State<SignUpPage> {
               padding: const EdgeInsets.all(8.0),
             ),
             onPressed: () => setState(() {
-                  _signUpGenderCheck() ? _isSignupIndex = 2 : null;
+                  _isSignupIndex = 2;
                 }),
             child: Text(isLoading ? 'loggin in.....' : "다음",
                 style: TextStyle(
@@ -1114,12 +1114,7 @@ class _SignUpPageState extends State<SignUpPage> {
         return false;
       }
     } else if (_isSignupIndex == 1) {
-      if (_userGenderCtrl != "") {
-        return true;
-      } else {
-        showToast("성별을 확인해주세요");
-        return false;
-      }
+      return true;
     } else if (_isSignupIndex == 2) {
       if (_userHeightCtrl.text != "" && _userWeightCtrl.text != "") {
         return true;
@@ -1128,15 +1123,6 @@ class _SignUpPageState extends State<SignUpPage> {
         return false;
       }
     } else {
-      return false;
-    }
-  }
-
-  bool _signUpGenderCheck() {
-    if (_userGenderCtrl != "") {
-      return true;
-    } else {
-      showToast("성별을 확인해주세요");
       return false;
     }
   }
