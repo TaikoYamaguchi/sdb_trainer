@@ -12,10 +12,10 @@ Alembic uses the application's guarded psycopg2 engine. A transaction-level lock
 
 | Measured boundary on local Linux/arm64 | Seconds |
 | --- | ---: |
-| PG12 source fence through first PG19 CRUD | 14.566 |
-| PG12 source fence through normal Compose-entrypoint qualification checks | 29.503 |
-| Allocate PG12 rollback storage, restore native backup, verify, complete CRUD | 6.062 |
-| Second PG19 fence through reconciliation checks and verified PG12 CRUD | 14.575 |
+| PG12 source fence through first PG19 CRUD | 14.224 |
+| PG12 source fence through normal Compose-entrypoint qualification checks | 32.964 |
+| Allocate PG12 rollback storage, restore native backup, verify, complete CRUD | 7.244 |
+| Second PG19 fence through reconciliation checks and verified PG12 CRUD | 18.073 |
 
 These intervals include the fault checks executed inside their respective boundaries. The source measured 9,241,455 bytes. The forward archive was 43,876 bytes and the PG12 rollback archive was 42,481 bytes. PG12 stayed offline through both restores. The old source, forward restore and native rollback had matching full-row hashes before new writes. The fixture used UTF8, C/C, UTC, plpgsql 1.0 and uuid-ossp 1.1. The owner privilege revocation, grantee login, role/database setting, both account relationships and spent slots survived restoration. The second write cutoff included a changed workout, attempt slot 3 and changes to both sequence states. An omitted reservation, conflicting row or partially restored sequence held recovery until the complete state matched. [Data and timing receipt](evidence/restore-result.json) · [Compared source manifest](evidence/restore-manifest.json)
 
@@ -34,3 +34,6 @@ The suite at `8fc5f5b5d341b4b0ad4792bb7d4fc87c78b7a170` also exercised two popul
 ### Branch review
 
 The independent focused reviewer repeated the updated suite and the restore rehearsal and verified cleanup of all eleven resource groups. The branch diff against the U5 merge keeps the U6 implementation and verification changes together. Further rearrangement of historical revisions or the existing baseline harness would invalidate independently tested inputs without improving data preservation. [Focused-test review](focused-tests-review.md)
+
+
+Final branch qualification at `53a215c18b40e9daeb18f1e61c424790c4c3c169` added two refusal checks. Normal startup verifies that the configured names and the mounted data/control directories are distinct. A data volume carrying its own matching digest was rejected with both equal and misleadingly different names. The migration guard rejects nonpermanent application relations. On a populated UNLOGGED predecessor table, the upgrade refused before changing revision, data or sequence state. Both complete guarded replays passed again. The timing and suite receipts above are from this revision.
