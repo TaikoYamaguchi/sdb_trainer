@@ -53,3 +53,9 @@ The affected paths have no npm scripts manifest. Backend pytest, Flutter, device
 ## Focused tests
 
 A separate reviewer ran pinned Logstash 9.5.7 offline with the unchanged production filter and reject output. April 31 and February 29 in a non-leap year produced only the expected raw-line hash and date rejection tag. The malformed control produced its hash and grok rejection tag. Three valid leap-day requests kept their supplied IDs, including a repeated ID, and converted +09:00 to the expected UTC timestamp. The test used stdin and an accepted-event stdout sink. The end-to-end rehearsal exercised the real file and Elasticsearch output. Source hashes, shell and Python syntax, lint, and the isolated preconnection checks also passed in the focused phase. [Reproduction and limits](focused-tests-review.md)
+
+## Branch review and handoff
+
+The branch diff against the fetched U7 merge contains the three ELK service definitions, their Nginx/Logstash and Elasticsearch entrypoints, the isolated fixture, and the associated documentation and evidence. The rehearsal modules separate transport, service startup, upgrades, target checks and ordinary Compose. No further local refactor was justified after the two complete runs and the focused parser checks. The manifest still identifies the exact 17 qualified files. The raw numerical queue depth and input offset at forced termination were asserted in both executions but are absent from the saved receipts.
+
+The U8 runbook and Nginx directory guide contain the reusable instructions for subsequent work. The existing registered issue worktree retains its branch. Merge and any operational cutover require separate authorization.
