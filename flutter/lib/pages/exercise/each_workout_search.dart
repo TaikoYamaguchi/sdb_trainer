@@ -188,6 +188,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
       _workoutNameCtrl.clear();
       _exSearchCtrl.clear();
       _searchExercise(_exSearchCtrl.text);
+      if (!mounted) return;
       btnDisabled == true
           ? null
           : [btnDisabled = true, Navigator.of(context).pop()];

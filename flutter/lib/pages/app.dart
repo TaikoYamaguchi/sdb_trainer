@@ -79,6 +79,7 @@ class _AppState extends State<App> {
   dynamic checkVersion() {
     var appUpdateVersion = SuperoVersion.getSuperoVersion().toString();
     VersionService.loadVersionData().then((data) {
+      if (!mounted) return;
       if (data.substring(0, data.length - 1) ==
           appUpdateVersion.substring(0, appUpdateVersion.length - 1)) {
         initialExImageGet(context);
@@ -104,6 +105,7 @@ class _AppState extends State<App> {
       if (value.notifications.isNotEmpty) {
         for (int i = 0; i < value.notifications.length; i++) {
           if (notiBanlist.contains(value.notifications[i].id)) continue;
+          if (!mounted) return;
           showDialog(
               barrierDismissible: false,
               context: context,

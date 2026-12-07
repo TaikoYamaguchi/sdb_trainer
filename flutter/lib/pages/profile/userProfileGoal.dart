@@ -290,7 +290,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
             ? {
                 showToast("수정 완료"),
                 _exProvider.getdata(),
-                Navigator.pop(context)
+                if (mounted) Navigator.pop(context)
               }
             : showToast("입력을 확인해주세요"));
   }

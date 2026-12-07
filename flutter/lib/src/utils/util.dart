@@ -417,6 +417,7 @@ Future<bool> requestCameraPermission(BuildContext context) async {
   PermissionStatus status = await Permission.notification.request();
   // 결과 확인
   if (!status.isGranted) {
+    if (!context.mounted) return false;
     // 허용이 안된 경우
     showDialog(
         context: context,

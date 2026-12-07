@@ -734,7 +734,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
             eindex: -1,
           );
         });
-    if (result == true) {
+    if (result == true && mounted) {
       setState(() {
         _delete = !_delete;
       });

@@ -200,7 +200,7 @@ class _ProfileNicknameState extends State<ProfileNickname> {
                   _hisProvider.getdata(),
                   _hisProvider.getHistorydataAll(),
                   _hisProvider.getCommentAll(),
-                  Navigator.pop(context)
+                  if (mounted) Navigator.pop(context)
                 }
               : showToast("수정할 수 없습니다"));
     } else {
