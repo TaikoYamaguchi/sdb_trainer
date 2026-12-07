@@ -1,0 +1,55 @@
+import groovy.json.JsonOutput
+import java.security.DigestOutputStream
+import java.security.MessageDigest
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+def attributesOf(attributes) {
+    attributes.keySet().collectEntries { key ->
+        [(key.name): attributes.getAttribute(key).toString()]
+    }.sort()
+}
+
+def sha256(file) {
+    def digest = MessageDigest.getInstance('SHA-256')
+    file.withInputStream { input ->
+        input.transferTo(new DigestOutputStream(OutputStream.nullOutputStream(), digest))
+    }
+    digest.digest().encodeHex().toString()
+}
+
+gradle.beforeProject { app ->
+    if (app.path != ':app') return
+    app.tasks.register('u9ReleaseInventory') {
+        doLast {
+            def runtime = app.configurations.getByName('releaseRuntimeClasspath')
+            def graph = runtime.incoming.resolutionResult
+            def missing = graph.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
+            if (missing) throw new GradleException("Unresolved release dependencies: ${missing*.requested}")
+
+            // Use the selected external files with the release configuration's original attributes.
+            def external = runtime.incoming.artifactView {
+                componentFilter { it instanceof ModuleComponentIdentifier }
+            }.artifacts.artifacts.groupBy { it.id.componentIdentifier }
+
+            def modules = new TreeMap()
+            graph.allComponents.findAll { it.id instanceof ModuleComponentIdentifier }.each { component ->
+                def id = component.id
+                def variants = component.variants.collect { [name: it.displayName, attributes: attributesOf(it.attributes)] }
+                def files = (external[id] ?: []).collect { artifact ->
+                    def file = artifact.file
+                    def extension = file.name.tokenize('.').last()
+                    def prefix = "${id.module}-${id.version}-"
+                    def classifier = file.name.startsWith(prefix) ?
+                        file.name.substring(prefix.size(), file.name.size() - extension.size() - 1) : null
+                    [name: file.name, extension: extension, classifier: classifier,
+                     sha256: sha256(file), bytes: file.length(), variant: attributesOf(artifact.variant.attributes)]
+                }.sort { it.name }
+                modules[id.displayName] = [variants: variants.sort { it.name }, files: files, metadataOnly: files.isEmpty()]
+            }
+
+            def inventory = [configuration: runtime.name, attributes: attributesOf(runtime.attributes), modules: modules]
+            new File(app.providers.gradleProperty('u9Output').get()).text = JsonOutput.prettyPrint(JsonOutput.toJson(inventory)) + '\n'
+        }
+    }
+}

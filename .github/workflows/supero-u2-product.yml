@@ -12,6 +12,8 @@ on:
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/gradle_retry.sh'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/ProductCancelActivity.kt'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/android-guava/*.gradle'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/android-guava/*.sh'
       - 'flutter/**'
       - 'third_party/flutter_secure_storage/**'
 permissions: {}
@@ -136,3 +138,20 @@ jobs:
           python3 "$lab/verify_product.py" "$apk" "$RUNNER_TEMP/product-manifest.xml" "$RUNNER_TEMP/product-resources.txt"
           sha256sum "$apk" > "$RUNNER_TEMP/u2-verified-product"
           bash "$lab/boot_guest.sh"
+      - name: Capture paired original Android release artifacts for U9
+        if: github.ref == 'refs/heads/agent/issue-14-supero-u9'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/flutter-sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          cd "$RUNNER_TEMP/product-checkout"
+          file=docs/features/supero-stack-upgrade-u9/evidence/android-guava/paired-release.sh
+          git show "$GITHUB_SHA:$file" > "$RUNNER_TEMP/paired-release.sh"
+          bash "$RUNNER_TEMP/paired-release.sh"
+      - name: Preserve paired inventories and Guava selection evidence
+        if: always() && github.ref == 'refs/heads/agent/issue-14-supero-u9'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-guava-release-inventories
+          path: ${{ runner.temp }}/paired-release/
+          if-no-files-found: error
