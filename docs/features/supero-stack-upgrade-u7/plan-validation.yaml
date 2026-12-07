@@ -3,50 +3,52 @@ taskId: supero-stack-upgrade-u7
 phaseId: implementation_plan_validate
 result: approved
 summary: |
-  No blocking findings. Low, test specificity. For the authenticated PostgreSQL readiness check in plan line 6, use the admitted fixture service's network address and challenge the check with an incorrect synthetic password. A local socket or a loopback trust rule can accept SELECT 1 without proving that password verification occurred. U6 check_admission already uses an independent network client to prove application credentials. Require the failed check to stay unhealthy and the positive case to return on correction. This exercises the existing authentication/startup contract.
+  No blocking findings. Low, verification detail. The ordinary sampling subprocess in scripts/u7_checks.py uses a five-second HTTP timeout. Give the deterministic second request a client deadline beyond the qualified hold and restart interval, and measure the separate exhaustion case at the proxy-facing client. This lets the client observe either the expected recovery response or the specified 503. The plan already requires an external timeout check and elapsed bounds.
 
-  Independent session /root/plan_review inspected commit da30f022e7269ba68e2c650d921467be6ea321f6, descended from merged U6 base 4aa8afd20351362ce2c3f636977f9c01d5471cc8. The reviewed SHA256s for plan and specification are recorded under artifacts. The worktree was clean at inspection. Checked the U7 parent phase contract, source configuration, baseline staging and target guards, app storage and session paths, worker supervision and U6 admission/recovery. Reading the active phase prompt confirmed the rubric and allowed write boundary. Static plan review only. Runtime registry pulls, health, SQL access, authentication, secret-free logs, failure behavior, and cleanup require execution evidence. Operational topology, data inventory and G5 remain unverified. No containers, databases, operational credentials or remote services were used in this review.
+  The failed prior revision returned 500, then 200, during one prod-policy restart. The video GET updates a persistent view counter. Opening another connection can recover later requests but cannot safely replay a transaction with an uncertain commit. The plan now covers the complete middleware lifetime from admission before SessionLocal through commit or rollback and close. PostgreSQL withdraws acceptance before waiting for exclusive ownership of the same stable lock inode. The original admission entrypoint still controls PG19 startup. Reopening requires a successful authenticated SQL read. The writer-only control volume, read-only API mount, project identity and stop signal/grace are all checked by the fixture. The negative timeout case, transaction held past the old ten-second stop budget, two correct responses, clean child exit, changed postmaster start time, persisted counter delta of exactly two and post-recovery checks distinguish the intended behavior from a fortuitously quiet restart. Separate real-API timeout coverage addresses the synchronous database work in the async video handler, which can itself leave a client waiting.
 
-  Score 99/100 (30 + 25 + 20 + 14 + 10). Approved for implementation, no unresolved blockers.
+  Session /root/plan_review reviewed exact commit b6577e226db9f281a0a32b9f11e7aa545b08ef32, tree df83fbf70978096ea8595cf17462cf8878f63120. Checked the current phase-5 prompt, revised spec and plan, original source U7 contract, actual transaction and PostgreSQL entry points, Compose and proxy timers, and the previous implementation review and retained failed observation. The artifact hashes below match the target files. The untracked result draft was outside this review. No runtime operations were performed. The earlier P1 remains open at the implementation/runtime gate until corrected source and independent dev/prod execution verify it. Operational G5, forced termination, longer transactions and production topology remain outside the qualified scope.
+
+  Score 99/100 (30 + 25 + 20 + 14 + 10). Approved for implementation planning.
 dimensions:
   - name: correctness
     earned: 30
     max: 30
     evidence:
-      - "plan.md lines 3–8; docker-compose.yml services.backend, postgres, redis, worker and nginx; nginx/conf.d/default.conf; backend/app/worker.py supervise; backend/app/db/session.py create_engine."
-    deductions: "Full credit. Entry commands, dependency conditions, bounded startup, dynamic DNS, current-boot acknowledgement, stale database connections and HTTP/TLS behavior connect through to observable service behavior."
+      - "plan.md lines 13–17; spec.md planned restart section; backend/app/main.py:134–150; backend/app/db/crud_video.py get_video_by_name; backend/app/api/api_v1/routers/videos.py get_video; postgres/start-verified.sh."
+    deductions: "Full credit. The plan synchronizes actual request transaction ownership with normal database shutdown, retains connection guard semantics and avoids replay. It preserves PG19 admission, health checks, the old standalone path and U5 worker behavior."
   - name: contracts
     earned: 25
     max: 25
     evidence:
-      - "plan.md lines 3–5 and 8; spec.md lines 9–15, 19, 25–27 and 34; backend/app/api/api_v1/routers/videos.py and backend/app/db/crud_video.py; dev/prod overlay mounts and ports."
-    deductions: "Full credit. Both overlays retain declared ports, separate stores and exact app paths. Selection of an existing admin store, offline first initialization, preservation of existing registrations, verified copies and reconciliation are explicit."
+      - "plan.md lines 3–9 and 13–17; spec.md lines 19–35 and 39–47; nginx/conf.d/default.conf; docker-compose.yml and its dev/prod overlays."
+    deductions: "Full credit. Stable inode and marker, explicit project identity, mount owners and access modes, supervisor signals, readiness and the 503 response on exhaustion are specified. Existing proxy, authentication, media and administrator storage contracts remain covered."
   - name: failure_handling
     earned: 20
     max: 20
     evidence:
-      - "plan.md lines 4–9; postgres/start-verified.sh; U6 recovery.md admission and fallback; scripts/u6_rehearsal.py target/check_admission/Cluster.clear; scripts/u0_baseline.py endpoint/stage."
-    deductions: "Full credit. Negative inputs, volume/marker refusal, guarded cleanup, bounded readiness and interruption/recovery handling are specified. Unsafe mounting of a live source or retry of a submitted mutation is excluded."
+      - "plan.md lines 13–17; spec.md lines 39–47; implementation-review.md P1; backend/app/db/session.py do_connect listener; scripts/u6_rehearsal.py and postgres/start-verified.sh."
+    deductions: "Full credit. Failed guard, startup interruption, wrong storage, stale admission, request cancellation and prolonged closure have explicit outcomes. The qualified 20s/5s/20s window fits within the 50s admission wait, 60s proxy timeout and 75s supervisor escalation, with no transactional retries."
   - name: testability
     earned: 14
     max: 15
     evidence:
-      - "plan.md lines 5–9; spec.md lines 31–34; scripts/u6_rehearsal.py check_admission external-client acceptance/refusal and freeze/reopen authentication rules; backend/test_safety.py require_test_target."
-    deductions: "One point for leaving the PostgreSQL authentication negative implicit. Prove the actual startup health command rejects an incorrect password, even if socket/loopback access uses a different authentication rule. The remaining proxy, timeout, storage, pgAdmin, leak and restart tests have observable outcomes."
+      - "plan.md lines 7–9 and 17; scripts/u7_checks.py restart sampling and post-recovery counter/worker assertions; implementation-review.md prod restart observations."
+    deductions: "One point for leaving the deterministic second request's own HTTP client timeout implicit. The prior sample client times out at five seconds and cannot itself demonstrate the specified 12s hold. The planned external timeout probe, SQL mutation wait, view delta, process identity and clean-exit checks provide concrete oracles."
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - "plan.md lines 3, 7–9; parent supero-stack-upgrade_phase_plan.md U7; scripts/test.sh, scripts/test_backend.sh and scripts/build.sh."
-    deductions: "Full credit. Product and isolated test paths are distinguished, and application changes are limited to service readiness and connection recovery. Operational G5, production access, deployment and subsequent phase work are outside this plan."
+      - "plan.md lines 3–9 and 13–17; spec.md planned restart scope; supero-stack-upgrade_phase_plan.md U7 and U6 handoff."
+    deductions: "Full credit. The coordinated stop applies to the existing single-instance local Compose path and HTTP ownership; live deployment, externally initiated SQL, unbounded work, destructive interruption and operational G5 remain separate."
 score: 99
 blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u7/plan.md
-    sha256: 26d4cccbf32ff311deda3abc497580f7b0028d7260da4ce2bf59fed1061612cd
+    sha256: ed75862b91261983d73beb974bcd9bbc39fd205def19c728d8a008c77c963073
   - path: docs/features/supero-stack-upgrade-u7/spec.md
-    sha256: 707e4f60378f4fae7afd2d64a1dc319c8ba9729c8cddf24a32fdaf5780a33609
+    sha256: 926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: The plan specifies an authenticated PostgreSQL health read and startup failures, while leaving the incorrect-password check for that particular probe implicit. The active prompt and rubric describe the gate adequately.
+  summary: The plan specifies external restart and admission deadlines. The exact client timeout for the deterministic concurrent probe is implicit, while the pre-existing sample uses five seconds. This is a small test-detail gap.
