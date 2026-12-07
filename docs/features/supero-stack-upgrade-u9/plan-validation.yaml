@@ -3,9 +3,9 @@ taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
 result: approved
 summary: |
-  No unresolved plan blocker. The joined-fixture section selects the exact local default Colima endpoint and Linux/ARM64 engine, calls for U9-specific fixture admission on that engine, preserves existing U8 standalone admission and retains volume inode, cluster and snapshot identity through the handoff. It specifies the writer fence, closed membership, three ownership ledgers, failure cleanup by inspected immutable IDs and preservation on an ownership mismatch.
+  No unresolved plan blocker. The joined-fixture section selects a dedicated PJ-local Colima u8 engine with the original checked U8 socket and engine identity and one mounted private share. U6/U7 use an explicit same-daemon transport on fresh synthetic inputs. Standalone endpoint admission remains intact and the same stored inode, cluster and snapshot identity survive the handoff. It specifies the writer fence, closed membership, three ownership ledgers, failure cleanup by inspected immutable IDs and preservation on an ownership mismatch.
   Low clarification for implementation. The test observer must execute through an existing allowed service as specified. Record that service identity so the mention of an observer on the private network cannot be mistaken for permission to attach a tenth container.
-  Independent reviewer /root/u9_plan_review verified current plan and spec bytes at fd0d889bf839c37ca834641c962b9a3a5ec3eca4, the plan diff since 17a04cdccd5d5eaf8002928c8df643227db7d3a0, U0/U7 endpoint and membership guards, U8 receipt and lifecycle, and source U9 requirements. The previous review is retained in Git history. Verdict covers implementation planning. Runtime results, device/provider evidence, operational inventory/objectives, auxiliary usage and readiness remain open.
+  Independent reviewer /root/u9_plan_review verified current plan and spec bytes at a32ed4e6a6dff8064a5c8e8dfdd5b3a9a894f468, the endpoint change since fd0d889bf839c37ca834641c962b9a3a5ec3eca4, U0/U7 endpoint and membership guards, U8 receipt and lifecycle, and source U9 requirements. The previous review is retained in Git history. Verdict covers implementation planning. Runtime results, device/provider evidence, operational inventory/objectives, auxiliary usage and readiness remain open.
 dimensions:
   - name: correctness
     earned: 30
@@ -36,10 +36,10 @@ score: 99
 blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: 3d26cf234d96bed530d42711b51c9c6fe4f2684377dc7f8934302ee252f09dc6
+    sha256: 373610de18453e2e9e15df7ff9a964e99a5e6c873747dd00738fbc4daf5caf87
   - path: docs/features/supero-stack-upgrade-u9/spec.md
     sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The revised plan resolves the prior engine and store-ownership gap. A low-level observer naming clarification remains."
+  summary: "The private-engine revision resolves the shared-disk limit without moving an admitted store or loosening standalone guards. A low-level observer naming clarification remains."
