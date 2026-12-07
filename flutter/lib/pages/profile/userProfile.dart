@@ -239,9 +239,8 @@ class _UserProfileState extends State<UserProfile> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                              "${_userProvider.userdata.height.toString() +
-                                  _userProvider.userdata.height_unit}/${_userProvider.userdata.bodyStats.last.weight}" +
-                                  _userProvider.userdata.weight_unit,
+                              "${_userProvider.userdata.height}${_userProvider.userdata.height_unit as String}/"
+                              "${_userProvider.userdata.bodyStats.last.weight}${_userProvider.userdata.weight_unit as String}",
                               textScaler: TextScaler.linear(1.1),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight)),

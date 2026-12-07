@@ -1407,7 +1407,7 @@ class FeedCardState extends State<FeedCard> {
                                 });
                                 setState(() {
                                   _commentInputCtrl.text =
-                                      "@" + comment.writer_nickname + "  ";
+                                      "@${comment.writer_nickname as String}  ";
                                   _replyId = comment.id ?? 0;
                                   _focus = true;
                                   _focusNode.requestFocus();

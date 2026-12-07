@@ -459,10 +459,9 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
     var weightChange = "";
     var weightSuccess = "";
     if ((userWeight - _userProvider.userdata.bodyStats.last.weight) > 0) {
-      weightChange = "+" +
-          (userWeight - _userProvider.userdata.bodyStats.last.weight)
-              .toStringAsFixed(1) +
-          "kg 증가했어요";
+      final change = (userWeight - _userProvider.userdata.bodyStats.last.weight)
+          .toStringAsFixed(1) as String;
+      weightChange = "+${change}kg 증가했어요";
       if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
         weightSuccess = "";
       } else if (_userProvider.userdata.bodyStats.last.weight >
@@ -477,10 +476,9 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
       }
     } else if ((userWeight - _userProvider.userdata.bodyStats.last.weight) <
         0) {
-      weightChange = "" +
-          (userWeight - _userProvider.userdata.bodyStats.last.weight)
-              .toStringAsFixed(1) +
-          "kg 감소했어요";
+      final change = (userWeight - _userProvider.userdata.bodyStats.last.weight)
+          .toStringAsFixed(1) as String;
+      weightChange = "${change}kg 감소했어요";
       if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
         weightSuccess = "";
       } else if (_userProvider.userdata.bodyStats.last.weight >
@@ -1112,7 +1110,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
                                 Text(
                                     exuniq[index].isCardio
                                         ? "Total: ${totalDistance}km/${Duration(seconds: totalTime.toInt()).toString().split('.')[0]}"
-                                        : "${"1RM: " + exuniq[index].onerm.toStringAsFixed(1)}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
+                                        : "1RM: ${exuniq[index].onerm.toStringAsFixed(1) as String}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
                                     textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(
                                         color: Color(0xFF717171))),

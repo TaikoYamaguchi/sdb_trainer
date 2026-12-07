@@ -865,9 +865,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                         style: TextStyle(color: Color(0xFF717171))),
                     const Expanded(child: SizedBox()),
                     Text(
-                        "1RM: " +
-                            exuniq.onerm.toStringAsFixed(1) +
-                            "/${exuniq.goal?.toStringAsFixed(1) ?? '—'}${userdata.weight_unit}",
+                        "1RM: ${exuniq.onerm.toStringAsFixed(1) as String}/${exuniq.goal?.toStringAsFixed(1) ?? '—'}${userdata.weight_unit}",
                         textScaler: TextScaler.linear(0.8),
                         style: const TextStyle(color: Color(0xFF717171))),
                   ],

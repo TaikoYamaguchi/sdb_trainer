@@ -737,9 +737,7 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                       borderSide: BorderSide(
                           color: Theme.of(context).primaryColor, width: 1.5),
                     ),
-                    labelText: "1RM (" +
-                        exProvider.exercisesdata.exercises[index].name +
-                        ")",
+                    labelText: "1RM (${exProvider.exercisesdata.exercises[index].name as String})",
                     labelStyle: TextStyle(
                         fontSize: 16.0 * themeProvider.userFontSize / 0.8,
                         color: Colors.grey),
@@ -769,9 +767,7 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                       borderSide: BorderSide(
                           color: Theme.of(context).primaryColor, width: 1.5),
                     ),
-                    labelText: "목표 (" +
-                        exProvider.exercisesdata.exercises[index].name +
-                        ")",
+                    labelText: "목표 (${exProvider.exercisesdata.exercises[index].name as String})",
                     labelStyle: TextStyle(
                         fontSize: 16.0 * themeProvider.userFontSize / 0.8,
                         color: Colors.grey),

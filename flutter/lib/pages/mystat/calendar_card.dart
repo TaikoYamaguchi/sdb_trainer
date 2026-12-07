@@ -528,7 +528,7 @@ class _CalendarCardState extends State<CalendarCard> {
                                 Text(
                                     exuniq[index].isCardio
                                         ? "Total: ${totalDistance}km/${Duration(seconds: totalTime.toInt()).toString().split('.')[0]}"
-                                        : "${"1RM: " + exuniq[index].onerm.toStringAsFixed(1)}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
+                                        : "1RM: ${exuniq[index].onerm.toStringAsFixed(1) as String}/${exuniq[index].goal.toStringAsFixed(1)}${userdata.weight_unit}",
                                     textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(
                                         color: Color(0xFF717171))),

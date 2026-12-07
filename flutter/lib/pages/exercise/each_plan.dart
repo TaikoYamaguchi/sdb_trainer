@@ -295,7 +295,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
       Widget item = Padding(
         padding: const EdgeInsets.only(left: 10, right: 5),
         child: ChoiceChip(
-            label: Text('${i + 1}일\n' + planLength,
+            label: Text('${i + 1}일\n${planLength as String}',
                 textAlign: TextAlign.center,
                 textScaler: TextScaler.linear(1.4),
                 maxLines: 10,
