@@ -31,3 +31,17 @@ Use `baseline` in place of `run` for the original Nginx/8.14.3 parser and Kibana
 8. Supply the admitted names as `SUPERO_ES_VOLUME` and `SUPERO_ES_ADMISSION_VOLUME`. Provide `SUPERO_ES_TLS_DIR` and `SUPERO_KIBANA_TLS_DIR` containing the corresponding server.key, server.crt and ca.crt, and publish only the CA via `SUPERO_ELK_CA_FILE` to Logstash. Include elasticsearch/kibana service DNS names and localhost for their respective health checks in certificate SANs. The writer `supero_logstash` needs cluster monitor and bounded write/auto-create privileges for nginx-logs-*. The health user `supero_health` needs cluster monitor. Configure their generated or provisioned passwords and the kibana_system password with the matching Compose variables. Preserve the three Kibana encryption keys across replacement. The normal stack mounts its separate es9-snapshots volume at /mnt/snapshots. Provision that repository for the ES service UID, verify repository access, and retain the read-only pre-upgrade repositories independently. ES and Kibana management ports bind to loopback. Validate base/dev/prod config, health, then a fresh Nginx request and Kibana search.
 
 This procedure qualifies synthetic recovery. An operational cut needs verified original storage and segment identities, schema/retention and feature-state inventory, protected keys, access rights, recovery objectives and separate deployment authorization.
+
+## Admission record
+
+The issuer writes seven newline-terminated lines to .supero-u8 in the stopped, qualified target data volume. The root identity comes from Linux stat -c '%d:%i' on the actual mounted volume root. Use the cluster UUID observed through the authenticated final node and the UUID returned by the successful pre-major snapshot. The cut hash covers the reconciled legacy cut record. Keep its exact serialized bytes with the migration evidence. The separate admission volume contains a regular file named sha256 with the lowercase SHA-256 of the complete .supero-u8 file. The reader mounts that control volume read-only.
+
+```text
+supero-elk-restore-v1
+9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91
+<configured target volume name>
+<device>:<inode>
+<final cluster UUID>
+<pre-major snapshot UUID>
+<SHA-256 of sealed cut record>
+```
