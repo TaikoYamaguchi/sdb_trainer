@@ -1,50 +1,52 @@
 version: 1
 taskId: supero-stack-upgrade-u7
 phaseId: tech_spec_validate
-result: approved
+result: needs_revision
 summary: |
-  No blocking findings. Low: exercise the documented no-secret logging rule with synthetic markers on both a successful request and a controlled rejected request. Existing nginx/nginx.conf logs a request and referer and the server separately writes an error log. Include both files and service stdout/stderr in the marker check. This refines the implementation test for the explicit log contract.
+  P1 / blocker. The proposed normal database restart can still interrupt a bounded in-flight mutation. Neither current overlay nor the base config sets postgres.stop_grace_period. Compose's default stop budget is 10 seconds; the frozen PG19 image declares SIGINT and the proxy allows 60 seconds. If a session holds its shared lock for 12 seconds after an ordinary restart begins, the runtime can kill the DB wrapper and server at 10 seconds while the wrapper is waiting for exclusive ownership. The ordinary command has then bypassed the central drain guarantee. The exclusion for out-of-band SIGKILL or unbounded requests does not describe this case. Specify the supported admitted-transaction drain bound, a normal Compose stop grace exceeding that bound plus PG shutdown allowance, the boundary for returning 503 to new waiters before the proxy deadline, and what is reported outside the bound. Require the actual resolved overlay and runtime test to demonstrate the hierarchy, for example by holding the known mutation across the former 10-second boundary and confirming clean shutdown, both HTTP completions and the exact mutation delta. Qualify forced-kill outside the supported bound explicitly.
 
-  Spec lines 25–27 and 34 resolve the media lifecycle. Product mounts cover the real paths inside the development bind and production container. Cutover requires a stopped source, hash inventory and reconciliation to stored DB paths. Unexplained differences keep the old files intact. Verification now couples the original persisted row and payload to an actual replacement backend and the normal FastAPI and Nginx paths. The same lines resolve pgAdmin ownership: select an existing named and marked store with a valid DB, bootstrap only a deliberately fresh offline volume, and retain the prior version-compatible copy. The same saved account, registered server and database query must survive recreation.
+  Low. Lines 39–43 require a second client to submit during closed admission. The async video route synchronously calls the SQLAlchemy mutation, so the first row-lock wait can occupy the backend event loop and the second request can queue at the socket before its middleware runs. Document an observation distinguishing the actual closed-marker wait from the socket backlog, or exercise that waiter state with an additional controlled request. Also exercise a wait deadline/cancellation with the DB remaining unavailable and confirm it never executes SQL later. This supplements the externally visible two-request assertion.
 
-  Independent reviewer /root/spec_review evaluated commit a19ee2d9f99a2298b7e6adcf668025494be367ed. Working and Git object SHA256 both equal 707e4f60378f4fae7afd2d64a1dc319c8ba9729c8cddf24a32fdaf5780a33609. The common U6 merge was 4aa8afd20351362ce2c3f636977f9c01d5471cc8. Only the U7 spec and previous validation report changed since e1a935c2120fddffb48f2464d8ae9179846b2ae4. Read the current phase prompt and the patch against the verified source contracts and paths. Reviewed the repository and the frozen image metadata. Product/runtime health, real requests, failure handling, disposal and operator cutover require later evidence. This session did not start services, connect to any database or use production credentials.
+  Independent reviewer /root/spec_review checked eac8b10c5034c285fbb6ca9b400cd71b0d6dfa28, reviewed spec SHA256 6ccc809d9dcc439bfc4e790d4c4c7ec045fb01738230c45212da3424aca3d40f in Git and the worktree. The U6 merge base is 4aa8afd20351362ce2c3f636977f9c01d5471cc8. The original 500 is recorded in evidence/independent-runtime-ba5bdb19.json. The proposed lock covers middleware commit/rollback/close and avoids transaction replay. The U6 restore entrypoint and U5 worker retain separate ownership. Static review of the spec, code, previous runtime receipt, pinned local image stop signal and official Compose documentation. No fresh stack, failure reproduction or production access. [Docker Compose stop grace](https://docs.docker.com/reference/compose-file/container-spec/#stop_grace_period)
 dimensions:
   - name: correctness
-    earned: 30
+    earned: 27
     max: 30
     evidence:
-      - "Spec lines 9–21, 25–27, 31–35; U0 freeze-v3/service-images.json and official-targets.json; nginx/conf.d/default.conf; backend/app/api/api_v1/routers/videos.py:21–43 and backend/app/db/crud_video.py."
-    deductions: "Full credit. Actual routing, storage, whole-request ceiling, exact image identities and original-row retrieval are specified."
+      - "Spec lines 39–43; postgres/start-verified.sh forwards to the image entrypoint, the local PG19 image declares SIGINT, and docker-compose.yml plus dev/prod omit a stop grace."
+      - "backend/app/db/crud_video.py:24–28 reads and mutates the row; backend/app/main.py:134–150 owns commit/rollback/close."
+    deductions: "Three points. The proposed transaction lock cannot prevent the ordinary Compose kill deadline from interrupting a supported bounded request."
   - name: contracts
-    earned: 25
+    earned: 23
     max: 25
     evidence:
-      - "Spec lines 12–15, 21, 25–27, 34–35; docker-compose.yml services, dev source mount, prod restart policies, postgres/start-verified.sh, pinned pgAdmin Config.Volumes."
-    deductions: "Full credit. Three explicit external volume roles, selection, migration, offline bootstrap, existing accounts, restart and write-preserving rollback close the lifecycle decisions."
+      - "Spec lines 19, 25–27, 39–43; nginx/conf.d/default.conf lines 26–28; U6 restore and U5 worker contracts."
+    deductions: "Two points. The supported drain interval and relation to runtime and HTTP deadlines remain undecided."
   - name: failure_handling
-    earned: 20
+    earned: 17
     max: 20
     evidence:
-      - "Spec lines 19–27 and 31–35 cover TLS, wrong role/storage, invalid authentication, broker/DB availability, unknown legacy identity, cleanup ownership and failed recovery. backend/app/worker.py and postgres/start-verified.sh establish the inherited boundaries."
-    deductions: "Full credit. Failures have observable refusal or bounded readiness outcomes and the specified ownership checks precede traffic or cleanup."
+      - "Spec lines 39–43 covers closed-marker admission, missing storage, cancellation, standalone U6 and controlled reopening; Compose container specification documents SIGKILL on stop-grace expiry."
+    deductions: "Three points. The forced-stop outcome can occur during normal restart for bounded requests. The revised design needs distinct handling inside and outside the supported bound."
   - name: testability
-    earned: 14
+    earned: 13
     max: 15
     evidence:
-      - "Spec lines 31–34 cover guarded negative tests, full overlay rendering, real multipart payloads before and after recreation, admin registration persistence, connection counts and error-path probes. nginx/nginx.conf and nginx/conf.d/default.conf select access and error logs."
-    deductions: "One point. The marker sweep does not explicitly name a rejected request and both Nginx log files. Include these in the implementation test."
+      - "Spec line 43; scripts/u7_checks.py restart receipts; backend/app/api/api_v1/routers/videos.py:37–43; independent-runtime-ba5bdb19.json."
+    deductions: "One point for an unmeasured stop-budget boundary. One for the second request's socket-vs-middleware queue ambiguity and missing timeout/cancellation observation."
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - "Current merged U7 phase-plan section and total spec G0/G1/G6, U7 spec lines 3, 12, 27 and 35. Numeric ports, U5/U6 protections and the U9 operational G5 handoff are explicit."
-    deductions: "Full credit. Local qualification, existing application paths and future cutover requirements fit issue 12."
-score: 99
-blockers: []
+      - "Spec lines 3, 25–35, 39–43. U7 handles local planned service continuity, no public endpoint, no transaction replay, separate PG19 admission and U9 operational G5."
+    deductions: "Full credit. The change targets the observed dependency-restart failure and preserves the stated production exclusions."
+score: 90
+blockers:
+  - "Bind the graceful drain guarantee to a verified Compose stop grace and proxy deadline so a normal restart cannot preempt an in-scope request."
 artifacts:
   - path: docs/features/supero-stack-upgrade-u7/spec.md
-    sha256: 707e4f60378f4fae7afd2d64a1dc319c8ba9729c8cddf24a32fdaf5780a33609
+    sha256: 6ccc809d9dcc439bfc4e790d4c4c7ec045fb01738230c45212da3424aca3d40f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The remaining test detail concerns which logs and response paths the specified synthetic secret-marker sweep should cover."
+  summary: "The spec establishes lock ordering and transaction ownership but omits the lifecycle budget imposed by the runtime sending the shutdown signal."
