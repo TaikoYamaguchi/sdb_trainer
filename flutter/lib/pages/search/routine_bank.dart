@@ -21,7 +21,7 @@ class RoutineBank extends StatefulWidget {
 
 class _RoutineBankState extends State<RoutineBank> {
   dynamic _famousdataProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   dynamic _userProvider;
   Future<void> _onRefresh() {
     _famousdataProvider.getdata();
@@ -59,7 +59,7 @@ class _RoutineBankState extends State<RoutineBank> {
                   var program = userFamous[index];
                   return GestureDetector(
                     onTap: () {
-                      _PopProvider.searchstackup();
+                      _popProvider.searchstackup();
                       _famousdataProvider.downloadset(userFamous[index]);
                       Navigator.push(
                           context,
@@ -233,7 +233,7 @@ class _RoutineBankState extends State<RoutineBank> {
                   var program = userFamous[index];
                   return GestureDetector(
                     onTap: () {
-                      _PopProvider.searchstackup();
+                      _popProvider.searchstackup();
                       _famousdataProvider.downloadset(userFamous[index]);
                       Navigator.push(
                           context,
@@ -475,7 +475,7 @@ class _RoutineBankState extends State<RoutineBank> {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _famousdataProvider =
         Provider.of<FamousdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     return famous_body();
   }
 

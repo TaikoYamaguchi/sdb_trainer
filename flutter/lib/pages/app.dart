@@ -49,7 +49,7 @@ class _AppState extends State<App> {
   dynamic _hisProvider;
   dynamic _exProvider;
   dynamic _routinetimeProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   late List<hisdata.Exercises> exerciseList = [];
   dynamic _workoutProvider;
   dynamic _bodyStater;
@@ -683,7 +683,7 @@ class _AppState extends State<App> {
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
     Provider.of<NotificationdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     _hisProvider = Provider.of<HistorydataProvider>(context, listen: false);
 
     return Consumer4<BodyStater, LoginPageProvider, HistorydataProvider,
@@ -694,9 +694,9 @@ class _AppState extends State<App> {
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
           switch (_bodyStater.bodystate) {
-            case 1: _PopProvider.popon(); break;
-            case 4: _PopProvider.propopon(); break;
-            case 0: _PopProvider.searchpopon(); break;
+            case 1: _popProvider.popon(); break;
+            case 4: _popProvider.propopon(); break;
+            case 0: _popProvider.searchpopon(); break;
           }
         },
         child: Scaffold(
@@ -797,7 +797,7 @@ class _AppState extends State<App> {
                             children: [
                               ActionButton(
                                 onPressed: () {
-                                  _PopProvider.gotoon();
+                                  _popProvider.gotoon();
                                   _bodyStater.change(1);
                                 },
                                 icon: const Icon(Icons.play_arrow),

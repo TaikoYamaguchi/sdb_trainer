@@ -7,12 +7,12 @@ class ExercisesdataProvider extends AccountDataNotifier {
   dynamic get exercisesdata => _exercisesdata;
   dynamic _testdata;
   dynamic get testdata => _testdata;
-  dynamic _testdata_s;
-  dynamic get testdata_s => _testdata_s;
-  dynamic _testdata_f1;
-  dynamic get testdata_f1 => _testdata_f1;
-  dynamic _testdata_f2;
-  dynamic get testdata_f2 => _testdata_f2;
+  dynamic _testdataS;
+  dynamic get testdata_s => _testdataS;
+  dynamic _testdataF1;
+  dynamic get testdata_f1 => _testdataF1;
+  dynamic _testdataF2;
+  dynamic get testdata_f2 => _testdataF2;
   int _filtmenu = 1;
   dynamic get filtmenu => _filtmenu;
   dynamic _exercisesdatas;
@@ -125,9 +125,9 @@ class ExercisesdataProvider extends AccountDataNotifier {
 
   dynamic inittestdata() {
     _testdata = _exercisesdata.exercises;
-    _testdata_s = _exercisesdata.exercises;
-    _testdata_f1 = _exercisesdata.exercises;
-    _testdata_f2 = _exercisesdata.exercises;
+    _testdataS = _exercisesdata.exercises;
+    _testdataF1 = _exercisesdata.exercises;
+    _testdataF2 = _exercisesdata.exercises;
     notifyListeners();
   }
 
@@ -145,17 +145,17 @@ class ExercisesdataProvider extends AccountDataNotifier {
   }
 
   dynamic settestdata_s(dynamic data) {
-    _testdata_s = data;
-    var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
-        [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
+    _testdataS = data;
+    var commonElements = [_testdataS, _testdataF1, _testdataF2].fold<Set>(
+        [_testdataS, _testdataF1, _testdataF2].first.toSet(),
         (a, b) => a.intersection(b.toSet()));
     settestdata(commonElements.toList());
   }
 
   dynamic settestdata_f1(dynamic data) {
-    _testdata_f1 = data;
-    var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
-        [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
+    _testdataF1 = data;
+    var commonElements = [_testdataS, _testdataF1, _testdataF2].fold<Set>(
+        [_testdataS, _testdataF1, _testdataF2].first.toSet(),
         (a, b) => a.intersection(b.toSet()));
 
     debugPrintSynchronously('$commonElements');
@@ -163,19 +163,19 @@ class ExercisesdataProvider extends AccountDataNotifier {
   }
 
   dynamic settestdata_f2(dynamic data) {
-    _testdata_f2 = data;
-    var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
-        [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
+    _testdataF2 = data;
+    var commonElements = [_testdataS, _testdataF1, _testdataF2].fold<Set>(
+        [_testdataS, _testdataF1, _testdataF2].first.toSet(),
         (a, b) => a.intersection(b.toSet()));
     settestdata(commonElements.toList());
   }
 
   dynamic settesttotal(dynamic data, dynamic data1, dynamic data2) {
-    _testdata_s = data;
-    _testdata_f1 = data1;
-    _testdata_f2 = data2;
-    var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
-        [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
+    _testdataS = data;
+    _testdataF1 = data1;
+    _testdataF2 = data2;
+    var commonElements = [_testdataS, _testdataF1, _testdataF2].fold<Set>(
+        [_testdataS, _testdataF1, _testdataF2].first.toSet(),
         (a, b) => a.intersection(b.toSet()));
     settestdata(commonElements.toList());
   }

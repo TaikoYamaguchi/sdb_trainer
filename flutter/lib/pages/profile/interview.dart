@@ -29,7 +29,7 @@ class _InterviewState extends State<Interview> {
   dynamic _interviewProvider;
   dynamic _historyProvider;
   final _pageController = ScrollController();
-  dynamic _final_interview_id;
+  dynamic _finalInterviewId;
   dynamic _themeProvider;
   var _hasMore = true;
   final TextEditingController _commentInputCtrl =
@@ -66,7 +66,7 @@ class _InterviewState extends State<Interview> {
 
   Future _fetchInterviewPage() async {
     try {
-      await InterviewdataPagination(final_interview_id: _final_interview_id)
+      await InterviewdataPagination(final_interview_id: _finalInterviewId)
           .loadInterviewDataAllPagination()
           .then((data) => {
                 if (data.interviewDatas.isEmpty != true)
@@ -454,7 +454,7 @@ class _InterviewState extends State<Interview> {
                                                   color: Theme.of(context)
                                                       .primaryColorLight))));
                                 } else {
-                                  _final_interview_id =
+                                  _finalInterviewId =
                                       interviewEntries[index - 1].id;
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(

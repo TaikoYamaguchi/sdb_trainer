@@ -22,7 +22,7 @@ class UserProfile extends StatefulWidget {
 
 class _UserProfileState extends State<UserProfile> {
   dynamic _userProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
 
   @override
   void initState() {
@@ -32,7 +32,7 @@ class _UserProfileState extends State<UserProfile> {
   @override
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     return Consumer<PopProvider>(builder: (_, provider, child) {
       bool canPop = provider.isprostacking;
       canPop == false
@@ -164,7 +164,7 @@ class _UserProfileState extends State<UserProfile> {
           child: Column(children: [
             GestureDetector(
               onTap: () {
-                _PopProvider.profilestackup();
+                _popProvider.profilestackup();
                 Navigator.push(
                     context,
                     Transition(
@@ -195,7 +195,7 @@ class _UserProfileState extends State<UserProfile> {
             ),
             GestureDetector(
                 onTap: () {
-                  _PopProvider.profilestackup();
+                  _popProvider.profilestackup();
                   Navigator.push(
                       context,
                       Transition(
@@ -221,7 +221,7 @@ class _UserProfileState extends State<UserProfile> {
                           ]),
                     ))),
             GestureDetector(onTap: () {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               Navigator.push(
                   context,
                   Transition(

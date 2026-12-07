@@ -41,7 +41,7 @@ class ExerciseState extends State<Exercise> {
   dynamic _exProvider;
   dynamic _workoutProvider;
   dynamic _routinetimeProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   bool modecheck = false;
   bool dragstart = false;
   PageController? controller;
@@ -240,7 +240,7 @@ class ExerciseState extends State<Exercise> {
                                             borderRadius:
                                                 BorderRadius.circular(15.0),
                                             onTap: () {
-                                              _PopProvider.exstackup(1);
+                                              _popProvider.exstackup(1);
                                               routinelist[index].mode == 0
                                                   ? Navigator.push(
                                                       context,
@@ -527,7 +527,7 @@ class ExerciseState extends State<Exercise> {
           var keyList = ExImage().body_part_image.keys.toList();
           return GestureDetector(
             onTap: () {
-              _PopProvider.exstackup(1);
+              _popProvider.exstackup(1);
               _exProvider.inittestdata();
               _exProvider.settags([keyList[index].toString()]);
               _exProvider.settags2(['All']);
@@ -603,7 +603,7 @@ class ExerciseState extends State<Exercise> {
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
 
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     Provider.of<FamousdataProvider>(context, listen: false);
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);

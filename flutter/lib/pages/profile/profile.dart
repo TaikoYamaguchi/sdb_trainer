@@ -28,14 +28,14 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   dynamic _userProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   dynamic _themeProvider;
   dynamic _interviewProvider;
 
   @override
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
 
     _interviewProvider =
@@ -135,7 +135,7 @@ class _ProfileState extends State<Profile> {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         GestureDetector(
             onTap: () {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               Navigator.push(
                   context,
                   Transition(
@@ -160,7 +160,7 @@ class _ProfileState extends State<Profile> {
                         ])))),
         GestureDetector(
             onTap: () {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               Navigator.push(
                   context,
                   Transition(
@@ -185,7 +185,7 @@ class _ProfileState extends State<Profile> {
                         ])))),
         GestureDetector(
             onTap: () {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               Navigator.push(
                   context,
                   Transition(
@@ -210,7 +210,7 @@ class _ProfileState extends State<Profile> {
                         ])))),
         GestureDetector(
             onTap: () {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               Navigator.push(
                   context,
                   Transition(
@@ -315,7 +315,7 @@ class _ProfileState extends State<Profile> {
                 ))),
         GestureDetector(
             onTap: () async {
-              _PopProvider.profilestackup();
+              _popProvider.profilestackup();
               _interviewProvider.interviewdataAll == null
                   ? _interviewProvider.getInterviewdataFirst()
                   : null;

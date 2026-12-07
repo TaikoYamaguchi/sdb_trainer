@@ -33,7 +33,7 @@ class _SignUpPageState extends State<SignUpPage> {
   dynamic _loginState;
   SessionAttempt? _signupAttempt;
   dynamic _userProvider;
-  dynamic _PrefProvider;
+  dynamic _prefProvider;
   dynamic _themeProvider;
   var _isSignupIndex = 0;
   bool isLoading = false;
@@ -76,7 +76,7 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     _loginState = Provider.of<LoginPageProvider>(context, listen: false);
-    _PrefProvider = Provider.of<PrefsProvider>(context, listen: false);
+    _prefProvider = Provider.of<PrefsProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
 
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
@@ -811,7 +811,7 @@ class _SignUpPageState extends State<SignUpPage> {
             ),
             onPressed: () => _isSignupIndex == 0
                 ? setState(() {
-                    _PrefProvider.getprefs();
+                    _prefProvider.getprefs();
                     _signUpProfileCheck().then((value) {
                       if (value) {
                         setState(() {
@@ -822,14 +822,14 @@ class _SignUpPageState extends State<SignUpPage> {
                   })
                 : _isSignupIndex == 3
                     ? setState(() {
-                        _PrefProvider.getprefs();
+                        _prefProvider.getprefs();
                         setState(() {
                           _isSignupIndex = 4;
                         });
                       })
                     : {
                         setState(() {
-                          _PrefProvider.getprefs();
+                          _prefProvider.getprefs();
                           _signUpProfileCheck().then((value) {
                             if (value) {
                               setState(() {

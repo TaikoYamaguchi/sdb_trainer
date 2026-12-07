@@ -23,8 +23,8 @@ class ExSearch extends StatefulWidget {
 
 class ExSearchState extends State<ExSearch> {
   dynamic _exProvider;
-  dynamic _RoutineMenuProvider;
-  dynamic _PopProvider;
+  dynamic _routineMenuProvider;
+  dynamic _popProvider;
   dynamic _themeProvider;
   bool modecheck = false;
   PageController? controller;
@@ -125,11 +125,11 @@ class ExSearchState extends State<ExSearch> {
   }
 
   Widget _routinemenuPage() {
-    controller = PageController(initialPage: _RoutineMenuProvider.menustate);
+    controller = PageController(initialPage: _routineMenuProvider.menustate);
     return Expanded(
       child: PageView(
         onPageChanged: (value) {
-          _RoutineMenuProvider.change(value);
+          _routineMenuProvider.change(value);
         },
         controller: controller,
         children: [
@@ -168,7 +168,7 @@ class ExSearchState extends State<ExSearch> {
               : ExImageLight().body_part_image.keys.toList();
           return GestureDetector(
             onTap: () {
-              _PopProvider.searchstackup();
+              _popProvider.searchstackup();
               _exProvider.inittestdata();
               _exProvider.settags([keyList[index].toString()]);
               _exProvider.settags2(['All']);
@@ -262,8 +262,8 @@ class ExSearchState extends State<ExSearch> {
   Widget build(BuildContext context) {
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
 
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
-    _RoutineMenuProvider =
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
+    _routineMenuProvider =
         Provider.of<RoutineMenuStater>(context, listen: false);
 
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);

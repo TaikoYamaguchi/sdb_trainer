@@ -20,7 +20,7 @@ class AppNotification extends StatefulWidget {
 
 class _AppNotificationState extends State<AppNotification> {
   dynamic _userProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   dynamic _notificationprovider;
   final _scrollController = ScrollController();
   dynamic _tapPosition;
@@ -31,7 +31,7 @@ class _AppNotificationState extends State<AppNotification> {
 
   @override
   Widget build(BuildContext context) {
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _notificationprovider =
         Provider.of<NotificationdataProvider>(context, listen: false);
@@ -83,7 +83,7 @@ class _AppNotificationState extends State<AppNotification> {
             _userProvider.userdata.is_superuser
                 ? GestureDetector(
                     onTap: () {
-                      _PopProvider.profilestackup();
+                      _popProvider.profilestackup();
                       Navigator.push(
                           context,
                           Transition(

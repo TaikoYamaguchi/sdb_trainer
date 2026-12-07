@@ -27,7 +27,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
   dynamic _exProvider;
   dynamic _famousdataProvider;
   dynamic _userProvider;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   final TextEditingController _exSearchCtrl = TextEditingController(text: "");
   final TextEditingController _customExNameCtrl =
       TextEditingController(text: "");
@@ -537,7 +537,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
 
             return GestureDetector(
               onTap: () {
-                _PopProvider.searchstackup();
+                _popProvider.searchstackup();
                 Navigator.push(
                     context,
                     Transition(
@@ -700,7 +700,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     _famousdataProvider =
         Provider.of<FamousdataProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
 
     return Consumer<PopProvider>(builder: (builder, provider, child) {
       bool canPop = provider.issearchstacking;

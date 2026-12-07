@@ -24,7 +24,7 @@ class _FeedState extends State<Feed> {
   dynamic _hisProvider;
   dynamic _historydata;
   dynamic _userProvider;
-  dynamic _final_history_id;
+  dynamic _finalHistoryId;
   final _pageController = ScrollController();
   var _hasMore = true;
 
@@ -48,7 +48,7 @@ class _FeedState extends State<Feed> {
   Future _fetchHistoryPage(dynamic context) async {
     _hasMore = true;
     try {
-      await HistorydataPagination(final_history_id: _final_history_id)
+      await HistorydataPagination(final_history_id: _finalHistoryId)
           .loadSDBdataPagination()
           .then((data) => {
                 if (data.sdbdatas.isEmpty != true)
@@ -184,7 +184,7 @@ class _FeedState extends State<Feed> {
                                                 : false,
                                             openUserDetail: true));
                                   } else {
-                                    _final_history_id = _historydata[index -
+                                    _finalHistoryId = _historydata[index -
                                             ((index + 1) / 3).floor() -
                                             1]
                                         .id;

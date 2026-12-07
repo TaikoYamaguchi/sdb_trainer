@@ -41,7 +41,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
   dynamic _workoutProvider;
   dynamic _routinetimeProvider;
   dynamic backupwddata;
-  dynamic _PopProvider;
+  dynamic _popProvider;
   dynamic _prefsProvider;
   final controller = TextEditingController();
   dynamic _exProvider;
@@ -487,7 +487,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                           bottomLeft: Radius.circular(bottom)),
                                       onTap: () {
                                         [
-                                          _PopProvider.exstackup(2),
+                                          _popProvider.exstackup(2),
                                           Navigator.push(
                                               context,
                                               Transition(
@@ -864,10 +864,10 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
-    _PopProvider = Provider.of<PopProvider>(context, listen: false);
+    _popProvider = Provider.of<PopProvider>(context, listen: false);
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
-    _PopProvider.tutorpopoff();
+    _popProvider.tutorpopoff();
 
     return Consumer<PopProvider>(builder: (_, provider, child) {
       bool canPop = provider.isstacking;
