@@ -1,0 +1,26 @@
+{
+  "source": "1622582187b59285946424dbb8621897d93c96a4",
+  "source_sha256": "91da4d5e1555b2a8420b2a3231fd8e24b824993093f23fd6b89cd9ad9e091a40",
+  "compose_log_sha256": "a548428cd128c126b389f34d260ddfcb4d4fb22b1c10f37246ce88c18347bf9c",
+  "joined": {
+    "project": "supero_u7_29a3036e8553",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.768,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "postgres": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 3.613,
+      "exit": 1,
+      "within_budget": true
+    },
+    "server_cleanup": "removed and ownership checked"
+  },
+  "error": "Concurrent legacy builders tried to create the same fixture image tag. The real Compose services use distinct project/service tags.",
+  "fix_revision": "367fc0cc9b5307dbf9ca4da9568b4751fd0eb8bd"
+}

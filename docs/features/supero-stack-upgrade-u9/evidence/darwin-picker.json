@@ -1,0 +1,26 @@
+{
+  "command": "flutter pub upgrade file_picker_darwin",
+  "lock_before": "e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8",
+  "lock_after": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+  "public_releases": {
+    "2.5.2": {
+      "published": "2026-11-21T16:31:18.066489Z",
+      "source": "https://pub.dev/api/archives/file_picker_darwin-2.5.2.tar.gz",
+      "sha256": "34e3344225bccfa1d45a8af025da58702f13efecad67b763dc0eb2691f388afb",
+      "podspec_sha256": "ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7",
+      "platform_interface": "^4.2.0",
+      "implements_allowedExtensions": false
+    },
+    "2.6.0": {
+      "published": "2026-12-06T13:45:18.646884Z",
+      "source": "https://pub.dev/api/archives/file_picker_darwin-2.6.0.tar.gz",
+      "sha256": "c35394871f095d277bfd44b6c97ab2f9318707a30b42cfe809aa776cea143cf0",
+      "podspec_sha256": "ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7",
+      "platform_interface": "^4.4.0",
+      "implements_allowedExtensions": true
+    }
+  },
+  "delta_packages": 1,
+  "native_control": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790349787",
+  "offline_enforced_exit": 0
+}
