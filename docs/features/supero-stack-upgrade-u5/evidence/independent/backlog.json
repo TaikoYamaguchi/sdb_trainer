@@ -1,0 +1,62 @@
+{
+  "token": "c01c538b61ea",
+  "result": {
+    "supervisor_pid": 130,
+    "ready": [
+      [
+        "81c1f40295694d76aa31f937eb9944a7",
+        "c21221820991476cade752a6f72a41b2"
+      ]
+    ],
+    "elapsed": 82.054,
+    "trace": [
+      {
+        "id": "bbe09d37-5436-4f80-8966-898346ad0276",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958746.359313635
+      },
+      {
+        "id": "4a92e310-8834-49f5-9194-edfa8bdf809c",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958762.430462273
+      },
+      {
+        "id": "23f9f728-c702-4ee5-9ed4-b489a83d47dc",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958778.438584566
+      },
+      {
+        "id": "2e8db1f6-c729-4969-b336-868bb329b4bf",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958794.443468617
+      },
+      {
+        "id": "34cb83c7-3c87-41fd-8f37-5637efaa54f0",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958810.447715592
+      },
+      {
+        "id": "75f2f032-8545-4ca5-8ef6-949f22dbc0db",
+        "name": "app.tasks.worker_probe",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": null,
+        "at": 10958810.461138004
+      }
+    ],
+    "final": [
+      0,
+      0,
+      0
+    ]
+  }
+}

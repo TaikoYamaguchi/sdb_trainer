@@ -1,0 +1,196 @@
+{
+  "candidate": "ccf61d0a76bf1119e5fb6db66aa928c48971737c",
+  "project": "supero_u0_5fe529dc0d3d",
+  "source_hashes": {
+    "broker_trace.py": "18d9f917a2f27989bdbf0782851b471e3a9a50f3707c8e63e3fe43d16e08e3eb",
+    "product_fixture.py": "234ceedccb78ca42925dc8720af275275e010643fb499bc501301aa144f4a621",
+    "product_matrix.py": "473b0a5e0300d4064e344aae5c79609a0ac4941eeec9864b92f70ed738ca5647",
+    "product_drain.py": "bf6561a31070acfa4bdf96b7709eb670a191ee3c6155ea855371d70c263035f9"
+  },
+  "result": {
+    "at_fence": [
+      1,
+      1,
+      1
+    ],
+    "delayed_intent": 1,
+    "before": {
+      "1": {
+        "kind": "history",
+        "state": "pending",
+        "reason": "http_429",
+        "published": "2026-12-07 02:34:51.879959+00:00",
+        "recipient": 2,
+        "slots": [
+          {
+            "slot": 1,
+            "outcome": "retryable",
+            "reason": "http_429",
+            "reserved": "2026-12-07 02:34:53.066116+00:00",
+            "observed": "2026-12-07 02:34:53.100227+00:00"
+          }
+        ]
+      },
+      "2": {
+        "kind": "comment",
+        "state": "pending",
+        "reason": null,
+        "published": "2026-12-07 02:34:51.879959+00:00",
+        "recipient": 1,
+        "slots": [
+          {
+            "slot": 1,
+            "outcome": "reserved",
+            "reason": null,
+            "reserved": "2026-12-07 02:34:53.106331+00:00",
+            "observed": "None"
+          }
+        ]
+      },
+      "3": {
+        "kind": "mention",
+        "state": "pending",
+        "reason": null,
+        "published": "2026-12-07 02:34:51.879959+00:00",
+        "recipient": 3,
+        "slots": []
+      }
+    },
+    "after": {
+      "1": {
+        "kind": "history",
+        "state": "accepted",
+        "reason": "acknowledged",
+        "published": "2026-12-07 02:35:53.779768+00:00",
+        "recipient": 2,
+        "slots": [
+          {
+            "slot": 1,
+            "outcome": "retryable",
+            "reason": "http_429",
+            "reserved": "2026-12-07 02:34:53.066116+00:00",
+            "observed": "2026-12-07 02:34:53.100227+00:00"
+          },
+          {
+            "slot": 2,
+            "outcome": "accepted",
+            "reason": "acknowledged",
+            "reserved": "2026-12-07 02:35:53.831388+00:00",
+            "observed": "2026-12-07 02:35:53.839903+00:00"
+          }
+        ]
+      },
+      "2": {
+        "kind": "comment",
+        "state": "accepted",
+        "reason": "acknowledged",
+        "published": "2026-12-07 02:34:51.879959+00:00",
+        "recipient": 1,
+        "slots": [
+          {
+            "slot": 1,
+            "outcome": "accepted",
+            "reason": "acknowledged",
+            "reserved": "2026-12-07 02:34:53.106331+00:00",
+            "observed": "2026-12-07 02:34:53.117902+00:00"
+          }
+        ]
+      },
+      "3": {
+        "kind": "mention",
+        "state": "accepted",
+        "reason": "acknowledged",
+        "published": "2026-12-07 02:34:51.879959+00:00",
+        "recipient": 3,
+        "slots": [
+          {
+            "slot": 1,
+            "outcome": "accepted",
+            "reason": "acknowledged",
+            "reserved": "2026-12-07 02:34:53.122230+00:00",
+            "observed": "2026-12-07 02:34:53.127031+00:00"
+          }
+        ]
+      }
+    },
+    "posts": {
+      "drainfollower": [
+        {
+          "time": 10959138.065955605,
+          "action": "reject",
+          "payload": {
+            "title": "drainauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+            "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+          },
+          "accepted": false
+        },
+        {
+          "time": 10959198.805456337,
+          "action": "ok",
+          "payload": {
+            "title": "drainauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+            "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+          },
+          "accepted": true
+        }
+      ],
+      "drainauthor": [
+        {
+          "time": 10959138.083646625,
+          "action": "ok",
+          "payload": {
+            "title": "drainwriter\ub2d8\uc774 \ub313\uae00\uc744 \ub2ec\uc558\uc5b4\uc694",
+            "body": "@drainwriter synthetic"
+          },
+          "accepted": true
+        }
+      ],
+      "drainwriter": [
+        {
+          "time": 10959138.092960408,
+          "action": "ok",
+          "payload": {
+            "title": "drainwriter\ub2d8\uc774 \ub2f5\uae00\uc744 \ub2ec\uc558\uc5b4\uc694",
+            "body": "@drainwriter synthetic"
+          },
+          "accepted": true
+        }
+      ]
+    },
+    "after_drain": [
+      0,
+      0,
+      0
+    ],
+    "observed_acks": [
+      {
+        "event": "ack",
+        "id": "844d2a00-aa9a-4262-99a0-d40e62b26a20",
+        "time": 10959138.07001181,
+        "pid": 127,
+        "tag": "994c5a54-ed07-4970-920b-a787385b5e52"
+      },
+      {
+        "event": "ack",
+        "id": "6fac2acb-fd17-4e09-9616-b61b49ccfbfb",
+        "time": 10959138.086565165,
+        "pid": 127,
+        "tag": "8bc02de6-1a22-4cea-b0e0-100f403de6ad"
+      },
+      {
+        "event": "ack",
+        "id": "5f22a847-d5fe-4f01-8d54-d567abf3773a",
+        "time": 10959138.095233737,
+        "pid": 127,
+        "tag": "2570d538-43a4-4c05-aa14-515b52f46b09"
+      },
+      {
+        "event": "ack",
+        "id": "8ba45292-7f55-4818-b59c-76e93bc72ca9",
+        "time": 10959198.809321249,
+        "pid": 127,
+        "tag": "0f3031f6-f47e-401f-9af4-ecf96456a4f7"
+      }
+    ]
+  }
+}

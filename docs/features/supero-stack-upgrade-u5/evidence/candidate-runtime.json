@@ -1,0 +1,382 @@
+{
+  "measured_utc": "2026-12-07T02:38:38.426240+00:00",
+  "product_commit": "e89b1c16419fe5653459b7c930527dd95db6a1d8",
+  "product_sha256": {
+    "backend/app/core/celery_app.py": "b694fa0674b477873d79dad88d6b98067213f73ac5eba15b0ff390b59e6c63f9",
+    "backend/app/core/firebase.py": "ac750c47333ef0146db5484799532f9037f42c0d7e526839f78a7e83381a4289",
+    "backend/app/db/crud.py": "52d9781c67722e23c5dab0802e614cd56cade0374f120f2146cdd3bd3113f82f",
+    "backend/app/db/crud_comment.py": "3da54c0ecf58c7ddf334a4ee9b8e1cf83d00389046c1b28d4659167d003574dd",
+    "backend/app/db/crud_history.py": "142960f51b133002204a9db8d867b3e47b6e64021f823844338c7e34a351b317",
+    "backend/app/db/models.py": "224de4cfa7b524c63d7ad84151c049fa6691260886ed536c63945a4d9718b239",
+    "backend/app/db/notification_delivery.py": "9f602255c15b2be629aff878912f880dfca31f945ddb57d0e008ffe7c7a1ea3c",
+    "backend/app/main.py": "41cbd292a20ce23765a3c81d794d5832028738454a5e1b0775762886f6115816",
+    "backend/app/tasks.py": "0e13cf7a872ee643724b5a906d58605940eb72aedb975beb21f29fb1dda78862",
+    "backend/app/tests/test_u1_transactions.py": "37c6b08d28df7d38f4c950aeae740e6944a6995436c8e05fb750cc3d3720ad3d",
+    "backend/app/worker.py": "3402507e7949b6791110fae1b656a60a063976ce0ae25c0424e1cc36dca2bf2d",
+    "docker-compose.yml": "2a3e0bad8af80aa4d77bfed9da4bd7b3a26ad403707bbd2adbc9fb201f7df45d"
+  },
+  "distributions_by_sha256": {
+    "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380": [
+      "aiofiles==25.1.0",
+      "aiohappyeyeballs==2.7.1",
+      "aiohttp==3.14.5",
+      "aiohttp-retry==2.9.1",
+      "aiosignal==1.4.0",
+      "alembic==1.20.1",
+      "amqp==5.4.2",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "asttokens==3.0.2",
+      "attrs==26.1.0",
+      "Authlib==1.9.11",
+      "bcrypt==5.1.0",
+      "billiard==4.3.2",
+      "CacheControl==0.15.0",
+      "celery==5.7.0",
+      "certifi==2026.11.20",
+      "cffi==2.1.1",
+      "charset-normalizer==3.5.3",
+      "click==8.5.1",
+      "click-didyoumean==0.3.1",
+      "click-plugins==1.1.1.2",
+      "click-repl==0.4.1",
+      "cryptography==51.0.1",
+      "executing==2.3.0",
+      "fastapi==0.165.2",
+      "firebase_admin==7.8.0",
+      "frozenlist==1.8.0",
+      "google-api-core==2.45.0",
+      "google-auth==2.63.3",
+      "google-cloud-core==2.8.0",
+      "google-cloud-firestore==2.34.2",
+      "google-cloud-storage==3.17.3",
+      "google-crc32c==1.9.1",
+      "google-resumable-media==2.11.0",
+      "googleapis-common-protos==1.76.0",
+      "grpcio==1.86.0",
+      "grpcio-status==1.86.0",
+      "h11==0.16.0",
+      "h2==4.4.1",
+      "hpack==4.2.0",
+      "httpcore==1.0.9",
+      "httpx==0.28.1",
+      "hyperframe==6.1.0",
+      "idna==3.21",
+      "iniconfig==2.3.1",
+      "ipython==9.19.1",
+      "ipython_pygments_lexers==1.2.0",
+      "itsdangerous==2.2.0",
+      "jedi==0.20.1",
+      "Jinja2==3.1.6",
+      "joserfc==1.8.0",
+      "kombu==5.7.0",
+      "Mako==1.4.3",
+      "MarkupSafe==3.0.4",
+      "matplotlib-inline==0.2.2",
+      "msgpack==1.2.4",
+      "multidict==7.2.1",
+      "opentelemetry-api==1.46.1",
+      "packaging==26.4",
+      "parso==0.8.7",
+      "passlib==1.9.6",
+      "pexpect==4.9.0",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "prompt_toolkit==3.0.53",
+      "propcache==0.5.4",
+      "proto-plus==1.29.0",
+      "protobuf==7.36.2",
+      "psutil==7.2.2",
+      "psycopg2==2.9.13",
+      "ptyprocess==0.7.0",
+      "pure_eval==0.2.4",
+      "pyasn1==0.6.5",
+      "pyasn1_modules==0.4.2",
+      "pycparser==3.12",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "Pygments==2.21.0",
+      "PyJWT==2.15.1",
+      "pytest==9.2.0",
+      "python-dateutil==2.9.0.post0",
+      "python-multipart==0.0.34",
+      "pytz==2026.6",
+      "redis==8.2.0",
+      "requests==2.34.2",
+      "six==1.17.0",
+      "sqlakeyset==2.0.1796008381",
+      "SQLAlchemy==2.1.10",
+      "SQLAlchemy-Utils==0.43.0",
+      "stack-data==0.6.3",
+      "starlette==1.10.0",
+      "traitlets==5.16.1",
+      "twilio==9.14.0",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "tzlocal==5.4.5",
+      "urllib3==2.8.0",
+      "uvicorn==0.55.0",
+      "vine==5.1.0",
+      "wcwidth==0.9.6",
+      "yarl==1.25.1"
+    ]
+  },
+  "fixtures": {
+    "matrix": {
+      "source_revision": "e89b1c16419fe5653459b7c930527dd95db6a1d8",
+      "project": "supero_u0_d71700f8b46d",
+      "python": "Python 3.15.2",
+      "docker": "29.2.1",
+      "arch": "arm64",
+      "services": {
+        "db": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+        "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+      },
+      "runner_id": "sha256:49e351fc25702a31e8ef071b4365efa58b0d2b7d8b946933b6492ae1bb23c29a",
+      "candidate_redis_projection_sha256": "f63622d55e5cff73fae94881a0ce7d8cb99f1eb27bf7f31a4ad702d17b068c62",
+      "pip_freeze_sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+      "g0_negative_cases": 58,
+      "forbidden_effects": 0,
+      "g0_positive": "6 passed, 1 warning in 0.04s",
+      "import_probe": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "exit_codes": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "pytest": "50 passed, 20 warnings in 4.64s",
+      "owned_resources_verified_absent": true,
+      "log_sha256": {
+        "build.log": "f9eae264448238b3e7c76516361511c5f2fffd86b0515f25a0ee63efaee29656",
+        "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "baseline.log": "4328d6d2b0b4be3e846031798fb66835741eead7d364982e030001ab143a3357",
+        "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+        "g0-positive.log": "30ac749a81a6978a684f74dc5151b2e1d369e42e3dbaee1e89cdc345ed21b8e0",
+        "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+      }
+    },
+    "boundaries_and_envelopes": {
+      "source_revision": "2f182248c1b53cff14c78cbdbe8d583173bcbdb5",
+      "project": "supero_u0_4835edcf1fc6",
+      "python": "Python 3.15.2",
+      "docker": "29.2.1",
+      "arch": "arm64",
+      "services": {
+        "db": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+        "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+      },
+      "runner_id": "sha256:e31d1cd8575fa85bb6ad48c159fb6823662e84b367e870a83a4491da5c611b12",
+      "candidate_redis_projection_sha256": "f63622d55e5cff73fae94881a0ce7d8cb99f1eb27bf7f31a4ad702d17b068c62",
+      "pip_freeze_sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+      "g0_negative_cases": 58,
+      "forbidden_effects": 0,
+      "g0_positive": "6 passed, 1 warning in 0.04s",
+      "import_probe": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "exit_codes": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "pytest": "50 passed, 20 warnings in 4.97s",
+      "owned_resources_verified_absent": true,
+      "log_sha256": {
+        "build.log": "decf99243b4e1097ef5e411def8ce3d8bdce40ea5d5e14563c1fadbf27526612",
+        "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "baseline.log": "035f5f3cdd8159910f13f5435344929416741ef6774de1ebc96532486a969cdf",
+        "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+        "g0-positive.log": "30ac749a81a6978a684f74dc5151b2e1d369e42e3dbaee1e89cdc345ed21b8e0",
+        "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+      }
+    },
+    "edges": {
+      "source_revision": "2f182248c1b53cff14c78cbdbe8d583173bcbdb5",
+      "project": "supero_u0_3d83d7260f84",
+      "python": "Python 3.15.2",
+      "docker": "29.2.1",
+      "arch": "arm64",
+      "services": {
+        "db": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+        "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+      },
+      "runner_id": "sha256:2e3faed45942c14eee9d720ca9bfb663926f25e26fc4da5e208f77f0f9652e8c",
+      "candidate_redis_projection_sha256": "f63622d55e5cff73fae94881a0ce7d8cb99f1eb27bf7f31a4ad702d17b068c62",
+      "pip_freeze_sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+      "g0_negative_cases": 58,
+      "forbidden_effects": 0,
+      "g0_positive": "6 passed, 1 warning in 0.04s",
+      "import_probe": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "exit_codes": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "pytest": "50 passed, 20 warnings in 4.60s",
+      "owned_resources_verified_absent": true,
+      "log_sha256": {
+        "build.log": "03e5684c1c27ebb77f119b09e9691a10d0d772a7abb0dff2793a78dff860c904",
+        "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "baseline.log": "f02f5903f5b85d7ba8571db1a53b061fb814fb634abcae8442533eaa201f49ae",
+        "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+        "g0-positive.log": "30ac749a81a6978a684f74dc5151b2e1d369e42e3dbaee1e89cdc345ed21b8e0",
+        "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+      }
+    },
+    "overlay": {
+      "source_revision": "022a86cb5a978287ee68e4c5aebe3961501ec49d",
+      "project": "supero_u0_279228ff2060",
+      "python": "Python 3.15.2",
+      "docker": "29.2.1",
+      "arch": "arm64",
+      "services": {
+        "db": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+        "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+      },
+      "runner_id": "sha256:e5a68fb67dde8245dd615fbe63e36f28a37ae6bcad90e0a7d216ee9cd06127b6",
+      "candidate_redis_projection_sha256": "f63622d55e5cff73fae94881a0ce7d8cb99f1eb27bf7f31a4ad702d17b068c62",
+      "pip_freeze_sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+      "g0_negative_cases": 58,
+      "forbidden_effects": 0,
+      "g0_positive": "6 passed, 1 warning in 0.03s",
+      "import_probe": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "exit_codes": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "pytest": "50 passed, 20 warnings in 4.32s",
+      "owned_resources_verified_absent": true,
+      "log_sha256": {
+        "build.log": "545a130bcd08f1ddd197cc197451b2f139ed2b8859d331a82eaaeaba73fff388",
+        "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "baseline.log": "de53b9f0eb12e589ce13ea0462b74940aaa220c89d7f137985890589ef85e700",
+        "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+        "g0-positive.log": "ad3df45cd9cd4e393a44c477d4221f1ac3905aa9885ae450b6467d8db63adf83",
+        "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+      }
+    },
+    "drain_and_legacy": {
+      "source_revision": "ccf61d0a76bf1119e5fb6db66aa928c48971737c",
+      "project": "supero_u0_5fe529dc0d3d",
+      "python": "Python 3.15.2",
+      "docker": "29.2.1",
+      "arch": "arm64",
+      "services": {
+        "db": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+        "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+      },
+      "runner_id": "sha256:22e943379fdc4bee78dcd083c2974d1308917294b77c6d7fb6af3ff1ad4211c1",
+      "candidate_redis_projection_sha256": "f63622d55e5cff73fae94881a0ce7d8cb99f1eb27bf7f31a4ad702d17b068c62",
+      "pip_freeze_sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380",
+      "g0_negative_cases": 58,
+      "forbidden_effects": 0,
+      "g0_positive": "6 passed, 1 warning in 0.04s",
+      "import_probe": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "exit_codes": {
+        "runtime": 0,
+        "pip-freeze": 0,
+        "pip-check": 0,
+        "g0-import-probe": 0,
+        "g0-positive": 0,
+        "baseline": 0
+      },
+      "pytest": "50 passed, 20 warnings in 4.36s",
+      "owned_resources_verified_absent": true,
+      "log_sha256": {
+        "build.log": "455fa2b948362b55c147670099a5634188dc57b1b7243840cf4ea676f2a10ae3",
+        "pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+        "baseline.log": "c224845fbffc17b50e8ed2a74bf2ef8f9ea38b87867fd15d7f16bf29fc825280",
+        "g0-import-probe.log": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+        "g0-positive.log": "30ac749a81a6978a684f74dc5151b2e1d369e42e3dbaee1e89cdc345ed21b8e0",
+        "negative-before-start.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+      }
+    }
+  }
+}
