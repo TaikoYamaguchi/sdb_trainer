@@ -3,7 +3,7 @@
 import json
 
 from u8_fixture import require
-from u8_stack import BRIDGE, FINAL, OLD, RECOVERY, wait
+from u8_stack import BRIDGE, FINAL, OLD, RECOVERY, sha, wait
 
 
 def register(stack, major, readonly):
@@ -17,8 +17,30 @@ def register(stack, major, readonly):
     return repo
 
 
+def log_inventory(stack):
+    mappings = stack.es("/nginx-logs-*/_mapping")
+    aliases = stack.es("/nginx-logs-*/_alias")
+    require(set(mappings) == set(aliases), "mapping and alias index lists differ")
+    empty = "nginx-logs-2001.01.01"
+    require(
+        stack.es("/" + empty + "/_count")["count"] == 0
+        and mappings[empty]["mappings"]["properties"]["source"]["properties"]["address"]["type"] == "long"
+        and "u8-empty-history" in aliases[empty]["aliases"],
+        "empty fixture index, mapping or alias changed",
+    )
+    return {
+        "indices": sorted(mappings),
+        "aliases": {name: data["aliases"] for name, data in aliases.items()},
+        "mapping_sha256": {
+            name: sha(json.dumps(data["mappings"], sort_keys=True).encode()) for name, data in mappings.items()
+        },
+        "empty_index": {"name": empty, "count": 0, "source.address": "long"},
+    }
+
+
 def snapshot(stack, major=False):
     repo = register(stack, major, False)
+    inventory = log_inventory(stack)
     state = stack.es(
         f"/_snapshot/{repo}/cut?wait_for_completion=true",
         {"indices": "nginx-logs-*", "include_global_state": True, "metadata": {"fixture": stack.project}},
@@ -33,7 +55,8 @@ def snapshot(stack, major=False):
         and {"kibana", "security"} <= features,
         "incomplete snapshot",
     )
-    require({h["_index"] for h in stack.hits()} <= set(state["indices"]), "missing log index")
+    require(set(inventory["indices"]) <= set(state["indices"]), "snapshot missing log index")
+    stack.report.setdefault("source_inventories", {})[repo] = inventory
     stack.report[repo + "_snapshot"] = {
         k: state[k] for k in ("uuid", "version", "state", "shards", "indices", "feature_states")
     }
@@ -64,6 +87,8 @@ def restore(stack, major, expected, uuid):
     )["snapshot"]["shards"]
     require(restored["failed"] == 0 and restored["successful"] == restored["total"], "restore failure")
     wait(lambda: stack.es("/", checked=False)[0] == 200, "restored credential")
+    inventory = log_inventory(stack)
+    require(inventory == stack.report["source_inventories"][repo], "restored log inventory changed")
     stack.start_kb()
     require(events(stack.search()) == events(expected), "restored Kibana time/fields/counts differ")
     stack.report.setdefault("restores", []).append(
@@ -75,6 +100,7 @@ def restore(stack, major, expected, uuid):
             "uuid": uuid,
             "shards": restored,
             "hits": len(expected),
+            "log_inventory": inventory,
             "missing_snapshot": absent[0],
         }
     )

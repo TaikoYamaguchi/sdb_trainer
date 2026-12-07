@@ -71,6 +71,7 @@ def legacy(stack):
         {
             "settings": {"number_of_replicas": 0},
             "mappings": {"properties": {"source": {"properties": {"address": {"type": "long"}}}}},
+            "aliases": {"u8-empty-history": {}},
         },
         method="PUT",
     )

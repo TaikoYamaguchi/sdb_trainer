@@ -145,7 +145,7 @@ def normal_entry(s, expected):
     s.nginx_writer(False)
     require(s.http("nginx", "/fixture/admitted", checked=False)[0] == 404, "admitted request failed")
     s.stop("nginx")
-    wait(lambda: len(s.hits()) == len(expected) + 1, "post-admission Nginx event")
+    wait(lambda: len(s.search()) == len(expected) + 1, "post-admission Nginx event in Kibana")
     visible = s.search()
     require(
         len(visible) == len(expected) + 1

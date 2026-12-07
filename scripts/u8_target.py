@@ -217,16 +217,24 @@ def target_events(s):
 
     before = pipeline_stats()["events"]["in"]
     s.stop("elasticsearch")
-    deferred = (line(STAMP_B, "/fixture/during-outage") + " " + id_c + "\n").encode()
-    s.append("access-u8.log", deferred)
+    queued_id = "a" * 32
+    offline = {
+        id_c: line(STAMP_B, "/fixture/in-flight"),
+        queued_id: line("01/Jan/2026:00:00:02 +0000", "/fixture/still-queued"),
+    }
+
+    def encoded(key):
+        return (offline[key] + " " + key + "\n").encode()
+
+    s.append("access-u8.log", encoded(id_c))
 
     def in_flight():
         stats = pipeline_stats()
         return stats["events"]["in"] > before and stats["events"]["in"] > stats["events"]["out"]
 
     wait(in_flight, "first offline event in flight")
-    # The worker has already taken the first copy. The pending retry stays unread in the durable queue.
-    s.append("access-u8.log", deferred)
+    # A second request remains in the queue while the worker retries the first.
+    s.append("access-u8.log", encoded(queued_id))
     wait(lambda: pipeline_stats()["queue"]["events_count"] > 0, "persistent queue during outage")
     final_size = s.execute("client", "stat", "-c", "%s", "/u8/logs/access-u8.log").stdout.decode().strip()
 
@@ -237,28 +245,40 @@ def target_events(s):
             for row in checkpoint.stdout.decode().splitlines()
         )
 
-    wait(checkpointed, "input checkpoint past both offline copies")
+    wait(checkpointed, "input checkpoint past both distinct offline requests")
     name = s.name("logstash")
     s.verify("container", name)
     s.docker("kill", s.ids[name])
     s.stop("logstash")
     s.start_es(FINAL, "working")
     s.start_ls()
-    wait(lambda: len(s.hits()) == 12, "pending event after killed Logstash")
-    s.append("access-u8.log", batch + deferred)
+    wait(lambda: len(s.hits()) == 13, "both distinct offline events after killed Logstash")
+    before_replay = {}
+    for service, rows in (("elasticsearch", s.hits()), ("kibana", s.search())):
+        before_replay[service] = {}
+        for key, raw in offline.items():
+            recovered = [h for h in rows if h["_id"] == key]
+            require(
+                len(recovered) == 1
+                and recovered[0]["_index"] == "nginx-logs-2026.01.01"
+                and projection(recovered[0]) == original_fields(raw),
+                "distinct pending event lost or altered before replay in " + service,
+            )
+            before_replay[service][key] = {"count": 1, "fields": list(projection(recovered[0]))}
+    s.append("access-u8.log", batch + encoded(id_c) + encoded(queued_id))
     # An explicit final distinct event fences the earlier reread in this single-worker fixture.
     fence = (line(STAMP_B, "/fixture/fence") + " " + "6" * 32 + "\n").encode()
     s.append("access-u8.log", fence)
     wait(lambda: "6" * 32 in {h["_id"] for h in s.hits()}, "post-replay fence")
     s.stop("logstash")
     hits = s.hits()
-    require(len(hits) == 13 and events(s.search()) == events(hits), "target Kibana/ES discrepancy")
+    require(len(hits) == 14 and events(s.search()) == events(hits), "target Kibana/ES discrepancy")
     by_id = {h["_id"]: h for h in hits}
     require(
         all(projection(by_id[i]) == original_fields(eq) for i in (id_a, id_b)), "equal-looking events changed"
     )
     require(
-        projection(by_id[id_c]) == original_fields(line(STAMP_B, "/fixture/during-outage")),
+        all(projection(by_id[key]) == original_fields(raw) for key, raw in offline.items()),
         "outage event changed",
     )
     require(len(s.search("2025-12-31T23:59:59Z", "2026-01-01T00:00:00Z")) == 4, "UTC boundary mismatch")
@@ -293,7 +313,7 @@ def target_events(s):
         "mapping_dlq": True,
         "queued_at_kill": True,
         "equal_request_ids": [id_a, id_b],
-        "pending_id": id_c,
+        "before_source_replay": before_replay,
     }
     s.stop("kibana")
     s.stop("elasticsearch")
