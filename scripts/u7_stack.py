@@ -184,7 +184,7 @@ class Fixture:
         self.db_started = True
         self.cluster.app("alembic","upgrade","head")
         manifest = u6.manifest(self.cluster)
-        require("public.temporaryvideo" in manifest["tables"] or any("video" in t for t in manifest["tables"]), "missing schema")
+        require("public.temporaryvideo" in manifest["tables"] or any("video" in t.lower() for t in manifest["tables"]), "missing schema")
         self.cluster.verify()
         control = docker("exec",self.cluster.server,"pg_controldata","/var/lib/postgresql/19/docker").stdout.decode()
         system = re.search(r"Database system identifier:\s+([0-9]+)",control).group(1)
