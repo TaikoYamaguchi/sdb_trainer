@@ -1,7 +1,7 @@
 name: Supero U2 Android application compile
 on:
   push:
-    branches: [agent/issue-7-supero-u2, agent/issue-9-supero-u4]
+    branches: [agent/issue-7-supero-u2, agent/issue-9-supero-u4, agent/issue-14-supero-u9]
     paths:
       - '.github/workflows/supero-u2-product.yml'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py'
