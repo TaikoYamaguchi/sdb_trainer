@@ -9,6 +9,11 @@ event() { read -r uptime _ </proc/uptime; echo "supero-http-drain $1 $uptime"; }
 
 [[ $# == 1 && $1 == postgres && $project =~ ^[a-z0-9][a-z0-9_-]*$ ]] || refuse
 mountpoint -q "$dir" && [[ ! -L $dir ]] || refuse
+identity=$(stat -c '%d:%i' "$dir") || refuse
+for other in /var/lib/postgresql /run/supero-admission; do
+    other_id=$(stat -c '%d:%i' "$other") || refuse
+    [[ $identity != "$other_id" ]] || refuse
+done
 cd "$dir"
 # Lock the directory inode itself, without creating or replacing a file.
 exec 8<.
@@ -23,6 +28,7 @@ exec 9<project.lock
 rm -f accepting
 child=
 stopping=0
+ready=0
 stop_server() {
     stopping=1
     rm -f accepting
@@ -31,14 +37,23 @@ stop_server() {
         event closed
         flock -x 9
         event drained
-        kill -INT "$child" 2>/dev/null || true
+        if ((ready)); then
+            kill -INT "$child" 2>/dev/null || true
+        else
+            # An asynchronous shell may ignore INT until exec postgres installs
+            # its own handlers. TERM stops the guard or entrypoint shell.
+            while [[ -r /proc/$child/comm ]] && read -r command < "/proc/$child/comm"; do
+                if [[ $command == postgres ]]; then signal=INT; else signal=TERM; fi
+                kill -s "$signal" "$child" 2>/dev/null || break
+                sleep .1
+            done
+        fi
     fi
 }
 trap stop_server TERM INT
 /bin/sh /usr/local/bin/supero-start-verified "$@" 8<&- 9<&- &
 child=$!
 if (( stopping )); then stop_server; fi
-ready=0
 deadline=$((SECONDS+60))
 while ((!stopping && SECONDS<deadline)) && kill -0 "$child" 2>/dev/null; do
     if [[ -n ${POSTGRES_PASSWORD:-} ]] &&
@@ -58,14 +73,11 @@ if ((!ready && !stopping)) && kill -0 "$child" 2>/dev/null; then
     stop_server
 fi
 # A trapped signal interrupts bash wait, even if the child is still alive.
-while true; do
-    status=0
-    wait "$child" || status=$?
-    if ((stopping && (status==143 || status==130))); then
-        wait "$child" && status=0 || status=$?
-    fi
-    break
-done
+status=0
+wait "$child" || status=$?
+if ((stopping && (status==143 || status==130))); then
+    wait "$child" && status=0 || status=$?
+fi
 rm -f accepting
 event "exit-$status"
 if ((!ready && status==0)); then exit 1; fi

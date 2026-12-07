@@ -91,3 +91,47 @@ def qualify_admission_timeout(f, uploaded, query):
     finally:
         docker("exec",postgres,"touch",marker)
     return dict(status=503, seconds=round(duration,2), views_delta=0, exclusive_lock_available=True)
+
+
+def startup_controls(f):
+    """Use only fresh mount points and a fake, slow pre-postmaster shell."""
+    from u7_stack import LABEL, base, u6
+    script = base.ROOT / "scripts/postgres-drain.sh"
+    guard = f.directory / "slow-start.sh"
+    guard.write_text("trap '' INT\ntouch /tmp/guard-started\nwhile true; do sleep 1; done\n")
+    args = ["--network","none","--pull","never","--label",f"{LABEL}={f.token}",
+            "--stop-signal","TERM","--entrypoint","/bin/bash",
+            "--mount",f"type=bind,src={script},dst=/supervisor,readonly",
+            "--mount",f"type=bind,src={guard},dst=/usr/local/bin/supero-start-verified,readonly",
+            "-e","SUPERO_HTTP_DRAIN_PROJECT="+f.project]
+    mounts = ["/var/lib/postgresql", "/run/supero-admission", "/run/supero-http-drain"]
+    tmpfs = [item for dest in mounts for item in ("--tmpfs", dest)]
+    cid = docker("run","-d",*args,*tmpfs,u6.PG19,"/supervisor","postgres").stdout.decode().strip()
+    try:
+        for _ in range(50):
+            if not docker("exec",cid,"test","-f","/tmp/guard-started",check=False).returncode:
+                break
+            time.sleep(.1)
+        else:
+            raise RuntimeError("fixture guard did not start")
+        docker("stop","--time","8",cid)
+        state = base.inspect("container",cid)["State"]
+        require(not state["Running"] and state["ExitCode"] not in (0,137) and not state["OOMKilled"],
+                "startup cancellation did not fail closed before escalation")
+    finally:
+        require(base.inspect("container",cid)["Config"]["Labels"].get(LABEL)==f.token,"unexpected control container")
+        docker("rm","-f",cid)
+
+    for crossed in mounts[:2]:
+        shared = f.directory / ("crossed-" + crossed.rsplit("/",1)[-1])
+        shared.mkdir()
+        storage = []
+        for dest in mounts:
+            if dest in (crossed, mounts[2]):
+                storage += ["--mount",f"type=bind,src={shared},dst={dest}"]
+            else:
+                storage += ["--tmpfs",dest]
+        p = docker("run","--rm",*args,*storage,u6.PG19,"/supervisor","postgres",check=False)
+        require(p.returncode==1 and b"invalid HTTP coordination store" in p.stderr and not any(shared.iterdir()),
+                "crossed coordination volume was changed or admitted")
+    return {"pre_ready_exit":state["ExitCode"], "crossed_mounts_unchanged":2}

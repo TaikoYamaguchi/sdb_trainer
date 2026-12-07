@@ -79,3 +79,20 @@ The Docker subprocess change sends immediate EOF for calls without input and pas
 | scripts/u7_stack.py | 0c1c43f7e60cc21959bc8627884d10b5dee0b1196338844c04828c5290bbd70f |
 | scripts/u7_checks.py | 230acf4b9bac2d1dfecaccf63397897ee020df663f5d9a0ae519eed42085f43d |
 | evidence/client.py | 1f609fa445cf303cc603c6077ab88138e44a51087c31616addbb7114b1a8f744 |
+
+## Coordinated restart and admission timeout
+
+Session `/root/g0_review` reviewed `0a115c1b736f3535307f7a5b271023c447ebf413`, tree `bdb1c9d40f281b44d2dfb4b9c14c20050fa772da`. **Approved for the local standalone backend suite and isolated dev/prod rehearsals. No unresolved G0 finding.** The 13-entry raw-source manifest SHA256 is `b5676ff3c61ef657c3bd9a88327811a365d4f6f6caa77afd7a7210af8b52f1c2`. Every entry matched the registered worktree and its Git revision. The additional middleware entrypoint backend/app/main.py matches Git at SHA256 `a6d437b89857681ade541afdff27ae92d63db8928a4f1375ef9e3aa63e3aa6e0`.
+
+| Changed boundary | Raw SHA256 |
+| --- | --- |
+| backend/app/core/request_drain.py | c7fe26900c42fe7e05927711bd92465a87f4f35a3fea078c18bd0833e0f77cbe |
+| docker-compose.yml | 1835ed3f66f94a78e5bf7ec5399026752a7c99b284a84f546fe2b51a85d56e4d |
+| scripts/postgres-drain.sh | f52a0b1f854b7c2502897470cb475819c7746a4788cd15b269055df5e2fb1f65 |
+| scripts/u7_drain_checks.py | 832d31fdd192def77166370aaede7c665cd5709d5bf66ebb7d9d79baedc800b7 |
+| scripts/u7_stack.py | 28720f4237251811a0d0c4baaf5909b826dbc88bc33c2c8dd97a1f4572e0efbe |
+| scripts/u7_checks.py | 905e69f76f1090b9d88b465b88bf86002d160eba236a524895f5cee1f7800c1c |
+
+The render checks both project identities and remaps their coordination volume to a fresh token-scoped fixture volume. The backend mounts it read-only. The writer checks the project marker and volume mount, launches the checked PG19 admission script as a direct child and addresses only that child when forwarding the shutdown signal. Readiness SQL uses the earlier qualified, generated PGHOST/database. The request middleware holds an inode lock around ordinary transactional dispatch and performs no independent DB routing. The lock probe verifies its DB target before importing the engine and uses the returned synthetic media row's integer ID. Marker mutation and restoration use the inspected fixture PG container and its owned drain volume. Both HTTP probes target fixture Nginx. The unchanged DB guard continues to apply on each connection attempt.
+
+`PYTHONDONTWRITEBYTECODE=1 python3 scripts/u6_rehearsal.py negative` passed 58 plus six preconnection checks. This review did not start services, collect pytest, import the app, connect to a DB or test the timing windows. A separate compatibility observation was reported to the author. Historical `u6_rehearsal.py data` selects the current Compose entrypoint in check_admission but its manual container assembly currently mounts only the pre-U7 admission executable; the new drain executable and its inputs must be accounted for when reproducing that path.

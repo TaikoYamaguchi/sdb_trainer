@@ -110,7 +110,8 @@ def exercise(f):
             time.sleep(.5)
         raise RuntimeError("worker did not acknowledge a fresh current-boot probe")
 
-    from u7_drain_checks import qualify_admission_timeout, qualify_drain
+    from u7_drain_checks import qualify_admission_timeout, qualify_drain, startup_controls
+    result["startup_coordination"] = startup_controls(f)
     result["coordinated_restart"] = qualify_drain(f, uploaded, query)
     result["admission_timeout"] = qualify_admission_timeout(f, uploaded, query)
     states = sessions()
