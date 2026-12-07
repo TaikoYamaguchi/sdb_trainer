@@ -1968,8 +1968,8 @@ class FeedCardState extends State<FeedCard> {
               child: Text(
                 Exercises.isCardio
                     ? cardioValueSec > 60
-                        ? (cardioValueSec ~/ 60).toString() + "분"
-                        : cardioValueSec.toString() + "초"
+                        ? "${cardioValueSec ~/ 60}분"
+                        : "$cardioValueSec초"
                     : Exercises.onerm.toStringAsFixed(1),
                 textScaleFactor: 1.3,
                 style: TextStyle(color: Theme.of(context).primaryColorLight),

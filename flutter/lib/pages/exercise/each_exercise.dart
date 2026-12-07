@@ -2670,7 +2670,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                                       bottom:
                                                                           8),
                                                               child: Text(
-                                                                "${time.inHours.toString().length == 1 ? "0" + time.inHours.toString() : time.inHours}:${time.inMinutes.remainder(60).toString().length == 1 ? "0" + time.inMinutes.remainder(60).toString() : time.inMinutes.remainder(60)}:${time.inSeconds.remainder(60).toString().length == 1 ? "0" + time.inSeconds.remainder(60).toString() : time.inSeconds.remainder(60)}",
+                                                                "${time.inHours.toString().length == 1 ? "0${time.inHours}" : time.inHours}:${time.inMinutes.remainder(60).toString().length == 1 ? "0${time.inMinutes.remainder(60)}" : time.inMinutes.remainder(60)}:${time.inSeconds.remainder(60).toString().length == 1 ? "0${time.inSeconds.remainder(60)}" : time.inSeconds.remainder(60)}",
                                                                 style:
                                                                     TextStyle(
                                                                   fontSize:

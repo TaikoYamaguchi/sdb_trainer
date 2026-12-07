@@ -381,7 +381,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                         showToast('운동중인 날 전에는 일자 추가가 불가능해요');
                       } else {
                         _workoutProvider.addplanAt(
-                            widget.rindex, new Plans(exercises: []));
+                            widget.rindex, Plans(exercises: []));
                         _editWorkoutCheck();
                       }
                     },
@@ -547,9 +547,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                   ]),
                             ),
                             Text(
-                                checkedSets.length.toString() +
-                                    "/" +
-                                    planEachExercise.sets.length.toString(),
+                                "${checkedSets.length}/${planEachExercise.sets.length}",
                                 textScaleFactor: 1.0,
                                 style: TextStyle(
                                     color: Theme.of(context).primaryColorLight,

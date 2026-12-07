@@ -249,31 +249,16 @@ class TimeTextInputFormatter extends TextInputFormatter {
           rightChunk = value.substring(leftChunk.length + 1, value.length);
         } else if (value.substring(0, 6) == '00:00:') {
           leftChunk = '00:0';
-          rightChunk = value.substring(6, 7) + ":" + value.substring(7);
+          rightChunk = "${value.substring(6, 7)}:${value.substring(7)}";
         } else if (value.substring(0, 4) == '00:0') {
           leftChunk = '00:';
-          rightChunk = value.substring(4, 5) +
-              value.substring(6, 7) +
-              ":" +
-              value.substring(7);
+          rightChunk = "${value.substring(4, 5)}${value.substring(6, 7)}:${value.substring(7)}";
         } else if (value.substring(0, 3) == '00:') {
           leftChunk = '0';
-          rightChunk = value.substring(3, 4) +
-              ":" +
-              value.substring(4, 5) +
-              value.substring(6, 7) +
-              ":" +
-              value.substring(7, 8) +
-              value.substring(8);
+          rightChunk = "${value.substring(3, 4)}:${value.substring(4, 5)}${value.substring(6, 7)}:${value.substring(7, 8)}${value.substring(8)}";
         } else {
           leftChunk = '';
-          rightChunk = value.substring(1, 2) +
-              value.substring(3, 4) +
-              ":" +
-              value.substring(4, 5) +
-              value.substring(6, 7) +
-              ":" +
-              value.substring(7);
+          rightChunk = "${value.substring(1, 2)}${value.substring(3, 4)}:${value.substring(4, 5)}${value.substring(6, 7)}:${value.substring(7)}";
         }
       } else if (value.length == 7) {
         if (value.substring(0, 7) == '00:00:0') {
@@ -284,20 +269,10 @@ class TimeTextInputFormatter extends TextInputFormatter {
           rightChunk = value.substring(6, 7);
         } else if (value.substring(0, 1) == '0') {
           leftChunk = '00:';
-          rightChunk = value.substring(1, 2) +
-              value.substring(3, 4) +
-              ":" +
-              value.substring(4, 5) +
-              value.substring(6, 7);
+          rightChunk = "${value.substring(1, 2)}${value.substring(3, 4)}:${value.substring(4, 5)}${value.substring(6, 7)}";
         } else {
           leftChunk = '';
-          rightChunk = value.substring(1, 2) +
-              value.substring(3, 4) +
-              ":" +
-              value.substring(4, 5) +
-              value.substring(6, 7) +
-              ":" +
-              value.substring(7);
+          rightChunk = "${value.substring(1, 2)}${value.substring(3, 4)}:${value.substring(4, 5)}${value.substring(6, 7)}:${value.substring(7)}";
         }
       } else {
         leftChunk = '00:00:0';
@@ -309,13 +284,7 @@ class TimeTextInputFormatter extends TextInputFormatter {
           return oldValue;
         } else {
           leftChunk = '0';
-          rightChunk = value.substring(0, 1) +
-              ":" +
-              value.substring(1, 2) +
-              value.substring(3, 4) +
-              ":" +
-              value.substring(4, 5) +
-              value.substring(6, 7);
+          rightChunk = "${value.substring(0, 1)}:${value.substring(1, 2)}${value.substring(3, 4)}:${value.substring(4, 5)}${value.substring(6, 7)}";
         }
       }
 

@@ -9,7 +9,7 @@ class ExercisesRepository {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/exercise/" + user_email!);
+        Uri.parse("${LocalHost.getLocalHost()}/api/exercise/${user_email!}");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -28,7 +28,7 @@ class ExercisesRepository {
   }
 
   static Future<String> _loadExercisesdataAllFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/exercise/");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/exercise/");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -61,7 +61,7 @@ class ExercisePost {
     formData["exercises"] = jsonEncode(exercises);
     formData["modified_number"] = 0;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/exercisecreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/exercisecreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -94,7 +94,7 @@ class ExerciseEdit {
     formData["exercises"] = jsonEncode(exercises);
     formData["modified_number"] = 0;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/exercise");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/exercise");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -124,7 +124,7 @@ class ExerciseEditAll {
     formData["exercisedatas"] = jsonEncode(exercisedatas);
     print(formData);
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/exercise/all");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/exercise/all");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));

@@ -220,7 +220,7 @@ class _FeedState extends State<Feed> {
                   },
                   onPageChanged: (page) {
                     setState(() {
-                      _feedListCtrl = (page % 3) + 1 as int;
+                      _feedListCtrl = (page % 3) + 1;
                       _feedController(_feedListCtrl);
                     });
                   });

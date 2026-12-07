@@ -165,7 +165,7 @@ class _ExerciseDoneState extends State<ExerciseDone> {
                             width: 120,
                             child: Center(
                               child: Text(
-                                  "${time_hour}시 ${time_min}분 ${time_sec}초",
+                                  "$time_hour시 $time_min분 $time_sec초",
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight)),

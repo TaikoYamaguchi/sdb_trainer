@@ -129,7 +129,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
       suggestions2 = _exProvider.exercisesdata.exercises.where((exercise) {
         var extarget = Set.from(exercise.target);
         var query_s = Set.from(tags);
-        return (query_s.intersection(extarget).isNotEmpty) as bool;
+        return (query_s.intersection(extarget).isNotEmpty);
       }).toList();
     }
 
@@ -138,7 +138,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     } else {
       suggestions3 = _exProvider.exercisesdata.exercises.where((exercise) {
         var excate = exercise.category;
-        return (tags2.contains(excate)) as bool;
+        return (tags2.contains(excate));
       }).toList();
     }
     _exProvider.settesttotal(suggestions, suggestions2, suggestions3);
@@ -747,7 +747,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                               child: Text(
                                 provider.tags.indexOf("All") != -1
                                     ? "운동부위"
-                                    : '${provider.tags.toString().replaceAll('[', '').replaceAll(']', '')}',
+                                    : provider.tags.toString().replaceAll('[', '').replaceAll(']', ''),
                                 textScaleFactor: 1.5,
                                 style: TextStyle(
                                     color: provider.filtmenu == 1
@@ -776,7 +776,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                               child: Text(
                                 provider.tags2.indexOf("All") != -1
                                     ? "운동유형"
-                                    : '${provider.tags2.toString().replaceAll('[', '').replaceAll(']', '')}',
+                                    : provider.tags2.toString().replaceAll('[', '').replaceAll(']', ''),
                                 textScaleFactor: 1.5,
                                 style: TextStyle(
                                     color: provider.filtmenu == 2

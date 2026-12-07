@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 
 class VersionService {
   static Future<String> _loadVersionDataFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/version");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/version");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

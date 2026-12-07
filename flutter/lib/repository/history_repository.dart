@@ -16,7 +16,7 @@ class ExerciseService {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/history/" + user_email!);
+        Uri.parse("${LocalHost.getLocalHost()}/api/history/${user_email!}");
     var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -37,7 +37,7 @@ class ExerciseService {
 
 class HistorydataAll {
   static Future<String> _loadSDBdataFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/history");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/history");
     var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -58,7 +58,7 @@ class HistorydataAll {
 
 class HistorydataAllGetforChange {
   static Future<String> _loadSDBdataFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/historyallget");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/historyallget");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -85,7 +85,7 @@ class HistorydataPagination {
 
   Future<String> _loadSDBdataPageFromServer() async {
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/histories/${final_history_id}");
+        "${LocalHost.getLocalHost()}/api/histories/$final_history_id");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -109,7 +109,7 @@ class HistorydataFriends {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/historyFriends/${user_email}");
+        "${LocalHost.getLocalHost()}/api/historyFriends/$user_email");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -135,7 +135,7 @@ class HistorydataUserEmail {
   });
   Future<String> _loadUserEmailSDBdataFromServer() async {
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/history/${user_email}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/history/$user_email");
     var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -179,7 +179,7 @@ class HistoryPost {
     formData["comment"] = "";
     formData["nickname"] = nickname;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/historycreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/historycreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData)).timeout(const Duration(seconds: 20));
@@ -217,7 +217,7 @@ class HistoryLike {
     formData["disorlike"] = disorlike;
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/history/likes/${history_id}");
+        "${LocalHost.getLocalHost()}/api/history/likes/$history_id");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData)).timeout(const Duration(seconds: 20));
@@ -252,7 +252,7 @@ class HistoryCommentEdit {
     formData["email"] = user_email;
     formData["comment"] = comment;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/history/comment/edit");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/history/comment/edit");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData)).timeout(const Duration(seconds: 20));
@@ -288,7 +288,7 @@ class HistoryExercisesEdit {
     formData["exercises"] = exercises;
 
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/history/exercises/edit");
+        Uri.parse("${LocalHost.getLocalHost()}/api/history/exercises/edit");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -322,11 +322,11 @@ class HistoryVisibleEdit {
     formData["history_id"] = history_id;
     formData["status"] = status;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/historyVisible");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/historyVisible");
     var response = await http.patch(url,
         headers: {
           "Content-Type": "application/json",
-          HttpHeaders.authorizationHeader: 'Bearer ${token}',
+          HttpHeaders.authorizationHeader: 'Bearer $token',
         },
         body: json.encode(formData));
     AccountSessions.platform.observeResponse(response.statusCode, token);
@@ -356,11 +356,11 @@ class HistoryDelete {
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/historyDelete/${history_id}");
+        "${LocalHost.getLocalHost()}/api/historyDelete/$history_id");
     var response = await http.delete(
       url,
       headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
       },
     );
     AccountSessions.platform.observeResponse(response.statusCode, token);
@@ -425,13 +425,13 @@ class HistoryImagePut {
     var formData = Map<String, dynamic>();
     formData["image"] = images;
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/temp/historyimages/${history_id}");
+        "${LocalHost.getLocalHost()}/api/temp/historyimages/$history_id");
     var response = await http.put(
       url,
       body: json.encode(formData),
       headers: {
         "Content-Type": "application/json",
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
       },
     ).timeout(const Duration(seconds: 20));
     AccountSessions.platform.observeResponse(response.statusCode, token);
@@ -466,11 +466,11 @@ class HistoryImageDelete {
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/remove/historyimages/${history_id}");
+        "${LocalHost.getLocalHost()}/api/remove/historyimages/$history_id");
     var response = await http.put(
       url,
       headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
       },
     );
     AccountSessions.platform.observeResponse(response.statusCode, token);
@@ -498,7 +498,7 @@ class HistoryEditAll {
   Future<String> _historyEditFromServer() async {
     var formData = Map<String, dynamic>();
     formData["sdbdatas"] = jsonEncode(sdbdatas);
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/history/all");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/history/all");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));

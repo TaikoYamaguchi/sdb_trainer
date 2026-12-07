@@ -22,7 +22,7 @@ class CommentCreate {
       required this.content});
   Future<String> _postCommentServer() async {
     var formData = Map<String, dynamic>();
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/comments");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/comments");
     formData["history_id"] = history_id;
     formData["reply_id"] = reply_id;
     formData["writer_email"] = writer_email;
@@ -51,7 +51,7 @@ class CommentCreate {
 
 class CommentsAll {
   static Future<String> _getCommentsAllServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/comments");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/comments");
     var response = await http.get(
       url,
     ).timeout(const Duration(seconds: 20));
@@ -82,11 +82,11 @@ class CommentDelete {
     var formData = Map<String, dynamic>();
     formData["id"] = comment_id;
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/comment/" + comment_id.toString());
+        "${LocalHost.getLocalHost()}/api/comment/$comment_id");
     var response = await http.delete(url,
         headers: {
           "Content-Type": "application/json",
-          HttpHeaders.authorizationHeader: 'Bearer ${token}',
+          HttpHeaders.authorizationHeader: 'Bearer $token',
         },
         body: json.encode(formData)).timeout(const Duration(seconds: 20));
     AccountSessions.platform.observeResponse(response.statusCode, token);

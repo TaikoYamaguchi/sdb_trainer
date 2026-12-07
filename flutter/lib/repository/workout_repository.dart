@@ -14,7 +14,7 @@ class RoutineRepository {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/workout/" + user_email!);
+        Uri.parse("${LocalHost.getLocalHost()}/api/workout/${user_email!}");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -46,7 +46,7 @@ class WorkoutPost {
     formData["id"] = 0;
     formData["routinedatas"] = jsonEncode(routinedatas);
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/workoutcreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/workoutcreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -82,7 +82,7 @@ class WorkoutEdit {
     formData["id"] = id;
     formData["routinedatas"] = jsonEncode(routinedatas);
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/workout");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/workout");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -110,7 +110,7 @@ class WorkoutDelete {
   });
   Future<String> _workoutDeleteFromServer() async {
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/workout/" + id.toString());
+        Uri.parse("${LocalHost.getLocalHost()}/api/workout/$id");
     var response = await http.delete(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

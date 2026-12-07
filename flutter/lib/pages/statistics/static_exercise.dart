@@ -438,7 +438,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 width: 70,
                                 child: (widget.exercise.sets[index].reps != 1)
                                     ? Text(
-                                        "${(widget.exercise.sets[index].weight * (1 + widget.exercise.sets[index].reps / 30)).toStringAsFixed(1)}",
+                                        (widget.exercise.sets[index].weight * (1 + widget.exercise.sets[index].reps / 30)).toStringAsFixed(1),
                                         textScaleFactor: 1.7,
                                         style: TextStyle(
                                             color: Theme.of(context)
@@ -675,7 +675,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                         padding: const EdgeInsets.only(
                                             top: 8, bottom: 8),
                                         child: Text(
-                                          "${_time.inHours.toString().length == 1 ? "0" + _time.inHours.toString() : _time.inHours}:${_time.inMinutes.remainder(60).toString().length == 1 ? "0" + _time.inMinutes.remainder(60).toString() : _time.inMinutes.remainder(60)}:${_time.inSeconds.remainder(60).toString().length == 1 ? "0" + _time.inSeconds.remainder(60).toString() : _time.inSeconds.remainder(60)}",
+                                          "${_time.inHours.toString().length == 1 ? "0${_time.inHours}" : _time.inHours}:${_time.inMinutes.remainder(60).toString().length == 1 ? "0${_time.inMinutes.remainder(60)}" : _time.inMinutes.remainder(60)}:${_time.inSeconds.remainder(60).toString().length == 1 ? "0${_time.inSeconds.remainder(60)}" : _time.inSeconds.remainder(60)}",
                                           style: TextStyle(
                                             fontSize:
                                                 _themeProvider.userFontSize *

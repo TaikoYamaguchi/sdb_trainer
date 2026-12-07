@@ -127,7 +127,7 @@ class UserSignUp {
     formData["phone_number"] = userPhonenumber;
     formData["email"] = userEmail;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/usercreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/usercreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -189,7 +189,7 @@ class UserEdit {
     formData["selfIntroduce"] = selfIntroduce;
     formData["favor_exercise"] = userFavorExercise;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/user/" + userEmail);
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/user/$userEmail");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -216,7 +216,7 @@ class UserInfo {
   final String userEmail;
   UserInfo({required this.userEmail});
   Future<String> _userByEmailFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/user/" + userEmail);
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/user/$userEmail");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -246,7 +246,7 @@ class UserNickname {
   UserNickname({required this.userNickname});
   Future<String> _userByNicknameFromServer() async {
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/userNickname/" + userNickname);
+        "${LocalHost.getLocalHost()}/api/userNickname/$userNickname");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -276,7 +276,7 @@ class UserNicknameAll {
   UserNicknameAll({required this.userNickname});
   Future<String> _usersByNicknameFromServer() async {
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/usersNickname/" + userNickname);
+        "${LocalHost.getLocalHost()}/api/usersNickname/$userNickname");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -303,7 +303,7 @@ class UserNicknameAll {
 
 class UserAll {
   Future<String> _usersAllFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/users");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/users");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -346,7 +346,7 @@ class UserLike {
     formData["disorlike"] = disorlike;
 
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/user/likes/${liked_email}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/user/likes/$liked_email");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -372,7 +372,7 @@ class UserLikeFriends {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/friends/${user_email}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/friends/$user_email");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -401,7 +401,7 @@ class UserPhoneCheck {
   UserPhoneCheck({required this.userPhoneNumber});
   Future<String> _userByPhoneNumberFromServer() async {
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/create/" + userPhoneNumber);
+        Uri.parse("${LocalHost.getLocalHost()}/api/create/$userPhoneNumber");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -450,7 +450,7 @@ class UserFCMTokenEdit {
   Future<String> _patchUserFCMTokenFromServer() async {
     var formData = Map<String, dynamic>();
     formData["fcm_token"] = fcmToken;
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/v1/user/fcm_token");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/v1/user/fcm_token");
     var response = await http.patch(
       url,
       body: json.encode(formData),
@@ -511,7 +511,7 @@ class UserFind {
   Future<String> _smsByPhoneFromServer() async {
     var formData = Map<String, dynamic>();
     formData["phone_number"] = phone_number;
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/userFind");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/userFind");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -545,7 +545,7 @@ class UserFindVerification {
     var formData = Map<String, dynamic>();
     formData["phone_number"] = phone_number;
     formData["verifyCode"] = verify_code;
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/userFindVerify");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/userFindVerify");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -582,13 +582,13 @@ class UserBodyStatEdit {
     formData["body_stats"] = bodyStat;
     const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/v1/user/bodystat");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/v1/user/bodystat");
     var response = await http.patch(
       url,
       body: json.encode(formData),
       headers: {
         "Content-Type": "application/json",
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
       },
     );
     AccountSessions.platform.observeResponse(response.statusCode, token);

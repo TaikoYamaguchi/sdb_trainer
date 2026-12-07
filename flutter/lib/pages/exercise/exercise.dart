@@ -514,7 +514,7 @@ class ExerciseState extends State<Exercise> {
       } else {
         final extarget = Set.from(exercise.target);
         final query_s = Set.from(query);
-        return (query_s.intersection(extarget).isNotEmpty) as bool;
+        return (query_s.intersection(extarget).isNotEmpty);
       }
     }).toList();
     _exProvider.settestdata_f1(suggestions);

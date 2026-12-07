@@ -748,7 +748,7 @@ class _SignUpPageState extends State<SignUpPage> {
         onValueChanged: (i) {
           _userProvider.setUserKakaoGender(i as bool);
           setState(() {
-            _userGenderCtrl = i as bool;
+            _userGenderCtrl = i;
           });
         });
   }

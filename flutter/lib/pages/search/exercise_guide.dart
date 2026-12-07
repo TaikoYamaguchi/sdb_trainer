@@ -119,7 +119,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                                       1
                                   ? provier.exercisesdata
                                       .exercises[widget.eindex].target[0]
-                                  : '${provier.exercisesdata.exercises[widget.eindex].target.toString().substring(1, provier.exercisesdata.exercises[widget.eindex].target.toString().length - 1)}',
+                                  : provier.exercisesdata.exercises[widget.eindex].target.toString().substring(1, provier.exercisesdata.exercises[widget.eindex].target.toString().length - 1),
                               textScaleFactor: 1.2,
                               textAlign: TextAlign.center,
                               style: TextStyle(

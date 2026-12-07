@@ -22,14 +22,14 @@ class ChartIndexProvider extends ChangeNotifier {
   }
 
   changeStaticChartPointIndex(state) {
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _staticChartPointIndex = state;
       notifyListeners();
     });
   }
 
   initStaticChartPointIndex(state) {
-    WidgetsBinding.instance!.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
       _staticChartPointIndex = -1;
       notifyListeners();
     });

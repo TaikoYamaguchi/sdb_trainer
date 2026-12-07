@@ -10,7 +10,7 @@ import 'package:dio/dio.dart';
 
 class FamousRepository {
   static Future<String> _loadFamousdataFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/famous");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/famous");
     var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -40,14 +40,14 @@ class FamousLike {
       required this.status,
       required this.disorlike});
   Future<String> _famousLikeFromServer() async {
-    var formData = new Map<String, dynamic>();
+    var formData = Map<String, dynamic>();
     formData["famous_id"] = famous_id;
     formData["email"] = user_email;
     formData["status"] = status;
     formData["disorlike"] = disorlike;
 
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/famous/likes/${famous_id}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/famous/likes/$famous_id");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -74,11 +74,11 @@ class ProgramSubscribe {
     required this.id,
   });
   Future<String> _programSubscribeFromServer() async {
-    var formData = new Map<String, dynamic>();
+    var formData = Map<String, dynamic>();
     formData["id"] = id;
 
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/famoussubscribe/${id}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/famoussubscribe/$id");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -113,7 +113,7 @@ class ProgramPost {
     required this.category,
   });
   Future<String> _programPostFromServer() async {
-    var formData = new Map<String, dynamic>();
+    var formData = Map<String, dynamic>();
     formData["user_email"] = user_email;
     formData["type"] = type;
     formData["id"] = 0;
@@ -125,7 +125,7 @@ class ProgramPost {
     formData["subscribe"] = 0;
     formData["category"] = category;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/famouscreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/famouscreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData)).timeout(const Duration(seconds: 20));
@@ -156,12 +156,12 @@ class FamousEdit {
     required this.famousdatas,
   });
   Future<String> _workoutEditFromServer() async {
-    var formData = new Map<String, dynamic>();
+    var formData = Map<String, dynamic>();
     formData["user_email"] = user_email;
     formData["id"] = id;
     formData["famousdatas"] = jsonEncode(famousdatas);
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/workout");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/workout");
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -188,7 +188,7 @@ class WorkoutDelete {
   });
   Future<String> _workoutDeleteFromServer() async {
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/workout/" + id.toString());
+        Uri.parse("${LocalHost.getLocalHost()}/api/workout/$id");
     var response = await http.delete(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

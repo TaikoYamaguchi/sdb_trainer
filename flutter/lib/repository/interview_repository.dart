@@ -12,7 +12,7 @@ class InterviewService {
     const storage = appStorage;
     String? user_email = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse(LocalHost.getLocalHost() + "/api/interview/" + user_email!);
+        Uri.parse("${LocalHost.getLocalHost()}/api/interview/${user_email!}");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -33,7 +33,7 @@ class InterviewService {
 
 class InterviewdataFirst {
   static Future<String> _loadInterviewDataFromServer() async {
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/interview");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/interview");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -60,7 +60,7 @@ class InterviewdataPagination {
 
   Future<String> _loadInterviewDataPageFromServer() async {
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/interviews/${final_interview_id}");
+        "${LocalHost.getLocalHost()}/api/interviews/$final_interview_id");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -100,7 +100,7 @@ class InterviewPost {
     formData["content"] = content;
     formData["tags"] = tags;
 
-    var url = Uri.parse(LocalHost.getLocalHost() + "/api/interviewcreate");
+    var url = Uri.parse("${LocalHost.getLocalHost()}/api/interviewcreate");
     var response = await http.post(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -138,7 +138,7 @@ class InterviewLike {
     formData["disorlike"] = disorlike;
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/interview/likes/${interview_id}");
+        "${LocalHost.getLocalHost()}/api/interview/likes/$interview_id");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -173,7 +173,7 @@ class InterviewManage {
     formData["status"] = status;
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/interview/status/${interview_id}");
+        "${LocalHost.getLocalHost()}/api/interview/status/$interview_id");
     var response = await http.patch(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
@@ -203,11 +203,11 @@ class InterviewDelete {
     String? token = await storage.read(key: "sdb_token");
 
     var url = Uri.parse(
-        LocalHost.getLocalHost() + "/api/interviewDelete/${interview_id}");
+        "${LocalHost.getLocalHost()}/api/interviewDelete/$interview_id");
     var response = await http.delete(
       url,
       headers: {
-        HttpHeaders.authorizationHeader: 'Bearer ${token}',
+        HttpHeaders.authorizationHeader: 'Bearer $token',
       },
     );
     AccountSessions.platform.observeResponse(response.statusCode, token);

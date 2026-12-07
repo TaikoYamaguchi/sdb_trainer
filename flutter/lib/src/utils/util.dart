@@ -404,7 +404,7 @@ Map<String, dynamic> _readIosDeviceInfo(IosDeviceInfo info) {
   var version = info.systemVersion;
   var machine = info.utsname.machine;
 
-  return {"OS 버전": "$systemName $version", "기기": "$machine"};
+  return {"OS 버전": "$systemName $version", "기기": machine};
 }
 
 Future<Map<String, dynamic>> getAppInfo() async {
