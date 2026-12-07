@@ -81,6 +81,26 @@ def output_faults(s):
     s.report["logstash_failures"]=failures
 
 
+def check_mapping_reject(s):
+    config = """
+      input { dead_letter_queue { path => "/input/dead_letter_queue" pipeline_id => "main" commit_offsets => false } }
+      output { stdout { codec => line { format => "U8_DLQ %{[event][id]} %{[@metadata][dead_letter_queue][reason]}" } } }
+    """
+    s.start("maintenance",s.images["logstash",FINAL],offline=True,mounts=[("queue","/input",True)],
+            env={"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1"},args=["-e",config])
+    cid=s.ids[s.name("maintenance")]
+    try:
+        def mapped():
+            logs=s.docker("logs","--tail","120",cid)
+            for row in (logs.stdout+logs.stderr).decode(errors="replace").splitlines():
+                if "U8_DLQ "+"5"*32+" " in row and "400" in row and "source.address" in row and "parsing_exception" in row:
+                    return True
+            return False
+        wait(mapped,"mapping rejection with the expected request ID and field",90)
+    finally:
+        s.stop("maintenance")
+
+
 def target_events(s):
     output_faults(s)
     s.start_ls()
@@ -96,6 +116,7 @@ def target_events(s):
     wait(lambda:sha(b"invalid synthetic access record").encode() in s.execute("logstash","cat","/usr/share/logstash/data/nginx-rejects.log",check=False).stdout,"parse rejects")
     wait(lambda:bool(s.execute("logstash","find","/usr/share/logstash/data/dead_letter_queue/main","-name","*.log",
                                "-size","+0c","-print","-quit",check=False).stdout.strip()),"per-document mapping error in DLQ")
+    check_mapping_reject(s)
     require(s.es("/",user=WRITER,password="incorrect-synthetic",checked=False)[0]==401,"bad credentials accepted")
     require(s.es("/",trust=False,checked=False)[0]==0,"untrusted CA accepted")
     deny=s.es("/u8-forbidden/_doc/1",{"v":1},user=WRITER,method="PUT",checked=False)

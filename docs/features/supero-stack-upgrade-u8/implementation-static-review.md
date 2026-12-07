@@ -1,0 +1,43 @@
+# Independent U8 implementation source review
+
+Reviewer session `/root/plan_review` examined issue #13, the U8 spec and plan, and the full Git diff from `a677353cb017402283d96114f6e948ed3d7c4a39` to `47b4974d9da730a578b065adfe0963f6e20c27d7` (tree `370ee11c26e510613f5dacff6964ecc13eeb5c14`). The initial review examined `1aa6eba9618ff3fee470491aa337c69603973697`. The following findings concern the revised source.
+
+**Medium, DLQ evidence.** The target rehearsal waits for a nonempty Logstash dead-letter file. That predicate can be satisfied by another event and omits the reason for rejection. Correlate the synthetic mapping failure with its request ID (32 fives), `nginx-logs-2001.01.01` and the rejected mapping via the DLQ reader or matching Logstash response. The parse rejection already checks the SHA-256 of the specific malformed line. See `scripts/u8_target.py` and `logstash/logstash.conf`.
+
+The three previous high-severity source findings have corrections.
+
+- The fixture closes both old producers, moves the legacy segment to a read-only archive, records its identity and compares its contents with indexed occurrence multiplicities. The new Nginx creates a fresh access.log. At rollback the identified segment is sealed, replayed twice through a separate scratch volume and rechecked for byte equality. The pre-major and baseline snapshots use different repository locations. See `scripts/u8_rehearsal.py`, `scripts/u8_recovery.py` and `scripts/u8_target.py`.
+- The ES wrapper gates every ordinary invocation of the vendor process. It checks volume identity, authenticated receipt, and the committed UUID from the latest Lucene segment metadata. Even a matching receipt hash on the same inode fails for another committed cluster UUID. The vendor process owns the HTTP listener only after the Java check succeeds. Authenticated live readiness also checks UUID and version. I traced both metadata keys to the pinned ES writer. [Elasticsearch 9.5.7 state persistence](https://github.com/elastic/elasticsearch/blob/v9.5.7/server/src/main/java/org/elasticsearch/gateway/PersistedClusterStateService.java)
+- The rehearsal now misconfigures the actual Logstash writer's credentials and trusted CA, and denies its index writes. For each case it checks output diagnostics and absence of the fixture ID before restoring credentials/trust/privileges and querying exactly one matching ID through Kibana. Source code alone cannot establish the runtime result.
+
+The Logstash parser retains the established searchable log.file.path value. The target rehearsal compares eight field-capability entries on a newly created daily index, then queries method, URI, status and historic file path through a saved Kibana data view. It compares baseline alias and lifecycle metadata, UTC boundaries, restored identities and post-admission visibility. Parse-reject receipts now contain a hash that can be matched to retained raw input.
+
+**Verdict.** The high-severity source findings are resolved in this revision. The precise DLQ check remains open. G1/G6 execution, rollback, guard refusal, normal Compose startup and independent runtime acceptance remain with the formal verification phase. This supplemental session read Git objects and source, checked raw hashes and ran the CRLF-aware diff check. It started no containers and accessed no cluster or credentials.
+
+## SHA-256 of reviewed Git blobs
+
+Manifest SHA-256 `007089f54ff63c3e716fcab4f0cbc7d70433f346da29b5ef1eb5e9d538d82ce6`. The following rows use Git diff name order, two spaces between hash and path, and LF endings.
+
+```text
+5975b0db67e4dfe636cc1cba5f59fe0b775240065af0b4a294f90dd86657bd77  docker-compose.dev.yml
+8e4d6992dd1e4f7b51bddcce78cc71a1a66579a92f5f2d24737e52fbd9e37b1f  docker-compose.prod.yml
+6a71dff4d8d96d37689ba9c2a42d51f0fd04c052056785f768a0f45755a7f983  docker-compose.yml
+d0d37a3f385f2a0e2085aad348227708545590298c42f9290cd333b2c08e87d2  docs/features/supero-stack-upgrade-u8/evidence/registry.json
+e08774ee006065e13c863884a127e3fd1020f792c0ceb1431c95e76ab14b177f  docs/features/supero-stack-upgrade-u8/plan-validation.yaml
+bbf1712d4761ea3003e9f4132d59e24ff75cf9f6ed971400bd8792d9cfbe78b1  docs/features/supero-stack-upgrade-u8/plan.md
+7d617aa7151a532d4f892ef086620a02d68fdcd52e148b17ae01304fa1e78a58  docs/features/supero-stack-upgrade-u8/runbook.md
+0cf1dda879a51b2d44ac20919838e9b2f1bff135a2143bc49c489f3cbd418505  docs/features/supero-stack-upgrade-u8/spec-validation.yaml
+eca04a7be0d69c166c46d80f0341a573574eb794ac99d0f8db8df7671406d505  docs/features/supero-stack-upgrade-u8/spec.md
+29a198fcfbf63690e93bb23f1e100199ea76b408e322759c2730002f35c89e12  elasticsearch/CheckCluster.java
+7328cc77f91254b39066ee2ef1c9431839be046df2fb0d4aeea20435939187ea  elasticsearch/start-verified.sh
+a10c7de1c3e1dbe00f3f62bc422e8233b298f3f5a437543556ae4fd11ba62b79  logstash/logstash.conf
+de55a4c27074c6aba0f52966374c87f65b539cfbc5da768b81529ee2d35569b6  nginx/CLAUDE.md
+35b7c81d7cf3e548e7bb68c72392fe960c5216612562b07f91f1447da78d075a  nginx/nginx.conf
+9a873c66a85ed37e22d4bc171f7bb2847274b9ae55a9998615059e79c4ef905a  nginx/start.sh
+90461907c74d1a780529e3a484179ca8355cf253fcbf6a9c6219ef76bd9df8f4  scripts/u8_compose.py
+f9805055685721b9e44f559aea4ecd0bbda63e7e54752dfa964fac4721df906b  scripts/u8_fixture.py
+37b5fe4abb716266f9d4446652600d30232928466262ada8108d1eec25da5e9f  scripts/u8_recovery.py
+cb4fbc851338f6e0ae03f8faa44e04d8152e1248d82897323175c6c6c48f9cfd  scripts/u8_rehearsal.py
+1a9cb945db1bc073a56377a4b705f01577716e30d2e6ccec2a03a2f638841d1a  scripts/u8_stack.py
+2c3ad865158e9747d402742c5158690239cdfb6cef29ea655b3392060b7a1ac2  scripts/u8_target.py
+```
