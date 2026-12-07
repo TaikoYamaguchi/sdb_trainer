@@ -15,9 +15,20 @@ Each guest retained package `com.tk_lck.supero`, UID 10130 and its cohort's disp
 
 The actual discard defect was measured in a widget test on each product revision. With the originating editor detached, the affected screen wrote once to the workout provider and once to the search provider. The corrected screen wrote zero times to each. With the editor attached, confirm wrote once to both and dismissal wrote zero times. Device observations above cover installation and retained state. [Original defect review](../analyzer/discard-review.md)
 
+The stricter verifier at `57560848a7c5d3004ad36a7e33d881e936130633` required exactly one Flutter TestFailure on the detached case, with the expected empty list and observed `[0]`. Both cohorts repeated the install and state checks. CBC passed in attempt 1 with marker `u9-c01c2b62bd34dac1`. GCM attempt 1 stopped during the prior build when Maven returned HTTP 429 after both retries for the pinned Kotlin 2.2.20 BOM. GCM passed in attempt 2 with marker `u9-e001d14ffeea9531`. GitHub carried the CBC result from job 146657358951 into attempt 2. Each successful cohort had one create, one edit and two post-update reads. [Attempt 1 receipt](android-strict-attempt-1.json) · [CBC execution](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47827457611/job/146657358951) · [Attempt 2 receipt](android-strict-attempt-2.json) · [GCM execution](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47827457611/job/146669597296)
+
 ## Previous-compatible API
 
 The two historical workout repositories and their locked HTTP dependencies each created one row in an isolated PG12 database through the repaired U0 API at `0568da14efab0c96c48b194e28f2eca9259cf93d`. The repaired repository read each original row, changed its name and nested weight from 52 to 57, then both clients reopened it. A separate SQL client recorded row counts 0, 1, 1, 1, 2, 2, 2. Both original IDs and all other nested fields matched. This was a Linux ARM64 repository-to-server run with a synthetic identity. The emulator runs used their loopback receiver. A physical old/new app must still demonstrate login, retries, logout, settings, timers and effects against the recovered API. [Commands and runtime boundaries](api/replay.md) · [Successful and interrupted independent replays](api/review.md)
+
+## Commands and verification limits
+
+| Check | Commands and evidence |
+| --- | --- |
+| G0 and the U9 admission decision | `python3 -B ../sdb_trainer-issue-5/scripts/u0_negative.py`, `python3 -B scripts/u6_rehearsal.py negative`, `python3 -B scripts/u8_rehearsal.py negative`. All passed. `python3 -B scripts/tests/test_u9_gate.py` passed 11 tests. `python3 -B scripts/u9_gate.py` exited 1 and withheld qualification. |
+| Hosted Android | `flutter pub get --enforce-lockfile`, release APK builds with `--target-platform=android-x64` and build numbers 121, 122 and 123, and `flutter test --no-pub --machine test/u9_forward_discard_test.dart`. The workflow checks package resources and signing, installs the two newer APKs with `adb install -r`, pulls each installed binary for comparison and tests the unpermitted downgrade. [Shared build definition](../../../../../.github/workflows/supero-u2-update.yml) · [Repair build commands](build_repair.sh) · [Device checks](device.sh) |
+| Real predecessor | `python3 -B prepare_clients.py` cross-compiled three executables. `python3 -B rehearse.py` ran them against the guarded server and verified PG12 readbacks and teardown. The replay guide lists the exact paths and arguments. [API replay commands](api/replay.md) |
+| Coverage carried forward | The product code is unchanged from c2360e8b. The broader Flutter suite, iOS simulator/unsigned app, worker/crash and older PG19 restore measurements retain their earlier reviewed revisions. Signed physical Android and iOS cohorts, real OAuth/FCM/APNs, representative staging and operational recovery, and auxiliary data-tool execution remain outstanding. [Earlier mobile handoff](../analyzer/handoff.md) · [Recovery gate inputs](../../recovery.md) |
 
 ## Overall gate
 
