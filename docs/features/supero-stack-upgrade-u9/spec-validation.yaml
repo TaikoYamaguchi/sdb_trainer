@@ -1,0 +1,45 @@
+version: 1
+taskId: supero-stack-upgrade-u9
+phaseId: tech_spec_validate
+result: needs_revision
+summary: |
+  Blocker — G7 in spec.md requires recording dispositions and exceptions and holds unassessed components, but never rejects an assessed, relevant, exploitable Critical/High advisory that remains open. A completed assessment listing one such advisory can meet the stated predicate. The merged total spec line 133 requires zero unresolved. Specify that known affected components fail G7, unknown coverage blocks, and an intermediate exception cannot be used as release clearance.
+  Medium — The full backend and nonempty Flutter suite requirements allow a success exit with all required cases skipped. The phase plan line 127 bars empty/skipped qualification. Require actual executed counts and independent evidence for each required row, with a skipped/deleted required case keeping its gate open.
+  Low — The U5 decision is pinned, but the abbreviated G6 summary omits the distinct no-accept/lost-reply versus accepted/lost-reply terminal observations. Bind the runner explicitly to every row of its acceptance table including receiver and durable-outcome evidence.
+  Independent reviewer /root/u9_spec_review evaluated 46ef35c7738817d9e06397e4caceccba970b74c3 and verified the reviewed bytes, base tree, current source digests, nine service names, U5 decision, U6 restore receipt, U7/U8 fixture boundary and existing startup budgets. Earlier U4 approvals cover progression; physical devices, sandbox providers, operational recovery, auxiliary facts and matched staging remain implementation evidence. This review read tracked code and artifacts and ran no application or infrastructure tests.
+dimensions:
+  - name: correctness
+    earned: 28
+    max: 30
+    evidence: ["spec.md G7", "docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md line 133", "scripts/build.sh"]
+    deductions: "Two points for missing the decision for an assessed, unresolved exploitable Critical/High advisory. Architectural and timing facts match the merged source."
+  - name: contracts
+    earned: 24
+    max: 25
+    evidence: ["spec.md frozen-input table and G3/G4–G6", "docs/features/supero-stack-upgrade/u5-delivery-decision.md acceptance table", "U6 evidence/restore-result.json"]
+    deductions: "One point for abbreviating the U5 receiver and durable-outcome matrix. Residual operator facts and ownership of the quantitative G5 criteria are explicit."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence: ["spec.md G0, G4–G7, Auxiliary", "docs/features/supero-stack-upgrade-u8/result.md", "docs/features/supero-stack-upgrade/u4-progression-decision.md"]
+    deductions: "Full credit for preconnection refusals, write fencing and reconciliation, logout and uncertain submissions, crash/restart and exhausted budgets, remaining operator and device requirements."
+  - name: testability
+    earned: 13
+    max: 15
+    evidence: ["spec.md Acceptance and implementation boundary, G2–G4", "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md line 127"]
+    deductions: "Two points because aggregate successful exit/nonempty discovery can conceal skipped required cases."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence: ["spec.md introduction, G7, Auxiliary and final paragraph", "merged phase plan U9"]
+    deductions: "Full credit. Existing endpoints, test-only resources, operational handoff and prior/current compatibility stay within issue scope."
+score: 95
+blockers:
+  - "Restore the explicit G7 refusal for any unresolved applicable exploitable Critical/High advisory."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u9/spec.md
+    sha256: 4d8a2a8a47d9a460fbe34f7af2a791050ad03f8488e1700ae4115f1c80f60875
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The merged advisory threshold and skipped-suite condition are available in the source contract but incompletely expressed in the U9 decision rules."
