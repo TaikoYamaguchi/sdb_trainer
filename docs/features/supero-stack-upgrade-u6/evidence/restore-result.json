@@ -1,0 +1,134 @@
+{
+  "acknowledged_source_marker": {
+    "entity": "push_attempt",
+    "lost_rows": 0,
+    "primary_key": [
+      1,
+      2
+    ]
+  },
+  "admission": {
+    "dev": [
+      "missing refused",
+      "verified external application read and committed write",
+      "crossed identity refused",
+      "wrong volume refused",
+      "revoked restart refused",
+      "stale digest refused"
+    ],
+    "partial_restore": "refused independently approved digest before postmaster",
+    "prod": [
+      "missing refused",
+      "verified external application read and committed write",
+      "crossed identity refused",
+      "wrong volume refused",
+      "revoked restart refused",
+      "stale digest refused"
+    ]
+  },
+  "backup_sha256": {
+    "forward": {
+      "database.dump": "2eea3e7455f7c2c0c5d0da3eceece7f9107395070a1e758878a9f0e85e04a6e2",
+      "metadata.json": "18bedb311ea959cae07992cb31fb3028126e1d983ec5a74b0dae6b29ffbb243a",
+      "roles.sql": "b698d9a908e3df7b2057dce688fc4b101ea25aaa71caa7ca6c22007dc04af0fa"
+    },
+    "rollback": {
+      "database.dump": "83747c6a83b98673899df3caf0f07d2c50beded7cdd3a277a1a64c11ebe581ff",
+      "metadata.json": "18bedb311ea959cae07992cb31fb3028126e1d983ec5a74b0dae6b29ffbb243a",
+      "roles.sql": "2b4e87f9c321f26c92a7bd3d5765972cdc955a75922eaebfc8cf8f0d6e9494e6"
+    }
+  },
+  "changed_sequences": {
+    "push_intent_id_seq": [
+      [
+        41,
+        true
+      ],
+      [
+        42,
+        true
+      ]
+    ],
+    "workout_id_seq": [
+      [
+        20,
+        false
+      ],
+      [
+        20,
+        true
+      ]
+    ]
+  },
+  "effective_grant_probe": [
+    "7s",
+    "2"
+  ],
+  "forward_normal_service_seconds": 29.503,
+  "forward_verified_seconds": 13.407,
+  "last_ack_to_verified_pg19_seconds": 14.623,
+  "no_unreconciled_rows": true,
+  "ordinary_writer_denied": [
+    "pg12 source",
+    "pg19 final cutoff",
+    "pg12 reconciliation"
+  ],
+  "pg12_recovery_through_crud_seconds": 6.062,
+  "populated_crud": {
+    "CRUD": [
+      "create",
+      "read",
+      "update",
+      "read",
+      "delete",
+      "fresh-session absence"
+    ],
+    "id": 20
+  },
+  "postcutover_last_acknowledged": {
+    "entity": "push_attempt",
+    "lost_rows": 0,
+    "primary_key": [
+      1,
+      3
+    ],
+    "spent_slots": 3
+  },
+  "quarantined": "supero_u6_b0adc47ff2bb_data",
+  "reconciled_seconds": 14.575,
+  "recovery_targets": "Awaiting operator RPO, RTO, write window and representative workload.",
+  "rollback_crud": {
+    "CRUD": [
+      "create",
+      "read",
+      "update",
+      "read",
+      "delete",
+      "fresh-session absence"
+    ],
+    "id": 20
+  },
+  "snapshot_recovery_seconds": 4.98,
+  "source": {
+    "database_bytes": 9241455,
+    "forward_archive_bytes": 43876,
+    "rollback_archive_bytes": 42481,
+    "rows": {
+      "public.comment": 1,
+      "public.exercises": 1,
+      "public.famous": 1,
+      "public.history": 1,
+      "public.interview": 1,
+      "public.notification": 1,
+      "public.push_attempt": 2,
+      "public.push_intent": 1,
+      "public.temporaryImage": 1,
+      "public.temporaryVideo": 1,
+      "public.user": 2,
+      "public.version": 1,
+      "public.workout": 1
+    }
+  },
+  "source_offline_during_both_restores": true,
+  "write_fence_to_verified_crud_seconds": 14.566
+}

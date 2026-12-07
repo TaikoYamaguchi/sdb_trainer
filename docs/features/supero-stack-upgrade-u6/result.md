@@ -1,0 +1,28 @@
+# U6 PostgreSQL upgrade qualification
+
+**Synthetic PG12 → PG19 restore and native PG12 rollback qualified. Operational G5 remains open.** The measured database contains 15 generated rows in all 13 U5 application tables, including two related accounts, a nested workout and the spent notification slots. The operator has yet to supply the representative inventory, tolerated data loss, restore time and maximum write interruption. U7 remains behind the U6 gate. [Gate interpretation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/11#issuecomment-7470841325)
+
+## What changed
+
+The Compose postgres service uses the pinned PG19.0 image and an independently named, pre-verified volume mounted at /var/lib/postgresql. Startup checks the external digest, restore receipt, major, real cluster ID, volume and database before accepting clients. The dev/prod wrapper waits for the admitted database and no longer replays historical migrations or demo seeding over existing data.
+
+Alembic uses the application's guarded psycopg2 engine. A transaction-level lock protects identification and upgrade of supported schemas. The new child revision brings clean historical migrations up to the U5 logical keys, nullability and send journal requirements. A populated unversioned U5 schema retains its original JSON columns and data. Unknown layouts, missing objects, duplicate keys and unsafe downgrades require separate recovery. A clean historical Alembic install keeps JSONB. The recovery runbook covers both paths, initial preparation, quarantined retries and the second write fence after candidate writes. [Runbook](recovery.md)
+
+## Verification
+
+| Measured boundary on local Linux/arm64 | Seconds |
+| --- | ---: |
+| PG12 source fence through first PG19 CRUD | 14.566 |
+| PG12 source fence through normal Compose-entrypoint qualification checks | 29.503 |
+| Allocate PG12 rollback storage, restore native backup, verify, complete CRUD | 6.062 |
+| Second PG19 fence through reconciliation checks and verified PG12 CRUD | 14.575 |
+
+These intervals include the fault checks executed inside their respective boundaries. The source measured 9,241,455 bytes. The forward archive was 43,876 bytes and the PG12 rollback archive was 42,481 bytes. PG12 stayed offline through both restores. The old source, forward restore and native rollback had matching full-row hashes before new writes. The fixture used UTF8, C/C, UTC, plpgsql 1.0 and uuid-ossp 1.1. The owner privilege revocation, grantee login, role/database setting, both account relationships and spent slots survived restoration. The second write cutoff included a changed workout, attempt slot 3 and changes to both sequence states. An omitted reservation, conflicting row or partially restored sequence held recovery until the complete state matched. [Data and timing receipt](evidence/restore-result.json) · [Compared source manifest](evidence/restore-manifest.json)
+
+- **Safety.** `python3 scripts/u6_rehearsal.py negative` runs the existing 58 G0 cases and six U6 rejection cases. `python u0_probe.py` verified real guarded create/create/drop binds with zero credential reads and provider calls.
+- **Migrations.** `python3 scripts/u6_rehearsal.py suite` ran `alembic heads`, a clean `alembic upgrade head`, repeat head, an upgrade from the populated historical head, and pre-import catalog checks. The single head was `d1f4a9c6e302`. Unknown schema/view, missing journal table, duplicate version rows, downgrade and `alembic stamp --purge base` on the populated predecessor and current head were rejected. Version, rows and sequence states survived their refusal. The G2 U1 `capture.py` and `capture_wire.py` outputs were compared with `compare.py` across PG12 and PG19. Both diffs were empty.
+- **Regression.** The suite ran `python -m pytest -q app/tests/test_u0_safety.py` (6 passed), `python -m pytest -q` (50 passed, 20 warnings), and `python -m pip check` (success) on isolated PG19. [Suite receipt](evidence/suite-result.json)
+- **Restore and startup.** `python3 scripts/u6_rehearsal.py data` ran the forward and native role/database restores, per-table comparisons, real workout CRUD, database check/FK/unique probes, two writer fences and rollback against the sealed backup. For each overlay, a separate network client read a restored workout and committed a write through the normal admitted service. Revoked, mismatched and failed-restore starts were refused before service. [Reproduction and overlay render commands](recovery.md)
+- **Scope.** No affected npm project was found. Flutter, npm, native/mobile, hosted provider, live infrastructure and production database suites were skipped. The synthetic run used a small single-cluster workload. The earlier intermediate failures included a missing Alembic import path, mixed Compose warning/JSON streams and missing extension-object recognition; the corrected runs exercised each path.
+
+The independent implementation review identifies the exact tested code, raw hashes, severity-ordered findings, their disposition and remaining operational limits. [Independent implementation review](implementation-review.md)
