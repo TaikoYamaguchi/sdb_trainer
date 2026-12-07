@@ -56,6 +56,8 @@ def exercise(f):
         path = query('SELECT video FROM "temporaryVideo" WHERE id='+str(int(uploaded["row"])))
         require(count==initial_count+1 and path=="/app/app/videos/"+uploaded["name"],"upload row differed")
     check_row()
+    image = client("upload_image")
+    result["image"] = image
     admin = client("register")
     result["pgadmin"] = admin
     f.compose("up","-d","--no-deps","--no-build","--force-recreate","--wait","pgadmin")
@@ -85,7 +87,8 @@ def exercise(f):
     # DNS validity is one second. Wait for the actual upstream response through the same running proxy.
     until_healthy("nginx")
     result["replacement"] = dict(old=before,new=address(replacement),nginx_started=nginx_started,
-                                 retrieved=client("retrieve",json.dumps(uploaded)))
+                                 retrieved=client("retrieve",json.dumps(uploaded)),
+                                 image=client("read_image",json.dumps(image)))
     check_row()
     condition = base.inspect("container",f.cid("postgres"))["Config"]["Healthcheck"]["Test"]
     require(condition[0]=="CMD-SHELL","PG health check type changed")

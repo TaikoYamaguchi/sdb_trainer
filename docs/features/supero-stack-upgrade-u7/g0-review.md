@@ -25,3 +25,18 @@ The backend suite provisions its own fresh PG19 cluster. Its teardown can drop t
 | backend/conftest.py | e046edc70f87e6e177862524c92ff641fe7f189180fdef4e1cf5c6d8f45f8dac |
 | U7 spec.md | 707e4f60378f4fae7afd2d64a1dc319c8ba9729c8cddf24a32fdaf5780a33609 |
 | U7 plan.md | 26d4cccbf32ff311deda3abc497580f7b0028d7260da4ce2bf59fed1061612cd |
+
+## Runtime probe review
+
+Session `/root/g0_review` reviewed `9295466dd236216bad0c971b73f2618f60c0df4c`, tree `756c0642fb3256fa6d291c90a41dbc4449d51f1b`. **Approved for the two local synthetic overlay rehearsals, including the new probes and owned cleanup. No G0 ownership blocker.** The same assertions, endpoint, fresh `u6.prepare` and sanitized-image conditions apply.
+
+| Reviewed input | Raw SHA256 |
+| --- | --- |
+| scripts/u7_stack.py | f6b1464fb1abf1ebaf0959cc3baef5661676d21f090e444a5626e56c22843db3 |
+| scripts/u7_checks.py | 77b9899356f4d859c6366b8e09885876f42b63633b5f96d5c15c111a458e75da |
+| evidence/client.py | 2772e39aabf652e2e469eed3ef98d8041e912e7c02b0f81e324be3a6f77432f0 |
+| evidence/proxy_upstream.py | 4b6ccb4b2c7397849f44476237846c49ce5ecbaaadcabfabb6da7d947f0f6eb9 |
+
+The stack change checks the exact case-sensitive schema table. The new probes start by verifying the owned fixture. SQL executes on the inspected PG container using the generated host and database. Requests use the internal proxy and pgAdmin service names. The client applies the guarded DSN check and disables environment proxies. The registration points at the generated database, and SQL predicates use an integer ID. The changed-address observer attaches only to the project's internal network, publishes no ports, has no mounts and receives its own ID and owner label. Startup refusals run with networking disabled and use read-only fixture storage or tracked configuration. TLS keys and pgAdmin credentials used here are synthetic.
+
+One execution limit matters for failure recovery. Between removal and recreation of the backend, `Fixture.verify()` cannot find all six services. If observer probing fails in this interval, the normal cleanup check will stop and preserve the resources. Inspect the saved isolated model and exact resource identities before any targeted recovery. The pgAdmin HTTP response formats, DNS replacement timing, secret-marker sweep, service startup and behavioral assertions need runtime evidence. This re-review inspected source and hashes only.

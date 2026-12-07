@@ -1,11 +1,13 @@
 """Runs inside the isolated application container. Every HTTP origin is internal."""
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import re
 import sys
 
+from PIL import Image
 import requests
 from test_safety import require_test_target
 
@@ -45,6 +47,29 @@ def upload():
     return dict(row=row["id"],name=name,bytes=len(payload),sha256=hashlib.sha256(payload).hexdigest(),over=413)
 
 
+def upload_image():
+    email = "image-" + os.environ["SUPERO_TEST_RUN_ID"] + "@example.invalid"
+    profile = dict(email=email,password=marker,username="runner",nickname="image",height=170,weight=62,
+                   height_unit="cm",weight_unit="kg",image="",phone_number="fixture",isMan=True,
+                   body_stats={},selfIntroduce="",favor_exercise=[])
+    assert request("POST",api+"/usercreate",json=profile).status_code==200
+    auth = request("POST",api+"/token",data=dict(username=email,password=marker))
+    auth.raise_for_status()
+    headers = {"Authorization":"Bearer "+auth.json()["access_token"]}
+    buffer = io.BytesIO()
+    Image.new("RGB",(1000,500),(1,2,3)).save(buffer,format="PNG")
+    files = {"file":("fixture.png",buffer.getvalue(),"image/png")}
+    assert request("POST",api+"/temp/images",files=files).status_code==401
+    response = request("POST",api+"/temp/images",files=files,headers=headers)
+    response.raise_for_status()
+    reference = response.json()["image"]
+    image_id = int(reference.rstrip("/").split("/")[-1])
+    read = request("GET",api+f"/images/{image_id}")
+    read.raise_for_status()
+    assert Image.open(io.BytesIO(read.content)).size==(900,450)
+    return dict(id=image_id,reference=reference,sha256=hashlib.sha256(read.content).hexdigest())
+
+
 def retrieve(data):
     r = request("GET",api+"/videos/"+data["name"])
     assert r.status_code == 200 and hashlib.sha256(r.content).hexdigest()==data["sha256"]
@@ -53,20 +78,33 @@ def retrieve(data):
 
 def admin_session(create):
     path = "/browser/server/obj/1/"
-    r = request("GET",admin+path,allow_redirects=False)
-    assert r.status_code in (302,401,403), ("anonymous",r.status_code)
-    for password,valid in ((marker,False),(os.environ["U7_PASSWORD"],True)):
+    def login_form():
         page = request("GET",admin+"/login")
         token = re.search(r'"csrfToken"\s*:\s*"([^"]+)"',page.text).group(1)
-        request("POST",admin+"/login",data={"email":"reviewer@example.com","password":password,"csrf_token":token,"language":"en"})
+        route = re.search(r'"loginUrl"\s*:\s*"([^"]+)"',page.text).group(1)
+        assert route == "/authenticate/login"
+        client.headers["X-pgA-CSRFToken"] = token
+        return route,token
+
+    route,token = login_form()
+    denied = request("GET",admin+path,allow_redirects=False)
+    assert denied.status_code in (302,401,403), ("anonymous",denied.status_code)
+    for password,valid in ((marker,False),(os.environ["U7_PASSWORD"],True)):
+        route,token = login_form()
+        login = request("POST",admin+route,data={"email":"reviewer@example.com","password":password,"csrf_token":token,"language":"en"})
+        if valid:
+            assert login.url.endswith("/browser/"), "expected authenticated browser"
+            util = request("GET",admin+"/browser/js/utils.js")
+            csrf = re.search(r"\['csrf_token'\]\s*=\s*'([^']+)'",util.text).group(1)
+            client.headers["X-pgA-CSRFToken"] = csrf
+        else:
+            assert not login.url.endswith("/browser/"), "invalid credential admitted"
+            login_form()
         listing = request("GET",admin+path,allow_redirects=False)
         if valid:
             assert listing.status_code==200 and "json" in listing.headers.get("Content-Type",""), ("login",listing.status_code)
         else:
             assert listing.status_code in (302,401,403), ("invalid password",listing.status_code)
-    util = request("GET",admin+"/browser/js/utils.js")
-    csrf = re.search(r"\['csrf_token'\]\s*=\s*'([^']+)'",util.text).group(1)
-    client.headers["X-pgA-CSRFToken"] = csrf
     token = os.environ["SUPERO_TEST_RUN_ID"]
     db = "supero_upgrade_test_"+token
     name = "fixture-"+token
@@ -91,6 +129,13 @@ if action == "root":
     result = root()
 elif action == "upload":
     result = upload()
+elif action == "upload_image":
+    result = upload_image()
+elif action == "read_image":
+    data = json.loads(sys.argv[2])
+    response = request("GET",api+"/images/"+str(int(data["id"])))
+    assert response.status_code==200 and hashlib.sha256(response.content).hexdigest()==data["sha256"]
+    result = {"reference":data["reference"],"retrieved_sha256":data["sha256"]}
 elif action == "retrieve":
     result = retrieve(json.loads(sys.argv[2]))
 elif action in ("register","reconnect"):
