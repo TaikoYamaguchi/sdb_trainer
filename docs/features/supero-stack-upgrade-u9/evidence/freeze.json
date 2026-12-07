@@ -1,0 +1,3590 @@
+{
+  "checked_utc": "2026-12-07T09:05:14.667461+00:00",
+  "original_direct": 79,
+  "direct": [
+    {
+      "name": "cached_network_image",
+      "registry": "pub",
+      "merged_candidate": "4.1.1",
+      "published": "4.1.1",
+      "applied": "4.1.1",
+      "source": "https://pub.dev/api/packages/cached_network_image"
+    },
+    {
+      "name": "carousel_slider",
+      "registry": "pub",
+      "merged_candidate": "5.1.2",
+      "published": "5.1.2",
+      "applied": "5.1.2",
+      "source": "https://pub.dev/api/packages/carousel_slider"
+    },
+    {
+      "name": "chips_choice",
+      "registry": "pub",
+      "merged_candidate": "3.0.1",
+      "published": "3.0.1",
+      "applied": "3.0.1",
+      "source": "https://pub.dev/api/packages/chips_choice"
+    },
+    {
+      "name": "circular_countdown_timer",
+      "registry": "pub",
+      "merged_candidate": "0.2.4",
+      "published": "0.2.4",
+      "applied": "0.2.4",
+      "source": "https://pub.dev/api/packages/circular_countdown_timer"
+    },
+    {
+      "name": "confetti",
+      "registry": "pub",
+      "merged_candidate": "0.8.0",
+      "published": "0.8.0",
+      "applied": "0.8.0",
+      "source": "https://pub.dev/api/packages/confetti"
+    },
+    {
+      "name": "cupertino_ui",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "1.1.7",
+      "applied": "1.1.7",
+      "source": "https://pub.dev/api/packages/cupertino_ui"
+    },
+    {
+      "name": "custom_sliding_segmented_control",
+      "registry": "pub",
+      "merged_candidate": "2.0.0",
+      "published": "2.0.0",
+      "applied": "2.0.0",
+      "source": "https://pub.dev/api/packages/custom_sliding_segmented_control"
+    },
+    {
+      "name": "device_info_plus",
+      "registry": "pub",
+      "merged_candidate": "13.3.0",
+      "published": "13.3.0",
+      "applied": "13.3.0",
+      "source": "https://pub.dev/api/packages/device_info_plus"
+    },
+    {
+      "name": "dio",
+      "registry": "pub",
+      "merged_candidate": "5.11.1",
+      "published": "5.11.1",
+      "applied": "5.11.1",
+      "source": "https://pub.dev/api/packages/dio"
+    },
+    {
+      "name": "expandable",
+      "registry": "pub",
+      "merged_candidate": "5.0.1",
+      "published": "5.0.1",
+      "applied": "5.0.1",
+      "source": "https://pub.dev/api/packages/expandable"
+    },
+    {
+      "name": "file_picker",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "13.5.0",
+      "applied": "13.4.1",
+      "source": "https://pub.dev/api/packages/file_picker"
+    },
+    {
+      "name": "firebase_analytics",
+      "registry": "pub",
+      "merged_candidate": "13.1.0",
+      "published": "13.1.0",
+      "applied": "13.1.0",
+      "source": "https://pub.dev/api/packages/firebase_analytics"
+    },
+    {
+      "name": "firebase_analytics_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "6.1.0",
+      "applied": "6.1.0",
+      "source": "https://pub.dev/api/packages/firebase_analytics_platform_interface"
+    },
+    {
+      "name": "firebase_auth",
+      "registry": "pub",
+      "merged_candidate": "7.1.0",
+      "published": "7.1.0",
+      "applied": "7.1.0",
+      "source": "https://pub.dev/api/packages/firebase_auth"
+    },
+    {
+      "name": "firebase_core",
+      "registry": "pub",
+      "merged_candidate": "5.2.0",
+      "published": "5.2.0",
+      "applied": "5.2.0",
+      "source": "https://pub.dev/api/packages/firebase_core"
+    },
+    {
+      "name": "firebase_core_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "8.2.0",
+      "applied": "8.2.0",
+      "source": "https://pub.dev/api/packages/firebase_core_platform_interface"
+    },
+    {
+      "name": "firebase_messaging",
+      "registry": "pub",
+      "merged_candidate": "17.1.0",
+      "published": "17.1.0",
+      "applied": "17.1.0",
+      "source": "https://pub.dev/api/packages/firebase_messaging"
+    },
+    {
+      "name": "firebase_messaging_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "4.12.0",
+      "applied": "4.12.0",
+      "source": "https://pub.dev/api/packages/firebase_messaging_platform_interface"
+    },
+    {
+      "name": "fl_chart",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "1.3.2",
+      "applied": "1.3.2",
+      "source": "https://pub.dev/api/packages/fl_chart"
+    },
+    {
+      "name": "flutter_cache_manager",
+      "registry": "pub",
+      "merged_candidate": "3.5.0",
+      "published": "3.5.0",
+      "applied": "3.5.0",
+      "source": "https://pub.dev/api/packages/flutter_cache_manager"
+    },
+    {
+      "name": "flutter_email_sender",
+      "registry": "pub",
+      "merged_candidate": "11.2.0",
+      "published": "11.2.0",
+      "applied": "11.2.0",
+      "source": "https://pub.dev/api/packages/flutter_email_sender"
+    },
+    {
+      "name": "flutter_flip_card",
+      "registry": "pub",
+      "merged_candidate": "1.1.1",
+      "published": "1.1.1",
+      "applied": "1.1.1",
+      "source": "https://pub.dev/api/packages/flutter_flip_card"
+    },
+    {
+      "name": "flutter_keyboard_visibility",
+      "registry": "pub",
+      "merged_candidate": "7.0.1",
+      "published": "7.0.1",
+      "applied": "7.0.1",
+      "source": "https://pub.dev/api/packages/flutter_keyboard_visibility"
+    },
+    {
+      "name": "flutter_lints",
+      "registry": "pub",
+      "merged_candidate": "6.0.0",
+      "published": "6.0.0",
+      "applied": "6.0.0",
+      "source": "https://pub.dev/api/packages/flutter_lints"
+    },
+    {
+      "name": "flutter_local_notifications",
+      "registry": "pub",
+      "merged_candidate": "23.0.4",
+      "published": "23.0.4",
+      "applied": "23.0.4",
+      "source": "https://pub.dev/api/packages/flutter_local_notifications"
+    },
+    {
+      "name": "flutter_secure_storage",
+      "registry": "pub",
+      "merged_candidate": "11.2.0",
+      "published": "11.2.0",
+      "applied": "11.2.0+supero.1",
+      "source": "https://pub.dev/api/packages/flutter_secure_storage"
+    },
+    {
+      "name": "flutter_slidable",
+      "registry": "pub",
+      "merged_candidate": "5.2.0",
+      "published": "5.2.0",
+      "applied": "5.2.0",
+      "source": "https://pub.dev/api/packages/flutter_slidable"
+    },
+    {
+      "name": "flutter_svg",
+      "registry": "pub",
+      "merged_candidate": "2.5.1",
+      "published": "2.5.1",
+      "applied": "2.5.1",
+      "source": "https://pub.dev/api/packages/flutter_svg"
+    },
+    {
+      "name": "fluttertoast",
+      "registry": "pub",
+      "merged_candidate": "10.0.3",
+      "published": "10.0.3",
+      "applied": "10.0.3",
+      "source": "https://pub.dev/api/packages/fluttertoast"
+    },
+    {
+      "name": "google_mobile_ads",
+      "registry": "pub",
+      "merged_candidate": "9.2.0",
+      "published": "9.2.0",
+      "applied": "9.2.0",
+      "source": "https://pub.dev/api/packages/google_mobile_ads"
+    },
+    {
+      "name": "google_sign_in",
+      "registry": "pub",
+      "merged_candidate": "7.2.0",
+      "published": "7.2.0",
+      "applied": "7.2.0",
+      "source": "https://pub.dev/api/packages/google_sign_in"
+    },
+    {
+      "name": "html",
+      "registry": "pub",
+      "merged_candidate": "0.15.7",
+      "published": "0.15.7",
+      "applied": "0.15.7",
+      "source": "https://pub.dev/api/packages/html"
+    },
+    {
+      "name": "html_editor_enhanced",
+      "registry": "pub",
+      "merged_candidate": "2.7.1",
+      "published": "2.7.1",
+      "applied": null,
+      "source": "https://pub.dev/api/packages/html_editor_enhanced"
+    },
+    {
+      "name": "http",
+      "registry": "pub",
+      "merged_candidate": "1.6.0",
+      "published": "1.6.0",
+      "applied": "1.6.0",
+      "source": "https://pub.dev/api/packages/http"
+    },
+    {
+      "name": "image",
+      "registry": "pub",
+      "merged_candidate": "4.13.1",
+      "published": "4.13.1",
+      "applied": "4.13.1",
+      "source": "https://pub.dev/api/packages/image"
+    },
+    {
+      "name": "image_picker",
+      "registry": "pub",
+      "merged_candidate": "1.2.4",
+      "published": "1.2.4",
+      "applied": "1.2.4",
+      "source": "https://pub.dev/api/packages/image_picker"
+    },
+    {
+      "name": "image_picker_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "2.11.2",
+      "applied": "2.11.2",
+      "source": "https://pub.dev/api/packages/image_picker_platform_interface"
+    },
+    {
+      "name": "in_app_review",
+      "registry": "pub",
+      "merged_candidate": "2.0.12",
+      "published": "2.0.12",
+      "applied": "2.0.12",
+      "source": "https://pub.dev/api/packages/in_app_review"
+    },
+    {
+      "name": "intl",
+      "registry": "pub",
+      "merged_candidate": "0.20.3",
+      "published": "0.20.3",
+      "applied": "0.20.3",
+      "source": "https://pub.dev/api/packages/intl"
+    },
+    {
+      "name": "just_the_tooltip",
+      "registry": "pub",
+      "merged_candidate": "0.0.12",
+      "published": "0.0.12",
+      "applied": "0.0.12",
+      "source": "https://pub.dev/api/packages/just_the_tooltip"
+    },
+    {
+      "name": "kakao_flutter_sdk",
+      "registry": "pub",
+      "merged_candidate": "2.1.0",
+      "published": "2.1.0",
+      "applied": "2.1.0",
+      "source": "https://pub.dev/api/packages/kakao_flutter_sdk"
+    },
+    {
+      "name": "launch_review",
+      "registry": "pub",
+      "merged_candidate": "3.0.1",
+      "published": "3.0.1",
+      "applied": null,
+      "source": "https://pub.dev/api/packages/launch_review"
+    },
+    {
+      "name": "like_button",
+      "registry": "pub",
+      "merged_candidate": "2.1.0",
+      "published": "2.1.0",
+      "applied": "2.1.0",
+      "source": "https://pub.dev/api/packages/like_button"
+    },
+    {
+      "name": "material_ui",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "1.12.0",
+      "applied": "1.12.0",
+      "source": "https://pub.dev/api/packages/material_ui"
+    },
+    {
+      "name": "package_info_plus",
+      "registry": "pub",
+      "merged_candidate": "10.2.2",
+      "published": "10.2.2",
+      "applied": "10.2.2",
+      "source": "https://pub.dev/api/packages/package_info_plus"
+    },
+    {
+      "name": "percent_indicator",
+      "registry": "pub",
+      "merged_candidate": "4.2.5",
+      "published": "4.2.5",
+      "applied": "4.2.5",
+      "source": "https://pub.dev/api/packages/percent_indicator"
+    },
+    {
+      "name": "permission_handler",
+      "registry": "pub",
+      "merged_candidate": "13.0.2",
+      "published": "13.0.2",
+      "applied": "13.0.2",
+      "source": "https://pub.dev/api/packages/permission_handler"
+    },
+    {
+      "name": "provider",
+      "registry": "pub",
+      "merged_candidate": "6.1.5+1",
+      "published": "6.1.5+1",
+      "applied": "6.1.5+1",
+      "source": "https://pub.dev/api/packages/provider"
+    },
+    {
+      "name": "share_plus",
+      "registry": "pub",
+      "merged_candidate": "13.3.1",
+      "published": "13.3.1",
+      "applied": "13.3.1",
+      "source": "https://pub.dev/api/packages/share_plus"
+    },
+    {
+      "name": "shared_preferences",
+      "registry": "pub",
+      "merged_candidate": "2.5.6",
+      "published": "2.5.6",
+      "applied": "2.5.6",
+      "source": "https://pub.dev/api/packages/shared_preferences"
+    },
+    {
+      "name": "sign_in_with_apple",
+      "registry": "pub",
+      "merged_candidate": "8.2.0",
+      "published": "8.2.0",
+      "applied": "8.2.0",
+      "source": "https://pub.dev/api/packages/sign_in_with_apple"
+    },
+    {
+      "name": "smooth_page_indicator",
+      "registry": "pub",
+      "merged_candidate": "3.0.0",
+      "published": "3.0.0",
+      "applied": "3.0.0",
+      "source": "https://pub.dev/api/packages/smooth_page_indicator"
+    },
+    {
+      "name": "step_progress_indicator",
+      "registry": "pub",
+      "merged_candidate": "1.0.2",
+      "published": "1.0.2",
+      "applied": "1.0.2",
+      "source": "https://pub.dev/api/packages/step_progress_indicator"
+    },
+    {
+      "name": "syncfusion_flutter_charts",
+      "registry": "pub",
+      "merged_candidate": "35.2.15",
+      "published": "35.2.15",
+      "applied": null,
+      "source": "https://pub.dev/api/packages/syncfusion_flutter_charts"
+    },
+    {
+      "name": "table_calendar",
+      "registry": "pub",
+      "merged_candidate": "3.3.0",
+      "published": "3.3.0",
+      "applied": "3.3.0",
+      "source": "https://pub.dev/api/packages/table_calendar"
+    },
+    {
+      "name": "transition",
+      "registry": "pub",
+      "merged_candidate": "2.0.2",
+      "published": "2.0.2",
+      "applied": "2.0.2",
+      "source": "https://pub.dev/api/packages/transition"
+    },
+    {
+      "name": "tutorial",
+      "registry": "pub",
+      "merged_candidate": "1.0.9",
+      "published": "1.0.9",
+      "applied": "1.0.9",
+      "source": "https://pub.dev/api/packages/tutorial"
+    },
+    {
+      "name": "typicons_flutter",
+      "registry": "pub",
+      "merged_candidate": "0.5.0",
+      "published": "0.5.0",
+      "applied": "0.5.0",
+      "source": "https://pub.dev/api/packages/typicons_flutter"
+    },
+    {
+      "name": "url_launcher",
+      "registry": "pub",
+      "merged_candidate": "6.3.3",
+      "published": "6.3.3",
+      "applied": "6.3.3",
+      "source": "https://pub.dev/api/packages/url_launcher"
+    },
+    {
+      "name": "url_launcher_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "2.3.2",
+      "applied": "2.3.2",
+      "source": "https://pub.dev/api/packages/url_launcher_platform_interface"
+    },
+    {
+      "name": "vibration",
+      "registry": "pub",
+      "merged_candidate": "3.3.0",
+      "published": "3.3.0",
+      "applied": "3.3.0",
+      "source": "https://pub.dev/api/packages/vibration"
+    },
+    {
+      "name": "webview_flutter",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "4.14.1",
+      "applied": "4.14.1",
+      "source": "https://pub.dev/api/packages/webview_flutter"
+    },
+    {
+      "name": "webview_flutter_platform_interface",
+      "registry": "pub",
+      "merged_candidate": null,
+      "published": "2.15.1",
+      "applied": "2.15.1",
+      "source": "https://pub.dev/api/packages/webview_flutter_platform_interface"
+    },
+    {
+      "name": "zoom_pinch_overlay",
+      "registry": "pub",
+      "merged_candidate": "1.4.3",
+      "published": "1.4.3",
+      "applied": "1.4.3",
+      "source": "https://pub.dev/api/packages/zoom_pinch_overlay"
+    },
+    {
+      "name": "Authlib",
+      "registry": "pypi",
+      "merged_candidate": "1.9.11",
+      "published": "1.9.11",
+      "applied": "1.9.11",
+      "source": "https://pypi.org/pypi/Authlib/json"
+    },
+    {
+      "name": "Jinja2",
+      "registry": "pypi",
+      "merged_candidate": "3.1.6",
+      "published": "3.1.6",
+      "applied": "3.1.6",
+      "source": "https://pypi.org/pypi/Jinja2/json"
+    },
+    {
+      "name": "Pillow",
+      "registry": "pypi",
+      "merged_candidate": "13.0.0",
+      "published": "13.0.0",
+      "applied": "13.0.0",
+      "source": "https://pypi.org/pypi/Pillow/json"
+    },
+    {
+      "name": "PyJWT",
+      "registry": "pypi",
+      "merged_candidate": "2.15.1",
+      "published": "2.15.1",
+      "applied": "2.15.1",
+      "source": "https://pypi.org/pypi/PyJWT/json"
+    },
+    {
+      "name": "SQLAlchemy",
+      "registry": "pypi",
+      "merged_candidate": "2.1.10",
+      "published": "2.1.10",
+      "applied": "2.1.10",
+      "source": "https://pypi.org/pypi/SQLAlchemy/json"
+    },
+    {
+      "name": "aiofiles",
+      "registry": "pypi",
+      "merged_candidate": "25.1.0",
+      "published": "25.1.0",
+      "applied": "25.1.0",
+      "source": "https://pypi.org/pypi/aiofiles/json"
+    },
+    {
+      "name": "alembic",
+      "registry": "pypi",
+      "merged_candidate": "1.20.1",
+      "published": "1.20.1",
+      "applied": "1.20.1",
+      "source": "https://pypi.org/pypi/alembic/json"
+    },
+    {
+      "name": "bcrypt",
+      "registry": "pypi",
+      "merged_candidate": "5.1.0",
+      "published": "5.1.0",
+      "applied": "5.1.0",
+      "source": "https://pypi.org/pypi/bcrypt/json"
+    },
+    {
+      "name": "celery",
+      "registry": "pypi",
+      "merged_candidate": "5.7.0",
+      "published": "5.7.0",
+      "applied": "5.7.0",
+      "source": "https://pypi.org/pypi/celery/json"
+    },
+    {
+      "name": "fastapi",
+      "registry": "pypi",
+      "merged_candidate": "0.165.2",
+      "published": "0.165.2",
+      "applied": "0.165.2",
+      "source": "https://pypi.org/pypi/fastapi/json"
+    },
+    {
+      "name": "firebase_admin",
+      "registry": "pypi",
+      "merged_candidate": "7.8.0",
+      "published": "7.8.0",
+      "applied": "7.8.0",
+      "source": "https://pypi.org/pypi/firebase_admin/json",
+      "httpx_requirement": [
+        "httpx[http2]==0.28.1"
+      ]
+    },
+    {
+      "name": "httpx",
+      "registry": "pypi",
+      "merged_candidate": "0.29.0",
+      "published": "0.29.0",
+      "applied": "0.28.1",
+      "source": "https://pypi.org/pypi/httpx/json"
+    },
+    {
+      "name": "ipython",
+      "registry": "pypi",
+      "merged_candidate": "9.19.1",
+      "published": "9.19.1",
+      "applied": "9.19.1",
+      "source": "https://pypi.org/pypi/ipython/json"
+    },
+    {
+      "name": "itsdangerous",
+      "registry": "pypi",
+      "merged_candidate": "2.2.0",
+      "published": "2.2.0",
+      "applied": "2.2.0",
+      "source": "https://pypi.org/pypi/itsdangerous/json"
+    },
+    {
+      "name": "passlib",
+      "registry": "pypi",
+      "merged_candidate": "1.9.6",
+      "published": "1.9.6",
+      "applied": "1.9.6",
+      "source": "https://pypi.org/pypi/passlib/json"
+    },
+    {
+      "name": "psycopg2",
+      "registry": "pypi",
+      "merged_candidate": "2.9.13",
+      "published": "2.9.13",
+      "applied": "2.9.13",
+      "source": "https://pypi.org/pypi/psycopg2/json"
+    },
+    {
+      "name": "pydantic",
+      "registry": "pypi",
+      "merged_candidate": "2.14.4",
+      "published": "2.14.4",
+      "applied": "2.14.4",
+      "source": "https://pypi.org/pypi/pydantic/json"
+    },
+    {
+      "name": "pytest",
+      "registry": "pypi",
+      "merged_candidate": "9.2.0",
+      "published": "9.2.0",
+      "applied": "9.2.0",
+      "source": "https://pypi.org/pypi/pytest/json"
+    },
+    {
+      "name": "python-multipart",
+      "registry": "pypi",
+      "merged_candidate": "0.0.34",
+      "published": "0.0.34",
+      "applied": "0.0.34",
+      "source": "https://pypi.org/pypi/python-multipart/json"
+    },
+    {
+      "name": "pytz",
+      "registry": "pypi",
+      "merged_candidate": "2026.6",
+      "published": "2026.6",
+      "applied": "2026.6",
+      "source": "https://pypi.org/pypi/pytz/json"
+    },
+    {
+      "name": "redis",
+      "registry": "pypi",
+      "merged_candidate": "8.2.0",
+      "published": "8.2.0",
+      "applied": "8.2.0",
+      "source": "https://pypi.org/pypi/redis/json"
+    },
+    {
+      "name": "requests",
+      "registry": "pypi",
+      "merged_candidate": "2.34.2",
+      "published": "2.34.2",
+      "applied": "2.34.2",
+      "source": "https://pypi.org/pypi/requests/json"
+    },
+    {
+      "name": "sqlakeyset",
+      "registry": "pypi",
+      "merged_candidate": "2.0.1796008381",
+      "published": "2.0.1796008381",
+      "applied": "2.0.1796008381",
+      "source": "https://pypi.org/pypi/sqlakeyset/json"
+    },
+    {
+      "name": "sqlalchemy-utils",
+      "registry": "pypi",
+      "merged_candidate": "0.43.0",
+      "published": "0.43.0",
+      "applied": "0.43.0",
+      "source": "https://pypi.org/pypi/sqlalchemy-utils/json"
+    },
+    {
+      "name": "twilio",
+      "registry": "pypi",
+      "merged_candidate": "9.14.0",
+      "published": "9.14.0",
+      "applied": "9.14.0",
+      "source": "https://pypi.org/pypi/twilio/json"
+    },
+    {
+      "name": "uvicorn",
+      "registry": "pypi",
+      "merged_candidate": "0.55.0",
+      "published": "0.55.0",
+      "applied": "0.55.0",
+      "source": "https://pypi.org/pypi/uvicorn/json"
+    }
+  ],
+  "inputs_sha256": {
+    "flutter/pubspec.lock": "b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca",
+    "flutter/ios/Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+    "flutter/pubspec.yaml": "8e5ecdccfd99e043ce5321721d513810e3787c229bd63634fc0368c138719281",
+    "flutter/.flutter-version": "72959e8e7491e8ab6d1dffa4ea690fa339c1667fc540fbdaebfe6e33e58d9266",
+    "backend/Dockerfile": "043e63a1016b0ee06d7e769172981ac28eb2722010209420f9c77b5b2c071ebf",
+    "backend/requirements.txt": "a8763d4136f43ae4d98c0c6eb0454a252ea132423fdd31cdc749a355480f664f",
+    "docker-compose.yml": "3c720db80ef52963e9d9720ceb3cd6bdbbc3e5d023706f787d67aa7755789634",
+    "docker-compose.dev.yml": "5975b0db67e4dfe636cc1cba5f59fe0b775240065af0b4a294f90dd86657bd77",
+    "docker-compose.prod.yml": "8e4d6992dd1e4f7b51bddcce78cc71a1a66579a92f5f2d24737e52fbd9e37b1f",
+    "flutter/android/settings.gradle": "065a31e6c2d611138986de0fb1409edf0276acc124f6e1aba412bd2df3795586",
+    "flutter/android/app/build.gradle": "3ccb064bec49803b8347c5fdab464dba927e4987fce7df73a4cb59ddd7d61935",
+    "flutter/android/gradle/wrapper/gradle-wrapper.properties": "93b4f2c5ddcfc9e6f630fc7e004b31b389695cd0228be6da42e196e5d4af7acb",
+    "flutter/android/app/gradle/wrapper/gradle-wrapper.properties": "93b4f2c5ddcfc9e6f630fc7e004b31b389695cd0228be6da42e196e5d4af7acb"
+  },
+  "pod_install": [
+    {
+      "AppAuth (3.0.0)": [
+        "AppAuth/Core (= 3.0.0)",
+        "AppAuth/ExternalUserAgent (= 3.0.0)"
+      ]
+    },
+    "AppAuth/Core (3.0.0)",
+    {
+      "AppAuth/ExternalUserAgent (3.0.0)": [
+        "AppAuth/Core"
+      ]
+    },
+    {
+      "AppCheckCore (11.3.2)": [
+        "GoogleUtilities/Environment (~> 8.0)",
+        "GoogleUtilities/UserDefaults (~> 8.0)",
+        "PromisesObjC (~> 2.4)",
+        "PromisesSwift (~> 2.4)",
+        "RecaptchaInterop (~> 101.0)"
+      ]
+    },
+    {
+      "device_info_plus (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "file_picker_darwin (1.0.0)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    },
+    {
+      "Firebase/Auth (12.19.3)": [
+        "Firebase/CoreOnly",
+        "FirebaseAuth (~> 12.19.0)"
+      ]
+    },
+    {
+      "Firebase/CoreOnly (12.19.3)": [
+        "FirebaseCore (~> 12.19.3)"
+      ]
+    },
+    {
+      "Firebase/Messaging (12.19.3)": [
+        "Firebase/CoreOnly",
+        "FirebaseMessaging (~> 12.19.0)"
+      ]
+    },
+    {
+      "firebase_analytics (13.1.0)": [
+        "firebase_core",
+        "FirebaseAnalytics (~> 12.19.0)",
+        "Flutter"
+      ]
+    },
+    {
+      "firebase_auth (7.1.0)": [
+        "Firebase/Auth (= 12.19.3)",
+        "firebase_core",
+        "Flutter"
+      ]
+    },
+    {
+      "firebase_core (5.2.0)": [
+        "Firebase/CoreOnly (= 12.19.3)",
+        "Flutter"
+      ]
+    },
+    {
+      "firebase_messaging (17.1.0)": [
+        "Firebase/Messaging (= 12.19.3)",
+        "firebase_core",
+        "Flutter"
+      ]
+    },
+    {
+      "FirebaseAnalytics (12.19.0)": [
+        "FirebaseAnalytics/Default (= 12.19.0)",
+        "FirebaseCore (~> 12.19.0)",
+        "FirebaseInstallations (~> 12.19.0)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/MethodSwizzler (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "GoogleUtilities/NSData+zlib (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    {
+      "FirebaseAnalytics/Default (12.19.0)": [
+        "FirebaseCore (~> 12.19.0)",
+        "FirebaseInstallations (~> 12.19.0)",
+        "GoogleAppMeasurement/Default (= 12.19.0)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/MethodSwizzler (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "GoogleUtilities/NSData+zlib (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    "FirebaseAppCheckInterop (12.19.0)",
+    {
+      "FirebaseAuth (12.19.0)": [
+        "FirebaseAppCheckInterop (~> 12.19.0)",
+        "FirebaseAuthInterop (~> 12.19.0)",
+        "FirebaseCore (~> 12.19.0)",
+        "FirebaseCoreExtension (~> 12.19.0)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/Environment (~> 8.1)",
+        "GTMSessionFetcher/Core (< 6.0, >= 3.4)",
+        "RecaptchaInterop (~> 101.0)"
+      ]
+    },
+    "FirebaseAuthInterop (12.19.0)",
+    {
+      "FirebaseCore (12.19.3)": [
+        "FirebaseCoreInternal (~> 12.19.0)",
+        "GoogleUtilities/Environment (~> 8.1)",
+        "GoogleUtilities/Logger (~> 8.1)"
+      ]
+    },
+    {
+      "FirebaseCoreExtension (12.19.0)": [
+        "FirebaseCore (~> 12.19.0)"
+      ]
+    },
+    {
+      "FirebaseCoreInternal (12.19.0)": [
+        "GoogleUtilities/NSData+zlib (~> 8.1)"
+      ]
+    },
+    {
+      "FirebaseInstallations (12.19.0)": [
+        "FirebaseCore (~> 12.19.0)",
+        "GoogleUtilities/Environment (~> 8.1)",
+        "GoogleUtilities/UserDefaults (~> 8.1)",
+        "PromisesObjC (~> 2.4)"
+      ]
+    },
+    {
+      "FirebaseMessaging (12.19.0)": [
+        "FirebaseCore (~> 12.19.0)",
+        "FirebaseInstallations (~> 12.19.0)",
+        "GoogleDataTransport (~> 10.1)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/Environment (~> 8.1)",
+        "GoogleUtilities/Reachability (~> 8.1)",
+        "GoogleUtilities/UserDefaults (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    "Flutter (1.0.0)",
+    {
+      "flutter_email_sender_method_channel (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "flutter_keyboard_visibility (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "flutter_local_notifications (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "flutter_secure_storage_darwin (10.0.0)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    },
+    {
+      "fluttertoast (0.0.2)": [
+        "Flutter"
+      ]
+    },
+    {
+      "Google-Mobile-Ads-SDK (13.13.0)": [
+        "GoogleUserMessagingPlatform (>= 1.1)"
+      ]
+    },
+    {
+      "google_mobile_ads (9.2.0)": [
+        "Flutter",
+        "Google-Mobile-Ads-SDK (~> 13.11)",
+        "webview_flutter_wkwebview"
+      ]
+    },
+    {
+      "google_sign_in_ios (0.0.1)": [
+        "Flutter",
+        "FlutterMacOS",
+        "GoogleSignIn (< 11.0, >= 9.0)",
+        "GTMSessionFetcher (>= 3.4.0)"
+      ]
+    },
+    {
+      "GoogleAdsOnDeviceConversion (3.7.0)": [
+        "GoogleUtilities/Environment (~> 8.1)",
+        "GoogleUtilities/Logger (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    {
+      "GoogleAppMeasurement/Core (12.19.0)": [
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/MethodSwizzler (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "GoogleUtilities/NSData+zlib (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    {
+      "GoogleAppMeasurement/Default (12.19.0)": [
+        "GoogleAdsOnDeviceConversion (~> 3.7.0)",
+        "GoogleAppMeasurement/Core (= 12.19.0)",
+        "GoogleAppMeasurement/IdentitySupport (= 12.19.0)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/MethodSwizzler (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "GoogleUtilities/NSData+zlib (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    {
+      "GoogleAppMeasurement/IdentitySupport (12.19.0)": [
+        "GoogleAppMeasurement/Core (= 12.19.0)",
+        "GoogleUtilities/AppDelegateSwizzler (~> 8.1)",
+        "GoogleUtilities/MethodSwizzler (~> 8.1)",
+        "GoogleUtilities/Network (~> 8.1)",
+        "GoogleUtilities/NSData+zlib (~> 8.1)",
+        "nanopb (~> 3.30910.0)"
+      ]
+    },
+    {
+      "GoogleDataTransport (10.1.1)": [
+        "nanopb (~> 3.30910.0)",
+        "PromisesObjC (~> 2.4)"
+      ]
+    },
+    {
+      "GoogleSignIn (10.1.0)": [
+        "AppAuth (~> 3.0)",
+        "AppCheckCore (< 13.0, >= 11.0)",
+        "GTMAppAuth (~> 6.0)",
+        "GTMSessionFetcher/Core (< 6.0, >= 3.3)"
+      ]
+    },
+    "GoogleUserMessagingPlatform (3.1.0)",
+    {
+      "GoogleUtilities/AppDelegateSwizzler (8.1.5)": [
+        "GoogleUtilities/Environment",
+        "GoogleUtilities/Logger",
+        "GoogleUtilities/Network",
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GoogleUtilities/Environment (8.1.5)": [
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GoogleUtilities/Logger (8.1.5)": [
+        "GoogleUtilities/Environment",
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GoogleUtilities/MethodSwizzler (8.1.5)": [
+        "GoogleUtilities/Logger",
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GoogleUtilities/Network (8.1.5)": [
+        "GoogleUtilities/Logger",
+        "GoogleUtilities/NSData+zlib",
+        "GoogleUtilities/Privacy",
+        "GoogleUtilities/Reachability"
+      ]
+    },
+    {
+      "GoogleUtilities/NSData+zlib (8.1.5)": [
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    "GoogleUtilities/Privacy (8.1.5)",
+    {
+      "GoogleUtilities/Reachability (8.1.5)": [
+        "GoogleUtilities/Logger",
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GoogleUtilities/UserDefaults (8.1.5)": [
+        "GoogleUtilities/Logger",
+        "GoogleUtilities/Privacy"
+      ]
+    },
+    {
+      "GTMAppAuth (6.0.0)": [
+        "AppAuth/Core (~> 3.0)",
+        "GTMSessionFetcher/Core (< 6.0, >= 3.3)"
+      ]
+    },
+    {
+      "GTMSessionFetcher (5.3.1)": [
+        "GTMSessionFetcher/Full (= 5.3.1)"
+      ]
+    },
+    "GTMSessionFetcher/Core (5.3.1)",
+    {
+      "GTMSessionFetcher/Full (5.3.1)": [
+        "GTMSessionFetcher/Core"
+      ]
+    },
+    {
+      "image_picker_ios (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "in_app_review (2.0.0)": [
+        "Flutter"
+      ]
+    },
+    {
+      "kakao_flutter_sdk_auth (2.1.0)": [
+        "Flutter"
+      ]
+    },
+    {
+      "kakao_flutter_sdk_common (2.1.0)": [
+        "Flutter"
+      ]
+    },
+    {
+      "nanopb (3.30910.0)": [
+        "nanopb/decode (= 3.30910.0)",
+        "nanopb/encode (= 3.30910.0)"
+      ]
+    },
+    "nanopb/decode (3.30910.0)",
+    "nanopb/encode (3.30910.0)",
+    {
+      "package_info_plus (0.4.5)": [
+        "Flutter"
+      ]
+    },
+    {
+      "permission_handler_apple (9.4.8)": [
+        "Flutter"
+      ]
+    },
+    "PromisesObjC (2.4.1)",
+    {
+      "PromisesSwift (2.4.1)": [
+        "PromisesObjC (= 2.4.1)"
+      ]
+    },
+    "RecaptchaInterop (101.0.0)",
+    {
+      "share_plus (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "shared_preferences_foundation (0.0.1)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    },
+    {
+      "sign_in_with_apple (0.0.1)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    },
+    {
+      "sqflite_darwin (0.0.4)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    },
+    {
+      "url_launcher_ios (0.0.1)": [
+        "Flutter"
+      ]
+    },
+    {
+      "vibration (3.0.0)": [
+        "Flutter"
+      ]
+    },
+    {
+      "webview_flutter_wkwebview (0.0.1)": [
+        "Flutter",
+        "FlutterMacOS"
+      ]
+    }
+  ],
+  "pod_checksums": {
+    "AppAuth": "b19b479e4e20f31869ce3fc2302312dc3fce98b8",
+    "AppCheckCore": "be8fce5469f68d7f6a29aa94b25f097409ff7fdc",
+    "device_info_plus": "21fcca2080fbcd348be798aa36c3e5ed849eefbe",
+    "file_picker_darwin": "4c2b9a50ea44cb3b071381ea0cf48591bdd80251",
+    "Firebase": "e3c5ab38229ae085490d02398d97b9f5374bbe6e",
+    "firebase_analytics": "265eecffd23abea7c79d2efb5f84094eb2767afa",
+    "firebase_auth": "4ad937c83288c4881e7630880cc68b816fae3238",
+    "firebase_core": "3dfbdbe1869428da5f0f89dc721c4ab9998357ac",
+    "firebase_messaging": "ce26daf5b0a5b59b3819f438a39daf858a361ed5",
+    "FirebaseAnalytics": "e9f8c369447e453da23f0455a06e4910bad10de0",
+    "FirebaseAppCheckInterop": "bd4b791ffaed7ae719304af6369d243ddee5e4a0",
+    "FirebaseAuth": "8c38236f67e5e3dd6aacf3e0c46b3eed31e9c820",
+    "FirebaseAuthInterop": "f1ad187a0052276ad49a990538accfdf36fc595d",
+    "FirebaseCore": "ab948de5d99e69aeed3cd6f5ace263ce795b2559",
+    "FirebaseCoreExtension": "201c78d7491a273d61d8afbf491214276a951e6d",
+    "FirebaseCoreInternal": "656b1c2fd5a1c5976183dc54b73deda78fb26ee3",
+    "FirebaseInstallations": "f70a49eed611f5602f373e40974b3b01556ac217",
+    "FirebaseMessaging": "c15f48126adbe8b4d3238a5e1fa24bab3ad3e472",
+    "Flutter": "71a624a5bc0c04062bf19101d501e466baf2fb47",
+    "flutter_email_sender_method_channel": "3cdf55e371535e9dbda4a6c6284deea9185635f7",
+    "flutter_keyboard_visibility": "0486dadf8b88700306b906d6521a6f38ca3b33ba",
+    "flutter_local_notifications": "643a3eda1ce1c0599413ca31672536d423dee214",
+    "flutter_secure_storage_darwin": "46e401699982ee74142909676535e0f6a7321e58",
+    "fluttertoast": "1a1c71b9fbdf68f5fef34d2c548d5038ac51c0ea",
+    "Google-Mobile-Ads-SDK": "868e0a62cf09e990ce7ac0a593072857a1ba83a3",
+    "google_mobile_ads": "2d3c1fe797954fe6a4103b74eff2375c08eab20e",
+    "google_sign_in_ios": "806534db1c1dd465bbc8c1f495bdf7c69cf6f08f",
+    "GoogleAdsOnDeviceConversion": "41f168313b305040f4af27093d3c0af5ba46a9a3",
+    "GoogleAppMeasurement": "f2f676480e4c97936df934aa181bc29caea46975",
+    "GoogleDataTransport": "a24e58982ab3ba2f64d79613e027fe7f57e88539",
+    "GoogleSignIn": "6c0681460b202440022a4029ac0cbd71ef72068f",
+    "GoogleUserMessagingPlatform": "befe603da6501006420c206222acd449bba45a9c",
+    "GoogleUtilities": "7dc09b3fa9ecb5c2298b952313d14628b61b9da3",
+    "GTMAppAuth": "d5a53b9611d30bb40d92293f72f12c3ac3a08321",
+    "GTMSessionFetcher": "a6d2b2aa203485893d4511ff64642dc811f7c09f",
+    "image_picker_ios": "872ad7b7cb44bf470e7324191b51ee0e26f45cb9",
+    "in_app_review": "7dd1ea365263f834b8464673f9df72c80c17c937",
+    "kakao_flutter_sdk_auth": "1f222ff4735c0229aa4a3a49c1e35a5595da603f",
+    "kakao_flutter_sdk_common": "ec07067489eb7f13396845ccbeefed8d25fcce49",
+    "nanopb": "fad817b59e0457d11a5dfbde799381cd727c1275",
+    "package_info_plus": "af8e2ca6888548050f16fa2f1938db7b5a5df499",
+    "permission_handler_apple": "92d754bbaa7361d436db2d6c3c1c2a0fdcec462e",
+    "PromisesObjC": "752c3227f599e3467650e47ea36f433eeb10c273",
+    "PromisesSwift": "217dea0fd5d2ad65222a109c48698add13cc1c5b",
+    "RecaptchaInterop": "11e0b637842dfb48308d242afc3f448062325aba",
+    "share_plus": "eccd7beb7cea61271aeed1800e8ccb2b952c0c7f",
+    "shared_preferences_foundation": "a7c3904f2dedb3701dd1903cb152ef5e7df92422",
+    "sign_in_with_apple": "5e34677a4e74c5f42760f41b3bbe05343e84d171",
+    "sqflite_darwin": "20b2a3a3b70e43edae938624ce550a3cbf66a3d0",
+    "url_launcher_ios": "7a95fa5b60cc718a708b8f2966718e93db0cef1b",
+    "vibration": "ca8104a8875b9c493e15b21b04e456befd0ff6eb",
+    "webview_flutter_wkwebview": "8ebf4fded22593026f7dbff1fbff31ea98573c8d"
+  },
+  "cocoapods": "1.17.0",
+  "queries": [
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "_flutterfire_internals"
+      },
+      "version": "1.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "android_file_picker"
+      },
+      "version": "2.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "animated_checkmark"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "archive"
+      },
+      "version": "4.7.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "args"
+      },
+      "version": "2.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "asn1lib"
+      },
+      "version": "1.6.9"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "async"
+      },
+      "version": "2.13.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "boolean_selector"
+      },
+      "version": "2.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cached_network_image"
+      },
+      "version": "4.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cached_network_image_platform_interface"
+      },
+      "version": "5.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cached_network_image_web"
+      },
+      "version": "2.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "carousel_slider"
+      },
+      "version": "5.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "characters"
+      },
+      "version": "1.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "chips_choice"
+      },
+      "version": "3.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "circular_countdown_timer"
+      },
+      "version": "0.2.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cli_util"
+      },
+      "version": "0.6.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "clock"
+      },
+      "version": "1.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "code_assets"
+      },
+      "version": "2.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "collection"
+      },
+      "version": "1.19.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "confetti"
+      },
+      "version": "0.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "convert"
+      },
+      "version": "3.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cross_file"
+      },
+      "version": "0.3.5+5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "crypto"
+      },
+      "version": "3.0.8"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "csslib"
+      },
+      "version": "1.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "cupertino_ui"
+      },
+      "version": "1.1.7"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "custom_sliding_segmented_control"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "dbus"
+      },
+      "version": "0.8.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "device_info_plus"
+      },
+      "version": "13.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "device_info_plus_platform_interface"
+      },
+      "version": "8.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "dio"
+      },
+      "version": "5.11.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "dio_web_adapter"
+      },
+      "version": "2.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "encrypt"
+      },
+      "version": "5.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "equatable"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "expandable"
+      },
+      "version": "5.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "fake_async"
+      },
+      "version": "1.3.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "ffi"
+      },
+      "version": "2.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "ffi_leak_tracker"
+      },
+      "version": "0.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file"
+      },
+      "version": "7.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_picker"
+      },
+      "version": "13.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_picker_darwin"
+      },
+      "version": "2.5.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_picker_linux"
+      },
+      "version": "2.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_picker_platform_interface"
+      },
+      "version": "4.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_picker_web"
+      },
+      "version": "4.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_selector_linux"
+      },
+      "version": "0.9.4+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_selector_macos"
+      },
+      "version": "0.9.5+2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_selector_platform_interface"
+      },
+      "version": "2.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "file_selector_windows"
+      },
+      "version": "0.9.3+6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_analytics"
+      },
+      "version": "13.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_analytics_platform_interface"
+      },
+      "version": "6.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_analytics_web"
+      },
+      "version": "0.6.4+16"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_auth"
+      },
+      "version": "7.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_auth_platform_interface"
+      },
+      "version": "9.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_auth_web"
+      },
+      "version": "6.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_core"
+      },
+      "version": "5.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_core_platform_interface"
+      },
+      "version": "8.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_core_web"
+      },
+      "version": "4.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_messaging"
+      },
+      "version": "17.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_messaging_platform_interface"
+      },
+      "version": "4.12.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "firebase_messaging_web"
+      },
+      "version": "4.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "fixnum"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "fl_chart"
+      },
+      "version": "1.3.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flexi_chip"
+      },
+      "version": "1.0.8"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_cache_manager"
+      },
+      "version": "3.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender"
+      },
+      "version": "11.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender_linux"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender_method_channel"
+      },
+      "version": "2.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender_platform_interface"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender_web"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_email_sender_windows"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_flip_card"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility"
+      },
+      "version": "7.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility_linux"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility_macos"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility_platform_interface"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility_web"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_keyboard_visibility_windows"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_lints"
+      },
+      "version": "6.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_local_notifications"
+      },
+      "version": "23.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_local_notifications_linux"
+      },
+      "version": "9.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_local_notifications_platform_interface"
+      },
+      "version": "13.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_local_notifications_web"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_local_notifications_windows"
+      },
+      "version": "4.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_plugin_android_lifecycle"
+      },
+      "version": "2.0.35"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_secure_storage_darwin"
+      },
+      "version": "0.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_secure_storage_linux"
+      },
+      "version": "3.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_secure_storage_platform_interface"
+      },
+      "version": "2.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_secure_storage_web"
+      },
+      "version": "2.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_secure_storage_windows"
+      },
+      "version": "4.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_slidable"
+      },
+      "version": "5.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "flutter_svg"
+      },
+      "version": "2.5.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "fluttertoast"
+      },
+      "version": "10.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_identity_services_web"
+      },
+      "version": "0.3.3+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_mobile_ads"
+      },
+      "version": "9.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_sign_in"
+      },
+      "version": "7.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_sign_in_android"
+      },
+      "version": "7.2.20"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_sign_in_ios"
+      },
+      "version": "6.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_sign_in_platform_interface"
+      },
+      "version": "3.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "google_sign_in_web"
+      },
+      "version": "1.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "hooks"
+      },
+      "version": "2.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "html"
+      },
+      "version": "0.15.7"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "http"
+      },
+      "version": "1.6.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "http_parser"
+      },
+      "version": "4.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image"
+      },
+      "version": "4.13.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker"
+      },
+      "version": "1.2.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_android"
+      },
+      "version": "0.8.13+25"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_for_web"
+      },
+      "version": "3.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_ios"
+      },
+      "version": "0.8.13+16"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_linux"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_macos"
+      },
+      "version": "0.2.2+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_platform_interface"
+      },
+      "version": "2.11.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "image_picker_windows"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "in_app_review"
+      },
+      "version": "2.0.12"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "in_app_review_platform_interface"
+      },
+      "version": "2.0.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "intl"
+      },
+      "version": "0.20.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "jni"
+      },
+      "version": "1.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "jni_flutter"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "jni_util"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "js"
+      },
+      "version": "0.7.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "json_annotation"
+      },
+      "version": "4.12.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "just_the_tooltip"
+      },
+      "version": "0.0.12"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_auth"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_common"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_friend"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_navi"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_share"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_talk"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_template"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "kakao_flutter_sdk_user"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "leak_tracker"
+      },
+      "version": "11.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "leak_tracker_flutter_testing"
+      },
+      "version": "3.0.10"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "leak_tracker_testing"
+      },
+      "version": "3.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "like_button"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "lints"
+      },
+      "version": "6.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "listen"
+      },
+      "version": "1.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "logging"
+      },
+      "version": "1.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "matcher"
+      },
+      "version": "0.12.20"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "material_color_utilities"
+      },
+      "version": "0.13.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "material_ui"
+      },
+      "version": "1.12.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "meta"
+      },
+      "version": "1.19.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "mime"
+      },
+      "version": "2.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "nested"
+      },
+      "version": "1.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "objective_c"
+      },
+      "version": "9.6.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "octo_image"
+      },
+      "version": "2.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "package_config"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "package_info_plus"
+      },
+      "version": "10.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "package_info_plus_platform_interface"
+      },
+      "version": "4.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path"
+      },
+      "version": "1.9.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_parsing"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider"
+      },
+      "version": "2.1.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider_android"
+      },
+      "version": "2.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider_foundation"
+      },
+      "version": "2.6.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider_linux"
+      },
+      "version": "2.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider_platform_interface"
+      },
+      "version": "2.1.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "path_provider_windows"
+      },
+      "version": "2.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "percent_indicator"
+      },
+      "version": "4.2.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler"
+      },
+      "version": "13.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler_android"
+      },
+      "version": "14.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler_apple"
+      },
+      "version": "9.6.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler_html"
+      },
+      "version": "0.1.4+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler_platform_interface"
+      },
+      "version": "4.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "permission_handler_windows"
+      },
+      "version": "0.2.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "petitparser"
+      },
+      "version": "7.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "platform"
+      },
+      "version": "3.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "plugin_platform_interface"
+      },
+      "version": "2.1.8"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "pointycastle"
+      },
+      "version": "3.9.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "posix"
+      },
+      "version": "6.5.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "provider"
+      },
+      "version": "6.1.5+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "pub_semver"
+      },
+      "version": "2.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "record_use"
+      },
+      "version": "1.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "rxdart"
+      },
+      "version": "0.28.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "share_plus"
+      },
+      "version": "13.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "share_plus_platform_interface"
+      },
+      "version": "7.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences"
+      },
+      "version": "2.5.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_android"
+      },
+      "version": "2.5.5"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_foundation"
+      },
+      "version": "2.6.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_linux"
+      },
+      "version": "2.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_platform_interface"
+      },
+      "version": "2.4.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_web"
+      },
+      "version": "2.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "shared_preferences_windows"
+      },
+      "version": "2.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sign_in_with_apple"
+      },
+      "version": "8.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sign_in_with_apple_platform_interface"
+      },
+      "version": "2.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sign_in_with_apple_web"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "simple_gesture_detector"
+      },
+      "version": "0.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "smooth_page_indicator"
+      },
+      "version": "3.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "source_span"
+      },
+      "version": "1.10.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sqflite"
+      },
+      "version": "2.4.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sqflite_android"
+      },
+      "version": "2.4.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sqflite_common"
+      },
+      "version": "2.5.17"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sqflite_darwin"
+      },
+      "version": "2.4.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "sqflite_platform_interface"
+      },
+      "version": "2.4.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "stack_trace"
+      },
+      "version": "1.12.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "step_progress_indicator"
+      },
+      "version": "1.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "stream_channel"
+      },
+      "version": "2.1.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "string_scanner"
+      },
+      "version": "1.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "synchronized"
+      },
+      "version": "3.6.1+1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "table_calendar"
+      },
+      "version": "3.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "term_glyph"
+      },
+      "version": "1.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "test_api"
+      },
+      "version": "0.7.14"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "timezone"
+      },
+      "version": "0.11.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "transition"
+      },
+      "version": "2.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "tutorial"
+      },
+      "version": "1.0.9"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "typed_data"
+      },
+      "version": "1.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "typicons_flutter"
+      },
+      "version": "0.5.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher"
+      },
+      "version": "6.3.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_android"
+      },
+      "version": "6.3.35"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_ios"
+      },
+      "version": "6.4.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_linux"
+      },
+      "version": "3.2.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_macos"
+      },
+      "version": "3.2.6"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_platform_interface"
+      },
+      "version": "2.3.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_web"
+      },
+      "version": "2.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "url_launcher_windows"
+      },
+      "version": "3.1.7"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "uuid"
+      },
+      "version": "4.6.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vector_graphics"
+      },
+      "version": "1.3.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vector_graphics_codec"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vector_graphics_compiler"
+      },
+      "version": "1.3.8"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vector_math"
+      },
+      "version": "2.4.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vibration"
+      },
+      "version": "3.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vibration_platform_interface"
+      },
+      "version": "0.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "vm_service"
+      },
+      "version": "15.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "web"
+      },
+      "version": "1.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "webview_flutter"
+      },
+      "version": "4.14.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "webview_flutter_android"
+      },
+      "version": "4.14.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "webview_flutter_platform_interface"
+      },
+      "version": "2.15.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "webview_flutter_wkwebview"
+      },
+      "version": "3.27.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "widget_event"
+      },
+      "version": "1.11.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "win32"
+      },
+      "version": "6.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "win32_registry"
+      },
+      "version": "3.0.3"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "windows_file_picker"
+      },
+      "version": "2.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "xdg_directories"
+      },
+      "version": "1.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "xml"
+      },
+      "version": "7.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "yaml"
+      },
+      "version": "3.1.4"
+    },
+    {
+      "package": {
+        "ecosystem": "Pub",
+        "name": "zoom_pinch_overlay"
+      },
+      "version": "1.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "Authlib"
+      },
+      "version": "1.9.11"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "CacheControl"
+      },
+      "version": "0.15.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "Jinja2"
+      },
+      "version": "3.1.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "Mako"
+      },
+      "version": "1.4.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "MarkupSafe"
+      },
+      "version": "3.0.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "PyJWT"
+      },
+      "version": "2.15.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "Pygments"
+      },
+      "version": "2.21.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "SQLAlchemy"
+      },
+      "version": "2.1.10"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "SQLAlchemy-Utils"
+      },
+      "version": "0.43.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "aiofiles"
+      },
+      "version": "25.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "aiohappyeyeballs"
+      },
+      "version": "2.7.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "aiohttp"
+      },
+      "version": "3.14.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "aiohttp-retry"
+      },
+      "version": "2.9.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "aiosignal"
+      },
+      "version": "1.4.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "alembic"
+      },
+      "version": "1.20.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "amqp"
+      },
+      "version": "5.4.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "annotated-doc"
+      },
+      "version": "0.0.7"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "annotated-types"
+      },
+      "version": "0.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "anyio"
+      },
+      "version": "4.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "asttokens"
+      },
+      "version": "3.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "attrs"
+      },
+      "version": "26.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "bcrypt"
+      },
+      "version": "5.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "billiard"
+      },
+      "version": "4.3.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "celery"
+      },
+      "version": "5.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "certifi"
+      },
+      "version": "2026.11.20"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "cffi"
+      },
+      "version": "2.1.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "charset-normalizer"
+      },
+      "version": "3.5.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "click"
+      },
+      "version": "8.5.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "click-didyoumean"
+      },
+      "version": "0.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "click-plugins"
+      },
+      "version": "1.1.1.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "click-repl"
+      },
+      "version": "0.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "cryptography"
+      },
+      "version": "51.0.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "executing"
+      },
+      "version": "2.3.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "fastapi"
+      },
+      "version": "0.165.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "firebase_admin"
+      },
+      "version": "7.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "frozenlist"
+      },
+      "version": "1.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-api-core"
+      },
+      "version": "2.45.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-auth"
+      },
+      "version": "2.63.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-cloud-core"
+      },
+      "version": "2.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-cloud-firestore"
+      },
+      "version": "2.34.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-cloud-storage"
+      },
+      "version": "3.17.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-crc32c"
+      },
+      "version": "1.9.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "google-resumable-media"
+      },
+      "version": "2.11.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "googleapis-common-protos"
+      },
+      "version": "1.76.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "grpcio"
+      },
+      "version": "1.86.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "grpcio-status"
+      },
+      "version": "1.86.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "h11"
+      },
+      "version": "0.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "h2"
+      },
+      "version": "4.4.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "hpack"
+      },
+      "version": "4.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "httpcore"
+      },
+      "version": "1.0.9"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "httpx"
+      },
+      "version": "0.28.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "hyperframe"
+      },
+      "version": "6.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "idna"
+      },
+      "version": "3.21"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "iniconfig"
+      },
+      "version": "2.3.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "ipython"
+      },
+      "version": "9.19.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "ipython_pygments_lexers"
+      },
+      "version": "1.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "itsdangerous"
+      },
+      "version": "2.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "jedi"
+      },
+      "version": "0.20.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "joserfc"
+      },
+      "version": "1.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "kombu"
+      },
+      "version": "5.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "matplotlib-inline"
+      },
+      "version": "0.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "msgpack"
+      },
+      "version": "1.2.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "multidict"
+      },
+      "version": "7.2.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "opentelemetry-api"
+      },
+      "version": "1.46.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "packaging"
+      },
+      "version": "26.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "parso"
+      },
+      "version": "0.8.7"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "passlib"
+      },
+      "version": "1.9.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pexpect"
+      },
+      "version": "4.9.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pillow"
+      },
+      "version": "13.0.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pip"
+      },
+      "version": "26.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pluggy"
+      },
+      "version": "1.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "prompt_toolkit"
+      },
+      "version": "3.0.53"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "propcache"
+      },
+      "version": "0.5.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "proto-plus"
+      },
+      "version": "1.29.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "protobuf"
+      },
+      "version": "7.36.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "psutil"
+      },
+      "version": "7.2.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "psycopg2"
+      },
+      "version": "2.9.13"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "ptyprocess"
+      },
+      "version": "0.7.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pure_eval"
+      },
+      "version": "0.2.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyasn1"
+      },
+      "version": "0.6.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pyasn1_modules"
+      },
+      "version": "0.4.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pycparser"
+      },
+      "version": "3.12"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pydantic"
+      },
+      "version": "2.14.4"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pydantic_core"
+      },
+      "version": "2.50.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pytest"
+      },
+      "version": "9.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "python-dateutil"
+      },
+      "version": "2.9.0.post0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "python-multipart"
+      },
+      "version": "0.0.34"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pytz"
+      },
+      "version": "2026.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "redis"
+      },
+      "version": "8.2.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "requests"
+      },
+      "version": "2.34.2"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "six"
+      },
+      "version": "1.17.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "sqlakeyset"
+      },
+      "version": "2.0.1796008381"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "stack-data"
+      },
+      "version": "0.6.3"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "starlette"
+      },
+      "version": "1.10.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "traitlets"
+      },
+      "version": "5.16.1"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "twilio"
+      },
+      "version": "9.14.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "typing-inspection"
+      },
+      "version": "0.4.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "typing_extensions"
+      },
+      "version": "4.16.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "tzlocal"
+      },
+      "version": "5.4.5"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "urllib3"
+      },
+      "version": "2.8.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "uvicorn"
+      },
+      "version": "0.55.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "vine"
+      },
+      "version": "5.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "wcwidth"
+      },
+      "version": "0.9.6"
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "yarl"
+      },
+      "version": "1.25.1"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "jquery"
+      },
+      "version": "4.1.0"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "jquery-migrate"
+      },
+      "version": "4.0.2"
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "summernote"
+      },
+      "version": "0.9.1"
+    }
+  ],
+  "osv_endpoint": "https://api.osv.dev/v1/querybatch",
+  "matches": [],
+  "coverage": "Hosted Pub, installed Python distributions and bundled npm editor libraries. Other ecosystems require separate assessment."
+}

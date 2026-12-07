@@ -1,0 +1,263 @@
+{
+  "candidate": "b3ccf65b8d4c6e90fbbfd88551a888135383bfd3a269496825acba9188b88906",
+  "author_session": "/root",
+  "cases": {
+    "G0/preconnection": {
+      "status": "PASS",
+      "observation": "Zero effects before refusal. Includes 58 inherited, six U6 and 12 U8 cases.",
+      "counts": {
+        "expected": 76,
+        "executed": 76,
+        "passed": 76,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/suite.json": "b8d097b1e632933dd5efa71a36403b8ca9cfb3f5bfc60e86f86d2828e1c352ec"
+      }
+    },
+    "G0/positive-binds": {
+      "status": "PASS",
+      "observation": "Seven positive safety tests and a real bind/DDL probe on PG19.",
+      "counts": {
+        "expected": 7,
+        "executed": 7,
+        "passed": 7,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/suite.json": "b8d097b1e632933dd5efa71a36403b8ca9cfb3f5bfc60e86f86d2828e1c352ec"
+      }
+    },
+    "G1/resolution": {
+      "status": "PASS",
+      "observation": "Selected published Python and enforced Flutter graphs qualified separately.",
+      "counts": {
+        "expected": 2,
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/python-freeze.json": "f4e960a2a26de337c6a20f8c237ac02fb1c258527754d792da4e1eb295b6c9da",
+        "evidence/mobile/receipt.json": "88a842e4aa0e3eefaee5836815514a443c8f11a99b994bcba4aaf49b139e5147"
+      }
+    },
+    "G1/all-latest": {
+      "status": "FAIL",
+      "observation": "Firebase Admin requires HTTPX 0.28.1 while the published release is 0.29.0. file_picker 13.5.0 is newer than the applied 13.4.1.",
+      "evidence": {
+        "evidence/freeze.json": "6a4fb0a6869855745f42a8ae702ea88a55fab2b3fca1436404649291ceed1a4b"
+      }
+    },
+    "G1/native-freeze": {
+      "status": "BLOCKED",
+      "observation": "Native identity, compatibility floors and field qualification remain open."
+    },
+    "G2/backend-suite": {
+      "status": "PASS",
+      "observation": "51/51 passed on a guarded synthetic PG19 fixture.",
+      "counts": {
+        "expected": 51,
+        "executed": 51,
+        "passed": 51,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/pytest-cases.json": "628a7926a877dd677618d02787210d932daf639fd56aade6be70e109641e315e"
+      }
+    },
+    "G2/api-wire-contract": {
+      "status": "PASS",
+      "observation": "PG12/19 and previously approved U1 references compared. The fixed workout fixture clock accounts for the timestamp difference.",
+      "counts": {
+        "expected": 6,
+        "executed": 6,
+        "passed": 6,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/api-comparison.json": "884a2eacabbd2beed441482fc1969c6d6bd97874822449076a60bac3c107cc7b"
+      }
+    },
+    "G3/flutter-suite": {
+      "status": "PASS",
+      "observation": "57 ordinary tests plus four U4 supplemental fixtures.",
+      "counts": {
+        "expected": 61,
+        "executed": 61,
+        "passed": 61,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/mobile/receipt.json": "88a842e4aa0e3eefaee5836815514a443c8f11a99b994bcba4aaf49b139e5147"
+      }
+    },
+    "G3/analyzer": {
+      "status": "FAIL",
+      "observation": "Default analyzer exit 1. No new diagnostics against the accepted U4 baseline.",
+      "evidence": {
+        "evidence/mobile/receipt.json": "88a842e4aa0e3eefaee5836815514a443c8f11a99b994bcba4aaf49b139e5147"
+      }
+    },
+    "G3/android-release": {
+      "status": "BLOCKED",
+      "observation": "Awaiting exact hosted build results."
+    },
+    "G3/ios-simulator": {
+      "status": "BLOCKED",
+      "observation": "Awaiting exact hosted build results."
+    },
+    "G3/ios-signed-archive": {
+      "status": "BLOCKED",
+      "observation": "No approved test signing/provisioning reference."
+    },
+    "G4/android-old-new": {
+      "status": "BLOCKED",
+      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/ios-old-new": {
+      "status": "BLOCKED",
+      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/real-oauth": {
+      "status": "BLOCKED",
+      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/real-push": {
+      "status": "BLOCKED",
+      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/clear-logout-retry": {
+      "status": "BLOCKED",
+      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/feed-uncertainty": {
+      "status": "FAIL",
+      "observation": "Saved and divergent server states produced the same visible result. No second PATCH was sent.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/timer-retry": {
+      "status": "FAIL",
+      "observation": "Show(0) refused during sign-in restore. The error offered no retry in that session.",
+      "evidence": {
+        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+      }
+    },
+    "G4/identity-assurance": {
+      "status": "BLOCKED",
+      "observation": "Final owner scope decision is outstanding under the U4 handoff."
+    },
+    "G5/synthetic-restore": {
+      "status": "PASS",
+      "observation": "Generated dataset restored PG12\u2192PG19 and into fresh native PG12 recovery storage.",
+      "counts": {
+        "expected": 2,
+        "executed": 2,
+        "passed": 2,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/restore.json": "afb0e564aa014c1ecfb6ea2ed1aaa74f71ea303376c288e6176e62269295493d"
+      }
+    },
+    "G5/post-write-reconciliation": {
+      "status": "PASS",
+      "observation": "Second fence reconciled the new workout, spent slot and both sequence states.",
+      "counts": {
+        "expected": 1,
+        "executed": 1,
+        "passed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/server/restore.json": "afb0e564aa014c1ecfb6ea2ed1aaa74f71ea303376c288e6176e62269295493d"
+      }
+    },
+    "G5/representative-recovery": {
+      "status": "BLOCKED",
+      "observation": "Representative size/load, extensions/roles and approved RPO, RTO and write interruption were not supplied."
+    },
+    "G6/worker-acceptances": {
+      "status": "PASS",
+      "observation": "Twelve original matrix cases checked against durable slots and actual receiver acceptances.",
+      "counts": {
+        "expected": 12,
+        "executed": 12,
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0
+      },
+      "evidence": {
+        "evidence/worker/receiver-matrix.json": "1c8a28a2790de62123b102fe3b108eb3fd4a0bb820ad9b77249d660d1dbb56a9"
+      }
+    },
+    "G6/worker-crash-drain": {
+      "status": "BLOCKED",
+      "observation": "Pending independent review of final receipts."
+    },
+    "G6/proxy-db-restart": {
+      "status": "BLOCKED",
+      "observation": "Pending independent dev/prod overlay replays."
+    },
+    "G6/elk-restore-replay": {
+      "status": "BLOCKED",
+      "observation": "Awaiting integrated restoration and reconciliation."
+    },
+    "G6/joined-startup": {
+      "status": "BLOCKED",
+      "observation": "Awaiting timed startup on a clean private runner."
+    },
+    "G6/joined-client": {
+      "status": "BLOCKED",
+      "observation": "Awaiting correlated client outcome."
+    },
+    "G7/representative-load": {
+      "status": "BLOCKED",
+      "observation": "No approved matching staging workload, dataset and topology."
+    },
+    "G7/advisories": {
+      "status": "BLOCKED",
+      "observation": "Public package OSV query completed. Full image/native applicability assessment outstanding.",
+      "evidence": {
+        "evidence/freeze.json": "6a4fb0a6869855745f42a8ae702ea88a55fab2b3fca1436404649291ceed1a4b"
+      }
+    },
+    "G7/old-client-backout": {
+      "status": "BLOCKED",
+      "observation": "Physical prior/current clients, old-server compatibility and forward-fix disposition remain open."
+    },
+    "G7/operational-checklist": {
+      "status": "BLOCKED",
+      "observation": "Outstanding G4/G5, load, signing and operations decisions."
+    },
+    "auxiliary/usage-and-qualification": {
+      "status": "BLOCKED",
+      "observation": "Actual use/invocation, environment and pins, or nonuse evidence plus explicit owner exclusion required."
+    }
+  }
+}

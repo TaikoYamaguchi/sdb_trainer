@@ -1,0 +1,78 @@
+{
+  "comparison_tool": "docs/features/supero-stack-upgrade-u1/evidence/compare.py",
+  "comparator_sha256": "111e1899a455f2e7e61d934fce995fa7c694ffd882c0486462240398e32439a3",
+  "targets": {
+    "pg12": {
+      "wire": {
+        "baseline_sha256": "fbde16ec0d09d3395c259e774923ba05220f1f43b65b6b3b148ff128c667781b",
+        "approved_u1_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "documented_delta_count": 11,
+        "current_delta_from_approved": [],
+        "current_baseline_delta_count": 11
+      },
+      "openapi": {
+        "baseline_sha256": "a9e4565c564c21bd3fd816a9ad77d96fedf054517be966239363f33c6f709a0f",
+        "approved_u1_sha256": "e8d2804e468b034205c6450a4038004eae0eedcfc319744080b8ee416707b629",
+        "documented_delta_count": 9,
+        "current_delta_from_approved": [],
+        "current_baseline_delta_count": 9
+      },
+      "responses": {
+        "baseline_sha256": "1ae349fced7e4aac5fd3bc1dc1f0bda241c2af00967060a3a396cb5e330f86d1",
+        "approved_u1_sha256": "3c96fef3c6ab1e08bfa04b58735276dc54cbd5df16729fba1f6e63c1b979cec6",
+        "documented_delta_count": 1,
+        "current_delta_from_approved": [
+          {
+            "path": "/read_workout/body/date",
+            "op": "replace",
+            "date_observation": [
+              "2026-12-06T20:09:53.459222",
+              "2026-01-02T12:04:05.123456"
+            ]
+          }
+        ],
+        "current_baseline_delta_count": 1
+      },
+      "observed_capture_sha256": {
+        "pg12-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "pg12-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef"
+      }
+    },
+    "pg19": {
+      "wire": {
+        "baseline_sha256": "fbde16ec0d09d3395c259e774923ba05220f1f43b65b6b3b148ff128c667781b",
+        "approved_u1_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "documented_delta_count": 11,
+        "current_delta_from_approved": [],
+        "current_baseline_delta_count": 11
+      },
+      "openapi": {
+        "baseline_sha256": "a9e4565c564c21bd3fd816a9ad77d96fedf054517be966239363f33c6f709a0f",
+        "approved_u1_sha256": "e8d2804e468b034205c6450a4038004eae0eedcfc319744080b8ee416707b629",
+        "documented_delta_count": 9,
+        "current_delta_from_approved": [],
+        "current_baseline_delta_count": 9
+      },
+      "responses": {
+        "baseline_sha256": "1ae349fced7e4aac5fd3bc1dc1f0bda241c2af00967060a3a396cb5e330f86d1",
+        "approved_u1_sha256": "3c96fef3c6ab1e08bfa04b58735276dc54cbd5df16729fba1f6e63c1b979cec6",
+        "documented_delta_count": 1,
+        "current_delta_from_approved": [
+          {
+            "path": "/read_workout/body/date",
+            "op": "replace",
+            "date_observation": [
+              "2026-12-06T20:09:53.459222",
+              "2026-01-02T12:04:05.123456"
+            ]
+          }
+        ],
+        "current_baseline_delta_count": 1
+      },
+      "observed_capture_sha256": {
+        "pg19-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "pg19-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef"
+      }
+    }
+  }
+}

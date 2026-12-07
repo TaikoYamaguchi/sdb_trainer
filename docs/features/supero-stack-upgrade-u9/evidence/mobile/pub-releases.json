@@ -1,0 +1,2164 @@
+{
+  "observed_utc": "2026-12-07T09:04:04.861314+00:00",
+  "command": "flutter pub outdated --show-all --json",
+  "exit": 0,
+  "raw_sha256": "d3dc2f48002453f1ed2a8530f7118c6b560d832c5b89d943d007e8282e506017",
+  "counts": {
+    "transitive": 176,
+    "direct": 55,
+    "dev": 8
+  },
+  "rows": [
+    {
+      "name": "_flutterfire_internals",
+      "kind": "transitive",
+      "locked": "1.4.0",
+      "resolvable": "1.4.0",
+      "latest": "1.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "android_file_picker",
+      "kind": "transitive",
+      "locked": "2.2.2",
+      "resolvable": "2.3.0",
+      "latest": "2.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "animated_checkmark",
+      "kind": "transitive",
+      "locked": "1.0.1",
+      "resolvable": "1.0.1",
+      "latest": "3.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "archive",
+      "kind": "transitive",
+      "locked": "4.7.1",
+      "resolvable": "4.7.1",
+      "latest": "4.7.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "args",
+      "kind": "transitive",
+      "locked": "2.7.0",
+      "resolvable": "2.7.0",
+      "latest": "2.7.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "asn1lib",
+      "kind": "transitive",
+      "locked": "1.6.9",
+      "resolvable": "1.6.9",
+      "latest": "1.6.9",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "async",
+      "kind": "transitive",
+      "locked": "2.13.1",
+      "resolvable": "2.13.1",
+      "latest": "2.13.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "boolean_selector",
+      "kind": "transitive",
+      "locked": "2.1.2",
+      "resolvable": "2.1.2",
+      "latest": "2.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cached_network_image",
+      "kind": "direct",
+      "locked": "4.1.1",
+      "resolvable": "4.1.1",
+      "latest": "4.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cached_network_image_platform_interface",
+      "kind": "transitive",
+      "locked": "5.0.4",
+      "resolvable": "5.0.4",
+      "latest": "5.0.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cached_network_image_web",
+      "kind": "transitive",
+      "locked": "2.0.5",
+      "resolvable": "2.0.5",
+      "latest": "2.0.5",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "carousel_slider",
+      "kind": "direct",
+      "locked": "5.1.2",
+      "resolvable": "5.1.2",
+      "latest": "5.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "characters",
+      "kind": "transitive",
+      "locked": "1.4.1",
+      "resolvable": "1.4.1",
+      "latest": "1.4.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "chips_choice",
+      "kind": "direct",
+      "locked": "3.0.1",
+      "resolvable": "3.0.1",
+      "latest": "3.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "circular_countdown_timer",
+      "kind": "direct",
+      "locked": "0.2.4",
+      "resolvable": "0.2.4",
+      "latest": "0.2.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cli_util",
+      "kind": "transitive",
+      "locked": "0.6.2",
+      "resolvable": "0.6.2",
+      "latest": "0.6.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "clock",
+      "kind": "transitive",
+      "locked": "1.1.3",
+      "resolvable": "1.1.3",
+      "latest": "1.1.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "code_assets",
+      "kind": "transitive",
+      "locked": "2.2.0",
+      "resolvable": "2.2.0",
+      "latest": "2.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "collection",
+      "kind": "transitive",
+      "locked": "1.19.1",
+      "resolvable": "1.19.1",
+      "latest": "1.19.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "confetti",
+      "kind": "direct",
+      "locked": "0.8.0",
+      "resolvable": "0.8.0",
+      "latest": "0.8.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "convert",
+      "kind": "transitive",
+      "locked": "3.1.2",
+      "resolvable": "3.1.2",
+      "latest": "3.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cross_file",
+      "kind": "transitive",
+      "locked": "0.3.5+5",
+      "resolvable": "0.3.5+5",
+      "latest": "0.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "crypto",
+      "kind": "transitive",
+      "locked": "3.0.8",
+      "resolvable": "3.0.8",
+      "latest": "3.0.8",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "csslib",
+      "kind": "transitive",
+      "locked": "1.0.2",
+      "resolvable": "1.0.2",
+      "latest": "1.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "cupertino_ui",
+      "kind": "direct",
+      "locked": "1.1.7",
+      "resolvable": "1.1.7",
+      "latest": "1.1.7",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "custom_sliding_segmented_control",
+      "kind": "direct",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "dbus",
+      "kind": "transitive",
+      "locked": "0.8.1",
+      "resolvable": "0.8.1",
+      "latest": "0.8.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "device_info_plus",
+      "kind": "direct",
+      "locked": "13.3.0",
+      "resolvable": "13.3.0",
+      "latest": "13.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "device_info_plus_platform_interface",
+      "kind": "transitive",
+      "locked": "8.1.0",
+      "resolvable": "8.1.0",
+      "latest": "8.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "dio",
+      "kind": "direct",
+      "locked": "5.11.1",
+      "resolvable": "5.11.1",
+      "latest": "5.11.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "dio_web_adapter",
+      "kind": "transitive",
+      "locked": "2.2.2",
+      "resolvable": "2.2.2",
+      "latest": "2.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "encrypt",
+      "kind": "transitive",
+      "locked": "5.0.3",
+      "resolvable": "5.0.3",
+      "latest": "5.0.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "equatable",
+      "kind": "transitive",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "expandable",
+      "kind": "direct",
+      "locked": "5.0.1",
+      "resolvable": "5.0.1",
+      "latest": "5.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "fake_async",
+      "kind": "transitive",
+      "locked": "1.3.3",
+      "resolvable": "1.3.3",
+      "latest": "1.3.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "ffi",
+      "kind": "transitive",
+      "locked": "2.2.0",
+      "resolvable": "2.2.0",
+      "latest": "2.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "ffi_leak_tracker",
+      "kind": "transitive",
+      "locked": "0.1.2",
+      "resolvable": "0.1.2",
+      "latest": "0.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file",
+      "kind": "transitive",
+      "locked": "7.0.1",
+      "resolvable": "7.0.1",
+      "latest": "7.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_picker",
+      "kind": "direct",
+      "locked": "13.4.1",
+      "resolvable": "13.5.0",
+      "latest": "13.5.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_picker_darwin",
+      "kind": "transitive",
+      "locked": "2.5.2",
+      "resolvable": "2.6.0",
+      "latest": "2.6.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_picker_linux",
+      "kind": "transitive",
+      "locked": "2.0.5",
+      "resolvable": "2.0.6",
+      "latest": "2.0.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_picker_platform_interface",
+      "kind": "transitive",
+      "locked": "4.3.0",
+      "resolvable": "4.4.0",
+      "latest": "4.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_picker_web",
+      "kind": "transitive",
+      "locked": "4.2.2",
+      "resolvable": "4.2.3",
+      "latest": "4.2.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_selector_linux",
+      "kind": "transitive",
+      "locked": "0.9.4+1",
+      "resolvable": "0.9.4+1",
+      "latest": "0.9.4+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_selector_macos",
+      "kind": "transitive",
+      "locked": "0.9.5+2",
+      "resolvable": "0.9.5+2",
+      "latest": "0.9.5+2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_selector_platform_interface",
+      "kind": "transitive",
+      "locked": "2.7.0",
+      "resolvable": "2.7.0",
+      "latest": "2.7.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "file_selector_windows",
+      "kind": "transitive",
+      "locked": "0.9.3+6",
+      "resolvable": "0.9.3+6",
+      "latest": "0.9.3+6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_analytics",
+      "kind": "direct",
+      "locked": "13.1.0",
+      "resolvable": "13.1.0",
+      "latest": "13.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_analytics_platform_interface",
+      "kind": "dev",
+      "locked": "6.1.0",
+      "resolvable": "6.1.0",
+      "latest": "6.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_analytics_web",
+      "kind": "transitive",
+      "locked": "0.6.4+16",
+      "resolvable": "0.6.4+16",
+      "latest": "0.6.4+16",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_auth",
+      "kind": "direct",
+      "locked": "7.1.0",
+      "resolvable": "7.1.0",
+      "latest": "7.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_auth_platform_interface",
+      "kind": "transitive",
+      "locked": "9.2.0",
+      "resolvable": "9.2.0",
+      "latest": "9.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_auth_web",
+      "kind": "transitive",
+      "locked": "6.4.0",
+      "resolvable": "6.4.0",
+      "latest": "6.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_core",
+      "kind": "direct",
+      "locked": "5.2.0",
+      "resolvable": "5.2.0",
+      "latest": "5.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_core_platform_interface",
+      "kind": "dev",
+      "locked": "8.2.0",
+      "resolvable": "8.2.0",
+      "latest": "8.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_core_web",
+      "kind": "transitive",
+      "locked": "4.2.0",
+      "resolvable": "4.2.0",
+      "latest": "4.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_messaging",
+      "kind": "direct",
+      "locked": "17.1.0",
+      "resolvable": "17.1.0",
+      "latest": "17.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_messaging_platform_interface",
+      "kind": "dev",
+      "locked": "4.12.0",
+      "resolvable": "4.12.0",
+      "latest": "4.12.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "firebase_messaging_web",
+      "kind": "transitive",
+      "locked": "4.4.0",
+      "resolvable": "4.4.0",
+      "latest": "4.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "fixnum",
+      "kind": "transitive",
+      "locked": "1.1.1",
+      "resolvable": "1.1.1",
+      "latest": "1.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "fl_chart",
+      "kind": "direct",
+      "locked": "1.3.2",
+      "resolvable": "1.3.2",
+      "latest": "1.3.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flexi_chip",
+      "kind": "transitive",
+      "locked": "1.0.8",
+      "resolvable": "1.0.8",
+      "latest": "1.0.8",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter",
+      "kind": "direct",
+      "locked": "0.0.0",
+      "resolvable": "0.0.0",
+      "latest": "0.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_cache_manager",
+      "kind": "direct",
+      "locked": "3.5.0",
+      "resolvable": "3.5.0",
+      "latest": "3.5.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender",
+      "kind": "direct",
+      "locked": "11.2.0",
+      "resolvable": "11.2.0",
+      "latest": "11.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender_linux",
+      "kind": "transitive",
+      "locked": "1.0.0",
+      "resolvable": "1.0.0",
+      "latest": "1.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender_method_channel",
+      "kind": "transitive",
+      "locked": "2.0.1",
+      "resolvable": "2.0.1",
+      "latest": "2.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender_platform_interface",
+      "kind": "transitive",
+      "locked": "1.1.0",
+      "resolvable": "1.1.0",
+      "latest": "1.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender_web",
+      "kind": "transitive",
+      "locked": "1.0.1",
+      "resolvable": "1.0.1",
+      "latest": "1.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_email_sender_windows",
+      "kind": "transitive",
+      "locked": "1.0.0",
+      "resolvable": "1.0.0",
+      "latest": "1.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_flip_card",
+      "kind": "direct",
+      "locked": "1.1.1",
+      "resolvable": "1.1.1",
+      "latest": "1.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility",
+      "kind": "direct",
+      "locked": "7.0.1",
+      "resolvable": "7.0.1",
+      "latest": "7.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility_linux",
+      "kind": "transitive",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility_macos",
+      "kind": "transitive",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility_platform_interface",
+      "kind": "transitive",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility_web",
+      "kind": "transitive",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_keyboard_visibility_windows",
+      "kind": "transitive",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_lints",
+      "kind": "dev",
+      "locked": "6.0.0",
+      "resolvable": "6.0.0",
+      "latest": "6.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_local_notifications",
+      "kind": "direct",
+      "locked": "23.0.4",
+      "resolvable": "23.0.4",
+      "latest": "23.0.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_local_notifications_linux",
+      "kind": "transitive",
+      "locked": "9.0.0",
+      "resolvable": "9.0.0",
+      "latest": "9.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_local_notifications_platform_interface",
+      "kind": "transitive",
+      "locked": "13.0.0",
+      "resolvable": "13.0.0",
+      "latest": "13.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_local_notifications_web",
+      "kind": "transitive",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_local_notifications_windows",
+      "kind": "transitive",
+      "locked": "4.0.1",
+      "resolvable": "4.0.1",
+      "latest": "4.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_localizations",
+      "kind": "transitive",
+      "locked": "0.0.0",
+      "resolvable": "0.0.0",
+      "latest": "0.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "kind": "transitive",
+      "locked": "2.0.35",
+      "resolvable": "2.0.35",
+      "latest": "2.0.35",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage",
+      "kind": "direct",
+      "locked": "11.2.0+supero.1",
+      "resolvable": "11.2.0+supero.1",
+      "latest": "11.2.0+supero.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage_darwin",
+      "kind": "transitive",
+      "locked": "0.4.3",
+      "resolvable": "0.4.3",
+      "latest": "0.4.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage_linux",
+      "kind": "transitive",
+      "locked": "3.0.3",
+      "resolvable": "3.0.3",
+      "latest": "3.0.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage_platform_interface",
+      "kind": "transitive",
+      "locked": "2.1.1",
+      "resolvable": "2.1.1",
+      "latest": "2.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage_web",
+      "kind": "transitive",
+      "locked": "2.1.1",
+      "resolvable": "2.1.1",
+      "latest": "2.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_secure_storage_windows",
+      "kind": "transitive",
+      "locked": "4.2.2",
+      "resolvable": "4.2.2",
+      "latest": "4.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_slidable",
+      "kind": "direct",
+      "locked": "5.2.0",
+      "resolvable": "5.2.0",
+      "latest": "5.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_svg",
+      "kind": "direct",
+      "locked": "2.5.1",
+      "resolvable": "2.5.1",
+      "latest": "2.5.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_test",
+      "kind": "dev",
+      "locked": "0.0.0",
+      "resolvable": "0.0.0",
+      "latest": "0.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "flutter_web_plugins",
+      "kind": "transitive",
+      "locked": "0.0.0",
+      "resolvable": "0.0.0",
+      "latest": "0.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "fluttertoast",
+      "kind": "direct",
+      "locked": "10.0.3",
+      "resolvable": "10.0.3",
+      "latest": "10.0.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_identity_services_web",
+      "kind": "transitive",
+      "locked": "0.3.3+1",
+      "resolvable": "0.3.3+1",
+      "latest": "0.3.3+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_mobile_ads",
+      "kind": "direct",
+      "locked": "9.2.0",
+      "resolvable": "9.2.0",
+      "latest": "9.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_sign_in",
+      "kind": "direct",
+      "locked": "7.2.0",
+      "resolvable": "7.2.0",
+      "latest": "7.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_sign_in_android",
+      "kind": "transitive",
+      "locked": "7.2.20",
+      "resolvable": "7.2.20",
+      "latest": "7.2.20",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_sign_in_ios",
+      "kind": "transitive",
+      "locked": "6.4.0",
+      "resolvable": "6.4.0",
+      "latest": "6.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_sign_in_platform_interface",
+      "kind": "transitive",
+      "locked": "3.1.0",
+      "resolvable": "3.1.0",
+      "latest": "3.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "google_sign_in_web",
+      "kind": "transitive",
+      "locked": "1.1.3",
+      "resolvable": "1.1.3",
+      "latest": "1.1.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "hooks",
+      "kind": "transitive",
+      "locked": "2.2.0",
+      "resolvable": "2.2.0",
+      "latest": "2.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "html",
+      "kind": "direct",
+      "locked": "0.15.7",
+      "resolvable": "0.15.7",
+      "latest": "0.15.7",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "http",
+      "kind": "direct",
+      "locked": "1.6.0",
+      "resolvable": "1.6.0",
+      "latest": "1.6.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "http_parser",
+      "kind": "transitive",
+      "locked": "4.1.2",
+      "resolvable": "4.1.2",
+      "latest": "4.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image",
+      "kind": "direct",
+      "locked": "4.13.1",
+      "resolvable": "4.13.1",
+      "latest": "4.13.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker",
+      "kind": "direct",
+      "locked": "1.2.4",
+      "resolvable": "1.2.4",
+      "latest": "1.2.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_android",
+      "kind": "transitive",
+      "locked": "0.8.13+25",
+      "resolvable": "0.8.13+25",
+      "latest": "0.8.13+25",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_for_web",
+      "kind": "transitive",
+      "locked": "3.1.1",
+      "resolvable": "3.1.1",
+      "latest": "3.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_ios",
+      "kind": "transitive",
+      "locked": "0.8.13+16",
+      "resolvable": "0.8.13+16",
+      "latest": "0.8.13+16",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_linux",
+      "kind": "transitive",
+      "locked": "0.2.2",
+      "resolvable": "0.2.2",
+      "latest": "0.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_macos",
+      "kind": "transitive",
+      "locked": "0.2.2+1",
+      "resolvable": "0.2.2+1",
+      "latest": "0.2.2+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_platform_interface",
+      "kind": "dev",
+      "locked": "2.11.2",
+      "resolvable": "2.11.2",
+      "latest": "2.11.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "image_picker_windows",
+      "kind": "transitive",
+      "locked": "0.2.2",
+      "resolvable": "0.2.2",
+      "latest": "0.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "in_app_review",
+      "kind": "direct",
+      "locked": "2.0.12",
+      "resolvable": "2.0.12",
+      "latest": "2.0.12",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "in_app_review_platform_interface",
+      "kind": "transitive",
+      "locked": "2.0.5",
+      "resolvable": "2.0.5",
+      "latest": "2.0.5",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "intl",
+      "kind": "direct",
+      "locked": "0.20.3",
+      "resolvable": "0.20.3",
+      "latest": "0.20.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "jni",
+      "kind": "transitive",
+      "locked": "1.2.1",
+      "resolvable": "1.2.1",
+      "latest": "1.2.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "jni_flutter",
+      "kind": "transitive",
+      "locked": "1.1.0",
+      "resolvable": "1.1.0",
+      "latest": "1.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "jni_util",
+      "kind": "transitive",
+      "locked": "1.0.0",
+      "resolvable": "1.0.0",
+      "latest": "1.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "js",
+      "kind": "transitive",
+      "locked": "0.7.2",
+      "resolvable": "0.7.2",
+      "latest": "0.7.2",
+      "current_affected_by_advisory": false,
+      "discontinued": true
+    },
+    {
+      "name": "json_annotation",
+      "kind": "transitive",
+      "locked": "4.12.0",
+      "resolvable": "4.12.0",
+      "latest": "4.12.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "just_the_tooltip",
+      "kind": "direct",
+      "locked": "0.0.12",
+      "resolvable": "0.0.12",
+      "latest": "0.0.12",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk",
+      "kind": "direct",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_auth",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_common",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_friend",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_navi",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_share",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_talk",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_template",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "kakao_flutter_sdk_user",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "leak_tracker",
+      "kind": "transitive",
+      "locked": "11.0.2",
+      "resolvable": "11.0.2",
+      "latest": "11.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "kind": "transitive",
+      "locked": "3.0.10",
+      "resolvable": "3.0.10",
+      "latest": "3.0.10",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "leak_tracker_testing",
+      "kind": "transitive",
+      "locked": "3.0.2",
+      "resolvable": "3.0.2",
+      "latest": "3.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "like_button",
+      "kind": "direct",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "lints",
+      "kind": "transitive",
+      "locked": "6.1.0",
+      "resolvable": "6.1.0",
+      "latest": "6.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "listen",
+      "kind": "transitive",
+      "locked": "1.0.1",
+      "resolvable": "1.0.1",
+      "latest": "1.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "logging",
+      "kind": "transitive",
+      "locked": "1.3.0",
+      "resolvable": "1.3.0",
+      "latest": "1.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "matcher",
+      "kind": "transitive",
+      "locked": "0.12.20",
+      "resolvable": "0.12.20",
+      "latest": "0.12.20",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "material_color_utilities",
+      "kind": "transitive",
+      "locked": "0.13.0",
+      "resolvable": "0.13.0",
+      "latest": "0.13.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "material_ui",
+      "kind": "direct",
+      "locked": "1.12.0",
+      "resolvable": "1.12.0",
+      "latest": "1.12.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "meta",
+      "kind": "transitive",
+      "locked": "1.19.0",
+      "resolvable": "1.19.0",
+      "latest": "1.19.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "mime",
+      "kind": "transitive",
+      "locked": "2.1.0",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "nested",
+      "kind": "transitive",
+      "locked": "1.0.0",
+      "resolvable": "1.0.0",
+      "latest": "1.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "objective_c",
+      "kind": "transitive",
+      "locked": "9.6.4",
+      "resolvable": "9.6.4",
+      "latest": "9.6.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "octo_image",
+      "kind": "transitive",
+      "locked": "2.3.0",
+      "resolvable": "2.3.0",
+      "latest": "2.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "package_config",
+      "kind": "transitive",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "package_info_plus",
+      "kind": "direct",
+      "locked": "10.2.2",
+      "resolvable": "10.2.2",
+      "latest": "10.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "package_info_plus_platform_interface",
+      "kind": "transitive",
+      "locked": "4.1.0",
+      "resolvable": "4.1.0",
+      "latest": "4.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path",
+      "kind": "transitive",
+      "locked": "1.9.1",
+      "resolvable": "1.9.1",
+      "latest": "1.9.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_parsing",
+      "kind": "transitive",
+      "locked": "1.1.0",
+      "resolvable": "1.1.0",
+      "latest": "1.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider",
+      "kind": "transitive",
+      "locked": "2.1.6",
+      "resolvable": "2.1.6",
+      "latest": "2.1.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider_android",
+      "kind": "transitive",
+      "locked": "2.3.1",
+      "resolvable": "2.3.1",
+      "latest": "2.3.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider_foundation",
+      "kind": "transitive",
+      "locked": "2.6.0",
+      "resolvable": "2.6.0",
+      "latest": "2.6.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider_linux",
+      "kind": "transitive",
+      "locked": "2.2.2",
+      "resolvable": "2.2.2",
+      "latest": "2.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "kind": "transitive",
+      "locked": "2.1.3",
+      "resolvable": "2.1.3",
+      "latest": "2.1.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "path_provider_windows",
+      "kind": "transitive",
+      "locked": "2.3.0",
+      "resolvable": "2.3.0",
+      "latest": "2.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "percent_indicator",
+      "kind": "direct",
+      "locked": "4.2.5",
+      "resolvable": "4.2.5",
+      "latest": "4.2.5",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler",
+      "kind": "direct",
+      "locked": "13.0.2",
+      "resolvable": "13.0.2",
+      "latest": "13.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler_android",
+      "kind": "transitive",
+      "locked": "14.1.1",
+      "resolvable": "14.1.1",
+      "latest": "14.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler_apple",
+      "kind": "transitive",
+      "locked": "9.6.5",
+      "resolvable": "9.6.5",
+      "latest": "9.6.5",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler_html",
+      "kind": "transitive",
+      "locked": "0.1.4+1",
+      "resolvable": "0.1.4+1",
+      "latest": "0.1.4+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler_platform_interface",
+      "kind": "transitive",
+      "locked": "4.5.0",
+      "resolvable": "4.5.0",
+      "latest": "4.5.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "permission_handler_windows",
+      "kind": "transitive",
+      "locked": "0.2.6",
+      "resolvable": "0.2.6",
+      "latest": "0.2.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "petitparser",
+      "kind": "transitive",
+      "locked": "7.3.0",
+      "resolvable": "7.3.0",
+      "latest": "7.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "platform",
+      "kind": "transitive",
+      "locked": "3.2.0",
+      "resolvable": "3.2.0",
+      "latest": "3.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "plugin_platform_interface",
+      "kind": "transitive",
+      "locked": "2.1.8",
+      "resolvable": "2.1.8",
+      "latest": "2.1.8",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "pointycastle",
+      "kind": "transitive",
+      "locked": "3.9.1",
+      "resolvable": "3.9.1",
+      "latest": "4.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "posix",
+      "kind": "transitive",
+      "locked": "6.5.4",
+      "resolvable": "6.5.4",
+      "latest": "6.5.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "provider",
+      "kind": "direct",
+      "locked": "6.1.5+1",
+      "resolvable": "6.1.5+1",
+      "latest": "6.1.5+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "pub_semver",
+      "kind": "transitive",
+      "locked": "2.2.1",
+      "resolvable": "2.2.1",
+      "latest": "2.2.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "record_use",
+      "kind": "transitive",
+      "locked": "1.1.1",
+      "resolvable": "1.1.1",
+      "latest": "1.1.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "rxdart",
+      "kind": "transitive",
+      "locked": "0.28.0",
+      "resolvable": "0.28.0",
+      "latest": "0.28.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "share_plus",
+      "kind": "direct",
+      "locked": "13.3.1",
+      "resolvable": "13.3.1",
+      "latest": "13.3.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "share_plus_platform_interface",
+      "kind": "transitive",
+      "locked": "7.2.0",
+      "resolvable": "7.2.0",
+      "latest": "7.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences",
+      "kind": "direct",
+      "locked": "2.5.6",
+      "resolvable": "2.5.6",
+      "latest": "2.5.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_android",
+      "kind": "transitive",
+      "locked": "2.5.5",
+      "resolvable": "2.5.5",
+      "latest": "2.5.5",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_foundation",
+      "kind": "transitive",
+      "locked": "2.6.2",
+      "resolvable": "2.6.2",
+      "latest": "2.6.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_linux",
+      "kind": "transitive",
+      "locked": "2.4.1",
+      "resolvable": "2.4.1",
+      "latest": "2.4.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_platform_interface",
+      "kind": "transitive",
+      "locked": "2.4.2",
+      "resolvable": "2.4.2",
+      "latest": "2.4.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_web",
+      "kind": "transitive",
+      "locked": "2.4.3",
+      "resolvable": "2.4.3",
+      "latest": "2.4.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "shared_preferences_windows",
+      "kind": "transitive",
+      "locked": "2.4.1",
+      "resolvable": "2.4.1",
+      "latest": "2.4.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sign_in_with_apple",
+      "kind": "direct",
+      "locked": "8.2.0",
+      "resolvable": "8.2.0",
+      "latest": "8.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sign_in_with_apple_platform_interface",
+      "kind": "transitive",
+      "locked": "2.0.0",
+      "resolvable": "2.0.0",
+      "latest": "2.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sign_in_with_apple_web",
+      "kind": "transitive",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "simple_gesture_detector",
+      "kind": "transitive",
+      "locked": "0.2.1",
+      "resolvable": "0.2.1",
+      "latest": "0.2.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sky_engine",
+      "kind": "transitive",
+      "locked": "0.0.0",
+      "resolvable": "0.0.0",
+      "latest": "0.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "smooth_page_indicator",
+      "kind": "direct",
+      "locked": "3.0.0",
+      "resolvable": "3.0.0",
+      "latest": "3.0.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "source_span",
+      "kind": "transitive",
+      "locked": "1.10.2",
+      "resolvable": "1.10.2",
+      "latest": "1.10.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sqflite",
+      "kind": "transitive",
+      "locked": "2.4.6",
+      "resolvable": "2.4.6",
+      "latest": "2.4.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sqflite_android",
+      "kind": "transitive",
+      "locked": "2.4.6",
+      "resolvable": "2.4.6",
+      "latest": "2.4.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sqflite_common",
+      "kind": "transitive",
+      "locked": "2.5.17",
+      "resolvable": "2.5.17",
+      "latest": "2.5.17",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sqflite_darwin",
+      "kind": "transitive",
+      "locked": "2.4.6",
+      "resolvable": "2.4.6",
+      "latest": "2.4.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "sqflite_platform_interface",
+      "kind": "transitive",
+      "locked": "2.4.4",
+      "resolvable": "2.4.4",
+      "latest": "2.4.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "stack_trace",
+      "kind": "transitive",
+      "locked": "1.12.2",
+      "resolvable": "1.12.2",
+      "latest": "1.12.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "step_progress_indicator",
+      "kind": "direct",
+      "locked": "1.0.2",
+      "resolvable": "1.0.2",
+      "latest": "1.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "stream_channel",
+      "kind": "transitive",
+      "locked": "2.1.4",
+      "resolvable": "2.1.4",
+      "latest": "2.1.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "string_scanner",
+      "kind": "transitive",
+      "locked": "1.4.1",
+      "resolvable": "1.4.1",
+      "latest": "1.4.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "synchronized",
+      "kind": "transitive",
+      "locked": "3.6.1+1",
+      "resolvable": "3.6.1+1",
+      "latest": "3.6.1+1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "table_calendar",
+      "kind": "direct",
+      "locked": "3.3.0",
+      "resolvable": "3.3.0",
+      "latest": "3.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "term_glyph",
+      "kind": "transitive",
+      "locked": "1.2.2",
+      "resolvable": "1.2.2",
+      "latest": "1.2.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "test_api",
+      "kind": "transitive",
+      "locked": "0.7.14",
+      "resolvable": "0.7.14",
+      "latest": "0.7.15",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "timezone",
+      "kind": "transitive",
+      "locked": "0.11.2",
+      "resolvable": "0.11.2",
+      "latest": "0.11.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "transition",
+      "kind": "direct",
+      "locked": "2.0.2",
+      "resolvable": "2.0.2",
+      "latest": "2.0.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "tutorial",
+      "kind": "direct",
+      "locked": "1.0.9",
+      "resolvable": "1.0.9",
+      "latest": "1.0.9",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "typed_data",
+      "kind": "transitive",
+      "locked": "1.4.0",
+      "resolvable": "1.4.0",
+      "latest": "1.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "typicons_flutter",
+      "kind": "direct",
+      "locked": "0.5.0",
+      "resolvable": "0.5.0",
+      "latest": "0.5.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher",
+      "kind": "direct",
+      "locked": "6.3.3",
+      "resolvable": "6.3.3",
+      "latest": "6.3.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_android",
+      "kind": "transitive",
+      "locked": "6.3.35",
+      "resolvable": "6.3.35",
+      "latest": "6.3.35",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_ios",
+      "kind": "transitive",
+      "locked": "6.4.2",
+      "resolvable": "6.4.2",
+      "latest": "6.4.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_linux",
+      "kind": "transitive",
+      "locked": "3.2.3",
+      "resolvable": "3.2.3",
+      "latest": "3.2.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_macos",
+      "kind": "transitive",
+      "locked": "3.2.6",
+      "resolvable": "3.2.6",
+      "latest": "3.2.6",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_platform_interface",
+      "kind": "dev",
+      "locked": "2.3.2",
+      "resolvable": "2.3.2",
+      "latest": "2.3.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_web",
+      "kind": "transitive",
+      "locked": "2.4.3",
+      "resolvable": "2.4.3",
+      "latest": "2.4.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "url_launcher_windows",
+      "kind": "transitive",
+      "locked": "3.1.7",
+      "resolvable": "3.1.7",
+      "latest": "3.1.7",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "uuid",
+      "kind": "transitive",
+      "locked": "4.6.0",
+      "resolvable": "4.6.0",
+      "latest": "4.6.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vector_graphics",
+      "kind": "transitive",
+      "locked": "1.3.2",
+      "resolvable": "1.3.2",
+      "latest": "1.3.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vector_graphics_codec",
+      "kind": "transitive",
+      "locked": "1.2.0",
+      "resolvable": "1.2.0",
+      "latest": "1.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vector_graphics_compiler",
+      "kind": "transitive",
+      "locked": "1.3.8",
+      "resolvable": "1.3.8",
+      "latest": "1.3.8",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vector_math",
+      "kind": "transitive",
+      "locked": "2.4.4",
+      "resolvable": "2.4.4",
+      "latest": "2.4.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vibration",
+      "kind": "direct",
+      "locked": "3.3.0",
+      "resolvable": "3.3.0",
+      "latest": "3.3.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vibration_platform_interface",
+      "kind": "transitive",
+      "locked": "0.2.0",
+      "resolvable": "0.2.0",
+      "latest": "0.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "vm_service",
+      "kind": "transitive",
+      "locked": "15.4.0",
+      "resolvable": "15.4.0",
+      "latest": "15.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "web",
+      "kind": "transitive",
+      "locked": "1.1.2",
+      "resolvable": "1.1.2",
+      "latest": "1.1.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "webview_flutter",
+      "kind": "direct",
+      "locked": "4.14.1",
+      "resolvable": "4.14.1",
+      "latest": "4.14.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "webview_flutter_android",
+      "kind": "transitive",
+      "locked": "4.14.1",
+      "resolvable": "4.14.1",
+      "latest": "4.14.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "webview_flutter_platform_interface",
+      "kind": "dev",
+      "locked": "2.15.1",
+      "resolvable": "2.15.1",
+      "latest": "2.15.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "webview_flutter_wkwebview",
+      "kind": "transitive",
+      "locked": "3.27.2",
+      "resolvable": "3.27.2",
+      "latest": "3.27.2",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "widget_event",
+      "kind": "transitive",
+      "locked": "1.11.0",
+      "resolvable": "1.11.0",
+      "latest": "2.0.1",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "win32",
+      "kind": "transitive",
+      "locked": "6.4.0",
+      "resolvable": "6.4.0",
+      "latest": "6.4.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "win32_registry",
+      "kind": "transitive",
+      "locked": "3.0.3",
+      "resolvable": "3.0.3",
+      "latest": "3.0.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "windows_file_picker",
+      "kind": "transitive",
+      "locked": "2.0.2",
+      "resolvable": "2.1.0",
+      "latest": "2.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "xdg_directories",
+      "kind": "transitive",
+      "locked": "1.1.0",
+      "resolvable": "1.1.0",
+      "latest": "1.1.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "xml",
+      "kind": "transitive",
+      "locked": "7.0.1",
+      "resolvable": "7.0.1",
+      "latest": "7.2.0",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "yaml",
+      "kind": "transitive",
+      "locked": "3.1.4",
+      "resolvable": "3.1.4",
+      "latest": "3.1.4",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    },
+    {
+      "name": "zoom_pinch_overlay",
+      "kind": "direct",
+      "locked": "1.4.3",
+      "resolvable": "1.4.3",
+      "latest": "1.4.3",
+      "current_affected_by_advisory": false,
+      "discontinued": false
+    }
+  ]
+}

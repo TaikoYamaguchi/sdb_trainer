@@ -1,0 +1,551 @@
+{
+  "rows": {
+    "1": {
+      "producer": "history",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:00:22.324240+00:00",
+          "observed": "2026-12-07 09:00:22.361033+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 0.0
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 1,
+        "accepts": 1,
+        "slots": 1
+      },
+      "after_terminal_duplicate": {
+        "posts": 1,
+        "accepts": 1,
+        "slots": 1
+      },
+      "terminal_redelivery_ack": "e41b4d56-3ebf-41a1-9fb6-9198d4ebe137"
+    },
+    "2": {
+      "producer": "comment",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "retryable",
+          "reason": "http_429",
+          "reserved": "2026-12-07 09:00:22.213755+00:00",
+          "observed": "2026-12-07 09:00:22.286534+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:22.872424+00:00",
+          "observed": "2026-12-07 09:01:22.933759+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "reject",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 60.7512
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "6cb9a03e-dae7-43de-b532-80ddec7d8d2e"
+    },
+    "3": {
+      "producer": "mention",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:00:22.301120+00:00",
+          "observed": "2026-12-07 09:00:22.316342+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:22.874932+00:00",
+          "observed": "2026-12-07 09:01:22.936710+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "lost_yes",
+          "accepted": true,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 60.7225
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 2,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 2,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "07a018cd-0c6f-4e8b-b8eb-f8dfa9f3aad5"
+    },
+    "4": {
+      "producer": "history",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:00:22.321257+00:00",
+          "observed": "2026-12-07 09:00:22.326387+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:22.941875+00:00",
+          "observed": "2026-12-07 09:01:22.952237+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "lost_no",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 60.728
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "1e79f617-197d-4fee-bb0b-bee30417f447"
+    },
+    "5": {
+      "producer": "comment",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:00:22.331282+00:00",
+          "observed": "2026-12-07 09:00:22.343411+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:01:22.944693+00:00",
+          "observed": "2026-12-07 09:01:22.954256+00:00"
+        },
+        {
+          "slot": 3,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:06:23.253445+00:00",
+          "observed": "2026-12-07 09:06:23.263065+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "lost_yes",
+          "accepted": true,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "lost_yes",
+          "accepted": true,
+          "seconds_after_first": 60.7137
+        },
+        {
+          "action": "lost_yes",
+          "accepted": true,
+          "seconds_after_first": 361.1243
+        }
+      ],
+      "terminal_state": "unknown",
+      "reason": "transport",
+      "before_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 3,
+        "slots": 3
+      },
+      "after_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 3,
+        "slots": 3
+      },
+      "terminal_redelivery_ack": "c74b4506-c7b7-4e47-b550-4b37727fc16d"
+    },
+    "6": {
+      "producer": "mention",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:00:22.348873+00:00",
+          "observed": "2026-12-07 09:00:22.354582+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:01:22.958932+00:00",
+          "observed": "2026-12-07 09:01:22.970949+00:00"
+        },
+        {
+          "slot": 3,
+          "outcome": "unknown",
+          "reason": "transport",
+          "reserved": "2026-12-07 09:06:23.253492+00:00",
+          "observed": "2026-12-07 09:06:23.263006+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "lost_no",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "lost_no",
+          "accepted": false,
+          "seconds_after_first": 60.7188
+        },
+        {
+          "action": "lost_no",
+          "accepted": false,
+          "seconds_after_first": 361.1125
+        }
+      ],
+      "terminal_state": "unknown",
+      "reason": "transport",
+      "before_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 0,
+        "slots": 3
+      },
+      "after_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 0,
+        "slots": 3
+      },
+      "terminal_redelivery_ack": "a46054c5-758e-4861-8d3f-0bd1357ac673"
+    },
+    "7": {
+      "producer": "history",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "retryable",
+          "reason": "http_429",
+          "reserved": "2026-12-07 09:00:22.359542+00:00",
+          "observed": "2026-12-07 09:00:22.365831+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "retryable",
+          "reason": "http_429",
+          "reserved": "2026-12-07 09:01:22.962694+00:00",
+          "observed": "2026-12-07 09:01:22.977499+00:00"
+        },
+        {
+          "slot": 3,
+          "outcome": "retryable",
+          "reason": "http_429",
+          "reserved": "2026-12-07 09:06:23.269515+00:00",
+          "observed": "2026-12-07 09:06:23.278720+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "reject",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "reject",
+          "accepted": false,
+          "seconds_after_first": 60.7139
+        },
+        {
+          "action": "reject",
+          "accepted": false,
+          "seconds_after_first": 361.1174
+        }
+      ],
+      "terminal_state": "failed",
+      "reason": "http_429",
+      "before_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 0,
+        "slots": 3
+      },
+      "after_terminal_duplicate": {
+        "posts": 3,
+        "accepts": 0,
+        "slots": 3
+      },
+      "terminal_redelivery_ack": "d436e637-1659-44b0-8660-c95ec97e69f7"
+    },
+    "8": {
+      "producer": "comment",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "permanent",
+          "reason": "http_404",
+          "reserved": "2026-12-07 09:00:22.369329+00:00",
+          "observed": "2026-12-07 09:00:22.377201+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "invalid",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        }
+      ],
+      "terminal_state": "failed",
+      "reason": "http_404",
+      "before_terminal_duplicate": {
+        "posts": 1,
+        "accepts": 0,
+        "slots": 1
+      },
+      "after_terminal_duplicate": {
+        "posts": 1,
+        "accepts": 0,
+        "slots": 1
+      },
+      "terminal_redelivery_ack": "a3ddd3ee-7ab5-4895-8981-2178a053a7f9"
+    },
+    "9": {
+      "producer": "mention",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "retryable",
+          "reason": "http_401",
+          "reserved": "2026-12-07 09:00:22.371149+00:00",
+          "observed": "2026-12-07 09:00:22.376029+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:22.981699+00:00",
+          "observed": "2026-12-07 09:01:22.989683+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "auth",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 60.7162
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "933c1670-6772-4e72-a6f9-c7c08887c93a"
+    },
+    "10": {
+      "producer": "history",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "retryable",
+          "reason": "http_429",
+          "reserved": "2026-12-07 09:00:22.381031+00:00",
+          "observed": "2026-12-07 09:00:22.385947+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:28.901820+00:00",
+          "observed": "2026-12-07 09:01:28.928992+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "longer",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 66.6384
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "0b903397-5ca6-4b19-9c34-9d652a29de18"
+    },
+    "11": {
+      "producer": "comment",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "http_307",
+          "reserved": "2026-12-07 09:00:22.382061+00:00",
+          "observed": "2026-12-07 09:00:22.386828+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:22.987676+00:00",
+          "observed": "2026-12-07 09:01:22.996601+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "redirect",
+          "accepted": false,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 60.7122
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 1,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "ca0463a5-3fb0-4450-9a33-f89cd9ba44ee"
+    },
+    "12": {
+      "producer": "mention",
+      "slots": [
+        {
+          "slot": 1,
+          "outcome": "unknown",
+          "reason": "worker_lost",
+          "reserved": "2026-12-07 09:00:22.390662+00:00",
+          "observed": "2026-12-07 09:00:27.277219+00:00"
+        },
+        {
+          "slot": 2,
+          "outcome": "accepted",
+          "reason": "acknowledged",
+          "reserved": "2026-12-07 09:01:28.900389+00:00",
+          "observed": "2026-12-07 09:01:31.916274+00:00"
+        }
+      ],
+      "receiver": [
+        {
+          "action": "kill_yes",
+          "accepted": true,
+          "seconds_after_first": 0.0
+        },
+        {
+          "action": "ok",
+          "accepted": true,
+          "seconds_after_first": 66.623
+        }
+      ],
+      "terminal_state": "accepted",
+      "reason": "acknowledged",
+      "before_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 2,
+        "slots": 2
+      },
+      "after_terminal_duplicate": {
+        "posts": 2,
+        "accepts": 2,
+        "slots": 2
+      },
+      "terminal_redelivery_ack": "924b82f6-f236-4bb5-ace6-3f12f831947c"
+    }
+  },
+  "pending": [
+    0,
+    0,
+    0
+  ],
+  "initial_duplicate_messages": 24,
+  "terminal_duplicate_messages": 12
+}

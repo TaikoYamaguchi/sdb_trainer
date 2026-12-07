@@ -1,0 +1,641 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "product": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "flutter_tree": "36bc94edc84a8e19b6867047b81ba0bfc88e14dd",
+  "secure_storage_tree": "d1675153ead4c821370d9a318e5398af565b75a7",
+  "platform": "Darwin arm64",
+  "sdk": {
+    "frameworkVersion": "3.50.2",
+    "frameworkRevision": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "engineRevision": "243fd893673d44defeb76ee3f6d310a5f386b419",
+    "dartSdkVersion": "3.14.2"
+  },
+  "projection": {
+    "prepare_ios_sha256": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+    "projected_input_count": 619,
+    "changed_projected_inputs": [
+      "flutter/analysis_options.yaml"
+    ],
+    "inputs_manifest_sha256": "5016986e19ec74d3d7e2025aa5adfd86b8e2cdf808c19a44f7651fc3b8e55ace",
+    "synthetic_inputs_sha256": "72124858b0169fed4a3a970cf6eb558b1d42e96a76568dbdc93e07a9ec5ae801",
+    "before_and_after_pub_lock_sha256": "b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca",
+    "network_policy_sha256": "8a12cfd33ed92142fc1935f4abbb65cda39ebfec1741da61489bac7a52100290"
+  },
+  "pub_outdated": {
+    "report_sha256": "fbff977e004ef97581fb1d7014b5471fade0e13dc4b9f91e78c358953393e373",
+    "row_counts": {
+      "transitive": 13,
+      "direct": 1
+    },
+    "packages": [
+      {
+        "name": "android_file_picker",
+        "kind": "transitive",
+        "current": "2.2.2",
+        "upgradable": "2.3.0",
+        "resolvable": "2.3.0",
+        "latest": "2.3.0"
+      },
+      {
+        "name": "animated_checkmark",
+        "kind": "transitive",
+        "current": "1.0.1",
+        "upgradable": "1.0.1",
+        "resolvable": "1.0.1",
+        "latest": "3.1.0"
+      },
+      {
+        "name": "cross_file",
+        "kind": "transitive",
+        "current": "0.3.5+5",
+        "upgradable": "0.3.5+5",
+        "resolvable": "0.3.5+5",
+        "latest": "0.4.0"
+      },
+      {
+        "name": "file_picker",
+        "kind": "direct",
+        "current": "13.4.1",
+        "upgradable": "13.4.1",
+        "resolvable": "13.5.0",
+        "latest": "13.5.0"
+      },
+      {
+        "name": "file_picker_darwin",
+        "kind": "transitive",
+        "current": "2.5.2",
+        "upgradable": "2.6.0",
+        "resolvable": "2.6.0",
+        "latest": "2.6.0"
+      },
+      {
+        "name": "file_picker_linux",
+        "kind": "transitive",
+        "current": "2.0.5",
+        "upgradable": "2.0.6",
+        "resolvable": "2.0.6",
+        "latest": "2.0.6"
+      },
+      {
+        "name": "file_picker_platform_interface",
+        "kind": "transitive",
+        "current": "4.3.0",
+        "upgradable": "4.4.0",
+        "resolvable": "4.4.0",
+        "latest": "4.4.0"
+      },
+      {
+        "name": "file_picker_web",
+        "kind": "transitive",
+        "current": "4.2.2",
+        "upgradable": "4.2.3",
+        "resolvable": "4.2.3",
+        "latest": "4.2.3"
+      },
+      {
+        "name": "material_color_utilities",
+        "kind": "transitive",
+        "current": "0.13.0",
+        "upgradable": "0.13.0",
+        "resolvable": "0.13.0",
+        "latest": "0.13.1"
+      },
+      {
+        "name": "pointycastle",
+        "kind": "transitive",
+        "current": "3.9.1",
+        "upgradable": "3.9.1",
+        "resolvable": "3.9.1",
+        "latest": "4.0.0"
+      },
+      {
+        "name": "test_api",
+        "kind": "transitive",
+        "current": "0.7.14",
+        "upgradable": "0.7.14",
+        "resolvable": "0.7.14",
+        "latest": "0.7.15"
+      },
+      {
+        "name": "widget_event",
+        "kind": "transitive",
+        "current": "1.11.0",
+        "upgradable": "1.11.0",
+        "resolvable": "1.11.0",
+        "latest": "2.0.1"
+      },
+      {
+        "name": "windows_file_picker",
+        "kind": "transitive",
+        "current": "2.0.2",
+        "upgradable": "2.1.0",
+        "resolvable": "2.1.0",
+        "latest": "2.1.0"
+      },
+      {
+        "name": "xml",
+        "kind": "transitive",
+        "current": "7.0.1",
+        "upgradable": "7.0.1",
+        "resolvable": "7.0.1",
+        "latest": "7.2.0"
+      }
+    ]
+  },
+  "analyzer": {
+    "base": {
+      "error": 0,
+      "warning": 26,
+      "info": 2515
+    },
+    "candidate": {
+      "error": 0,
+      "warning": 26,
+      "info": 2474
+    },
+    "addedCount": 0,
+    "removedCount": 41,
+    "baselineLogSha256": "13e04398cb1801ce4dc10c233dd0f4778d11691c208f999f9ad2b971e0d8f647",
+    "candidateLogSha256": "d5b440db74f032baaff23c1622704d8e9b65c71a88aeb3cf6e946c563d085ad0"
+  },
+  "ordinary": {
+    "collected": 57,
+    "executed": 57,
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "suite": "account_session_test.dart",
+        "name": "a disappearing restore view preserves a previously verified pair during migration",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "a transient verification error preserves the old store and an expired session clears only account fields",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "an old pair becomes active only after an accepted restore and survives a new controller",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "disposal during cold verification leaves the prior pair untouched",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "disposal during native activation clears exactly the acknowledged generation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "disposal invalidates an exchange and ambiguous prior bytes stay unchanged",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "failed clear keeps login closed until retry confirms a durable revoked record",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "logout supersedes an exchange already awaiting the provider or server",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "mismatched acknowledgement fails even when the native method returned success",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "restore binds the accepted bearer to the requested email and distinguishes server outages",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "account_session_test.dart",
+        "name": "stale invalidation cannot revoke another engine’s accepted session on retry",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "active_session_guard_test.dart",
+        "name": "a refused action rechecks its bearer before closing the active account",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "editor_route_test.dart",
+        "name": "a failed external launch restores the editor selection",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "editor_route_test.dart",
+        "name": "dropped create response permits list inspection without losing or reposting the editor draft",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "editor_route_test.dart",
+        "name": "editor holds a second submission after an uncertain HTTP 200 response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "editor_route_test.dart",
+        "name": "editor holds a second submission after an uncertain HTTP 503 response",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "editor_route_test.dart",
+        "name": "only local editor readiness and native gestures reach the picker, and late results are discarded",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "feed_text_edit_test.dart",
+        "name": "retry after a rejected feed edit sends the corrected draft and preserves attachments",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "google_login_handoff_test.dart",
+        "name": "real Google button coalesces gestures and publishes the verified account before FCM",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "like_recovery_test.dart",
+        "name": "a lost response for a paginated history recovers via the author history",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "like_recovery_test.dart",
+        "name": "a read preceding completion of an uncertain older write retains uncertainty without another append",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "login_disposal_test.dart",
+        "name": "an accepted exchange after LoginPage disposal cannot activate the account",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "login_success_test.dart",
+        "name": "real email button publishes the verified account before FCM",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "logout_workout_test.dart",
+        "name": "shared logout discards a late workout response and closes login",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "messaging_opt_out_test.dart",
+        "name": "opting out during registration keeps the token cleared and suppresses queued Android alerts",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "messaging_owner_test.dart",
+        "name": "a queued foreground alert belongs to the durable registration generation",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "messaging_registration_test.dart",
+        "name": "registration failure propagates and releases the listener",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "messaging_registration_test.dart",
+        "name": "registration timeout covers the platform acknowledgement after an ID",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "messaging_registration_test.dart",
+        "name": "waits for registration and its installation ID, including a synchronous callback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_detail_test.dart",
+        "name": "reopening mixed content preserves text around media, table cells and explicit link actions",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_routes_test.dart",
+        "name": "initial and opened copies route once, foreground refreshes, disposal cancels listeners",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "a lost create acknowledgement holds the same draft without a second POST",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "an uncertain uploaded image requires inspection without replay",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "create and retry a failed ordered multipart upload on loopback",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "editor with no chosen image creates once and performs no upload",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "inspection of opaque server URLs preserves the held upload and original order",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "missing or refused create never attempts an upload",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "notification_submission_test.dart",
+        "name": "reopened details resolve indexed and linked media and tolerate missing images",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "Android tries the official Play Store first, then generic market and HTTPS",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "Google initialization failure permits a fresh initialization on retry",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "Google initialization is shared; each gesture returns its own account",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "a canceled account prompt leaves the exchange untouched and SDK errors propagate",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "iOS uses the write-review link and propagates a declined handoff",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "plugin_boundaries_test.dart",
+        "name": "only a successful native notification registration allows startup to continue",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "profile_image_error_test.dart",
+        "name": "a session read failure gives feedback before opening the gallery",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "profile_image_lifetime_test.dart",
+        "name": "a selection from a signed-out account cannot read another account or upload",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "calendar month and buttons in statistics=false, dark=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "calendar month and buttons in statistics=false, dark=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "calendar month and buttons in statistics=true, dark=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "calendar month and buttons in statistics=true, dark=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "program header ink, arrow and nested exercise action in dark=false",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "program_controls_test.dart",
+        "name": "program header ink, arrow and nested exercise action in dark=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "routine_restore_test.dart",
+        "name": "an unreadable timer preserves all prior preferences and the active notification",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "saved_history_test.dart",
+        "name": "completed workout is recovered by a fresh account history provider",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "timer_handoff_test.dart",
+        "name": "a refused chronometer display retries on the same restored ticker",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "timer_handoff_test.dart",
+        "name": "two pending starts share one ticker and a refused cancellation is recovered at restart",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "weight_card_test.dart",
+        "name": "weight card keeps actual data with a missing goal and releases its keyboard listener",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "observations": [],
+    "raw_sha256": "abcf722592f6f53328163f7098ebf0fc84f6f42ae1b879179c403d1aaff36464"
+  },
+  "supplemental": {
+    "collected": 6,
+    "executed": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "suite": "apple_handoff_test.dart",
+        "name": "Apple button receives a completed fixture credential from the provider before Firebase and local account handoff",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "denied_permission_test.dart",
+        "name": "duplicate setting checks with denied permission release one existing association and suppress foreground notification",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "kakao_handoff_test.dart",
+        "name": "Kakao button waits for the SDK to confirm a returning fixture account before publishing the verified profile",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "permission_transition_test.dart",
+        "name": "duplicate setting checks with denied permission release one existing association and suppress foreground notification",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "u9_feed_recovery_test.dart",
+        "name": "lost reply with serverApplied=true",
+        "result": "success",
+        "skipped": false
+      },
+      {
+        "suite": "u9_login_timer_test.dart",
+        "name": "visible login and its recovery notice after a refused timer display",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "observations": [
+      {
+        "probe": "U9_TIMER",
+        "observation": {
+          "requests": [
+            "POST /api/token",
+            "PATCH /api/user/prior@example.invalid"
+          ],
+          "account": "active",
+          "running": true,
+          "index": 4,
+          "showIds": [
+            0
+          ],
+          "noticeHasAction": false,
+          "observedSeconds": 10,
+          "savedIndex": "4",
+          "savedRunning": "true"
+        }
+      },
+      {
+        "probe": "U9_FEED",
+        "observation": {
+          "serverApplied": true,
+          "returnedText": "edited",
+          "returnedAttachments": [
+            "http://127.0.0.1/fixture.jpg"
+          ],
+          "requests": [
+            "PATCH /api/history/comment/edit",
+            "GET /api/history"
+          ],
+          "editorVisible": true,
+          "resultMessage": "저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.",
+          "draftText": "edited",
+          "draftAttachments": [
+            "http://127.0.0.1/fixture.jpg"
+          ]
+        }
+      }
+    ],
+    "raw_sha256": "c4fabd213b5a6106c9dd41cb19f4217d9dda03a0b8f64789705e3b3ac007142b"
+  },
+  "divergent": {
+    "collected": 1,
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "tests": [
+      {
+        "suite": "u9_feed_recovery_test.dart",
+        "name": "lost reply with serverApplied=false",
+        "result": "success",
+        "skipped": false
+      }
+    ],
+    "observations": [
+      {
+        "probe": "U9_FEED",
+        "observation": {
+          "serverApplied": false,
+          "returnedText": "earlier",
+          "returnedAttachments": [],
+          "requests": [
+            "PATCH /api/history/comment/edit",
+            "GET /api/history"
+          ],
+          "editorVisible": true,
+          "resultMessage": "저장 결과를 확인할 수 없습니다. 피드를 확인해주세요.",
+          "draftText": "edited",
+          "draftAttachments": [
+            "http://127.0.0.1/fixture.jpg"
+          ]
+        }
+      }
+    ],
+    "raw_sha256": "e1a79eb61a3c68041c0a8a6ad05853537d742d1d2a4f9e75e4a4806c74b14221"
+  },
+  "files": {
+    "u9_feed_recovery_test.dart": "a8cff1dc694fd5a872fad9021c4c082b76cb805974abc6b8dcb341673a82ca01",
+    "u9_login_timer_test.dart": "33888bfe571e15d09b8cb19db7f1b65bbd10c8679601376eaed161e40ebe91fa"
+  }
+}

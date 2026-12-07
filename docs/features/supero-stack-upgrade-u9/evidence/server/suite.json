@@ -1,0 +1,61 @@
+{
+  "candidate": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "session": "/root/u9_plan_review",
+  "g0": {
+    "standalone_negative_stdout_sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+    "rejected": 58,
+    "passed": true,
+    "all_counter_sums": {
+      "engine": 0,
+      "connect": 0,
+      "create": 0,
+      "drop": 0,
+      "app_main": 0,
+      "credential_read": 0,
+      "provider": 0
+    },
+    "u6_additional_refusals": 6,
+    "u8_refusals": 12
+  },
+  "engine": "colima linux aarch64 29.2.1",
+  "docker_compose_plugin_sha256": "775ddf9cfad37b21a29dd83707481d3806c2a83ed2139bc5f19543857d341d81",
+  "suite": {
+    "raw_receipt_sha256": "bbf4c357b36abdf65689c835a86f3a1ea919eaf9506587908de26abecbb37ad4",
+    "heads": "d1f4a9c6e302 (head)",
+    "pytest_summary": "51 passed, 20 warnings in 4.88s",
+    "positive_summary": "7 passed, 1 warning in 0.04s",
+    "probe": {
+      "passed": true,
+      "ddl": [
+        "create_all",
+        "create_all",
+        "drop_all"
+      ],
+      "all_ddl_targets_verified": true,
+      "counts": {
+        "credential_read": 0,
+        "provider": 0
+      },
+      "synthetic_jwt": true,
+      "dependency_overrides_restored": true,
+      "disabled_providers": 3
+    },
+    "pip_check": "No broken requirements found.",
+    "refusals": [
+      "misbound sequence on both heads",
+      "altered sequence increment",
+      "unlogged populated table",
+      "unrecognized view",
+      "additional schema/table",
+      "current head without push_attempt",
+      "duplicate version rows",
+      "incompatible JSON NULL",
+      "lossy float-to-integer conversion",
+      "purge at predecessor and head"
+    ],
+    "capture_diffs": {
+      "capture.py": [],
+      "capture_wire.py": []
+    }
+  }
+}

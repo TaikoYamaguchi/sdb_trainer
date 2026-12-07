@@ -1,0 +1,152 @@
+{
+  "source": {
+    "database_bytes": 9241455,
+    "forward_archive_bytes": 43876,
+    "rollback_archive_bytes": 42481,
+    "rows": {
+      "public.comment": 1,
+      "public.exercises": 1,
+      "public.famous": 1,
+      "public.history": 1,
+      "public.interview": 1,
+      "public.notification": 1,
+      "public.push_attempt": 2,
+      "public.push_intent": 1,
+      "public.temporaryImage": 1,
+      "public.temporaryVideo": 1,
+      "public.user": 2,
+      "public.version": 1,
+      "public.workout": 1
+    }
+  },
+  "acknowledged_source_marker": {
+    "entity": "push_attempt",
+    "lost_rows": 0,
+    "primary_key": [
+      1,
+      2
+    ]
+  },
+  "postcutover_last_acknowledged": {
+    "entity": "push_attempt",
+    "lost_rows": 0,
+    "primary_key": [
+      1,
+      3
+    ],
+    "spent_slots": 3
+  },
+  "backup_sha256": {
+    "forward": {
+      "database.dump": "46fdfa57f449853da40adc04676d1f00ff62c52cd0eac3a865e7d225760782dd",
+      "metadata.json": "df09cc014de16af304d60eafaecc658d61cfcd8052d0af769a280978ae8204e4",
+      "roles.sql": "f9bdccb601f542eff100a8ae18e04a1dbdd9efe2a66775f4b099e824af50ba4b"
+    },
+    "rollback": {
+      "database.dump": "246f2c8ae4737de1469c3d65d5df0c848cefc4cd4c0721fa8fdb9b36988a7233",
+      "metadata.json": "df09cc014de16af304d60eafaecc658d61cfcd8052d0af769a280978ae8204e4",
+      "roles.sql": "2b4e87f9c321f26c92a7bd3d5765972cdc955a75922eaebfc8cf8f0d6e9494e6"
+    }
+  },
+  "changed_sequences": {
+    "push_intent_id_seq": [
+      [
+        41,
+        true
+      ],
+      [
+        42,
+        true
+      ]
+    ],
+    "workout_id_seq": [
+      [
+        20,
+        false
+      ],
+      [
+        20,
+        true
+      ]
+    ]
+  },
+  "effective_grant_probe": [
+    "7s",
+    "2"
+  ],
+  "write_fence_to_verified_crud_seconds": 15.243,
+  "forward_verified_seconds": 14.116,
+  "forward_normal_service_seconds": 35.526,
+  "last_ack_to_verified_pg19_seconds": 15.297,
+  "snapshot_recovery_seconds": 5.801,
+  "pg12_recovery_through_crud_seconds": 7.055,
+  "reconciled_seconds": 16.328,
+  "ordinary_writer_denied": [
+    "pg12 source",
+    "pg19 final cutoff",
+    "pg12 reconciliation"
+  ],
+  "source_offline_during_both_restores": true,
+  "no_unreconciled_rows": true,
+  "admission": {
+    "dev": [
+      "missing refused",
+      "verified external application read and committed write",
+      "bootstrap login refused",
+      "crossed identity refused",
+      "wrong volume refused",
+      "revoked restart refused",
+      "stale digest refused"
+    ],
+    "partial_restore": "refused independently approved digest before postmaster",
+    "prod": [
+      "missing refused",
+      "verified external application read and committed write",
+      "bootstrap login refused",
+      "crossed identity refused",
+      "wrong volume refused",
+      "revoked restart refused",
+      "stale digest refused"
+    ],
+    "same_backing_volume": "refused matching self-issued digest under equal and distinct configured names"
+  },
+  "candidate": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "session": "/root/u9_plan_review",
+  "raw_receipt_sha256": "224ed336a151d03050955e4402c4866e678c570839199df778887e53a06f69b5",
+  "representative_operational_g5": "BLOCKED: inventory, extensions, privileges, approved RPO/RTO/max interruption and matched load outstanding",
+  "manifest_sha256": {
+    "source.json": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2",
+    "forward.json": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2"
+  },
+  "compared_sections": [
+    "acl",
+    "columns",
+    "constraints",
+    "database",
+    "database_settings",
+    "extensions",
+    "indexes",
+    "membership",
+    "owners",
+    "persistence",
+    "role_attributes",
+    "schema_owners",
+    "sequence_options",
+    "sequences",
+    "tables",
+    "timezone"
+  ],
+  "synthetic_extensions": [
+    [
+      "plpgsql",
+      "1.0",
+      "pg_catalog"
+    ],
+    [
+      "uuid-ossp",
+      "1.1",
+      "public"
+    ]
+  ],
+  "synthetic_timezone": "Etc/UTC"
+}
