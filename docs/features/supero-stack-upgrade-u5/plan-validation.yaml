@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u5",
+  "phaseId": "implementation_plan_validate",
+  "result": "needs_revision",
+  "score": 89,
+  "blockers": [
+    "B1. Specify and rehearse the safe transition from the existing RDB-only volume to candidate AOF persistence before consuming legacy work.",
+    "B2. Prevent recovery from retrying less than 60 or 300 seconds after a delayed actual POST whose outcome was lost."
+  ],
+  "summary": "B1 — blocker. The existing base Compose Redis service mounts redis-data without enabling AOF. Plan line 10 enables AOF on the existing volume but provides no first-boot import or durable rewrite/readiness barrier. The baseline fixture deliberately started with appendonly=no to load the old RDB, then enabled AOF, waited for rewrite completion and checked a fixture marker (evidence/broker_qualification.py lines 75–98 and 124–132). A fresh AOF startup can leave an old-format RDB backlog outside the active dataset. The backout test on line 12 proves a different direction. Fence intake, preserve the old backup, define first candidate startup on fresh storage, verify backlog IDs, completed rewrite and recovery after restart, and specify a fail-closed response to unexpected persistence state before opening the queue.\n\nB2 — blocker. Plan lines 8–9 split durable reservation from external send and persist the crash fallback deadline before sending. Following reservation at t=0, lock contention or credential preparation could delay POST to t=20. A worker killed after acceptance with the ordinary t=60 reservation deadline permits a second POST after 40 seconds. The delivery decision requires minimum delays from the preceding attempt, and line 11 requires actual receiver spacing. Set the durable recovery clock conservatively, e.g. first observation of an orphan reservation after sender fencing with the policy delay applied exactly once, or enforce an explicit latest-send window and use that upper bound. Preserve longer provider delays when known. Inject a delayed send after reservation and crash before outcome commit, then verify the receiver's POST timestamps.\n\nEvidence and limitations. Independent session /root/u5_plan_validation examined target 4cae1eb5f1cc84dc627938704949025c7be632dc. The plan and spec below matched the working tree. The linked U5 delivery decision SHA-256 is 03b864ff00d956ec5b47da9be85ec9cb988728e2d836af76575215104d6a71ae. Verified outer total spec 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Compared the history callback, both inline comment sends, nullable/nonunique destination, registration and request commit with the candidate contract. Checked the test savepoint, U1 provider interception, Compose Redis/worker, isolated broker launcher and reviewed fault scenarios. The plan addresses ordinary, pre-effect and ambiguous receiver counts, capped HTTP sends, owner suppression, scanner reconciliation and PID 1 fencing. This was static readiness review, without application execution, production access or a new broker experiment.\n\nScore: 89/100. Verdict needs_revision. B1 and B2 need plan changes and independent review of the resulting hashes.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 26,
+      "max": 30,
+      "evidence": [
+        "plan lines 5–10 and delivery decision Sender and recovery",
+        "backend/app/db/crud_history.py create_history, crud_comment.py create_comment, app/main.py db_session_middleware"
+      ],
+      "deductions": "Four points for missing crash-time retry timing and first-boot transition. The producer and terminal-state outlines otherwise track the logical intent."
+    },
+    {
+      "name": "contracts",
+      "earned": 23,
+      "max": 25,
+      "evidence": [
+        "plan lines 6–10; spec lines 48–50 and 94–101",
+        "backend/app/core/celery_app.py, app/tasks.py, db/crud.py edit_fcm_token and docker-compose.yml services.redis"
+      ],
+      "deductions": "Two points for the incomplete preexisting persistence-format contract. API, task, recipient and transport contracts otherwise match."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 17,
+      "max": 20,
+      "evidence": [
+        "plan lines 7–12; evidence/broker_qualification.py first-boot and rewrite checks",
+        "U5 decision minimum delays and three-slot cap; broker-independent.json receive-gap and restart traces"
+      ],
+      "deductions": "Three points for the two recovery paths described in B1 and B2. Reconciliation, bounded worker recovery and per-slot uncertainty otherwise have explicit owners."
+    },
+    {
+      "name": "testability",
+      "earned": 13,
+      "max": 15,
+      "evidence": [
+        "plan lines 11–12; spec lines 89–92 and 98–101",
+        "backend/conftest.py test_db, app/tests/test_u1_transactions.py test_history_notifications"
+      ],
+      "deductions": "Two points for absent explicit RDB-only candidate first-boot/restart and delayed-post crash timing cases. The independent receiver, direct acknowledgments and normal product matrix provide meaningful oracles."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "plan lines 3, 10–13 and issue #10 operator conditions",
+        "approved outer phase plan U5 and delivery decision"
+      ],
+      "deductions": "Full credit. Changes remain within the authorized async delivery and fixture scope. Actual merge and deployment remain separately controlled."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u5/plan.md",
+      "sha256": "46e479d35b7e6986764f499ad2675d743923da167fa1c72aa3ae47a2f3c13176"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u5/spec.md",
+      "sha256": "32ee7b555daf83b0134791cb0d349b34e6ef203a523ebe9311a2aab9f03fa9ff"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "Existing baseline evidence identifies the RDB-to-AOF initialization dependency, and the interval between reservation and actual send can shorten a crash retry below the approved time. Both can be repaired in the plan under the existing decision."
+  }
+}
