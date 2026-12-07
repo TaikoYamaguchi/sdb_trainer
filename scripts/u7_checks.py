@@ -130,7 +130,10 @@ def exercise(f):
             restart.result()
         until_healthy(service)
         until_healthy("worker")
-        after_ack = fresh_worker_ack(old_ack)
+        barrier_ack = fresh_worker_ack()
+        after_ack = fresh_worker_ack(barrier_ack)
+        if service == "worker":
+            require(after_ack[0] != old_ack[0], "worker boot was not replaced")
         views_sql = 'SELECT views FROM "temporaryVideo" WHERE id='+str(int(uploaded["row"]))
         initial_views = int(query(views_sql))
         row = client("retrieve",json.dumps(uploaded))

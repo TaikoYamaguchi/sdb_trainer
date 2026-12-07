@@ -7,7 +7,8 @@ from test_safety import (
     test_mode,
 )
 
-if test_mode():
+GUARDED_ENGINE = test_mode()
+if GUARDED_ENGINE:
     require_test_target()
 
 from fastapi import Request
@@ -23,7 +24,7 @@ if url.drivername == "postgresql":
     url = url.set(drivername="postgresql+psycopg2")
 engine = create_engine(url, pool_pre_ping=True, pool_size=20, pool_recycle=500, max_overflow=20)
 
-if test_mode():
+if GUARDED_ENGINE:
     assert_test_engine(engine)
 
 # Retry only opening a connection during a short server restart. Once a
@@ -33,7 +34,7 @@ def connect(dialect, connection_record, cargs, cparams):
     deadline = time.monotonic() + 5
     while True:
         try:
-            if test_mode():
+            if GUARDED_ENGINE:
                 return guarded_connect(engine, dialect, cargs, cparams)
             return dialect.connect(*cargs, **cparams)
         except OperationalError as error:

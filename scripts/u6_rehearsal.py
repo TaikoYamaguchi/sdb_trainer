@@ -27,7 +27,7 @@ LABEL = "supero.u6.run"
 
 def docker(*args, data=None, check=True):
     # All calls use the verified local context, including read-only inspections.
-    proc = subprocess.run([*baseline.DOCKER, *args], input=data, capture_output=True,
+    proc = subprocess.run([*baseline.DOCKER, *args], input=b"" if data is None else data, capture_output=True,
                           env=baseline.ENV, cwd=ROOT)
     if check and proc.returncode:
         message = proc.stderr.decode(errors="replace")[-1800:]

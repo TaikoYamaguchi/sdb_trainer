@@ -76,7 +76,8 @@ def upload_image():
     read = request("GET",api+f"/images/{image_id}")
     read.raise_for_status()
     assert Image.open(io.BytesIO(read.content)).size==(900,450)
-    return dict(id=image_id,reference=reference,sha256=hashlib.sha256(read.content).hexdigest())
+    return dict(id=image_id,reference_sha256=hashlib.sha256(reference.encode()).hexdigest(),
+                sha256=hashlib.sha256(read.content).hexdigest())
 
 
 def retrieve(data):
@@ -141,7 +142,10 @@ elif action == "read_image":
     data = json.loads(sys.argv[2])
     response = request("GET",api+"/images/"+str(int(data["id"])))
     assert response.status_code==200 and hashlib.sha256(response.content).hexdigest()==data["sha256"]
-    result = {"reference":data["reference"],"retrieved_sha256":data["sha256"]}
+    profile = request("GET",api+"/user/image-"+os.environ["SUPERO_TEST_RUN_ID"]+"@example.invalid")
+    reference = profile.json()["image"]
+    assert hashlib.sha256(reference.encode()).hexdigest()==data["reference_sha256"]
+    result = {"reference_sha256":data["reference_sha256"],"retrieved_sha256":data["sha256"]}
 elif action == "retrieve":
     result = retrieve(json.loads(sys.argv[2]))
 elif action in ("register","reconnect"):
