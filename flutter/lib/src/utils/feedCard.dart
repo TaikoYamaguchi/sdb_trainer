@@ -766,7 +766,7 @@ class FeedCardState extends State<FeedCard> {
 
     List<XFile> xlist = [];
     xlist.add(XFile(file2.path));
-    if (current()) await Share.shareXFiles(xlist);
+    if (current()) await SharePlus.instance.share(ShareParams(files: xlist));
     //generate(file);
   }
 
@@ -843,9 +843,11 @@ class FeedCardState extends State<FeedCard> {
               }
               if (!current()) return;
               if (_photoInfo["feedList"] == widget.feedListCtrl && _photoInfo["feedVisible"] == true && imageFilelist.isNotEmpty) {
-                await Share.shareXFiles(imageFilelist);
+                await SharePlus.instance.share(ShareParams(files: imageFilelist));
               } else {
-                await Share.share(sdbData.comment);
+                final String comment = sdbData.comment;
+                assert(comment.isNotEmpty);
+                await SharePlus.instance.share(ShareParams(text: comment));
               }
             })),
         PopupMenuItem(

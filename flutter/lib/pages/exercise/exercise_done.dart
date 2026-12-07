@@ -63,8 +63,10 @@ class _ExerciseDoneState extends State<ExerciseDone> {
                     icon: const Icon(Icons.share_rounded),
                     color: Theme.of(context).primaryColorLight,
                     onPressed: () {
-                      Share.shareXFiles([XFile(_image!.path)],
-                          text: _exerciseCommentCtrl.text);
+                      SharePlus.instance.share(ShareParams(
+                        files: [XFile(_image!.path)],
+                        text: _exerciseCommentCtrl.text,
+                      ));
                     },
                   ),
           ],

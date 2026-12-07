@@ -351,10 +351,10 @@ class _ShareConfirmButtonState extends State<_ShareConfirmButton> {
                 "https://apps.apple.com/kr/app/supero/id6444859542";
             const playStoreURL =
                 "https://play.google.com/store/apps/details?id=com.tk_lck.supero";
-            await Share.share(
-                "Supero에서 같이 운동해요💪\n\n운동과 기록도 하고 무게도 올리고 공유 할 수 있어요😁\n\n아래 눌러서 설치해요\n\n- PlayStore : $playStoreURL\n\n- AppStore : $appStoreURL",
+            await SharePlus.instance.share(ShareParams(
+                text: "Supero에서 같이 운동해요💪\n\n운동과 기록도 하고 무게도 올리고 공유 할 수 있어요😁\n\n아래 눌러서 설치해요\n\n- PlayStore : $playStoreURL\n\n- AppStore : $appStoreURL",
                 sharePositionOrigin:
-                    box!.localToGlobal(Offset.zero) & box.size);
+                    box!.localToGlobal(Offset.zero) & box.size));
             if (context.mounted && route?.isCurrent == true) Navigator.of(context, rootNavigator: true).pop();
             } catch (_) {
               if (context.mounted && route?.isCurrent == true) {
