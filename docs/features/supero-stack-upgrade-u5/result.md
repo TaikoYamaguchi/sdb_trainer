@@ -80,6 +80,10 @@ The first receipt parser encountered application logging before JSON. Early rece
 
 The focused-test phase repeated the 58-case G0 rejection probe and six transport-target checks. It also checked the 12 receiver-count pairs against the raw matrix, parsed the evidence drivers, and matched every backend and Compose file to the measured candidate hash. The earlier real-worker cases cover the changed behavior and its failure paths. The separate focused-test review records its fresh backend and envelope replay, including the API return, direct ACK, expired task and rejected wire version.
 
+## Branch review
+
+The comparison base is the fetched U4 merge `5052a8a1979d1bfe7104181bef20de2a05f048eb`. The final refactor pass retained the twelve measured backend, test and Compose files. The reservation commit, send transaction and external acknowledgment form separate crash boundaries. Combining them would change the recovery behavior covered by the tests. Formatting the legacy CRLF modules would add unrelated changes. The passing product and focused-suite receipts therefore apply to the same executable bytes. [Focused-test review](focused-tests-review.md)
+
 ## Verification limits
 
 U5 qualifies the isolated async paths on the measured candidate. A production service-account grant, live FCM acceptance, device display, loaded multiworker deployments, abrupt host/storage loss, deployed Redis persistence and a production drain were outside this run. The longer shared user-registry lock can delay user writes for a bounded send. Rollout requires the operator to verify actual storage, capacity, compatibility and license suitability. U4's separate progression decision and the previous U1 HTTPX intermediate pin remain scoped to their recorded decisions. The U9 final checks and U6's dependency on an actual reviewed U5 merge remain open.
