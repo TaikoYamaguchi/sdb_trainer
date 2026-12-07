@@ -123,6 +123,35 @@ def main(candidate_image):
             intact=Path(folder)/"intact"
             intact.mkdir()
             docker("cp",active+":/data/appendonlydir",str(intact))
+            torn=Path(folder)/"torn"
+            shutil.copytree(intact,torn)
+            active_dir=torn/"appendonlydir"
+            listed=(active_dir/"appendonly.aof.manifest").read_text().splitlines()
+            segment=active_dir/next(row.split()[1] for row in reversed(listed) if "type i" in row)
+            raw=segment.read_bytes()
+            offset=raw.rfind(sentinel.encode())
+            assert offset != -1 and len(raw) > offset+36
+            segment.write_bytes(raw[:offset+18])
+            torn_hash=hashlib.sha256(segment.read_bytes()).hexdigest()
+            previous_command=[part.replace(" --aof-load-truncated no","") for part in command]
+            assert previous_command != command
+            relaxed=start_redis(volume("torn-previous"),REDIS,previous_command,persistence=torn)
+            observed=py(new,'print(json.dumps(pending()["ready"]))')
+            assert sentinel not in observed
+            stop(relaxed)
+            repaired=Path(folder)/"previous-repair.aof"
+            docker("cp",relaxed+":/data/appendonlydir/"+segment.name,str(repaired))
+            assert repaired.stat().st_size < segment.stat().st_size
+            strict=start_redis(volume("torn-strict"),REDIS,command,
+                               persistence=torn,expect_fail=True)
+            retained=Path(folder)/"torn-fenced.aof"
+            docker("cp",strict+":/data/appendonlydir/"+segment.name,str(retained))
+            assert hashlib.sha256(retained.read_bytes()).hexdigest()==torn_hash
+            record["truncated_tail"]=dict(id=sentinel,previous_ready=observed,source_bytes=len(raw),
+                                          copied_bytes=segment.stat().st_size,corrupt_sha256=torn_hash,
+                                          previous_repaired_bytes=repaired.stat().st_size,
+                                          retained_sha256=hashlib.sha256(retained.read_bytes()).hexdigest(),
+                                          file=segment.name,strict_exit=docker("inspect","--format","{{.State.ExitCode}}",strict))
             damaged=Path(folder)/"partial"
             shutil.copytree(intact,damaged)
             manifest=damaged/"appendonlydir/appendonly.aof.manifest"

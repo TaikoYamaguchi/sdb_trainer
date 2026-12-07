@@ -45,7 +45,7 @@ services:
             awk -v segment="$$name" '$$1=="file" && $$2==segment {count++} END {exit(count!=1)}' "$$manifest" || fail
           done
         fi
-        exec docker-entrypoint.sh redis-server --appendonly yes --appendfsync always
+        exec docker-entrypoint.sh redis-server --appendonly yes --appendfsync always --aof-load-truncated no
     volumes:
       - redis-data:/data
     networks:
