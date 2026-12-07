@@ -1,4 +1,5 @@
 {
+  "status": "passed",
   "server_source": "0568da14efab0c96c48b194e28f2eca9259cf93d",
   "bootstrap_manifest_revision": "e73e81573708d71a6a5794750fcb3cfb18a1a064",
   "historical_image": "sha256:5f65f165bbc7dfc6f460b7a6be959c22f5423f3b6a55c0d637596379605a5d5c",
@@ -175,48 +176,50 @@
           }
         }
       }
-    }
+    },
+    "flutter_sdk_commit": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+    "compiler_sha256": "0125f47cdcc30b9188b086ede0172db59e6928ba0c49539955f06b80ce7f17af"
   },
   "cohorts": {
     "cbc": [
       {
         "client": "cbc",
         "operation": "create",
-        "account": "u9-cbc-1b3689c75ac5@example.invalid",
+        "account": "u9-cbc-7282e94be676@example.invalid",
         "id": 1,
-        "name": "original-u9-cbc-1b3689c75ac5@example.invalid",
+        "name": "original-u9-cbc-7282e94be676@example.invalid",
         "weight": 52.0
       },
       {
         "client": "repair",
         "operation": "read",
-        "account": "u9-cbc-1b3689c75ac5@example.invalid",
+        "account": "u9-cbc-7282e94be676@example.invalid",
         "id": 1,
-        "name": "original-u9-cbc-1b3689c75ac5@example.invalid",
+        "name": "original-u9-cbc-7282e94be676@example.invalid",
         "weight": 52.0
       },
       {
         "client": "repair",
         "operation": "edit",
-        "account": "u9-cbc-1b3689c75ac5@example.invalid",
+        "account": "u9-cbc-7282e94be676@example.invalid",
         "id": 1,
-        "name": "repaired-u9-cbc-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-cbc-7282e94be676@example.invalid",
         "weight": 57.0
       },
       {
         "client": "cbc",
         "operation": "read",
-        "account": "u9-cbc-1b3689c75ac5@example.invalid",
+        "account": "u9-cbc-7282e94be676@example.invalid",
         "id": 1,
-        "name": "repaired-u9-cbc-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-cbc-7282e94be676@example.invalid",
         "weight": 57.0
       },
       {
         "client": "repair",
         "operation": "read",
-        "account": "u9-cbc-1b3689c75ac5@example.invalid",
+        "account": "u9-cbc-7282e94be676@example.invalid",
         "id": 1,
-        "name": "repaired-u9-cbc-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-cbc-7282e94be676@example.invalid",
         "weight": 57.0
       }
     ],
@@ -224,41 +227,41 @@
       {
         "client": "gcm",
         "operation": "create",
-        "account": "u9-gcm-1b3689c75ac5@example.invalid",
+        "account": "u9-gcm-7282e94be676@example.invalid",
         "id": 2,
-        "name": "original-u9-gcm-1b3689c75ac5@example.invalid",
+        "name": "original-u9-gcm-7282e94be676@example.invalid",
         "weight": 52.0
       },
       {
         "client": "repair",
         "operation": "read",
-        "account": "u9-gcm-1b3689c75ac5@example.invalid",
+        "account": "u9-gcm-7282e94be676@example.invalid",
         "id": 2,
-        "name": "original-u9-gcm-1b3689c75ac5@example.invalid",
+        "name": "original-u9-gcm-7282e94be676@example.invalid",
         "weight": 52.0
       },
       {
         "client": "repair",
         "operation": "edit",
-        "account": "u9-gcm-1b3689c75ac5@example.invalid",
+        "account": "u9-gcm-7282e94be676@example.invalid",
         "id": 2,
-        "name": "repaired-u9-gcm-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-gcm-7282e94be676@example.invalid",
         "weight": 57.0
       },
       {
         "client": "gcm",
         "operation": "read",
-        "account": "u9-gcm-1b3689c75ac5@example.invalid",
+        "account": "u9-gcm-7282e94be676@example.invalid",
         "id": 2,
-        "name": "repaired-u9-gcm-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-gcm-7282e94be676@example.invalid",
         "weight": 57.0
       },
       {
         "client": "repair",
         "operation": "read",
-        "account": "u9-gcm-1b3689c75ac5@example.invalid",
+        "account": "u9-gcm-7282e94be676@example.invalid",
         "id": 2,
-        "name": "repaired-u9-gcm-1b3689c75ac5@example.invalid",
+        "name": "repaired-u9-gcm-7282e94be676@example.invalid",
         "weight": 57.0
       }
     ]
@@ -267,11 +270,11 @@
   "packaged_files": 79,
   "pip_freeze_sha256": "52f49989add8946396d99c9a17dc8806475c2f975bd8a4cf7c8fc14ce80e79e0",
   "distributions": 99,
-  "project": "supero_u6_1b3689c75ac5",
-  "database": "supero_upgrade_test_1b3689c75ac5",
-  "host": "supero-test-db-1b3689c75ac5",
-  "network": "supero_u6_1b3689c75ac5_net",
-  "volume": "supero_u6_1b3689c75ac5_data",
+  "project": "supero_u6_7282e94be676",
+  "database": "supero_upgrade_test_7282e94be676",
+  "host": "supero-test-db-7282e94be676",
+  "network": "supero_u6_7282e94be676_net",
+  "volume": "supero_u6_7282e94be676_data",
   "pg12": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
   "db_cutoffs": [
     {
@@ -283,9 +286,9 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"original-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":52.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"original-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":52.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         }
       ]
     },
@@ -294,9 +297,9 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         }
       ]
     },
@@ -305,9 +308,9 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         }
       ]
     },
@@ -316,15 +319,15 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         },
         {
           "id": 2,
-          "user_email": "u9-gcm-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"original-u9-gcm-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":52.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:33.880034"
+          "user_email": "u9-gcm-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"original-u9-gcm-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":52.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:46.296377"
         }
       ]
     },
@@ -333,15 +336,15 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         },
         {
           "id": 2,
-          "user_email": "u9-gcm-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-gcm-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:33.880034"
+          "user_email": "u9-gcm-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-gcm-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:46.296377"
         }
       ]
     },
@@ -350,15 +353,15 @@
       "rows": [
         {
           "id": 1,
-          "user_email": "u9-cbc-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-cbc-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:32.732831"
+          "user_email": "u9-cbc-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-cbc-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:45.152177"
         },
         {
           "id": 2,
-          "user_email": "u9-gcm-1b3689c75ac5@example.invalid",
-          "routinedatas": "[{\"name\":\"repaired-u9-gcm-1b3689c75ac5@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
-          "date": "2026-12-07T22:05:33.880034"
+          "user_email": "u9-gcm-7282e94be676@example.invalid",
+          "routinedatas": "[{\"name\":\"repaired-u9-gcm-7282e94be676@example.invalid\",\"mode\":0,\"exercises\":[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":57.0,\"reps\":8,\"ischecked\":true}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-12-07T22:09:46.296377"
         }
       ]
     }

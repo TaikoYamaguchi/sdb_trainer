@@ -86,6 +86,9 @@ def main(work, dart):
     cache.mkdir()
     report = {"dart": subprocess.check_output([dart, "--version"], text=True).strip(), "clients": {}}
     assert "3.14.2" in report["dart"]
+    sdk_commit = subprocess.check_output(["git", "-C", dart.parents[4], "rev-parse", "HEAD"], text=True).strip()
+    assert sdk_commit == "7ba05ddf9b7af365a5d690bd7c42718d74a17a75"
+    report.update(flutter_sdk_commit=sdk_commit, compiler_sha256=sha(dart.read_bytes()))
     for name, revision in REVISIONS.items():
         directory = work/name
         directory.mkdir()

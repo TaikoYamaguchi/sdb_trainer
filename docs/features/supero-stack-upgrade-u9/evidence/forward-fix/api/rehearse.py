@@ -63,7 +63,7 @@ def run(args):
     old = performance.OLD
     historic = json.loads((HERE.parents[1]/"performance/requalification/b40234a6/comparison.json").read_bytes())
     assert historic["u0"] == old
-    rec = {"server_source": old, "bootstrap_manifest_revision": manifest["source_revision"],
+    rec = {"status": "incomplete", "server_source": old, "bootstrap_manifest_revision": manifest["source_revision"],
            "historical_image": historic["u0_runtime"], "context_sha256": digest(json.dumps(manifest["context_hashes"],sort_keys=True).encode()),
            "manifest_sha256": base.digest(EVIDENCE/"bootstrap-ca78730adefe-manifest.json"),
            "old_negative_count": old_negative["cases"], "u6_negative_count": 64, "u8_negative_count":12,
@@ -170,6 +170,7 @@ def run(args):
                 client(name,"read",repaired,57,ident)
                 client("repair","read",repaired,57,ident)
                 cutoff(name+"-reopened")
+            assert len(sql_cutoffs) == 7 and all(len(rec["cohorts"][key]) == 5 for key in ("cbc", "gcm"))
         finally:
             if api is not None:
                 verify_api()
@@ -177,6 +178,8 @@ def run(args):
             cluster.clear()
             rec["cleanup_verified"] = True
             save(output,rec)
+        rec["status"] = "passed"
+        save(output,rec)
 
 
 if __name__ == "__main__":
