@@ -12,11 +12,11 @@ Operators need to investigate errors using logs recorded before, during and afte
 
 ## Problem
 
-The original Compose services used architecture-specific tags and could start against an existing data directory. The reader had no durable input checkpoint. Re-reading equal-looking log lines could duplicate them or collapse distinct requests, and a search count alone could miss an empty index lost in restore.
+The original Compose services used architecture-specific tags and could start against an existing data directory. The reader had no durable input checkpoint. The original reader could index a replay twice. Deduplicating by line contents would lose separate requests whose log lines match. A search count alone could also miss an empty index lost during restore.
 
 ## Changed files and behavior
 
-- The three root Compose files pin all services, configure credentials, TLS and health, retain the Logstash queue and restrict management ports to loopback. `elasticsearch/start-verified.sh` and `elasticsearch/CheckCluster.java` verify the separate control receipt, store identity and committed ES metadata before startup.
+- The three root Compose files pin all three ELK images, configure credentials, TLS and health, retain the Logstash queue and restrict management ports to loopback. `elasticsearch/start-verified.sh` and `elasticsearch/CheckCluster.java` verify the separate control receipt, store identity and committed ES metadata before startup.
 - `nginx/nginx.conf`, `nginx/start.sh` and `nginx/CLAUDE.md` retain the legacy access log and add a second log with a generated request ID. `logstash/logstash.conf` uses that ID for replay, indexes by event time, retains the legacy search fields and records parse or permanent document failures.
 - `scripts/u8_{fixture,stack,rehearsal,recovery,target,compose}.py` exercise the original images, both upgrades, fresh restores, output failures, recovery and final Compose search on owned resources. `docs/features/supero-stack-upgrade-u8/` contains the specification, plan, runbook, results, independent reviews and sanitized evidence.
 
