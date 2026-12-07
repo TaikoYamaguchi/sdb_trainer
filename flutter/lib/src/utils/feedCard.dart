@@ -619,7 +619,7 @@ class FeedCardState extends State<FeedCard> {
       _inspectEdit = dispatched && error is! WriteRejected;
       if (_inspectEdit) {
         final matches = await _matchesSavedEdit(entry.id, ownerEmail);
-        if (!current()) return;
+        if (!mounted || !current()) return;
         if (matches == true) {
           await _finishSavedEdit(epoch, current);
           return;
