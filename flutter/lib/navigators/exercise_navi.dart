@@ -16,15 +16,6 @@ class TabNavigator extends StatefulWidget {
 class TabNavigatorState extends State<TabNavigator> {
   GlobalKey<NavigatorState> exKey = GlobalKey<NavigatorState>();
 
-  void _push(BuildContext context) {
-    var routeBuilders = _routeBuilders(context);
-
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                routeBuilders[TabNavigatorRoutes.detail]!(context)));
-  }
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {
     return {

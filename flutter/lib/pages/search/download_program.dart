@@ -33,10 +33,7 @@ class ProgramDownload extends StatefulWidget {
 }
 
 class _ProgramDownloadState extends State<ProgramDownload> {
-  final _listViewKey = GlobalKey();
-  final ScrollController _scroller = ScrollController();
   var _userProvider;
-  bool dragstart = false;
   var _famousdataProvider;
   var _workoutProvider;
   var _exProvider;
@@ -68,35 +65,6 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     super.initState();
   }
 
-  Widget _createListener(Widget child) {
-    return Listener(
-      child: child,
-      onPointerMove: (PointerMoveEvent event) {
-        if (dragstart) {
-          RenderBox render =
-              _listViewKey.currentContext?.findRenderObject() as RenderBox;
-          Offset position = render.localToGlobal(Offset.zero);
-          double topY = position.dy;
-          double bottomY = topY + render.size.height;
-          const detectedRange = 100;
-
-          const moveDistance = 3;
-          if (event.position.dy < topY + detectedRange) {
-            var to = _scroller.offset - moveDistance;
-            to = (to < 0) ? 0 : to;
-            _scroller.jumpTo(to);
-          }
-          if (event.position.dy > bottomY - detectedRange) {
-            _scroller.jumpTo(_scroller.offset + moveDistance);
-          }
-        }
-        // print("x: ${position.dy}, "
-        //     "y: ${position.dy}, "
-        //     "height: ${render.size.height}, "
-        //     "width: ${render.size.width}");
-      },
-    );
-  }
 
   Widget _myDownloadProgramSliver() {
     return Column(

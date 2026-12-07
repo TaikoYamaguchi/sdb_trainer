@@ -40,7 +40,6 @@ class ExerciseState extends State<Exercise> {
   var _userProvider;
   var _exProvider;
   var _workoutProvider;
-  var _famousdataProvider;
   var _routinetimeProvider;
   var _PopProvider;
   bool modecheck = false;
@@ -93,10 +92,6 @@ class ExerciseState extends State<Exercise> {
         ));
   }
 
-  Future<void> _onRefresh() {
-    _famousdataProvider.getdata();
-    return Future<void>.value();
-  }
 
   Widget _createListener(Widget child) {
     return Listener(
@@ -610,8 +605,7 @@ class ExerciseState extends State<Exercise> {
     _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
 
     _PopProvider = Provider.of<PopProvider>(context, listen: false);
-    _famousdataProvider =
-        Provider.of<FamousdataProvider>(context, listen: false);
+    Provider.of<FamousdataProvider>(context, listen: false);
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
 

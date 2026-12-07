@@ -410,10 +410,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   }
 
   Widget _bodyRoutineWidget(WorkoutdataProvider workout_provider,
-      ExercisesdataProvider exercise_provider) {
-    var plandata =
-        workout_provider.workoutdata.routinedatas[widget.rindex].exercises[0];
-    var planExercises = plandata.plans[plandata.progress].exercises;
+      dynamic plandata, dynamic planExercises) {
     return Expanded(
         child: ListView(children: [
       if (planExercises.isEmpty)
@@ -1051,7 +1048,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 indent: 10,
                 thickness: 0.6,
                 color: Theme.of(context).primaryColorDark),
-            _bodyRoutineWidget(workout_provider, exercise_provider),
+            _bodyRoutineWidget(workout_provider, plandata, planExercises),
             _bodyTimerWidget(workout_provider),
             _bodyExButton(workout_provider, routine_time_provider)
           ]));

@@ -9,15 +9,6 @@ class TabProfileNavigatorRoutes {
 class TabProfileNavigator extends StatelessWidget {
   const TabProfileNavigator({Key? key}) : super(key: key);
 
-  void _push(BuildContext context) {
-    var routeBuilders = _routeBuilders(context);
-
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                routeBuilders[TabProfileNavigatorRoutes.detail]!(context)));
-  }
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {
     return {

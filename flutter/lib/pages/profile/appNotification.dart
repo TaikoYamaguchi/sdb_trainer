@@ -23,7 +23,6 @@ class _AppNotificationState extends State<AppNotification> {
   var _notificationprovider;
   final _scrollController = ScrollController();
   var _tapPosition;
-  var _isCommentInputOpen = false;
   @override
   void initState() {
     super.initState();
@@ -243,6 +242,7 @@ class _AppNotificationState extends State<AppNotification> {
                                     ),
                                   );
                                 }
+                                return null;
                               },
                               separatorBuilder:
                                   (BuildContext _context, int index) {

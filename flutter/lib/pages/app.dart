@@ -48,7 +48,6 @@ class _AppState extends State<App> {
   var _hisProvider;
   var _exProvider;
   var _routinetimeProvider;
-  var _notificationProvider;
   var _PopProvider;
   late List<hisdata.Exercises> exerciseList = [];
   var _workoutProvider;
@@ -71,7 +70,7 @@ class _AppState extends State<App> {
 
   openAlert() async {
     final order2 = await checkNoti();
-    final order = await checkVersion();
+    await checkVersion();
 
     return order2;
   }
@@ -680,8 +679,7 @@ class _AppState extends State<App> {
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
-    _notificationProvider =
-        Provider.of<NotificationdataProvider>(context, listen: false);
+    Provider.of<NotificationdataProvider>(context, listen: false);
     _PopProvider = Provider.of<PopProvider>(context, listen: false);
     _hisProvider = Provider.of<HistorydataProvider>(context, listen: false);
 

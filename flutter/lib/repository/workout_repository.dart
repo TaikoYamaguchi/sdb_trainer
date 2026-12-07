@@ -1,14 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:flutter/services.dart';
 import 'package:sdb_trainer/localhost.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class RoutineRepository {
-  static Future<String> _loadRoutinedataFromLocation() async {
-    return await rootBundle.loadString('assets/json/workout.json');
-  }
 
   static Future<String> _loadRoutinedataFromServer() async {
     const storage = appStorage;

@@ -16,15 +16,6 @@ class SearchNavigator extends StatefulWidget {
 class SearchNavigatorState extends State<SearchNavigator> {
   GlobalKey<NavigatorState> exKey = GlobalKey<NavigatorState>();
 
-  void _push(BuildContext context) {
-    var routeBuilders = _routeBuilders(context);
-
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) =>
-                routeBuilders[SearchNavigatorRoutes.detail]!(context)));
-  }
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {
     return {

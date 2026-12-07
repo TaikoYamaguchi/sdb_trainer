@@ -20,9 +20,6 @@ class MyStat extends StatefulWidget {
 
 class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
   List<Widget> statSliders = [];
-  var _userProvider;
-  var _tapPosition;
-  bool _bodyWeightChartIsOpen = true;
 
   late Map<DateTime, List<SDBdata>> selectedEvents;
   DateFormat dateFormat = DateFormat("yyyy-MM-dd");
@@ -39,7 +36,6 @@ class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
         FocusScope.of(context).unfocus();
       }
     });
-    _tapPosition = const Offset(0.0, 0.0);
     super.initState();
   }
 
@@ -78,7 +74,7 @@ class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    _userProvider = Provider.of<UserdataProvider>(context, listen: false);
+    Provider.of<UserdataProvider>(context, listen: false);
 
     List<Widget> statSliders = [
       CalendarCard(),

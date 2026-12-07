@@ -42,7 +42,6 @@ class _CalendarCardState extends State<CalendarCard> {
   final TextEditingController _exSearchCtrl = TextEditingController(text: "");
   final TextEditingController _exCalendarSearchCtrl =
   TextEditingController(text: "");
-  final TextEditingController _eventController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
