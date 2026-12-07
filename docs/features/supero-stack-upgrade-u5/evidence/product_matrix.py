@@ -91,8 +91,8 @@ def create_events(client, prefix, scenarios):
         # All three recipients get distinct synthetic installation tokens.
         for user, scenario in zip((follower, author, writer), scenarios):
             if scenario is not None:
-                user.fcm_token = user.username
-                rules[user.username] = scenario
+                user.fcm_token = user.username + ("delayed" if scenario[0] == "kill_yes" else "")
+                rules[user.fcm_token] = scenario
         email, nickname, writer_email, writer_name = author.email, author.nickname, writer.email, writer.nickname
         recipients = [follower.id, author.id, writer.id]
         db.commit()
@@ -107,8 +107,8 @@ def create_events(client, prefix, scenarios):
     assert comment.status_code == 200, comment.status_code
     rows = snapshot()
     return {next(i for i, row in rows.items() if row["recipient"] == user): key
-            for user, key in zip(recipients, (prefix+"follower",prefix+"author",prefix+"writer"))
-            if key in rules}
+            for user, name, scenario in zip(recipients, ("follower","author","writer"),scenarios)
+            if scenario for key in [prefix + name + ("delayed" if scenario[0] == "kill_yes" else "")]}
 
 
 def start_worker(port, ordinal):
@@ -165,7 +165,7 @@ def main():
         workers.append(start_worker(receiver.server_port,1))
         scanner = subprocess.Popen([sys.executable,"-m","app.worker","scan"], start_new_session=True)
         # Kill the worker before its first reply or result commit, after the observer accepted.
-        wait_for(lambda: posts.get("g3writer"), "first accepted crash request", 50)
+        wait_for(lambda: posts.get("g3writerdelayed"), "first accepted crash request", 50)
         stop(workers[0], signal.SIGKILL)
         workers.append(start_worker(receiver.server_port,2))
         duplicates = [celery_app.send_task("app.tasks.deliver_notification",args=[1,i]).id

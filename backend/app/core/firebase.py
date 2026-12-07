@@ -31,6 +31,15 @@ def retry_after(value):
 
 
 def post_message(url, bearer, message):
+    if test_mode():
+        require_test_target()
+        from urllib.parse import urlsplit
+        target = urlsplit(url)
+        if (bearer != "synthetic" or target.scheme != "http"
+                or target.hostname != "127.0.0.1" or target.port is None
+                or not 1024 <= target.port <= 65535
+                or url != f"http://127.0.0.1:{target.port}/v1/projects/u5/messages:send"):
+            raise RuntimeError("G0: external FCM transport disabled")
     import requests
 
     with requests.Session() as session:

@@ -18,9 +18,18 @@ services:
       - sh
       - -ec
       - |
-        if [ -n "$$(ls -A /data)" ] && [ ! -s /data/appendonlydir/appendonly.aof.manifest ]; then
-          echo "Unconverted Redis persistence; import the fenced snapshot first" >&2
-          exit 1
+        fail() { echo "Unrecognized Redis persistence; import the fenced snapshot first" >&2; exit 1; }
+        if [ -n "$$(ls -A /data)" ]; then
+          manifest=/data/appendonlydir/appendonly.aof.manifest
+          [ -s "$$manifest" ] && [ ! -L "$$manifest" ] && [ ! -L /data/appendonlydir ] || fail
+          for entry in /data/* /data/.[!.]* /data/..?*; do
+            [ -e "$$entry" ] || continue
+            case "$$entry" in /data/dump.rdb|/data/appendonlydir) ;; *) fail ;; esac
+          done
+          awk '$$1=="file" && $$2 ~ /^appendonly[.]aof[.][0-9]+[.](base[.](rdb|aof)|incr[.]aof)$$/ && $$3=="seq" && $$5=="type" {if ($$6=="b") base++; next} {exit 1} END {if (base!=1) exit 1}' "$$manifest" || fail
+          while read -r field file rest; do
+            [ -f "/data/appendonlydir/$$file" ] && [ ! -L "/data/appendonlydir/$$file" ] || fail
+          done < "$$manifest"
         fi
         exec docker-entrypoint.sh redis-server --appendonly yes --appendfsync always
     volumes:

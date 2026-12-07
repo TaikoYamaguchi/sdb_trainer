@@ -10,6 +10,9 @@ import broker_trace  # Direct observation after actual Redis ACK and prefork tas
 
 
 def send(message):
+    if message["token"].endswith("delayed"):
+        import time
+        time.sleep(3)
     port = int(os.environ["U5_RECEIVER_PORT"])
     if not 1024 <= port <= 65535:
         raise ValueError("Invalid loopback fixture port")

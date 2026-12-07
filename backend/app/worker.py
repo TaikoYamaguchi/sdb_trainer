@@ -5,6 +5,7 @@ import signal
 import subprocess
 import sys
 import time
+from pathlib import Path
 from uuid import uuid4
 
 from redis import Redis, RedisError
@@ -37,9 +38,11 @@ def scanner():
 
     def publish(intent_id):
         celery_app.send_task("app.tasks.deliver_notification", args=[1, intent_id], retry=False)
+    broker = Redis(host="redis", socket_connect_timeout=2, socket_timeout=2)
     while True:
         try:
-            publish_due(publish)
+            if broker.llen("main-queue") < 16:
+                publish_due(publish)
         except Exception as exc:
             LOG.warning("Notification scan deferred (%s)", type(exc).__name__)
         time.sleep(2)
@@ -58,6 +61,7 @@ def supervise():
                                  env=env, start_new_session=True)
         with Redis(host="redis", socket_timeout=2, socket_connect_timeout=2) as broker:
             nonce = None
+            progress = Path(f"/tmp/supero-consumed-{boot}")
             while worker.poll() is None and relay.poll() is None:
                 try:
                     broker.ping()
@@ -71,6 +75,10 @@ def supervise():
                         nonce = None
                         time.sleep(2)
                     elif time.monotonic() >= deadline:
+                        # A healthy worker may still be draining older FIFO deliveries.
+                        if progress.exists() and time.time() - progress.stat().st_mtime < 25:
+                            nonce = None
+                            continue
                         LOG.error("Consumer missed probe, boot=%s", boot)
                         break
                 except RedisError:

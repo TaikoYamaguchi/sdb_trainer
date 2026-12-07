@@ -1,4 +1,7 @@
 import os
+from pathlib import Path
+
+from celery.signals import task_postrun
 
 from app.core.celery_app import celery_app
 
@@ -23,3 +26,10 @@ def worker_probe(boot_id, nonce):
         from redis import Redis
         with Redis(host="redis", socket_timeout=2) as broker:
             broker.setex(f"supero:worker:{boot_id}:{nonce}", 40, "ready")
+
+@task_postrun.connect
+def record_consumption(task, **unused):
+    boot = os.environ.get("SUPERO_WORKER_BOOT")
+    delivery = task.request.delivery_info or {}
+    if boot and delivery.get("routing_key") == "main-queue":
+        Path(f"/tmp/supero-consumed-{boot}").touch()
