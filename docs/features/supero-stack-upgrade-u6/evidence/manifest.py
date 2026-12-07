@@ -56,6 +56,8 @@ manifest["constraints"] = rows(f"""
     WHERE {public} AND k.contype IN ('p','u','f','c','x')""")
 manifest["indexes"] = rows("SELECT schemaname,tablename,indexname,indexdef FROM pg_indexes "
                            "WHERE schemaname !~ '^pg_' AND schemaname <> 'information_schema'")
+manifest["persistence"] = rows(f"SELECT n.nspname,c.relname,c.relkind,c.relpersistence FROM {relations} "
+                                "AND c.relkind IN ('r','p','S','i')")
 manifest["owners"] = rows(f"SELECT n.nspname,c.relname,pg_get_userbyid(c.relowner) FROM {relations} "
                           "AND c.relkind IN ('r','p','S')")
 manifest["sequence_options"] = rows(f"""

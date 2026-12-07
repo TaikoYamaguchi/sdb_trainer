@@ -9,6 +9,11 @@ refuse() {
 # The operator can revoke the digest in this separately mounted directory,
 # including for a restart of the same container.
 export LC_ALL=C
+[ -n "${SUPERO_PG_VOLUME:-}" ] && [ -n "${SUPERO_PG_ADMISSION_VOLUME:-}" ] || refuse
+[ "$SUPERO_PG_VOLUME" != "$SUPERO_PG_ADMISSION_VOLUME" ] || refuse
+data_dir_id=$(stat -c '%d:%i' /var/lib/postgresql) || refuse
+control_dir_id=$(stat -c '%d:%i' /run/supero-admission) || refuse
+[ "$data_dir_id" != "$control_dir_id" ] || refuse
 expected=/run/supero-admission/sha256
 receipt="$PGDATA/.supero-restore"
 [ "$PGDATA" = /var/lib/postgresql/19/docker ] || refuse

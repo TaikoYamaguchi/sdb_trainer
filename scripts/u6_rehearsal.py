@@ -584,6 +584,8 @@ def check_admission(candidate, final, directory, failed):
                              capture_output=True).stdout)
         service = model["services"]["postgres"]
         assert service["image"] == PG19
+        assert service["environment"]["SUPERO_PG_VOLUME"] == candidate.volume
+        assert service["environment"]["SUPERO_PG_ADMISSION_VOLUME"] == name
         mounts = {m["target"]: m for m in service["volumes"]}
         assert model["volumes"][mounts[candidate.mount]["source"]]["name"] == candidate.volume
         assert model["volumes"][mounts["/run/supero-admission"]["source"]]["name"] == name
@@ -598,6 +600,7 @@ def check_admission(candidate, final, directory, failed):
                 "--mount", f"src={name},dst=/run/supero-admission,readonly",
                 "--mount", f"type=bind,src={script},dst=/usr/local/bin/supero-start-verified,readonly",
                 "-e", f"POSTGRES_DB={candidate.db}", "-e", f"SUPERO_PG_VOLUME={candidate.volume}",
+                "-e", f"SUPERO_PG_ADMISSION_VOLUME={name}",
                 "--entrypoint", service["entrypoint"][0], PG19, *service["entrypoint"][1:], *service["command"]]
         docker(*args)
         cid = baseline.inspect("container", server)["Id"]
@@ -659,6 +662,21 @@ def check_admission(candidate, final, directory, failed):
         ownership(baseline.inspect("container", server), candidate.token)
         docker("rm", cid)
         results[env] = ["missing refused", "verified external application read and committed write", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
+    # A data volume carrying its own matching digest cannot issue approval.
+    # Check both the explicit same-name mistake and a misleading control label.
+    file_op(candidate.volume, candidate.mount,
+            "cat > /var/lib/postgresql/sha256", expected)
+    for declared in (candidate.volume, name):
+        denied = docker("run","--rm","--network","none","--label",candidate.label,
+                        "--mount",f"src={candidate.volume},dst={candidate.mount}",
+                        "--mount",f"src={candidate.volume},dst=/run/supero-admission,readonly",
+                        "--mount",f"type=bind,src={script},dst=/verify,readonly",
+                        "-e",f"POSTGRES_DB={candidate.db}","-e",f"SUPERO_PG_VOLUME={candidate.volume}",
+                        "-e",f"SUPERO_PG_ADMISSION_VOLUME={declared}",
+                        "--entrypoint","sh",PG19,"/verify","postgres","--version",check=False)
+        assert denied.returncode == 1 and b"PostgreSQL startup refused" in denied.stderr
+    file_op(candidate.volume,candidate.mount,"rm /var/lib/postgresql/sha256")
+    results["same_backing_volume"] = "refused matching self-issued digest under equal and distinct configured names"
     # Feed the quarantined partial restore the valid target's external approval.
     # It must not open the database or initialize a replacement.
     failed.verify()
@@ -669,6 +687,7 @@ def check_admission(candidate, final, directory, failed):
                     "--mount", f"src={name},dst=/run/supero-admission,readonly",
                     "--mount", f"type=bind,src={script},dst=/verify,readonly",
                     "-e", f"POSTGRES_DB={failed.db}", "-e", f"SUPERO_PG_VOLUME={failed.volume}",
+                    "-e",f"SUPERO_PG_ADMISSION_VOLUME={name}",
                     "--entrypoint","sh",PG19,"/verify","postgres",check=False)
     assert denied.returncode == 1 and b"PostgreSQL startup refused" in denied.stderr
     results["partial_restore"] = "refused independently approved digest before postmaster"
@@ -716,6 +735,7 @@ def run_suite(directory):
     identical(manifest(migration), before)
     migration.sql("DELETE FROM version WHERE ctid=(SELECT ctid FROM version LIMIT 1)")
     for ddl, undo in (
+        ("ALTER TABLE version SET UNLOGGED", "ALTER TABLE version SET LOGGED"),
         ("CREATE VIEW u6_extra AS SELECT * FROM version", "DROP VIEW u6_extra"),
         ("CREATE SCHEMA audit; CREATE TABLE audit.log(id serial PRIMARY KEY); INSERT INTO audit.log DEFAULT VALUES",
          "DROP TABLE audit.log; DROP SCHEMA audit"),
@@ -725,6 +745,9 @@ def run_suite(directory):
         refused = migration.app("alembic", "upgrade", "head", check=False)
         assert refused.returncode and b"unrecognized" in refused.stderr
         identical(unchanged, manifest(migration))
+        if "UNLOGGED" in ddl:
+            assert migration.sql("SELECT version_num FROM version") == "conflict"
+            assert migration.sql("SELECT relpersistence FROM pg_class WHERE oid='version'::regclass") == "u"
         if "VIEW" in ddl:
             assert migration.sql("SELECT version_num FROM u6_extra") == "conflict"
         migration.sql(undo)
@@ -764,7 +787,7 @@ def run_suite(directory):
     refused = fresh.app("alembic", "upgrade", "head", check=False)
     assert refused.returncode and b"missing=['push_attempt']" in refused.stderr
     identical(damaged, manifest(fresh))
-    report["refused_layouts"] = ["unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "incompatible JSON NULL", "lossy float-to-integer conversion",
+    report["refused_layouts"] = ["unlogged populated table", "unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "incompatible JSON NULL", "lossy float-to-integer conversion",
                                 "purge at predecessor and head"]
     fresh.clear()
     for label, pg in (("pg12",PG12),("pg19",PG19)):

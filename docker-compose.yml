@@ -60,6 +60,7 @@ services:
       POSTGRES_PASSWORD: 1234
       POSTGRES_DB: postgres
       SUPERO_PG_VOLUME: ${SUPERO_PG19_VOLUME:?verified PG19 volume required}
+      SUPERO_PG_ADMISSION_VOLUME: ${SUPERO_PG_ADMISSION_VOLUME:?independent admission volume required}
     volumes:
       - pg19-data:/var/lib/postgresql
       - pg-admission:/run/supero-admission:ro

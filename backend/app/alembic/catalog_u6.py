@@ -43,10 +43,10 @@ def validate_layout(conn, revision):
     # their indexes and owned serial sequences. Extensions have separate ownership.
     objects = conn.exec_driver_sql("""
         SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
-        WHERE n.nspname='public' AND NOT (
+        WHERE n.nspname='public' AND (c.relpersistence<>'p' OR NOT (
           c.relkind IN ('r','i') OR (c.relkind='S' AND EXISTS (
               SELECT 1 FROM pg_depend d WHERE d.classid='pg_class'::regclass
-              AND d.objid=c.oid AND d.refclassid='pg_class'::regclass AND d.deptype='a')))
+              AND d.objid=c.oid AND d.refclassid='pg_class'::regclass AND d.deptype='a'))))
         UNION ALL SELECT tgname FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid
            JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND NOT t.tgisinternal
         UNION ALL SELECT policyname FROM pg_policies WHERE schemaname='public'
