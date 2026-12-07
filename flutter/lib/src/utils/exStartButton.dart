@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/exercise/exercise_done.dart';
 import 'package:sdb_trainer/providers/exercisesdata.dart';
@@ -242,13 +243,13 @@ class _ExStartButtonState extends State<ExStartButton> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

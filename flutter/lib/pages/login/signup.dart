@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
@@ -1180,7 +1181,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

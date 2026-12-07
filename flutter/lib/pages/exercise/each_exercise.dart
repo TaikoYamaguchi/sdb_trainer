@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:async';
 import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -377,7 +378,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
           if (details.delta.dx > 10 && btnDisabled == false) {
             btnDisabled = true;
             Navigator.of(context).pop();
-            print("Dragging in +X direction");
+            debugPrintSynchronously("Dragging in +X direction");
           }
         },
         child: PageView.builder(
@@ -1811,7 +1812,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                                           ? [
                                                                               _workoutProvider.setsplus(widget.rindex, pindex, sets.last),
                                                                               _isSetChanged = true,
-                                                                              print("jjjjjjjjjjjjjj"),
+                                                                              debugPrintSynchronously("jjjjjjjjjjjjjj"),
                                                                               weightController[pindex].controllerlist.add(TextEditingController(text: provider2.userdata.bodyStats.last.weight.toString())),
                                                                               repsController[pindex].controllerlist.add(TextEditingController(text: null)),
                                                                               showToast("세트를 추가했어요 필요없으면 다음으로 넘어가보세요"),
@@ -2483,7 +2484,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                                                                           ? [
                                                                               _workoutProvider.setsplus(widget.rindex, pindex, sets.last),
                                                                               _isSetChanged = true,
-                                                                              print("jjjjjjjjjjjjjj"),
+                                                                              debugPrintSynchronously("jjjjjjjjjjjjjj"),
                                                                               weightController[pindex].controllerlist.add(TextEditingController(text: provider2.userdata.bodyStats.last.weight.toString())),
                                                                               repsController[pindex].controllerlist.add(TextEditingController(text: null)),
                                                                               showToast("세트를 추가했어요 필요없으면 다음으로 넘어가보세요"),
@@ -2880,13 +2881,13 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

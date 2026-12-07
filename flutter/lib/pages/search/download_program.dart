@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/src/widgets/program_panel_header.dart';
 import 'package:expandable/expandable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,7 +86,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                       : [
                           _btnDisabled = true,
                           Navigator.of(context).pop(),
-                          print("gogogo")
+                          debugPrintSynchronously("gogogo")
                         ];
                 },
               ),
@@ -1235,13 +1236,13 @@ class _ProgramDownloadState extends State<ProgramDownload> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:convert';
 import 'package:sdb_trainer/src/model/exercisesdata.dart';
 import 'package:http/http.dart' as http;
@@ -122,7 +123,7 @@ class ExerciseEditAll {
   Future<String> _exerciseEditFromServer() async {
     var formData = <String, dynamic>{};
     formData["exercisedatas"] = jsonEncode(exercisedatas);
-    print(formData);
+    debugPrintSynchronously('$formData');
 
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/exercise/all");
     var response = await http.put(url,

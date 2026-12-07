@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:async';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
@@ -144,7 +145,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         if (details.delta.dx > 20 && btnDisabled == false) {
           btnDisabled = true;
           Navigator.of(context).pop();
-          print("Dragging in +X direction");
+          debugPrintSynchronously("Dragging in +X direction");
         }
       },
       child: Container(
@@ -831,13 +832,13 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

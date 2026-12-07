@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter/widgets.dart';
 import 'package:cross_file/cross_file.dart';
 
@@ -10,12 +11,12 @@ class TempImgStorage extends ChangeNotifier {
   dynamic setimg(dynamic imgs) {
     _images.addAll(imgs);
     notifyListeners();
-    print('inserted ${_images.length}');
+    debugPrintSynchronously('inserted ${_images.length}');
   }
 
   dynamic resetimg() {
     _images = [];
-    print('inserted ${_images.length}');
+    debugPrintSynchronously('inserted ${_images.length}');
   }
 
   dynamic onCapture(){

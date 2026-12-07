@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:async';
 import 'dart:convert';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -35,7 +36,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  print("Handling a background message: ${message.messageId}");
+  debugPrintSynchronously("Handling a background message: ${message.messageId}");
 }
 
 Future<void> initializeAppServices() async {
@@ -45,7 +46,7 @@ Future<void> initializeAppServices() async {
   SharedPreferences prefs = await SharedPreferences.getInstance();
   final isNotificationEnabled = prefs.getBool('commentNotification');
   if (isNotificationEnabled != false) {
-    print("background message enable");
+    debugPrintSynchronously("background message enable");
     FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   }
 

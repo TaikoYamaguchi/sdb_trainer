@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/src/widgets/calendar_navigation.dart';
 import 'package:material_ui/material_ui.dart' as newer show Material, MaterialType;
 import 'package:sdb_trainer/src/widgets/history_chart.dart';
@@ -219,7 +220,7 @@ class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 

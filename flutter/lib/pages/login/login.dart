@@ -446,7 +446,7 @@ class LoginPageState extends State<LoginPage> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    foundation.debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

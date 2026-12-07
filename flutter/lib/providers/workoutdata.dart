@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/workout_repository.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
@@ -166,7 +167,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
 
   dynamic setplanprogress(dynamic rindex, dynamic progress) {
     _workoutdata.routinedatas[rindex].exercises[0].progress = progress;
-    print(progress);
+    debugPrintSynchronously('$progress');
     notifyListeners();
   }
 

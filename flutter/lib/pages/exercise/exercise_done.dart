@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/utils/feedCard.dart';
 import 'package:share_plus/share_plus.dart';
@@ -220,13 +221,13 @@ class _ExerciseDoneState extends State<ExerciseDone> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:like_button/like_button.dart';
@@ -68,7 +69,7 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
           if (details.delta.dx > 10 && btnDisabled == false) {
             btnDisabled = true;
             Navigator.of(context).pop();
-            print("Dragging in +X direction");
+            debugPrintSynchronously("Dragging in +X direction");
           }
         },
         child: Column(children: [
@@ -217,13 +218,13 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

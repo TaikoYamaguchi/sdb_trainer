@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:async';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:material_ui/material_ui.dart';
@@ -48,7 +49,7 @@ class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 

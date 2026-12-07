@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
@@ -43,7 +44,7 @@ class _CustomMotionState extends State<CustomMotion> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     controller.animation.removeListener(myListener);
     super.deactivate();
   }

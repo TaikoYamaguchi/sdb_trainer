@@ -2142,7 +2142,7 @@ class FeedCardState extends State<FeedCard> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:convert';
 import 'package:sdb_trainer/src/widgets/history_chart.dart';
 import 'package:material_ui/material_ui.dart';
@@ -1175,14 +1176,14 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   @override
   void dispose() {
     _chartIndexProvider.initStaticChartPointIndex(-1);
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
     _chartIndexProvider.initStaticChartPointIndex(-1);
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

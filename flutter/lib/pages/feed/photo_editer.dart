@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'dart:ui';
 import 'package:provider/provider.dart';
@@ -598,7 +599,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

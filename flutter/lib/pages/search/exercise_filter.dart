@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:chips_choice/chips_choice.dart';
 import 'package:expandable/expandable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -825,13 +826,13 @@ class _ExerciseFilterState extends State<ExerciseFilter>
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:convert';
 import 'dart:ui';
 import 'package:sdb_trainer/src/widgets/notification_images.dart';
@@ -873,7 +874,7 @@ class _ExpandableFabState extends State<ExpandableFab>
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 

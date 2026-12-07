@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -86,7 +87,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
           if (details.delta.dx > 10 && btnDisabled == false) {
             btnDisabled = true;
             Navigator.of(context).pop();
-            print("Dragging in +X direction");
+            debugPrintSynchronously("Dragging in +X direction");
           }
         },
         child: Center(
@@ -295,13 +296,13 @@ class _ProfileGoalState extends State<ProfileGoal> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

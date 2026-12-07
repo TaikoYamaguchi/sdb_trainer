@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:material_ui/material_ui.dart';
 import 'package:like_button/like_button.dart';
 import 'package:provider/provider.dart';
@@ -142,7 +143,7 @@ class _InterviewState extends State<Interview> {
               if (details.delta.dx > 10 && btnDisabled == false) {
                 btnDisabled = true;
                 Navigator.of(context).pop();
-                print("Dragging in +X direction");
+                debugPrintSynchronously("Dragging in +X direction");
               }
             },
             child: SizedBox(
@@ -1644,14 +1645,14 @@ class _InterviewState extends State<Interview> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     _pageController.dispose();
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

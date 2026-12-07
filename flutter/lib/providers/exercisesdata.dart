@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/exercises_repository.dart';
 
@@ -157,7 +158,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
         [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
         (a, b) => a.intersection(b.toSet()));
 
-    print(commonElements);
+    debugPrintSynchronously('$commonElements');
     settestdata(commonElements.toList());
   }
 

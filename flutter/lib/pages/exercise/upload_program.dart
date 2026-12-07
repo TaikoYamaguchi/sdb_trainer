@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
@@ -614,7 +615,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

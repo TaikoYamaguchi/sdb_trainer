@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -69,7 +70,7 @@ class _FeedState extends State<Feed> {
                           }
                       },
                     setState(() {
-                      print("noooo");
+                      debugPrintSynchronously("noooo");
                       if (_feedListCtrl == 1) {
                         _hasMore = true;
                       }
@@ -78,7 +79,7 @@ class _FeedState extends State<Feed> {
                 else
                   {
                     setState(() {
-                      print("noooo");
+                      debugPrintSynchronously("noooo");
                       if (_feedListCtrl == 1) {
                         _hasMore = false;
                       }
@@ -388,14 +389,14 @@ class _FeedState extends State<Feed> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     _pageController.dispose();
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

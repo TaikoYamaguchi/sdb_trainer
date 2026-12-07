@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:chips_choice/chips_choice.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
@@ -1349,7 +1350,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     _currentExScrollController.dispose();
     _exScrollController.dispose();
 
@@ -1358,7 +1359,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

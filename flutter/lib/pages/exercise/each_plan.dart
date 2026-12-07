@@ -1,5 +1,6 @@
 // ignore_for_file: non_constant_identifier_names
 
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/src/widgets/program_panel_header.dart';
 import 'package:expandable/expandable.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -1942,13 +1943,13 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }

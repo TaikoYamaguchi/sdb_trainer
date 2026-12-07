@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:sdb_trainer/src/widgets/notification_images.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/pages/profile/htmlEditor_Notification.dart';
@@ -101,7 +102,7 @@ class _AppNotificationState extends State<AppNotification> {
   }
 
   Future<void> _onRefresh() {
-    print("here?");
+    debugPrintSynchronously("here?");
     setState(() {
       _notificationprovider.getdata();
     });
@@ -410,13 +411,13 @@ class _AppNotificationState extends State<AppNotification> {
 
   @override
   void dispose() {
-    print('dispose');
+    debugPrintSynchronously('dispose');
     super.dispose();
   }
 
   @override
   void deactivate() {
-    print('deactivate');
+    debugPrintSynchronously('deactivate');
     super.deactivate();
   }
 }
