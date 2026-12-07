@@ -11,7 +11,7 @@ def normal_entry(s, expected):
     directory=s.directory/"compose"
     directory.mkdir()
     for src in ("docker-compose.yml","docker-compose.prod.yml","docker-compose.dev.yml",
-                "logstash/logstash.conf","elasticsearch/start-verified.sh"):
+                "logstash/logstash.conf","elasticsearch/start-verified.sh","elasticsearch/CheckCluster.java"):
         dest=directory/src
         dest.parent.mkdir(exist_ok=True)
         shutil.copyfile(REPO/src,dest)

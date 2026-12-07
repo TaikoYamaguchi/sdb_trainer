@@ -187,6 +187,7 @@ services:
       SUPERO_ES_HEALTH_PASSWORD: ${SUPERO_ES_HEALTH_PASSWORD:-}
     volumes:
       - ./elasticsearch/start-verified.sh:/run/supero-es-start:ro
+      - ./elasticsearch/CheckCluster.java:/run/CheckCluster.java:ro
       - type: bind
         source: ${SUPERO_ES_TLS_DIR:-./elasticsearch}
         target: /usr/share/elasticsearch/config/tls

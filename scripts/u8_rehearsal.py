@@ -56,10 +56,12 @@ def legacy(stack):
     stack.start_ls(legacy=True)
     wait(lambda: len(stack.hits())==4,"four legacy events")
     stack.stop("logstash")
-    raw=stack.execute("client","cat","/u8/logs/access.log").stdout
+    stack.execute("client","sh","-ec",
+                  "test ! -e /u8/logs/legacy.sealed && mv /u8/logs/access.log /u8/logs/legacy.sealed && chmod 444 /u8/logs/legacy.sealed")
+    raw=stack.execute("client","cat","/u8/logs/legacy.sealed").stdout
     hits=stack.search()
     cut=reconcile(raw,hits)
-    cut["file_identity"]=stack.execute("client","stat","-c","%d:%i","/u8/logs/access.log").stdout.decode().strip()
+    cut["file_identity"]=stack.execute("client","stat","-c","%d:%i","/u8/logs/legacy.sealed").stdout.decode().strip()
     require(reconcile(raw,stack.search())["sha256"]==cut["sha256"],"repeated cut changed")
     for bad,h in ((raw[:-1],hits),(raw,hits[:-1]),(raw,hits+[hits[0]])):
         try:
@@ -69,6 +71,10 @@ def legacy(stack):
         raise RuntimeError("ambiguous cut admitted")
     stack.report["legacy"]={"cut":cut,"projection":[list(projection(h)) for h in hits],
                             "indices":sorted({h["_index"] for h in hits}),"view":stack.view()["id"]}
+    existing="nginx-logs-2025.12.31"
+    stack.report["legacy"]["fields"]=stack.field_contract(existing)
+    stack.report["legacy"]["aliases"]=stack.es("/"+existing+"/_alias")
+    stack.report["legacy"]["lifecycle"]=stack.es("/"+existing+"/_settings?filter_path=*.settings.index.lifecycle")
     stack.stop("kibana")
     return cut, hits
 

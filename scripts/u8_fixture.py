@@ -13,7 +13,7 @@ ENV = {"PATH": os.environ["PATH"], "LANG": "C"}
 PRODUCTS = ("elasticsearch", "kibana", "logstash")
 HOSTS = {"elasticsearch": 9200, "kibana": 5601, "nginx": 80}
 VOLUMES = {"original", "working", "rollback", "bridgecopy", "snapshot", "bridgebackup",
-           "logs", "queue", "replayqueue", "control", "empty", "wrong", "scratch"}
+           "logs", "replaylogs", "queue", "replayqueue", "control", "empty", "wrong", "scratch"}
 SERVICES = {*PRODUCTS, "nginx", "client", "maintenance"}
 
 

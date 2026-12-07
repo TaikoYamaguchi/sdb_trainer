@@ -41,7 +41,7 @@ def guard_refusal(s,store):
     before=digest()
     s.start("maintenance",s.images["elasticsearch",FINAL],entry="/bin/sh",args=["/run/start","eswrapper"],
             mounts=[(store,DATA,False),("control","/run/supero-es-admission",True)],offline=True,
-            configs=[("product-start-verified.sh","/run/start")],env={"SUPERO_ES_VOLUME":s.volume(store)})
+            configs=[("product-start-verified.sh","/run/start"),("product-CheckCluster.java","/run/CheckCluster.java")],env={"SUPERO_ES_VOLUME":s.volume(store)})
     name=s.name("maintenance")
     result=s.docker("wait",s.ids[name])
     require(result.stdout.strip()==b"1","wrong store was not refused")
@@ -51,7 +51,38 @@ def guard_refusal(s,store):
     require(digest()==before,"refusal changed storage")
 
 
+def output_faults(s):
+    failures={}
+    for n, fault, pattern in ((7,"credentials",r"401|[Uu]nauthorized"),(8,"tls",r"PKIX|certificate_unknown|certificate validation"),
+                              (9,"denied",r"403|[Ff]orbidden")):
+        if fault=="denied":
+            s.es("/_security/role/"+WRITER,{"cluster":["monitor"],"indices":[{"names":["nginx-logs-*"],"privileges":["read"]}]})
+        key=str(n)*32
+        # This day has no baseline log index. Its newly created field types must remain compatible.
+        record=line("11/Feb/2026:00:00:00 +0000","/fixture/"+fault)+" "+key
+        s.append("access-u8.log",(record+"\n").encode())
+        s.start_ls(fault=fault)
+        cid=s.ids[s.name("logstash")]
+        def observed():
+            log=s.docker("logs","--tail","180",cid)
+            return re.search(pattern,(log.stdout+log.stderr).decode(errors="replace")) is not None
+        wait(observed,"actual Logstash "+fault+" failure",100)
+        require(key not in {h["_id"] for h in s.hits()}, "failed output wrote a hit")
+        s.verify("container",s.name("logstash"))
+        s.docker("kill",cid,check=False)
+        s.stop("logstash")
+        if fault=="denied":
+            s.accounts()
+        s.start_ls()
+        wait(lambda:key in {h["_id"] for h in s.hits()},"recovered "+fault+" output")
+        s.stop("logstash")
+        require(sum(h["_id"]==key for h in s.search())==1,"recovered output count mismatch")
+        failures[fault]={"failed_write":0,"recovered_count":1,"id":key}
+    s.report["logstash_failures"]=failures
+
+
 def target_events(s):
+    output_faults(s)
     s.start_ls()
     s.nginx_writer(False)
     require(s.http("nginx","/fixture/new?hidden=1",checked=False)[0]==404,"target Nginx request")
@@ -61,8 +92,8 @@ def target_events(s):
     batch=(f"{eq} {id_a}\n{eq} {id_b}\n{eq} {id_a}\n").encode()
     s.append("access-u8.log",batch+b"invalid synthetic access record\n")
     s.append("access-u8.log",(line("01/Jan/2001:00:00:00 +0000","/fixture/mapping")+" "+"5"*32+"\n").encode())
-    wait(lambda:len(s.hits())==8,"valid target events and idempotent repeated event")
-    wait(lambda:s.execute("logstash","test","-s","/usr/share/logstash/data/nginx-rejects.log",check=False).returncode==0,"parse rejects")
+    wait(lambda:len(s.hits())==11,"valid target events and idempotent repeated event")
+    wait(lambda:sha(b"invalid synthetic access record").encode() in s.execute("logstash","cat","/usr/share/logstash/data/nginx-rejects.log",check=False).stdout,"parse rejects")
     wait(lambda:bool(s.execute("logstash","find","/usr/share/logstash/data/dead_letter_queue/main","-name","*.log",
                                "-size","+0c","-print","-quit",check=False).stdout.strip()),"per-document mapping error in DLQ")
     require(s.es("/",user=WRITER,password="incorrect-synthetic",checked=False)[0]==401,"bad credentials accepted")
@@ -83,7 +114,7 @@ def target_events(s):
     s.stop("logstash")
     s.start_es(FINAL,"working")
     s.start_ls()
-    wait(lambda:len(s.hits())==9,"pending event after killed Logstash")
+    wait(lambda:len(s.hits())==12,"pending event after killed Logstash")
     s.append("access-u8.log",batch+deferred)
     # An explicit final distinct event fences the earlier reread in this single-worker fixture.
     fence=(line(STAMP_B,"/fixture/fence")+" "+"6"*32+"\n").encode()
@@ -91,12 +122,20 @@ def target_events(s):
     wait(lambda:"6"*32 in {h["_id"] for h in s.hits()},"post-replay fence")
     s.stop("logstash")
     hits=s.hits()
-    require(len(hits)==10 and events(s.search())==events(hits),"target Kibana/ES discrepancy")
+    require(len(hits)==13 and events(s.search())==events(hits),"target Kibana/ES discrepancy")
     by_id={h["_id"]:h for h in hits}
     require(all(projection(by_id[i])==original_fields(eq) for i in (id_a,id_b)), "equal-looking events changed")
     require(projection(by_id[id_c])==original_fields(line(STAMP_B,"/fixture/during-outage")),"outage event changed")
     require(len(s.search("2025-12-31T23:59:59Z","2026-01-01T00:00:00Z"))==4,"UTC boundary mismatch")
     require(len([h for h in hits if h["_source"]["url"]["original"]=="/fixture/new"])==1,"live request lost")
+    require(s.field_contract("nginx-logs-2026.02.11")==s.report["legacy"]["fields"],"new daily index field types changed")
+    typed=[{"match_phrase":{"log.file.path":"/var/log/nginx/access.log"}},{"match_phrase":{"url.original":"/fixture/equal"}},
+           {"match_phrase":{"http.request.method":"GET"}},{"term":{"http.response.status_code":404}}]
+    require(len(s.search(filters=typed))==5,"historical Kibana field search no longer spans new requests")
+    index="nginx-logs-2025.12.31"
+    require(s.es("/"+index+"/_alias")==s.report["legacy"]["aliases"] and
+            s.es("/"+index+"/_settings?filter_path=*.settings.index.lifecycle")==s.report["legacy"]["lifecycle"],
+            "legacy aliases or retention changed")
     s.report["target"]={"count":len(hits),"utc_window":4,"bad_password":401,"untrusted_ca":"refused",
                         "forbidden_write":403,"parse_reject":True,"mapping_dlq":True,"queued_at_kill":True,
                         "equal_request_ids":[id_a,id_b],"pending_id":id_c}
@@ -108,15 +147,17 @@ def target_events(s):
 def qualify(s,cut,baseline,original,bridge,cluster):
     print("Target ingestion, failures and restart",flush=True)
     expected=target_events(s)
+    s.execute("client","sh","-ec","mv /u8/logs/access-u8.log /u8/logs/identified.sealed && chmod 444 /u8/logs/identified.sealed && cp /u8/logs/identified.sealed /u8/replaylogs/access-u8.log")
+    raw=s.execute("client","cat","/u8/logs/identified.sealed").stdout
+    require(sha(s.execute("client","cat","/u8/logs/legacy.sealed").stdout)==cut["sha256"],"sealed legacy history changed")
     s.start_es(OLD,"rollback")
     restore(s,False,baseline,original)
     s.start_kb()
-    s.start_ls(queue="replayqueue")
+    s.start_ls(queue="replayqueue", replay=True)
     wait(lambda:len(s.hits())==len(expected),"rollback replay")
-    raw=s.execute("client","cat","/u8/logs/access-u8.log").stdout
-    s.append("access-u8.log",raw)
+    s.execute("client","sh","-ec","cat /u8/logs/identified.sealed >> /u8/replaylogs/access-u8.log")
     def caught_up():
-        stat=s.execute("client","stat","-c","%s","/u8/logs/access-u8.log").stdout.decode().strip()
+        stat=s.execute("client","stat","-c","%s","/u8/replaylogs/access-u8.log").stdout.decode().strip()
         pos=s.execute("logstash","cat","/usr/share/logstash/data/nginx.sincedb",check=False)
         return any(len(row.split())>=4 and row.split()[3]==stat for row in pos.stdout.decode().splitlines())
     wait(caught_up,"rollback replay file offset")
@@ -124,10 +165,18 @@ def qualify(s,cut,baseline,original,bridge,cluster):
     require(events(s.search())==events(expected),"rollback changed IDs, fields or time")
     s.report["rollback"]={"version":OLD,"count":len(expected),"raw_bytes":len(raw),"segment_sha256":sha(raw),
                           "repeat_replay":True,"snapshot":original}
+    require(s.execute("client","cat","/u8/logs/identified.sealed").stdout==raw,"sealed retry changed source")
     s.stop("kibana")
     s.stop("elasticsearch")
     guard_refusal(s,"working")  # restored but not admitted
     receipt=issue(s,cluster,bridge,cut)
+    def install_receipt(value):
+        helper(s,"working","cat > /store/.supero-u8; sha256sum /store/.supero-u8 | cut -d' ' -f1 > /control/sha256",
+               data=value,write=True,controls=True)
+    # Trusted but incorrect UUID, on the real admitted inode with a matching digest.
+    install_receipt(receipt.replace(cluster.encode(),b"A"*22))
+    guard_refusal(s,"working")
+    install_receipt(receipt)
     guard_refusal(s,"original")
     guard_refusal(s,"empty")
     helper(s,"wrong","mkdir /store/_state; touch /store/_state/segments_1; cat > /store/.supero-u8",data=receipt,write=True)

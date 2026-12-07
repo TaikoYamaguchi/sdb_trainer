@@ -58,6 +58,8 @@ class Stack(Fixture):
                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         ssl("req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "root.key",
             "-out", "ca.crt", "-days", "3", "-subj", "/CN=U8-" + self.token)
+        ssl("req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", "wrong.key",
+            "-out", "wrong-ca.crt", "-days", "1", "-subj", "/CN=unrelated-fixture")
         for service in ("elasticsearch", "kibana"):
             d = self.directory / service
             ssl("req", "-newkey", "rsa:2048", "-nodes", "-keyout", str(d/"server.key"), "-out",
@@ -67,7 +69,7 @@ class Stack(Fixture):
                 "-CAcreateserial", "-out", str(d/"server.crt"), "-days", "3", "-extfile", str(d/"extensions"))
             (d/"server.key").chmod(0o444)
             shutil.copyfile(self.directory/"ca.crt", d/"ca.crt")
-        for path in ("logstash/logstash.conf", "elasticsearch/start-verified.sh", "nginx/nginx.conf", "nginx/start.sh"):
+        for path in ("logstash/logstash.conf", "elasticsearch/start-verified.sh", "elasticsearch/CheckCluster.java", "nginx/nginx.conf", "nginx/start.sh"):
             shutil.copyfile(REPO/path, self.directory / ("product-" + Path(path).name))
         for path in ("nginx/start.sh", "nginx/nginx.conf"):
             (self.directory/("old-" + Path(path).name)).write_bytes(historical(path))
@@ -77,7 +79,7 @@ class Stack(Fixture):
         (self.directory/"old-pipeline").write_text(old)
         # Preserve the U7 access format and entrypoint. A synthetic local 404 needs no API or SQL.
         (self.directory/"fixture-nginx.conf").write_text("server { listen 80; location / { return 404; } }\n")
-        mounts = [(v, "/u8/"+v, False) for v in ("logs","snapshot","bridgebackup","control")]
+        mounts = [(v, "/u8/"+v, False) for v in ("logs","replaylogs","snapshot","bridgebackup","control")]
         self.start("client", self.images["elasticsearch", OLD], mounts=mounts, configs=[("ca.crt","/u8/ca.crt")],
                    user="0", entry="/bin/sh", args=["-c","exec sleep infinity"])
         self.execute("client","chown","1000:0","/u8/snapshot","/u8/bridgebackup","/u8/control")
@@ -130,7 +132,7 @@ class Stack(Fixture):
         if admitted:
             env.update(SUPERO_ES_VOLUME=self.volume(store), SUPERO_ES_HEALTH_PASSWORD=self.passwords[HEALTH])
             mounts.append(("control","/run/supero-es-admission",True))
-            configs.append(("product-start-verified.sh","/run/supero-es-start"))
+            configs.extend([("product-start-verified.sh","/run/supero-es-start"),("product-CheckCluster.java","/run/CheckCluster.java")])
             entry, args = "/bin/sh", ["/run/supero-es-start","eswrapper"]
         self.start("elasticsearch",self.images["elasticsearch",version],env=env,mounts=mounts,configs=configs,entry=entry,args=args)
         def ready():
@@ -160,16 +162,21 @@ class Stack(Fixture):
         self.start("kibana",self.images["kibana",self.stage],configs=[("kibana",KB_TLS)],env=env)
         wait(lambda:self.kb("/api/status",checked=False)[0]==200, "Kibana "+self.stage, 360)
 
-    def start_ls(self, legacy=False, queue="queue"):
+    def start_ls(self, legacy=False, queue="queue", fault=None, replay=False):
         env = {"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1",
                "XPACK_MONITORING_ENABLED":"false"} if self.stage != FINAL else {"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1","API_HTTP_HOST":"127.0.0.1"}
         env.update({"SUPERO_FIXTURE_PASSWORD":self.passwords[ADMIN]} if legacy else
                    {"SUPERO_LOGSTASH_PASSWORD":self.passwords[WRITER],"QUEUE_TYPE":"persisted",
                     "QUEUE_CHECKPOINT_WRITES":"1","DEAD_LETTER_QUEUE_ENABLE":"true"})
+        if fault=="credentials":
+            env["SUPERO_LOGSTASH_PASSWORD"]="incorrect-synthetic"
+        ca="wrong-ca.crt" if fault=="tls" else "ca.crt"
         self.start("logstash",self.images["logstash",self.stage],env=env,
                    configs=[("old-pipeline" if legacy else "product-logstash.conf","/usr/share/logstash/pipeline/logstash.conf"),
-                            ("ca.crt","/usr/share/logstash/config/ca.crt")],
-                   mounts=[("logs","/var/log/nginx",True),(queue,"/usr/share/logstash/data",False)])
+                            (ca,"/usr/share/logstash/config/ca.crt")],
+                   mounts=[("replaylogs" if replay else "logs","/var/log/nginx",True),(queue,"/usr/share/logstash/data",False)])
+        if fault in ("tls","credentials"):
+            return
         def ready():
             require(self.verify("container",self.name("logstash"))["State"]["Running"], "Logstash exited before readiness")
             p=self.execute("logstash","curl","-fsS","http://127.0.0.1:9600/_node/pipelines/main",check=False)
@@ -191,13 +198,20 @@ class Stack(Fixture):
         self.es("/nginx-logs-*/_refresh",method="POST")
         return self.es("/nginx-logs-*/_search",{"size":100,"query":{"match_all":{}}})["hits"]["hits"]
 
+    def field_contract(self,index):
+        fields="@timestamp,log.file.path,http.request.method,http.response.status_code,http.response.body.bytes,http.version,url.original,source.address"
+        caps=self.es("/"+index+"/_field_caps?fields="+fields)["fields"]
+        require(set(caps)==set(fields.split(",")), "historic search field missing")
+        return {name:{kind:[info["searchable"],info["aggregatable"]] for kind,info in kinds.items()}
+                for name,kinds in caps.items()}
+
     def view(self, create=False):
         if create:
             self.kb("/api/data_views/data_view",{"data_view":{"id":"u8-nginx","title":"nginx-logs-*","timeFieldName":"@timestamp"}})
         return self.kb("/api/data_views/data_view/u8-nginx",user=READER)["data_view"]
 
-    def search(self, lower="2000-01-01", upper="2099-01-01"):
+    def search(self, lower="2000-01-01", upper="2099-01-01", filters=()):
         view=self.view()
-        body={"query":{"range":{view["timeFieldName"]:{"gte":lower,"lt":upper}}},"size":100}
+        body={"query":{"bool":{"filter":[{"range":{view["timeFieldName"]:{"gte":lower,"lt":upper}}},*filters]}},"size":100}
         result=self.kb("/internal/search/es",{"params":{"index":view["title"],"body":body},"legacyHitsTotal":False},user=READER)
         return result["rawResponse"]["hits"]["hits"]

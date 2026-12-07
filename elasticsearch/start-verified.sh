@@ -30,4 +30,6 @@ if [ "${1:-}" = health ]; then
     case "$doc" in *'"cluster_uuid":"'"$cluster"'"'*) : ;; *) exit 1 ;; esac
     case "$doc" in *'"number":"9.5.7"'*) exit 0 ;; *) exit 1 ;; esac
 fi
+/usr/share/elasticsearch/jdk/bin/java -Xmx64m -cp '/usr/share/elasticsearch/lib/*' \
+    /run/CheckCluster.java "$data/_state" "$cluster" || refuse
 exec /bin/tini -- /usr/local/bin/docker-entrypoint.sh "$@"
