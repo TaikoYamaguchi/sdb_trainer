@@ -1,0 +1,138 @@
+{
+  "revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "command": "python3 -B scripts/u9_stack.py <owned-private-Colima-root>",
+  "exit": 0,
+  "architecture": "linux/arm64",
+  "projection_file_count": 123,
+  "projection_manifest_sha256": "320eb8eb4d452091a50650295ccb5fdda1fe2771ef86c75bda6fbfcd24b24a80",
+  "payload_sha256": {
+    "u9_client.py": "642df476cd3990bb90885422f0eca2363e6563a4e3351d76378c9e20a40b59a6",
+    "u9_notifications.py": "4032a373c0bf2feed45ceec4f2b426c1b14443be5e3795696edd4bb0b4da1b82",
+    "u9_receiver.py": "862d2195ddc2258cc3bb1e2c42efb2227f488ef01463f8740906f70268c5d4d1"
+  },
+  "raw_receipt_sha256": "7e906e7ca8f082ddf0503c02c1146c7b17ee35ba0af5594660dca3a04a56772d",
+  "joined": {
+    "build_context_sha256": "e1bacd268a58d891cfbcd5bb434ca396a45496f7bf67b5d26eccad1ad654b8df",
+    "comment_query_sha256": "a262d0a7a5b3cf04ceb855cde9eabe74942a4403e89bbbf0f0956e353fa76f2e",
+    "project": "supero_u7_0b3dd8696f43",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.732,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "backend": "healthy",
+      "elasticsearch": "healthy",
+      "kibana": "healthy",
+      "logstash": "healthy",
+      "nginx": "healthy",
+      "pgadmin": "healthy",
+      "postgres": "healthy",
+      "redis": "healthy",
+      "worker": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 46.074,
+      "exit": 0,
+      "within_budget": true
+    },
+    "media_search_exit": 0,
+    "journey": {
+      "observer": "backend",
+      "stored_row": 1,
+      "sha256": "daf1e8199d3f7d55d1c13d1b7c1c36c476798db63461af0c53caf019b35119cf",
+      "api_read": 200,
+      "worker_task": "a4c33794-1bf3-4772-9441-ba1588db420d",
+      "worker_result": "'test task returns Hello World'",
+      "kibana_count": 1,
+      "kibana_index": "nginx-logs-2026.12.07",
+      "request_id": "42d6a35aba1fb121064fd7bdee84f86c",
+      "notifications": {
+        "history": 1,
+        "comment": 1,
+        "refreshed_history": 1,
+        "refreshed_comment": 1,
+        "collection_status": 200,
+        "detail_status": 200,
+        "detail_match": true,
+        "intents": [
+          {
+            "intent": 1,
+            "source": 1,
+            "kind": "history",
+            "recipient": 2,
+            "destination": "u92919c9d57e4efollower",
+            "slots": 1,
+            "outcome": "accepted"
+          },
+          {
+            "intent": 2,
+            "source": 1,
+            "kind": "comment",
+            "recipient": 1,
+            "destination": "u92919c9d57e4eauthor",
+            "slots": 1,
+            "outcome": "accepted"
+          },
+          {
+            "intent": 3,
+            "source": 1,
+            "kind": "mention",
+            "recipient": 3,
+            "destination": "u92919c9d57e4ewriter",
+            "slots": 1,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "receiver_accepts": 3
+    },
+    "notifications_exit": 0,
+    "server_cleanup": "removed and ownership checked"
+  },
+  "target_ingestion_count": 14,
+  "rollback": {
+    "version": "8.14.3",
+    "count": 14,
+    "raw_bytes": 2356,
+    "segment_sha256": "c856ba5a441b3dc0a8fd1b6c5ecaab8d56ad07ed0bf4359c5b4a97e168573b2d",
+    "repeat_replay": true,
+    "snapshot": "4mCDHF_ISuazXLX4KrPWmA"
+  },
+  "normal_compose_visible": 15,
+  "cleanup": {
+    "allocated_containers": [],
+    "allocated_volumes": [],
+    "remaining_networks": [
+      "bridge",
+      "host",
+      "none"
+    ],
+    "private_profile_commands": [
+      {
+        "argv": [
+          "colima",
+          "stop",
+          "u8"
+        ],
+        "exit": 0
+      },
+      {
+        "argv": [
+          "colima",
+          "delete",
+          "u8",
+          "--force",
+          "--data"
+        ],
+        "exit": 0
+      }
+    ],
+    "socket_removed": true,
+    "lima_instance_removed": true
+  },
+  "independent_common_source_files": 122,
+  "synthetic_jwt_staged_sha256": "cb19d827a8b4ceb87e985a5ec0c4934de64cdaa7a54d18638dbcb99209775ff4"
+}
