@@ -1059,12 +1059,12 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                 ),
               ),
             ),
-            _exercise_bottom_block(pindex)
+            _exerciseBottomBlock(pindex)
           ]));
     });
   }
 
-  Widget _exercise_bottom_block(dynamic pindex) {
+  Widget _exerciseBottomBlock(dynamic pindex) {
     return Container(
         padding: const EdgeInsets.only(bottom: 16),
         child: Consumer2<WorkoutdataProvider, RoutineTimeProvider>(
@@ -1094,7 +1094,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                         return;
                       } else {
                         if (_routinetimeProvider.isstarted) {
-                          _showMyDialog_finish();
+                          _showMyDialogFinish();
                         } else {
                           _routinetimeProvider.resettimer(_workoutProvider
                               .workoutdata
@@ -1332,7 +1332,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     }
   }
 
-  Future<void> _showMyDialog_finish() async {
+  Future<void> _showMyDialogFinish() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -2113,7 +2113,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                   ),
                 ),
               ),
-              _exercise_bottom_block(pindex)
+              _exerciseBottomBlock(pindex)
             ],
           ),
         ),
@@ -2764,7 +2764,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                   ),
                 ),
               ),
-              _exercise_bottom_block(pindex)
+              _exerciseBottomBlock(pindex)
             ],
           ),
         ),

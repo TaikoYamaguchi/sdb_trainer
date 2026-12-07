@@ -231,11 +231,11 @@ class _PhotoEditorState extends State<PhotoEditor> {
     return RepaintBoundary(
         key: rpkey,
         child: _settings[index].b == 0
-            ? _photowidget_basic(index)
-            : _photowidget_title(index));
+            ? _basicPhotoWidget(index)
+            : _photoTitleWidget(index));
   }
 
-  Widget _photowidget_basic(dynamic index) {
+  Widget _basicPhotoWidget(dynamic index) {
     return Stack(children: [
       Container(
         height: MediaQuery.of(context).size.width,
@@ -252,7 +252,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
     ]);
   }
 
-  Widget _photowidget_title(dynamic index) {
+  Widget _photoTitleWidget(dynamic index) {
     return Stack(children: [
       Container(
         height: MediaQuery.of(context).size.width,

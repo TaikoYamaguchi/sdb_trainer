@@ -446,7 +446,7 @@ class _AppState extends State<App> {
     }
   }
 
-  dynamic _showMyDialog_finish() async {
+  dynamic _showMyDialogFinish() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
@@ -805,7 +805,7 @@ class _AppState extends State<App> {
                               ),
                               ActionButton(
                                 onPressed: () {
-                                  _showMyDialog_finish();
+                                  _showMyDialogFinish();
                                 },
                                 icon: const Icon(Icons.stop),
                               ),

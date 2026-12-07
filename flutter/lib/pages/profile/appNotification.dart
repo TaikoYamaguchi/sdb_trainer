@@ -50,7 +50,7 @@ class _AppNotificationState extends State<AppNotification> {
       return Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: _appbarWidget(),
-        body: _AppNotificationWidget(),
+        body: _appNotificationWidget(),
       );
     });
   }
@@ -109,7 +109,7 @@ class _AppNotificationState extends State<AppNotification> {
     return Future<void>.value();
   }
 
-  Widget _AppNotificationWidget() {
+  Widget _appNotificationWidget() {
     return SizedBox(
       width: MediaQuery.of(context).size.width,
       height: MediaQuery.of(context).size.height,

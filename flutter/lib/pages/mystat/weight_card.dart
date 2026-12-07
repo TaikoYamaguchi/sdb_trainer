@@ -132,7 +132,7 @@ class _WeightCardState extends State<WeightCard> {
                   padding: const EdgeInsets.all(1.0),
                   child: GestureDetector(
                     onTap: () {
-                      _showMyDialog_NewWeight();
+                      _showMyDialogNewWeight();
                     },
                     child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -248,7 +248,7 @@ class _WeightCardState extends State<WeightCard> {
     });
   }
 
-  dynamic _showMyDialog_NewWeight() async {
+  dynamic _showMyDialogNewWeight() async {
     var result = await bodyWeightCtrlAlert(context, 1);
     if (result.isNotEmpty) {
       DateTime toDay = DateTime.now();
@@ -417,7 +417,7 @@ class _WeightCardState extends State<WeightCard> {
                               onTap: () {
                                 Future<void>.delayed(
                                     const Duration(), // OR const Duration(milliseconds: 500),
-                                        () => _showMyDialog_EditWeight(index));
+                                        () => _showMyDialogEditWeight(index));
                               },
                               padding: const EdgeInsets.all(0.0),
                               child: ListTile(
@@ -464,7 +464,7 @@ class _WeightCardState extends State<WeightCard> {
     );
   }
 
-  dynamic _showMyDialog_EditWeight(dynamic index) async {
+  dynamic _showMyDialogEditWeight(dynamic index) async {
     var result = await bodyWeightCtrlAlert(context, 2);
     if (result.isNotEmpty) {
       _userProvider.setUserWeightEdit(

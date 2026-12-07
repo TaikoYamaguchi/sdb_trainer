@@ -29,7 +29,7 @@ class _FeedFriendState extends State<FeedFriend> {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     return Scaffold(
       appBar: _appbarWidget(),
-      body: _friend_searchWidget(),
+      body: _friendSearchWidget(),
     );
   }
 
@@ -73,7 +73,7 @@ class _FeedFriendState extends State<FeedFriend> {
         ));
   }
 
-  Widget _friend_searchWidget() {
+  Widget _friendSearchWidget() {
     bool btnDisabled = false;
     return GestureDetector(
         onTap: () {
@@ -110,7 +110,7 @@ class _FeedFriendState extends State<FeedFriend> {
                     )
                   : ListView.separated(
                       itemBuilder: (BuildContext _, int index) {
-                        return _friend_listWidget(
+                        return _friendListWidget(
                             provider, provider.userFriends.userdatas[index]);
                       },
                       separatorBuilder: (BuildContext _, int index) {
@@ -132,7 +132,7 @@ class _FeedFriendState extends State<FeedFriend> {
         ]));
   }
 
-  Widget _friend_listWidget(dynamic provider, dynamic user) {
+  Widget _friendListWidget(dynamic provider, dynamic user) {
     bool btnDisabled = false;
     return GestureDetector(
         onTap: () {

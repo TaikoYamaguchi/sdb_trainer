@@ -337,7 +337,7 @@ class FeedCardState extends State<FeedCard> {
                                               ),
                                             ),
                                             widget.isExEdit
-                                                ? _exercise_Done_appbar_Button()
+                                                ? _exerciseDoneAppbarButton()
                                                 : GestureDetector(
                                                     onTapDown: _storePosition,
                                                     onTap: () {
@@ -548,7 +548,7 @@ class FeedCardState extends State<FeedCard> {
           );
   }
 
-  Widget _exercise_Done_appbar_Button() {
+  Widget _exerciseDoneAppbarButton() {
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: SizedBox(
@@ -1425,7 +1425,7 @@ class FeedCardState extends State<FeedCard> {
                 ),
               ),
               widget.isExEdit
-                  ? _exercise_Done_appbar_Button()
+                  ? _exerciseDoneAppbarButton()
                   : GestureDetector(
                       onTapDown: _storePosition,
                       onTap: () {

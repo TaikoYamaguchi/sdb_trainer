@@ -72,7 +72,7 @@ class ExSearchState extends State<ExSearch> {
           child: Center(
             child: Consumer<RoutineMenuStater>(
                 builder: (builder, provider, child) {
-              return _ExerciseControllerWidget();
+              return _exerciseControllerWidget();
             }),
           ),
         ),
@@ -83,7 +83,7 @@ class ExSearchState extends State<ExSearch> {
     );
   }
 
-  Widget _ExerciseControllerWidget() {
+  Widget _exerciseControllerWidget() {
     return SizedBox(
       width: double.infinity,
       child: Consumer<RoutineMenuStater>(builder: (context, provider, child) {

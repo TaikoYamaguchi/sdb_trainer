@@ -233,7 +233,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
                 style: TextStyle(color: Theme.of(context).highlightColor))));
   }
 
-  Widget _deleteConfirmButton_r(dynamic rindex, dynamic context) {
+  Widget _deleteReplyConfirmButton(dynamic rindex, dynamic context) {
     var workoutProvider =
         Provider.of<WorkoutdataProvider>(context, listen: false);
     var userProvider = Provider.of<UserdataProvider>(context, listen: false);
@@ -416,7 +416,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
   Widget _buildActionButton(BuildContext context) {
     switch (widget.layer) {
       case 1:
-        return _deleteConfirmButton_r(widget.rindex, context);
+        return _deleteReplyConfirmButton(widget.rindex, context);
       case 2:
         return _exSearchOutButton(context);
       case 3:

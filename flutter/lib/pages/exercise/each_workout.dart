@@ -42,7 +42,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
   dynamic _routinetimeProvider;
   dynamic backupwddata;
   dynamic _PopProvider;
-  dynamic _PrefsProvider;
+  dynamic _prefsProvider;
   final controller = TextEditingController();
   dynamic _exProvider;
   late List<hisdata.Exercises> exerciseList = [];
@@ -226,13 +226,13 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                       rindex: widget.rindex,
                     ),
                     transitionEffect: TransitionEffect.RIGHT_TO_LEFT));
-            _PrefsProvider.eachworkouttutor
+            _prefsProvider.eachworkouttutor
                 ? [
                     Future.delayed(const Duration(milliseconds: 100))
                         .then((value) {
                       Tutorial.showTutorial(context, itens);
                     }),
-                    _PrefsProvider.tutordone()
+                    _prefsProvider.tutordone()
                   ]
                 : null;
           },
@@ -782,13 +782,13 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                       ),
                       transitionEffect: TransitionEffect.RIGHT_TO_LEFT));
 
-              _PrefsProvider.eachworkouttutor
+              _prefsProvider.eachworkouttutor
                   ? [
                       Future.delayed(const Duration(milliseconds: 100))
                           .then((value) {
                         Tutorial.showTutorial(context, itens);
                       }),
-                      _PrefsProvider.tutordone()
+                      _prefsProvider.tutordone()
                     ]
                   : null;
             },

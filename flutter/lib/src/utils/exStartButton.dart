@@ -73,7 +73,7 @@ class _ExStartButtonState extends State<ExStartButton> {
               ? null
               : [
                   if (_routinetimeProvider.isstarted)
-                    {_showMyDialog_finish()}
+                    {_showMyDialogFinish()}
                   else
                     {
                       FirebaseAnalyticsService.logCustomEvent("Workout Start"),
@@ -97,7 +97,7 @@ class _ExStartButtonState extends State<ExStartButton> {
     }));
   }
 
-  dynamic _showMyDialog_finish() async {
+  dynamic _showMyDialogFinish() async {
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {

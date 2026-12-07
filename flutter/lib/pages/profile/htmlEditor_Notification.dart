@@ -98,7 +98,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
         child: Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: _appbarWidget(),
-        body: _HtmlEditorWidget(),
+        body: _htmlEditorWidget(),
       ));
     });
   }
@@ -155,7 +155,7 @@ class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
     );
   }
 
-  Widget _HtmlEditorWidget() {
+  Widget _htmlEditorWidget() {
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.all(12.0),

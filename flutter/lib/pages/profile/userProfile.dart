@@ -107,13 +107,13 @@ class _UserProfileState extends State<UserProfile> {
               ],
             ),
             actions: <Widget>[
-              _DeleteConfirmButton(),
+              _deleteConfirmButton(),
             ],
           );
         });
   }
 
-  Widget _DeleteConfirmButton() {
+  Widget _deleteConfirmButton() {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(

@@ -336,7 +336,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     );
   }
 
-  Widget _Add_to_Plan_Button() {
+  Widget _addToPlanButton() {
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: SizedBox(
@@ -1168,7 +1168,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                   ),
                 ),
               ]),
-        bottomNavigationBar: _Add_to_Plan_Button(),
+        bottomNavigationBar: _addToPlanButton(),
       );
     });
   }

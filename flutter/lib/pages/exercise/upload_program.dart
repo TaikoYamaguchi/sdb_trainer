@@ -315,7 +315,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
             ]),
           ),
         ),
-        _exercise_Done_Button()
+        _exerciseDoneButton()
       ],
     );
   }
@@ -445,7 +445,7 @@ class _ProgramUploadState extends State<ProgramUpload> {
     );
   }
 
-  Widget _exercise_Done_Button() {
+  Widget _exerciseDoneButton() {
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: SizedBox(

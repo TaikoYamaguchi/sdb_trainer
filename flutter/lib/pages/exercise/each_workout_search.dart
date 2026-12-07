@@ -770,7 +770,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     });
   }
 
-  Widget _exercises_searchWidget() {
+  Widget _exercisesSearchWidget() {
     return Column(
       children: [
         Padding(
@@ -1344,7 +1344,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
             FocusScope.of(context).unfocus();
           },
           child: Scaffold(
-              appBar: _appbarWidget(), body: _exercises_searchWidget()));
+              appBar: _appbarWidget(), body: _exercisesSearchWidget()));
     });
   }
 

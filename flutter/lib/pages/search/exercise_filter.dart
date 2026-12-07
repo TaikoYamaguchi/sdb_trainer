@@ -155,7 +155,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     _exProvider.settestdata_s(suggestions);
   }
 
-  Widget _exercises_searchWidget() {
+  Widget _exercisesSearchWidget() {
     return Consumer<ExercisesdataProvider>(builder: (builder, provider, child) {
       return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -817,7 +817,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                       // "allow the notification to continue to be dispatched to further ancestors".
                       return false;
                     },
-                    child: _exercises_searchWidget())),
+                    child: _exercisesSearchWidget())),
           ],
         ),
       );

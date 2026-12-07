@@ -35,7 +35,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
 
     return Scaffold(
         appBar: _appbarWidget(),
-        body: _friend_searchWidget(),
+        body: _friendSearchWidget(),
     );
   }
 
@@ -79,7 +79,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
         ));
   }
 
-  Widget _friend_searchWidget() {
+  Widget _friendSearchWidget() {
     bool btnDisabled = false;
     return GestureDetector(
       onTap: () {
@@ -134,7 +134,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
               ? Container()
               : ListView.separated(
                   itemBuilder: (BuildContext _, int index) {
-                    return _friend_listWidget(_usersdata.userdatas[index]);
+                    return _friendListWidget(_usersdata.userdatas[index]);
                   },
                   separatorBuilder: (BuildContext _, int index) {
                     return Container(
@@ -162,7 +162,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
     setState(() => _usersdata = suggestions);
   }
 
-  Widget _friend_listWidget(dynamic user) {
+  Widget _friendListWidget(dynamic user) {
     return Container(
         child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),

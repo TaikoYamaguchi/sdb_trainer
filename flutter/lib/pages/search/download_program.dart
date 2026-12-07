@@ -153,7 +153,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
             )
           ]),
         ),
-        _Start_Program_Button()
+        _startProgramButton()
       ],
     );
   }
@@ -779,7 +779,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     }
   }
 
-  Widget _Start_Program_Button() {
+  Widget _startProgramButton() {
     return Padding(
       padding: const EdgeInsets.all(12.0),
       child: SizedBox(
@@ -948,7 +948,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                 ],
               ),
               _neededlist(),
-              _1rmConfirmButton()
+              _oneRepMaxConfirmButton()
             ],
           ),
         );
@@ -1162,7 +1162,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     );
   }
 
-  Widget _1rmConfirmButton() {
+  Widget _oneRepMaxConfirmButton() {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
