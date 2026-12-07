@@ -1,0 +1,383 @@
+{
+  "as_of": "2026-12-07T15:02:45.392025+00:00",
+  "run_id": 47825314914,
+  "attempts": [
+    {
+      "id": 146649990607,
+      "run_id": 47825314914,
+      "run_attempt": 1,
+      "head_sha": "6f387761d92b9d22efb0adeca0e178af8de2eff8",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-07T13:18:36Z",
+      "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146649990607",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T12:57:08Z",
+          "completed_at": "2026-12-07T12:57:09Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T12:57:09Z",
+          "completed_at": "2026-12-07T12:57:27Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T12:57:27Z",
+          "completed_at": "2026-12-07T13:02:08Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T13:02:08Z",
+          "completed_at": "2026-12-07T13:05:38Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T13:05:38Z",
+          "completed_at": "2026-12-07T13:16:27Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-07T13:16:28Z",
+          "completed_at": "2026-12-07T13:16:28Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T13:16:28Z",
+          "completed_at": "2026-12-07T13:18:26Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T13:18:26Z",
+          "completed_at": "2026-12-07T13:18:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T13:18:26Z",
+          "completed_at": "2026-12-07T13:18:26Z"
+        }
+      ],
+      "annotations": [],
+      "log_sha256": "d0760aa287f5e36ee98a6ef1843c5476f5e51cde03fce96c44a6bac0db6bcc12",
+      "markers": [
+        "U2_LAB_PRIOR_PASS seed",
+        "U2_LAB_PRIOR_PASS prior-cold",
+        "U2_PRODUCT_OUTAGE_CLOSED",
+        "U2_PRODUCT_UPDATE_PASS product-after-retry",
+        "U2_PRODUCT_UPDATE_PASS product-restore",
+        "U2_PRODUCT_UPDATE_PASS product-revoked",
+        "U2_PRODUCT_UPDATE_PASS product-revoked",
+        "U2_LAB_PRIOR_PASS seed",
+        "U2_LAB_PRIOR_PASS prior-cold",
+        "U2_PRODUCT_UPDATE_PASS product-expired",
+        "U2_PRODUCT_UPDATE_PASS product-revoked"
+      ],
+      "shutdown": []
+    },
+    {
+      "id": 146649991529,
+      "run_id": 47825314914,
+      "run_attempt": 1,
+      "head_sha": "6f387761d92b9d22efb0adeca0e178af8de2eff8",
+      "status": "completed",
+      "conclusion": "failure",
+      "completed_at": "2026-12-07T14:03:47Z",
+      "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146649991529",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T12:57:10Z",
+          "completed_at": "2026-12-07T12:57:12Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T12:57:12Z",
+          "completed_at": "2026-12-07T12:57:37Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T12:57:37Z",
+          "completed_at": "2026-12-07T13:00:33Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T13:00:33Z",
+          "completed_at": "2026-12-07T13:04:24Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 5,
+          "started_at": "2026-12-07T13:04:24Z",
+          "completed_at": null
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "pending",
+          "conclusion": null,
+          "number": 6,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14,
+          "started_at": null,
+          "completed_at": null
+        }
+      ],
+      "annotations": [
+        "The hosted runner lost communication with the server. Anything in your workflow that terminates the runner process, starves it for CPU/Memory, or blocks its network access can cause this error."
+      ],
+      "no_log_http": 404
+    },
+    {
+      "id": 146692828212,
+      "run_id": 47825314914,
+      "run_attempt": 2,
+      "head_sha": "6f387761d92b9d22efb0adeca0e178af8de2eff8",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "completed_at": "2026-12-07T14:44:04Z",
+      "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146692828212",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T14:05:14Z",
+          "completed_at": "2026-12-07T14:05:16Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T14:05:16Z",
+          "completed_at": "2026-12-07T14:05:53Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T14:05:53Z",
+          "completed_at": "2026-12-07T14:08:54Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T14:08:54Z",
+          "completed_at": "2026-12-07T14:12:39Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "number": 5,
+          "started_at": "2026-12-07T14:12:39Z",
+          "completed_at": "2026-12-07T14:19:00Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-07T14:19:00Z",
+          "completed_at": "2026-12-07T14:19:00Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-07T14:19:00Z",
+          "completed_at": "2026-12-07T14:19:00Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-07T14:19:00Z",
+          "completed_at": "2026-12-07T14:19:00Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T14:19:00Z",
+          "completed_at": "2026-12-07T14:19:00Z"
+        }
+      ],
+      "annotations": [
+        "The run was canceled by @cksdnr1."
+      ],
+      "log_sha256": "2e0da70857a646149db30d9731aa618329cd5f966ffafb8b9add3fe55d8bbf15",
+      "markers": [],
+      "shutdown": [
+        "2026-12-07T14:19:00.0805821Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.",
+        "2026-12-07T14:19:00.1714625Z ##[error]The operation was canceled."
+      ]
+    },
+    {
+      "id": 146719843008,
+      "run_id": 47825314914,
+      "run_attempt": 3,
+      "head_sha": "6f387761d92b9d22efb0adeca0e178af8de2eff8",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-07T15:02:06Z",
+      "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146719843008",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T14:44:16Z",
+          "completed_at": "2026-12-07T14:44:17Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T14:44:17Z",
+          "completed_at": "2026-12-07T14:44:36Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T14:44:36Z",
+          "completed_at": "2026-12-07T14:47:24Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T14:47:24Z",
+          "completed_at": "2026-12-07T14:51:44Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T14:51:44Z",
+          "completed_at": "2026-12-07T15:00:09Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-07T15:00:09Z",
+          "completed_at": "2026-12-07T15:00:09Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T15:00:09Z",
+          "completed_at": "2026-12-07T15:01:59Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T15:01:59Z",
+          "completed_at": "2026-12-07T15:01:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T15:01:59Z",
+          "completed_at": "2026-12-07T15:01:59Z"
+        }
+      ],
+      "annotations": [],
+      "log_sha256": "707e13eb201b2cb2ff6c3103c1474ce46c01f453659e30c856985edf9ad6524f",
+      "markers": [
+        "U2_LAB_PRIOR_PASS seed",
+        "U2_LAB_PRIOR_PASS prior-cold",
+        "U2_PRODUCT_OUTAGE_CLOSED",
+        "U2_PRODUCT_UPDATE_PASS product-after-retry",
+        "U2_PRODUCT_UPDATE_PASS product-restore",
+        "U2_PRODUCT_UPDATE_PASS product-revoked",
+        "U2_PRODUCT_UPDATE_PASS product-revoked",
+        "U2_LAB_PRIOR_PASS seed",
+        "U2_LAB_PRIOR_PASS prior-cold",
+        "U2_PRODUCT_UPDATE_PASS product-expired",
+        "U2_PRODUCT_UPDATE_PASS product-revoked"
+      ],
+      "shutdown": []
+    }
+  ]
+}
