@@ -1,0 +1,88 @@
+{
+  "startup_revision": "d07b2979e3450b842e55ba28e859eaaa3d73bd2d",
+  "raw_sha256": "420ff4397343d6d168175af934b5b980583e9ee1407785cb61a9ef18b4f023b4",
+  "category": "mixed-input intermediate control",
+  "staged_comment_query_sha256": "a262d0a7a5b3cf04ceb855cde9eabe74942a4403e89bbbf0f0956e353fa76f2e",
+  "staged_receiver_sha256": "862d2195ddc2258cc3bb1e2c42efb2227f488ef01463f8740906f70268c5d4d1",
+  "payload_limit": "This older runner loaded both probes from the worktree before docker exec without hashing them. The backend staged after the corrective commit. See the fixed-revision final rehearsal for payload attribution.",
+  "joined": {
+    "project": "supero_u7_f31e5fc1b99e",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 4.044,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "backend": "healthy",
+      "elasticsearch": "healthy",
+      "kibana": "healthy",
+      "logstash": "healthy",
+      "nginx": "healthy",
+      "pgadmin": "healthy",
+      "postgres": "healthy",
+      "redis": "healthy",
+      "worker": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 49.251,
+      "exit": 0,
+      "within_budget": true
+    },
+    "media_search_exit": 0,
+    "journey": {
+      "observer": "backend",
+      "stored_row": 1,
+      "sha256": "d97db736327834f84f7ad17dbcc3d93fcd0b7814a94bf700c3a3dc41dc74aad2",
+      "api_read": 200,
+      "worker_task": "d0a4f0a1-ac72-4f35-b7b1-0c9547577612",
+      "worker_result": "'test task returns Hello World'",
+      "kibana_count": 1,
+      "kibana_index": "nginx-logs-2026.12.07",
+      "request_id": "4976558e18a8977e3141b91d5e0a7e17",
+      "notifications": {
+        "history": 1,
+        "comment": 1,
+        "refreshed_history": 1,
+        "refreshed_comment": 1,
+        "collection_status": 200,
+        "detail_status": 200,
+        "detail_match": true,
+        "intents": [
+          {
+            "intent": 1,
+            "source": 1,
+            "kind": "history",
+            "recipient": 2,
+            "destination": "u9c657986fc210follower",
+            "slots": 1,
+            "outcome": "accepted"
+          },
+          {
+            "intent": 2,
+            "source": 1,
+            "kind": "comment",
+            "recipient": 1,
+            "destination": "u9c657986fc210author",
+            "slots": 1,
+            "outcome": "accepted"
+          },
+          {
+            "intent": 3,
+            "source": 1,
+            "kind": "mention",
+            "recipient": 3,
+            "destination": "u9c657986fc210writer",
+            "slots": 1,
+            "outcome": "accepted"
+          }
+        ]
+      },
+      "receiver_accepts": 3
+    },
+    "notifications_exit": 0,
+    "server_cleanup": "removed and ownership checked"
+  },
+  "elk_replay_count": 14
+}
