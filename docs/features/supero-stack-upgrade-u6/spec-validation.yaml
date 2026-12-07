@@ -2,59 +2,55 @@ version: 1
 taskId: supero-stack-upgrade-u6
 phaseId: tech_spec_validate
 summary: |
-  Blocker 1. Spec lines 9, 18, 20 and 26 require a prepared volume but leave the authority and durable identity for admission undecided. An interrupted restore already has an initialized PGDATA and a working PostgreSQL listener. Both overlays publish that listener and production restarts it automatically. Backend imports create_all and worker launches a scanner. A successful pg_isready, a volume name, or an approval left over from another attempt could expose a partial database. Specify who can authorize readiness after verification, what binds it to the exact cluster/volume and attempt, what normal startup verifies before exposing the listener to writers, and how replacement, failed restore, and an explicitly prepared fresh installation are handled. Recreate containers in both overlay policies with valid, missing, wrong-target and stale approval and verify externally observable admission/refusal on synthetic resources.
+  Low. Lines 13, 20 and 30 require a next-allocation check, exact manifest equality and read/write smoke verification before the verifier issues its receipt. A smoke insert or a bare nextval can advance a sequence even if the row transaction is rolled back. In the verification procedure, run such probes on a disposable copy or restore the precise last_value/is_called under the fence and compare the final manifest again before issuing the receipt. The required admission invariant is explicit. This affects test mechanics, and leaves no unresolved safety or architecture decision.
 
-  Blocker 2. Spec lines 19, 23–24 fence before the original capture, but rollback after cutover verifies just one distinct change. It does not establish a second durable write fence, the complete PG19 reference state or the condition for reopening PG12 after reconciliation. A second account edit or a push_attempt reservation can commit after the chosen change is read. Reapplying that change would pass the stated test while losing an acknowledged edit or making a spent send slot available. Specify a fenced, drained PG19 cutoff covering every writer, a bounded reconciliation method with conflict/refusal and interrupted-retry behavior, and equality against the complete cutoff before the PG12 writer is admitted. Exercise a second independent mutation including a journal or delete and show that omitting one prevents reopening. The runbook can require manual reconciliation for live incidents.
+  Current contracts resolve the startup and rollback counterexamples. Line 30 assigns issuance to the isolated verifier, ties the expected receipt to externally supplied evidence and the actual PostgreSQL control-file identity, prevents listener startup on mismatch, and requires restart, wrong-target and stale-receipt tests in both overlays. The separate bootstrap path handles a new install without giving ordinary starts permission to initialize an empty mount. Line 31 requires a second write fence and transaction drain, idempotent conditional reconciliation, complete comparison against the fenced PG19 cutoff, refusal on unresolved differences and proof that an omitted mutation prevents admission. Line 32 requires catalog-wide logical parity for clean installs, retains JSON versus JSONB, checks existing versioned rows before mutation and protects an unversioned restored schema from replay and seeding.
 
-  Medium. For clean Alembic installs, spec lines 12 and 21 allow documented drift and ask for functional CRUD. Revision acbb1ca8c773 creates workout.user_email without the ORM uniqueness rule and routinedatas nullable, while 1a2d1b08a456 creates version.version_num without its ORM primary key. Ordinary distinct-email workout CRUD passes both schemas, while duplicate workouts make the existing first-by-email read ambiguous. State which logical constraints must match the U5 models on clean installs, allow intentional JSONB storage distinctions explicitly and require inspection or a negative probe for these representative mismatches. For existing versioned data violating a new logical constraint, document pre-DDL refusal with retained rows.
+  Independent reviewer session /root/spec_review reviewed commit 362b6982688ff873e939acfaaec8f5d6b05320c7. Git object and working spec have SHA-256 5ad5fac79030af0089593e54b80d6e89a2ad52fc975cefd0eb1362d1956fb57a. GitHub issue 11 and the reviewed checkout agree on total-spec SHA-256 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase-plan SHA-256 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. The PlaySpec source_problem contains an older reference pair; the current issue's U6 requirements and journal handoff govern here. GitHub confirms merged PR 21 at e3d9e6359e4c85d65855813c9720dab8515c78d3 and Git confirms ancestry. The checked-in U0 PostgreSQL image records identify the specified index pins.
 
-  Independent reviewer session /root/spec_review assessed e8a08a9c9ab447c5cea848f705d277a7225d2f1d. Git object and working file both hash to e8f157de1e9d25c0b78c36370584d5e30bfe3615dd68f3fe5007c5905606fc69. Issue 11 currently pins total spec 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and phase plan 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Both checked files match. The linked local source_problem still names older hashes; its quoted U6 requirements agree with the current issue, which governs this review. GitHub confirms merged PR 21 and Git confirms merge e3d9e6359e4c85d65855813c9720dab8515c78d3 is an ancestor. Issue comment 7470382028 identifies the journal and acceptance contract. The U0 index manifest records the selected PG19 digest.
-
-  Static review of the issue, merge, code, checked-in source/evidence and PlaySpec rubric. No database, Compose startup, real environment files, provider, or runtime tests were accessed. Image pull, client/server compatibility, mutation guards, manifest equality, negative scenarios, recovery times and G5 remain execution checks. Deployed size, extensions and owner recovery targets remain unknown. UI, mobile, Redis changes and production rollout fall outside this feature.
+  Static specification review only. Actual client/server compatibility, logical manifests, non-mutating tests, receipt enforcement, migrations, API behavior and timed recoveries still need execution. No application, database, Compose services, credential files or providers were accessed. The unknown representative size, deployed extension set, write window and owner RPO/RTO continue to block operational G5. Mobile, UI, provider delivery and deployment are outside U6.
 dimensions:
   - name: correctness
-    earned: 26
+    earned: 30
     max: 30
     evidence:
-      - 'spec.md lines 3, 11–14 and 19–22 cover a populated U5 source, explicit clean Alembic run, two source schema paths and API CRUD. backend/app/db/models.py lines 40–45 and 99–101 versus versions/acbb1ca8c773 lines 26–33 and 1a2d1b08a456 lines 25–29 show differences in uniqueness, primary key and nullability semantics.'
-      - 'backend/app/db/crud_workout.py get_workouts_by_email uses first(); backend/app/db/notification_delivery.py _dispatch commits a reservation before delivery. A single reconciled change cannot establish the full cutoff.'
-    deductions: 'Two points for allowing a clean historical schema to retain behavioral drift without a precise acceptance rule. Two for the incomplete post-cutover recovery oracle.'
+      - 'Spec lines 3, 11–14, 19–24 and 32 distinguish historical JSONB from populated ORM JSON, require full rows/constraints and retain journal, sequence and account/workout semantics. backend/app/db/models.py lines 40–59, 99–101 and 143–168 establish the logical contracts.'
+      - 'Revisions acbb1ca8c773 lines 26–33 and 1a2d1b08a456 lines 25–29 lack ORM uniqueness/nullability and the version primary key respectively. The required clean-head checks run before backend/app/main.py line 29 can create missing tables.'
+    deductions: 'Full credit. Current outcomes include clean and populated schemas, physical versus logical equivalence, front-door CRUD and full reconciliation.'
   - name: contracts
-    earned: 20
+    earned: 25
     max: 25
     evidence:
-      - 'spec.md lines 9, 18, 20, 23 and 26; docker-compose.yml lines 54–100; docker-compose.dev.yml lines 13–15; docker-compose.prod.yml lines 15–25; backend/app/main.py line 29; backend/app/worker.py scanner and supervise.'
-      - 'backend/test_safety.py require_test_target, assert_test_engine and guarded_connect and backend/app/db/session.py lines 17–28 specify the actual disposable application bind. Alembic env.py lines 56–75 creates a separate engine.'
-    deductions: 'Three points for undefined issuer, identity and lifetime of normal-start authorization. Two for leaving rollback writer handoff and complete verification undefined.'
+      - 'Spec lines 18–21, 30–32 define admission issuer and lifetime, fenced recovery owners, clean bootstrap and data/constraint contracts. docker-compose.yml lines 54–100, both overlays, backend/app/worker.py scanner/supervise and scripts/build.sh lines 15–25 identify startup, migration, scanner and seed paths.'
+      - 'backend/test_safety.py and backend/app/db/session.py guard target, engine and final connection. backend/app/alembic/env.py lines 56–75 currently constructs another engine; the spec requires extending the same boundary to the real Alembic path.'
+    deductions: 'Full credit. Writer admission, rollback cutoff, conditional updates, fresh install and unversioned startup have distinct, verifiable ownership and outcomes.'
   - name: failure_handling
-    earned: 16
+    earned: 20
     max: 20
     evidence:
-      - 'spec.md lines 18–24 preserve the original PG12 volume, quarantine a bad restore, use an old-format backup and block historical drops against unknown data. versions/2c2d1560dc31 line 25 and d6670fe01a23 line 34 confirm destructive paths.'
-      - 'docker-compose.prod.yml lines 15–25 automatically restarts services. backend/app/worker.py lines 36–63 and db/notification_delivery.py _dispatch show independent in-flight work.'
-    deductions: 'Two points for stale/failing startup authorization across restarts. Two for the missing drained cutoff and conflict/partial-apply behavior on rollback.'
+      - 'Spec lines 18, 21, 23–24, 30–32 cover wrong target, stale receipt, interrupted restore, destructive replay, conflicting repair, uncommitted/partially reconciled state and denied writer admission. Revisions 2c2d1560dc31 line 25 and d6670fe01a23 line 34 demonstrate destructive historical operations.'
+      - 'backend/app/db/notification_delivery.py _dispatch persists a reservation before sender completion. Spec lines 13, 19 and 31 require inclusion of the complete journal at the recovery cutoff and independent partial-reconciliation refusal.'
+    deductions: 'Full credit. The prescribed tests distinguish a valid restart from replacement, preserve PG12 across failure and prevent return to stale send-slot state.'
   - name: testability
-    earned: 13
+    earned: 14
     max: 15
     evidence:
-      - 'spec.md lines 13–14 and 18–24 require adverse target/DDL probes, checksums, distinct test databases, native rollback, measurements and real request-scoped CRUD. backend/conftest.py lines 18–28 drops model tables at session teardown.'
-      - 'backend/app/api/api_v1/routers/workout.py lines 11–49 and backend/app/main.py line 182 confirm API route wiring. scripts/u0_negative.py instruments create/drop, connect, import and provider effects.'
-    deductions: 'One point for missing normal-restart/wrong-approval negative cases. One point for a rollback test capable of passing with a second independent committed change missing.'
+      - 'Spec lines 13–14, 18–24, 30–32 specify exact-negative and positive resource checks, populated CRUD, real Alembic before app import, complete row and catalog checks, conditional repair and observed recovery times. backend/conftest.py lines 18–28 makes isolating the full suite necessary.'
+      - 'scripts/u0_negative.py directly instruments zero-side-effect refusal; backend/app/api/api_v1/routers/workout.py registers all four real routes; backend/app/main.py line 182 wires the router. The last_value/is_called and admission requirements constrain sequencing of the requested allocation and write probes.'
+    deductions: 'One point. Record how sequence-consuming probes preserve final manifest equality at issuance; rolling back their row transactions alone is insufficient.'
   - name: scope
     earned: 10
     max: 10
     evidence:
-      - 'Issue 11 U5 handoff and merged PR 21; approved phase plan U6 lines 93–101; total spec G0/G2/G5; spec.md lines 3, 18–26. The synthetic-only qualification and explicit operational G5 hold preserve the requested boundaries.'
-    deductions: 'Full credit. G5 is separated from specification readiness and depends on independently measured evidence and owner objectives.'
-score: 85
-result: needs_revision
-blockers:
-  - 'Define and test persistent normal-start authorization bound to the specific verified cluster and restore attempt, including restart, stale/missing approval, failed attempts and initial preparation.'
-  - 'Define and test the post-cutover writer fence, consistent cutoff, conflict/retry rules, complete comparison and admission of the reconciled PG12 rollback target.'
+      - 'Merged PR 21; issue 11 journal handoff comment 7470382028; total spec G0/G2/G5; phase plan lines 93–101; spec lines 3, 18–26 and 34. The feature qualifies a synthetic restore and leaves operational prerequisites visible.'
+    deductions: 'Full credit. The candidate, old-digest recovery, mutation boundaries and G5 hold fit the approved issue.'
+score: 99
+result: approved
+blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u6/spec.md
-    sha256: e8f157de1e9d25c0b78c36370584d5e30bfe3615dd68f3fe5007c5905606fc69
+    sha256: 5ad5fac79030af0089593e54b80d6e89a2ad52fc975cefd0eb1362d1956fb57a
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: 'The requirements and phase rubric already require mutation ownership and lifecycle decisions. The draft names startup and rollback outcomes but leaves how to establish safe admission and an exhaustive post-cutover cutoff unresolved.'
+  summary: 'The remaining minor ambiguity is confined to how the requested next-allocation and smoke probes preserve exact sequence state on the target admitted by the verifier. The governing equality condition is already explicit.'
