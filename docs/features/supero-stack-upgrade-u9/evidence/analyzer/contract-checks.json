@@ -1,0 +1,260 @@
+{
+  "product": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+  "git_tree": "b73cae83b08e29935b86046c2b80291e6d2aba97",
+  "flutter_lib_tree": "b7d5cacd865ea1e1f10c4c6dfbca3855f178cbfa",
+  "tested_control": "2c9c69ba1d7e968e5df4bac08b67b934a06e95a2",
+  "protected": {
+    "flutter/test": "4875ab4dafd22c0a333a358023479a8c5ca55cfa",
+    "flutter/pubspec.yaml": "895eef0135a6c598f76942244e3266b9c0725b0d",
+    "flutter/pubspec.lock": "abd389994f71f389acb2b90368216b60fe29e75e",
+    "flutter/analysis_options.yaml": "6ee5962207ada31480d75ae2036ac9699cf760d4",
+    "third_party/flutter_secure_storage": "d1675153ead4c821370d9a318e5398af565b75a7",
+    "flutter/android": "2cc914a0caf8457330ec25ba3d150a702b74fccd",
+    "flutter/ios": "0e07aeb7ba63b81b46d26c32843f316e565f58a2",
+    ".github/workflows": "83a53d24f4a68197d251afaa2172de388846e48e"
+  },
+  "python_published_metadata": {
+    "httpx": {
+      "url": "https://pypi.org/pypi/httpx/json",
+      "checked_utc": "2026-12-07T11:56:35.756715+00:00",
+      "version": "0.29.0",
+      "httpx_requires": [],
+      "raw_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4"
+    },
+    "firebase-admin": {
+      "url": "https://pypi.org/pypi/firebase-admin/json",
+      "checked_utc": "2026-12-07T11:56:35.972085+00:00",
+      "version": "7.8.0",
+      "httpx_requires": [
+        "httpx[http2]==0.28.1"
+      ],
+      "raw_sha256": "c64d813be08d6e41ac3bf43654189789049ddf0e82f7e6b01fb06dca211782fb"
+    }
+  },
+  "public_dart_name": {
+    "symbol": "BodyStat.weight_goal and required named constructor argument",
+    "consumer_source": "import 'model.dart';\n\nvoid main() {\n  final entry = BodyStat(\n    date: '2000-01-01', weight: 70, weight_goal: 68, height: 170, height_goal: 170,\n  );\n  if (entry.weight_goal != 68 || entry.toJson()['weight_goal'] != 68) {\n    throw StateError('Public field or serialized key changed');\n  }\n}\n",
+    "model_control_sha256": "4b59a87b0e9e9b82b95c9c826980c18c7493a941938768be71fd95dcc57cd5ab",
+    "renamed_model_sha256": "b34d812d9d80772a0748ac20288c4ec3dc5312332a586b5d1067d4e50dd05370",
+    "change": "Replace Dart identifier weight_goal with weightGoal, retaining quoted JSON keys. Reuse the identical consumer.",
+    "commands": [
+      "dart contract/control/consumer.dart",
+      "dart contract/renamed/consumer.dart"
+    ],
+    "exit": [
+      0,
+      254
+    ],
+    "compiler": "No named parameter with the name 'weight_goal'.",
+    "logs": {
+      "public-control": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "public-renamed": "8e330bdff2405f2e6a6810b1779f3dd19b4dd02734f7eef121c77f6c71c37104"
+    }
+  },
+  "public_import": {
+    "existing_uri": "lib/navigators/exSearch_navi.dart",
+    "experiment": "In an isolated lint fixture using the SDK-migrated analyzer options and same package graph, exSearch_navi.dart only exports ex_search_navi.dart. The consumer imports the old URI and constructs SearchNavigator().",
+    "commands": [
+      "dart contract/forwarder/consumer.dart",
+      "dart analyze --format machine contract/forwarder/lib/exSearch_navi.dart"
+    ],
+    "exit": [
+      0,
+      0
+    ],
+    "observed": "INFO|LINT|FILE_NAMES, exSearch_navi.dart:1:1",
+    "logs": {
+      "forwarder-compile": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "forwarder-analyze": "859be1d027e493caee5313c39066f754c50856384f286ecf4c5ba7d5b6388508"
+    }
+  },
+  "path_provider": {
+    "version": "2.1.6",
+    "experiment": "Add this exact existing transitive version to the synthetic direct dependencies only. Compare the complete resulting lock and analyzer with the unchanged product.",
+    "commands": [
+      "flutter pub get --offline --enforce-lockfile",
+      "flutter pub get --offline",
+      "flutter analyze --no-pub"
+    ],
+    "exit": [
+      0,
+      0,
+      1
+    ],
+    "product_diagnostics": 2,
+    "experimental_diagnostics": 0,
+    "total_experimental_diagnostics": 294,
+    "lock_change": "The only changed lock entry reclassifies path_provider from transitive to direct main.",
+    "lock_control_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "lock_experiment_sha256": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+    "logs": {
+      "direct-control": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+      "direct-enforced": "be6bf17b7088de9fa5425fdca860ef47a293f10ccb93f340d0325a16fb6930b9",
+      "direct-refresh": "9070963c9ea7c02e216fa8d4b5290bd909581b67c1650b24224a27d00ab958b3",
+      "direct-analyze": "f2967cb6f0fa19b8d1d75dcdf19c3f37019776d2d77498aba5dc4e95d296ef56",
+      "direct-lock-diff": "c85a3bdd1a0800a1b30710e794d0fb9653c65cc8c908849533a49e717e65c6f5"
+    }
+  },
+  "controls": {
+    "weight-control-type": {
+      "revision": "4d7b2a9d9eb87745bb9d16fbddf5907f017b9b9c",
+      "command": "flutter test --no-pub --machine test/u9_weight_probe_test.dart",
+      "exit": 0,
+      "log": {
+        "weight-control-type": "63f34b8b9db36088435ce9150ef41181a3c6023edb419c601a20f8b467e37287"
+      },
+      "members": [
+        {
+          "name": "weight card submission with missing prior weight = false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "weight card submission with missing prior weight = true",
+          "outcome": "success",
+          "skipped": false
+        }
+      ]
+    },
+    "weight-candidate": {
+      "revision": "bc664398259419d53b25a4d5b42f49231972d8db",
+      "command": "flutter test --no-pub --machine test/u9_weight_probe_test.dart",
+      "exit": 1,
+      "log": {
+        "weight-candidate": "d34d3158dd613f283a9e8b0e5ad3383a5f8aa9e6713cf14078a4794575ba85e7"
+      },
+      "members": [
+        {
+          "name": "weight card submission with missing prior weight = false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "weight card submission with missing prior weight = true",
+          "outcome": "error",
+          "skipped": false
+        }
+      ]
+    },
+    "weight-repair-probe": {
+      "revision": "cc859ad4d31bbbc5e92a30bb620a1f618a5a32d6",
+      "command": "flutter test --no-pub --machine test/u9_weight_probe_test.dart",
+      "exit": 0,
+      "log": {
+        "weight-repair-probe": "4ab352bf3bfee5565636833947d5c2a6c10c8042db0c35f756ee08ed5e67190f"
+      },
+      "members": [
+        {
+          "name": "weight card submission with missing prior weight = false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "weight card submission with missing prior weight = true",
+          "outcome": "success",
+          "skipped": false
+        }
+      ]
+    },
+    "route-control": {
+      "revision": "6e550ad0769921fc6f67040a1d3e3adb904b116f",
+      "command": "flutter test --no-pub --machine test/u9_route_probe_test.dart",
+      "exit": 1,
+      "log": {
+        "route-control": "39a59e30f87ed4b2c6d85700667587179193956ad21fbe89a6ec5a1ca5d3e251"
+      },
+      "members": [
+        {
+          "name": "deferred notification pop with disposeFirst=false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "deferred notification pop with disposeFirst=true",
+          "outcome": "error",
+          "skipped": false
+        }
+      ]
+    },
+    "route-candidate": {
+      "revision": "57153afceb3dcc2fcc1caf03d9a303feb420e9c7",
+      "command": "flutter test --no-pub --machine test/u9_route_probe_test.dart",
+      "exit": 0,
+      "log": {
+        "route-candidate": "003172a5e6008f0a8191042761a7813edac8d2eb000b3c2d035e34a658d95476"
+      },
+      "members": [
+        {
+          "name": "deferred notification pop with disposeFirst=false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "deferred notification pop with disposeFirst=true",
+          "outcome": "success",
+          "skipped": false
+        }
+      ]
+    },
+    "permission-control": {
+      "revision": "de38690ff890a010152056ac9775ac6dc84a9677",
+      "command": "flutter test --no-pub --machine test/u9_permission_probe_test.dart",
+      "exit": 1,
+      "log": {
+        "permission-control": "12e7089f8cc20e209ed28272f8bdd3be917ffeaee90f05dbe91d681c7240bec0"
+      },
+      "members": [
+        {
+          "name": "denied notification permission with disposeFirst=false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "denied notification permission with disposeFirst=true",
+          "outcome": "error",
+          "skipped": false
+        }
+      ]
+    },
+    "permission-candidate": {
+      "revision": "326cda4e1c27788b0d02fcf730ca56888e267105",
+      "command": "flutter test --no-pub --machine test/u9_permission_probe_test.dart",
+      "exit": 0,
+      "log": {
+        "permission-candidate": "0ccf39f320936c51a9f2a6f0f459b1250355e0f7a74a42f832cdfd0ae3daad24"
+      },
+      "members": [
+        {
+          "name": "denied notification permission with disposeFirst=false",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "denied notification permission with disposeFirst=true",
+          "outcome": "success",
+          "skipped": false
+        }
+      ]
+    }
+  },
+  "g0_and_qualification": {
+    "commands": [
+      "python3 -B scripts/u6_rehearsal.py negative",
+      "python3 -B scripts/u8_rehearsal.py negative",
+      "python3 -B scripts/tests/test_u9_gate.py",
+      "python3 -B scripts/u9_gate.py"
+    ],
+    "exit": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "logs": {
+      "g0-u6": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "g0-u8": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "u9-checker": "33e851977e55debeb0cae04e71e5477649d2704a6f98c8ddf23e752504e67e5c",
+      "u9-gate": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf"
+    }
+  }
+}
