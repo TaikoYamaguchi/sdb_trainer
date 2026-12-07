@@ -157,7 +157,7 @@ class Stack(Fixture):
         wait(lambda:self.kb("/api/status",checked=False)[0]==200, "Kibana "+self.stage, 360)
 
     def start_ls(self, legacy=False, queue="queue"):
-        env = {"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1","API_HTTP_HOST":"127.0.0.1",
+        env = {"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1",
                "XPACK_MONITORING_ENABLED":"false"} if self.stage != FINAL else {"LS_JAVA_OPTS":"-Xms256m -Xmx256m","PIPELINE_WORKERS":"1","API_HTTP_HOST":"127.0.0.1"}
         env.update({"SUPERO_FIXTURE_PASSWORD":self.passwords[ADMIN]} if legacy else
                    {"SUPERO_LOGSTASH_PASSWORD":self.passwords[WRITER],"QUEUE_TYPE":"persisted",
@@ -166,8 +166,11 @@ class Stack(Fixture):
                    configs=[("old-pipeline" if legacy else "product-logstash.conf","/usr/share/logstash/pipeline/logstash.conf"),
                             ("ca.crt","/usr/share/logstash/config/ca.crt")],
                    mounts=[("logs","/var/log/nginx",True),(queue,"/usr/share/logstash/data",False)])
-        wait(lambda:self.execute("logstash","curl","-fsS","http://127.0.0.1:9600/_node/pipelines/main",check=False).returncode==0,
-             "Logstash main pipeline "+self.stage)
+        def ready():
+            require(self.verify("container",self.name("logstash"))["State"]["Running"], "Logstash exited before readiness")
+            p=self.execute("logstash","curl","-fsS","http://127.0.0.1:9600/_node/pipelines/main",check=False)
+            return p.returncode==0 and "main" in json.loads(p.stdout).get("pipelines",{})
+        wait(ready, "Logstash main pipeline "+self.stage)
 
     def nginx_writer(self, legacy):
         prefix = "old-" if legacy else "product-"
