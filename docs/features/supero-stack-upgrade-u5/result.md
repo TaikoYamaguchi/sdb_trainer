@@ -76,6 +76,10 @@ The initial backend run used the existing `scripts/u0_baseline.py` helper with t
 
 The first receipt parser encountered application logging before JSON. Early receive-gap trials observed Celery startup traffic or missed the blocked pop. Another ownership test called the unversioned email route. These failed fixtures were corrected and rerun against the real worker and mobile registration path. A separate overlay assertion used an unstable PID-namespace inode. The replacement check uses Docker host process identities, process start times, the container start time and a fresh boot probe.
 
+## Focused tests
+
+The focused-test phase repeated the 58-case G0 rejection probe and six transport-target checks. It also checked the 12 receiver-count pairs against the raw matrix, parsed the evidence drivers, and matched every backend and Compose file to the measured candidate hash. The earlier real-worker cases cover the changed behavior and its failure paths. The separate focused-test review records its fresh backend and envelope replay, including the API return, direct ACK, expired task and rejected wire version.
+
 ## Verification limits
 
 U5 qualifies the isolated async paths on the measured candidate. A production service-account grant, live FCM acceptance, device display, loaded multiworker deployments, abrupt host/storage loss, deployed Redis persistence and a production drain were outside this run. The longer shared user-registry lock can delay user writes for a bounded send. Rollout requires the operator to verify actual storage, capacity, compatibility and license suitability. U4's separate progression decision and the previous U1 HTTPX intermediate pin remain scoped to their recorded decisions. The U9 final checks and U6's dependency on an actual reviewed U5 merge remain open.
