@@ -110,11 +110,8 @@ def admin_session(create):
     name = "fixture-"+token
     if create:
         r = request("POST",admin+path,json=dict(name=name,db=db,username="supero_test",host="supero-test-db-"+token,port=5432))
-        assert r.status_code == 200 and r.json().get("success")==1, ("register",r.status_code,r.json().get("errormsg"))
-    listing = request("GET",admin+path).json()
-    servers = listing.get("response",listing.get("data",listing))
-    if isinstance(servers,dict):
-        servers = servers.get("result",servers)
+        assert r.status_code == 200 and r.json()["node"]["label"]==name, ("register",r.status_code)
+    servers = request("GET",admin+path).json()
     row, = [s for s in servers if s["name"]==name]
     sid = row["id"]
     r = request("POST",admin+f"/browser/server/connect/1/{sid}",json=dict(password="synthetic_only",save_password=0))
