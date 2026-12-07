@@ -70,3 +70,9 @@ Compared against the approved `35a2a996` revision, the baseline adds an alias on
 | scripts/u8_compose.py | `e2e24c84a1d83c034be7cb7a91a6420bef1d22f8e24f931cba56548a7876a8a0` |
 
 This review exercised only the preconnection command and local Git/file checks. Runtime success, actual index restoration, failure recovery and focused tests require their own evidence.
+
+## Snapshot membership re-review
+
+Session `/root/fixture_review` **approved G0** for the same complete command at `83977710ceef9fb13ad6a6778e3f821ce84715df`. No additional safety findings or unresolved blockers. The sole changed executable, `scripts/u8_recovery.py`, has SHA-256 `77cc5efb6b1bcc932af286179865e5aea88d469971d27123beee6ec25bb83960`. The two mapping/alias GET requests now include closed and hidden indices matching the same literal `nginx-logs-*` prefix on the owned internal Elasticsearch cluster. The snapshot check compares returned index names locally. No new mutation, credentials, mount, or endpoint is introduced.
+
+The 17 entries in [qualified-files.sha256](evidence/qualified-files.sha256) matched its reviewed manifest SHA-256 `24bf50db9e0f89c2980febb866b9d6c98c4e5094bf696317b3065e1f3556a9ac`. The bytecode-disabled negative CLI exited 0 with 12 refusals. G0 uses a pass/refuse decision, without a numeric score. This re-review exercised no services; the latest snapshot and restore results require runtime evidence.
