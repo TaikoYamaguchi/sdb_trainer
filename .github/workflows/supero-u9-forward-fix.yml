@@ -1,0 +1,18 @@
+name: Supero U9 Android forward fix
+on:
+  push:
+    branches: [agent/issue-14-supero-u9]
+    paths:
+      - '.github/workflows/supero-u9-forward-fix.yml'
+      - '.github/workflows/supero-u2-update.yml'
+      - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/**'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/forward-fix/*.sh'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/forward-fix/*.py'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/forward-fix/*.dart'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/analyzer/workout_discard_test.dart'
+permissions: {}
+jobs:
+  recovery:
+    uses: ./.github/workflows/supero-u2-update.yml
+    with:
+      forward_fix: true

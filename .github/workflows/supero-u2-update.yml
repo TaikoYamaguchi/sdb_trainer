@@ -1,5 +1,10 @@
 name: Supero U2 full application update
 on:
+  workflow_call:
+    inputs:
+      forward_fix:
+        type: boolean
+        required: true
   push:
     branches: [agent/issue-7-supero-u2, agent/issue-14-supero-u9]
     paths:
@@ -43,7 +48,7 @@ jobs:
     env:
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
       U2_PRODUCT_UPDATE: '1'
-      U2_DEVICE_TEST: update
+      U2_DEVICE_TEST: ${{ inputs.forward_fix && 'forward' || 'update' }}
       API: '30'
       PRIOR_FORMAT: ${{ matrix.format }}
     steps:
@@ -64,7 +69,19 @@ jobs:
           git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA" "${{ matrix.prior }}"
           lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
           git restore --source="$GITHUB_SHA" --worktree -- "$lab"
-          python3 "$lab/prepare_product.py" "$GITHUB_SHA"
+          product="$GITHUB_SHA"
+          if [[ "$U2_DEVICE_TEST" == forward ]]; then
+            product=af95d62016af1c6c4df9568e9d65cbd55b4bab74
+            repair=c9d43ad86ab872b4d5ca0bb048e6c5a442263d24
+            git fetch --no-tags --depth=1 --filter=blob:none origin "$product" "$repair"
+            recovery=docs/features/supero-stack-upgrade-u9/evidence/forward-fix
+            git restore --source="$GITHUB_SHA" --worktree -- "$recovery" docs/features/supero-stack-upgrade-u9/evidence/analyzer/workout_discard_test.dart
+            test "$(git diff --name-only "$product" "$repair" -- flutter third_party)" = flutter/lib/pages/exercise/each_workout_search.dart
+          fi
+          python3 "$lab/prepare_product.py" "$product"
+          if [[ "$U2_DEVICE_TEST" == forward ]]; then
+            python3 "$recovery/prepare_probe.py"
+          fi
           python3 flutter/tool/verify_storage_source.py
           git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
           test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
@@ -115,6 +132,13 @@ jobs:
           lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
           python3 "$lab/verify_product.py" "$apk" "$RUNNER_TEMP/product-manifest.xml" "$RUNNER_TEMP/product-resources.txt"
           sha256sum "$prior" "$apk" | tee "$RUNNER_TEMP/u2-verified-product"
+      - name: Verify the widget control and build the signed forward fix
+        if: inputs.forward_fix
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$RUNNER_TEMP/sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+          export U2_TEST_KEYSTORE="$RUNNER_TEMP/pair.jks"
+          cd "$RUNNER_TEMP/product-checkout"
+          bash docs/features/supero-stack-upgrade-u9/evidence/forward-fix/build_repair.sh
       - name: Install over both prior account states and exercise the real protected routes
         run: |
           cd "$RUNNER_TEMP/product-checkout"

@@ -62,6 +62,11 @@ channels() {
   "${guest[@]}" shell dumpsys notification --noredact > "$RUNNER_TEMP/channels.txt"
   python3 "$lab/product_channels.py" channels "$RUNNER_TEMP/channels.txt"
 }
+if [[ "$U2_DEVICE_TEST" == forward ]]; then
+  recovery="$PWD/docs/features/supero-stack-upgrade-u9/evidence/forward-fix"
+  source "$recovery/device.sh"
+  exit
+fi
 for scenario in normal expired; do
   test -z "$("${guest[@]}" shell pm list packages "$pkg" | tr -d '\r')"
   printf '%s\n' seed > "$mode"

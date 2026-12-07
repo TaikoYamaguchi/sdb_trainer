@@ -77,7 +77,7 @@ test -z "$(ip -4 route show default)$(ip -6 route show default)"
 echo "Boot verified on Android API $actual in emulator network namespace $offline_ns with only lo and no outside routes"
 case "$U2_DEVICE_TEST" in
   prior) cd "$RUNNER_TEMP/reviewed"; runner=device.sh ;;
-  update) cd "$RUNNER_TEMP/product-checkout"; runner=product_update_device.sh ;;
+  update|forward) cd "$RUNNER_TEMP/product-checkout"; runner=product_update_device.sh ;;
   product) cd "$RUNNER_TEMP/product-checkout"; runner=product_device.sh ;;
   *) exit 1 ;;
 esac

@@ -1,0 +1,5 @@
+# Independent rehearsal plan review
+
+Session `/root/g7_plan_review` reviewed commit `8171fd290e41ca01e45b9c09f962da4c203e5e26`, tree `f24d4516954cac9cc96c3d2d17ea657fa497d978`, plan SHA-256 `cdf0462472f60c5e8c7eae9114a81be43dd3799b306faa63efeda661666f1014`. Verdict **approved for scoped implementation, 99/100**.
+
+One low-severity finding accounts for the deduction. The existing APK verifier expects version 122. The repair needs its own exact version assertion with the same package, resource and provider checks. The reviewer checked the two product revisions, the original workout regression, the authenticated receiver, the network boundaries and the evidence design. The device can demonstrate locally retained settings, while the receiver holds the workout write. The injected build sets FCM_ENABLED during startup, so it cannot qualify retention of that preference. The established emulator and predecessor API occupy separate isolated environments. The review covered the plan and source. Runtime, device, signing, provider and integration evidence have separate gates.

@@ -8,12 +8,16 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-apk, decoded_manifest, resources = map(Path, sys.argv[1:])
+apk, decoded_manifest, resources = map(Path, sys.argv[1:4])
+version = sys.argv[4:]
+if version not in ([], ["123"]):
+    raise SystemExit("Unexpected forward-fix version")
+expected_version = version[0] if version else "122"
 root = ET.parse(decoded_manifest).getroot()
 ns = '{http://schemas.android.com/apk/res/android}'
 def check(ok, message):
     if not ok: raise SystemExit(message)
-check(root.get('package')=='com.tk_lck.supero' and root.get(ns+'versionCode')=='122','Unexpected package/version')
+check(root.get('package')=='com.tk_lck.supero' and root.get(ns+'versionCode')==expected_version,'Unexpected package/version')
 sdk = root.find('uses-sdk')
 check(sdk.get(ns+'minSdkVersion')=='24' and sdk.get(ns+'targetSdkVersion')=='36','Unexpected Android SDK contract')
 app = root.find('application')

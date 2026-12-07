@@ -26,6 +26,8 @@ if __name__ == '__main__' and sys.argv[1:] == ['--fixture-token']:
 from receiver import Receiver
 
 class Product(Receiver):
+    restore_modes = {'product-restore', 'product-logout', 'product-after-retry'}
+
     def path_name(self):
         return unquote(urlsplit(self.path).path)
 
@@ -60,7 +62,7 @@ class Product(Receiver):
         mode = Path(sys.argv[1]).read_text().strip()
         if mode == 'product-expired': return self.reply(401, {})
         if mode == 'product-outage': return self.reply(503, {})
-        if mode not in {'product-restore','product-logout','product-after-retry'}:
+        if mode not in self.restore_modes:
             return self.reply(409, {})
         self.reply(200, dict(id=731, email=ACCOUNT, username='Synthetic', nickname='Synthetic',
             height=170.0, weight=66.0, height_unit='cm', weight_unit='kg', is_active=True,
