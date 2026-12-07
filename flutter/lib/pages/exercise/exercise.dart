@@ -615,6 +615,7 @@ class ExerciseState extends State<Exercise> {
           : [
               provider.exstackup(0),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).popUntil((route) => route.isFirst);
                 if (_workoutProvider.workoutdata
                         .routinedatas[_routinetimeProvider.nowonrindex].mode ==
@@ -664,6 +665,7 @@ class ExerciseState extends State<Exercise> {
           : [
               provider.exstackup(0),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).popUntil((route) => route.isFirst);
               }),
             ];

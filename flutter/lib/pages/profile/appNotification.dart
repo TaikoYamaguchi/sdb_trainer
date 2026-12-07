@@ -44,6 +44,7 @@ class _AppNotificationState extends State<AppNotification> {
               provider.profilestackdown(),
               provider.propopoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

@@ -38,7 +38,7 @@ class _WeightCardState extends State<WeightCard> {
     var keyboardVisibilityController = KeyboardVisibilityController();
     keyboardSubscription =
         keyboardVisibilityController.onChange.listen((bool visible) {
-          if (visible == false) {
+          if (mounted && !visible) {
             FocusScope.of(context).unfocus();
           }
         });

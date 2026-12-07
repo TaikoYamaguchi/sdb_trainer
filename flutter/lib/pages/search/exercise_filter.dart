@@ -710,6 +710,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
               provider.searchstackdown(),
               provider.searchpopoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

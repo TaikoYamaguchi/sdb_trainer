@@ -41,6 +41,7 @@ class _UserProfileState extends State<UserProfile> {
               provider.profilestackdown(),
               provider.propopoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

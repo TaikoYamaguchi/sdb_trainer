@@ -1062,6 +1062,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
               provider.exstackdown(),
               provider.popoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

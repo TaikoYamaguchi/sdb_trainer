@@ -1335,6 +1335,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
               provider.exstackdown(),
               provider.popoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

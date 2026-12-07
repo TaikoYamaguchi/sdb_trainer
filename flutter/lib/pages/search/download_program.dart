@@ -1223,6 +1223,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               provider.searchstackdown(),
               provider.searchpopoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

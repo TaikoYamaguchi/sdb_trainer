@@ -799,6 +799,7 @@ class FeedCardState extends State<FeedCard> {
                         TextStyle(color: Theme.of(context).primaryColorLight))),
             onTap: () async {
               await Future.delayed(Duration.zero);
+              if (!mounted) return;
               Navigator.push(
                   context,
                   Transition(
@@ -816,6 +817,7 @@ class FeedCardState extends State<FeedCard> {
                         TextStyle(color: Theme.of(context).primaryColorLight))),
             onTap: () async {
               await Future.delayed(Duration.zero);
+              if (!mounted) return;
               Navigator.push(
                   context,
                   Transition(

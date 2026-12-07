@@ -204,7 +204,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
       _editHistoryCheck();
       _editWorkoutCheck();
 
-      if (exerciseList.isNotEmpty) {
+      if (mounted && exerciseList.isNotEmpty) {
         showDialog(
             context: context,
             builder: (BuildContext context) {
@@ -1920,6 +1920,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
               provider.exstackdown(),
               provider.popoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];
@@ -1929,6 +1930,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
           : [
               provider.exstackup(0),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).popUntil((route) => route.isFirst);
                 _PopProvider.tutorpopoff();
               })

@@ -466,7 +466,7 @@ class _AppState extends State<App> {
         recordExercise();
         _editHistoryCheck();
       }
-      if (exerciseList.isNotEmpty) {
+      if (mounted && exerciseList.isNotEmpty) {
         showDialog(
             context: context,
             builder: (BuildContext context) {

@@ -230,6 +230,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                 ? [
                     Future.delayed(const Duration(milliseconds: 100))
                         .then((value) {
+                      if (!mounted) return;
                       Tutorial.showTutorial(context, itens);
                     }),
                     _prefsProvider.tutordone()
@@ -786,6 +787,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                   ? [
                       Future.delayed(const Duration(milliseconds: 100))
                           .then((value) {
+                        if (!mounted) return;
                         Tutorial.showTutorial(context, itens);
                       }),
                       _prefsProvider.tutordone()
@@ -875,6 +877,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
               provider.exstackdown(),
               provider.popoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];

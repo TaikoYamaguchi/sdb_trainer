@@ -1345,7 +1345,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     if (result == true) {
       recordExercise();
       _editHistoryCheck();
-      if (exerciseList.isNotEmpty) {
+      if (mounted && exerciseList.isNotEmpty) {
         showDialog(
             context: context,
             builder: (BuildContext context) {

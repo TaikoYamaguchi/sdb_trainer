@@ -31,6 +31,7 @@ class _UserNotificationState extends State<UserNotification> {
               provider.profilestackdown(),
               provider.propopoff(),
               Future.delayed(Duration.zero, () async {
+                if (!context.mounted) return;
                 Navigator.of(context).pop();
               })
             ];
