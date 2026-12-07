@@ -1,0 +1,34 @@
+{
+  "source": "367fc0cc9b5307dbf9ca4da9568b4751fd0eb8bd",
+  "raw_sha256": "69d69f83839dc3a51c2d6bf946688062ee9e39e323fb98fef655dbea03c2a76a",
+  "joined": {
+    "project": "supero_u7_dc084b4fa061",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.708,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "backend": "healthy",
+      "elasticsearch": "healthy",
+      "kibana": "healthy",
+      "logstash": "healthy",
+      "nginx": "healthy",
+      "pgadmin": "healthy",
+      "postgres": "healthy",
+      "redis": "healthy",
+      "worker": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 46.161,
+      "exit": 0,
+      "within_budget": true
+    },
+    "server_cleanup": "removed and ownership checked"
+  },
+  "error": "Public Kibana data-view GET received internal search-version header and returned HTTP 400 after strict TLS succeeded.",
+  "probe_stderr_sha256": "cc8cbeca0f062e755fe1eac515b00f071b16b21c3d1a51713233bdad24267f81",
+  "corrected": "d07b2979e3450b842e55ba28e859eaaa3d73bd2d"
+}
