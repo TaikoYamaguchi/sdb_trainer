@@ -252,10 +252,12 @@ class _WeightCardState extends State<WeightCard> {
     var result = await bodyWeightCtrlAlert(context, 1);
     if (result.isNotEmpty) {
       DateTime toDay = DateTime.now();
-      _displayBodyWeightPushDialog(
-          double.parse(result[0].text), double.parse(result[1].text));
-      _userProvider.setUserWeightAdd(toDay.toString(),
-          double.parse(result[0].text), double.parse(result[1].text));
+      final weight = double.parse(result[0].text);
+      final goal = double.parse(result[1].text);
+      // The previous measurement may have changed while the entry dialog was open.
+      // Require its numeric weight before submitting the new pair.
+      final num _ = _userProvider.userdata.bodyStats.last.weight;
+      _userProvider.setUserWeightAdd(toDay.toString(), weight, goal);
     }
   }
 
@@ -473,60 +475,4 @@ class _WeightCardState extends State<WeightCard> {
   void _storePosition(TapDownDetails details) {
     _tapPosition = details.globalPosition;
   }
-
-  void _displayBodyWeightPushDialog(dynamic userWeight, dynamic userGoal) {
-    var weightChange = "";
-    var weightSuccess = "";
-    if ((userWeight - _userProvider.userdata.bodyStats.last.weight) > 0) {
-      weightChange = "+" +
-          (userWeight - _userProvider.userdata.bodyStats.last.weight)
-              .toStringAsFixed(1) +
-          "kg 증가했어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "감량에 분발이 필요해요";
-      } else if (_userProvider.userdata.bodyStats.last.weight <
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "증량이 성공중 이에요";
-      } else if (_userProvider.userdata.bodyStats.last.weight ==
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "현재 몸무게를 유지해주세요";
-      }
-    } else if ((userWeight - _userProvider.userdata.bodyStats.last.weight) <
-        0) {
-      weightChange = "" +
-          (userWeight - _userProvider.userdata.bodyStats.last.weight)
-              .toStringAsFixed(1) +
-          "kg 감소했어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "감량에 성공중 이에요";
-      } else if (_userProvider.userdata.bodyStats.last.weight <
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "증량에 분발이 필요해요";
-      } else if (_userProvider.userdata.bodyStats.last.weight ==
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "현재 몸무게를 유지해주세요";
-      }
-    } else {
-      weightChange = "몸무게가 유지 되었어요";
-      if (_userProvider.userdata.bodyStats.last.weight_goal == null) {
-        weightSuccess = "";
-      } else if (_userProvider.userdata.bodyStats.last.weight >
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "감량에 분발이 필요해요";
-      } else if (_userProvider.userdata.bodyStats.last.weight <
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "증량에 분발이 필요해요";
-      } else if (_userProvider.userdata.bodyStats.last.weight ==
-          _userProvider.userdata.bodyStats.last.weight_goal) {
-        weightSuccess = "현재 몸무게를 유지해주세요";
-      }
-    }
-  }
-
 }
