@@ -8,11 +8,11 @@ from sqlalchemy.orm import Session
 import sqlalchemy
 import typing as t
 import asyncio
-from firebase_admin import messaging
+from app.db.notification_delivery import add_intent
 import os 
 import re
 
-from app.core.firebase import send_message
+
 
 from . import models, schemas
 
@@ -59,49 +59,14 @@ def create_comment(db: Session, comment: schemas.CommentCreate, ip):
         db.add(db_user)
         db.flush()
         db.refresh((db_user))
-    if (comment.writer_email != history_user.email):
-        if (history_user.fcm_token!="" and history_user.fcm_token!=None):
-            print("fcm_token이 있어요")
-
-            message = messaging.Message(
-                notification=messaging.Notification(
-                    title=comment.writer_nickname+
-                    "님이 댓글을 달았어요",
-                    body=comment.content
-                ),
-                token=history_user.fcm_token
-            )
-
-            response = send_message(message)
-            print(response)
-        else:
-            print("fcm_token이 없어요")
-    
-    regex_pattern = r"@(\w+)"
-    nickname = re.findall(regex_pattern, comment.content)
-    if(nickname!=[]):
-        print("ssssssssss")
-        print(nickname)
-        comment_reply_user = db.query(models.User).filter(models.User.nickname==nickname[0]).first()
-        # if (comment.writer_email != history_user.email):
-        if (comment_reply_user.fcm_token!="" and comment_reply_user.fcm_token!=None):
-            print("fcm_token이 있어요")
-
-            message = messaging.Message(
-                notification=messaging.Notification(
-                    title=comment.writer_nickname+
-                    "님이 답글을 달았어요",
-                    body=comment.content
-                ),
-                token=comment_reply_user.fcm_token
-            )
-
-            response = send_message(message)
-            print(response)
-        else:
-            print("fcm_token이 없어요")
-        print(comment_reply_user)
-
+    if history_user and comment.writer_email != history_user.email:
+        add_intent(db, "comment", db_comment.id, history_user,
+                   comment.writer_nickname + "님이 댓글을 달았어요", comment.content)
+    mention = re.search(r"@(\w+)", comment.content)
+    if mention:
+        recipient = db.query(models.User).filter_by(nickname=mention.group(1)).first()
+        add_intent(db, "mention", db_comment.id, recipient,
+                   comment.writer_nickname + "님이 답글을 달았어요", comment.content)
 
     return db_comment
 

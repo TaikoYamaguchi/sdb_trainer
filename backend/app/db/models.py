@@ -1,5 +1,6 @@
 from sqlalchemy.dialects.postgresql.json import JSON
 from app.db.sqlal_mutable_array import MutableList
+from sqlalchemy import CheckConstraint, ForeignKey, Index, UniqueConstraint, func
 from sqlalchemy import Boolean, Column, Integer, String, Text, DateTime, ARRAY, Float
 from sqlalchemy.dialects.postgresql import JSONB
 
@@ -137,3 +138,35 @@ class Notification(Base):
     ispopup = Column(Boolean, nullable=False, default=False)
     date = Column(DateTime, nullable=False)
 
+
+
+class PushIntent(Base):
+    __tablename__ = "push_intent"
+    __table_args__ = (
+        UniqueConstraint("kind", "source_id", "recipient_id"),
+        Index("ix_push_due", "state", "publish_after"),
+    )
+    id = Column(Integer, primary_key=True)
+    kind = Column(String, nullable=False)
+    source_id = Column(Integer, nullable=False)
+    recipient_id = Column(Integer, nullable=False)
+    author_id = Column(Integer)
+    title = Column(Text, nullable=False)
+    body = Column(Text, nullable=False)
+    state = Column(String, nullable=False, default="pending")
+    reason = Column(String)
+    eligible_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    publish_after = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    published_at = Column(DateTime(timezone=True))
+    expires_at = Column(DateTime(timezone=True))
+
+
+class PushAttempt(Base):
+    __tablename__ = "push_attempt"
+    __table_args__ = (CheckConstraint("slot BETWEEN 1 AND 3"),)
+    intent_id = Column(Integer, ForeignKey("push_intent.id"), primary_key=True)
+    slot = Column(Integer, primary_key=True)
+    reserved_at = Column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    outcome = Column(String, nullable=False, default="reserved")
+    observed_at = Column(DateTime(timezone=True))
+    reason = Column(String)

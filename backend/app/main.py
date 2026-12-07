@@ -140,8 +140,6 @@ async def db_session_middleware(request: Request, call_next):
         response = await call_next(request)
         if response.status_code < 400:
             db.commit()
-            for deliver in db.info.pop("after_commit", []):
-                deliver()
         else:
             db.rollback()
         return response
@@ -149,7 +147,6 @@ async def db_session_middleware(request: Request, call_next):
         db.rollback()
         raise
     finally:
-        db.info.pop("after_commit", None)
         db.close()
 
 
