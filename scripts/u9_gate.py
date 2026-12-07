@@ -36,6 +36,36 @@ def candidate():
                            not e.split(b"\t", 1)[1].startswith(FEATURE.encode())))
 
 
+def confirms_members(oracles, members, receipts):
+    """Compare each reviewed observation with the actual value in a hashed JSON receipt."""
+    if not isinstance(oracles, dict) or set(oracles) != set(members):
+        return False
+    for checks in oracles.values():
+        if not isinstance(checks, list) or not checks:
+            return False
+        for check in checks:
+            if not isinstance(check, dict) or set(check) != {"file", "keys", "equals"}:
+                return False
+            keys = check["keys"]
+            if not isinstance(keys, list) or not keys:
+                return False
+            try:
+                value = receipts[check["file"]]
+                for key in keys:
+                    if isinstance(value, list):
+                        if type(key) is not int or key < 0:
+                            return False
+                    elif not isinstance(value, dict) or not isinstance(key, str):
+                        return False
+                    value = value[key]
+            except (KeyError, IndexError, TypeError):
+                return False
+            # JSON distinguishes false from zero and true from one.
+            if json.dumps(value, sort_keys=True) != json.dumps(check["equals"], sort_keys=True):
+                return False
+    return True
+
+
 def validate(matrix, review, fingerprint, doc=DOC):
     errors = []
     if matrix.get("candidate") != fingerprint:
@@ -70,11 +100,20 @@ def validate(matrix, review, fingerprint, doc=DOC):
         refs = row.get("evidence", {})
         if not refs:
             errors.append(f"{case} missing evidence")
+        receipts = {}
         for path, sha in refs.items():
             target = doc / path
             if (not path.startswith("evidence/") or not target.resolve().is_relative_to(doc / "evidence")
                     or target.resolve() != target or not target.is_file() or digest(target.read_bytes()) != sha):
                 errors.append(f"{case} missing or changed evidence {path}")
+            elif target.suffix == ".json":
+                try:
+                    receipts[path] = json.loads(target.read_bytes())
+                except (ValueError, UnicodeError):
+                    errors.append(f"{case} invalid JSON receipt {path}")
+        oracles = review.get("member_oracles", {}).get(case)
+        if not confirms_members(oracles, actual, receipts):
+            errors.append(f"{case} observed member results differ from independent expectations")
     return errors
 
 

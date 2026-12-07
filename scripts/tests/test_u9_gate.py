@@ -17,11 +17,11 @@ class QualificationTest(unittest.TestCase):
         self.addCleanup(self.scratch.cleanup)
         self.doc = Path(self.scratch.name).resolve()
         (self.doc / "evidence").mkdir()
-        proof = self.doc / "evidence/fixture"
-        proof.write_bytes(b"synthetic observation")
+        proof = self.doc / "evidence/fixture.json"
+        proof.write_text(json.dumps({"members": {"first": "PASS", "second": "PASS"}}))
         self.fingerprint = "a" * 64
         row = {"status": "PASS", "executed_ids": ["first", "second"], "counts": dict(expected=2, executed=2, passed=2, skipped=0, failed=0),
-               "evidence": {"evidence/fixture": hashlib.sha256(proof.read_bytes()).hexdigest()}}
+               "evidence": {"evidence/fixture.json": hashlib.sha256(proof.read_bytes()).hexdigest()}}
         self.matrix = {"candidate": self.fingerprint, "author_session": "author",
                        "cases": {key: deepcopy(row) for key in gate.REQUIRED}}
 
@@ -29,6 +29,9 @@ class QualificationTest(unittest.TestCase):
         return {"matrix_sha256": gate.digest(json.dumps(self.matrix, sort_keys=True, separators=(",", ":")).encode()),
                 "reviewer_session": "reviewer", "candidate": self.fingerprint, "verdict": "approved",
                 "approved_cases": sorted(gate.REQUIRED),
+                "member_oracles": {key: {member: [
+                    {"file": "evidence/fixture.json", "keys": ["members", member], "equals": "PASS"}
+                ] for member in ("first", "second")} for key in gate.REQUIRED},
                 "required_ids": {key: ["first", "second"] for key in gate.REQUIRED}}
 
     def issues(self, review=None):
@@ -74,8 +77,30 @@ class QualificationTest(unittest.TestCase):
         self.assertIn("independent qualification pending", self.issues())
 
     def test_changed_evidence(self):
-        (self.doc / "evidence/fixture").write_text("changed receipt")
+        (self.doc / "evidence/fixture.json").write_text("changed receipt")
         self.assertTrue(any("missing or changed evidence" in e for e in self.issues()))
+
+    def test_observed_outcome_overrules_a_passing_matrix(self):
+        case = "G2/backend-suite"
+        for wrong in ("FAIL", "SKIP", None):
+            with self.subTest(wrong=wrong):
+                members = {"first": "PASS"}
+                if wrong is not None:
+                    members["second"] = wrong
+                path = "evidence/fixture.json"
+                raw = json.dumps({"members": members}).encode()
+                (self.doc / path).write_bytes(raw)
+                self.matrix["cases"][case]["evidence"][path] = gate.digest(raw)
+                self.assertIn(f"{case} observed member results differ from independent expectations", self.issues())
+
+    def test_unbound_oracle_and_missing_oracle(self):
+        review = self.review()
+        case = "G4/real-push"
+        review["member_oracles"][case]["first"][0]["file"] = "evidence/other.json"
+        del review["member_oracles"]["G2/backend-suite"]["second"]
+        errors = self.issues(review)
+        for case in ("G4/real-push", "G2/backend-suite"):
+            self.assertIn(f"{case} observed member results differ from independent expectations", errors)
 
     def test_blocked_case(self):
         self.matrix["cases"]["G5/representative-recovery"]["status"] = "BLOCKED"
