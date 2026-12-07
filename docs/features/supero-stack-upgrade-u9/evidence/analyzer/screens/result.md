@@ -19,6 +19,8 @@ The program page still measures five lines using the legacy estimate supplied by
 
 The final product also passed all 15 mobile supplements, including the loopback multipart case, and all 13 focused analyzer regressions. No cases skipped. [Supplement commands, fixtures and exact outcomes](supplements.json)
 
+The independent reviewer reproduced the complete per-commit occurrence mapping and local behavior results. The hosted Android release APK and AAB passed package checks, API 24 first and cold launches passed, and both API 30 storage cohorts passed all eleven same-signer update assertions on their first attempt. The iOS job passed all 61 original tests and built a simulator app and an unsigned arm64 device app. The four verification archives contain 13 members. Distribution signing, physical updates and real provider delivery remain open. [Independent local replay](local-review.md) · [Native job and artifact review](native-review.md)
+
 ## Remaining 245 locations
 
 The independent feasibility review classified all 248 occurrences after the field audit. Three became the two screen changes above. Each of the 245 survivors maps back through the three comparison files to a published index in the disposition inventory. [Per-location inventory](contracts/occurrence-dispositions.json) · [Independent contract review](contracts/contract-review.md)
