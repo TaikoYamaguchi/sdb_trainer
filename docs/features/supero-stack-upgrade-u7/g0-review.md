@@ -46,3 +46,36 @@ One execution limit matters for failure recovery. Between removal and recreation
 Session `/root/g0_review` reviewed commit `1e74920319b2e6a8990c3728afc13c6f61b2284a`, tree `071de368bba531cbef53a4b46148c426707eec73`. **Approved within the existing fixture boundary, with no G0 blockers.** Raw SHA256s are `1df1b1a705f31ba6d17299eec2ff8fbe65b0a182ccf81845adf8e5558e294ad3` for scripts/u7_checks.py and `48624ec9f71887da81cb9a5e3c2fbf41e375cfa48804311a92b3ea2feecb7b58` for evidence/client.py. Stack and observer hashes match the previous review.
 
 The pgAdmin probe verifies the returned form action against its fixed relative login path, then uses the internal origin, generated credentials and current session CSRF token. The image probe creates a run-scoped synthetic user and PNG, obtains a JWT from the isolated backend, then exercises the authenticated upload. The product stores an absolute image reference. The probe extracts its numeric ID and fetches from the fixture Nginx URL, keeping every request inside the internal network. The API routes use the guarded DB session and the admitted image store. Source and raw bytes were checked without running services. Login success, resized dimensions, content hashes and persistence after replacement remain runtime observations.
+
+## Retry and backlog revision
+
+Session `/root/g0_review` reviewed commit `4d1831e83010cd14330bbbf4d1e5261014c69e1c`, tree `0b525fc8627f251f4ecdc2e9ad95f45a1b773201`. **Needs revision. One high-severity G0 finding blocks database execution of this revision.**
+
+The new SQLAlchemy connection listener selects its guarded path by reading `SUPERO_TEST_MODE` on every attempt. If the flag is lost after a test engine has been initialized, the listener switches to the raw DBAPI. The previous test-mode engine installed a permanent guarded listener. I exercised the exact listener body with a counting DBAPI stub and no real database: after validating a synthetic test target and removing the flag, the raw connector was called once. Bind the test-engine connection policy when constructing the engine and apply the full guard on each connection attempt, including retries. Cover a lost-mode call using a zero-effect stub.
+
+`PYTHONDONTWRITEBYTECODE=1 python3 scripts/u6_rehearsal.py negative` passed its 58 plus six cases; these test startup rejection and argument checks, leaving the new listener transition uncovered. The isolated model qualifies the product PGHOST and replaces it with the token-specific service name. Bootstrap checks only its own generated credential in its own container logs. The stock SQLite store is mounted read-only for a stopped snapshot; mutations are confined to a separate copy under the private fixture directory. The U5 backlog producer and hook both require the fixture DSN and inject five synthetic example tasks into the owned broker. The reconfigured worker receives the reviewed hook in its writable container layer and the previously inspected mounts and network. The redirect probe compares Location without sending a request to the returned URL. No other G0 blockers found. Timing, pgAdmin configuration behavior, and restart/error rates require runtime verification after a corrected review.
+
+| Reviewed input | Raw SHA256 |
+| --- | --- |
+| scripts/u7_stack.py | 0c1c43f7e60cc21959bc8627884d10b5dee0b1196338844c04828c5290bbd70f |
+| scripts/u7_checks.py | 2cc20c1bc481ffc639db3dd5597f63f13135544605372e3d0afffda21e3be4a6 |
+| evidence/client.py | cb212b8668b82dab1150fa27ebc58a61d44083eb21be04c328eaa75b87d2adcd |
+| backend/app/db/session.py | c7113cfe28647f077642820b671d42a7a055377dffd09dceede8f219a0c947b3 |
+| U5 evidence/independent/sitecustomize.py | 26915b1c289be3f7f50dd471584d75bfd096e1beebd1a4bbe96a71dc25e37a6f |
+
+## Guard correction and qualification
+
+Session `/root/g0_review` reviewed `ba5bdb199e659c7188d7b3d6af87eb759245a79e`, tree `bc837d7df2d1f48d6c75d1b79907eccaa4957836`. **Approved for the bounded standalone backend suite and both local six-service rehearsals. The lost-mode finding is resolved; no G0 blockers remain.**
+
+I independently executed the reviewed policy assignment and connection-listener body with a counting DBAPI stub. Starting with a valid fixture identity, then clearing the mode, raised `UnsafeTestTarget` with zero raw connector calls. This engine now retains its guarded policy and rechecks the target every time it opens a connection. The new regression test exercises the same behavior on the actual engine in the guarded backend suite. I also ran `PYTHONDONTWRITEBYTECODE=1 python3 scripts/u6_rehearsal.py negative`; all 58 original and six U6 cases passed.
+
+The Docker subprocess change sends immediate EOF for calls without input and passes supplied fixture bytes through intact. The worker probe waits for an additional acknowledgement on the inspected fixture worker. The image probe reads the same internal user's profile and records a digest of its image reference. This review used static inspection and offline sentinel execution only. Runtime recovery, effective service health and request continuity still require the rehearsals.
+
+| Reviewed input | Raw SHA256 |
+| --- | --- |
+| backend/app/db/session.py | 6e6d91433b5109e2f85dafe742ba4dbf84fa6fb47ca5c93873aa6b99ec7dae51 |
+| backend/app/tests/test_u0_safety.py | e627b046f7513a7f44935f12a393f70a396434e85b5ab0bc95cc86e70cdc0b58 |
+| scripts/u6_rehearsal.py | d93e0579ce2fbdeb66c9a119eb55b78fd069186174536af62e7621c492d13285 |
+| scripts/u7_stack.py | 0c1c43f7e60cc21959bc8627884d10b5dee0b1196338844c04828c5290bbd70f |
+| scripts/u7_checks.py | 230acf4b9bac2d1dfecaccf63397897ee020df663f5d9a0ae519eed42085f43d |
+| evidence/client.py | 1f609fa445cf303cc603c6077ab88138e44a51087c31616addbb7114b1a8f744 |
