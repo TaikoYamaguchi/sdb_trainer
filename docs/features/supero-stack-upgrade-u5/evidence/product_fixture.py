@@ -24,7 +24,7 @@ firebase.send_message = send
 celery_app.conf.broker_transport_options = dict(celery_app.conf.broker_transport_options,
                                                 visibility_timeout=12)
 
-from celery.signals import after_task_publish, before_task_publish
+from celery.signals import after_task_publish, before_task_publish, task_postrun
 
 
 @after_task_publish.connect
@@ -47,3 +47,14 @@ def wait_at_publish(sender, **unused):
         if time.monotonic() > until:
             raise TimeoutError("Lost fixture publication barrier")
         time.sleep(.01)
+
+
+@task_postrun.connect
+def hold_after_commit(task, args, **unused):
+    if task.name == "app.tasks.deliver_notification":
+        from pathlib import Path
+        import time
+        arm = Path(f"/tmp/u5-after-commit-{args[1]}")
+        if arm.exists():
+            arm.rename(arm.with_suffix(".done"))
+            time.sleep(20)

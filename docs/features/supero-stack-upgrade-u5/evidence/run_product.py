@@ -14,7 +14,7 @@ import u0_baseline as baseline
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("token")
-    parser.add_argument("scenario", choices=("matrix", "boundaries", "example"))
+    parser.add_argument("scenario", choices=("matrix", "boundaries", "example", "edges"))
     args = parser.parse_args()
     baseline.endpoint()
     _, containers, _, _ = baseline.identities(args.token)
@@ -26,7 +26,9 @@ def main():
     baseline.resource_check(args.token, require_runner=True)
     names = ["broker_trace.py", "product_fixture.py", "product_matrix.py"]
     script = {"matrix": "product_matrix.py", "example": "http_probe.py",
-              "boundaries": "product_boundaries.py"}[args.scenario]
+              "boundaries": "product_boundaries.py", "edges":"product_edges.py"}[args.scenario]
+    if args.scenario == "edges":
+        names.append("product_boundaries.py")
     if script not in names:
         names.append(script)
     runner = containers[-1]

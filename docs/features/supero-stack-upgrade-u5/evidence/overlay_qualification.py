@@ -48,9 +48,10 @@ def main(token):
     set_aof()
     results = {}
     for overlay in ("dev","prod"):
-        config = json.loads(docker("compose","--env-file","/dev/null","-f","docker-compose.yml",
+        raw = docker("compose","--env-file","/dev/null","-f","docker-compose.yml",
                                    "-f","docker-compose."+overlay+".yml","config","--format","json",
-                                   "worker","redis"))
+                                   "worker","redis")
+        config = json.loads(raw[raw.index("{"):])
         policies = config["services"]["worker"]
         restart = policies.get("restart","no")
         assert restart == ("always" if overlay=="prod" else "no")

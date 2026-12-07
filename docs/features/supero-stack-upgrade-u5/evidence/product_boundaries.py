@@ -44,7 +44,9 @@ def gap(client, port, number):
             env=dict(os.environ, U5_PUBLISH_BARRIER=str(barrier)), start_new_session=True)
         wait_for(barrier.exists, "normal scanner ready to publish", 10)
         worker = start_worker(port, "gap" + str(number))
-        wait_for(blocked, "idle consumer blocked in native Redis BRPOP", 25)
+        wait_for(lambda: " ready." in Path(f"/tmp/u5-matrix-worker-gap{number}.log").read_text(),
+                 "consumer ready after mingle", 25)
+        wait_for(blocked, "idle consumer blocked in native Redis BRPOP", 10)
         os.kill(worker.pid, signal.SIGSTOP)
         wait_for(lambda: "T (stopped)" in Path(f"/proc/{worker.pid}/status").read_text(),
                  "stopped parent", 3)
