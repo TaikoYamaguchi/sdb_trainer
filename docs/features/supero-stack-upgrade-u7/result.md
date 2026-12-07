@@ -65,3 +65,5 @@ On the corrected product, `scripts/test_backend.sh -q` independently of the stac
 ## Final branch review
 
 Compared the service and fixture changes with origin/master at 4aa8afd2. The normal entrypoints still use the code exercised at 7b40fe3e, including their shutdown and cleanup paths. The focused reviewer additionally verified cancellation both while waiting for admission and after admission, and ran seven safety tests. The service boundaries and fixture separation already follow the reviewed plan. This phase adds review records only. Formatting across the existing Compose files would create unrelated CRLF churn. [Focused verification](focused-tests-review.md)
+
+[Draft PR #23](https://github.com/TaikoYamaguchi/sdb_trainer/pull/23) targets master from agent/issue-12-supero-u7. The runbook and the proxy directory guide contain the reusable service-specific guidance. Existing repository-wide G0 and independent-review instructions apply to future phases. The registered issue worktree retains the issue branch for the queue handoff.
