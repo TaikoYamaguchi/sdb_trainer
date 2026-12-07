@@ -76,7 +76,10 @@ class Joined(web.Fixture):
         worker["volumes"].append({"type": "bind", "source": str(hook), "target": "/u9-observer",
                                   "read_only": True, "bind": {"create_host_path": False}})
         for name in ("backend", "worker"):
-            self.model["services"][name]["build"] = {"context": str(context)}
+            service = self.model["services"][name]
+            service["build"] = {"context": str(context)}
+            # Compose gives the two product builds distinct project/service tags.
+            service["image"] = self.project + "-" + name
         for name, service in elk["services"].items():
             require(self.stack.inspect("container", self.stack.name(name)) is None, "prior writer still present")
             require(not service.get("ports"), "published ELK port")
