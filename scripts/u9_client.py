@@ -60,7 +60,7 @@ elk_ca = Path("/tmp/u9-elk-ca.crt")
 elk_ca.write_text(os.environ["U9_ELK_CA"])
 http.verify = str(elk_ca)
 http.auth = ("supero_reader", os.environ["U9_READER"])
-http.headers.update({"kbn-xsrf": "u9", "x-elastic-internal-origin": "Kibana", "elastic-api-version": "1"})
+http.headers["kbn-xsrf"] = "u9"
 view = http.get("https://kibana:5601/api/data_views/data_view/u8-nginx", timeout=15)
 view.raise_for_status()
 pattern = view.json()["data_view"]["title"]
@@ -69,7 +69,8 @@ query = {"params": {"index": pattern, "body": {"size": 4, "query": {"match_phras
          "legacyHitsTotal": False}
 deadline = time.monotonic() + 90
 while True:
-    result = http.post("https://kibana:5601/internal/search/es", json=query, timeout=15)
+    result = http.post("https://kibana:5601/internal/search/es", json=query, timeout=15,
+                       headers={"x-elastic-internal-origin": "Kibana", "elastic-api-version": "1"})
     result.raise_for_status()
     hits = result.json()["rawResponse"]["hits"]["hits"]
     if hits:

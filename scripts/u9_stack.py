@@ -199,11 +199,12 @@ def joined(stack, receipt):
             args = [part for k, v in variables.items() for part in ("-e", k + "=" + v)]
             result = pg.docker("exec", "-i", *args, f.ids["backend"], "python", "-", data=probe, check=False)
             (stage / "probe-private.log").write_bytes(result.stderr)
-            require(result.returncode == 0, "integrated HTTP/worker/search probe failed")
-            receipt["journey"] = json.loads(result.stdout)
+            receipt["media_search_exit"] = result.returncode
+            receipt["journey"] = json.loads(result.stdout) if result.returncode == 0 else {}
             pushes = (REPO / "scripts/u9_notifications.py").read_bytes()
             outcome = pg.docker("exec", "-i", *args, f.ids["backend"], "python", "-", data=pushes, check=False)
             (stage / "push-probe-private.log").write_bytes(outcome.stderr)
+            receipt["notifications_exit"] = outcome.returncode
             require(outcome.returncode == 0, "integrated producer/worker probe failed")
             receipt["journey"]["notifications"] = json.loads(outcome.stdout)
             lines = pg.docker("exec", f.ids["worker"], "cat", "/tmp/u9-accepts.jsonl").stdout.splitlines()
@@ -211,6 +212,7 @@ def joined(stack, receipt):
             wanted = [item["destination"] for item in receipt["journey"]["notifications"]["intents"]]
             require(len(accepted) == 3 and sorted(accepted) == sorted(wanted), "receiver effects differed")
             receipt["journey"]["receiver_accepts"] = len(accepted)
+            require(result.returncode == 0, "integrated HTTP/worker/search probe failed")
         finally:
             f.release()
             receipt["server_cleanup"] = "removed and ownership checked"
