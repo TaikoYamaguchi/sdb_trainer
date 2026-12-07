@@ -1,0 +1,19 @@
+{
+  "containers": [],
+  "volumes": [],
+  "networks": [
+    "bridge",
+    "host",
+    "none"
+  ],
+  "test_image_tags": [
+    "supero-u6-runner:77834b2e671b",
+    "supero-u6-runner:da8b76313730",
+    "supero-u6-runner:f1250fb06c2d",
+    "supero_u7_13ab80ac205b-backend:latest",
+    "supero_u7_13ab80ac205b-worker:latest",
+    "supero_u7_720f59ae4d91-backend:latest",
+    "supero_u7_720f59ae4d91-worker:latest"
+  ],
+  "measured": "2026-12-07T10:07:33.406527+00:00"
+}

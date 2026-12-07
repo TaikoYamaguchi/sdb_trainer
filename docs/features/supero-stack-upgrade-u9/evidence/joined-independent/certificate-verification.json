@@ -1,0 +1,396 @@
+{
+  "9a7c1428cc168690": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 85 at 0 depth lookup: Missing Authority Key Identifier",
+        "error 92 at 1 depth lookup: CA cert does not include key usage extension"
+      ],
+      "leaf_sha256": "6e693dfc435438a6a78a41db43d2646cdda16b4e605df6754f80b6eeff5b65ba",
+      "issuer_sha256": "da7ddb3ee6c9d350206a1fd0ee525fd07e45407ca6fbac3c4ff18558e9579ea2"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 85 at 0 depth lookup: Missing Authority Key Identifier",
+        "error 92 at 1 depth lookup: CA cert does not include key usage extension",
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "6e693dfc435438a6a78a41db43d2646cdda16b4e605df6754f80b6eeff5b65ba",
+      "issuer_sha256": "da7ddb3ee6c9d350206a1fd0ee525fd07e45407ca6fbac3c4ff18558e9579ea2"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "6e693dfc435438a6a78a41db43d2646cdda16b4e605df6754f80b6eeff5b65ba",
+      "issuer_sha256": "d24224e689900765a6fbeea7adc296ad640f294aedf0f0b60a93471b2e5226a6"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 85 at 0 depth lookup: Missing Authority Key Identifier",
+        "error 92 at 1 depth lookup: CA cert does not include key usage extension"
+      ],
+      "leaf_sha256": "e0e689235604741a8bd3d332b75cb1396220a081e5af173594d6bf465aa1ea6d",
+      "issuer_sha256": "da7ddb3ee6c9d350206a1fd0ee525fd07e45407ca6fbac3c4ff18558e9579ea2"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 85 at 0 depth lookup: Missing Authority Key Identifier",
+        "error 92 at 1 depth lookup: CA cert does not include key usage extension",
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "e0e689235604741a8bd3d332b75cb1396220a081e5af173594d6bf465aa1ea6d",
+      "issuer_sha256": "da7ddb3ee6c9d350206a1fd0ee525fd07e45407ca6fbac3c4ff18558e9579ea2"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "e0e689235604741a8bd3d332b75cb1396220a081e5af173594d6bf465aa1ea6d",
+      "issuer_sha256": "d24224e689900765a6fbeea7adc296ad640f294aedf0f0b60a93471b2e5226a6"
+    }
+  ],
+  "e491185c6c505008": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "92924c8144fa701ceb6d0a3c9a26c4ca4cd650ed5f4dcaaf74e8bdbbbb7370cd",
+      "issuer_sha256": "02073679706a84b3f4dd35a7b80c311d3a19963efc851825749e07713f4cad1a"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "92924c8144fa701ceb6d0a3c9a26c4ca4cd650ed5f4dcaaf74e8bdbbbb7370cd",
+      "issuer_sha256": "02073679706a84b3f4dd35a7b80c311d3a19963efc851825749e07713f4cad1a"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "92924c8144fa701ceb6d0a3c9a26c4ca4cd650ed5f4dcaaf74e8bdbbbb7370cd",
+      "issuer_sha256": "7ffd9d389362fb501c5bc8de5abe526a1020fc1c2023fbb8152a3eb0f338f518"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "7ae6d2c8fb089b66ec4fb8542c973b84efc5678cf09a167e4845c948c81e32a2",
+      "issuer_sha256": "02073679706a84b3f4dd35a7b80c311d3a19963efc851825749e07713f4cad1a"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "7ae6d2c8fb089b66ec4fb8542c973b84efc5678cf09a167e4845c948c81e32a2",
+      "issuer_sha256": "02073679706a84b3f4dd35a7b80c311d3a19963efc851825749e07713f4cad1a"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "7ae6d2c8fb089b66ec4fb8542c973b84efc5678cf09a167e4845c948c81e32a2",
+      "issuer_sha256": "7ffd9d389362fb501c5bc8de5abe526a1020fc1c2023fbb8152a3eb0f338f518"
+    }
+  ],
+  "1f853483c447d849": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "90bb7db225e79be4a44feff686189717ee4b546055ac9c5b8b777f53d214fb6b",
+      "issuer_sha256": "efb2c11376e9c40f03b326dbe096a550f7e66eeae43f6fc2b2f97ace265ec4d1"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "90bb7db225e79be4a44feff686189717ee4b546055ac9c5b8b777f53d214fb6b",
+      "issuer_sha256": "efb2c11376e9c40f03b326dbe096a550f7e66eeae43f6fc2b2f97ace265ec4d1"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "90bb7db225e79be4a44feff686189717ee4b546055ac9c5b8b777f53d214fb6b",
+      "issuer_sha256": "11547e7dd8c1cfa040148b3a6b79abd29eed2293d2c710e398a1235b5b7bde9b"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "7e0fd8f1834e14ef925bf2ef6984a6e919692debe3b8a850792bfcd36313a83b",
+      "issuer_sha256": "efb2c11376e9c40f03b326dbe096a550f7e66eeae43f6fc2b2f97ace265ec4d1"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "7e0fd8f1834e14ef925bf2ef6984a6e919692debe3b8a850792bfcd36313a83b",
+      "issuer_sha256": "efb2c11376e9c40f03b326dbe096a550f7e66eeae43f6fc2b2f97ace265ec4d1"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "7e0fd8f1834e14ef925bf2ef6984a6e919692debe3b8a850792bfcd36313a83b",
+      "issuer_sha256": "11547e7dd8c1cfa040148b3a6b79abd29eed2293d2c710e398a1235b5b7bde9b"
+    }
+  ],
+  "1e5220c1c7682af2": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "90e8727df5854f6373eec39775a0bf77530548a01fee47366756b7a0b67167f7",
+      "issuer_sha256": "b4fb824fef0dc56ea36ba711e252bd787351f28eac2a82e94c798a5595810faf"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "90e8727df5854f6373eec39775a0bf77530548a01fee47366756b7a0b67167f7",
+      "issuer_sha256": "b4fb824fef0dc56ea36ba711e252bd787351f28eac2a82e94c798a5595810faf"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "90e8727df5854f6373eec39775a0bf77530548a01fee47366756b7a0b67167f7",
+      "issuer_sha256": "1d3b3f7d52b1b7068e43dbcf573b9485c8f7a0eef70162dcd1486af83c6dae7f"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "7b2b74d71942e1c1551fcd499ceba8da47af8136531762ae20f6b656456e59ca",
+      "issuer_sha256": "b4fb824fef0dc56ea36ba711e252bd787351f28eac2a82e94c798a5595810faf"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "7b2b74d71942e1c1551fcd499ceba8da47af8136531762ae20f6b656456e59ca",
+      "issuer_sha256": "b4fb824fef0dc56ea36ba711e252bd787351f28eac2a82e94c798a5595810faf"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "7b2b74d71942e1c1551fcd499ceba8da47af8136531762ae20f6b656456e59ca",
+      "issuer_sha256": "1d3b3f7d52b1b7068e43dbcf573b9485c8f7a0eef70162dcd1486af83c6dae7f"
+    }
+  ],
+  "f6917916f460a8c2": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "0a62191f840531c57022918907114bd6978fe510a95f32ea613b2b159c30c30c",
+      "issuer_sha256": "1b23e1b184d5341b64d6702ce0281b1bf1614e591c982977615189def2918765"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "0a62191f840531c57022918907114bd6978fe510a95f32ea613b2b159c30c30c",
+      "issuer_sha256": "1b23e1b184d5341b64d6702ce0281b1bf1614e591c982977615189def2918765"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "0a62191f840531c57022918907114bd6978fe510a95f32ea613b2b159c30c30c",
+      "issuer_sha256": "de0570fff916bc53a7ab96f73423449e8ebca5a11ddf011d870a56de5aa5d6b6"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "08a1e5becb915891825e39bbae9a2c3f2dd45a7fad7e0df71997dfd67197b764",
+      "issuer_sha256": "1b23e1b184d5341b64d6702ce0281b1bf1614e591c982977615189def2918765"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "08a1e5becb915891825e39bbae9a2c3f2dd45a7fad7e0df71997dfd67197b764",
+      "issuer_sha256": "1b23e1b184d5341b64d6702ce0281b1bf1614e591c982977615189def2918765"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "08a1e5becb915891825e39bbae9a2c3f2dd45a7fad7e0df71997dfd67197b764",
+      "issuer_sha256": "de0570fff916bc53a7ab96f73423449e8ebca5a11ddf011d870a56de5aa5d6b6"
+    }
+  ],
+  "6c712a7c39d33952": [
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "e428c9b738aafc7cb56bb71b77334045254d7962bb5a7ed0a9278143c5ae1bd6",
+      "issuer_sha256": "9b167ba0fc4a65d8b5384252d947a333c2fe43073e59f49664c5fd18db9af065"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "e428c9b738aafc7cb56bb71b77334045254d7962bb5a7ed0a9278143c5ae1bd6",
+      "issuer_sha256": "9b167ba0fc4a65d8b5384252d947a333c2fe43073e59f49664c5fd18db9af065"
+    },
+    {
+      "service": "elasticsearch",
+      "hostname": "elasticsearch",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "e428c9b738aafc7cb56bb71b77334045254d7962bb5a7ed0a9278143c5ae1bd6",
+      "issuer_sha256": "842adea583d092cae601efc77fff23dc35baab75e0c905022a7ab66cbe923ae6"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 0,
+      "reason": [],
+      "leaf_sha256": "6edee3231c045a95bc8e7978ff4442908518ade1135f734a349e616f05f98d6d",
+      "issuer_sha256": "9b167ba0fc4a65d8b5384252d947a333c2fe43073e59f49664c5fd18db9af065"
+    },
+    {
+      "service": "kibana",
+      "hostname": "wrong.invalid",
+      "issuer": "ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 62 at 0 depth lookup: hostname mismatch"
+      ],
+      "leaf_sha256": "6edee3231c045a95bc8e7978ff4442908518ade1135f734a349e616f05f98d6d",
+      "issuer_sha256": "9b167ba0fc4a65d8b5384252d947a333c2fe43073e59f49664c5fd18db9af065"
+    },
+    {
+      "service": "kibana",
+      "hostname": "kibana",
+      "issuer": "wrong-ca.crt",
+      "verify_strict_exit": 2,
+      "reason": [
+        "error 20 at 0 depth lookup: unable to get local issuer certificate"
+      ],
+      "leaf_sha256": "6edee3231c045a95bc8e7978ff4442908518ade1135f734a349e616f05f98d6d",
+      "issuer_sha256": "842adea583d092cae601efc77fff23dc35baab75e0c905022a7ab66cbe923ae6"
+    }
+  ]
+}

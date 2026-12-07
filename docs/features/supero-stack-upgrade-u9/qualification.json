@@ -423,23 +423,27 @@
     },
     "G4/real-oauth": {
       "status": "BLOCKED",
-      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "observation": "Actual authorized email/Google/Kakao/Apple sign-in, refusal, interruption, retry and logout on physical Android and iOS devices require confirmed sandbox accounts and projects.",
       "evidence": {
-        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+        "evidence/mobile-current/review.md": "d521dd4564897896c2becf8f0a9bdf73cfadda8f51b1ee20eef1b45dc33b5b40",
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
       }
     },
     "G4/real-push": {
       "status": "BLOCKED",
-      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "observation": "The independent receiver observed three ordinary worker effects. Actual sandbox FCM/APNs and signed Android/iOS foreground, background and terminated delivery, taps and logout suppression require authorized accounts, devices and signing.",
       "evidence": {
-        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+        "evidence/mobile-current/review.md": "d521dd4564897896c2becf8f0a9bdf73cfadda8f51b1ee20eef1b45dc33b5b40",
+        "evidence/joined-independent/runtime.json": "2e0f64a666967d997a21656d9f33da4c97069e6963a208471c5aaa382156d77e",
+        "evidence/worker/receiver-expanded.json": "63298f758f3a34f1520e254c79487f57910222db006c15f01452e486e421b89f"
       }
     },
     "G4/clear-logout-retry": {
       "status": "BLOCKED",
-      "observation": "Signed test installations, authorized devices and sandbox provider projects required.",
+      "observation": "Current widgets and Android emulator storage migration passed. Physical client storage clearing, post-logout suppression, identity restoration and recovery require real sandbox accounts and signed installations.",
       "evidence": {
-        "evidence/mobile/review.md": "19b0d8a3ddef9604915d74df23e78e48c33dd0489241e0748c87880c337844fa"
+        "evidence/mobile-current/review.md": "d521dd4564897896c2becf8f0a9bdf73cfadda8f51b1ee20eef1b45dc33b5b40",
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b"
       }
     },
     "G4/feed-uncertainty": {
@@ -492,7 +496,10 @@
     },
     "G4/identity-assurance": {
       "status": "BLOCKED",
-      "observation": "Final owner scope decision is outstanding under the U4 handoff."
+      "observation": "The U4 owner handoff retains a final decision on the app and provider identity assurance scope. Actual test-account identity and signed device trials are outstanding.",
+      "evidence": {
+        "evidence/mobile-current/review.md": "d521dd4564897896c2becf8f0a9bdf73cfadda8f51b1ee20eef1b45dc33b5b40"
+      }
     },
     "G5/synthetic-restore": {
       "status": "PASS",
@@ -634,16 +641,94 @@
       ]
     },
     "G6/elk-restore-replay": {
-      "status": "BLOCKED",
-      "observation": "Awaiting integrated restoration and reconciliation."
+      "status": "PASS",
+      "observation": "Fresh ARM64 replay passed snapshot, restore, reindex, ingestion failure/restart and post-cut rollback checks. The normal Compose target ingested a new proxied event.",
+      "counts": {
+        "expected": 8,
+        "executed": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "legacy-snapshot",
+        "bridge-snapshot",
+        "restore-paths",
+        "reindex",
+        "target-ingestion-restart",
+        "rollback-reconciliation",
+        "store-admission-refusals",
+        "ordinary-compose-search"
+      ],
+      "evidence": {
+        "evidence/joined-independent/runtime.json": "2e0f64a666967d997a21656d9f33da4c97069e6963a208471c5aaa382156d77e",
+        "evidence/joined-independent/services.json": "4ed94cd77dd6fb1384c4add4962d85d8e34431650dafaf9164fa55e89f5fca99",
+        "evidence/joined-independent/receiver.json": "e23ec6804bd930c2f690c074a67609cb81748543fd1f03c0797c6b4b0993fe62",
+        "evidence/joined-independent/cleanup.json": "1484481aa8c721c50818644cf51695cd8edc2dd378f1523fb6402454add302f2",
+        "evidence/joined-independent/build-context.json": "3258ac6f459561032fe875dbd48b8806634cd7eb0c933261e154223d28c264be",
+        "evidence/joined-independent/source.json": "1bfdb03a2bb2242f42c1d116023917139145f5fff8661c3456c7ae5bf5051fbf",
+        "evidence/joined-independent/review.md": "cef9571f446dff6ccf2288f829a002f81d73566b79b9fc48ff68a3c800269623"
+      }
     },
     "G6/joined-startup": {
-      "status": "BLOCKED",
-      "observation": "Awaiting timed startup on a clean private runner."
+      "status": "PASS",
+      "observation": "Fresh run-owned installations met the 120 s PG and 240 s full-stack budgets. All nine services were healthy on the private network; teardown verified resources and mounts.",
+      "counts": {
+        "expected": 6,
+        "executed": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "postgres-within-120s",
+        "full-within-240s",
+        "nine-service-health",
+        "closed-network-and-mounts",
+        "candidate-inputs",
+        "owned-teardown"
+      ],
+      "evidence": {
+        "evidence/joined-independent/runtime.json": "2e0f64a666967d997a21656d9f33da4c97069e6963a208471c5aaa382156d77e",
+        "evidence/joined-independent/services.json": "4ed94cd77dd6fb1384c4add4962d85d8e34431650dafaf9164fa55e89f5fca99",
+        "evidence/joined-independent/receiver.json": "e23ec6804bd930c2f690c074a67609cb81748543fd1f03c0797c6b4b0993fe62",
+        "evidence/joined-independent/cleanup.json": "1484481aa8c721c50818644cf51695cd8edc2dd378f1523fb6402454add302f2",
+        "evidence/joined-independent/build-context.json": "3258ac6f459561032fe875dbd48b8806634cd7eb0c933261e154223d28c264be",
+        "evidence/joined-independent/source.json": "1bfdb03a2bb2242f42c1d116023917139145f5fff8661c3456c7ae5bf5051fbf",
+        "evidence/joined-independent/review.md": "cef9571f446dff6ccf2288f829a002f81d73566b79b9fc48ff68a3c800269623"
+      }
     },
     "G6/joined-client": {
-      "status": "BLOCKED",
-      "observation": "Awaiting correlated client outcome."
+      "status": "PASS",
+      "observation": "A synthetic upload through Nginx produced a durable media row, matching readback and one Kibana result. Signed history and comment actions produced one linked worker-receiver acceptance each for history, comment and mention. Both collection and ordered per-history comment readbacks matched.",
+      "counts": {
+        "expected": 10,
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "executed_ids": [
+        "media-write-db-read",
+        "redis-worker-reply",
+        "restored-kibana-hit",
+        "history-readback",
+        "comment-collection",
+        "comment-detail",
+        "history-intent",
+        "comment-intent",
+        "mention-intent",
+        "receiver-posts"
+      ],
+      "evidence": {
+        "evidence/joined-independent/runtime.json": "2e0f64a666967d997a21656d9f33da4c97069e6963a208471c5aaa382156d77e",
+        "evidence/joined-independent/services.json": "4ed94cd77dd6fb1384c4add4962d85d8e34431650dafaf9164fa55e89f5fca99",
+        "evidence/joined-independent/receiver.json": "e23ec6804bd930c2f690c074a67609cb81748543fd1f03c0797c6b4b0993fe62",
+        "evidence/joined-independent/cleanup.json": "1484481aa8c721c50818644cf51695cd8edc2dd378f1523fb6402454add302f2",
+        "evidence/joined-independent/build-context.json": "3258ac6f459561032fe875dbd48b8806634cd7eb0c933261e154223d28c264be",
+        "evidence/joined-independent/source.json": "1bfdb03a2bb2242f42c1d116023917139145f5fff8661c3456c7ae5bf5051fbf",
+        "evidence/joined-independent/review.md": "cef9571f446dff6ccf2288f829a002f81d73566b79b9fc48ff68a3c800269623"
+      }
     },
     "G7/representative-load": {
       "status": "BLOCKED",
@@ -672,7 +757,13 @@
     },
     "G7/operational-checklist": {
       "status": "BLOCKED",
-      "observation": "Outstanding G4/G5, load, signing and operations decisions."
+      "observation": "Signed field, provider delivery, staging workload, operating recovery objectives, advisory dispositions and auxiliary qualification remain open. The handoff lists who must supply each missing input.",
+      "evidence": {
+        "evidence/server-current/restore.json": "b89b96801a909ac133f8af7dcdaa8a24868c905a257089b2859be75529dba058",
+        "evidence/performance/requalification/b40234a6/comparison.json": "8dcc6adf526fb2eae9988d99fb0767fb657ccdd608a0e1243ded20e978039935",
+        "evidence/native/ci-3bef523e.json": "c525a7fc0f3ebe14745d2f72b2fec737c26ed4601ff8002d4122fec31ca9785b",
+        "evidence/runtime-final-advisories.json": "cbc0a02329553bff714877c5dc6a7b266bf052305c7ee49ca5316a6fb9e886ba"
+      }
     },
     "auxiliary/usage-and-qualification": {
       "status": "BLOCKED",

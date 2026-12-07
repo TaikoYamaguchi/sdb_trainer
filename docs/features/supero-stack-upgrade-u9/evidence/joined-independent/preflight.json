@@ -1,0 +1,87 @@
+{
+  "engine": "colima-u8 linux aarch64 4 9350037504",
+  "containers": [],
+  "volumes": [],
+  "networks": [
+    "bridge",
+    "host",
+    "none"
+  ],
+  "plugin_sha256": "775ddf9cfad37b21a29dd83707481d3806c2a83ed2139bc5f19543857d341d81",
+  "config_sha256": "9b9c7d63aa2aad528ced767dc69e40a67cf4d72815e06bc67c77868a04d219e7",
+  "mounts": [
+    "/Users/chanwook.lee/PJ/.u8-6f098a4f12/share"
+  ],
+  "projection_sha256": "1bfdb03a2bb2242f42c1d116023917139145f5fff8661c3456c7ae5bf5051fbf",
+  "fetcher_sha256": "2ee1955ab3f52c3912be21d8b33cf4cb51d66f0f7f5d9352564eee318c8b8726",
+  "docker_version": "29.2.1",
+  "public_images": [
+    "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+    "nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+    "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+    "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+    "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+    "docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91",
+    "docker.elastic.co/logstash/logstash:8.19.26@sha256:55e27795183bec8012d3d1dafee52459023a3ac57bd9b6e70743ca6dd824015f",
+    "docker.elastic.co/elasticsearch/elasticsearch:8.19.26@sha256:d71769f4e1145dca3794a04ddcd67e12f1299048b3232025e55feda799904a5d",
+    "docker.elastic.co/logstash/logstash:9.5.7@sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21",
+    "docker.elastic.co/kibana/kibana:8.19.26@sha256:3ff057f04ac13fae8eab48d6785b0635b076a064f672b64053252e2b2f42c13e",
+    "docker.elastic.co/kibana/kibana:9.5.7@sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5",
+    "arm64v8/elasticsearch:8.14.3@sha256:652bb499ec256ace38f5b453abcacf591cfb8733bde3aaf2af8ace2c3a9e61dc",
+    "arm64v8/logstash:8.14.3@sha256:8a4569066afa16ea0bcb3c4c0e4b86cd29f4c815c82f6272c25b58e61c7387ed",
+    "arm64v8/kibana:8.14.3@sha256:23cb94d5ade3ce853de7ffaa4a1d6000b5cf090471c0a023a94948fcdc0fab9b"
+  ],
+  "final_source": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "job": "job_20261207T084810Z_ea98eff1ef5f",
+  "session": "/root/u9_worker_review",
+  "negative_controls": [
+    "G0: existing 58 and six U6 preconnection rejections passed",
+    "12 preconnection refusals"
+  ],
+  "checksums": {
+    "start.log": "6bdc933560eef2fc1c02a41ab3b383fce22ca8c9ea9784c5adc229ae1848e351",
+    "fetch.log": "a11464b44db00647397766c026db957556ee0c5a3ffbc759280d1dd07a35c2a4",
+    "g0-current.txt": "afdc0178af0c9ffc6844747e4133072e8376cc93037336136d5cd012c63ad6d1",
+    "observe_joined.py": "6bd497a36df5e6eeac6eaeba9998e9f7f22ed02a37f7f03ba92e0a04652abc25",
+    "projection-current.json": "31bfc2d2ec38872fa731d14b9bd244d13c32ef3d4c300999abf8abb0ca18b7a8",
+    "projection-tags.json": "eff13792910ff709276ff77ec1dd7cda762199196b67cc36a75828febc4eca53",
+    "g0-tags.txt": "afdc0178af0c9ffc6844747e4133072e8376cc93037336136d5cd012c63ad6d1",
+    "observe_receiver.py": "eded1326c87ce60af4e56a66ac774ede93d47ce7d7bbaa8ba75ed067b536fb93",
+    "projection-probe.json": "1b8be72503a6ba9e34b95c5cdd30c9051cb01a9a273242c174e2e796798a633b",
+    "g0-probe.txt": "afdc0178af0c9ffc6844747e4133072e8376cc93037336136d5cd012c63ad6d1",
+    "projection-final.json": "d7a1305ec9cfad5982c33b067a976b43a0edb9228ddb1fb85efbc4c7bc3579ee",
+    "g0-fixed.txt": "afdc0178af0c9ffc6844747e4133072e8376cc93037336136d5cd012c63ad6d1",
+    "projection-fixed.json": "1bfdb03a2bb2242f42c1d116023917139145f5fff8661c3456c7ae5bf5051fbf"
+  },
+  "resource_scope": {
+    "profile": "u8",
+    "root": ".u8-6f098a4f12",
+    "cpus": 4,
+    "memory_GiB": 9,
+    "disk_GiB": 85,
+    "activate": false,
+    "ssh_agent": false,
+    "ssh_config": false
+  },
+  "interrupted": [
+    {
+      "source": "f9ab5baa365ef470cee68a7f3774e4c05a50b814",
+      "project": "supero_u8_9a7c1428cc168690",
+      "start": "2026-12-07T09:27:07Z",
+      "end": "2026-12-07T09:28:47Z",
+      "receipt_sha256": "3589cd73c3cca1c8e639dd3bb425256fa4b13a5270a01bbd744e6cdf51c4ed05",
+      "console_sha256": "63f9003c8e2b2a25309ba1dd328a512632f22f4573a1f890883acbd42d794de0",
+      "disposition": "Review revision superseded during ELK startup. Sent SIGINT to positively identified independent Python process. The finally block wrote the receipt. Verified 0 containers, 0 volumes, 3 default networks before starting the next run."
+    },
+    {
+      "source": "1622582187b59285946424dbb8621897d93c96a4",
+      "project": "supero_u8_e491185c6c505008",
+      "start": "2026-12-07T09:29:40Z",
+      "end": "2026-12-07T09:30:53Z",
+      "receipt_sha256": "78d4c152ce8e76d2bcab4a988dbddef23d1f5f43ea6d3892b9f3ab57ca0087c9",
+      "console_sha256": "ee7a62da5b5973673c6b098c8ccb836950f91c17b2f4801c2a89f8b27dc857f6",
+      "disposition": "Review revision superseded during ELK startup. Sent SIGINT to positively identified independent Python process. The finally block wrote the receipt. Verified 0 containers, 0 volumes, 3 default networks before starting the next run."
+    }
+  ]
+}

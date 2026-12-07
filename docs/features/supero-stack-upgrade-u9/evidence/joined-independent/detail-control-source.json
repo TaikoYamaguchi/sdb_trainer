@@ -1,0 +1,14 @@
+{
+  "revision": "52569b3fce55f0d44ae513a1ed40c02c39ee9013",
+  "harness_start_revision": "d07b2979e3450b842e55ba28e859eaaa3d73bd2d",
+  "late_loaded_probe": {
+    "time": "2026-12-07T09:57:31.467249+00:00",
+    "path": "scripts/u9_notifications.py",
+    "prior_sha256": "e91d68bee8a9ad3203b5d53d051f5aadd2164ca5eb8c3a76ec0b761ee8d63c72",
+    "sha256": "a08068f8faf0c7ed0bb8b6a5a1e58dda7f5282f8aa2b09657a32e3a763219bde",
+    "last_completed_console_marker": "Starting bridge 8.19.26",
+    "server_stage_directory_existed": false,
+    "raw_receipt_revision": "d07b2979e3450b842e55ba28e859eaaa3d73bd2d"
+  },
+  "source_manifest_sha256": "d7a1305ec9cfad5982c33b067a976b43a0edb9228ddb1fb85efbc4c7bc3579ee"
+}

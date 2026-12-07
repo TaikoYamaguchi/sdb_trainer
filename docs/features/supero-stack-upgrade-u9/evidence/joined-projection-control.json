@@ -1,0 +1,18 @@
+{
+  "revision": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "command": "python3 -B scripts/u9_stack.py <owned-runner>",
+  "exit": 1,
+  "cause": "Missing synthetic-only backend/app/core/security.py in author projection; backend staging stopped before the application build.",
+  "joined": {},
+  "target_ingestion_count": 14,
+  "replayed_old_events": 14,
+  "remaining_run_labelled_resources": {
+    "container": [],
+    "network": [],
+    "volume": []
+  },
+  "raw_receipt_sha256": "28175ec54cbd64fbb6d03c31b471df8f9e245017e317c310d6706387eb133f57",
+  "log_sha256": "de98631c229c200f7ee05b37fcbfee6d38942c202a6205cc51fb76ecdd653f37",
+  "corrected_synthetic_module_sha256": "cb19d827a8b4ceb87e985a5ec0c4934de64cdaa7a54d18638dbcb99209775ff4",
+  "recovery": "Restored the synthetic-only module from a previously sanitized build, verified the complete staging operation offline, then repeated the rehearsal in a new project."
+}

@@ -1,0 +1,133 @@
+{
+  "source": "010ba61bdd0c5dab3b42e095a8ea700435084e45",
+  "elk_project": "supero_u8_1f853483c447d849",
+  "joined": {
+    "project": "supero_u7_99b886a9665c",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.752,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "postgres": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 2.206,
+      "exit": 1,
+      "within_budget": true
+    },
+    "server_cleanup": "removed and ownership checked"
+  },
+  "target": {
+    "count": 14,
+    "utc_window": 4,
+    "bad_password": 401,
+    "untrusted_ca": "refused",
+    "forbidden_write": 403,
+    "parse_reject": true,
+    "mapping_dlq": true,
+    "queued_at_kill": true,
+    "equal_request_ids": [
+      "22222222222222222222222222222222",
+      "33333333333333333333333333333333"
+    ],
+    "before_source_replay": {
+      "elasticsearch": {
+        "44444444444444444444444444444444": {
+          "count": 1,
+          "fields": [
+            "192.0.2.14 - - [01/Jan/2026:01:00:01 +0100] \"GET /fixture/in-flight HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+            "2026-01-01T00:00:01.000Z",
+            "192.0.2.14",
+            "GET",
+            "/fixture/in-flight",
+            "1.1",
+            404,
+            37
+          ]
+        },
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "count": 1,
+          "fields": [
+            "192.0.2.14 - - [01/Jan/2026:00:00:02 +0000] \"GET /fixture/still-queued HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+            "2026-01-01T00:00:02.000Z",
+            "192.0.2.14",
+            "GET",
+            "/fixture/still-queued",
+            "1.1",
+            404,
+            37
+          ]
+        }
+      },
+      "kibana": {
+        "44444444444444444444444444444444": {
+          "count": 1,
+          "fields": [
+            "192.0.2.14 - - [01/Jan/2026:01:00:01 +0100] \"GET /fixture/in-flight HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+            "2026-01-01T00:00:01.000Z",
+            "192.0.2.14",
+            "GET",
+            "/fixture/in-flight",
+            "1.1",
+            404,
+            37
+          ]
+        },
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+          "count": 1,
+          "fields": [
+            "192.0.2.14 - - [01/Jan/2026:00:00:02 +0000] \"GET /fixture/still-queued HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+            "2026-01-01T00:00:02.000Z",
+            "192.0.2.14",
+            "GET",
+            "/fixture/still-queued",
+            "1.1",
+            404,
+            37
+          ]
+        }
+      }
+    }
+  },
+  "rollback": {
+    "version": "8.14.3",
+    "count": 14,
+    "raw_bytes": 2356,
+    "segment_sha256": "7deeb2cbb7c72135459329758fcfdc49bb13e5e0bfb6b6e7297881a9d020f2b0",
+    "repeat_replay": true,
+    "snapshot": "rdPCQKZ4RGyW7SqFY4Je-Q"
+  },
+  "normal_compose": {
+    "rendered": [
+      "base",
+      "dev",
+      "prod"
+    ],
+    "runtime_source": "prod",
+    "health": [
+      "elasticsearch",
+      "kibana",
+      "logstash"
+    ],
+    "published_ports": [],
+    "visible": 15,
+    "post_admission": "/fixture/admitted"
+  },
+  "receipt_sha256": "a0c7d9204c15cfab59073eb86f09babf3e11ac447b0da1f1b123759306c62e3a",
+  "console_sha256": "a1d7cea1732dcbec34ed645c4fccac12b0b8959bea1fe14b2ae40056645133c6",
+  "source_sha256": "31bfc2d2ec38872fa731d14b9bd244d13c32ef3d4c300999abf8abb0ca18b7a8",
+  "start": "2026-12-07T09:31:32Z",
+  "end": "2026-12-07T09:43:16Z",
+  "post_cleanup": {
+    "containers": 0,
+    "volumes": 0,
+    "networks": [
+      "bridge",
+      "host",
+      "none"
+    ]
+  }
+}

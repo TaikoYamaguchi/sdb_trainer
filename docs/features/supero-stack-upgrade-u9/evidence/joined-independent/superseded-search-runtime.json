@@ -1,0 +1,361 @@
+{
+  "source": "367fc0cc9b5307dbf9ca4da9568b4751fd0eb8bd",
+  "start": "2026-12-07T09:43:35Z",
+  "end": "2026-12-07T09:55:20Z",
+  "exit": 1,
+  "raw_receipt_sha256": "0e252098fabf5931197575c8534c251dd153e0a4929d8e413c3c635f3d45a15d",
+  "console_sha256": "373ccd3878ee756db0da0c66730f72393c5ef8c270d5778053dccee30e66f34d",
+  "elk": {
+    "project": "supero_u8_1e5220c1c7682af2",
+    "arch": "linux/arm64",
+    "reindex": {
+      "created": 2,
+      "failures": 0,
+      "matched_ids": [
+        "a",
+        "b"
+      ]
+    },
+    "target": {
+      "count": 14,
+      "utc_window": 4,
+      "bad_password": 401,
+      "untrusted_ca": "refused",
+      "forbidden_write": 403,
+      "parse_reject": true,
+      "mapping_dlq": true,
+      "queued_at_kill": true,
+      "equal_request_ids": [
+        "22222222222222222222222222222222",
+        "33333333333333333333333333333333"
+      ],
+      "before_source_replay": {
+        "elasticsearch": {
+          "44444444444444444444444444444444": {
+            "count": 1,
+            "fields": [
+              "192.0.2.14 - - [01/Jan/2026:01:00:01 +0100] \"GET /fixture/in-flight HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+              "2026-01-01T00:00:01.000Z",
+              "192.0.2.14",
+              "GET",
+              "/fixture/in-flight",
+              "1.1",
+              404,
+              37
+            ]
+          },
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "count": 1,
+            "fields": [
+              "192.0.2.14 - - [01/Jan/2026:00:00:02 +0000] \"GET /fixture/still-queued HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+              "2026-01-01T00:00:02.000Z",
+              "192.0.2.14",
+              "GET",
+              "/fixture/still-queued",
+              "1.1",
+              404,
+              37
+            ]
+          }
+        },
+        "kibana": {
+          "44444444444444444444444444444444": {
+            "count": 1,
+            "fields": [
+              "192.0.2.14 - - [01/Jan/2026:01:00:01 +0100] \"GET /fixture/in-flight HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+              "2026-01-01T00:00:01.000Z",
+              "192.0.2.14",
+              "GET",
+              "/fixture/in-flight",
+              "1.1",
+              404,
+              37
+            ]
+          },
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "count": 1,
+            "fields": [
+              "192.0.2.14 - - [01/Jan/2026:00:00:02 +0000] \"GET /fixture/still-queued HTTP/1.1\" 404 37 \"-\" \"-\" \"192.0.2.14\"",
+              "2026-01-01T00:00:02.000Z",
+              "192.0.2.14",
+              "GET",
+              "/fixture/still-queued",
+              "1.1",
+              404,
+              37
+            ]
+          }
+        }
+      }
+    },
+    "rollback": {
+      "version": "8.14.3",
+      "count": 14,
+      "raw_bytes": 2356,
+      "segment_sha256": "5539f1a667cfb8c2f8c7be96a68775928f5e517b53a0d14f57ee01fd7608f7a8",
+      "repeat_replay": true,
+      "snapshot": "zAgIowCqSRyON155TltRQA"
+    },
+    "normal_compose": {
+      "rendered": [
+        "base",
+        "dev",
+        "prod"
+      ],
+      "runtime_source": "prod",
+      "health": [
+        "elasticsearch",
+        "kibana",
+        "logstash"
+      ],
+      "published_ports": [],
+      "visible": 15,
+      "post_admission": "/fixture/admitted"
+    },
+    "admission_refusals": {
+      "unadmitted restored store": {
+        "exit": 1,
+        "unchanged_tree_sha256": "833167fd2fe3fa1e979eb393ce46724e99f651d3ea690ca29e3dbf7146bfa051"
+      },
+      "wrong committed cluster UUID": {
+        "exit": 1,
+        "unchanged_tree_sha256": "d2a2eb6a604bbc95f9e8588b5cb08d86b15a03eabead4449ec01317792bc6e6e"
+      },
+      "revoked control digest": {
+        "exit": 1,
+        "unchanged_tree_sha256": "f6301c0014f59d97b6628b0fd145d867401886553fe509f0a515870f96f22306"
+      },
+      "legacy data": {
+        "exit": 1,
+        "unchanged_tree_sha256": "701aa8c8e4e2a3c7758b8d77c065dba7db7fb1d5f18fb9577390b12045ba713b"
+      },
+      "empty data": {
+        "exit": 1,
+        "unchanged_tree_sha256": "74121417adacf23e17e5fd078655b5c273cbcc99a401373dc26192a07a7a5c7c"
+      },
+      "copied receipt on different inode": {
+        "exit": 1,
+        "unchanged_tree_sha256": "3bc129366aafe28e06b37a0775f3e9833f3fa8740969b828d722cdff4941b41f"
+      }
+    },
+    "admission": {
+      "receipt_sha256": "afa8cd250443679e828a3418a888fa135df1e6470dc9706bcdaade7f93dfcab1",
+      "cluster": "CpR_BUBeSPqYkpIvOI25cQ",
+      "snapshot": "H57_ljv4RK6DLT2aR0qkZw"
+    },
+    "snapshots": {
+      "baseline_snapshot": {
+        "uuid": "zAgIowCqSRyON155TltRQA",
+        "version": "8.14.0-8.14.2",
+        "state": "SUCCESS",
+        "shards": {
+          "total": 14,
+          "failed": 0,
+          "successful": 14
+        },
+        "indices": [
+          ".kibana_task_manager_8.14.3_001",
+          ".kibana_alerting_cases_8.14.3_001",
+          "nginx-logs-2026.12.07",
+          ".kibana_8.14.3_001",
+          ".kibana_security_session_1",
+          ".apm-custom-link",
+          ".kibana_ingest_8.14.3_001",
+          ".apm-agent-configuration",
+          "nginx-logs-2025.12.31",
+          ".kibana_security_solution_8.14.3_001",
+          ".kibana_analytics_8.14.3_001",
+          "nginx-logs-2026.01.01",
+          ".security-7",
+          "nginx-logs-2001.01.01"
+        ]
+      },
+      "bridge_snapshot": {
+        "uuid": "H57_ljv4RK6DLT2aR0qkZw",
+        "version": "8.19.9-8.19.26",
+        "state": "SUCCESS",
+        "shards": {
+          "total": 19,
+          "failed": 0,
+          "successful": 19
+        },
+        "indices": [
+          ".kibana_locks-000001",
+          ".security-7",
+          "nginx-logs-2026.12.07",
+          ".apm-custom-link",
+          ".kibana_usage_counters_8.19.26_001",
+          ".apm-agent-configuration",
+          ".tasks",
+          ".secrets-inference",
+          ".kibana_analytics_8.14.3_001",
+          ".kibana_security_session_1",
+          ".kibana_ingest_8.14.3_001",
+          "nginx-logs-2001.01.01",
+          ".inference",
+          ".kibana_task_manager_8.14.3_001",
+          ".kibana_alerting_cases_8.14.3_001",
+          "nginx-logs-2026.01.01",
+          "nginx-logs-2025.12.31",
+          ".kibana_security_solution_8.14.3_001",
+          ".kibana_8.14.3_001"
+        ]
+      }
+    },
+    "restores": [
+      {
+        "version": "8.14.3",
+        "store": "working",
+        "repository": "baseline",
+        "readonly": true,
+        "uuid": "zAgIowCqSRyON155TltRQA",
+        "shards": {
+          "total": 14,
+          "failed": 0,
+          "successful": 14
+        },
+        "hits": 4,
+        "log_inventory": {
+          "indices": [
+            "nginx-logs-2001.01.01",
+            "nginx-logs-2025.12.31",
+            "nginx-logs-2026.01.01",
+            "nginx-logs-2026.12.07"
+          ],
+          "aliases": {
+            "nginx-logs-2001.01.01": {
+              "u8-empty-history": {}
+            },
+            "nginx-logs-2026.12.07": {},
+            "nginx-logs-2025.12.31": {},
+            "nginx-logs-2026.01.01": {}
+          },
+          "mapping_sha256": {
+            "nginx-logs-2026.12.07": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2001.01.01": "bcde562f07f5f48000c5a584b771fc85922c5a6228204bfc0f7b48fe1cadbd28",
+            "nginx-logs-2026.01.01": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2025.12.31": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7"
+          },
+          "empty_index": {
+            "name": "nginx-logs-2001.01.01",
+            "count": 0,
+            "source.address": "long"
+          }
+        },
+        "missing_snapshot": 500
+      },
+      {
+        "version": "8.19.26",
+        "store": "bridgecopy",
+        "repository": "bridge",
+        "readonly": true,
+        "uuid": "H57_ljv4RK6DLT2aR0qkZw",
+        "shards": {
+          "total": 16,
+          "failed": 0,
+          "successful": 16
+        },
+        "hits": 5,
+        "log_inventory": {
+          "indices": [
+            "nginx-logs-2001.01.01",
+            "nginx-logs-2025.12.31",
+            "nginx-logs-2026.01.01",
+            "nginx-logs-2026.12.07"
+          ],
+          "aliases": {
+            "nginx-logs-2001.01.01": {
+              "u8-empty-history": {}
+            },
+            "nginx-logs-2026.12.07": {},
+            "nginx-logs-2025.12.31": {},
+            "nginx-logs-2026.01.01": {}
+          },
+          "mapping_sha256": {
+            "nginx-logs-2001.01.01": "bcde562f07f5f48000c5a584b771fc85922c5a6228204bfc0f7b48fe1cadbd28",
+            "nginx-logs-2026.12.07": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2025.12.31": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2026.01.01": "8e30a97e6a523b221578ef68bcca387a90cfee6af881540bdf91c8e59d3f0bea"
+          },
+          "empty_index": {
+            "name": "nginx-logs-2001.01.01",
+            "count": 0,
+            "source.address": "long"
+          }
+        },
+        "missing_snapshot": 500
+      },
+      {
+        "version": "8.14.3",
+        "store": "rollback",
+        "repository": "baseline",
+        "readonly": true,
+        "uuid": "zAgIowCqSRyON155TltRQA",
+        "shards": {
+          "total": 14,
+          "failed": 0,
+          "successful": 14
+        },
+        "hits": 4,
+        "log_inventory": {
+          "indices": [
+            "nginx-logs-2001.01.01",
+            "nginx-logs-2025.12.31",
+            "nginx-logs-2026.01.01",
+            "nginx-logs-2026.12.07"
+          ],
+          "aliases": {
+            "nginx-logs-2001.01.01": {
+              "u8-empty-history": {}
+            },
+            "nginx-logs-2026.12.07": {},
+            "nginx-logs-2025.12.31": {},
+            "nginx-logs-2026.01.01": {}
+          },
+          "mapping_sha256": {
+            "nginx-logs-2026.12.07": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2001.01.01": "bcde562f07f5f48000c5a584b771fc85922c5a6228204bfc0f7b48fe1cadbd28",
+            "nginx-logs-2025.12.31": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7",
+            "nginx-logs-2026.01.01": "4fa5c18dbeddfc92f4c6babcf32c1f9378e45700331adcfb9e5db0b9c1ba4fd7"
+          },
+          "empty_index": {
+            "name": "nginx-logs-2001.01.01",
+            "count": 0,
+            "source.address": "long"
+          }
+        },
+        "missing_snapshot": 500
+      }
+    ]
+  },
+  "joined": {
+    "project": "supero_u7_720f59ae4d91",
+    "postgres": {
+      "wait_budget_seconds": 120,
+      "elapsed_seconds": 3.727,
+      "exit": 0,
+      "within_budget": true
+    },
+    "health": {
+      "backend": "healthy",
+      "elasticsearch": "healthy",
+      "kibana": "healthy",
+      "logstash": "healthy",
+      "nginx": "healthy",
+      "pgadmin": "healthy",
+      "postgres": "healthy",
+      "redis": "healthy",
+      "worker": "healthy"
+    },
+    "full": {
+      "wait_budget_seconds": 240,
+      "elapsed_seconds": 47.63,
+      "exit": 0,
+      "within_budget": true
+    },
+    "server_cleanup": "removed and ownership checked"
+  },
+  "probe_log_sha256": {
+    "probe-private.log": "cc8cbeca0f062e755fe1eac515b00f071b16b21c3d1a51713233bdad24267f81"
+  }
+}

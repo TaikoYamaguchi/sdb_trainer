@@ -1,0 +1,1533 @@
+{
+  "G6/elk-restore-replay": {
+    "legacy-snapshot": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "snapshots",
+          "baseline_snapshot",
+          "state"
+        ],
+        "equals": "SUCCESS"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "snapshots",
+          "baseline_snapshot",
+          "shards",
+          "failed"
+        ],
+        "equals": 0
+      }
+    ],
+    "bridge-snapshot": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "snapshots",
+          "bridge_snapshot",
+          "state"
+        ],
+        "equals": "SUCCESS"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "snapshots",
+          "bridge_snapshot",
+          "shards",
+          "failed"
+        ],
+        "equals": 0
+      }
+    ],
+    "restore-paths": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          0,
+          "store"
+        ],
+        "equals": "working"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          0,
+          "version"
+        ],
+        "equals": "8.14.3"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          0,
+          "hits"
+        ],
+        "equals": 4
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          0,
+          "readonly"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          0,
+          "missing_snapshot"
+        ],
+        "equals": 500
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          1,
+          "store"
+        ],
+        "equals": "bridgecopy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          1,
+          "version"
+        ],
+        "equals": "8.19.26"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          1,
+          "hits"
+        ],
+        "equals": 5
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          1,
+          "readonly"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          1,
+          "missing_snapshot"
+        ],
+        "equals": 500
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          2,
+          "store"
+        ],
+        "equals": "rollback"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          2,
+          "version"
+        ],
+        "equals": "8.14.3"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          2,
+          "hits"
+        ],
+        "equals": 4
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          2,
+          "readonly"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "restores",
+          2,
+          "missing_snapshot"
+        ],
+        "equals": 500
+      }
+    ],
+    "reindex": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "reindex"
+        ],
+        "equals": {
+          "created": 2,
+          "failures": 0,
+          "matched_ids": [
+            "a",
+            "b"
+          ]
+        }
+      }
+    ],
+    "target-ingestion-restart": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "count"
+        ],
+        "equals": 14
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "utc_window"
+        ],
+        "equals": 4
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "bad_password"
+        ],
+        "equals": 401
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "untrusted_ca"
+        ],
+        "equals": "refused"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "forbidden_write"
+        ],
+        "equals": 403
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "parse_reject"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "mapping_dlq"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "target",
+          "queued_at_kill"
+        ],
+        "equals": true
+      }
+    ],
+    "rollback-reconciliation": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "rollback",
+          "version"
+        ],
+        "equals": "8.14.3"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "rollback",
+          "count"
+        ],
+        "equals": 14
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "rollback",
+          "repeat_replay"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "rollback",
+          "segment_sha256"
+        ],
+        "equals": "7bad3c7589c4537fc366bcd26a4d602cc44a9018bda66176999d0a4eb119a774"
+      }
+    ],
+    "store-admission-refusals": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "copied receipt on different inode",
+          "exit"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "empty data",
+          "exit"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "legacy data",
+          "exit"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "revoked control digest",
+          "exit"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "unadmitted restored store",
+          "exit"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "admission_refusals",
+          "wrong committed cluster UUID",
+          "exit"
+        ],
+        "equals": 1
+      }
+    ],
+    "ordinary-compose-search": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "normal_compose",
+          "rendered"
+        ],
+        "equals": [
+          "base",
+          "dev",
+          "prod"
+        ]
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "normal_compose",
+          "visible"
+        ],
+        "equals": 15
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "normal_compose",
+          "published_ports"
+        ],
+        "equals": []
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "elk",
+          "normal_compose",
+          "post_admission"
+        ],
+        "equals": "/fixture/admitted"
+      }
+    ]
+  },
+  "G6/joined-startup": {
+    "postgres-within-120s": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "postgres",
+          "wait_budget_seconds"
+        ],
+        "equals": 120
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "postgres",
+          "elapsed_seconds"
+        ],
+        "equals": 3.762
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "postgres",
+          "exit"
+        ],
+        "equals": 0
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "postgres",
+          "within_budget"
+        ],
+        "equals": true
+      }
+    ],
+    "full-within-240s": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "full",
+          "wait_budget_seconds"
+        ],
+        "equals": 240
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "full",
+          "elapsed_seconds"
+        ],
+        "equals": 48.545
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "full",
+          "exit"
+        ],
+        "equals": 0
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "full",
+          "within_budget"
+        ],
+        "equals": true
+      }
+    ],
+    "nine-service-health": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "backend"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "backend",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "elasticsearch"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "elasticsearch",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "kibana"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "kibana",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "logstash"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "logstash",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "nginx"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "nginx",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "pgadmin"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "pgadmin",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "postgres"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "postgres",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "redis"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "redis",
+          "health"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "health",
+          "worker"
+        ],
+        "equals": "healthy"
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "worker",
+          "health"
+        ],
+        "equals": "healthy"
+      }
+    ],
+    "closed-network-and-mounts": [
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "networks",
+          "supero_u7_bd4ff4cfc3e8_net",
+          "internal"
+        ],
+        "equals": true
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "networks",
+          "supero_u7_bd4ff4cfc3e8_net",
+          "member_ids"
+        ],
+        "equals": [
+          "255885497ce82e8f5d192125ccd56d684eed291bee3fb0f86811d50c6aca0c35",
+          "5dca33c78672c1237af8bf8433ce0fb2363c3f63f24ff8782b86b0e5043c23a9",
+          "63d7d68aeee15c5c30d3eb428a0468d5cb598728cb709d24210be3df868739d7",
+          "73dc7f64aeed986efeffeddbf07d019b3f37adb52a1e43945f8cc90bf9dac060",
+          "7974ede6367386d3a8a2410dfb992c0b579ddb392910128fa008eb6e9e5d70aa",
+          "8575e59ba75bd4ad0ba05d55d3aa61ad4a1592be22782e78364c5dd96e69d093",
+          "8b795ea8a5c917eebb7ab714c73bc956cf7c74657e2f04235e0927d90560bf7b",
+          "a0da7504b38d8af26407dfbd705acec82ef137cc91eff6ae0ca0ad7df63b6c4e",
+          "ca270f26ec46611bd799ce3e9238141f876fa67492d068e6d4ecde61c7a7cda5"
+        ]
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "backend",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "backend",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "backend",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "elasticsearch",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "elasticsearch",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "elasticsearch",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "kibana",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "kibana",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "kibana",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "logstash",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "logstash",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "logstash",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "nginx",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "nginx",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "nginx",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "pgadmin",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "pgadmin",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "pgadmin",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "postgres",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "postgres",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "postgres",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "redis",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "redis",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "redis",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "worker",
+          "networks"
+        ],
+        "equals": {
+          "supero_u7_bd4ff4cfc3e8_net": "dd7ae3359ee14490eb3d3f9024c51a578223c832564115876c2a8d002a142467"
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "worker",
+          "privileged"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "worker",
+          "ports"
+        ],
+        "equals": {}
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "nginx",
+          "mounts",
+          4
+        ],
+        "equals": {
+          "type": "volume",
+          "source": "supero_u7_bd4ff4cfc3e8_logs",
+          "destination": "/var/log/nginx",
+          "read_write": true
+        }
+      },
+      {
+        "file": "evidence/joined-independent/services.json",
+        "keys": [
+          "services",
+          "logstash",
+          "mounts",
+          3
+        ],
+        "equals": {
+          "type": "volume",
+          "source": "supero_u7_bd4ff4cfc3e8_logs",
+          "destination": "/var/log/nginx",
+          "read_write": false
+        }
+      }
+    ],
+    "candidate-inputs": [
+      {
+        "file": "evidence/joined-independent/source.json",
+        "keys": [
+          "revision"
+        ],
+        "equals": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "source"
+        ],
+        "equals": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "payload_sha256",
+          "u9_client.py"
+        ],
+        "equals": "642df476cd3990bb90885422f0eca2363e6563a4e3351d76378c9e20a40b59a6"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "payload_sha256",
+          "u9_notifications.py"
+        ],
+        "equals": "4032a373c0bf2feed45ceec4f2b426c1b14443be5e3795696edd4bb0b4da1b82"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "payload_sha256",
+          "u9_receiver.py"
+        ],
+        "equals": "862d2195ddc2258cc3bb1e2c42efb2227f488ef01463f8740906f70268c5d4d1"
+      },
+      {
+        "file": "evidence/joined-independent/build-context.json",
+        "keys": [
+          "app/db/crud_comment.py"
+        ],
+        "equals": "a262d0a7a5b3cf04ceb855cde9eabe74942a4403e89bbbf0f0956e353fa76f2e"
+      },
+      {
+        "file": "evidence/joined-independent/build-context.json",
+        "keys": [
+          "app/api/api_v1/routers/tests/test_comments.py"
+        ],
+        "equals": "de5d63408f88664d0816caec5f485e87fc948f5a6a016e72835ee0a313ef2f90"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "build_context_sha256"
+        ],
+        "equals": "e1bacd268a58d891cfbcd5bb434ca396a45496f7bf67b5d26eccad1ad654b8df"
+      }
+    ],
+    "owned-teardown": [
+      {
+        "file": "evidence/joined-independent/cleanup.json",
+        "keys": [
+          "containers"
+        ],
+        "equals": []
+      },
+      {
+        "file": "evidence/joined-independent/cleanup.json",
+        "keys": [
+          "volumes"
+        ],
+        "equals": []
+      },
+      {
+        "file": "evidence/joined-independent/cleanup.json",
+        "keys": [
+          "networks"
+        ],
+        "equals": [
+          "bridge",
+          "host",
+          "none"
+        ]
+      },
+      {
+        "file": "evidence/joined-independent/cleanup.json",
+        "keys": [
+          "vm_socket_exists_after_deletion"
+        ],
+        "equals": false
+      },
+      {
+        "file": "evidence/joined-independent/cleanup.json",
+        "keys": [
+          "private_profile_list_after_deletion"
+        ],
+        "equals": []
+      }
+    ]
+  },
+  "G6/joined-client": {
+    "media-write-db-read": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "observer"
+        ],
+        "equals": "backend"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "api_read"
+        ],
+        "equals": 200
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "stored_row"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "sha256"
+        ],
+        "equals": "3acf992c3ed357d50bdd6f2105b53de5cccfe916926dd0eccb86ce3c6d6959e9"
+      }
+    ],
+    "redis-worker-reply": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "worker_task"
+        ],
+        "equals": "4f44164c-13ae-435c-b830-8bed34121cf0"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "worker_result"
+        ],
+        "equals": "'test task returns Hello World'"
+      }
+    ],
+    "restored-kibana-hit": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "kibana_count"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "kibana_index"
+        ],
+        "equals": "nginx-logs-2026.12.07"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "request_id"
+        ],
+        "equals": "351050843dc7e61c64aabd9b93655821"
+      }
+    ],
+    "history-readback": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "history"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "refreshed_history"
+        ],
+        "equals": 1
+      }
+    ],
+    "comment-collection": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "collection_status"
+        ],
+        "equals": 200
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "refreshed_comment"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "comment"
+        ],
+        "equals": 1
+      }
+    ],
+    "comment-detail": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "detail_status"
+        ],
+        "equals": 200
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "detail_match"
+        ],
+        "equals": true
+      }
+    ],
+    "history-intent": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "kind"
+        ],
+        "equals": "history"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "slots"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "outcome"
+        ],
+        "equals": "accepted"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "source"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "recipient"
+        ],
+        "equals": 2
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          0,
+          "destination"
+        ],
+        "equals": "u99dbfdde9887bfollower"
+      }
+    ],
+    "comment-intent": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "kind"
+        ],
+        "equals": "comment"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "slots"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "outcome"
+        ],
+        "equals": "accepted"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "source"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "recipient"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          1,
+          "destination"
+        ],
+        "equals": "u99dbfdde9887bauthor"
+      }
+    ],
+    "mention-intent": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "kind"
+        ],
+        "equals": "mention"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "slots"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "outcome"
+        ],
+        "equals": "accepted"
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "source"
+        ],
+        "equals": 1
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "recipient"
+        ],
+        "equals": 3
+      },
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "notifications",
+          "intents",
+          2,
+          "destination"
+        ],
+        "equals": "u99dbfdde9887bwriter"
+      }
+    ],
+    "receiver-posts": [
+      {
+        "file": "evidence/joined-independent/runtime.json",
+        "keys": [
+          "joined",
+          "journey",
+          "receiver_accepts"
+        ],
+        "equals": 3
+      },
+      {
+        "file": "evidence/joined-independent/receiver.json",
+        "keys": [
+          "exit"
+        ],
+        "equals": 0
+      },
+      {
+        "file": "evidence/joined-independent/receiver.json",
+        "keys": [
+          "rows"
+        ],
+        "equals": [
+          {
+            "token": "u99dbfdde9887bfollower",
+            "accepted": true
+          },
+          {
+            "token": "u99dbfdde9887bauthor",
+            "accepted": true
+          },
+          {
+            "token": "u99dbfdde9887bwriter",
+            "accepted": true
+          }
+        ]
+      },
+      {
+        "file": "evidence/joined-independent/receiver.json",
+        "keys": [
+          "worker_id"
+        ],
+        "equals": "8575e59ba75bd4ad0ba05d55d3aa61ad4a1592be22782e78364c5dd96e69d093"
+      }
+    ]
+  }
+}

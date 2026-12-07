@@ -1,0 +1,323 @@
+{
+  "observed": "2026-12-07T10:07:16.138441+00:00",
+  "services": {
+    "nginx": {
+      "id": "d6a616d13d803ded3c24fd7358be01e95e6ff85bd85290a7f4c980ef647afdbb",
+      "image": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/nginx/conf.d",
+          "destination": "/etc/nginx/conf.d",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/nginx/nginx.conf",
+          "destination": "/etc/nginx/nginx.conf",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/tls",
+          "destination": "/run/supero-tls",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/nginx/start.sh",
+          "destination": "/usr/local/bin/supero-nginx",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_logs",
+          "destination": "/var/log/nginx",
+          "read_write": true
+        }
+      ]
+    },
+    "kibana": {
+      "id": "2abdb9cc5f0ef2e80d29fc86c09caf083c5d6d65c904626d4fbbc0836b332070",
+      "image": "sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/kibana",
+          "destination": "/usr/share/kibana/config/tls",
+          "read_write": false
+        }
+      ]
+    },
+    "logstash": {
+      "id": "23342aa99e37a8182e9ae9cbe7f37af71bd2ed938869e13b1f8b727160bf5c95",
+      "image": "sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/ca.crt",
+          "destination": "/usr/share/logstash/config/ca.crt",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u8_f6917916f460a8c2_queue",
+          "destination": "/usr/share/logstash/data",
+          "read_write": true
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/compose/logstash/logstash.conf",
+          "destination": "/usr/share/logstash/pipeline/logstash.conf",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_logs",
+          "destination": "/var/log/nginx",
+          "read_write": false
+        }
+      ]
+    },
+    "backend": {
+      "id": "b3e1d2ed2c897abe81927124f7661ed64ddd29710cb28f4d4fc37fc86c2ffdcf",
+      "image": "sha256:1af2a06652db4cdfb775e0ac232ccea2abbfbad85ce8c5b2a433fb24d68fe312",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_images",
+          "destination": "/app/app/images",
+          "read_write": true
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_videos",
+          "destination": "/app/app/videos",
+          "read_write": true
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_drain",
+          "destination": "/run/supero-http-drain",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/scripts/start-media.sh",
+          "destination": "/usr/local/bin/supero-media",
+          "read_write": false
+        }
+      ]
+    },
+    "worker": {
+      "id": "1ab05bab85c34f1ff7ad3476336b68edcb3780e1e25da172e53eba530ebbc7a9",
+      "image": "sha256:1af2a06652db4cdfb775e0ac232ccea2abbfbad85ce8c5b2a433fb24d68fe312",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/worker-observer",
+          "destination": "/u9-observer",
+          "read_write": false
+        }
+      ]
+    },
+    "redis": {
+      "id": "b76c0c7eaf7aaf363cc4f825b797f7025ff993d201c8c6578a007c9db14fa43a",
+      "image": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_redis",
+          "destination": "/data",
+          "read_write": true
+        }
+      ]
+    },
+    "pgadmin": {
+      "id": "b08d92edee79bb9196f693bd07888dfec0fb67ba305a81ae550f865e9b497d8d",
+      "image": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/pgadmin/start.py",
+          "destination": "/usr/local/bin/supero-pgadmin.py",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_admin",
+          "destination": "/var/lib/pgadmin",
+          "read_write": true
+        }
+      ]
+    },
+    "elasticsearch": {
+      "id": "d6febe646397780a858c9b07882da4bfdb941952edfca5d83b0fdd5dd0ecec23",
+      "image": "sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "supero_u8_f6917916f460a8c2_scratch",
+          "destination": "/mnt/snapshots",
+          "read_write": true
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/compose/elasticsearch/CheckCluster.java",
+          "destination": "/run/CheckCluster.java",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u8_f6917916f460a8c2_control",
+          "destination": "/run/supero-es-admission",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/compose/elasticsearch/start-verified.sh",
+          "destination": "/run/supero-es-start",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/elasticsearch",
+          "destination": "/usr/share/elasticsearch/config/tls",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u8_f6917916f460a8c2_working",
+          "destination": "/usr/share/elasticsearch/data",
+          "read_write": true
+        }
+      ]
+    },
+    "postgres": {
+      "id": "4d9b7ccd21143c1759541a387014d562677196ced8beb2996f9af17fcc163dbd",
+      "image": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "token": "13ab80ac205b",
+      "project": "supero_u7_13ab80ac205b",
+      "health": "healthy",
+      "privileged": false,
+      "ports": {},
+      "networks": {
+        "supero_u7_13ab80ac205b_net": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12"
+      },
+      "mounts": [
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_admission",
+          "destination": "/run/supero-admission",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u7_13ab80ac205b_drain",
+          "destination": "/run/supero-http-drain",
+          "read_write": true
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/scripts/postgres-drain.sh",
+          "destination": "/usr/local/bin/supero-postgres-drain",
+          "read_write": false
+        },
+        {
+          "type": "bind",
+          "source": "share/supero_u8_f6917916f460a8c2/server/postgres/start-verified.sh",
+          "destination": "/usr/local/bin/supero-start-verified",
+          "read_write": false
+        },
+        {
+          "type": "volume",
+          "source": "supero_u6_13ab80ac205b_data",
+          "destination": "/var/lib/postgresql",
+          "read_write": true
+        }
+      ]
+    }
+  },
+  "networks": {
+    "supero_u7_13ab80ac205b_net": {
+      "id": "9e1686f58dd2f8f4d07f08add917ab803b062bf8d84e7e4f2c9725aca6690d12",
+      "internal": true,
+      "token": "13ab80ac205b",
+      "member_ids": [
+        "1ab05bab85c34f1ff7ad3476336b68edcb3780e1e25da172e53eba530ebbc7a9",
+        "23342aa99e37a8182e9ae9cbe7f37af71bd2ed938869e13b1f8b727160bf5c95",
+        "2abdb9cc5f0ef2e80d29fc86c09caf083c5d6d65c904626d4fbbc0836b332070",
+        "4d9b7ccd21143c1759541a387014d562677196ced8beb2996f9af17fcc163dbd",
+        "b08d92edee79bb9196f693bd07888dfec0fb67ba305a81ae550f865e9b497d8d",
+        "b3e1d2ed2c897abe81927124f7661ed64ddd29710cb28f4d4fc37fc86c2ffdcf",
+        "b76c0c7eaf7aaf363cc4f825b797f7025ff993d201c8c6578a007c9db14fa43a",
+        "d6a616d13d803ded3c24fd7358be01e95e6ff85bd85290a7f4c980ef647afdbb",
+        "d6febe646397780a858c9b07882da4bfdb941952edfca5d83b0fdd5dd0ecec23"
+      ]
+    }
+  }
+}

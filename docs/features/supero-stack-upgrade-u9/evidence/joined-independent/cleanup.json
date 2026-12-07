@@ -1,0 +1,37 @@
+{
+  "containers": [],
+  "volumes": [],
+  "networks": [
+    "bridge",
+    "host",
+    "none"
+  ],
+  "test_image_tags": [
+    "supero-u6-runner:77834b2e671b",
+    "supero-u6-runner:da8b76313730",
+    "supero-u6-runner:efc1568c5147",
+    "supero-u6-runner:f1250fb06c2d",
+    "supero_u7_13ab80ac205b-backend:latest",
+    "supero_u7_13ab80ac205b-worker:latest",
+    "supero_u7_720f59ae4d91-backend:latest",
+    "supero_u7_720f59ae4d91-worker:latest",
+    "supero_u7_bd4ff4cfc3e8-backend:latest",
+    "supero_u7_bd4ff4cfc3e8-worker:latest"
+  ],
+  "measured": "2026-12-07T10:18:51.086366+00:00",
+  "private_profile_before_deletion": {
+    "name": "u8",
+    "status": "Running",
+    "arch": "aarch64",
+    "cpus": 4,
+    "memory": 9663676416,
+    "disk": 91268055040,
+    "runtime": "docker"
+  },
+  "private_profile_list_after_deletion": [],
+  "vm_socket_exists_after_deletion": false,
+  "private_vm_directory_exists_after_deletion": false,
+  "vm_delete_exit": 0,
+  "vm_delete_output_sha256": "5b0e24e47f9f69b9116a3a83dfe37deb6af0c9ab6d239af16c3f5743db169a62",
+  "deleted": "2026-12-07T10:19:36.365883+00:00"
+}

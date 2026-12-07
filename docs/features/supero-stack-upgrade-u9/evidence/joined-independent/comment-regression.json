@@ -1,0 +1,24 @@
+{
+  "source": "b40234a67fb2af18f85fe6d7e0e4b0561a4218d2",
+  "runner_image": "sha256:670ecd55ece17301ebad88f65336838750a32152ffa546dbb51478d82f07c631",
+  "node": "app/api/api_v1/routers/tests/test_comments.py::test_per_history_comments_group_replies_and_exclude_other_histories",
+  "test_sha256": "de5d63408f88664d0816caec5f485e87fc948f5a6a016e72835ee0a313ef2f90",
+  "rows": [
+    {
+      "postgres": "12",
+      "project": "supero_u6_b5b7376528ae",
+      "exit": 0,
+      "status": "1 passed, 1 warning in 0.06s",
+      "stdout_sha256": "310bfc462a086bfde08829c436c68fceb04f6c23424a834106af24fac8280c36",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "postgres": "19",
+      "project": "supero_u6_d1805cb0ade6",
+      "exit": 0,
+      "status": "1 passed, 1 warning in 0.06s",
+      "stdout_sha256": "310bfc462a086bfde08829c436c68fceb04f6c23424a834106af24fac8280c36",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

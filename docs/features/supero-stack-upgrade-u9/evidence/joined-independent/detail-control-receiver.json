@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "worker_id": "1ab05bab85c34f1ff7ad3476336b68edcb3780e1e25da172e53eba530ebbc7a9",
+  "sha256": "0af6185ece83c064a070ea47a9369dc7b67d3d11f776528352fd8dd8127d2c80",
+  "rows": [
+    {
+      "token": "u97d501d09e63ffollower",
+      "accepted": true
+    },
+    {
+      "token": "u97d501d09e63fauthor",
+      "accepted": true
+    },
+    {
+      "token": "u97d501d09e63fwriter",
+      "accepted": true
+    }
+  ],
+  "time": "2026-12-07T10:07:19.999566+00:00"
+}
