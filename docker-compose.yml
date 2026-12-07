@@ -52,13 +52,23 @@ services:
       - supero_net
 
   postgres:
-    image: postgres:12
+    image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
+    entrypoint: ["/bin/sh", "/usr/local/bin/supero-start-verified"]
+    command: ["postgres"]
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: 1234
       POSTGRES_DB: postgres
+      SUPERO_PG_VOLUME: ${SUPERO_PG19_VOLUME:?verified PG19 volume required}
     volumes:
-      - db-data:/var/lib/postgresql/data:cached
+      - pg19-data:/var/lib/postgresql
+      - pg-admission:/run/supero-admission:ro
+      - ./postgres/start-verified.sh:/usr/local/bin/supero-start-verified:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
     networks:
       - supero_net
 
@@ -70,8 +80,10 @@ services:
     environment:
       DATABASE_URL: postgresql://postgres:1234@postgres:5432/postgres
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
       - supero_net
 
@@ -87,8 +99,10 @@ services:
       PYTHONPATH: .
       DATABASE_URL: postgresql://postgres:1234@postgres:5432/postgres
     depends_on:
-      - postgres
-      - redis
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
     networks:
       - supero_net
 
@@ -145,7 +159,12 @@ services:
       - supero_net
 
 volumes:
-  db-data:
+  pg19-data:
+    external: true
+    name: ${SUPERO_PG19_VOLUME:?verified PG19 volume required}
+  pg-admission:
+    external: true
+    name: ${SUPERO_PG_ADMISSION_VOLUME:?independent admission volume required}
   redis-data:
   esdata:
   nginx-logs:
