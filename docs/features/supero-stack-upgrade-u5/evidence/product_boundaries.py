@@ -92,7 +92,8 @@ def ownership(client, port):
         other = db.scalar(select(User).where(User.username == "gap0writer"))
         other.fcm_token = entries[history]
         target = db.get(User, db.get(PushIntent,comment).recipient_id)
-        target.fcm_token = None
+        reassigned = db.scalar(select(User).where(User.username == "gap1writer"))
+        reassigned.fcm_token, target.fcm_token = target.fcm_token, None
         db.get(PushIntent,mention).expires_at = datetime.now(timezone.utc)-timedelta(seconds=1)
     worker = start_worker(port, "ownership")
     scanner = subprocess.Popen([sys.executable,"-m","app.worker","scan"],start_new_session=True)
@@ -111,7 +112,7 @@ def ownership(client, port):
                            "password":"synthetic-u1-password"})
         assert login.status_code == 200, login.status_code
         bearer = login.json()["access_token"]
-        response = client.patch("/api/user/fcm_token", json={"fcm_token":entries[history]},
+        response = client.patch("/api/v1/user/fcm_token", json={"fcm_token":entries[history]},
                                 headers={"Authorization":"Bearer "+bearer})
         assert response.status_code == 200, response.status_code
         wait_for(lambda: snapshot()[history]["state"] == "accepted","original recipient re-registered",20)
@@ -130,7 +131,10 @@ def main():
     thread.start()
     try:
         with TestClient(app) as client:
-            gaps = [gap(client,receiver.server_port,n) for n in range(3)]
+            gaps = []
+            for number in range(3):
+                gaps.append(gap(client,receiver.server_port,number))
+                Path("/tmp/u5-gap-receipts.json").write_text(json.dumps(gaps))
             owned = ownership(client,receiver.server_port)
         return dict(receive_gaps=gaps, eligibility=owned)
     finally:

@@ -1,5 +1,6 @@
 """Project both Compose worker restart policies onto one fresh G0 runner's private network."""
 import argparse
+from datetime import datetime
 import json
 from pathlib import Path
 import secrets
@@ -81,6 +82,8 @@ def main(token):
                     docker("cp",str(HERE/file),cid+":/app/"+dest)
                 docker("start",cid)
                 wait(lambda:"Consumer ready, boot=" in output(),"boot-specific probe",30)
+                first_start = state()["State"]["StartedAt"]
+                first_namespace = docker("exec",cid,"readlink","/proc/1/ns/pid")
                 if fault=="stall":
                     docker("exec",cid,"touch","/tmp/u5-arm-before-dispatch")
                 [intent] = driver("produce",prefix)
@@ -104,7 +107,8 @@ def main(token):
                 wait(redis_up,"Redis restart",15)
                 if fault=="dead":
                     docker("exec",cid,"kill","-KILL",child)
-                first_start = state()["State"]["StartedAt"]
+                else:
+                    assert not effects(), "pre-effect injection already produced an effect"
                 if overlay=="dev":
                     wait(lambda: not state()["State"]["Running"],"fenced stopped worker",105)
                     assert state()["RestartCount"] == 0
@@ -125,7 +129,12 @@ def main(token):
                     row=driver("status")[intent]
                 assert len(effects())==(2 if fault=="dead" else 1)
                 wait(lambda:pending()==[0,0,0],"empty QoS",15)
-                results[prefix]=dict(row=row, original=original, receipt=effects(), events=[r for r in rows if r["id"]==original],
+                replaced_at = state()["State"]["StartedAt"]
+                replacement_namespace = docker("exec",cid,"readlink","/proc/1/ns/pid")
+                assert replacement_namespace != first_namespace and replaced_at != first_start
+                if fault == "stall":
+                    assert effects()[0]["utc"] >= datetime.fromisoformat(replaced_at).timestamp()
+                results[prefix]=dict(old_namespace=first_namespace,new_namespace=replacement_namespace,row=row, original=original, receipt=effects(), events=[r for r in rows if r["id"]==original],
                                      first_start=first_start,replacement_start=state()["State"]["StartedAt"],
                                      restart=state()["RestartCount"],policy=restart,ready_seconds=ready-start,
                                      terminal_seconds=time.monotonic()-ready,pending=pending())

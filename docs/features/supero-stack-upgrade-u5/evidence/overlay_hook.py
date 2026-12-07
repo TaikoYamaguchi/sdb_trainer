@@ -16,4 +16,5 @@ if os.environ.get("SUPERO_TEST_MODE") == "1" and os.environ.get("U5_OVERLAY_FIXT
         if arm.exists():
             arm.unlink()
             Path("/tmp/u5-before-dispatch").write_text(task_id)
-            time.sleep(20)
+            # The fixture fences this entire process group while the parent is stalled.
+            time.sleep(180)

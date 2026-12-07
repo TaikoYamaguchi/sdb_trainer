@@ -18,7 +18,7 @@ class Recorder(Receiver):
         raw = self.rfile.read(int(self.headers["Content-Length"]))
         message = json.loads(raw)["message"]
         prefix = message["token"].removesuffix("follower")
-        row = dict(token=message["token"], time=time.monotonic(), accepted=True)
+        row = dict(token=message["token"], time=time.monotonic(), utc=time.time(), accepted=True)
         journal = Path("/tmp/u5-overlay-effects")
         existing = journal.read_text().splitlines() if journal.exists() else []
         with journal.open("a") as f:
