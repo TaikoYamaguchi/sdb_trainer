@@ -26,3 +26,7 @@ These intervals include the fault checks executed inside their respective bounda
 - **Scope.** No affected npm project was found. Flutter, npm, native/mobile, hosted provider, live infrastructure and production database suites were skipped. The synthetic run used a small single-cluster workload. The earlier intermediate failures included a missing Alembic import path, mixed Compose warning/JSON streams and missing extension-object recognition; the corrected runs exercised each path.
 
 The independent implementation review identifies the exact tested code, raw hashes, severity-ordered findings, their disposition and remaining operational limits. [Independent implementation review](implementation-review.md)
+
+### Focused migration tests
+
+The suite at `8fc5f5b5d341b4b0ad4792bb7d4fc87c78b7a170` also exercised two populated predecessor rows: SQL NULL in workout.routinedatas and a nonintegral exercises.modified_number. Both upgrades stopped with the expected diagnostic. The entire manifest and the 3de82dbf4ebd marker matched the state before each attempt. After correcting only the synthetic fixture rows, upgrade succeeded and retained the repaired values. The repeated full suite, six positive safety checks and paired HTTP comparisons passed.
