@@ -194,7 +194,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     final textPainter = TextPainter(
       text: textSpan,
       textDirection: TextDirection.ltr,
-      textScaleFactor: MediaQuery.of(context).textScaleFactor,
+      textScaler: TextScaler.linear(MediaQuery.of(context).textScaleFactor),
       maxLines: 5,
     );
     textPainter.layout(maxWidth: MediaQuery.of(context).size.width);
