@@ -237,7 +237,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
     var workoutProvider =
         Provider.of<WorkoutdataProvider>(context, listen: false);
     var userProvider = Provider.of<UserdataProvider>(context, listen: false);
-    void _editWorkoutCheck() async {
+    void submitWorkoutChanges() async {
       WorkoutEdit(
               user_email: userProvider.userdata.email,
               id: workoutProvider.workoutdata.id,
@@ -265,7 +265,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
             ),
             onPressed: () {
               workoutProvider.removeroutineAt(rindex);
-              _editWorkoutCheck();
+              submitWorkoutChanges();
               Navigator.of(context, rootNavigator: true).pop();
             },
             child: Text("삭제",
@@ -672,7 +672,7 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
   dynamic exProvider;
   dynamic userProvider;
 
-  void _postExerciseCheck() async {
+  void submitExerciseChanges() async {
     ExerciseEdit(
             user_email: userProvider.userdata.email,
             exercises: exProvider.exercisesdata.exercises)
@@ -804,7 +804,7 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                       index,
                       double.parse(exOnermController.text),
                       double.parse(exGoalController.text));
-                  _postExerciseCheck();
+                  submitExerciseChanges();
                   Navigator.of(context, rootNavigator: true).pop();
                 },
               ),

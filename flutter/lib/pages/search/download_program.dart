@@ -489,7 +489,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                       ))
                     : ListView.builder(
                         physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (BuildContext _context, int index) {
+                        itemBuilder: (BuildContext _, int index) {
                           var refinfo = uniqexinfo[uniqexinfo.indexWhere(
                               (element) =>
                                   element.name == inplandata[index].ref_name)];

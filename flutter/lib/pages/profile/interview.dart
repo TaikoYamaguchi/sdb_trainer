@@ -164,7 +164,7 @@ class _InterviewState extends State<Interview> {
       height: MediaQuery.of(context).size.height,
       child:
           Consumer<InterviewdataProvider>(builder: (builder, provider, child) {
-        var _interviewDatas = provider.interviewdataAll != null
+        var interviewEntries = provider.interviewdataAll != null
             ? provider.interviewdataAll.interviewDatas
             : [];
         return _userProvider.userdata != null
@@ -206,7 +206,7 @@ class _InterviewState extends State<Interview> {
                           ListView.separated(
                               controller: _pageController,
                               itemBuilder: (BuildContext _, int index) {
-                                if (index < _interviewDatas.length) {
+                                if (index < interviewEntries.length) {
                                   return SizedBox(
                                     width: MediaQuery.of(context).size.width,
                                     child: Padding(
@@ -218,7 +218,7 @@ class _InterviewState extends State<Interview> {
                                         children: [
                                           SizedBox(
                                             width: 40,
-                                            child: _interviewDatas[index]
+                                            child: interviewEntries[index]
                                                         .progress ==
                                                     "open"
                                                 ? const Icon(
@@ -227,7 +227,7 @@ class _InterviewState extends State<Interview> {
                                                     color: Color(0xFF26A943),
                                                     size: 28,
                                                   )
-                                                : _interviewDatas[index]
+                                                : interviewEntries[index]
                                                             .progress ==
                                                         "closed"
                                                     ? Icon(
@@ -247,7 +247,7 @@ class _InterviewState extends State<Interview> {
                                             child: GestureDetector(
                                               onTap: () {
                                                 _showInterviewDetailBottomSheet(
-                                                    _interviewDatas[index]);
+                                                    interviewEntries[index]);
                                               },
                                               child: Padding(
                                                 padding: const EdgeInsets.only(
@@ -267,7 +267,7 @@ class _InterviewState extends State<Interview> {
                                                       children: [
                                                         Expanded(
                                                           child: Text(
-                                                            _interviewDatas[
+                                                            interviewEntries[
                                                                     index]
                                                                 .title,
                                                             textAlign:
@@ -294,7 +294,7 @@ class _InterviewState extends State<Interview> {
                                                                     .only(
                                                                     right: 4.0),
                                                             child: Text(
-                                                              _interviewDatas[
+                                                              interviewEntries[
                                                                       index]
                                                                   .date
                                                                   .substring(
@@ -313,7 +313,7 @@ class _InterviewState extends State<Interview> {
                                                     LayoutBuilder(builder:
                                                         (context, constraints) {
                                                       final span = TextSpan(
-                                                          text: _interviewDatas[
+                                                          text: interviewEntries[
                                                                   index]
                                                               .content,
                                                           style: TextStyle(
@@ -338,7 +338,7 @@ class _InterviewState extends State<Interview> {
                                                                     .start,
                                                             children: [
                                                               Text(
-                                                                _interviewDatas[
+                                                                interviewEntries[
                                                                         index]
                                                                     .content,
                                                                 maxLines: 2,
@@ -366,7 +366,7 @@ class _InterviewState extends State<Interview> {
                                                             ]);
                                                       } else {
                                                         return Text(
-                                                          _interviewDatas[index]
+                                                          interviewEntries[index]
                                                               .content,
                                                           maxLines: 2,
                                                           overflow: TextOverflow
@@ -383,7 +383,7 @@ class _InterviewState extends State<Interview> {
                                                     Container(
                                                       child: Wrap(
                                                           children:
-                                                              _interviewDatas[
+                                                              interviewEntries[
                                                                       index]
                                                                   .tags
                                                                   .map<Widget>(
@@ -444,7 +444,7 @@ class _InterviewState extends State<Interview> {
                                       ),
                                     ),
                                   );
-                                } else if (_interviewDatas.length == 0) {
+                                } else if (interviewEntries.length == 0) {
                                   return Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 16),
@@ -455,7 +455,7 @@ class _InterviewState extends State<Interview> {
                                                       .primaryColorLight))));
                                 } else {
                                   _final_interview_id =
-                                      _interviewDatas[index - 1].id;
+                                      interviewEntries[index - 1].id;
                                   return Padding(
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 16),
@@ -482,7 +482,7 @@ class _InterviewState extends State<Interview> {
                                 );
                               },
                               shrinkWrap: true,
-                              itemCount: _interviewDatas.length + 1),
+                              itemCount: interviewEntries.length + 1),
                         ],
                       ),
                     ))
