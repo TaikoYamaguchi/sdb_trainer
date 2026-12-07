@@ -55,7 +55,7 @@ jobs:
           flutter --version
           flutter precache --ios
           flutter pub get --enforce-lockfile
-          echo 'b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca  pubspec.lock' | shasum -a 256 -c -
+          echo 'e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8  pubspec.lock' | shasum -a 256 -c -
           cd ios
           test ! -e Pods
           test -s Flutter/Generated.xcconfig
@@ -108,7 +108,7 @@ jobs:
           tail -4 "$log"
           cmp "$RUNNER_TEMP/receipt/Podfile.lock" ios/Podfile.lock
           cmp ios/Podfile.lock ios/Pods/Manifest.lock
-          echo 'b54a0c73d03e1e5dea8918f8f0722db7e87f960b27cfd22cdac663fd224a95ca  pubspec.lock' | shasum -a 256 -c -
+          echo 'e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8  pubspec.lock' | shasum -a 256 -c -
           cd ..
           python3 "$RUNNER_TEMP/verify_ios.py" iphoneos Release IOS
       - name: Save verification receipts
