@@ -96,3 +96,18 @@ Session `/root/g0_review` reviewed `0a115c1b736f3535307f7a5b271023c447ebf413`, t
 The render checks both project identities and remaps their coordination volume to a fresh token-scoped fixture volume. The backend mounts it read-only. The writer checks the project marker and volume mount, launches the checked PG19 admission script as a direct child and addresses only that child when forwarding the shutdown signal. Readiness SQL uses the earlier qualified, generated PGHOST/database. The request middleware holds an inode lock around ordinary transactional dispatch and performs no independent DB routing. The lock probe verifies its DB target before importing the engine and uses the returned synthetic media row's integer ID. Marker mutation and restoration use the inspected fixture PG container and its owned drain volume. Both HTTP probes target fixture Nginx. The unchanged DB guard continues to apply on each connection attempt.
 
 `PYTHONDONTWRITEBYTECODE=1 python3 scripts/u6_rehearsal.py negative` passed 58 plus six preconnection checks. This review did not start services, collect pytest, import the app, connect to a DB or test the timing windows. A separate compatibility observation was reported to the author. Historical `u6_rehearsal.py data` selects the current Compose entrypoint in check_admission but its manual container assembly currently mounts only the pre-U7 admission executable; the new drain executable and its inputs must be accounted for when reproducing that path.
+
+## Admission wrapper replay and pre-ready controls
+
+Session `/root/g0_review` reviewed commit `7b40fe3efc1ee29ba4d79599ffea4f1b71bfbf0e`, tree `4afe8037f418b59a128f98a4432591f12a9d230d`. **Approved for U6 data and U7 dev, prod and standalone pytest in the qualified local fixtures. No unresolved G0 blocker.** All 14 source files matched manifest SHA256 `bc83351d9626dc44abd9657e3b60fa8670d57abfa35f7f1a87c3798115229e9f`.
+
+| Revised boundary | Raw SHA256 |
+| --- | --- |
+| scripts/u6_rehearsal.py | f85e515212cf0d9a6ce45ad3c5c51e8af1125bf0e0cef331147656873a02f2bf |
+| scripts/postgres-drain.sh | dd76195e03bc152da7cd1e4333eadfff36ee3cf3d57b3d14fc26b2506c33d647 |
+| scripts/u7_checks.py | 56a19ab0a496e26cf43dfd933924042df6ce07a540a9272eff0a6bfb0b5533ab |
+| scripts/u7_drain_checks.py | 59a7351be80fb92da6de995f661d1d21ffa6b026a64998eb189f04a21d12f68b |
+
+U6 data runs its preconnection checks and prepares its sanitized runner before creating the synthetic source and separate restore/rollback clusters. Its manual candidate container now selects the actual resolved entrypoint, checks both script sources, mounts them read-only, supplies its allocated alias, database and fixture credentials, and provides a separate coordination tmpfs. The existing admitted cluster volume, independent approval volume and owner checks remain in place. Waiting for the authenticated startup marker qualifies the intended path, pending the actual restore replay.
+
+The U7 pre-ready control has network mode none, three fresh tmpfs mount points and a slow synthetic child. Its stop and cleanup target the returned container ID. The crossed-mount controls bind a newly created directory under the private run directory and expect it to remain empty. The supervisor compares the coordination, data and admission directory identities before writing a marker. During pre-ready cancellation it signals the child it launched. I ran `bash -n scripts/postgres-drain.sh` and `PYTHONDONTWRITEBYTECODE=1 python3 scripts/u6_rehearsal.py negative`; shell syntax and all 64 preconnection checks passed. This review executed no DB, container, application or pytest operation. Runtime signal timing, restored data and request continuity remain separate checks.

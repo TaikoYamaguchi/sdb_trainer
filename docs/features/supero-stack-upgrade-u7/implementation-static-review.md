@@ -67,3 +67,70 @@ The following five paths changed since the preceding report. Other reviewed inpu
 | docs/features/supero-stack-upgrade-u7/evidence/client.py | `1f609fa445cf303cc603c6077ab88138e44a51087c31616addbb7114b1a8f744` |
 | scripts/u6_rehearsal.py | `d93e0579ce2fbdeb66c9a119eb55b78fd069186174536af62e7621c492d13285` |
 | scripts/u7_checks.py | `230acf4b9bac2d1dfecaccf63397897ee020df663f5d9a0ae519eed42085f43d` |
+
+## Planned PostgreSQL stop implementation
+
+**Changes requested** at `0a115c1b736f3535307f7a5b271023c447ebf413`, tree `bdb1c9d40f281b44d2dfb4b9c14c20050fa772da`. Reviewer session `/root/plan_review`. The review covers the revised spec and plan, coordinator, request middleware, runtime/fixture configuration, and existing U6 restore replay.
+
+1. **P1, U6 qualification command is broken.** `scripts/u6_rehearsal.py data` calls `check_admission` at line 457. At lines 598–609 it obtains the *current* Compose entrypoint and builds a test container with the existing U6 script and data/control mounts. The new entrypoint attempts to execute /usr/local/bin/supero-postgres-drain, which that container never mounts. The corresponding coordination project, volume and readiness inputs are absent too. Even its first expected U6 refusal cannot produce the intended diagnostic. Adapt this existing caller to test the wrapped Compose path with owned resources or explicitly preserve the standalone U6 guard coverage and test the active wrapped path separately. Retain the existing clean/mismatched/revoked/restart and authenticated read/write cases, then rerun the documented data rehearsal.
+2. **P1, an ordinary stop can miss the pre-ready child.** The supervisor starts the admission shell as a background command. A noninteractive shell with job control disabled initially ignores SIGINT in such a child. If TERM arrives while that child is still in the admission/vendor shell, lines 26–35 deliver SIGINT once and disable further TERM/INT handling; lines 61–67 then wait. The child can go on to exec a postmaster after that early signal, leaving Docker to kill it on escalation. A local shell-only control ran a background /bin/sh that signalled itself with SIGINT and continued to normal exit. Correct signal delivery across the guard-to-postmaster transition and exercise a controlled pre-ready stop. Record bounded child exit without escalated kill while admission remains closed.
+3. **P2, crossed coordination mount can be modified before refusal.** Lines 11–23 use mountpoint and project-file tests. A second mount of the configured PG data or admission volume is still a mountpoint. On an empty crossed volume the coordinator can write project.lock before the child guard is invoked. Before changing any file, compare the mount root device/inode with both U6 volume roots. Test an owned empty crossed target and verify its inventory is identical after refusal.
+
+For an established healthy server with correctly installed mounts, the shared file descriptor spans creation, middleware commit/rollback and session close. The close-before-exclusive ordering fences a newly arriving HTTP owner until the next authenticated startup. API waits use a monotonic timeout and nonblocking locks with descriptor close on exit. The fixture holds an independent row lock, sends two real proxy requests, checks a changed postmaster identity, two committed increments and signal-stage timestamps, and independently times an admission-only 503. These observations need independent execution at the corrected revision. The existing U6 restore runbook remains an active verification entry point.
+
+**Verification limits.** Inspected committed Git objects and the supplied raw manifest. The shell-only signal control used no PostgreSQL or container. No application import, pytest, service start, database operation or deployment was performed in this review. Runtime recovery, timing, resource cleanup and qualified restart behavior await independent receipts.
+
+The supplied 13-path manifest has SHA256 `b5676ff3c61ef657c3bd9a88327811a365d4f6f6caa77afd7a7210af8b52f1c2`; every listed digest matched its committed bytes. Additional rows cover the amendment and changed implementation artifacts.
+
+| Input | SHA256 |
+| --- | --- |
+| backend/app/core/request_drain.py | `c7fe26900c42fe7e05927711bd92465a87f4f35a3fea078c18bd0833e0f77cbe` |
+| backend/app/db/session.py | `6e6d91433b5109e2f85dafe742ba4dbf84fa6fb47ca5c93873aa6b99ec7dae51` |
+| backend/app/main.py | `a6d437b89857681ade541afdff27ae92d63db8928a4f1375ef9e3aa63e3aa6e0` |
+| docker-compose.dev.yml | `799f932e77cc3d0f3d6b602c59a7a544828d2515a60ad47fe782898012d06471` |
+| docker-compose.prod.yml | `528dd69c282ea05ff034b958d6cefc9f155d0b0cbdf086203c8ab07032b5f883` |
+| docker-compose.yml | `1835ed3f66f94a78e5bf7ec5399026752a7c99b284a84f546fe2b51a85d56e4d` |
+| docs/features/supero-stack-upgrade-u7/plan-validation.yaml | `55a5596bd7c31fb33eb98c778642c0907a35703558514bc73c0e64be2488ad48` |
+| docs/features/supero-stack-upgrade-u7/plan.md | `ed75862b91261983d73beb974bcd9bbc39fd205def19c728d8a008c77c963073` |
+| docs/features/supero-stack-upgrade-u7/runbook.md | `e3677c18cbe416a4d126346045304181e0008b00d6261e3e9a89b7fa4ec6cbf9` |
+| docs/features/supero-stack-upgrade-u7/spec.md | `926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722` |
+| postgres/start-verified.sh | `56974bf778c8a91135ee3066f20942349ac64f4c6665f776760cd704be79bc26` |
+| scripts/postgres-drain.sh | `f52a0b1f854b7c2502897470cb475819c7746a4788cd15b269055df5e2fb1f65` |
+| scripts/u0_baseline.py | `62f3eda77c2cfbeeebf96d4a0b4b4030a565159da05d4ac03281ad5ef634f896` |
+| scripts/u0_negative.py | `64e9e8b716de8c240c07f69e9d1baa66084a6fdc6e72a6586e203fa6b7baf1d6` |
+| scripts/u6_rehearsal.py | `d93e0579ce2fbdeb66c9a119eb55b78fd069186174536af62e7621c492d13285` |
+| scripts/u7_checks.py | `905e69f76f1090b9d88b465b88bf86002d160eba236a524895f5cee1f7800c1c` |
+| scripts/u7_drain_checks.py | `832d31fdd192def77166370aaede7c665cd5709d5bf66ebb7d9d79baedc800b7` |
+| scripts/u7_stack.py | `28720f4237251811a0d0c4baaf5909b826dbc88bc33c2c8dd97a1f4572e0efbe` |
+
+## Re-review of the corrected PostgreSQL supervisor and rehearsal
+
+**Approved for static implementation review. No outstanding static findings.** Session `/root/plan_review` evaluated `7b40fe3efc1ee29ba4d79599ffea4f1b71bfbf0e`, tree `4afe8037f418b59a128f98a4432591f12a9d230d`, against the U7 contracts and the three preceding findings.
+
+1. The U6 data rehearsal now resolves both reviewed scripts from each overlay, checks the wrapper and project identity, and mounts both scripts into its owned test container. It supplies a distinct private coordination tmpfs, the configured stop signal, and the generated test host, DB and credentials. A valid restart waits for authenticated readiness publication, then exercises a real application transaction and the retired bootstrap-login refusal. The old invalid receipt, crossed identity, revocation and stale digest cases remain. A complete independent U6 data replay on this revision is required for runtime qualification.
+2. During pre-ready shutdown the supervisor repeatedly signals the direct child. A guard/entrypoint shell receives TERM and a process that has become postgres receives INT, covering the transition before the postmaster installs its own handler. Once already ready, the coordinator still withdraws acceptance, acquires the exclusive lock, delivers fast shutdown, and reaps the child. The no-network control substitutes a startup shell that ignores INT and announces when it is running; normal Docker stop must finish within its eight-second grace, with the container stopped, a nonzero exit other than 137, and no OOM kill.
+3. The supervisor compares device and inode of the coordination directory with both PostgreSQL volume roots before creating or removing anything. Both crossed controls map the same fresh directory to two locations. The test requires the expected startup refusal and verifies the original directory is empty afterward.
+
+The production HTTP admission and transaction-holding middleware are unchanged from the preceding static inspection. This re-review used Git objects, the committed fixture definitions and the raw hash manifest only. It did not run Docker, PostgreSQL, pytest or the startup controls. The actual U6 restore, two U7 overlay controls, exact timings, issued signals, request/row counts and cleanup belong to independent runtime verification.
+
+The 14 entries in the supplied manifest all matched the committed bytes. Manifest SHA256 is `bc83351d9626dc44abd9657e3b60fa8670d57abfa35f7f1a87c3798115229e9f`. Additional rows identify reviewed documentation.
+
+| Input | SHA256 |
+| --- | --- |
+| backend/app/core/request_drain.py | `c7fe26900c42fe7e05927711bd92465a87f4f35a3fea078c18bd0833e0f77cbe` |
+| backend/app/db/session.py | `6e6d91433b5109e2f85dafe742ba4dbf84fa6fb47ca5c93873aa6b99ec7dae51` |
+| backend/app/main.py | `a6d437b89857681ade541afdff27ae92d63db8928a4f1375ef9e3aa63e3aa6e0` |
+| docker-compose.dev.yml | `799f932e77cc3d0f3d6b602c59a7a544828d2515a60ad47fe782898012d06471` |
+| docker-compose.prod.yml | `528dd69c282ea05ff034b958d6cefc9f155d0b0cbdf086203c8ab07032b5f883` |
+| docker-compose.yml | `1835ed3f66f94a78e5bf7ec5399026752a7c99b284a84f546fe2b51a85d56e4d` |
+| docs/features/supero-stack-upgrade-u7/g0-review.md | `d374220a8025e7ed718732d799cc424ae58c30564dd0564152a88ba2b638407d` |
+| docs/features/supero-stack-upgrade-u7/plan.md | `ed75862b91261983d73beb974bcd9bbc39fd205def19c728d8a008c77c963073` |
+| docs/features/supero-stack-upgrade-u7/spec.md | `926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722` |
+| postgres/start-verified.sh | `56974bf778c8a91135ee3066f20942349ac64f4c6665f776760cd704be79bc26` |
+| scripts/postgres-drain.sh | `dd76195e03bc152da7cd1e4333eadfff36ee3cf3d57b3d14fc26b2506c33d647` |
+| scripts/u0_baseline.py | `62f3eda77c2cfbeeebf96d4a0b4b4030a565159da05d4ac03281ad5ef634f896` |
+| scripts/u0_negative.py | `64e9e8b716de8c240c07f69e9d1baa66084a6fdc6e72a6586e203fa6b7baf1d6` |
+| scripts/u6_rehearsal.py | `f85e515212cf0d9a6ce45ad3c5c51e8af1125bf0e0cef331147656873a02f2bf` |
+| scripts/u7_checks.py | `56a19ab0a496e26cf43dfd933924042df6ce07a540a9272eff0a6bfb0b5533ab` |
+| scripts/u7_drain_checks.py | `59a7351be80fb92da6de995f661d1d21ffa6b026a64998eb189f04a21d12f68b` |
+| scripts/u7_stack.py | `28720f4237251811a0d0c4baaf5909b826dbc88bc33c2c8dd97a1f4572e0efbe` |
