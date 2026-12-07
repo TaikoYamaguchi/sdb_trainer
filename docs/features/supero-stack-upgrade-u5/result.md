@@ -89,3 +89,7 @@ The comparison base is the fetched U4 merge `5052a8a1979d1bfe7104181bef20de2a05f
 ## Verification limits
 
 U5 qualifies the isolated async paths on the measured candidate. A production service-account grant, live FCM acceptance, device display, loaded multiworker deployments, abrupt host/storage loss, deployed Redis persistence and a production drain were outside this run. The longer shared user-registry lock can delay user writes for a bounded send. Rollout requires the operator to verify actual storage, capacity, compatibility and license suitability. U4's separate progression decision and the previous U1 HTTPX intermediate pin remain scoped to their recorded decisions. The U9 final checks and U6's dependency on an actual reviewed U5 merge remain open.
+
+## Draft pull request
+
+[Draft PR #21](https://github.com/TaikoYamaguchi/sdb_trainer/pull/21) targets `master`. The [independent branch review](final-branch-review.md) records the resolution of both Redis persistence findings. The reproduction commands, cutover checks and limits above are specific to U5 and are kept with this feature. The final independent review of the published PR head is recorded on [issue #10](https://github.com/TaikoYamaguchi/sdb_trainer/issues/10).
