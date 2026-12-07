@@ -729,7 +729,25 @@ def run_suite(directory):
             assert migration.sql("SELECT version_num FROM u6_extra") == "conflict"
         migration.sql(undo)
 
+    for seed, reason, fix in (
+        ("INSERT INTO workout(user_email,routinedatas,date) VALUES ('null-fixture@example.invalid',NULL,'2026-01-02')",
+         b"incompatible null in workout.routinedatas",
+         "UPDATE workout SET routinedatas='[]' WHERE user_email='null-fixture@example.invalid'"),
+        ("INSERT INTO exercises(user_email,exercises,date,modified_number) VALUES "
+         "('fraction-fixture@example.invalid','[]','2026-01-02',3.5)",
+         b"outside the integer contract",
+         "UPDATE exercises SET modified_number=3 WHERE user_email='fraction-fixture@example.invalid'"),
+    ):
+        migration.sql(seed)
+        unchanged = manifest(migration)
+        rejected = migration.app("alembic", "upgrade", "head", check=False)
+        assert rejected.returncode and reason in rejected.stderr
+        assert migration.sql("SELECT version_num FROM alembic_version") == "3de82dbf4ebd"
+        identical(unchanged,manifest(migration))
+        migration.sql(fix)
     migration.app("alembic", "upgrade", "head")
+    assert migration.sql("SELECT routinedatas::text FROM workout WHERE user_email='null-fixture@example.invalid'") == "[]"
+    assert migration.sql("SELECT modified_number FROM exercises WHERE user_email='fraction-fixture@example.invalid'") == "3"
     assert migration.sql("SELECT version_num FROM version") == "conflict"
     migration.clear()
     fresh = new("fresh", PG19)
@@ -746,7 +764,8 @@ def run_suite(directory):
     refused = fresh.app("alembic", "upgrade", "head", check=False)
     assert refused.returncode and b"missing=['push_attempt']" in refused.stderr
     identical(damaged, manifest(fresh))
-    report["refused_layouts"] = ["unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "purge at predecessor and head"]
+    report["refused_layouts"] = ["unrecognized view", "additional schema/table", "current head without push_attempt", "duplicate version rows", "incompatible JSON NULL", "lossy float-to-integer conversion",
+                                "purge at predecessor and head"]
     fresh.clear()
     for label, pg in (("pg12",PG12),("pg19",PG19)):
         captures[label] = {}
