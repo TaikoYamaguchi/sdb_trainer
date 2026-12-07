@@ -3,43 +3,44 @@ taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
 result: approved
 summary: |
-  No unresolved plan blocker. The joined-fixture section selects a dedicated PJ-local Colima u8 engine with the original checked U8 socket and engine identity and one mounted private share. U6/U7 use an explicit same-daemon transport on fresh synthetic inputs. Standalone endpoint admission remains intact and the same stored inode, cluster and snapshot identity survive the handoff. It specifies the writer fence, closed membership, three ownership ledgers, failure cleanup by inspected immutable IDs and preservation on an ownership mismatch.
-  Low clarification for implementation. The test observer must execute through an existing allowed service as specified. Record that service identity so the mention of an observer on the private network cannot be mistaken for permission to attach a tenth container.
-  Independent reviewer /root/u9_plan_review verified current plan and spec bytes at a32ed4e6a6dff8064a5c8e8dfdd5b3a9a894f468, the endpoint change since fd0d889bf839c37ca834641c962b9a3a5ec3eca4, U0/U7 endpoint and membership guards, U8 receipt and lifecycle, and source U9 requirements. The previous review is retained in Git history. Verdict covers implementation planning. Runtime results, device/provider evidence, operational inventory/objectives, auxiliary usage and readiness remain open.
+  No unresolved plan blocker. The corrective section identifies the failing U8 control and authorization for two existing mobile contracts and one scoped package update. Its feed comparison uses an immutable draft, server-owned history ID and account, ordered provable attachments, one mutation, and guarded cache/UI publication. The timer action uses the authenticated messenger, existing restore operation and session epoch while retaining the saved workout and index. Both have real-widget tests covering success, uncertainty, disposal and changed account/session.
+  The CI amendment addresses the precise outstanding P1. Required case membership must come from an independent expectation and each actual outcome from the hashed member receipt. Counts, failed/skipped/missing child cases and duplicate or substituted IDs are verified independently of the aggregate matrix. Manual decisions and hardware/provider qualifications keep their own oracles. Implementation of these repairs is still pending at this revision.
+  Low clarification for the joined runtime: name the existing service used as the docker-exec observer in the measurement receipt. Closed nine-service membership already constrains the choice.
+  Independent reviewer /root/u9_plan_review verified commit fc3e398c0d80a701c36c4240f4467fd0865c4042, both artifact digests, the patch against a32ed4e6, and issue #14 comments 7477182012, 7477329324 and 7477251810 including the follow-up verifier finding. Compared the plan with existing recovery probes, login timer restore flow, the checker and the frozen file-picker input and proposed candidate. Approval covers planning. Fresh product assertions, six-version lock diff, native builds/rechecks, gate negatives, independent receipts and all remaining operational gates require separate evidence.
 dimensions:
   - name: correctness
     earned: 30
     max: 30
-    evidence: ["plan.md steps 3–6 and Joined fixture ownership", "scripts/u7_stack.py:48", "scripts/u8_fixture.py:40", "scripts/u8_fixture.py:203", "U8 runbook admission record"]
-    deductions: "Full credit. The endpoint and same-store handoff are explicit and consistent with the original guards and immutable U8 receipt."
+    evidence: ["plan.md corrective section and steps 2–5", "issue #14 comments 7477182012 and 7477329324", "scripts/u9_gate.py validate", "flutter/lib/pages/login/login.dart _restoreWorkoutTimer"]
+    deductions: "Full credit. The amended requests, implementable positive outcomes and exact historical control agree with the authorized correction."
   - name: contracts
     earned: 25
     max: 25
-    evidence: ["plan.md steps 1–5 and last paragraph", "scripts/u7_stack.py:256", "scripts/u8_fixture.py:161", "spec.md Required gate observations"]
-    deductions: "Full credit. Same-engine bootstraps and independent ledgers preserve the ownership boundary. Mobile, push, data and CI outcome contracts have identifiable inputs and observations."
+    evidence: ["plan.md corrective section", "issue #14 comment 7477251810 follow-up", "spec.md Required gate observations", "U4 plan B2 and timer restoration"]
+    deductions: "Full credit. Ownership and lifecycle fences, exact comparison identity, no replay, candidate-specific native evidence and receipt-derived statuses are explicit."
   - name: failure_handling
     earned: 20
     max: 20
-    evidence: ["plan.md steps 3, 5–7 and Joined fixture ownership", "scripts/u7_stack.py:265", "scripts/u8_fixture.py:288"]
-    deductions: "Full credit. Pre-mutation refusals and verified teardown cover both successful and partial joined startup; post-write reconciliation and unverified external gates remain explicit."
+    evidence: ["plan.md corrective section and Joined fixture ownership", "evidence/mobile/u9_feed_recovery_test.dart", "evidence/mobile/u9_login_timer_test.dart", "issue #14 comments 7477182012 and 7477251810"]
+    deductions: "Full credit. The plan addresses unknown attachment identity, unavailable authoritative reads, stale UI, duplicate retry, and inconsistent executable receipts."
   - name: testability
     earned: 14
     max: 15
-    evidence: ["plan.md steps 2–6 and last paragraph", "scripts/build.sh", "U8 result.md", "spec.md G6"]
-    deductions: "One point for the unspecified identity of the existing integration client service. The closed membership, use of docker exec and individual container IDs make this a bounded implementation detail."
+    evidence: ["plan.md steps 2–6 and corrective section", "issue #14 comment 7477329324 six-version published candidate", "scripts/u9_gate.py validate"]
+    deductions: "One point for leaving the existing joined-client service identity to the implementation receipt. Named mobile and verifier regressions, candidate locks and rebuilt native products otherwise provide testable oracles."
   - name: scope
     earned: 10
     max: 10
-    evidence: ["plan.md introduction and steps 1, 4, 6, 7", "supero-stack-upgrade_phase_plan.md U9"]
-    deductions: "Full credit. Only synthetic verification and handoff are authorized until confirmed lab inputs are available."
+    evidence: ["plan.md introduction, Joined fixture ownership and corrective section", "issue #14 comments 7477182012 and 7477329324", "U9 original phase contract"]
+    deductions: "Full credit. The owner-authorized recovery and package changes preserve the historical control. Device, external provider, operational and release decisions remain gated."
 score: 99
 blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: 373610de18453e2e9e15df7ff9a964e99a5e6c873747dd00738fbc4daf5caf87
+    sha256: 5163da1ded4d19c7a705ea7148fc97319c0e5c39936950d648e344cff5b37e3c
   - path: docs/features/supero-stack-upgrade-u9/spec.md
     sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The private-engine revision resolves the shared-disk limit without moving an admitted store or loosening standalone guards. A low-level observer naming clarification remains."
+  summary: "The amended plan incorporates the two observed recovery failures, compatible picker refresh and receipt-status disagreement. No unresolved correction-plan defect was identified."
