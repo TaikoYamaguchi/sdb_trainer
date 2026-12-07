@@ -81,6 +81,8 @@ class Stack(Fixture):
             "3",
             "-subj",
             "/CN=U8-" + self.token,
+            "-addext",
+            "keyUsage=critical,keyCertSign,cRLSign",
         )
         ssl(
             "req",
@@ -113,6 +115,8 @@ class Stack(Fixture):
             )
             (d / "extensions").write_text(
                 f"subjectAltName=DNS:{service},DNS:localhost\nextendedKeyUsage=serverAuth\n"
+                "basicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\n"
+                "authorityKeyIdentifier=keyid:always\nsubjectKeyIdentifier=hash\n"
             )
             ssl(
                 "x509",
