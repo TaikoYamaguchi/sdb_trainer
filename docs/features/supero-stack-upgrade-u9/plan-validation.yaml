@@ -3,44 +3,44 @@ taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
 result: approved
 summary: |
-  No unresolved plan blocker. The corrective section identifies the failing U8 control and authorization for two existing mobile contracts and one scoped package update. Its feed comparison uses an immutable draft, server-owned history ID and account, ordered provable attachments, one mutation, and guarded cache/UI publication. The timer action uses the authenticated messenger, existing restore operation and session epoch while retaining the saved workout and index. Both have real-widget tests covering success, uncertainty, disposal and changed account/session.
-  The CI amendment addresses the precise outstanding P1. Required case membership must come from an independent expectation and each actual outcome from the hashed member receipt. Counts, failed/skipped/missing child cases and duplicate or substituted IDs are verified independently of the aggregate matrix. Manual decisions and hardware/provider qualifications keep their own oracles. Implementation of these repairs is still pending at this revision.
-  Low clarification for the joined runtime: name the existing service used as the docker-exec observer in the measurement receipt. Closed nine-service membership already constrains the choice.
-  Independent reviewer /root/u9_plan_review verified commit fc3e398c0d80a701c36c4240f4467fd0865c4042, both artifact digests, the patch against a32ed4e6, and issue #14 comments 7477182012, 7477329324 and 7477251810 including the follow-up verifier finding. Compared the plan with existing recovery probes, login timer restore flow, the checker and the frozen file-picker input and proposed candidate. Approval covers planning. Fresh product assertions, six-version lock diff, native builds/rechecks, gate negatives, independent receipts and all remaining operational gates require separate evidence.
+  Findings in severity order. No blocking plan defect. Low: the amendment identifies the new Darwin version and selective lock but leaves the expected new byte digest in the operator evidence. This report binds it explicitly. The joined-runtime observer service remains an implementation receipt detail.
+  Independent reviewer /root/u9_plan_review examined commit 04f600857e3690f9d9c4820a3d683755740bb5e9, exact plan and spec below, and the diff from fc3e398c0d80a701c36c4240f4467fd0865c4042. Only the final plan paragraph was added. The original U8 control, issue #14 owner dispositions 7477182012 and 7477329324, separate CI correction 7477251810, and independent requirements remain in force. Issue comments 7477942560 and 7477957953 document the native failure and narrow follow-up within the previously authorized picker upgrade.
+  GitHub Actions run 47790349787 at dbf38461c509218c6e45993e828c3be359e74a22 failed at Android release compilation, job 146530764152. Its kernel log explicitly reports FilePickerDarwin.saveFile missing allowedExtensions from FilePickerPlatform.saveFile 4.4.0. Independently downloaded exact public archives matched official and locked digests. Darwin 2.5.2 lacks the parameter and declares interface ^4.2.0. Darwin 2.6.0 implements the parameter, declares ^4.4.0 and remains inside file_picker 13.5.0's ^2.4.3 range. The exact 2.6.0 archive SHA-256 is c35394871f095d277bfd44b6c97ab2f9318707a30b42cfe809aa776cea143cf0. The Darwin podspec SHA-256 in both archives is ba2d6927d890743a3580156f87ec2efbe1eab77af1b82c67525f8a72957e29d7. The existing Podfile.lock SHA-256 is 842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92.
+  The source lock and the operator solve each contain 239 packages. The full diff changes only the transitive Darwin version and archive digest, from lock SHA-256 e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8 to e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab. The audit diff SHA-256 is 35f143635b206faebd0c2e1759da70e23884e124eb102d106b70a8f1d07e8abb. The old/new operator probe exits were 1/0, observed in darwin-result.json SHA-256 bc74138c38d400d7816f82a988acd168019467681fef056af540e0b7098e8602. The verifier independently checked the source signatures and archive bytes. A fresh native compile, enforced resolve, app suite, freeze, advisory review and platform qualification remain future evidence. Approval covers implementation readiness of the plan.
 dimensions:
   - name: correctness
     earned: 30
     max: 30
-    evidence: ["plan.md corrective section and steps 2–5", "issue #14 comments 7477182012 and 7477329324", "scripts/u9_gate.py validate", "flutter/lib/pages/login/login.dart _restoreWorkoutTimer"]
-    deductions: "Full credit. The amended requests, implementable positive outcomes and exact historical control agree with the authorized correction."
+    evidence: ["plan.md final paragraph and earlier correction", "Actions 47790349787/application 146530764152", "pub.dev exact archives for file_picker_darwin 2.5.2 and 2.6.0, file_picker 13.5.0, file_picker_platform_interface 4.4.0"]
+    deductions: "Full credit. The minimal supported transitive update resolves the observed Dart method mismatch and the plan requires native compilation as acceptance."
   - name: contracts
     earned: 25
     max: 25
-    evidence: ["plan.md corrective section", "issue #14 comment 7477251810 follow-up", "spec.md Required gate observations", "U4 plan B2 and timer restoration"]
-    deductions: "Full credit. Ownership and lifecycle fences, exact comparison identity, no replay, candidate-specific native evidence and receipt-derived statuses are explicit."
+    evidence: ["plan.md steps 1–5 and corrective section", "issue #14 comments 7477182012, 7477329324, 7477251810 and 7477942560", "approved spec Required gate observations"]
+    deductions: "Full credit. The direct graph, interface, Pod spec bytes, two mobile recovery contracts, U5 send semantics and independent CI member expectations keep their original boundaries."
   - name: failure_handling
     earned: 20
     max: 20
-    evidence: ["plan.md corrective section and Joined fixture ownership", "evidence/mobile/u9_feed_recovery_test.dart", "evidence/mobile/u9_login_timer_test.dart", "issue #14 comments 7477182012 and 7477251810"]
-    deductions: "Full credit. The plan addresses unknown attachment identity, unavailable authoritative reads, stale UI, duplicate retry, and inconsistent executable receipts."
+    evidence: ["plan.md final paragraph", "Actions 47790349787 and 47790349749", "operator Darwin registration probe 1/0", "plan.md Joined fixture ownership"]
+    deductions: "Full credit. The six-archive graph and native failure are retained. Release recompilation and requalification are mandatory before any affected pass. Earlier recovery and ownership failure paths remain specified."
   - name: testability
-    earned: 14
+    earned: 13
     max: 15
-    evidence: ["plan.md steps 2–6 and corrective section", "issue #14 comment 7477329324 six-version published candidate", "scripts/u9_gate.py validate"]
-    deductions: "One point for leaving the existing joined-client service identity to the implementation receipt. Named mobile and verifier regressions, candidate locks and rebuilt native products otherwise provide testable oracles."
+    evidence: ["plan.md steps 2–6 and native amendment", "darwin-lock.diff and both actual locks", "native CI enforced-lock checks and separate Podfile.lock checks"]
+    deductions: "One point each for leaving the new expected lock digest in the operator packet and the existing joined-client observer identity to its eventual receipt. The tests otherwise specify independently checkable inputs, outcomes and affected platforms."
   - name: scope
     earned: 10
     max: 10
-    evidence: ["plan.md introduction, Joined fixture ownership and corrective section", "issue #14 comments 7477182012 and 7477329324", "U9 original phase contract"]
-    deductions: "Full credit. The owner-authorized recovery and package changes preserve the historical control. Device, external provider, operational and release decisions remain gated."
-score: 99
+    evidence: ["plan.md original source and correction paragraphs", "issue #14 author comments 7477329324, 7477942560 and 7477957953", "public umbrella and interface constraints"]
+    deductions: "Full credit. A single transitive public release fits the authorized compatible picker correction. Deployment, credentials, operational G5 and all other U9 gates retain their own decisions."
+score: 98
 blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: 5163da1ded4d19c7a705ea7148fc97319c0e5c39936950d648e344cff5b37e3c
+    sha256: bebd4be7cbe6c3f67d0077098650de948290d24d6824fbd95258bee3aaa5aa80
   - path: docs/features/supero-stack-upgrade-u9/spec.md
     sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The amended plan incorporates the two observed recovery failures, compatible picker refresh and receipt-status disagreement. No unresolved correction-plan defect was identified."
+  summary: "The prior six-archive lock failed on native registration. The reviewed amendment specifies a compatible one-entry transitive correction and fresh native and package verification."
