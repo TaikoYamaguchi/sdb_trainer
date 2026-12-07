@@ -1,0 +1,52 @@
+version: 1
+taskId: supero-stack-upgrade-u7
+phaseId: tech_spec_validate
+result: needs_revision
+summary: |
+  P1 / blocker. U7 spec lines 3, 26 and 28 require readable uploads across restart and exercise backend replacement. The production backend has no media volume. The development backend uses the whole ./backend bind. The video router stores bytes in /app/app/videos and the database stores an absolute path. No media directories are tracked and the video writer only creates BASE_DIR when missing. A fresh production image can fail its first upload or a replacement can retain the row and lose the file. A fixture-only directory or persistent mount can mask both failures. Specify product storage and initialization in each overlay, how existing files are preserved before a mount hides the writable layer or dev tree, when unknown migration state blocks cutover, and how rollback retains writes. Require a real upload before recreation followed by reading the same row and identical bytes from the replacement through Nginx.
+  
+  P1 / blocker. Lines 21 and 29 require retaining an existing pgAdmin account/store and retaining a compatible copy for rollback. Neither overlay nor base specifies its data volume. The frozen image declares /var/lib/pgadmin as a volume. A fresh anonymous volume can initialize a second store under the same configured bootstrap identity. A first-login-only test still passes after losing server registrations. Specify the storage selection and bootstrap boundary for fresh installations versus existing ones, fail-closed handling of an unknown target before cutover, and a two-start registered-server/account check across replacement on the same volume. Preserve the prior compatible copy for rollback. Both changes can be specified and qualified using only synthetic data.
+
+  Independent reviewer session /root/spec_review. Git object and on-disk reviewed bytes match at e1a935c2120fddffb48f2464d8ae9179846b2ae4, parent 4aa8afd20351362ce2c3f636977f9c01d5471cc8. GitHub reports PR 22 MERGED to master at that parent. The current total spec/phase plan hashes match spec line 3. Checked configuration, source code, baseline and local ARM64 image metadata. Static readiness review only. Did not start any service, access a database, collect pytest or verify runtime compatibility, deployment topology or old production volume identity.
+dimensions:
+  - name: correctness
+    earned: 27
+    max: 30
+    evidence:
+      - "U7 spec lines 9–21, U0 freeze-v3/service-images.json and official-targets.json, nginx/conf.d/default.conf, backend/app/api/api_v1/routers/videos.py:21–32, backend/app/db/crud_video.py."
+    deductions: "Three points for omitting the media file storage path behind an apparently successful persisted upload."
+  - name: contracts
+    earned: 21
+    max: 25
+    evidence:
+      - "docker-compose.yml services.backend/services.pgadmin; docker-compose.dev.yml:17–22; docker-compose.prod.yml:23–29; pinned pgAdmin image Config.Volumes includes /var/lib/pgadmin; U7 spec lines 21, 28–29."
+    deductions: "Two points for unresolved media volume ownership and two for unresolved selection of the existing pgAdmin store."
+  - name: failure_handling
+    earned: 18
+    max: 20
+    evidence:
+      - "U7 spec lines 19–29 define TLS/auth/PG admission refusal, finite readiness and dependency recovery; postgres/start-verified.sh, backend/app/worker.py and existing overlay restart policies."
+    deductions: "Two points for unspecified pre-cutover and rollback checks when existing media or pgAdmin state would be hidden by a newly mounted store."
+  - name: testability
+    earned: 13
+    max: 15
+    evidence:
+      - "U7 spec lines 25–28 define real upload/DB/admin tests, negatives, recovery and session-count checks; backend/test_safety.py; backend/app/db/crud_video.py."
+    deductions: "One point each for the ability of fixture-only media persistence and a fresh pgAdmin login test to conceal loss across replacement."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - "Merged U7 phase-plan section, total specification G0/G1/G6, U7 spec lines 3, 12, 25–29. Same port numbers, fixture-only execution, separate G5 owner and no ELK upgrade."
+    deductions: "Full credit for the bounded feature and exclusion of production operations."
+score: 89
+blockers:
+  - "Resolve backend media ownership, safe cutover and verification of previously uploaded bytes across recreation."
+  - "Resolve existing versus fresh pgAdmin storage selection and verify retained account and server registration across recreation."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u7/spec.md
+    sha256: 7e27677d7261939467c38fc0cd3237dbd2f4d313045ce023da1ba6613110343c
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The proposed durability checks leave product media and pgAdmin store selection undecided, permitting isolated fixture persistence to mask state loss during replacement."
