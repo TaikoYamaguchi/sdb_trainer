@@ -1,7 +1,7 @@
 name: Supero U2 full application update
 on:
   push:
-    branches: [agent/issue-7-supero-u2]
+    branches: [agent/issue-7-supero-u2, agent/issue-14-supero-u9]
     paths:
       - '.github/workflows/supero-u2-update.yml'
       - 'docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh'

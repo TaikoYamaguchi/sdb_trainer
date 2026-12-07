@@ -1,0 +1,61 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "spec_sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f",
+  "plan_sha256": "3d26cf234d96bed530d42711b51c9c6fe4f2684377dc7f8934302ee252f09dc6",
+  "packages": {
+    "u0": {
+      "python": "3.11.18",
+      "versions": {
+        "uvicorn": "0.34.0",
+        "fastapi": "0.115.12",
+        "pydantic": "1.10.27",
+        "SQLAlchemy": "2.0.40",
+        "psycopg2": "2.9.10"
+      }
+    },
+    "u9": {
+      "python": "3.15.2",
+      "versions": {
+        "uvicorn": "0.55.0",
+        "fastapi": "0.165.2",
+        "pydantic": "2.14.4",
+        "SQLAlchemy": "2.1.10",
+        "psycopg2": "2.9.13"
+      }
+    }
+  },
+  "sha256": {
+    "1-baseline.json": "6fb63c91d7e4ea6f39abf144aef75c174a0b108ac3c47a6dcd4017742a2cf132",
+    "2-candidate.json": "27aa0e94fee3c7c342f45a94e24c6e1869c81931dad3122f6ae59fdf5625325c",
+    "3-candidate.json": "7858f1b7b7c5a50ed61413d9c87bfcde2e1fe8baf81075d7bf46e0b49c4610bb",
+    "4-baseline.json": "465b102ce88e1d56a4d1c5c558cb23ab4642ab287faf6b03a6e5b92c8be4fd48",
+    "candidate-hashes.json": "952ab387a02b9bde622dfc6e56268d863b3d5712a99091279c5731e138dec417",
+    "client.py": "ce10ce173af5cfb4bd41505ff915b44ccb69e47827d1f95a59040e4fead9bbcd",
+    "comparison.json": "6306cebfcdea71b2b901a2e60510d09bb2b04d7e7921bb7fda245809bdb0b42c",
+    "rehearse.py": "fcfbb81ec594b5632542c242814e43452c224b0c7a8000b0a15f812c1b29beaa"
+  },
+  "negative_counts": {
+    "u0": 44,
+    "u6_u0": 58,
+    "u6_extra": 6,
+    "u8": 12
+  },
+  "unrelated_containers_before_after": [
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      17,
+      17
+    ]
+  ]
+}

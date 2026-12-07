@@ -1,0 +1,22 @@
+{
+  "scope": "private raw local test stdout/stderr digests",
+  "files": {
+    "negative.log": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+    "suite.log": "a0d7ad8e100a44c887d0c7a80ce6905812f37bf1508d22a8c2d1cd492fd425f6",
+    "data.log": "32e78d9bb2dfd06e021e9a8d8ae383ca5f9e97c33b65246a4a0d9289bd12ec67",
+    "pytest.log": "015cb49a2136b34c9cf41ba82ea2ca60790b7c81208bcce490b64dd5b32039ea",
+    "pytest-identities.log": "80ab1b6a98c5e1790e4ec77f84c603615c527bcd66630252e547b71dad881824",
+    "dev.log": "a7c89895db3d3ce5cdcc77655ddd32a57e44b5a3db8d60bbc22ccfa450acd1ee",
+    "prod.log": "09ba7d5af735f67b146cd00385695de46d544caa1aef770307592bd7bb14e525",
+    "dev-retry.log": "dd7647f0c519cac519e707ac879c2738d51ee2c56960dbaecb02ac381e566e15"
+  },
+  "command_exits": [
+    "suite end 2026-12-07T09:01:00Z 0",
+    "pytest-identities end 2026-12-07T09:01:57Z 0",
+    "data end 2026-12-07T09:02:10Z 0",
+    "pytest end 2026-12-07T09:02:23Z 0",
+    "dev end 2026-12-07T09:06:32Z 1",
+    "prod end 2026-12-07T09:12:27Z 0",
+    "dev-retry end 2026-12-07T09:12:50Z 0"
+  ]
+}

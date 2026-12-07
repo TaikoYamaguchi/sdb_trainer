@@ -1,0 +1,170 @@
+{
+  "u0": "0568da14efab0c96c48b194e28f2eca9259cf93d",
+  "u9": "4d8c1d06775e44975a36cb0940be507ddfe38e85",
+  "u0_runtime": "sha256:5f65f165bbc7dfc6f460b7a6be959c22f5423f3b6a55c0d637596379605a5d5c",
+  "u9_runtime": "sha256:c5d050bc671ae2cc9af9938101424f43ef121bd14a7af2c8e0c1d53f5540d176",
+  "client_image": "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+  "pg12": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+  "pg19": "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+  "engine": "29.2.1",
+  "cpus": 4,
+  "vm_memory_bytes": 6198095872,
+  "engine_id": "6e628bf0-dac2-42fc-8b04-78c28ea72b23",
+  "source_manifest_sha256": "14c69613537760ed5cf103e97464c54ffc80a727114817679674ce67edb76bbf",
+  "u0_source_matches": 82,
+  "candidate_context_sha256": "952ab387a02b9bde622dfc6e56268d863b3d5712a99091279c5731e138dec417",
+  "u0_image_source_files_checked": 79,
+  "u9_image_source_files_checked": 87,
+  "runs": [
+    {
+      "arm": "baseline",
+      "project": "supero_u6_cc04530b5637",
+      "network": "supero_u6_cc04530b5637_net",
+      "volume": "supero_u6_cc04530b5637_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 18.602,
+      "raw": "1-baseline.json",
+      "raw_sha256": "6fb63c91d7e4ea6f39abf144aef75c174a0b108ac3c47a6dcd4017742a2cf132",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 17,
+      "other_running_after": 17
+    },
+    {
+      "arm": "candidate",
+      "project": "supero_u6_d7bad956e719",
+      "network": "supero_u6_d7bad956e719_net",
+      "volume": "supero_u6_d7bad956e719_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 16.397,
+      "raw": "2-candidate.json",
+      "raw_sha256": "27aa0e94fee3c7c342f45a94e24c6e1869c81931dad3122f6ae59fdf5625325c",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 17,
+      "other_running_after": 17
+    },
+    {
+      "arm": "candidate",
+      "project": "supero_u6_1549279cfbe5",
+      "network": "supero_u6_1549279cfbe5_net",
+      "volume": "supero_u6_1549279cfbe5_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 18.616,
+      "raw": "3-candidate.json",
+      "raw_sha256": "7858f1b7b7c5a50ed61413d9c87bfcde2e1fe8baf81075d7bf46e0b49c4610bb",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 17,
+      "other_running_after": 17
+    },
+    {
+      "arm": "baseline",
+      "project": "supero_u6_83c409a1dc17",
+      "network": "supero_u6_83c409a1dc17_net",
+      "volume": "supero_u6_83c409a1dc17_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 14.603,
+      "raw": "4-baseline.json",
+      "raw_sha256": "465b102ce88e1d56a4d1c5c558cb23ab4642ab287faf6b03a6e5b92c8be4fd48",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 17,
+      "other_running_after": 17
+    }
+  ],
+  "baseline": {
+    "requests": 600,
+    "errors": 0,
+    "p95_ms": 16.72
+  },
+  "candidate": {
+    "requests": 600,
+    "errors": 0,
+    "p95_ms": 17.084
+  },
+  "p95_regression_percent": 2.177033492822966,
+  "error_rate_delta_pp": 0.0,
+  "synthetic_threshold": "PASS",
+  "representative_staging": "BLOCKED"
+}

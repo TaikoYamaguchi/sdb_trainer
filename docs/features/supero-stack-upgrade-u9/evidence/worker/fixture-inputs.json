@@ -1,0 +1,25 @@
+{
+  "pg19_projector": {
+    "filename": "pg19.py",
+    "sha256": "9c4693956fa3cc282829a5e5b86328e869bcb67cc990c60b2181d55b55a4f6f2",
+    "text": "\"\"\"Worker rehearsal on a PG19 volume using the U0 isolation and ownership checks.\"\"\"\nfrom pathlib import Path\nimport subprocess, json, os, sys\nbase = Path.cwd()\nsys.path.insert(0, str(base/\"docs/features/supero-stack-upgrade-u5/evidence\"))\nimport candidate\nfrom run_product import baseline as b\nimport u6_rehearsal as u6\n\ndef compose(env, *args, **kwargs):\n    run = b.LOCAL / env[\"SUPERO_TEST_RUN_ID\"]\n    template = (base/\"compose.u0-test.yml\").read_text()\n    assert template.count(\"db:/var/lib/postgresql/data\")==1\n    input_file = run/\"worker-pg19.yml\"\n    selected = template.replace(\"db:/var/lib/postgresql/data\",\"db:/var/lib/postgresql\")\n    if input_file.exists(): assert input_file.read_text()==selected\n    else: input_file.write_text(selected)\n    released = b.command(b.DOCKER+[\"compose\",\"--env-file\",\"/dev/null\",\"-f\",\"docker-compose.yml\",\"config\",\"--no-interpolate\",\"--format\",\"json\",\"redis\"]).stdout\n    redis = json.loads(released[released.index(\"{\"):])[\"services\"][\"redis\"]\n    assert redis[\"image\"]==candidate.REDIS\n    overlay=run/\"worker-redis.json\"\n    config=json.dumps({\"services\":{\"redis\":{\"command\":redis[\"command\"]}}})\n    if overlay.exists(): assert overlay.read_text()==config\n    else: overlay.write_text(config)\n    assert env[\"U0_POSTGRES_IMAGE\"]==u6.PG19 and env[\"U0_REDIS_IMAGE\"]==candidate.REDIS\n    cmd=b.DOCKER+[\"compose\",\"--env-file\",\"/dev/null\",\"-p\",env[\"SUPERO_TEST_PROJECT\"],\"-f\",str(input_file),\"-f\",str(overlay)]\n    # Product source is staged afresh for every case. Permit Docker layer cache on repeats.\n    args=tuple(a for a in args if a!=\"--no-cache\")\n    return b.command(cmd+list(args),env=env,**kwargs)\n\nb.REDIS_IMAGE=candidate.REDIS\nb.POSTGRES_IMAGE=u6.PG19\nb.compose=compose\nsys.exit(b.main())\n"
+  },
+  "expanded_table": {
+    "base": "product_matrix.py",
+    "base_sha256": "473b0a5e0300d4064e344aae5c79609a0ac4941eeec9864b92f70ed738ca5647",
+    "insert_before": "    with TestClient(app) as client:",
+    "insert": "    for actions in ([\"ok\"], [\"reject\", \"ok\"], [\"lost_yes\", \"ok\"], [\"lost_no\", \"ok\"],\n                    [\"lost_yes\"] * 3, [\"lost_no\"] * 3, [\"reject\"] * 3):\n        rulesets.append(tuple(actions.copy() for _ in range(3)))\n",
+    "sha256": "a40d1ac849ccae25b50115d745bfd5f164c8940f41b1a230c428f17d0bf401b3",
+    "driver": "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/\"docs/features/supero-stack-upgrade-u5/evidence\"))\nimport run_product\nrun_product.HERE=Path(__file__).resolve().parent/\"expanded\"\nsys.exit(run_product.main())\n",
+    "driver_sha256": "937c240ff063eae874023efda4f7ddcb06ac0f61bcd162fe6cd56c2ce2b40738"
+  },
+  "redis_backout": {
+    "base": "product_backout.py",
+    "base_sha256": "84b1c2c74b1f90b4381d8f28a48113f5ea14cb3fd1cb368dbd118a021cf97b24",
+    "prefix": "import sys\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/\"docs/features/supero-stack-upgrade-u5/evidence\"))\n",
+    "replace_from": "            sentinel=py(new,",
+    "through_before": "            restored=start_redis(volume(\"old-restore\")",
+    "replacement": "            stop(active)\n",
+    "sha256": "b2db546f752d1301f3162052674e9120720c277fed498130af18cefa06fc911a"
+  }
+}

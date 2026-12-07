@@ -85,6 +85,13 @@ jobs:
           "$tools/apksigner" verify --print-certs "$apk"
           "$tools/aapt" dump badging "$apk" | sed -n '1,7p'
           sha256sum "$apk" "$aab" pubspec.lock
+      - name: Preserve the release runtime dependency graph for U9
+        if: github.ref == 'refs/heads/agent/issue-14-supero-u9'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: android-release-runtime-graph
+          path: ${{ runner.temp }}/u2-runtime.txt
+          if-no-files-found: error
       - name: Verify the emitted app bundle and its packaged application
         shell: bash
         run: |
