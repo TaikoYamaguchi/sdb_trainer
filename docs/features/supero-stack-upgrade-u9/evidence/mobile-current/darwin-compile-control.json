@@ -1,0 +1,54 @@
+{
+  "reviewer": "/root/u9_spec_review",
+  "command": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "test/darwin_picker_interface_test.dart"
+  ],
+  "fixture_origin": "3bef523e751afd1b6888d5c6c2c8326545280fe5:docs/features/supero-stack-upgrade-u9/evidence/darwin-picker.json#darwin_frontend_compile.source",
+  "outcomes": [
+    {
+      "revision": "e49807e564e153bd702bb90c04e21b88fc81c386",
+      "file_picker_darwin": "2.5.2",
+      "fixture_sha256": "07fe919d524fc78aaf7e4c378341020cc82be1e5799aea0284024da96d75d8ce",
+      "lock_sha256": "e1e12d9ee81c705d9ebb73983db5ea666fcb95b056434c69d0352ed3af2399b8",
+      "exit": 1,
+      "log_sha256": "57ba18ef20b6d461480620ce0acfe3fe5ccae38e80b23e958875a8cb53a13519",
+      "done": false,
+      "cases": [],
+      "outcomes": [
+        {
+          "result": "error",
+          "skipped": false,
+          "test_id": 1
+        }
+      ],
+      "compiler_incompatible_saveFile": true
+    },
+    {
+      "revision": "3bef523e751afd1b6888d5c6c2c8326545280fe5",
+      "file_picker_darwin": "2.6.0",
+      "fixture_sha256": "07fe919d524fc78aaf7e4c378341020cc82be1e5799aea0284024da96d75d8ce",
+      "lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+      "exit": 0,
+      "log_sha256": "3e351bb163fdddfbf663ab56669947b775434298f783596ce85590f13d36bb09",
+      "done": true,
+      "cases": [
+        {
+          "name": "resolved Darwin picker implements the selected platform interface",
+          "test_id": 3
+        }
+      ],
+      "outcomes": [
+        {
+          "result": "success",
+          "skipped": false,
+          "test_id": 3
+        }
+      ],
+      "compiler_incompatible_saveFile": false
+    }
+  ]
+}
