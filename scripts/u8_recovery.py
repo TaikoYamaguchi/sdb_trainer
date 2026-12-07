@@ -18,8 +18,8 @@ def register(stack, major, readonly):
 
 
 def log_inventory(stack):
-    mappings = stack.es("/nginx-logs-*/_mapping")
-    aliases = stack.es("/nginx-logs-*/_alias")
+    mappings = stack.es("/nginx-logs-*/_mapping?expand_wildcards=all")
+    aliases = stack.es("/nginx-logs-*/_alias?expand_wildcards=all")
     require(set(mappings) == set(aliases), "mapping and alias index lists differ")
     empty = "nginx-logs-2001.01.01"
     require(
@@ -55,7 +55,8 @@ def snapshot(stack, major=False):
         and {"kibana", "security"} <= features,
         "incomplete snapshot",
     )
-    require(set(inventory["indices"]) <= set(state["indices"]), "snapshot missing log index")
+    snapped_logs = {name for name in state["indices"] if name.startswith("nginx-logs-")}
+    require(set(inventory["indices"]) == snapped_logs, "snapshot log indices differ from source")
     stack.report.setdefault("source_inventories", {})[repo] = inventory
     stack.report[repo + "_snapshot"] = {
         k: state[k] for k in ("uuid", "version", "state", "shards", "indices", "feature_states")
