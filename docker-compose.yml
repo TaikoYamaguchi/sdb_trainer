@@ -194,8 +194,17 @@ services:
         read_only: true
         bind:
           create_host_path: false
-      - es9-data:/usr/share/elasticsearch/data
-      - es9-admission:/run/supero-es-admission:ro
+      - type: volume
+        source: es9-data
+        target: /usr/share/elasticsearch/data
+        volume:
+          nocopy: true
+      - type: volume
+        source: es9-admission
+        target: /run/supero-es-admission
+        read_only: true
+        volume:
+          nocopy: true
       - es9-snapshots:/mnt/snapshots
     healthcheck:
       test: ["CMD", "/bin/sh", "/run/supero-es-start", "health"]

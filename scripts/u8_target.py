@@ -18,8 +18,8 @@ def helper(s, store, command, *, data=None, write=False, controls=False):
         mounts=mounts,
         user="0",
         offline=True,
-        entry="/bin/sh",
-        args=["-c", "exec sleep infinity"],
+        entry="/bin/tini",
+        args=["--", "sleep", "infinity"],
     )
     try:
         return s.execute("maintenance", "/bin/sh", "-eu", "-c", command, data=data).stdout
@@ -57,10 +57,13 @@ chmod 0444 /control/sha256""",
     return receipt
 
 
-def guard_refusal(s, store):
+def guard_refusal(s, store, case, claimed_store=None):
     def digest():
         return helper(
-            s, store, "cd /store && find . -type f -exec sha256sum {} + | LC_ALL=C sort | sha256sum"
+            s,
+            store,
+            """cd /store
+{ find . -printf '%y %m %u:%g %p %l\n'; find . -type f -exec sha256sum {} +; } | LC_ALL=C sort | sha256sum""",
         )
 
     before = digest()
@@ -75,7 +78,7 @@ def guard_refusal(s, store):
             ("product-start-verified.sh", "/run/start"),
             ("product-CheckCluster.java", "/run/CheckCluster.java"),
         ],
-        env={"SUPERO_ES_VOLUME": s.volume(store)},
+        env={"SUPERO_ES_VOLUME": s.volume(claimed_store or store)},
     )
     name = s.name("maintenance")
     result = s.docker("wait", s.ids[name])
@@ -84,6 +87,10 @@ def guard_refusal(s, store):
     require(b"restore admission mismatch" in msg, "unexpected refusal reason")
     s.stop("maintenance")
     require(digest() == before, "refusal changed storage")
+    s.report.setdefault("admission_refusals", {})[case] = {
+        "exit": 1,
+        "unchanged_tree_sha256": before.decode().split()[0],
+    }
 
 
 def output_faults(s):
@@ -337,7 +344,7 @@ def qualify(s, cut, baseline, original, bridge, cluster):
     )
     s.stop("kibana")
     s.stop("elasticsearch")
-    guard_refusal(s, "working")  # restored but not admitted
+    guard_refusal(s, "working", "unadmitted restored store")
     receipt = issue(s, cluster, bridge, cut)
 
     def install_receipt(value):
@@ -352,10 +359,13 @@ def qualify(s, cut, baseline, original, bridge, cluster):
 
     # Trusted but incorrect UUID, on the real admitted inode with a matching digest.
     install_receipt(receipt.replace(cluster.encode(), b"A" * 22))
-    guard_refusal(s, "working")
+    guard_refusal(s, "working", "wrong committed cluster UUID")
     install_receipt(receipt)
-    guard_refusal(s, "original")
-    guard_refusal(s, "empty")
+    helper(s, "working", "printf invalid > /control/sha256", write=True, controls=True)
+    guard_refusal(s, "working", "revoked control digest")
+    install_receipt(receipt)
+    guard_refusal(s, "original", "legacy data")
+    guard_refusal(s, "empty", "empty data")
     helper(
         s,
         "wrong",
@@ -363,7 +373,7 @@ def qualify(s, cut, baseline, original, bridge, cluster):
         data=receipt,
         write=True,
     )
-    guard_refusal(s, "wrong")
+    guard_refusal(s, "wrong", "copied receipt on different inode", claimed_store="working")
     from u8_compose import normal_entry
 
     normal_entry(s, expected)

@@ -240,6 +240,7 @@ class Fixture:
                 [
                     "--mount",
                     f"type=volume,source={self.volume(key)},target={dest}"
+                    + (",volume-nocopy" if service == "maintenance" else "")
                     + (",readonly" if readonly else ""),
                 ]
             )
