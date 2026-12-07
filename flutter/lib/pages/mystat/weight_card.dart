@@ -256,7 +256,7 @@ class _WeightCardState extends State<WeightCard> {
       final goal = double.parse(result[1].text);
       // The previous measurement may have changed while the entry dialog was open.
       // Require its numeric weight before submitting the new pair.
-      final num _ = _userProvider.userdata.bodyStats.last.weight;
+      _userProvider.userdata.bodyStats.last.weight as num;
       _userProvider.setUserWeightAdd(toDay.toString(), weight, goal);
     }
   }
