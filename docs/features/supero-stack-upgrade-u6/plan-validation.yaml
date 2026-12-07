@@ -2,74 +2,68 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u6",
   "phaseId": "implementation_plan_validate",
-  "result": "needs_revision",
-  "score": 86,
-  "blockers": [
-    "B1. Bind admission revocation to every start of an existing container and verify the previously admitted container cannot restart after withdrawal.",
-    "B2. Define how fail-fast cluster role restore and database-level metadata restoration work with distinct per-role G0 database names.",
-    "B3. Prove post-cutover sequence advancement and a crash-retry contract for reconciling sequence state on fenced PG12.",
-    "B4. Include the separate G2 OpenAPI and response comparison or give current evidence covering the PG19 application behavior."
-  ],
-  "summary": "Findings, in severity order\n\nB1 (blocker), admission lifetime. Plan lines 5 and 9 withdraw external configuration and test recreation. The prod overlay restarts PostgreSQL and clients automatically (docker-compose.prod.yml lines 15–24). If the expected digest is supplied as a Compose environment value, a stopped container retains its old digest on restart after operator withdrawal. With its old receipt and unchanged control file, it can open for writers after recovery has selected a different side. Specify how cancellation stops writers and revokes the existing container's ability to restart. One bounded fix is an operator-owned directory mounted read-only outside PGDATA, with the current attempt/digest file read on every start and atomically removed or replaced on revocation. Prove rejection on a restart of the same previously admitted container with its old volume after revocation, in addition to the recreated-container tests. See [Docker Compose restart semantics](https://docs.docker.com/reference/cli/docker/compose/restart/).\n\nB2 (blocker), physical restore identity. Plan lines 7–8 require a distinct database name for each run role, an exact host/name/user check, password-free globals, fail-fast restore, and preserved database permissions. The existing fixture initializes supero_test as bootstrap role; test_safety.py lines 17–29 binds the application username and database name to the disposable target. Reusing that bootstrap role on the target makes the globals script's CREATE ROLE fail. For database restore, --create targets the source name in the archive; restoring into the distinct precreated target needs an explicit transfer of database-level ownership, ACLs and relevant database settings. Decide a collision-free target bootstrap and its permitted treatment in the role manifest, restore fail-fast, and map only the independently verified source/target database identities. Reproduce a nondefault database-level grant and setting, and compare them on both PG19 and restored PG12 while continuing to reject other identity differences. See [PostgreSQL globals restore](https://www.postgresql.org/docs/current/app-pg-dumpall.html) and [PostgreSQL database restore](https://www.postgresql.org/docs/current/app-pgrestore.html).\n\nB3 (blocker), recovery after new writes. The source sequence ahead of its largest key (line 8) tests snapshot round-trip. Neither a change to existing account/workout rows nor insertion of an explicitly keyed push_attempt (models.py lines 164–171) necessarily advances any sequence after the cutover. All line 9 checks could pass without reconciling new sequence state. setval is visible even if the surrounding row transaction aborts. Add an acknowledged PG19 post-cutover sequence advancement; while both sides stay fenced, commit the conditional row repair, explicitly reconcile each sequence from its recorded preimage or accept an exact already-applied value, reject any third state, and retry after an injected interruption. Verify last_value/is_called plus the whole final manifest from a fresh session before reopening; isolate any allocation probe. See [PostgreSQL sequence semantics](https://www.postgresql.org/docs/current/functions-sequence.html).\n\nB4 (blocker for G2 coverage), verification. Plan line 9 covers the full candidate pytest suite, G0, and CRUD. The parent gate also calls for OpenAPI and response fixture diffs (total spec line 128). These are separate from pytest. U1 result line 49 and its evidence/capture.py, capture_wire.py and compare.py provide guarded collectors. Add the paired merged-backend PG12/PG19 captures or an equivalent baseline bound to the merged revision, with a fail criterion for unapproved response/schema differences and independent disposable targets for the writes. Include the actual diff and its interpretation with the G2 evidence.\n\nEvidence and limits. Independent reviewer session /root/plan_review. Commit f1e3bdcb34db56eaa0bd2ccf731885cf436e101d descends from U5 merge e3d9e6359e4c85d65855813c9720dab8515c78d3. Raw worktree bytes and git blobs matched both artifact hashes below. Reviewed the linked issue source, parent U6/G0/G2/G5 requirements, base and dev/prod Compose, build.sh, U0 isolate/negative guards, backend session and request middleware, real workout routes and CRUD, U5 journal keys, Alembic environment/versions, pytest destructive teardown, and U1 collector procedure. Static review only. No container, database, real environment file, live service, or migration was used. Runtime evidence, representative inventory and authorized RPO/RTO/write-window targets remain outstanding for G5. Mobile and scheduling functionality are outside U6.\n\nScore 86/100 (27 + 21 + 16 + 12 + 10). Verdict needs_revision. The four listed artifact patches require review of the revised bytes before implementation.",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Findings. No blocker or medium finding remains. Low, plan line 16 requires an interruption between sequence restores but explicitly requires a delta in only one sequence. Advancing two distinct sequences in the synthetic fixture would make the halfway state directly observable as one new value and one old value. The specified interruption after DML, the old/new/third-state handling of every sequence and the fresh-session equality check already determine the recovery contract.\n\nEvidence. Independent reviewer /root/plan_review re-read the issue #11 source and the U6 plan and specification at b552e6774a01b5744f95cfbfde1a04576b7850ff. Both raw worktree hashes match their git blobs and are recorded below. This revision descends from U5 merge e3d9e6359e4c85d65855813c9720dab8515c78d3. Checked base/dev/prod Compose, scripts/build.sh, U0 staging and guard, guarded SQLAlchemy engine, Alembic and legacy DDL, request middleware, workout routing, journal models, pytest fixture teardown and U1 capture/compare code against the linked G0, G2 and G5 contracts.\n\nAdmission. Lines 5, 9 and 14 require the same postgres container to re-read the verifier's independent digest through a directory mount on each start. Withdrawal is visible across restart of that original container; intake is drained and stopped, and refusal must precede a listener. This addresses the prod restart policy and covers the existing container as well as recreation.\n\nRestore. Lines 7–8 and 15 keep G0 identity checks, initialize a distinct target bootstrap, fail on unexpected role collision, replay role globals, precreate the exact target database from template0, then transfer database-level metadata under a single verified name mapping. The permission probe includes a real grantee, database grant and role/database setting. Native PG12 rollback and PG19 forward-client roles are explicit. Both recovered catalogs must be compared to the source with the declared mapping.\n\nReconciliation. Lines 9 and 16 require a real post-cutover allocation and a spent journal slot. Fenced row repair commits first. Each sequence accepts only its exact preimage or its desired value; interruptions and conflicts keep writers closed. Full comparison includes last_value and is_called before readmission.\n\nAPI. Line 17 requires separate merged-backend PG12 and PG19 captures on clean disposable databases, a fixed workout clock and an empty parsed structured diff. U1 evidence/compare.py lines 36–52 prints the diff; the plan accounts for its successful exit on differences. The clean and populated migration/CRUD paths, G0 positive checks and destructive pytest suite remain separate from the admission target.\n\nVerification limits. Static plan review. No container, database, migration, real environment file, deployment or product test was used. Runtime compatibility, independent restore/rollback measurements and authorized RPO/RTO/write-window targets remain to be established. Mobile, store and production operations are outside this review.\n\nScore 99/100 (30 + 25 + 20 + 14 + 10). Verdict approved for implementation planning. No unresolved plan blockers. G5 and release remain pending their own evidence.",
   "dimensions": [
     {
       "name": "correctness",
-      "earned": 27,
+      "earned": 30,
       "max": 30,
       "evidence": [
-        "plan.md lines 5–9 and spec.md lines 18–24, 30–32",
-        "backend/app/alembic/env.py lines 56–75, 2c2d1560dc31 upgrade, backend/app/main.py lines 29 and 134–140",
-        "PostgreSQL 19 pg_restore --create and pg_dumpall Notes"
+        "plan.md lines 5–10, 14–17; spec.md lines 18–24, 30–32",
+        "backend/app/alembic/env.py lines 56–75, historical 2c2d1560dc31, backend/app/main.py lines 29 and 134–150, and backend/app/db/models.py lines 40–45 and 143–171"
       ],
-      "deductions": "Three points for the unspecified remapping of logical database-level metadata and exclusion of the target-only bootstrap role. Clean migration, guarded refusal, seed completeness and active API entrypoints are identified."
+      "deductions": "Full credit. The guarded clean/versioned Alembic path, preserved unversioned application schema, distinct identity-aware restores, actual request commits and full cutoff equality have explicit success and refusal conditions."
     },
     {
       "name": "contracts",
-      "earned": 21,
+      "earned": 25,
       "max": 25,
       "evidence": [
-        "plan.md lines 5, 7–9, spec.md lines 18 and 30",
-        "docker-compose.prod.yml lines 15–24, Docker Compose restart reference",
-        "compose.u0-test.yml lines 7–17 and backend/test_safety.py lines 17–47"
+        "plan.md lines 5–9 and 14–17; spec.md lines 11–14 and 30–32",
+        "compose.u0-test.yml lines 7–17 and 35, backend/test_safety.py lines 17–47, docker-compose.prod.yml lines 15–24",
+        "PostgreSQL pg_restore --create and pg_dumpall bootstrap role behavior; Docker Compose restart semantics"
       ],
-      "deductions": "Four points for leaving revocation transport/lifetime and bootstrap/name mapping unsettled across actual Compose and G0 identities. The plan binds the positive admission receipt and gives clear table/constraint and digest requirements."
+      "deductions": "Full credit. The verifier owns a live revocation directory, bootstrap and application identities are separate, one database-name mapping preserves database metadata, and candidate admission, journal and API contracts are determined."
     },
     {
       "name": "failure_handling",
-      "earned": 16,
+      "earned": 20,
       "max": 20,
       "evidence": [
-        "plan.md lines 5 and 9–10; spec.md lines 23–24, 30–31",
-        "backend/app/db/models.py lines 164–171; PostgreSQL sequence function semantics"
+        "plan.md lines 5–10, 14–16 and 19; spec.md lines 23–24 and 30–31",
+        "backend/conftest.py lines 18–28, models.PushAttempt composite key, PostgreSQL sequence functions"
       ],
-      "deductions": "Four points for old-container restart after withdrawal and interrupted sequence reconciliation without an explicit recovery protocol. Failure quarantine, new volume on retry, clean refusal and fenced final comparison are otherwise covered."
+      "deductions": "Full credit. Revoke before restart, quarantine incomplete restore attempts, retain PG12 and use a fresh attempt, reconcile sequences after the DML commit, and reject divergent preimages under the fence before any writer reopens."
     },
     {
       "name": "testability",
-      "earned": 12,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "plan.md lines 6–10; parent total spec G2 line 128",
-        "docs/features/supero-stack-upgrade-u1/result.md line 49 and its evidence/capture.py, capture_wire.py, compare.py",
-        "backend/conftest.py lines 18–28 and app/api/api_v1/routers/workout.py lines 11–49"
+        "plan.md lines 6–9, 14–17; parent total spec G2 line 128",
+        "docs/features/supero-stack-upgrade-u1/evidence/capture.py lines 16–51, capture_wire.py lines 50–205 and compare.py lines 8–52",
+        "backend/app/api/api_v1/routers/workout.py lines 11–49 and backend/conftest.py lines 18–28"
       ],
-      "deductions": "Three points for missing standalone G2 capture/diff, same-container revoked restart, and a changed post-cutover sequence under interrupted recovery. Alembic, journal, destructive suite separation, and real CRUD have observable outcomes."
+      "deductions": "One point for specifying only one changed sequence while testing an interruption between sequence operations. Two changed sequences would distinguish a partially applied set directly. The remaining restore comparisons, fault probes, migrations and PG12/PG19 API diffs are observable."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "plan.md lines 3, 7 and 10",
-        "parent phase plan U6 lines 93–101; approved spec.md lines 24–26"
+        "plan.md lines 3, 7, 10 and 19; approved spec.md lines 23–26",
+        "parent phase plan U6 lines 93–101 and parent total spec G2/G5"
       ],
-      "deductions": "Full credit. Isolated generated data, original PG12 preservation, deferred G5 when service objectives are unknown and explicit exclusion of live deployment match the authorized scope."
+      "deductions": "Full credit. Generated data, scoped disposable resources, preserved PG12 and the separation between plan readiness and pending G5 remain within issue #11."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u6/plan.md",
-      "sha256": "1c865790692edb52dbc3ca57188964f26720707b47fb8e9b12f2b15541e0d4e8"
+      "sha256": "681c4972cc690e68641591fda1e33b54a1cdf56705473b322907325686afdd81"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u6/spec.md",
@@ -79,6 +73,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan leaves restart revocation, restore identity translation and interrupted sequence repair incomplete, and omits a separately executed G2 comparison required by the parent gate. The review instructions already cover the affected boundaries."
+    "summary": "The current bytes resolve the four material plan gaps. The remaining deduction concerns observability of the interrupted multi-sequence fixture. The supplied rubric already addresses this."
   }
 }
