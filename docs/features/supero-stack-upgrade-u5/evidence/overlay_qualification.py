@@ -71,6 +71,10 @@ def main(token):
                 obj = b.inspect("container",name)
                 assert obj and obj["Id"]==cid and obj["Config"]["Labels"].get("supero.u5.overlay")==owned.split("=")[1]
                 return obj
+            def processes():
+                # Docker top reports VM-host PIDs and start times for this container.
+                lines = docker("top", cid, "-eo", "pid,lstart").splitlines()
+                return [line.strip() for line in lines[1:] if line.strip()]
             def output():
                 return docker("logs",cid)
             def effects():
@@ -83,6 +87,8 @@ def main(token):
                 docker("start",cid)
                 wait(lambda:"Consumer ready, boot=" in output(),"boot-specific probe",30)
                 first_start = state()["State"]["StartedAt"]
+                old_processes = processes()
+                assert len(old_processes) >= 4
                 first_namespace = docker("exec",cid,"readlink","/proc/1/ns/pid")
                 if fault=="stall":
                     docker("exec",cid,"touch","/tmp/u5-arm-before-dispatch")
@@ -131,13 +137,17 @@ def main(token):
                 wait(lambda:pending()==[0,0,0],"empty QoS",15)
                 replaced_at = state()["State"]["StartedAt"]
                 replacement_namespace = docker("exec",cid,"readlink","/proc/1/ns/pid")
-                assert replacement_namespace != first_namespace and replaced_at != first_start
+                new_processes = processes()
+                assert len(new_processes) >= 4 and not set(old_processes).intersection(new_processes)
+                assert replaced_at != first_start
                 if fault == "stall":
                     assert effects()[0]["utc"] >= datetime.fromisoformat(replaced_at).timestamp()
-                results[prefix]=dict(old_namespace=first_namespace,new_namespace=replacement_namespace,row=row, original=original, receipt=effects(), events=[r for r in rows if r["id"]==original],
+                results[prefix]=dict(old_processes=old_processes,new_processes=new_processes,old_namespace=first_namespace,
+                                     new_namespace=replacement_namespace,row=row, original=original, receipt=effects(), events=[r for r in rows if r["id"]==original],
                                      first_start=first_start,replacement_start=state()["State"]["StartedAt"],
                                      restart=state()["RestartCount"],policy=restart,ready_seconds=ready-start,
                                      terminal_seconds=time.monotonic()-ready,pending=pending())
+                (b.LOCAL/token/"u5-overlay-completed.json").write_text(json.dumps(results,indent=2))
             finally:
                 state()
                 docker("rm","-f",cid)

@@ -1,0 +1,338 @@
+{
+  "candidate": "2f182248c1b53cff14c78cbdbe8d583173bcbdb5",
+  "project": "supero_u0_3d83d7260f84",
+  "source_hashes": {
+    "broker_trace.py": "18d9f917a2f27989bdbf0782851b471e3a9a50f3707c8e63e3fe43d16e08e3eb",
+    "product_fixture.py": "234ceedccb78ca42925dc8720af275275e010643fb499bc501301aa144f4a621",
+    "product_matrix.py": "473b0a5e0300d4064e344aae5c79609a0ac4941eeec9864b92f70ed738ca5647",
+    "product_boundaries.py": "23cb1fa23454d5f69867c7aeece5f8b614d285feeb5b432b4640fb81880d3829",
+    "product_edges.py": "8c8897fe2f24c615654196b7b8506c21a0a9eb211fd1c980299b1b4fea9e242c"
+  },
+  "result": {
+    "commit_rollback": {
+      "before": [
+        5,
+        5
+      ],
+      "after": [
+        5,
+        5
+      ]
+    },
+    "postcommit_task": "91364dd3-2459-4461-8987-293db605f7a3",
+    "hard_limit_task": "69cfcbc2-5c01-47b5-bcf8-622ec2e4d78b",
+    "contended_task": "3c4ddb22-7814-4067-9c0e-821a21bbcae5",
+    "pending": [
+      0,
+      0,
+      0
+    ],
+    "rows": {
+      "hidden": {
+        "intent": 1,
+        "row": {
+          "kind": "history",
+          "state": "suppressed",
+          "reason": "source_ineligible",
+          "published": "2026-12-07 02:27:43.629034+00:00",
+          "recipient": 2,
+          "slots": [
+            {
+              "slot": 1,
+              "outcome": "retryable",
+              "reason": "http_429",
+              "reserved": "2026-12-07 02:26:41.805298+00:00",
+              "observed": "2026-12-07 02:26:41.851246+00:00"
+            }
+          ]
+        },
+        "posts": [
+          {
+            "time": 10958646.816766137,
+            "action": "reject",
+            "payload": {
+              "title": "edgehiddenauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": false
+          }
+        ]
+      },
+      "timeout": {
+        "intent": 2,
+        "row": {
+          "kind": "history",
+          "state": "accepted",
+          "reason": "acknowledged",
+          "published": "2026-12-07 02:27:45.639687+00:00",
+          "recipient": 5,
+          "slots": [
+            {
+              "slot": 1,
+              "outcome": "unknown",
+              "reason": "worker_lost",
+              "reserved": "2026-12-07 02:26:38.074263+00:00",
+              "observed": "2026-12-07 02:26:43.832109+00:00"
+            },
+            {
+              "slot": 2,
+              "outcome": "accepted",
+              "reason": "acknowledged",
+              "reserved": "2026-12-07 02:27:45.648465+00:00",
+              "observed": "2026-12-07 02:27:48.711370+00:00"
+            }
+          ]
+        },
+        "posts": [
+          {
+            "time": 10958646.083312908,
+            "action": "kill_yes",
+            "payload": {
+              "title": "edgetimeoutauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": true
+          },
+          {
+            "time": 10958713.676860576,
+            "action": "ok",
+            "payload": {
+              "title": "edgetimeoutauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": true
+          }
+        ]
+      },
+      "postcommit": {
+        "intent": 3,
+        "row": {
+          "kind": "history",
+          "state": "accepted",
+          "reason": "acknowledged",
+          "published": "None",
+          "recipient": 8,
+          "slots": [
+            {
+              "slot": 1,
+              "outcome": "accepted",
+              "reason": "acknowledged",
+              "reserved": "2026-12-07 02:26:36.310869+00:00",
+              "observed": "2026-12-07 02:26:36.353998+00:00"
+            }
+          ]
+        },
+        "posts": [
+          {
+            "time": 10958641.319640633,
+            "action": "ok",
+            "payload": {
+              "title": "edgepostcommitauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": true
+          }
+        ]
+      },
+      "lateinvalid": {
+        "intent": 4,
+        "row": {
+          "kind": "history",
+          "state": "unknown",
+          "reason": "http_404",
+          "published": "2026-12-07 02:27:43.629034+00:00",
+          "recipient": 11,
+          "slots": [
+            {
+              "slot": 1,
+              "outcome": "unknown",
+              "reason": "transport",
+              "reserved": "2026-12-07 02:26:41.861129+00:00",
+              "observed": "2026-12-07 02:26:41.870229+00:00"
+            },
+            {
+              "slot": 2,
+              "outcome": "permanent",
+              "reason": "http_404",
+              "reserved": "2026-12-07 02:27:43.637518+00:00",
+              "observed": "2026-12-07 02:27:43.645352+00:00"
+            }
+          ]
+        },
+        "posts": [
+          {
+            "time": 10958646.836364787,
+            "action": "lost_yes",
+            "payload": {
+              "title": "edgelateinvalidauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": true
+          },
+          {
+            "time": 10958708.61111558,
+            "action": "invalid",
+            "payload": {
+              "title": "edgelateinvalidauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": false
+          }
+        ]
+      },
+      "contended": {
+        "intent": 5,
+        "row": {
+          "kind": "history",
+          "state": "accepted",
+          "reason": "acknowledged",
+          "published": "2026-12-07 02:26:41.520160+00:00",
+          "recipient": 14,
+          "slots": [
+            {
+              "slot": 1,
+              "outcome": "accepted",
+              "reason": "acknowledged",
+              "reserved": "2026-12-07 02:26:41.874827+00:00",
+              "observed": "2026-12-07 02:26:41.879985+00:00"
+            }
+          ]
+        },
+        "posts": [
+          {
+            "time": 10958646.8455872,
+            "action": "ok",
+            "payload": {
+              "title": "edgecontendedauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
+              "body": "\uc6b4\ub3d9\uc744 \ud655\uc778\ud574\ubcf4\uc138\uc694"
+            },
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "trace": [
+      {
+        "event": "reserved",
+        "id": "3c4ddb22-7814-4067-9c0e-821a21bbcae5",
+        "time": 10958640.857632913,
+        "pid": 130,
+        "tag": "94caac02-eb60-4c20-8666-c5222b796131",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "3c4ddb22-7814-4067-9c0e-821a21bbcae5",
+        "time": 10958640.858588116,
+        "pid": 132,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "3c4ddb22-7814-4067-9c0e-821a21bbcae5",
+        "time": 10958641.132339107,
+        "pid": 132,
+        "state": "SUCCESS",
+        "result": "busy"
+      },
+      {
+        "event": "ack",
+        "id": "3c4ddb22-7814-4067-9c0e-821a21bbcae5",
+        "time": 10958641.133457433,
+        "pid": 130,
+        "tag": "94caac02-eb60-4c20-8666-c5222b796131"
+      },
+      {
+        "event": "reserved",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958641.273410248,
+        "pid": 130,
+        "tag": "37bd94be-1ddc-4ea1-a97a-c1fe75debd9b",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958641.27470174,
+        "pid": 132,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958641.322518367,
+        "pid": 132,
+        "state": "SUCCESS",
+        "result": "accepted"
+      },
+      {
+        "event": "reserved",
+        "id": "69cfcbc2-5c01-47b5-bcf8-622ec2e4d78b",
+        "time": 10958642.796287213,
+        "pid": 135,
+        "tag": "cd86cad1-ca25-4856-9516-62e067a054eb",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "69cfcbc2-5c01-47b5-bcf8-622ec2e4d78b",
+        "time": 10958642.798174413,
+        "pid": 137,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "69cfcbc2-5c01-47b5-bcf8-622ec2e4d78b",
+        "time": 10958647.809246924,
+        "pid": 137,
+        "state": null,
+        "result": "None"
+      },
+      {
+        "event": "ack",
+        "id": "69cfcbc2-5c01-47b5-bcf8-622ec2e4d78b",
+        "time": 10958647.911304692,
+        "pid": 135,
+        "tag": "cd86cad1-ca25-4856-9516-62e067a054eb"
+      },
+      {
+        "event": "reserved",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958731.766836712,
+        "pid": 135,
+        "tag": "37bd94be-1ddc-4ea1-a97a-c1fe75debd9b",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958731.767956292,
+        "pid": 144,
+        "retries": 0,
+        "redelivered": true,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958731.771432905,
+        "pid": 144,
+        "state": "SUCCESS",
+        "result": "inactive"
+      },
+      {
+        "event": "ack",
+        "id": "91364dd3-2459-4461-8987-293db605f7a3",
+        "time": 10958731.777257878,
+        "pid": 135,
+        "tag": "37bd94be-1ddc-4ea1-a97a-c1fe75debd9b"
+      }
+    ]
+  }
+}
