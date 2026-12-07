@@ -1,0 +1,45 @@
+version: 1
+taskId: supero-stack-upgrade-u8
+phaseId: tech_spec_validate
+result: needs_revision
+summary: |
+  Blocker 1. The pre-ID reader has no durable position and uses auto-assigned Elasticsearch IDs. A file boundary alone cannot distinguish a line acknowledged before the old reader stopped from an identical line pending at shutdown. A crash can leave a file offset ahead of the indexed set. Specify a stopped-producer cut, sealed segments, their immutable identity and end offsets, draining and comparing raw versus indexed multisets including identical occurrences, and the new ID-bearing active segment. Require refusal on mismatches and a retry of the same fenced handoff with unchanged counts. See spec lines 12, 24–25, 29 and logstash/logstash.conf.
+  Blocker 2. The normal Compose service can use a previously bound esdata or a fresh empty volume. Healthy ES on either unintended store can admit writes before checking history. “Separately admitted target storage” leaves the evidence issuer, binding and enforcement point open. Specify who may create the migration receipt on an isolated verified restore, which exact volume, ES cluster/version and snapshot it authorizes, and the check before normal startup can touch that store. Include wrong/legacy/empty store and forged or copied receipt cases, with unchanged storage and no writer admission. See spec lines 10, 20, 27–29 and docker-compose.yml lines 173–189 and 233.
+  Independent reviewer /root/spec_review evaluated 4254d4750e4cd9c05828930cf82852782fa0981c. Both git object and worktree bytes match the spec artifact hash and supporting registry receipt d0d37a3f385f2a0e2085aad348227708545590298c42f9290cd333b2c08e87d2. Compared all six U0 freeze indexes and both architecture digests per release; checked all nine platform sets, U7 startup/log paths, existing overlays, U8 phase contract, official upgrade order and target BWC list. The scope includes a previous-version restore, ES and Kibana evidence and an isolated failure rehearsal. No services, tests, snapshot or credentials were exercised by this spec review.
+dimensions:
+  - name: correctness
+    earned: 26
+    max: 30
+    evidence: ["spec.md lines 18–29; nginx/nginx.conf; logstash/logstash.conf; U0 evidence/freeze-v3/service-images.json"]
+    deductions: "Four points for the unproven acknowledged-to-file boundary across a checkpointless reader. The supported release order, distinct event IDs and old-version restore target are sound."
+  - name: contracts
+    earned: 20
+    max: 25
+    evidence: ["spec.md lines 10, 20–29; docker-compose.yml lines 173–211, 233"]
+    deductions: "Five points for undefined admission authority and replay cut evidence. The exact store proof and its consumer affect the normal entry point."
+  - name: failure_handling
+    earned: 17
+    max: 20
+    evidence: ["spec.md lines 24–33; logstash/logstash.conf lines 1–7 and 20–26"]
+    deductions: "Three points for ambiguous recovery on a partially acknowledged old segment and a healthy wrong target store. Auth, TLS, malformed input, denied indexing and snapshot failures are covered."
+  - name: testability
+    earned: 13
+    max: 15
+    evidence: ["spec.md lines 24–33; U8 registry.json"]
+    deductions: "Two points for the unspecified incorrect-volume admission and mismatch-at-offset negative oracles. Count/time/field, Kibana, reindex, deprecation and platform evidence requirements are observable."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence: ["spec.md lines 3, 18–20, 33; phase_plan.md U8"]
+    deductions: "Full credit. Local generated fixtures with production assumptions carried forward and U6 operational G5 separated."
+score: 86
+blockers:
+  - "Specify a provable fenced boundary between previously indexed legacy lines and ID-bearing input."
+  - "Bind target storage admission to the verified migration and enforce it at the normal Compose entry point."
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u8/spec.md
+    sha256: 3c5ca42242ae778846f1e6a962d16de4c4f8fce46a414f476a6d4e28de1073fb
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The handoff and storage requirements name outcomes while leaving their authority and mutation boundaries open."
