@@ -47,3 +47,32 @@ Restart samples cover the measured attempts and idle-session snapshots. AMD64 de
 | Independent dev result | `352ad0ffb7ec28b37990ae6deb1d296cc407c6dc386b0bcf9efe68d2ae811b78` |
 | Independent prod result | `f4204ee38d1493acdf8ec3f1c5ba8c60b266d0db84b5af321163af52faf0a043` |
 | [Independent runtime receipts](evidence/independent-runtime-ba5bdb19.json) | `d0d43c41a6b887608b55275ef03a0d2bd814c2597c63fc681e1957935ee2b0a0` |
+
+## Re-review of the coordinated PostgreSQL restart at 7b40fe3e
+
+**Approved for the U7 local implementation and runtime gate. The earlier P1 is resolved.** Session `/root/runtime_review` independently checked commit `7b40fe3efc1ee29ba4d79599ffea4f1b71bfbf0e`, tree `4afe8037f418b59a128f98a4432591f12a9d230d`. The approved U7 spec SHA256 was `926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722` and the plan SHA256 was `ed75862b91261983d73beb974bcd9bbc39fd205def19c728d8a008c77c963073`. All 14 source and fixture entries matched manifest SHA256 `bc83351d9626dc44abd9657e3b60fa8670d57abfa35f7f1a87c3798115229e9f` before and after execution. The unchanged proxy and application probe files also matched the target.
+
+| Independent observation | Dev | Prod |
+| --- | --- | --- |
+| Concurrent requests spanning a planned PostgreSQL restart | 206, 206 with 2 committed view increments | 206, 206 with 2 committed view increments |
+| Seconds from closing admission to drain / clean exit / reopening | 12.55 / 0.03 / 0.33 | 12.49 / 0.03 / 0.33 |
+| Closed-admission timeout | 503 after 50.04s, zero view change | 503 after 50.09s, zero view change |
+| Ordinary request samples during PostgreSQL, Redis and worker restart | 200 / 200 / 200, 200 | 200 / 200 / 200 |
+| DB sessions, idle / idle-in-transaction, before and after | 2 / 0 at both snapshots | 2 / 0 at both snapshots |
+| Cold worker readiness and five real tasks completed | 21.18s and 82.29s | 21.21s and 82.02s |
+
+The fixture held a real synthetic video row, observed the first proxied update waiting on its database lock and submitted the second HTTP request after the accepting marker disappeared. After a hold exceeding 12s, both requests were still pending and PostgreSQL showed exactly one blocked update. Releasing the row produced the expected eight bytes on both responses. A fresh query saw the two committed increments and a changed postmaster startup timestamp. The separate reviewer log observer captured PostgreSQL's fast-shutdown receipt and clean shutdown, the wrapper's exit-0, the new server accepting connections and admission reopening in that order. The 50s timeout left the exclusive lock available on both runs. Cancellation of a simulated pre-ready child exited 143 before Docker escalation, and both crossed mount tests left their target directories empty.
+
+**Commands and outcomes.** `python3 scripts/u6_rehearsal.py negative` passed all 64 preconnection cases. `scripts/test.sh -q` passed 51 tests with 20 warnings. `python3 scripts/u7_stack.py dev` and `python3 scripts/u7_stack.py prod` ran sequentially with the frozen Compose plugin and fresh local fixtures. Both exited 0. This included both base/overlay config checks, HTTP and verified TLS, redirects and timeout, 49 MiB media persistence, 413 rejection, pgAdmin login and registration persistence, startup controls and log-secret checks. An independent Docker query after each run counted zero containers, volumes and networks for the exact project and U6/U7 labels. The combined evidence includes the original result objects, their raw digests, the independently observed PostgreSQL events and the cleanup counts. [Runtime receipts](evidence/independent-runtime-7b40fe3e.json)
+
+I compared the actual independent and author U6 data receipts. Both recorded the application read and committed write on each overlay, refused the invalid admission cases, preserved the offline source through both restores, and reconciled all rows. Session `/root/g0_review` executed the independent U6 data rehearsal. [U6 replay, timings and cleanup](u6-regression-review.md)
+
+| Raw evidence | SHA256 |
+| --- | --- |
+| Dev result | `8877f36b8679324bfd87bec9fe6c02158b381ddb5d9ac5172c2520dda3ee2e80` |
+| Prod result | `5a16ce7df37cc77283d3f544e49e55de948e9efbccabc8b7bed693c98b7ab443` |
+| Combined independent runtime evidence | `529a54f7a355c56c2d199ac2cda13d06e0441d00d60a2f9a0ca87500373f22e8` |
+| Independent U6 data result | `ec4734b8c3b92b00801c309aeedad34e9ad4af82938120942419d8d9bd426791` |
+| Author U6 data result | `cd44b7944f79aab3178c7a2a22b0f17f0735055de69a80e356b66ca1d33e1e3a` |
+
+**Score 100/100, no deductions or open findings in this scope.** G0 target/cleanup, Compose and image admission, proxy/media, pgAdmin/startup, and bounded planned-restart continuity each earned 20/20 on the local ARM64 fixture. Runtime evidence covers normal Compose stops within the specified window. Hard kills, power loss, representative load, AMD64 execution, ELK, native/device/provider tests, production G5 and deployment remain outside this review. The earlier failed receipt and verdict above remain attached to their original revision.

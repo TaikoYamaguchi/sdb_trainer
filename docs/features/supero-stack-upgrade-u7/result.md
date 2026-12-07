@@ -45,3 +45,15 @@ The build entrypoint passed a private command-shim check for both overlays. Each
 During the U6 compatibility runs, the local Docker engine occasionally kept an attached one-shot client open after its process had exited. Before releasing an attachment, the executor checked its exact fixture identity and confirmed that it had zero live processes. The subsequent rehearsal assertions and ownership checks remained enabled. Elapsed times from those runs cannot establish an operational recovery target.
 
 Two separate runs of `python3 scripts/u6_rehearsal.py data` passed. Both restored the synthetic PG12 source to PG19 and rehearsed rollback against matching 13-table, 15-row manifests. The real dev and prod entrypoints accepted the verified pair and rejected missing, mismatched, revoked and stale admission. Post-write reconciliation had zero outstanding rows. The reviewer also independently checked six backup hashes per run and confirmed no labeled container, network or volume remained across the eight allocated groups. [U6 regression review](u6-regression-review.md)
+
+## Independent corrected overlay results
+
+| Through the service entrypoints | Dev | Prod |
+| --- | --- | --- |
+| Held request and queued request | 206 and 206, +2 committed views | 206 and 206, +2 committed views |
+| Seconds to drain, stop and reopen | 12.55 / 0.03 / 0.33 | 12.49 / 0.03 / 0.33 |
+| Closed-admission response | 503 at 50.04s, +0 views | 503 at 50.09s, +0 views |
+| Other sampled reads during PG, Redis and worker restarts | All 200 | All 200 |
+| Idle / idle-in-transaction, before and after | 2 / 0 | 2 / 0 |
+
+Both overlays qualified a 49 MiB video upload and byte-identical retrieval after backend replacement, an authenticated resized image round trip, HTTP 413 for an oversized body, and a genuine upstream timeout. An authenticated pgAdmin session queried the fixture database after pgAdmin replacement. Anonymous and incorrect-password access failed. Neither overlay left any owned container, network or volume. The independent backend suite passed 51 tests with 20 warnings. [Corrected runtime review and evidence](implementation-review.md)
