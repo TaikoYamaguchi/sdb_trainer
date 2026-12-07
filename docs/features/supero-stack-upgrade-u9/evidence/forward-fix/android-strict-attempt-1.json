@@ -1,0 +1,353 @@
+{
+  "id": 47827457611,
+  "run_attempt": 1,
+  "head_sha": "57560848a7c5d3004ad36a7e33d881e936130633",
+  "head_branch": "agent/issue-14-supero-u9",
+  "event": "push",
+  "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47827457611",
+  "status": "completed",
+  "conclusion": "failure",
+  "workflow_id": 444150983,
+  "created_at": "2026-12-07T13:09:22Z",
+  "updated_at": "2026-12-07T13:28:40Z",
+  "jobs": [
+    {
+      "id": 146657358951,
+      "name": "recovery / update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47827457611/job/146657358951",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-07T13:09:25Z",
+      "completed_at": "2026-12-07T13:28:39Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T13:09:26Z",
+          "completed_at": "2026-12-07T13:09:28Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T13:09:28Z",
+          "completed_at": "2026-12-07T13:10:10Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T13:10:10Z",
+          "completed_at": "2026-12-07T13:13:05Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T13:13:05Z",
+          "completed_at": "2026-12-07T13:15:53Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T13:15:53Z",
+          "completed_at": "2026-12-07T13:24:18Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T13:24:18Z",
+          "completed_at": "2026-12-07T13:26:44Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T13:26:44Z",
+          "completed_at": "2026-12-07T13:28:34Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T13:28:34Z",
+          "completed_at": "2026-12-07T13:28:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T13:28:34Z",
+          "completed_at": "2026-12-07T13:28:34Z"
+        }
+      ],
+      "raw_log_sha256": "22ce49e835d6459bfc196355890ddd4cceef1e72f29d16237a3d7744b59b7c5c",
+      "installed": [
+        {
+          "package": "com.tk_lck.supero",
+          "version": 121,
+          "uid": 10130,
+          "apk_sha256": "f9091b6242fd7cecdd90e1e02a6438927793f96457f0cc0d2f370395df1a0cdd",
+          "certificate_sha256": "58ffac286bf4d2b241aa27f67f48eb988bedd42a1f1d32062f1097a607a0a33e"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 122,
+          "uid": 10130,
+          "apk_sha256": "2eda90a32493981c81574356f365fbc88c7c714929d58673e939adc83ab97e24",
+          "certificate_sha256": "58ffac286bf4d2b241aa27f67f48eb988bedd42a1f1d32062f1097a607a0a33e"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "eb3a42435bbfe442082163a71cf9a02af37343fd1bef08b679610ab94f636456",
+          "certificate_sha256": "58ffac286bf4d2b241aa27f67f48eb988bedd42a1f1d32062f1097a607a0a33e"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "eb3a42435bbfe442082163a71cf9a02af37343fd1bef08b679610ab94f636456",
+          "certificate_sha256": "58ffac286bf4d2b241aa27f67f48eb988bedd42a1f1d32062f1097a607a0a33e"
+        }
+      ],
+      "app_reads": [
+        {
+          "stage": "forward-write",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-c01c2b62bd34dac1",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-c01c2b62bd34dac1",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-c01c2b62bd34dac1",
+          "id": 731,
+          "weight": 52.0
+        }
+      ],
+      "widgets": [
+        {
+          "product": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+          "exit": 1,
+          "raw_events_sha256": "9d923c4528d6f6d085276c68621801aff85c6b429dd289ad66ca4dad937748b0",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[0] filters=1"
+              ],
+              "result": "error"
+            }
+          ]
+        },
+        {
+          "product": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+          "exit": 0,
+          "raw_events_sha256": "bc4ac6ee588b73308a14a9965910b532a71ac3dcf951b6dc71a274bb8e01e9d9",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[] filters=0"
+              ],
+              "result": "success"
+            }
+          ]
+        }
+      ],
+      "cold_processes": [
+        {
+          "mode": "seed",
+          "previous": "none",
+          "pid": 2292
+        },
+        {
+          "mode": "prior-cold",
+          "previous": "2292",
+          "pid": 2374
+        },
+        {
+          "mode": "forward-write",
+          "previous": "2374",
+          "pid": 2501
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2501",
+          "pid": 2631
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2631",
+          "pid": 2752
+        }
+      ],
+      "receiver": {
+        "creates": 1,
+        "edits": 1,
+        "attempts": 2,
+        "marker": "u9-c01c2b62bd34dac1",
+        "workout": {
+          "user_email": "prior7@example.invalid",
+          "id": 731,
+          "routinedatas": "[{\"name\":\"u9-c01c2b62bd34dac1\",\"mode\":0,\"exercises\":[{\"name\":\"가상 운동\",\"sets\":[{\"index\":0.0,\"weight\":66.0,\"reps\":6,\"ischecked\":true},{\"index\":1.0,\"weight\":52.0,\"reps\":8,\"ischecked\":false}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-01-03T12:00:00"
+        }
+      },
+      "downgrade_refusal": "Failure [INSTALL_FAILED_VERSION_DOWNGRADE]",
+      "cohort": "CBC",
+      "receiver_snapshot_sha256": "77d62678d5c21c2cbbf0404ba2b99f704328fe6f443483e8c1ba3ae30fb432b8",
+      "control_diagnostic": "expected=[] actual=[0] framework_exceptions=1"
+    },
+    {
+      "id": 146657359672,
+      "name": "recovery / update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47827457611/job/146657359672",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-07T13:09:25Z",
+      "completed_at": "2026-12-07T13:14:26Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T13:09:26Z",
+          "completed_at": "2026-12-07T13:09:28Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T13:09:28Z",
+          "completed_at": "2026-12-07T13:09:44Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T13:09:44Z",
+          "completed_at": "2026-12-07T13:10:53Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4,
+          "started_at": "2026-12-07T13:10:53Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-12-07T13:14:24Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-07T13:14:24Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-07T13:14:24Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-12-07T13:14:24Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T13:14:24Z",
+          "completed_at": "2026-12-07T13:14:24Z"
+        }
+      ],
+      "raw_log_sha256": "f7d168c43e71239a8d787442332d186c9df083d5717c5faa090ded29a5230833",
+      "installed": [],
+      "app_reads": [],
+      "widgets": [],
+      "cold_processes": [],
+      "maven_http_429": true,
+      "failed_dependency": "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.2.20",
+      "gradle_retry_delays_seconds": [
+        "30",
+        "90"
+      ]
+    }
+  ]
+}
