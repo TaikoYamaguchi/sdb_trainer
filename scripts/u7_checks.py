@@ -73,8 +73,7 @@ def exercise(f):
         time.sleep(2)
         result["proxy"] = client("headers",via="worker")
         # Retain the observer's IP until Docker has allocated the replacement.
-        f.compose("create","--no-deps","--no-build","backend")
-        f.compose("start","backend")
+        f.compose("up","-d","--no-deps","--no-build","--pull","never","backend")
     finally:
         require(base.inspect("container",observer)["Config"]["Labels"].get(LABEL)==f.token,"observer owner mismatch")
         docker("rm","-f",observer)
