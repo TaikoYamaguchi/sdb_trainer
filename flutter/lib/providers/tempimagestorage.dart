@@ -7,22 +7,22 @@ class TempImgStorage extends ChangeNotifier {
   bool _isfeedcapture = false;
   bool get isfeedcapture => _isfeedcapture;
 
-  setimg(imgs) {
+  dynamic setimg(dynamic imgs) {
     _images.addAll(imgs);
     notifyListeners();
     print('inserted ${_images.length}');
   }
 
-  resetimg() {
+  dynamic resetimg() {
     _images = [];
     print('inserted ${_images.length}');
   }
 
-  onCapture(){
+  dynamic onCapture(){
     _isfeedcapture = true;
   }
 
-  offCapture(){
+  dynamic offCapture(){
     _isfeedcapture = false;
   }
 

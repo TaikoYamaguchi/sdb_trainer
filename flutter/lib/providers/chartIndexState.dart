@@ -11,31 +11,31 @@ class ChartIndexProvider extends ChangeNotifier {
 
   PageController get isPageController => _isPageController;
 
-  change(state) {
+  dynamic change(dynamic state) {
     _chartIndex = state;
     notifyListeners();
   }
 
-  changeStaticIndex(state) {
+  dynamic changeStaticIndex(dynamic state) {
     _staticIndex = state;
     notifyListeners();
   }
 
-  changeStaticChartPointIndex(state) {
+  dynamic changeStaticChartPointIndex(dynamic state) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _staticChartPointIndex = state;
       notifyListeners();
     });
   }
 
-  initStaticChartPointIndex(state) {
+  dynamic initStaticChartPointIndex(dynamic state) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _staticChartPointIndex = -1;
       notifyListeners();
     });
   }
 
-  changePageController(state) {
+  dynamic changePageController(dynamic state) {
     _isPageController.jumpToPage(state);
     notifyListeners();
   }

@@ -9,11 +9,11 @@ class NotificationdataProvider extends AccountDataNotifier {
   NotificationdataProvider({this.baseUrl, this.readToken});
   final String? baseUrl;
   final Future<String?> Function()? readToken;
-  var _notificationdata;
-  get notificationdata => _notificationdata;
+  dynamic _notificationdata;
+  dynamic get notificationdata => _notificationdata;
 
 
-  getdata() async {
+  dynamic getdata() async {
     final epoch = sessionEpoch;
     await NotificationRepository.loadNotificationdataAll(baseUrl: baseUrl).then((value) {
       if (!accepts(epoch)) return;
@@ -57,7 +57,7 @@ class NotificationdataProvider extends AccountDataNotifier {
     );
   }
 
-  editdata(noti) async {
+  dynamic editdata(dynamic noti) async {
     NotificationEdit(notification: noti).editNotification().then((value){
       getdata();
     });

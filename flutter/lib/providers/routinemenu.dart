@@ -10,31 +10,31 @@ class RoutineMenuStater extends ChangeNotifier {
   bool _plansetting = false;
   bool get plansetting => _plansetting;
 
-  change(state) {
+  dynamic change(dynamic state) {
     _menustate = state;
     notifyListeners();
   }
 
-  boolchange() {
+  dynamic boolchange() {
     _ispositive = !_ispositive;
     notifyListeners();
   }
 
-  boolchangeto(boolto) {
+  dynamic boolchangeto(dynamic boolto) {
     _ispositive = boolto;
   }
 
-  planset() {
+  dynamic planset() {
     _plansetting = !_plansetting;
     notifyListeners();
   }
 
-  modecheck() {
+  dynamic modecheck() {
     _ismodechecked = !_ismodechecked;
     notifyListeners();
   }
 
-  modereset() {
+  dynamic modereset() {
     _ismodechecked = false;
   }
 }

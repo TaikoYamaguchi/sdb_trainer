@@ -10,10 +10,10 @@ class PrefsProvider extends ChangeNotifier {
   String? _nowonplan = "";
   String? get nowonplan => _nowonplan;
 
-  var _prefs;
+  dynamic _prefs;
   SharedPreferences get prefs => _prefs;
 
-  getprefs() async {
+  dynamic getprefs() async {
     _prefs = await SharedPreferences.getInstance();
 
     _prefs.getString('lastroutine') == null
@@ -63,13 +63,13 @@ class PrefsProvider extends ChangeNotifier {
     }
   }
 
-  lastplan(value) async {
+  dynamic lastplan(dynamic value) async {
     _prefs = await SharedPreferences.getInstance();
     await _prefs.setString('lastroutine', value);
     notifyListeners();
   }
 
-  setplan(name) async {
+  dynamic setplan(dynamic name) async {
     await _prefs.setString('nowonplan', name);
     _nowonplan = _prefs.getString('nowonplan');
 

@@ -3,11 +3,11 @@ import 'package:sdb_trainer/repository/workout_repository.dart';
 import 'package:sdb_trainer/src/model/workoutdata.dart';
 
 class WorkoutdataProvider extends AccountDataNotifier {
-  var _workoutdata;
+  dynamic _workoutdata;
   List<Exercises>? backupdata;
-  get workoutdata => _workoutdata;
+  dynamic get workoutdata => _workoutdata;
 
-  getdata() {
+  dynamic getdata() {
     final epoch = sessionEpoch;
     RoutineRepository.loadRoutinedata().then((value) {
       if (!accepts(epoch)) return;
@@ -16,7 +16,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     });
   }
 
-  getdatawbu() {
+  dynamic getdatawbu() {
     final epoch = sessionEpoch;
     RoutineRepository.loadRoutinedata().then((value) {
       if (!accepts(epoch)) return;
@@ -25,19 +25,19 @@ class WorkoutdataProvider extends AccountDataNotifier {
     });
   }
 
-  boolcheck(rindex, eindex, sindex, newvalue) {
+  dynamic boolcheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets[sindex].ischecked =
         newvalue;
     notifyListeners();
   }
 
-  boolplancheck(rindex, eindex, sindex, progress_day, newvalue) {
+  dynamic boolplancheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic progress_day, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[0].plans[progress_day]
         .exercises[eindex].sets[sindex].ischecked = newvalue;
     notifyListeners();
   }
 
-  planboolcheck(rindex, eindex, sindex, newvalue) {
+  dynamic planboolcheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic newvalue) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -48,13 +48,13 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  weightcheck(rindex, eindex, sindex, newvalue) {
+  dynamic weightcheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets[sindex].weight =
         newvalue;
     notifyListeners();
   }
 
-  plansetcheck(rindex, eindex, sindex, newWeightRatio, newWeight, newReps) {
+  dynamic plansetcheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic newWeightRatio, dynamic newWeight, dynamic newReps) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -79,29 +79,29 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  repscheck(rindex, eindex, sindex, newvalue) {
+  dynamic repscheck(dynamic rindex, dynamic eindex, dynamic sindex, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets[sindex].reps =
         newvalue;
     notifyListeners();
   }
 
-  resttimecheck(rindex, eindex, newvalue) {
+  dynamic resttimecheck(dynamic rindex, dynamic eindex, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[eindex].rest = newvalue;
     notifyListeners();
   }
 
-  restPlanTime(rindex, progress, newvalue) {
+  dynamic restPlanTime(dynamic rindex, dynamic progress, dynamic newvalue) {
     _workoutdata.routinedatas[rindex].exercises[0].plans[progress].exercises[0]
         .rest = newvalue;
     notifyListeners();
   }
 
-  setsminus(rindex, eindex) {
+  dynamic setsminus(dynamic rindex, dynamic eindex) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets.removeLast();
     notifyListeners();
   }
 
-  plansetsminus(rindex, eindex) {
+  dynamic plansetsminus(dynamic rindex, dynamic eindex) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -112,32 +112,32 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  setsminusIndex(rindex, eindex, index) {
+  dynamic setsminusIndex(dynamic rindex, dynamic eindex, dynamic index) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets.removeAt(index);
     notifyListeners();
   }
 
-  removeroutineAt(rindex) {
+  dynamic removeroutineAt(dynamic rindex) {
     _workoutdata.routinedatas.removeAt(rindex);
     notifyListeners();
   }
 
-  insertroutineAt(rindex, data) {
+  dynamic insertroutineAt(dynamic rindex, dynamic data) {
     _workoutdata.routinedatas.insert(rindex, data);
     notifyListeners();
   }
 
-  addroutine(routine) {
+  dynamic addroutine(dynamic routine) {
     _workoutdata.routinedatas.add(routine);
     notifyListeners();
   }
 
-  removeexAt(rindex, eindex) {
+  dynamic removeexAt(dynamic rindex, dynamic eindex) {
     _workoutdata.routinedatas[rindex].exercises.removeAt(eindex);
     notifyListeners();
   }
 
-  planremoveexAt(rindex) {
+  dynamic planremoveexAt(dynamic rindex) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -147,30 +147,30 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  addexAt(rindex, ex) {
+  dynamic addexAt(dynamic rindex, dynamic ex) {
     _workoutdata.routinedatas[rindex].exercises.add(ex);
     notifyListeners();
   }
 
-  addplanAt(rindex, ex) {
+  dynamic addplanAt(dynamic rindex, dynamic ex) {
     _workoutdata.routinedatas[rindex].exercises[0].plans.insert(
         _workoutdata.routinedatas[rindex].exercises[0].progress + 1, ex);
     notifyListeners();
   }
 
-  removeplanAt(rindex) {
+  dynamic removeplanAt(dynamic rindex) {
     _workoutdata.routinedatas[rindex].exercises[0].plans
         .removeAt(_workoutdata.routinedatas[rindex].exercises[0].progress);
     notifyListeners();
   }
 
-  setplanprogress(rindex, progress) {
+  dynamic setplanprogress(dynamic rindex, dynamic progress) {
     _workoutdata.routinedatas[rindex].exercises[0].progress = progress;
     print(progress);
     notifyListeners();
   }
 
-  planaddexAt(rindex, ex) {
+  dynamic planaddexAt(dynamic rindex, dynamic ex) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -180,7 +180,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  planchangeexnameAt(rindex, eindex, change) {
+  dynamic planchangeexnameAt(dynamic rindex, dynamic eindex, dynamic change) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -191,7 +191,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  planchangeexrefnameAt(rindex, eindex, change) {
+  dynamic planchangeexrefnameAt(dynamic rindex, dynamic eindex, dynamic change) {
     _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -201,21 +201,21 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  namechange(rindex, newname) {
+  dynamic namechange(dynamic rindex, dynamic newname) {
     _workoutdata.routinedatas[rindex].name = newname;
     notifyListeners();
   }
 
-  dataBU(rindex) {
+  dynamic dataBU(dynamic rindex) {
     backupdata = List.from(_workoutdata.routinedatas[rindex].exercises);
   }
 
-  changebudata(rindex) {
+  dynamic changebudata(dynamic rindex) {
     _workoutdata.routinedatas[rindex].exercises = backupdata;
     notifyListeners();
   }
 
-  setsplus(rindex, eindex, lastset) {
+  dynamic setsplus(dynamic rindex, dynamic eindex, dynamic lastset) {
     _workoutdata.routinedatas[rindex].exercises[eindex].sets.add(Sets(
         index: 0.0,
         weight: lastset.weight,
@@ -224,7 +224,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  plansetsplus(rindex, eindex) {
+  dynamic plansetsplus(dynamic rindex, dynamic eindex) {
     var cur_ex_sets = _workoutdata
         .routinedatas[rindex]
         .exercises[0]
@@ -243,7 +243,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  planSetsCheck(rIndex, eIndex, onerm) {
+  dynamic planSetsCheck(dynamic rIndex, dynamic eIndex, dynamic onerm) {
     List<Sets> cur_ex_sets = _workoutdata
         .routinedatas[rIndex]
         .exercises[0]

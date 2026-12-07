@@ -14,12 +14,12 @@ class LoginPageProvider extends ChangeNotifier {
   bool _isSignUp = false;
   bool get isLogin => _isLogin;
   bool get isSignUp => _isSignUp;
-  change(state) {
+  dynamic change(dynamic state) {
     _isLogin = state;
     notifyListeners();
   }
 
-  changeSignup(state) {
+  dynamic changeSignup(dynamic state) {
     _isSignUp = state;
     notifyListeners();
   }

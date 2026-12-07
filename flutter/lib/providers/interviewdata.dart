@@ -2,24 +2,24 @@ import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/interview_repository.dart';
 
 class InterviewdataProvider extends AccountDataNotifier {
-  var _interviewdataAll;
+  dynamic _interviewdataAll;
   List<String> _selectedTags = [];
-  get interviewdataAll => _interviewdataAll;
-  get selectedTags => _selectedTags;
+  dynamic get interviewdataAll => _interviewdataAll;
+  dynamic get selectedTags => _selectedTags;
 
-  getInterviewdataFirst() {
+  dynamic getInterviewdataFirst() {
     InterviewdataFirst.loadInterviewDataFirst().then((value) {
       _interviewdataAll = value;
       notifyListeners();
     });
   }
 
-  addInterviewdataPage(InterviewDataList) {
+  dynamic addInterviewdataPage(dynamic InterviewDataList) {
     _interviewdataAll.interviewDatas.addAll(InterviewDataList.interviewDatas);
     notifyListeners();
   }
 
-  patchInterviewLikedata(interviewData, email, status) {
+  dynamic patchInterviewLikedata(dynamic interviewData, dynamic email, dynamic status) {
     if (status == "remove") {
       _interviewdataAll.interviewDatas.indexWhere((interviewData) {
         if (interviewData.id == interviewData.id) {
@@ -44,7 +44,7 @@ class InterviewdataProvider extends AccountDataNotifier {
     }
   }
 
-  patchInterviewStatusdata(interviewData, email, status) {
+  dynamic patchInterviewStatusdata(dynamic interviewData, dynamic email, dynamic status) {
     _interviewdataAll.interviewDatas.indexWhere((interview) {
       if (interview.id == interviewData.id) {
         interview.progress = status;
@@ -57,7 +57,7 @@ class InterviewdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  deleteInterviewdata(interview_id) {
+  dynamic deleteInterviewdata(dynamic interview_id) {
     _interviewdataAll.interviewDatas
         .removeAt(_interviewdataAll.interviewDatas.indexWhere((interviewData) {
       if (interviewData.id == interview_id) {
@@ -70,19 +70,19 @@ class InterviewdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  addTag(String tag) {
+  dynamic addTag(String tag) {
     _selectedTags.add(tag);
 
     notifyListeners();
   }
 
-  removeTag(String tag) {
+  dynamic removeTag(String tag) {
     _selectedTags.removeWhere((element) => element == tag);
 
     notifyListeners();
   }
 
-  initTags() {
+  dynamic initTags() {
     _selectedTags = [];
 
     notifyListeners();

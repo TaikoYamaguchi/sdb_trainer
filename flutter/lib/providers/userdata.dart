@@ -5,24 +5,24 @@ import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 
 class UserdataProvider extends AccountDataNotifier {
-  var _userdata;
-  var _userKakaoEmail;
-  var _userKakaoName;
-  var _userKakaoImage;
-  var _userKakaoGender;
-  var _userFriends;
-  var _userFriendsAll;
-  var _userFeedData;
-  var _userFontSize;
-  get userdata => _userdata;
-  get userKakaoEmail => _userKakaoEmail;
-  get userKakaoName => _userKakaoName;
-  get userKakaoImage => _userKakaoImage;
-  get userKakaoGender => _userKakaoGender;
-  get userFriends => _userFriends;
-  get userFriendsAll => _userFriendsAll;
-  get userFeedData => _userFeedData;
-  get userFontSize => _userFontSize;
+  dynamic _userdata;
+  dynamic _userKakaoEmail;
+  dynamic _userKakaoName;
+  dynamic _userKakaoImage;
+  dynamic _userKakaoGender;
+  dynamic _userFriends;
+  dynamic _userFriendsAll;
+  dynamic _userFeedData;
+  dynamic _userFontSize;
+  dynamic get userdata => _userdata;
+  dynamic get userKakaoEmail => _userKakaoEmail;
+  dynamic get userKakaoName => _userKakaoName;
+  dynamic get userKakaoImage => _userKakaoImage;
+  dynamic get userKakaoGender => _userKakaoGender;
+  dynamic get userFriends => _userFriends;
+  dynamic get userFriendsAll => _userFriendsAll;
+  dynamic get userFeedData => _userFeedData;
+  dynamic get userFontSize => _userFontSize;
 
   Future<bool> getdata(String token) async {
     final epoch = AccountSessions.platform.epoch;
@@ -44,12 +44,12 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  setUserdata(user) {
+  dynamic setUserdata(dynamic user) {
     _userdata = user;
     notifyListeners();
   }
 
-  getFriendsdata() {
+  dynamic getFriendsdata() {
     final epoch = AccountSessions.platform.epoch;
     UserLikeFriends().getUserLikeFriends().then((value) {
       if (!AccountSessions.platform.current(epoch)) return;
@@ -58,7 +58,7 @@ class UserdataProvider extends AccountDataNotifier {
     });
   }
 
-  getUsersFriendsAll() async {
+  dynamic getUsersFriendsAll() async {
     final epoch = AccountSessions.platform.epoch;
     await UserAll().getUsers().then((value) {
       if (!AccountSessions.platform.current(epoch)) return;
@@ -69,7 +69,7 @@ class UserdataProvider extends AccountDataNotifier {
     return _userFriendsAll;
   }
 
-  getUserdata(email) {
+  dynamic getUserdata(dynamic email) {
     final epoch = AccountSessions.platform.epoch;
     UserInfo(userEmail: email).getUserByEmail().then((value) {
       if (!AccountSessions.platform.current(epoch)) return;
@@ -78,22 +78,22 @@ class UserdataProvider extends AccountDataNotifier {
     });
   }
 
-  setUserKakaoEmail(state) {
+  dynamic setUserKakaoEmail(dynamic state) {
     _userKakaoEmail = state;
     notifyListeners();
   }
 
-  setUserKakaoImageUrl(state) {
+  dynamic setUserKakaoImageUrl(dynamic state) {
     _userKakaoImage = state;
     notifyListeners();
   }
 
-  setUserKakaoName(state) {
+  dynamic setUserKakaoName(dynamic state) {
     _userKakaoName = state;
     notifyListeners();
   }
 
-  setUserWeightAdd(date, weight, weightGoal) {
+  dynamic setUserWeightAdd(dynamic date, dynamic weight, dynamic weightGoal) {
     _userdata.bodyStats.add(BodyStat(
         date: date,
         weight: weight,
@@ -106,7 +106,7 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  setUserWeightEdit(index, weight, weightGoal) {
+  dynamic setUserWeightEdit(dynamic index, dynamic weight, dynamic weightGoal) {
     _userdata.bodyStats[index].weight = weight;
     _userdata.bodyStats[index].weight_goal = weightGoal;
     UserBodyStatEdit(bodyStat: _userdata.bodyStats)
@@ -115,7 +115,7 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  setUserWeightDelete(index) {
+  dynamic setUserWeightDelete(dynamic index) {
     _userdata.bodyStats.removeAt(index);
     UserBodyStatEdit(bodyStat: _userdata.bodyStats)
         .patchUserBodyStat()
@@ -123,7 +123,7 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  setUserKakaoGender(state) {
+  dynamic setUserKakaoGender(dynamic state) {
     if (state.toString() == "Gender.male") {
       _userKakaoGender = true;
     } else if (state == null) {
@@ -138,7 +138,7 @@ class UserdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  patchUserLikedata(User, status) {
+  dynamic patchUserLikedata(dynamic User, dynamic status) {
     if (status == "remove") {
       _userdata.like.remove(User.email);
       _userFriends.userdatas
@@ -180,7 +180,7 @@ class UserdataProvider extends AccountDataNotifier {
     }
   }
 
-  patchUserDislikedata(email, status) {
+  dynamic patchUserDislikedata(dynamic email, dynamic status) {
     if (status == "remove") {
       _userdata.dislike.remove(email);
       notifyListeners();
@@ -211,7 +211,7 @@ class UserdataProvider extends AccountDataNotifier {
     }
   }
 
-  setUserFontsize(double fontSize) async {
+  dynamic setUserFontsize(double fontSize) async {
     const storage = appStorage;
     try {
       await storage.write(

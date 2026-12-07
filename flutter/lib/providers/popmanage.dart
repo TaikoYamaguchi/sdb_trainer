@@ -22,79 +22,79 @@ class PopProvider extends ChangeNotifier {
   bool _tutorpop = false;
   bool get tutorpop => _tutorpop;
 
-  gotoon() {
+  dynamic gotoon() {
     _goto = true;
     notifyListeners();
   }
 
-  gotoonlast() {
+  dynamic gotoonlast() {
     _gotolast = true;
     notifyListeners();
   }
 
-  gotooff() {
+  dynamic gotooff() {
     _goto = false;
     _gotolast = false;
     notifyListeners();
   }
 
-  tutorpopon() {
+  dynamic tutorpopon() {
     _tutorpop = true;
     notifyListeners();
   }
 
-  tutorpopoff() {
+  dynamic tutorpopoff() {
     _tutorpop = false;
   }
 
-  popon() {
+  dynamic popon() {
     _exstack == 0 ? null : _isstacking = true;
     notifyListeners();
   }
 
-  popoff() {
+  dynamic popoff() {
     _isstacking = false;
   }
 
-  searchpopon() {
+  dynamic searchpopon() {
     _searchstack == 0 ? null : _issearchstacking = true;
     notifyListeners();
   }
 
-  searchpopoff() {
+  dynamic searchpopoff() {
     _issearchstacking = false;
   }
 
-  exstackup(order) {
+  dynamic exstackup(dynamic order) {
     _exstack = order;
   }
 
-  exstackdown() {
+  dynamic exstackdown() {
     _exstack--;
   }
 
-  profilestackup() {
+  dynamic profilestackup() {
     _profilestack++;
   }
 
-  profilestackdown() {
+  dynamic profilestackdown() {
     _profilestack--;
   }
 
-  searchstackup() {
+  dynamic searchstackup() {
     _searchstack++;
   }
 
-  searchstackdown() {
+  dynamic searchstackdown() {
     _searchstack == 0 ? null : _searchstack--;
   }
 
-  propopon() {
+  dynamic propopon() {
     _profilestack == 0 ? null : _isprostacking = true;
     notifyListeners();
   }
 
-  propopoff() {
+  dynamic propopoff() {
     _isprostacking = false;
   }
 }

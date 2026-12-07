@@ -8,28 +8,28 @@ import 'package:sdb_trainer/repository/comment_repository.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class HistorydataProvider extends AccountDataNotifier {
-  var _historydata;
-  var _historydataAll;
-  var _historydataAllforChange;
-  var _historydataFriends;
-  var _historydataUserEmail;
-  var _commentAll;
+  dynamic _historydata;
+  dynamic _historydataAll;
+  dynamic _historydataAllforChange;
+  dynamic _historydataFriends;
+  dynamic _historydataUserEmail;
+  dynamic _commentAll;
   int _isUploaded = 0;
-  get isUploaded => _isUploaded;
-  get historydata => _historydata;
-  get historydataAll => _historydataAll;
-  get historydataAllforChange => _historydataAllforChange;
+  dynamic get isUploaded => _isUploaded;
+  dynamic get historydata => _historydata;
+  dynamic get historydataAll => _historydataAll;
+  dynamic get historydataAllforChange => _historydataAllforChange;
 
-  get historydataFriends => _historydataFriends;
-  get historydataUserEmail => _historydataUserEmail;
-  get commentAll => _commentAll;
+  dynamic get historydataFriends => _historydataFriends;
+  dynamic get historydataUserEmail => _historydataUserEmail;
+  dynamic get commentAll => _commentAll;
 
-  setUploadStatus(int status) {
+  dynamic setUploadStatus(int status) {
     _isUploaded = status;
     notifyListeners();
   }
 
-  getdata() async {
+  dynamic getdata() async {
     final epoch = sessionEpoch;
     return ExerciseService.loadSDBdata().then((value) {
       if (!accepts(epoch)) return false;
@@ -40,7 +40,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  getHistorydataAll() {
+  dynamic getHistorydataAll() {
     final epoch = sessionEpoch;
     final binding = WidgetsFlutterBinding.ensureInitialized();
     return HistorydataAll.loadSDBdataAll().then((value) {
@@ -62,7 +62,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  getHistorydataAllforChange() async {
+  dynamic getHistorydataAllforChange() async {
     final epoch = sessionEpoch;
     await HistorydataAllGetforChange.loadSDBdataAllchange().then((value) {
       if (!accepts(epoch)) return;
@@ -73,12 +73,12 @@ class HistorydataProvider extends AccountDataNotifier {
     });
   }
 
-  addHistorydataPage(SDBdataList) {
+  dynamic addHistorydataPage(dynamic SDBdataList) {
     _historydataAll.sdbdatas.addAll(SDBdataList.sdbdatas);
     notifyListeners();
   }
 
-  getCommentAll() {
+  dynamic getCommentAll() {
     final epoch = sessionEpoch;
     return CommentsAll.getCommentsAll().then((value) {
       if (!accepts(epoch)) return false;
@@ -88,7 +88,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  addCommentAll(Comment) {
+  dynamic addCommentAll(dynamic Comment) {
     _commentAll.comments.add(Comment);
     notifyListeners();
   }
@@ -115,7 +115,7 @@ class HistorydataProvider extends AccountDataNotifier {
     getHistorydataAll();
   }
 
-  getFriendsHistorydata() {
+  dynamic getFriendsHistorydata() {
     final epoch = sessionEpoch;
     HistorydataFriends().loadSDBdataFriends().then((value) {
       if (!accepts(epoch)) return;
@@ -124,7 +124,7 @@ class HistorydataProvider extends AccountDataNotifier {
     });
   }
 
-  getUserEmailHistorydata(user_email) {
+  dynamic getUserEmailHistorydata(dynamic user_email) {
     final epoch = sessionEpoch;
     _historydataUserEmail = [];
     HistorydataUserEmail(user_email: user_email)
@@ -200,7 +200,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }
   }
 
-  patchHistoryCommentdata(SDBdata, comment) {
+  dynamic patchHistoryCommentdata(dynamic SDBdata, dynamic comment) {
     _historydata.sdbdatas.indexWhere((sdbdata) {
       if (sdbdata.id == SDBdata.id) {
         sdbdata.comment = comment;
@@ -239,7 +239,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  patchHistoryExdata(history_id, exercises) {
+  dynamic patchHistoryExdata(dynamic history_id, dynamic exercises) {
     _historydata.sdbdatas.indexWhere((sdbdata) {
       if (sdbdata.id == history_id) {
         sdbdata.exercises = exercises;
@@ -261,7 +261,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  patchHistoryVisible(SDBdata, bool status) {
+  dynamic patchHistoryVisible(dynamic SDBdata, bool status) {
     _historydataFriends.sdbdatas.indexWhere((sdbdata) {
       if (sdbdata.id == SDBdata.id) {
         sdbdata.isVisible = status;
@@ -301,7 +301,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  deleteHistorydata(history_id) {
+  dynamic deleteHistorydata(dynamic history_id) {
     _historydataAll.sdbdatas
         .removeAt(_historydataAll.sdbdatas.indexWhere((sdbdata) {
       if (sdbdata.id == history_id) {
@@ -321,7 +321,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  deleteExercisedata(history_id, exercise_index) {
+  dynamic deleteExercisedata(dynamic history_id, dynamic exercise_index) {
     _historydataAll
         .sdbdatas[_historydataAll.sdbdatas.indexWhere((sdbdata) {
       if (sdbdata.id == history_id) {

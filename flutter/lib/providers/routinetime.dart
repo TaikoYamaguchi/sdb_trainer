@@ -36,19 +36,19 @@ class RoutineTimeProvider extends ChangeNotifier {
   DateTime _starttime = DateTime(2022, 08, 06, 10, 30);
   DateTime _timerstarttime = DateTime(2022, 08, 06, 10, 30);
 
-  var _prefs;
+  dynamic _prefs;
 
-  nowoneindexupdate(value) {
+  dynamic nowoneindexupdate(dynamic value) {
     _nowoneindex = value;
     notifyListeners();
   }
 
-  newRoutineUpdate() {
+  dynamic newRoutineUpdate() {
     _routineNewRecord = _routineNewRecord + 1;
     notifyListeners();
   }
 
-  getinfo() {
+  dynamic getinfo() {
     notifyListeners();
   }
 
@@ -58,12 +58,12 @@ class RoutineTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  setrest() async {
+  dynamic setrest() async {
     _prefs = await SharedPreferences.getInstance();
     await _prefs.setBool('userest', _userest);
   }
 
-  restcheck() {
+  dynamic restcheck() {
     _userest
         ? [
             _userest = !_userest,
@@ -81,30 +81,30 @@ class RoutineTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  resttimecheck(resttime) {
+  dynamic resttimecheck(dynamic resttime) {
     _changetime = resttime;
     notifyListeners();
   }
 
-  resettimer(resttime) {
+  dynamic resettimer(dynamic resttime) {
     _timeron = resttime;
     _timetosubstract = resttime;
     _timerstarttime = DateTime.now();
     notifyListeners();
   }
 
-  addRestTime(int addedTime) {
+  dynamic addRestTime(int addedTime) {
     _timeron = _timeron + addedTime;
     _timerstarttime = _timerstarttime.add(Duration(seconds: addedTime));
     notifyListeners();
   }
 
-  getstarttime() async {
+  dynamic getstarttime() async {
     _starttime = await DateTime.now();
     return _starttime;
   }
 
-  getprefs(value) async {
+  dynamic getprefs(dynamic value) async {
     _prefs = await SharedPreferences.getInstance();
     await _prefs.setString('lastroutine', value);
   }
@@ -119,7 +119,7 @@ class RoutineTimeProvider extends ChangeNotifier {
     _notificationPending = false;
   }
 
-  Future<void> routinecheck(rindex) => _change ??= _changeRoutine(rindex)
+  Future<void> routinecheck(dynamic rindex) => _change ??= _changeRoutine(rindex)
       .whenComplete(() { _change = null; });
 
   Future<void> _changeRoutine(int rindex) async {

@@ -2,26 +2,26 @@ import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/exercises_repository.dart';
 
 class ExercisesdataProvider extends AccountDataNotifier {
-  var _exercisesdata;
-  get exercisesdata => _exercisesdata;
-  var _testdata;
-  get testdata => _testdata;
-  var _testdata_s;
-  get testdata_s => _testdata_s;
-  var _testdata_f1;
-  get testdata_f1 => _testdata_f1;
-  var _testdata_f2;
-  get testdata_f2 => _testdata_f2;
+  dynamic _exercisesdata;
+  dynamic get exercisesdata => _exercisesdata;
+  dynamic _testdata;
+  dynamic get testdata => _testdata;
+  dynamic _testdata_s;
+  dynamic get testdata_s => _testdata_s;
+  dynamic _testdata_f1;
+  dynamic get testdata_f1 => _testdata_f1;
+  dynamic _testdata_f2;
+  dynamic get testdata_f2 => _testdata_f2;
   int _filtmenu = 1;
-  get filtmenu => _filtmenu;
-  var _exercisesdatas;
-  get exercisesdatas => _exercisesdatas;
-  var _homeExList;
-  get homeExList => _homeExList;
+  dynamic get filtmenu => _filtmenu;
+  dynamic _exercisesdatas;
+  dynamic get exercisesdatas => _exercisesdatas;
+  dynamic _homeExList;
+  dynamic get homeExList => _homeExList;
   List<String> _tags = ['All'];
-  get tags => _tags;
+  dynamic get tags => _tags;
   List<String> _tags2 = ['All'];
-  get tags2 => _tags2;
+  dynamic get tags2 => _tags2;
 
   List<String> options2 = [
     'All',
@@ -47,7 +47,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     '기타',
   ];
 
-  getdata() async {
+  dynamic getdata() async {
     final epoch = sessionEpoch;
     await ExercisesRepository.loadExercisesdata().then((value) {
       if (!accepts(epoch)) return;
@@ -56,7 +56,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     });
   }
 
-  getdata_all() async {
+  dynamic getdata_all() async {
     final epoch = sessionEpoch;
     await ExercisesRepository.loadExercisesdataAll().then((value) {
       if (!accepts(epoch)) return;
@@ -65,64 +65,64 @@ class ExercisesdataProvider extends AccountDataNotifier {
     });
   }
 
-  putOnermValue(int index, double onerm) {
+  dynamic putOnermValue(int index, double onerm) {
     _exercisesdata.exercises[index].onerm = onerm;
     notifyListeners();
   }
 
-  putOnermGoalValue(int index, double onerm, double goal) {
+  dynamic putOnermGoalValue(int index, double onerm, double goal) {
     _exercisesdata.exercises[index].onerm = onerm;
     _exercisesdata.exercises[index].goal = goal;
     notifyListeners();
   }
 
-  addExdata(Exercises) {
+  dynamic addExdata(dynamic Exercises) {
     _exercisesdata.exercises.add(Exercises);
     notifyListeners();
   }
 
-  removeExdata(ueindex) {
+  dynamic removeExdata(dynamic ueindex) {
     _exercisesdata.exercises.removeAt(ueindex);
     notifyListeners();
   }
 
-  putHomeExList(exList) {
+  dynamic putHomeExList(dynamic exList) {
     _homeExList = exList;
     notifyListeners();
   }
 
-  removeHomeExList(index) {
+  dynamic removeHomeExList(dynamic index) {
     _homeExList.removeAt(index);
     notifyListeners();
   }
 
-  insertHomeExList(index, item) {
+  dynamic insertHomeExList(dynamic index, dynamic item) {
     _homeExList.insert(index, item);
     notifyListeners();
   }
 
-  addHomeExList(item) {
+  dynamic addHomeExList(dynamic item) {
     _homeExList.add(item);
     notifyListeners();
   }
 
-  settags(item) {
+  dynamic settags(dynamic item) {
     _tags = item;
     notifyListeners();
   }
 
-  resettags() {
+  dynamic resettags() {
     _tags = ['All'];
     _tags2 = ['All'];
     notifyListeners();
   }
 
-  settags2(item) {
+  dynamic settags2(dynamic item) {
     _tags2 = item;
     notifyListeners();
   }
 
-  inittestdata() {
+  dynamic inittestdata() {
     _testdata = _exercisesdata.exercises;
     _testdata_s = _exercisesdata.exercises;
     _testdata_f1 = _exercisesdata.exercises;
@@ -130,12 +130,12 @@ class ExercisesdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  settestdata(data) {
+  dynamic settestdata(dynamic data) {
     _testdata = data;
     notifyListeners();
   }
 
-  settestdata_d() {
+  dynamic settestdata_d() {
     _testdata = _testdata
         .toSet()
         .intersection(_exercisesdata.exercises.toSet())
@@ -143,7 +143,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  settestdata_s(data) {
+  dynamic settestdata_s(dynamic data) {
     _testdata_s = data;
     var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
         [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
@@ -151,7 +151,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     settestdata(commonElements.toList());
   }
 
-  settestdata_f1(data) {
+  dynamic settestdata_f1(dynamic data) {
     _testdata_f1 = data;
     var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
         [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
@@ -161,7 +161,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     settestdata(commonElements.toList());
   }
 
-  settestdata_f2(data) {
+  dynamic settestdata_f2(dynamic data) {
     _testdata_f2 = data;
     var commonElements = [_testdata_s, _testdata_f1, _testdata_f2].fold<Set>(
         [_testdata_s, _testdata_f1, _testdata_f2].first.toSet(),
@@ -169,7 +169,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     settestdata(commonElements.toList());
   }
 
-  settesttotal(data, data1, data2) {
+  dynamic settesttotal(dynamic data, dynamic data1, dynamic data2) {
     _testdata_s = data;
     _testdata_f1 = data1;
     _testdata_f2 = data2;
@@ -179,7 +179,7 @@ class ExercisesdataProvider extends AccountDataNotifier {
     settestdata(commonElements.toList());
   }
 
-  setfiltmenu(num) {
+  dynamic setfiltmenu(dynamic num) {
     _filtmenu = num;
     notifyListeners();
   }

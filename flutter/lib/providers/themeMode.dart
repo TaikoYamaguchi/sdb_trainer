@@ -2,10 +2,10 @@ import 'package:flutter/widgets.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ThemeProvider extends ChangeNotifier {
-  var _userFontSize;
-  var _userThemeDark;
-  get userFontSize => _userFontSize;
-  get userThemeDark => _userThemeDark;
+  dynamic _userFontSize;
+  dynamic _userThemeDark;
+  dynamic get userFontSize => _userFontSize;
+  dynamic get userThemeDark => _userThemeDark;
 
   Future<double> getUserFontsize() async {
     const storage = appStorage;
@@ -28,7 +28,7 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 
-  setUserFontsize(double fontSize) async {
+  dynamic setUserFontsize(double fontSize) async {
     const storage = appStorage;
     try {
       await storage.write(
@@ -66,7 +66,7 @@ class ThemeProvider extends ChangeNotifier {
     }
   }
 
-  setUserTheme(String theme) async {
+  dynamic setUserTheme(String theme) async {
     const storage = appStorage;
     try {
       await storage.write(key: "sdb_theme", value: theme);

@@ -2,53 +2,53 @@ import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/famous_repository.dart';
 
 class FamousdataProvider extends AccountDataNotifier {
-  var _famousdata;
-  get famousdata => _famousdata;
-  var _download;
-  get download => _download;
+  dynamic _famousdata;
+  dynamic get famousdata => _famousdata;
+  dynamic _download;
+  dynamic get download => _download;
   var _week = 0;
-  get week => _week;
+  dynamic get week => _week;
   List<String> _tags = ['기타'];
-  get tags => _tags;
-  var _plantempweight;
-  get plantempweight => _plantempweight;
-  var _plantempweightRatio;
-  get plantempweightRatio => _plantempweightRatio;
-  var _plantempreps;
-  get plantempreps => _plantempreps;
+  dynamic get tags => _tags;
+  dynamic _plantempweight;
+  dynamic get plantempweight => _plantempweight;
+  dynamic _plantempweightRatio;
+  dynamic get plantempweightRatio => _plantempweightRatio;
+  dynamic _plantempreps;
+  dynamic get plantempreps => _plantempreps;
 
-  weekchangepre(index) {
+  dynamic weekchangepre(dynamic index) {
     _week = index;
     _download.routinedata.exercises[0].progress = index * 7;
   }
 
-  settags(item) {
+  dynamic settags(dynamic item) {
     _tags = item;
     notifyListeners();
   }
 
-  emptytags() {
+  dynamic emptytags() {
     _tags = [];
   }
 
-  weekchange(index) {
+  dynamic weekchange(dynamic index) {
     _week = index;
     _download.routinedata.exercises[0].progress = index * 7;
     notifyListeners();
   }
 
-  downloadset(program) {
+  dynamic downloadset(dynamic program) {
     _download = program;
     notifyListeners();
   }
 
-  progresschange(progress) {
+  dynamic progresschange(dynamic progress) {
     _download.routinedata.exercises[0].progress = progress;
 
     notifyListeners();
   }
 
-  getdata() {
+  dynamic getdata() {
     final epoch = sessionEpoch;
     return FamousRepository.loadFamousdata().then((value) {
       if (!accepts(epoch)) return false;
@@ -58,7 +58,7 @@ class FamousdataProvider extends AccountDataNotifier {
     }, onError: (Object _) => false);
   }
 
-  patchFamousLikedata(Fdata, email, status) {
+  dynamic patchFamousLikedata(dynamic Fdata, dynamic email, dynamic status) {
     if (status == "remove") {
       _famousdata.famouss.indexWhere((fdata) {
         if (fdata.id == Fdata.id) {

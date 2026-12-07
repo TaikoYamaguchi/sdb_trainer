@@ -93,7 +93,7 @@ class Routinedatas {
   String name;
   int mode;
   List exercises;
-  var routine_time;
+  dynamic routine_time;
   Routinedatas(
       {required this.name,
       required this.mode,
