@@ -1,0 +1,501 @@
+{
+  "id": 47825315681,
+  "run_attempt": 1,
+  "head_sha": "6f387761d92b9d22efb0adeca0e178af8de2eff8",
+  "head_branch": "agent/issue-14-supero-u9",
+  "event": "push",
+  "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825315681",
+  "status": "completed",
+  "conclusion": "success",
+  "workflow_id": 444150983,
+  "created_at": "2026-12-07T12:57:04Z",
+  "updated_at": "2026-12-07T13:20:54Z",
+  "jobs": [
+    {
+      "id": 146649993268,
+      "name": "recovery / update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825315681/job/146649993268",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-07T12:57:07Z",
+      "completed_at": "2026-12-07T13:13:54Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T12:57:08Z",
+          "completed_at": "2026-12-07T12:57:10Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T12:57:10Z",
+          "completed_at": "2026-12-07T12:57:25Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T12:57:25Z",
+          "completed_at": "2026-12-07T12:58:32Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T12:58:32Z",
+          "completed_at": "2026-12-07T13:02:13Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T13:02:13Z",
+          "completed_at": "2026-12-07T13:09:25Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T13:09:25Z",
+          "completed_at": "2026-12-07T13:11:58Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T13:11:58Z",
+          "completed_at": "2026-12-07T13:13:51Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T13:13:51Z",
+          "completed_at": "2026-12-07T13:13:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T13:13:51Z",
+          "completed_at": "2026-12-07T13:13:52Z"
+        }
+      ],
+      "raw_log_sha256": "57b20a5e4c447a89c663c6b720586623c1c6cc76cecc64265e88533eaacf1de8",
+      "installed": [
+        {
+          "package": "com.tk_lck.supero",
+          "version": 121,
+          "uid": 10130,
+          "apk_sha256": "aab61adcb7e004b23264dcba6802232ba57e02d09f99e73d1a2ccc3a5e57968f",
+          "certificate_sha256": "55c7b45e9a3ccd541ace733cebc329a61b77bca536220f769c34d8c752589e91"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 122,
+          "uid": 10130,
+          "apk_sha256": "06a01ec7d65ffb586d1d25697c48c428d060245bea5dce87888213eb162d263f",
+          "certificate_sha256": "55c7b45e9a3ccd541ace733cebc329a61b77bca536220f769c34d8c752589e91"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "229352540a340e338a99510632875ede3a7f6b19b26fdbfa5dd8b79aa3229abc",
+          "certificate_sha256": "55c7b45e9a3ccd541ace733cebc329a61b77bca536220f769c34d8c752589e91"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "229352540a340e338a99510632875ede3a7f6b19b26fdbfa5dd8b79aa3229abc",
+          "certificate_sha256": "55c7b45e9a3ccd541ace733cebc329a61b77bca536220f769c34d8c752589e91"
+        }
+      ],
+      "app_reads": [
+        {
+          "stage": "forward-write",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-6c8eed05584286d2",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-6c8eed05584286d2",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-6c8eed05584286d2",
+          "id": 731,
+          "weight": 52.0
+        }
+      ],
+      "widgets": [
+        {
+          "product": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+          "exit": 1,
+          "raw_events_sha256": "03dda4816a183a3211f19ba65eb05479f25491505f84d417087f04474633c211",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[0] filters=1"
+              ],
+              "result": "error"
+            }
+          ]
+        },
+        {
+          "product": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+          "exit": 0,
+          "raw_events_sha256": "1e1065678b8d85d329428645b268f9518d0729cac26fac549d0785f5cd72fd96",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[] filters=0"
+              ],
+              "result": "success"
+            }
+          ]
+        }
+      ],
+      "cold_processes": [
+        {
+          "mode": "seed",
+          "previous": "none",
+          "pid": 2237
+        },
+        {
+          "mode": "prior-cold",
+          "previous": "2237",
+          "pid": 2316
+        },
+        {
+          "mode": "forward-write",
+          "previous": "2316",
+          "pid": 2436
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2436",
+          "pid": 2567
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2567",
+          "pid": 2692
+        }
+      ],
+      "receiver": {
+        "creates": 1,
+        "edits": 1,
+        "attempts": 2,
+        "marker": "u9-6c8eed05584286d2",
+        "workout": {
+          "user_email": "prior7@example.invalid",
+          "id": 731,
+          "routinedatas": "[{\"name\":\"u9-6c8eed05584286d2\",\"mode\":0,\"exercises\":[{\"name\":\"가상 운동\",\"sets\":[{\"index\":0.0,\"weight\":66.0,\"reps\":6,\"ischecked\":true},{\"index\":1.0,\"weight\":52.0,\"reps\":8,\"ischecked\":false}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-01-03T12:00:00"
+        }
+      },
+      "downgrade_refusal": "Failure [INSTALL_FAILED_VERSION_DOWNGRADE]",
+      "cohort": "GCM",
+      "receiver_snapshot_sha256": "d78af79f73c764e49b43c0cd9bf909c72b173c9ef19a00329ac2a9936068ab42"
+    },
+    {
+      "id": 146649997297,
+      "name": "recovery / update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825315681/job/146649997297",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-07T12:57:08Z",
+      "completed_at": "2026-12-07T13:20:53Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T12:57:09Z",
+          "completed_at": "2026-12-07T12:57:10Z"
+        },
+        {
+          "name": "Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T12:57:10Z",
+          "completed_at": "2026-12-07T12:57:28Z"
+        },
+        {
+          "name": "Select prior and updated application inputs and generate an ephemeral signer",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T12:57:28Z",
+          "completed_at": "2026-12-07T13:00:46Z"
+        },
+        {
+          "name": "Build the coherent prior app with the locally issued synthetic credential",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T13:00:46Z",
+          "completed_at": "2026-12-07T13:04:32Z"
+        },
+        {
+          "name": "Build the full updated product with the same signer and check package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T13:04:32Z",
+          "completed_at": "2026-12-07T13:15:49Z"
+        },
+        {
+          "name": "Verify the widget control and build the signed forward fix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T13:15:49Z",
+          "completed_at": "2026-12-07T13:19:14Z"
+        },
+        {
+          "name": "Install over both prior account states and exercise the real protected routes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T13:19:14Z",
+          "completed_at": "2026-12-07T13:20:46Z"
+        },
+        {
+          "name": "Post Reuse public Maven artifacts for the isolated builds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T13:20:46Z",
+          "completed_at": "2026-12-07T13:20:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T13:20:47Z",
+          "completed_at": "2026-12-07T13:20:47Z"
+        }
+      ],
+      "raw_log_sha256": "605ecd80f96f31ef45188f100317a35bc87b80f00caf9165f4f08814394f41fa",
+      "installed": [
+        {
+          "package": "com.tk_lck.supero",
+          "version": 121,
+          "uid": 10130,
+          "apk_sha256": "017e9175d8282667fdc10fb520728487dd216884461c0c2fbbe5e6e67dc74f87",
+          "certificate_sha256": "bdedf95af8c5073ee2302c52629c77e3ea4253028dbe29ddb8c7547500ee3b2a"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 122,
+          "uid": 10130,
+          "apk_sha256": "c374daa3e65015f14b0e6bd1c1c72af80eb7a68b8c0d199f702b20766ffc0fcc",
+          "certificate_sha256": "bdedf95af8c5073ee2302c52629c77e3ea4253028dbe29ddb8c7547500ee3b2a"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "90c5cc5261d714ed611e46c0ac75cd2d2a0e2bf0e520d21c6116bb72481e5562",
+          "certificate_sha256": "bdedf95af8c5073ee2302c52629c77e3ea4253028dbe29ddb8c7547500ee3b2a"
+        },
+        {
+          "package": "com.tk_lck.supero",
+          "version": 123,
+          "uid": 10130,
+          "apk_sha256": "90c5cc5261d714ed611e46c0ac75cd2d2a0e2bf0e520d21c6116bb72481e5562",
+          "certificate_sha256": "bdedf95af8c5073ee2302c52629c77e3ea4253028dbe29ddb8c7547500ee3b2a"
+        }
+      ],
+      "app_reads": [
+        {
+          "stage": "forward-write",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-dfb527c64b250d3f",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-dfb527c64b250d3f",
+          "id": 731,
+          "weight": 52.0
+        },
+        {
+          "stage": "forward-read",
+          "account": "prior7@example.invalid",
+          "generation": 1,
+          "font": "1.1",
+          "marker": "u9-dfb527c64b250d3f",
+          "id": 731,
+          "weight": 52.0
+        }
+      ],
+      "widgets": [
+        {
+          "product": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+          "exit": 1,
+          "raw_events_sha256": "70d2427f01b6dc107e4a68a128d2573e07f5b36745c31df0789cf73af0f24841",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[0] filters=1"
+              ],
+              "result": "error"
+            }
+          ]
+        },
+        {
+          "product": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+          "exit": 0,
+          "raw_events_sha256": "290412d66055278d633af901595f17f82f542157720d82aafe98dbf25df67948",
+          "cases": [
+            {
+              "name": "confirm",
+              "observed": [
+                "U9_DISCARD confirm restored=[0] filters=1"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "dismiss",
+              "observed": [
+                "U9_DISCARD dismiss restored=[] filters=0"
+              ],
+              "result": "success"
+            },
+            {
+              "name": "confirmAfterRemoval",
+              "observed": [
+                "U9_DISCARD confirmAfterRemoval restored=[] filters=0"
+              ],
+              "result": "success"
+            }
+          ]
+        }
+      ],
+      "cold_processes": [
+        {
+          "mode": "seed",
+          "previous": "none",
+          "pid": 2308
+        },
+        {
+          "mode": "prior-cold",
+          "previous": "2308",
+          "pid": 2379
+        },
+        {
+          "mode": "forward-write",
+          "previous": "2379",
+          "pid": 2497
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2497",
+          "pid": 2632
+        },
+        {
+          "mode": "forward-read",
+          "previous": "2632",
+          "pid": 2781
+        }
+      ],
+      "receiver": {
+        "creates": 1,
+        "edits": 1,
+        "attempts": 2,
+        "marker": "u9-dfb527c64b250d3f",
+        "workout": {
+          "user_email": "prior7@example.invalid",
+          "id": 731,
+          "routinedatas": "[{\"name\":\"u9-dfb527c64b250d3f\",\"mode\":0,\"exercises\":[{\"name\":\"가상 운동\",\"sets\":[{\"index\":0.0,\"weight\":66.0,\"reps\":6,\"ischecked\":true},{\"index\":1.0,\"weight\":52.0,\"reps\":8,\"ischecked\":false}],\"rest\":30,\"isCardio\":false}],\"routine_time\":135}]",
+          "date": "2026-01-03T12:00:00"
+        }
+      },
+      "downgrade_refusal": "Failure [INSTALL_FAILED_VERSION_DOWNGRADE]",
+      "cohort": "CBC",
+      "receiver_snapshot_sha256": "06aa2c6c607804616cfe30abc9ea93db69feb80eaaf8f594354ba7d40795be20"
+    }
+  ]
+}
