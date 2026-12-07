@@ -20,8 +20,7 @@ import 'package:transition/transition.dart';
 class ExStartButton extends StatefulWidget {
   int rindex;
   int pindex;
-  ExStartButton({Key? key, required this.rindex, required this.pindex})
-      : super(key: key);
+  ExStartButton({super.key, required this.rindex, required this.pindex});
 
   @override
   State<ExStartButton> createState() => _ExStartButtonState();

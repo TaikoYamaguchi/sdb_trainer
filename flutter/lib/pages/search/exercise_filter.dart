@@ -15,7 +15,7 @@ import 'package:transition/transition.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 
 class ExerciseFilter extends StatefulWidget {
-  const ExerciseFilter({Key? key}) : super(key: key);
+  const ExerciseFilter({super.key});
 
   @override
   State<ExerciseFilter> createState() => _ExerciseFilterState();

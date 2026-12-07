@@ -13,7 +13,7 @@ import 'dart:async';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class UserProfile extends StatefulWidget {
-  const UserProfile({Key? key}) : super(key: key);
+  const UserProfile({super.key});
 
   @override
   _UserProfileState createState() => _UserProfileState();

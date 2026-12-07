@@ -93,7 +93,7 @@ class InterviewPost {
     required this.tags,
   });
   Future<String> _interviewPostFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["user_nickname"] = user_nickname;
     formData["title"] = title;
@@ -131,7 +131,7 @@ class InterviewLike {
       required this.status,
       required this.disorlike});
   Future<String> _interviewLikeFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["interview_id"] = interview_id;
     formData["email"] = user_email;
     formData["status"] = status;
@@ -167,7 +167,7 @@ class InterviewManage {
       required this.user_email,
       required this.status});
   Future<String> _interviewStatusFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["interview_id"] = interview_id;
     formData["email"] = user_email;
     formData["status"] = status;

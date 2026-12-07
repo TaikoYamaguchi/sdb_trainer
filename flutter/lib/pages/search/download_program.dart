@@ -24,9 +24,9 @@ import 'package:sdb_trainer/src/model/exerciseList.dart';
 class ProgramDownload extends StatefulWidget {
   Famous program;
   ProgramDownload({
-    Key? key,
+    super.key,
     required this.program,
-  }) : super(key: key);
+  });
 
   @override
   _ProgramDownloadState createState() => _ProgramDownloadState();
@@ -391,7 +391,6 @@ class _ProgramDownloadState extends State<ProgramDownload> {
       for (int s = 0; s < 40; s++) {
         tooltipController.add(JustTheController());
       }
-      ;
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 5),
         child: Column(
@@ -732,12 +731,13 @@ class _ProgramDownloadState extends State<ProgramDownload> {
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
-          } else
+          } else {
             result = Text(
               text,
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
+          }
           return result;
         },
       ),

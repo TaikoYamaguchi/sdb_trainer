@@ -22,7 +22,7 @@ import 'package:expandable/expandable.dart';
 // ignore: must_be_immutable
 class EachWorkoutSearch extends StatefulWidget {
   int rindex;
-  EachWorkoutSearch({Key? key, required this.rindex}) : super(key: key);
+  EachWorkoutSearch({super.key, required this.rindex});
 
   @override
   _EachWorkoutSearchState createState() => _EachWorkoutSearchState();

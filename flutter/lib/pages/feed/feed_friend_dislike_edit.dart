@@ -7,7 +7,7 @@ import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
 
 class FeedFriendDislikeEdit extends StatefulWidget {
-  const FeedFriendDislikeEdit({Key? key}) : super(key: key);
+  const FeedFriendDislikeEdit({super.key});
 
   @override
   _FeedFriendDislikeEditState createState() => _FeedFriendDislikeEditState();

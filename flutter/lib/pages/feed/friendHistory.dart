@@ -16,7 +16,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 // ignore: must_be_immutable
 class FriendHistory extends StatefulWidget {
   SDBdata sdbdata;
-  FriendHistory({Key? key, required this.sdbdata}) : super(key: key);
+  FriendHistory({super.key, required this.sdbdata});
 
   @override
   _FriendHistoryState createState() => _FriendHistoryState();

@@ -43,14 +43,13 @@ class FeedCard extends StatefulWidget {
   final bool ad;
 
   const FeedCard(
-      {Key? key,
+      {super.key,
       required this.sdbdata,
       required this.index,
       required this.feedListCtrl,
       required this.openUserDetail,
       required this.ad,
-      this.isExEdit = false})
-      : super(key: key);
+      this.isExEdit = false});
 
   @override
   State<FeedCard> createState() => FeedCardState();
@@ -1715,12 +1714,13 @@ class FeedCardState extends State<FeedCard> {
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
-          } else
+          } else {
             result = Text(
               text,
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
+          }
           return result;
         },
       ),

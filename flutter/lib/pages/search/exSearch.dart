@@ -14,7 +14,7 @@ import 'package:sdb_trainer/providers/popmanage.dart';
 import 'package:sdb_trainer/providers/themeMode.dart';
 
 class ExSearch extends StatefulWidget {
-  ExSearch({Key? key}) : super(key: key);
+  const ExSearch({super.key});
 
   @override
   ExSearchState createState() => ExSearchState();

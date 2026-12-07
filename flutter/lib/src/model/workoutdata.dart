@@ -204,7 +204,7 @@ class Exercises {
         sets: setList,
         rest: parsedJson["rest"],
         isCardio:
-            parsedJson["isCardio"] == null ? false : parsedJson["isCardio"]);
+            parsedJson["isCardio"] ?? false);
   }
 }
 

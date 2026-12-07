@@ -14,8 +14,7 @@ class PhotoEditor extends StatefulWidget {
   final hisdata.SDBdata sdbdata;
   ImageSource imageSource;
 
-  PhotoEditor({Key? key, required this.sdbdata, required this.imageSource})
-      : super(key: key);
+  PhotoEditor({super.key, required this.sdbdata, required this.imageSource});
 
   @override
   State<PhotoEditor> createState() => _PhotoEditorState();
@@ -23,11 +22,11 @@ class PhotoEditor extends StatefulWidget {
 
 class _PhotoEditorState extends State<PhotoEditor> {
   List<GlobalKey> repaintkey = [];
-  List<XFile> _image = [];
+  final List<XFile> _image = [];
   final ImagePicker _picker = ImagePicker();
   bool _isabsorb = false;
   int curpage = 0;
-  List<Pair> _settings = [];
+  final List<Pair> _settings = [];
   dynamic _tempImgStrage;
   PageController controller =
       PageController(viewportFraction: 0.93, keepPage: true);
@@ -613,7 +612,7 @@ class Pair<T1, T2> {
 
 class KeepAlivePage extends StatefulWidget {
   final Widget child;
-  const KeepAlivePage({Key? key, required this.child}) : super(key: key);
+  const KeepAlivePage({super.key, required this.child});
 
   @override
   _KeepAlivePageState createState() => _KeepAlivePageState();

@@ -21,7 +21,7 @@ class CommentCreate {
       required this.writer_nickname,
       required this.content});
   Future<String> _postCommentServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/comments");
     formData["history_id"] = history_id;
     formData["reply_id"] = reply_id;
@@ -79,7 +79,7 @@ class CommentDelete {
   Future<String> _deleteCommentServer() async {
     const storage = appStorage;
     String? token = bearer ?? await storage.read(key: "sdb_token");
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["id"] = comment_id;
     var url = Uri.parse(
         "${LocalHost.getLocalHost()}/api/comment/$comment_id");

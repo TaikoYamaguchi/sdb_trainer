@@ -8,7 +8,7 @@ import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 
 class ProfileGoal extends StatefulWidget {
-  const ProfileGoal({Key? key}) : super(key: key);
+  const ProfileGoal({super.key});
 
   @override
   _ProfileGoalState createState() => _ProfileGoalState();

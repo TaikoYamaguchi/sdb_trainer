@@ -7,7 +7,7 @@ class TabProfileNavigatorRoutes {
 }
 
 class TabProfileNavigator extends StatelessWidget {
-  const TabProfileNavigator({Key? key}) : super(key: key);
+  const TabProfileNavigator({super.key});
 
 
   Map<String, WidgetBuilder> _routeBuilders(BuildContext context) {

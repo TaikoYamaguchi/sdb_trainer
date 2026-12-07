@@ -111,7 +111,7 @@ class UserSignUp {
       required this.password,
       required this.bodyStats});
   Future<String> _userSignUpFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["username"] = userName;
     formData["nickname"] = userNickname;
     formData["image"] = userImage;
@@ -178,7 +178,7 @@ class UserEdit {
       required this.selfIntroduce,
       required this.userFavorExercise});
   Future<String> _userEditFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["username"] = userName;
     formData["nickname"] = userNickname;
     formData["image"] = userImage;
@@ -339,7 +339,7 @@ class UserLike {
       required this.status,
       required this.disorlike});
   Future<String> _userLikeFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["liked_email"] = liked_email;
     formData["email"] = user_email;
     formData["status"] = status;
@@ -448,7 +448,7 @@ class UserFCMTokenEdit {
   final String bearer;
   UserFCMTokenEdit({required this.fcmToken, required this.bearer});
   Future<String> _patchUserFCMTokenFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["fcm_token"] = fcmToken;
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/v1/user/fcm_token");
     var response = await http.patch(
@@ -509,7 +509,7 @@ class UserFind {
   final String phone_number;
   UserFind({required this.phone_number});
   Future<String> _smsByPhoneFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["phone_number"] = phone_number;
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/userFind");
     var response = await http.patch(url,
@@ -542,7 +542,7 @@ class UserFindVerification {
   final String verify_code;
   UserFindVerification({required this.phone_number, required this.verify_code});
   Future<String> _smsVerificationFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["phone_number"] = phone_number;
     formData["verifyCode"] = verify_code;
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/userFindVerify");
@@ -578,7 +578,7 @@ class UserBodyStatEdit {
   final List<BodyStat> bodyStat;
   UserBodyStatEdit({required this.bodyStat});
   Future<String> _patchUserBodyStatFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["body_stats"] = bodyStat;
     const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");

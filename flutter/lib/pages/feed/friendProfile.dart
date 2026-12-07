@@ -12,7 +12,7 @@ import 'package:transition/transition.dart';
 // ignore: must_be_immutable
 class FriendProfile extends StatefulWidget {
   User user;
-  FriendProfile({Key? key, required this.user}) : super(key: key);
+  FriendProfile({super.key, required this.user});
 
   @override
   _FriendProfileState createState() => _FriendProfileState();

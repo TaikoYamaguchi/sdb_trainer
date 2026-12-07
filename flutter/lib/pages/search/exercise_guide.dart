@@ -23,8 +23,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 class ExerciseGuide extends StatefulWidget {
   int eindex;
   bool isroutine;
-  ExerciseGuide({Key? key, required this.eindex, this.isroutine = false})
-      : super(key: key);
+  ExerciseGuide({super.key, required this.eindex, this.isroutine = false});
 
   @override
   State<ExerciseGuide> createState() => _ExerciseGuideState();
@@ -694,7 +693,6 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 _workoutNameCtrl.clear();
                 Navigator.of(context, rootNavigator: true).pop();
               }
-              ;
             },
             child: Text(_customExUsed == true ? "존재하는 루틴 이름" : "새 루틴 추가",
                 textScaler: TextScaler.linear(1.7),

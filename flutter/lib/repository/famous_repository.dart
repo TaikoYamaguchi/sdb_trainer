@@ -40,7 +40,7 @@ class FamousLike {
       required this.status,
       required this.disorlike});
   Future<String> _famousLikeFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["famous_id"] = famous_id;
     formData["email"] = user_email;
     formData["status"] = status;
@@ -74,7 +74,7 @@ class ProgramSubscribe {
     required this.id,
   });
   Future<String> _programSubscribeFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["id"] = id;
 
     var url =
@@ -113,7 +113,7 @@ class ProgramPost {
     required this.category,
   });
   Future<String> _programPostFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["type"] = type;
     formData["id"] = 0;
@@ -156,7 +156,7 @@ class FamousEdit {
     required this.famousdatas,
   });
   Future<String> _workoutEditFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["id"] = id;
     formData["famousdatas"] = jsonEncode(famousdatas);

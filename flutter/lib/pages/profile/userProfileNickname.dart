@@ -8,7 +8,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ProfileNickname extends StatefulWidget {
-  const ProfileNickname({Key? key}) : super(key: key);
+  const ProfileNickname({super.key});
 
   @override
   _ProfileNicknameState createState() => _ProfileNicknameState();

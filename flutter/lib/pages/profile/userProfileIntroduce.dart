@@ -7,7 +7,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 
 class ProfileIntroduce extends StatefulWidget {
-  const ProfileIntroduce({Key? key}) : super(key: key);
+  const ProfileIntroduce({super.key});
 
   @override
   _ProfileIntroduceState createState() => _ProfileIntroduceState();
@@ -17,7 +17,7 @@ class _ProfileIntroduceState extends State<ProfileIntroduce> {
   bool isLoading = false;
   dynamic _userProvider;
   dynamic _hisProvider;
-  bool _isNickNameused = false;
+  final bool _isNickNameused = false;
   final TextEditingController _userIntroduceCtrl =
       TextEditingController(text: "");
 

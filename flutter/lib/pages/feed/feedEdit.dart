@@ -7,7 +7,7 @@ import 'package:sdb_trainer/providers/tempimagestorage.dart';
 
 class FeedEdit extends StatefulWidget {
   final hisdata.SDBdata sdbdata;
-  FeedEdit({Key? key, required this.sdbdata}) : super(key: key);
+  const FeedEdit({super.key, required this.sdbdata});
 
   @override
   State<FeedEdit> createState() => _FeedEditState();

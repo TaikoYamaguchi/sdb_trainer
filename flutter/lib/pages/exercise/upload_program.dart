@@ -15,9 +15,9 @@ import 'dart:async';
 class ProgramUpload extends StatefulWidget {
   Routinedatas program;
   ProgramUpload({
-    Key? key,
+    super.key,
     required this.program,
-  }) : super(key: key);
+  });
 
   @override
   _ProgramUploadState createState() => _ProgramUploadState();

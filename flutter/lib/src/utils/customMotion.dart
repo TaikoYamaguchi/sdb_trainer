@@ -7,11 +7,10 @@ class CustomMotion extends StatefulWidget {
   final Widget motionWidget;
 
   const CustomMotion(
-      {Key? key,
+      {super.key,
       required this.onOpen,
       required this.onClose,
-      required this.motionWidget})
-      : super(key: key);
+      required this.motionWidget});
 
   @override
   _CustomMotionState createState() => _CustomMotionState();

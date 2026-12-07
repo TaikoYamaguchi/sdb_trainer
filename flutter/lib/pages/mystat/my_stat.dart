@@ -12,7 +12,7 @@ import 'package:sdb_trainer/providers/staticPageState.dart';
 import 'package:provider/provider.dart';
 
 class MyStat extends StatefulWidget {
-  const MyStat({Key? key}) : super(key: key);
+  const MyStat({super.key});
 
   @override
   _MyStatState createState() => _MyStatState();

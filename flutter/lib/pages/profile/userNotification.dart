@@ -8,7 +8,7 @@ import 'package:custom_sliding_segmented_control/custom_sliding_segmented_contro
 import 'package:permission_handler/permission_handler.dart';
 
 class UserNotification extends StatefulWidget {
-  UserNotification({Key? key}) : super(key: key);
+  const UserNotification({super.key});
 
   @override
   _UserNotificationState createState() => _UserNotificationState();

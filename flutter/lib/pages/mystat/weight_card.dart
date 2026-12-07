@@ -15,7 +15,7 @@ import 'package:sdb_trainer/src/model/userdata.dart';
 import 'package:sdb_trainer/src/utils/alerts.dart';
 
 class WeightCard extends StatefulWidget {
-  const WeightCard({Key? key}) : super(key: key);
+  const WeightCard({super.key});
 
   @override
   State<WeightCard> createState() => _WeightCardState();

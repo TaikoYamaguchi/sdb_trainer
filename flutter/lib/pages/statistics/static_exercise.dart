@@ -20,12 +20,11 @@ class StaticsExerciseDetails extends StatefulWidget {
   int history_id;
 
   StaticsExerciseDetails(
-      {Key? key,
+      {super.key,
       required this.exercise,
       required this.index,
       required this.origin_exercises,
-      required this.history_id})
-      : super(key: key);
+      required this.history_id});
 
   @override
   _StaticsExerciseDetailsState createState() => _StaticsExerciseDetailsState();

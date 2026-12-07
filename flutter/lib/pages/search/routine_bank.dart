@@ -12,7 +12,7 @@ import 'package:transition/transition.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class RoutineBank extends StatefulWidget {
-  const RoutineBank({Key? key}) : super(key: key);
+  const RoutineBank({super.key});
 
   @override
   State<RoutineBank> createState() => _RoutineBankState();
@@ -424,12 +424,13 @@ class _RoutineBankState extends State<RoutineBank> {
               textScaler: TextScaler.linear(1.2),
               style: TextStyle(color: color),
             );
-          } else
+          } else {
             result = Text(
               text,
               textScaler: TextScaler.linear(1.1),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
+          }
           return result;
         },
       ),

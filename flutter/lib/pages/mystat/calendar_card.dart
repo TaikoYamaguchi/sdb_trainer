@@ -19,7 +19,7 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:transition/transition.dart';
 
 class CalendarCard extends StatefulWidget {
-  const CalendarCard({Key? key}) : super(key: key);
+  const CalendarCard({super.key});
 
   @override
   State<CalendarCard> createState() => _CalendarCardState();

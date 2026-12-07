@@ -12,7 +12,7 @@ import 'package:sdb_trainer/src/utils/feedCard.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
 class Feed extends StatefulWidget {
-  const Feed({Key? key}) : super(key: key);
+  const Feed({super.key});
 
   @override
   State<Feed> createState() => _FeedState();

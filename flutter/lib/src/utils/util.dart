@@ -443,7 +443,7 @@ class CustomIconButton extends StatelessWidget {
   final Color backgroundColor;
   final VoidCallback onPressed;
 
-  CustomIconButton({
+  const CustomIconButton({
     required this.icon,
     required this.backgroundColor,
     required this.onPressed,
@@ -494,12 +494,12 @@ class ExpandableCustomIcon extends StatefulWidget {
   final Color color;
 
   const ExpandableCustomIcon({
-    Key? key,
+    super.key,
     required this.isExpanded,
     required this.icon,
     required this.color,
     this.duration = const Duration(milliseconds: 300),
-  }) : super(key: key);
+  });
 
   @override
   _ExpandableIconState createState() => _ExpandableIconState();

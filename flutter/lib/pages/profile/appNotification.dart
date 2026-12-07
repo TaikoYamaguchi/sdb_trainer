@@ -11,7 +11,7 @@ import 'dart:async';
 import 'package:transition/transition.dart';
 
 class AppNotification extends StatefulWidget {
-  AppNotification({Key? key}) : super(key: key);
+  const AppNotification({super.key});
 
   @override
   _AppNotificationState createState() => _AppNotificationState();

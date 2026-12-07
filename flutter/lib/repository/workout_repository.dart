@@ -37,7 +37,7 @@ class WorkoutPost {
     required this.routinedatas,
   });
   Future<String> _workoutPostFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["id"] = 0;
     formData["routinedatas"] = jsonEncode(routinedatas);
@@ -73,7 +73,7 @@ class WorkoutEdit {
     required this.routinedatas,
   });
   Future<String> _workoutEditFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["id"] = id;
     formData["routinedatas"] = jsonEncode(routinedatas);

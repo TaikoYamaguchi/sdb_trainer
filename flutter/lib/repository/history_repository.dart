@@ -168,7 +168,7 @@ class HistoryPost {
     required this.nickname,
   });
   Future<String> _historyPostFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
     formData["exercises"] = jsonEncode(exercises);
     formData["new_record"] = new_record;
@@ -210,7 +210,7 @@ class HistoryLike {
       required this.status,
       required this.disorlike});
   Future<String> _historyLikeFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["history_id"] = history_id;
     formData["email"] = user_email;
     formData["status"] = status;
@@ -247,7 +247,7 @@ class HistoryCommentEdit {
       required this.user_email,
       required this.comment});
   Future<String> _historyCommentFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["id"] = history_id;
     formData["email"] = user_email;
     formData["comment"] = comment;
@@ -282,7 +282,7 @@ class HistoryExercisesEdit {
       required this.user_email,
       required this.exercises});
   Future<String> _historyExercisesEditfromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["id"] = history_id;
     formData["email"] = user_email;
     formData["exercises"] = exercises;
@@ -318,7 +318,7 @@ class HistoryVisibleEdit {
   Future<String> _historyVisibleEditfromServer() async {
     const storage = appStorage;
     String? token = await storage.read(key: "sdb_token");
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["history_id"] = history_id;
     formData["status"] = status;
 
@@ -422,7 +422,7 @@ class HistoryImagePut {
   });
   Future<String> _historyImageListEditfromServer() async {
     final token = bearer;
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["image"] = images;
     var url = Uri.parse(
         "${LocalHost.getLocalHost()}/api/temp/historyimages/$history_id");
@@ -496,7 +496,7 @@ class HistoryEditAll {
     required this.sdbdatas,
   });
   Future<String> _historyEditFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["sdbdatas"] = jsonEncode(sdbdatas);
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/history/all");
     var response = await http.put(url,

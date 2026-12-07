@@ -187,12 +187,11 @@ Future<dynamic> showUpdateVersion(dynamic _appUpdateVersion, dynamic context) {
 // ignore: camel_case_types, must_be_immutable
 class showsimpleAlerts extends StatefulWidget {
   showsimpleAlerts(
-      {Key? key,
+      {super.key,
       required this.layer,
       required this.rindex,
       required this.eindex,
-      this.specificvar})
-      : super(key: key);
+      this.specificvar});
   int layer;
   int rindex;
   int eindex;
@@ -514,11 +513,10 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
 // ignore: camel_case_types, must_be_immutable
 class newOnermAlerts extends StatefulWidget {
   newOnermAlerts(
-      {Key? key,
+      {super.key,
       required this.onerm,
       required this.sets,
-      required this.exercise})
-      : super(key: key);
+      required this.exercise});
   double onerm;
   dynamic sets;
   dynamic exercise;
@@ -823,11 +821,10 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
 // ignore: camel_case_types, must_be_immutable
 class setWeightAlert extends StatefulWidget {
   setWeightAlert(
-      {Key? key,
+      {super.key,
       required this.rindex,
       required this.pindex,
-      required this.eindex})
-      : super(key: key);
+      required this.eindex});
   int rindex;
   int pindex;
   int eindex;
@@ -839,7 +836,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
   dynamic _userProvider;
   dynamic _workoutProvider;
   dynamic _routinemenuProvider;
-  TextEditingController _additionalweightctrl = TextEditingController(text: "");
+  final TextEditingController _additionalweightctrl = TextEditingController(text: "");
   dynamic _menuList;
 
   Widget _posnegControllerWidget() {
@@ -1059,7 +1056,6 @@ Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
       comment = '몸무게 수정 하기';
       break;
   }
-  ;
 
   return showDialog<void>(
       context: context,

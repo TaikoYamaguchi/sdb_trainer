@@ -28,7 +28,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 
 class Exercise extends StatefulWidget {
   final dynamic onPush;
-  Exercise({Key? key, this.onPush}) : super(key: key);
+  const Exercise({super.key, this.onPush});
 
   @override
   ExerciseState createState() => ExerciseState();

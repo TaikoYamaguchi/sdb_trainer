@@ -9,7 +9,7 @@ import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/repository/user_repository.dart';
 
 class FeedFriend extends StatefulWidget {
-  const FeedFriend({Key? key}) : super(key: key);
+  const FeedFriend({super.key});
 
   @override
   _FeedFriendState createState() => _FeedFriendState();

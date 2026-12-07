@@ -33,7 +33,7 @@ import 'package:firebase_analytics/firebase_analytics.dart';
 class LoginPage extends StatefulWidget {
   final bool isUpdateNeeded;
   final GoogleAccountPrompt? googlePrompt;
-  const LoginPage({Key? key, required this.isUpdateNeeded, this.googlePrompt}) : super(key: key);
+  const LoginPage({super.key, required this.isUpdateNeeded, this.googlePrompt});
 
   @override
   LoginPageState createState() => LoginPageState();

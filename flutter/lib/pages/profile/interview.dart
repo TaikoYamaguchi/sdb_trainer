@@ -17,7 +17,7 @@ import 'package:transition/transition.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class Interview extends StatefulWidget {
-  Interview({Key? key}) : super(key: key);
+  const Interview({super.key});
 
   @override
   State<Interview> createState() => _InterviewState();
@@ -1281,12 +1281,13 @@ class _InterviewState extends State<Interview> {
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color),
             );
-          } else
+          } else {
             result = Text(
               text,
               textScaler: TextScaler.linear(1.3),
               style: TextStyle(color: color, fontWeight: FontWeight.bold),
             );
+          }
           return result;
         },
       ),

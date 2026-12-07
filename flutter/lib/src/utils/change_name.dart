@@ -10,7 +10,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 // ignore: must_be_immutable
 class NameInputDialog extends StatefulWidget {
   int rindex;
-  NameInputDialog({Key? key, required this.rindex}) : super(key: key);
+  NameInputDialog({super.key, required this.rindex});
   @override
   _NameInputDialogState createState() => _NameInputDialogState();
 }
@@ -19,7 +19,7 @@ class _NameInputDialogState extends State<NameInputDialog> {
   dynamic _userProvider;
   dynamic _workoutProvider;
   dynamic backupwddata;
-  TextEditingController _workoutNameCtrl = TextEditingController(text: "");
+  final TextEditingController _workoutNameCtrl = TextEditingController(text: "");
   var _customRuUsed = false;
   var _ischecked = false;
 
@@ -99,7 +99,6 @@ class _NameInputDialogState extends State<NameInputDialog> {
                 _workoutNameCtrl.clear();
                 Navigator.of(context, rootNavigator: true).pop();
               }
-              ;
             },
             child: Text(_customRuUsed == true ? "존재하는 루틴 이름" : "새 루틴 추가",
                 textScaler: TextScaler.linear(1.7),

@@ -7,7 +7,7 @@ class SearchNavigatorRoutes {
 }
 
 class SearchNavigator extends StatefulWidget {
-  const SearchNavigator({Key? key}) : super(key: key);
+  const SearchNavigator({super.key});
 
   @override
   State<SearchNavigator> createState() => SearchNavigatorState();

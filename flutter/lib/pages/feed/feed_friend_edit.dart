@@ -9,7 +9,7 @@ import 'package:transition/transition.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend_dislike_edit.dart';
 
 class FeedFriendEdit extends StatefulWidget {
-  FeedFriendEdit({Key? key}) : super(key: key);
+  const FeedFriendEdit({super.key});
 
   @override
   _FeedFriendEditState createState() => _FeedFriendEditState();

@@ -3,7 +3,7 @@ import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 
 class UserFindPage extends StatefulWidget {
-  const UserFindPage({Key? key}) : super(key: key);
+  const UserFindPage({super.key});
 
   @override
   _UserFindPageState createState() => _UserFindPageState();

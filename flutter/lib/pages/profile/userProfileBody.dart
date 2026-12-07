@@ -5,7 +5,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 
 class ProfileBody extends StatefulWidget {
-  const ProfileBody({Key? key}) : super(key: key);
+  const ProfileBody({super.key});
 
   @override
   _ProfileBodyState createState() => _ProfileBodyState();
@@ -16,7 +16,7 @@ class _ProfileBodyState extends State<ProfileBody> {
   dynamic _userProvider;
   dynamic _userHeightCtrl;
   dynamic _userWeightCtrl;
-  DateTime _toDay = DateTime.now();
+  final DateTime _toDay = DateTime.now();
   dynamic _heightUnitList;
   dynamic _weightUnitList;
   var _userWeightUnitCtrl = "kg";

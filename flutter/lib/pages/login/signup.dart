@@ -22,7 +22,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage({Key? key}) : super(key: key);
+  const SignUpPage({super.key});
 
   @override
   _SignUpPageState createState() => _SignUpPageState();
@@ -36,7 +36,7 @@ class _SignUpPageState extends State<SignUpPage> {
   dynamic _themeProvider;
   var _isSignupIndex = 0;
   bool isLoading = false;
-  bool _isEmailused = false;
+  final bool _isEmailused = false;
   bool _isNickNameused = false;
   bool _isPhoneNumberused = false;
   dynamic _heightUnitList;

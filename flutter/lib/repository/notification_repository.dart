@@ -45,7 +45,7 @@ class NotificationPost {
     required this.ispopup,
   }) : baseUrl = baseUrl ?? LocalHost.getLocalHost();
   Future<String> _notificationPostFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["title"] = title;
     formData["content"] = content;
     formData["images"] = images;
@@ -96,7 +96,7 @@ class NotificationEdit {
     required this.notification,
   });
   Future<String> _notificationEditFromServer() async {
-    var formData = Map<String, dynamic>();
+    var formData = <String, dynamic>{};
     formData["notification"] = jsonEncode(notification);
 
     var url = Uri.parse("${LocalHost.getLocalHost()}/api/notification");

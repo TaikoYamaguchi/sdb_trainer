@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:zoom_pinch_overlay/zoom_pinch_overlay.dart';
 
 class FullScreenImageViewer extends StatelessWidget {
-  const FullScreenImageViewer(this.url, {Key? key}) : super(key: key);
+  const FullScreenImageViewer(this.url, {super.key});
   final String url;
   @override
   Widget build(BuildContext context) {

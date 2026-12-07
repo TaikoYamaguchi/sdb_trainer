@@ -35,7 +35,7 @@ import 'package:circular_countdown_timer/circular_countdown_timer.dart';
 // ignore: must_be_immutable
 class EachPlanDetails extends StatefulWidget {
   int rindex;
-  EachPlanDetails({Key? key, required this.rindex}) : super(key: key);
+  EachPlanDetails({super.key, required this.rindex});
 
   @override
   State<EachPlanDetails> createState() => _EachPlanDetailsState();
@@ -989,7 +989,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
           onPressed: () async {
             if (routine_time_provider.nowonrindex != widget.rindex &&
                 _routinetimeProvider.isstarted) {
-              return null;
+              return;
             } else {
               if (_routinetimeProvider.isstarted) {
                 routine_time_provider.nowoneindex != plandata.progress

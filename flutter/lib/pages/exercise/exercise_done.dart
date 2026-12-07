@@ -11,11 +11,10 @@ class ExerciseDone extends StatefulWidget {
   final int routinetime;
   final hisdata.SDBdata sdbdata;
   ExerciseDone(
-      {Key? key,
+      {super.key,
       required this.exerciseList,
       required this.routinetime,
-      required this.sdbdata})
-      : super(key: key);
+      required this.sdbdata});
 
   @override
   _ExerciseDoneState createState() => _ExerciseDoneState();

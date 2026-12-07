@@ -7,7 +7,7 @@ class TabNavigatorRoutes {
 }
 
 class TabNavigator extends StatefulWidget {
-  const TabNavigator({Key? key}) : super(key: key);
+  const TabNavigator({super.key});
 
   @override
   State<TabNavigator> createState() => TabNavigatorState();

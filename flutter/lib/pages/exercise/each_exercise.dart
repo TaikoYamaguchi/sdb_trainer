@@ -34,11 +34,10 @@ class EachExerciseDetails extends StatefulWidget {
   int eindex;
   int rindex;
   EachExerciseDetails(
-      {Key? key,
+      {super.key,
       required this.eindex,
       required this.ueindex,
-      required this.rindex})
-      : super(key: key);
+      required this.rindex});
 
   @override
   _EachExerciseDetailsState createState() => _EachExerciseDetailsState();
@@ -1091,7 +1090,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
                     onPressed: () {
                       if ((provider2.nowonrindex != widget.rindex) &&
                           _routinetimeProvider.isstarted) {
-                        return null;
+                        return;
                       } else {
                         if (_routinetimeProvider.isstarted) {
                           _showMyDialog_finish();

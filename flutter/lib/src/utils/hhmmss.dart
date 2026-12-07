@@ -12,12 +12,11 @@ class TimeInputField extends StatefulWidget {
   int pindex;
   int index;
   TimeInputField(
-      {Key? key,
+      {super.key,
       required this.duration,
       required this.rindex,
       required this.pindex,
-      required this.index})
-      : super(key: key);
+      required this.index});
 
   @override
   _TimeInputFieldState createState() => _TimeInputFieldState();

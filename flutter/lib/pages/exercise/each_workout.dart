@@ -25,7 +25,7 @@ import 'package:flutter_slidable/flutter_slidable.dart';
 // ignore: must_be_immutable
 class EachWorkoutDetails extends StatefulWidget {
   int rindex;
-  EachWorkoutDetails({Key? key, required this.rindex}) : super(key: key);
+  EachWorkoutDetails({super.key, required this.rindex});
 
   @override
   _EachWorkoutDetailsState createState() => _EachWorkoutDetailsState();
@@ -45,7 +45,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
   final controller = TextEditingController();
   dynamic _exProvider;
   late List<hisdata.Exercises> exerciseList = [];
-  bool _exImageOpen = true;
+  final bool _exImageOpen = true;
 
   List<Map<String, dynamic>> datas = [];
   double top = 0;
@@ -368,10 +368,11 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                               _routinetimeProvider
                                                   .nowonrindex &&
                                           index >
-                                              _routinetimeProvider.nowoneindex)
+                                              _routinetimeProvider.nowoneindex) {
                                         _routinetimeProvider.nowoneindexupdate(
                                             _routinetimeProvider.nowoneindex +
                                                 1);
+                                      }
                                       showToast(
                                           exlist[index].name + " 맨 위로 올렸어요");
                                       setState(() {

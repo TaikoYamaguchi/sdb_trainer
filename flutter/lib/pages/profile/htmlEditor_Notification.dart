@@ -9,7 +9,7 @@ import 'package:sdb_trainer/providers/themeMode.dart';
 
 
 class NotificationHtmlEditor extends StatefulWidget {
-  NotificationHtmlEditor({Key? key}) : super(key: key);
+  const NotificationHtmlEditor({super.key});
 
   @override
   _NotificationHtmlEditorState createState() => _NotificationHtmlEditorState();
