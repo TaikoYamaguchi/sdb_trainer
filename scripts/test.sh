@@ -1,4 +1,3 @@
-#! /usr/bin/env bash
-
-docker-compose run backend pytest
-docker-compose run frontend test
+#!/usr/bin/env bash
+set -euo pipefail
+exec "$(dirname "$0")/test_backend.sh" "$@"

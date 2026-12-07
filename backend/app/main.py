@@ -18,6 +18,7 @@ from app.api.api_v1.routers.version import version_router
 from app.api.api_v1.routers.famous import famous_router
 from app.api.api_v1.routers.interview import interview_router
 from app.api.api_v1.routers.notification import notification_router
+from app.core.request_drain import http_admission
 from app.core import config
 from app.db.session import SessionLocal
 from test_safety import assert_test_engine
@@ -133,6 +134,13 @@ app.state.session_factory = SessionLocal
 
 @app.middleware("http")
 async def db_session_middleware(request: Request, call_next):
+    async with http_admission() as admitted:
+        if not admitted:
+            return JSONResponse({"detail": "Database temporarily unavailable"}, status_code=503)
+        return await dispatch_db_request(request, call_next)
+
+
+async def dispatch_db_request(request, call_next):
     db = request.app.state.session_factory()
     request.state.db = db
     try:
@@ -191,4 +199,4 @@ app.include_router(interview_router, prefix="/api", tags=["interview"])
 app.include_router(notification_router, prefix="/api", tags=["notification"])
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", reload=True, port=8888)
+    uvicorn.run("main:app", host="0.0.0.0", reload=True, port=8888, access_log=False)

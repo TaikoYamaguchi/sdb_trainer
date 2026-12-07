@@ -1,65 +1,7 @@
-# CLAUDE.md
+# Nginx
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+The base Compose service proxies /api to backend:8888. Docker DNS refreshes the upstream address after backend replacement. The whole request body limit is 50 MiB, including multipart framing. Connect, send and read timeouts are 60 seconds. Nginx sets the forwarded scheme and client address from its own connection. Deployments with a separate trusted ingress must verify their proxy topology before selecting this configuration.
 
-## Role
+HTTP uses the existing dev 28000 or prod 8000 mapping. The optional TLS listener uses dev 28443 or prod 443. Set SUPERO_NGINX_TLS=on and supply a read-only SUPERO_TLS_DIR containing the matching fullchain.pem and privkey.pem. Nginx checks its configuration before it starts. HTTP remains available in TLS mode. The service exposes no pgAdmin route.
 
-Nginx acts as a reverse proxy sitting in front of the FastAPI backend. It is the only public entry point for API traffic.
-
-## Files
-
-```
-nginx/
-├── nginx.conf          # Main config: worker processes, events, mime types, logging
-└── conf.d/
-    └── default.conf    # Server block and proxy rules
-```
-
-## Configuration Overview
-
-### Ports (docker-compose)
-
-| External | Internal | Status |
-|----------|----------|--------|
-| `8000` | `80` | Active — all API traffic |
-| `443` | `443` | Mapped but unused — no SSL configured |
-
-### Proxy Rule
-
-The only location block proxies all `/api` requests to the FastAPI backend:
-
-```nginx
-location /api {
-    proxy_pass http://backend:8888/api;
-    proxy_set_header X-Forwarded-Host   $host;
-    proxy_set_header X-Forwarded-Server $host;
-    proxy_set_header X-Real-IP          $remote_addr;
-    proxy_set_header X-Forwarded-For    $proxy_add_x_forwarded_for;
-}
-```
-
-`backend` resolves via Docker's internal DNS (the service name in `docker-compose.yml`).
-
-### Key Settings
-
-- `client_max_body_size 50M` — Allows image/video uploads up to 50MB. Raise this if upload size limits need to increase.
-- `worker_processes auto` — Scales to available CPU cores.
-- `worker_connections 1024`
-- `keepalive_timeout 65`
-- Access logs written to `/var/log/nginx/` (volume-mounted to `./logs/` on host).
-- Error log level: `warn`.
-
-### What Is Not Configured
-
-- **No SSL/HTTPS** — Port 443 is mapped in docker-compose but no certificate or `ssl_certificate` directive exists.
-- **No rate limiting** — No `limit_req_zone` or `limit_req` directives.
-- **No security headers** — No `X-Frame-Options`, `Content-Security-Policy`, etc.
-- **No static file serving** — No `root` or `alias` blocks; everything goes to the backend.
-- **No upstream block** — Direct `proxy_pass` to `http://backend:8888`.
-
-## Making Changes
-
-- Edit `conf.d/default.conf` for routing and proxy rules.
-- Edit `nginx.conf` for global settings (worker count, log format, body size).
-- After editing, restart the nginx container: `docker-compose restart nginx`.
-- Test config before restarting: `docker-compose exec nginx nginx -t`.
+The nginx-logs volume contains the existing access.log and error.log paths consumed by Logstash. The access record includes the method, path, protocol and status. Query strings, referrers and authorization fields are intentionally omitted. The application also omits raw Uvicorn access logs. See the U7 runbook for fixture qualification and storage requirements.

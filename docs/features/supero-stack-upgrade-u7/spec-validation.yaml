@@ -1,0 +1,50 @@
+version: 1
+taskId: supero-stack-upgrade-u7
+phaseId: tech_spec_validate
+result: approved
+summary: |
+  No blockers. Low, verification detail. Measure the admission deadline from the test client's proxied request and include an observation of an actual middleware waiter or a separate closed-marker timeout/cancellation case. The async video handler performs synchronous SQL. Pending client bytes and an unchanged row alone could arise while the first request occupies the event loop. Timing only the middleware coroutine can also omit time spent in the socket backlog. The spec requires a bounded 503 before the proxy deadline, no SQL on admission exhaustion and no leaked descriptor/session. These requirements already provide an external test oracle.
+
+  The specified SIGTERM to the coordinator, explicit 75s Compose escalation boundary, and forwarding of PG's SIGINT only after all admitted owners release their shared lock resolve the previous stop-budget blocker. An admitted transaction has 20s, the qualified shutdown allows another 5s, and restart through authenticated readiness allows another 20s. Total qualified closure of 45s fits inside the 50s admission wait and 60s upstream read timeout; the 25s qualified drain-plus-shutdown interval fits within the 75s stop grace. The test now holds the mutation for at least 12s after closure, beyond the former 10s default, requires a clean original server exit, exact two committed increments and both client successes. A separately timed out or cancelled waiter must leave no live session or shared lock. Forced kills, longer operations and production interruption objectives have explicit qualification limits.
+
+  Independent reviewer /root/spec_review reviewed commit fee50aac30fee7189cc027938067d1536ca89ca1. Git object and working file both hash to 926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722. Re-read the phase-2 rubric, revised spec and amendment, earlier recorded restart observations, video mutation, middleware transaction ownership and actual proxy timeout. U6 merged base 4aa8afd20351362ce2c3f636977f9c01d5471cc8. This is spec-readiness review; actual signal handling, image behavior, refusal/recovery times, cancellation and liveness need implementation and independent runtime checks. No service or database was started by this reviewer.
+dimensions:
+  - name: correctness
+    earned: 30
+    max: 30
+    evidence:
+      - "Spec lines 39–47, backend/app/main.py:134–150, backend/app/db/crud_video.py:22–29 and nginx/conf.d/default.conf:26–28."
+    deductions: "Full credit. The new timing hierarchy and signal ownership preserve the transaction boundary across a qualified planned stop."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence:
+      - "Spec lines 19–27 and 39–47, postgres/start-verified.sh, U6 restore and U5 worker contracts, immutable inode and writer/read-only mount ownership, exact SIGTERM/SIGINT and readiness transitions."
+    deductions: "Full credit. The effective grace, valid workload envelope, fail-closed recovery and standalone U6 behavior are specified."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence:
+      - "Spec lines 39–47, evidence/independent-runtime-ba5bdb19.json records the original HTTP 500; backend/app/db/session.py:30–48 permits connection opening retries before transaction execution."
+    deductions: "Full credit. Required 503, cleanup, absence of SQL and no replay protect uncertain transaction outcomes. Work outside qualified shutdown bounds remains explicit."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence:
+      - "Spec lines 31–34 and 43–47; backend/app/api/api_v1/routers/videos.py:37–43 uses a synchronous database lookup within an async handler. The new overlap must prove exactly two increments of the same view count, clean process replacement and no leaked session."
+    deductions: "One point. Instrument the admission wait or run an explicit closed-marker waiter probe and time from the proxied client to distinguish service waiting from socket backlog."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - "U7 phase plan, spec lines 3, 25–35 and 39–47, bounded project volume, existing PG19/U5 guarantees and operating G5 at issue 14."
+    deductions: "Full credit. The change is local to planned service continuity and requires no production inputs."
+score: 99
+blockers: []
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u7/spec.md
+    sha256: 926d1058ab4b4994b30c8f801c8b99bf88820a35af6f5707b11b3fc7dd5d5722
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The remaining low finding is how the runtime verifier distinguishes a socket backlog from a request actually waiting in middleware. The required external outcome and time bounds are explicit."

@@ -1,0 +1,531 @@
+{
+  "reviewer_session": "/root/runtime_review",
+  "revision": "7b40fe3efc1ee29ba4d79599ffea4f1b71bfbf0e",
+  "tree": "4afe8037f418b59a128f98a4432591f12a9d230d",
+  "manifest_sha256": "bc83351d9626dc44abd9657e3b60fa8670d57abfa35f7f1a87c3798115229e9f",
+  "suite": {
+    "command": "scripts/test.sh -q",
+    "tests_passed": 51,
+    "warnings": 20,
+    "raw_log_sha256": "d8c7627742f497dfa5b34339f88fb04db8f3ad5d42a9e1c71edd591edc1ceaf3"
+  },
+  "preconnection": {
+    "command": "python3 scripts/u6_rehearsal.py negative",
+    "u0_passing": 58,
+    "u6_passing": 6,
+    "raw_log_sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df"
+  },
+  "dev": {
+    "raw_result_sha256": "8877f36b8679324bfd87bec9fe6c02158b381ddb5d9ac5172c2520dda3ee2e80",
+    "raw_observations_sha256": "19d89be9e0439508911b4ddd751a76a05c574b72e9c9c1b45eff2c9f1b0cfc29",
+    "observer_file_sha256": "5f291fd5b18626639fa60bb0c87b1f4667729fc1374eddef1c11983846b32494",
+    "ordered_pg_events": [
+      [
+        "2026-12-07T06:59:38.517274684Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T06:59:40.670460643Z",
+        "open",
+        "10975041.04"
+      ],
+      [
+        "2026-12-07T07:01:25.713467596Z",
+        "closed",
+        "10975146.12"
+      ],
+      [
+        "2026-12-07T07:01:38.262473297Z",
+        "drained",
+        "10975158.67"
+      ],
+      [
+        "2026-12-07T07:01:38.262681544Z",
+        "received fast shutdown request",
+        null
+      ],
+      [
+        "2026-12-07T07:01:38.284426773Z",
+        "database system is shut down",
+        null
+      ],
+      [
+        "2026-12-07T07:01:38.288325104Z",
+        "exit-0",
+        "10975158.70"
+      ],
+      [
+        "2026-12-07T07:01:38.466168052Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T07:01:38.619608042Z",
+        "open",
+        "10975159.03"
+      ],
+      [
+        "2026-12-07T07:02:28.425274929Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T07:02:30.222870471Z",
+        "closed",
+        "10975210.66"
+      ],
+      [
+        "2026-12-07T07:02:30.223568865Z",
+        "drained",
+        "10975210.66"
+      ],
+      [
+        "2026-12-07T07:02:30.223667278Z",
+        "received fast shutdown request",
+        null
+      ],
+      [
+        "2026-12-07T07:02:30.236717083Z",
+        "database system is shut down",
+        null
+      ],
+      [
+        "2026-12-07T07:02:30.238354087Z",
+        "exit-0",
+        "10975210.67"
+      ],
+      [
+        "2026-12-07T07:02:30.559624890Z",
+        "open",
+        "10975211.00"
+      ]
+    ],
+    "post_cleanup_label_counts": {
+      "supero.u7.run.containers": 0,
+      "supero.u7.run.networks": 0,
+      "supero.u7.run.volumes": 0,
+      "supero.u6.run.containers": 0,
+      "supero.u6.run.networks": 0,
+      "supero.u6.run.volumes": 0,
+      "com.docker.compose.project.containers": 0,
+      "com.docker.compose.project.networks": 0,
+      "com.docker.compose.project.volumes": 0
+    },
+    "result": {
+      "overlay": "dev",
+      "project": "supero_u7_3f96dbb62863",
+      "architecture": "linux/arm64",
+      "root": {
+        "http": 200,
+        "tls": 200,
+        "slash_redirects": [
+          "/api/v1",
+          "/api/v1"
+        ]
+      },
+      "upload": {
+        "row": 1,
+        "name": "88e57caa-30b6-4c2b-acb9-75ab37647c8c.mp4",
+        "bytes": 51380224,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54",
+        "over": 413
+      },
+      "image": {
+        "id": 1,
+        "reference_sha256": "81194ec3a5b7a3be0f7a0bafe804cba31cdbe548d6e5f8f6b08e9e33d79dba7d",
+        "sha256": "e03c6fe917645aa00fad4522702caecadb04cda51c3b72f9b886e3bf13b4ba40"
+      },
+      "pgadmin": {
+        "server_id": 1,
+        "registered_name": "fixture-3f96dbb62863",
+        "queried_database": "supero_upgrade_test_3f96dbb62863",
+        "anonymous_denied": true,
+        "incorrect_password_denied": true
+      },
+      "proxy": {
+        "headers": {
+          "path": "/api/instrument?item=one",
+          "host": "nginx",
+          "server": "nginx",
+          "scheme": "https",
+          "real": "172.25.0.4",
+          "forwarded": "172.25.0.4"
+        },
+        "timeout": 504
+      },
+      "replacement": {
+        "old": "172.25.0.6",
+        "new": "172.25.0.8",
+        "nginx_started": "2026-12-07T06:59:49.784037577Z",
+        "retrieved": {
+          "retrieved": 51380224
+        },
+        "image": {
+          "reference_sha256": "81194ec3a5b7a3be0f7a0bafe804cba31cdbe548d6e5f8f6b08e9e33d79dba7d",
+          "retrieved_sha256": "e03c6fe917645aa00fad4522702caecadb04cda51c3b72f9b886e3bf13b4ba40"
+        }
+      },
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.24,
+        "drain_stop_start_seconds": [
+          12.55,
+          0.03,
+          0.33
+        ],
+        "old_postmaster": "2026-12-07 06:59:38.504032+00",
+        "new_postmaster": "2026-12-07 07:01:38.461011+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.04,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 9.006,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "7e942ff8e9e34fd7a64bc21832391d6c",
+            "3dd8c606cfb84690ab9681b5377af6db"
+          ]
+        },
+        "redis": {
+          "seconds": 7.81,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "7e942ff8e9e34fd7a64bc21832391d6c",
+            "9f78df077c8f4edd9aa03881c3b5e66f"
+          ]
+        },
+        "worker": {
+          "seconds": 9.845,
+          "during": [
+            "200",
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "a8de8b5a2d2243a9b1fa9da966b0b355",
+            "f9266537b38a4ddca6b129dd2416aee4"
+          ]
+        }
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "busy_worker": {
+        "tasks": [
+          "a85b71af-024d-4886-b33a-bc4a2164625e",
+          "c7c28477-2a67-4b50-9e4e-1c8852ee355c",
+          "4fb0d877-5e4a-4dfb-a102-b0544b61695b",
+          "2677233a-d8c7-4202-bf6e-19ad5d13e10d",
+          "47c8199c-a772-44bd-983d-142176eea5ce"
+        ],
+        "boot": "13b21ecff46b4c89b1027e70993b0e53",
+        "ready_seconds": 21.18,
+        "drained_seconds": 82.29
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed"
+    }
+  },
+  "prod": {
+    "raw_result_sha256": "5a16ce7df37cc77283d3f544e49e55de948e9efbccabc8b7bed693c98b7ab443",
+    "raw_observations_sha256": "98d5b919affdcbbf5eee77cc57a67397bbc9ea85ab54f48b4eb12ea0713b696c",
+    "observer_file_sha256": "2502715551d32f9ebedb5a7d3de8e3edcdc24ebfcb28843f3f9f934112fe852e",
+    "ordered_pg_events": [
+      [
+        "2026-12-07T07:05:27.855569014Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T07:05:27.988268453Z",
+        "open",
+        "10975388.49"
+      ],
+      [
+        "2026-12-07T07:07:12.240082433Z",
+        "closed",
+        "10975492.78"
+      ],
+      [
+        "2026-12-07T07:07:24.721665685Z",
+        "drained",
+        "10975505.27"
+      ],
+      [
+        "2026-12-07T07:07:24.721701199Z",
+        "received fast shutdown request",
+        null
+      ],
+      [
+        "2026-12-07T07:07:24.750655198Z",
+        "database system is shut down",
+        null
+      ],
+      [
+        "2026-12-07T07:07:24.752523165Z",
+        "exit-0",
+        "10975505.30"
+      ],
+      [
+        "2026-12-07T07:07:24.913853228Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T07:07:25.081977984Z",
+        "open",
+        "10975505.63"
+      ],
+      [
+        "2026-12-07T07:08:16.796300964Z",
+        "closed",
+        "10975557.35"
+      ],
+      [
+        "2026-12-07T07:08:16.796972305Z",
+        "drained",
+        "10975557.36"
+      ],
+      [
+        "2026-12-07T07:08:16.799594188Z",
+        "received fast shutdown request",
+        null
+      ],
+      [
+        "2026-12-07T07:08:16.811278635Z",
+        "database system is shut down",
+        null
+      ],
+      [
+        "2026-12-07T07:08:16.812739071Z",
+        "exit-0",
+        "10975557.37"
+      ],
+      [
+        "2026-12-07T07:08:16.984654659Z",
+        "database system is ready to accept connections",
+        null
+      ],
+      [
+        "2026-12-07T07:08:17.137465657Z",
+        "open",
+        "10975557.70"
+      ]
+    ],
+    "post_cleanup_label_counts": {
+      "supero.u7.run.containers": 0,
+      "supero.u7.run.networks": 0,
+      "supero.u7.run.volumes": 0,
+      "supero.u6.run.containers": 0,
+      "supero.u6.run.networks": 0,
+      "supero.u6.run.volumes": 0,
+      "com.docker.compose.project.containers": 0,
+      "com.docker.compose.project.networks": 0,
+      "com.docker.compose.project.volumes": 0
+    },
+    "result": {
+      "overlay": "prod",
+      "project": "supero_u7_a802c17a0a6f",
+      "architecture": "linux/arm64",
+      "root": {
+        "http": 200,
+        "tls": 200,
+        "slash_redirects": [
+          "/api/v1",
+          "/api/v1"
+        ]
+      },
+      "upload": {
+        "row": 1,
+        "name": "d52d15dd-982f-4430-8e30-60694bf9fd11.mp4",
+        "bytes": 51380224,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54",
+        "over": 413
+      },
+      "image": {
+        "id": 1,
+        "reference_sha256": "81194ec3a5b7a3be0f7a0bafe804cba31cdbe548d6e5f8f6b08e9e33d79dba7d",
+        "sha256": "e03c6fe917645aa00fad4522702caecadb04cda51c3b72f9b886e3bf13b4ba40"
+      },
+      "pgadmin": {
+        "server_id": 1,
+        "registered_name": "fixture-a802c17a0a6f",
+        "queried_database": "supero_upgrade_test_a802c17a0a6f",
+        "anonymous_denied": true,
+        "incorrect_password_denied": true
+      },
+      "proxy": {
+        "headers": {
+          "path": "/api/instrument?item=one",
+          "host": "nginx",
+          "server": "nginx",
+          "scheme": "https",
+          "real": "172.24.0.4",
+          "forwarded": "172.24.0.4"
+        },
+        "timeout": 504
+      },
+      "replacement": {
+        "old": "172.24.0.6",
+        "new": "172.24.0.8",
+        "nginx_started": "2026-12-07T07:05:37.086555082Z",
+        "retrieved": {
+          "retrieved": 51380224
+        },
+        "image": {
+          "reference_sha256": "81194ec3a5b7a3be0f7a0bafe804cba31cdbe548d6e5f8f6b08e9e33d79dba7d",
+          "retrieved_sha256": "e03c6fe917645aa00fad4522702caecadb04cda51c3b72f9b886e3bf13b4ba40"
+        }
+      },
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.3,
+        "drain_stop_start_seconds": [
+          12.49,
+          0.03,
+          0.33
+        ],
+        "old_postmaster": "2026-12-07 07:05:27.838385+00",
+        "new_postmaster": "2026-12-07 07:07:24.910744+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.09,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 7.362,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "8e5de99716b64e0999c76e66799c7eb4",
+            "abd3471e113048f38d8e90b93188d30d"
+          ]
+        },
+        "redis": {
+          "seconds": 6.704,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "8e5de99716b64e0999c76e66799c7eb4",
+            "1af457c5d2174f559ca41deed247bc3f"
+          ]
+        },
+        "worker": {
+          "seconds": 9.491,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "183f8b2bb922400684410ce6a13eccee",
+            "1119b52736ca476081ef5105bd54d8eb"
+          ]
+        }
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "busy_worker": {
+        "tasks": [
+          "87c218c5-8046-4a9f-8712-d893f9803457",
+          "5f72a809-0541-4d65-bf25-27240bc28dc9",
+          "30880f43-a5d1-45ef-9664-4bbea8db2175",
+          "8e1b2db9-652f-4bab-92c4-001605216fb5",
+          "9018e08e-e5b0-4ca1-880a-c8097607af12"
+        ],
+        "boot": "5394ded42e044fc58da905ca359b07d8",
+        "ready_seconds": 21.21,
+        "drained_seconds": 82.02
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed"
+    }
+  }
+}

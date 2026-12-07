@@ -93,3 +93,13 @@ def test_dbapi_guards_before_connect():
         with pytest.raises(UnsafeTestTarget):
             guarded_connect(SimpleNamespace(url=bad), dialect, [], good)
     assert calls == []
+
+
+def test_guarded_engine_cannot_switch_to_an_unguarded_connect(monkeypatch):
+    from test_safety import UnsafeTestTarget
+    monkeypatch.delenv("SUPERO_TEST_MODE")
+    calls = []
+    dialect = SimpleNamespace(connect=lambda *args, **kwargs: calls.append(kwargs))
+    with pytest.raises(UnsafeTestTarget):
+        db_session.connect(dialect, None, [], {})
+    assert calls == []

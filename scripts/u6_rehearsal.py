@@ -27,7 +27,7 @@ LABEL = "supero.u6.run"
 
 def docker(*args, data=None, check=True):
     # All calls use the verified local context, including read-only inspections.
-    proc = subprocess.run([*baseline.DOCKER, *args], input=data, capture_output=True,
+    proc = subprocess.run([*baseline.DOCKER, *args], input=b"" if data is None else data, capture_output=True,
                           env=baseline.ENV, cwd=ROOT)
     if check and proc.returncode:
         message = proc.stderr.decode(errors="replace")[-1800:]
@@ -584,7 +584,7 @@ def check_admission(candidate, final, directory, failed):
     for env in ("dev", "prod"):
         variables = dict(baseline.ENV, SUPERO_PG19_VOLUME=candidate.volume, SUPERO_PG_ADMISSION_VOLUME=name)
         model = json.loads(subprocess.run([*baseline.DOCKER, "compose", "--env-file", "/dev/null",
-                             "-f", "docker-compose.yml", "-f", f"docker-compose.{env}.yml", "config",
+                             "-p", candidate.prefix, "-f", "docker-compose.yml", "-f", f"docker-compose.{env}.yml", "config",
                              "--no-env-resolution", "--format", "json"], env=variables, cwd=ROOT, check=True,
                              capture_output=True).stdout)
         service = model["services"]["postgres"]
@@ -597,6 +597,10 @@ def check_admission(candidate, final, directory, failed):
         assert mounts["/run/supero-admission"]["read_only"]
         script = mounts["/usr/local/bin/supero-start-verified"]["source"]
         assert Path(script) == ROOT/"postgres/start-verified.sh"
+        drain = mounts["/usr/local/bin/supero-postgres-drain"]
+        assert Path(drain["source"]) == ROOT / "scripts/postgres-drain.sh" and drain["read_only"]
+        assert service["environment"]["SUPERO_HTTP_DRAIN_PROJECT"] == candidate.prefix
+        assert service["entrypoint"] == ["/bin/bash", "/usr/local/bin/supero-postgres-drain"]
         server = candidate.prefix + "_gate"
         assert baseline.inspect("container", server) is None
         args = ["create", "--name", server, "--network", candidate.network,
@@ -604,6 +608,10 @@ def check_admission(candidate, final, directory, failed):
                 "--restart", service.get("restart","no"), "--mount", f"src={candidate.volume},dst={candidate.mount}",
                 "--mount", f"src={name},dst=/run/supero-admission,readonly",
                 "--mount", f"type=bind,src={script},dst=/usr/local/bin/supero-start-verified,readonly",
+                "--mount", f"type=bind,src={drain['source']},dst=/usr/local/bin/supero-postgres-drain,readonly",
+                "--tmpfs", "/run/supero-http-drain", "--stop-signal", service["stop_signal"],
+                "-e", f"SUPERO_HTTP_DRAIN_PROJECT={candidate.prefix}", "-e", f"PGHOST={candidate.host}",
+                "-e", f"POSTGRES_USER={APP}", "-e", f"POSTGRES_PASSWORD={PASSWORD}",
                 "-e", f"POSTGRES_DB={candidate.db}", "-e", f"SUPERO_PG_VOLUME={candidate.volume}",
                 "-e", f"SUPERO_PG_ADMISSION_VOLUME={name}",
                 "--entrypoint", service["entrypoint"][0], PG19, *service["entrypoint"][1:], *service["command"]]
@@ -614,7 +622,7 @@ def check_admission(candidate, final, directory, failed):
             docker("start", cid)
             if valid:
                 for _ in range(100):
-                    if not docker("exec", cid, "pg_isready", "-h", "127.0.0.1", check=False).returncode:
+                    if not docker("exec", cid, "test", "-f", "/run/supero-http-drain/accepting", check=False).returncode:
                         break
                     time.sleep(.1)
                 else:

@@ -1,0 +1,18 @@
+# Independent U6 data replay on the U7 PostgreSQL entrypoint
+
+**Approved for U7 development integration. No unresolved U6 regression finding.** Session `/root/g0_review` ran `python3 scripts/u6_rehearsal.py data` independently on the product from `7b40fe3efc1ee29ba4d79599ffea4f1b71bfbf0e`, tree `4afe8037f418b59a128f98a4432591f12a9d230d`. The checkout at execution start was `9a4d1511b708d9e6d9b78eea800d990440b5ad87`; its difference from the target consisted of review documentation. The 14 product and fixture hashes matched manifest SHA256 `bc83351d9626dc44abd9657e3b60fa8670d57abfa35f7f1a87c3798115229e9f` before and after execution. The U6 runner SHA256 was `f85e515212cf0d9a6ce45ad3c5c51e8af1125bf0e0cef331147656873a02f2bf`.
+
+## Findings and evidence
+
+- **Previous startup regression resolved.** The manual U6 test reads both actual Compose overlays and runs the new drain wrapper and original PG19 admission script with the synthetic client identity and a separate coordination tmpfs. Dev and prod each admitted a restored application read and committed write. Both denied the restore-only login and refused missing admission, mismatched cluster identity, wrong volume, revoked admission on the same container, and stale digest. The same-backing-volume and partial-restore refusals also passed.
+- **Retained data and rollback.** The source and forward manifests were byte-identical, with 15 synthetic rows across 13 tables. I recalculated all six forward/native backup-file hashes. The runner exercised real create/read/update/delete on PG19 and the native PG12 rollback, including fresh-session absence. Reconciliation preserved the last acknowledged push-attempt slot 3 and the changed states of both sequences. The source stayed offline during both restores.
+- **Independent execution.** Run `u6-2a3a12d4c65a` exited 0 after the 58+6 G0 rejection checks, restore, verified application reads and writes, and cleanup. A subsequent Docker inspection returned zero containers, networks and volumes labeled with any of its four cluster tokens. Three one-shot clients completed their guest processes while the local Docker CLI still waited. For each I verified the exact run-owned container identity and isolation, no process in Docker top and zero PIDs in stats before releasing that client's wait by container ID. All subsequent assertions and payload/hash checks ran normally. The affected timings can include local Docker wait time; operational G5 and release readiness remain with #14.
+
+| Independent raw receipt | SHA256 |
+| --- | --- |
+| data-result.json | ec4734b8c3b92b00801c309aeedad34e9ad4af82938120942419d8d9bd426791 |
+| source.json and forward.json | 3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2 |
+| backup-hashes.json | 75cc89e7802a57485a85684188f2b214cd1088eb47273f08e729e99a7fc59261 |
+| resources.json | 932ba646c0a2e16a9701c4d809ccfa06c4448aadd1953f0e59aac03a8a93e18d |
+
+For comparison, the separate author run `u6-db6681a9c523` produced data-result.json SHA256 `cd44b7944f79aab3178c7a2a22b0f17f0735055de69a80e356b66ca1d33e1e3a`. I checked the underlying receipt, the complete source/forward manifests and all six backup files. The ten outcome fields covering admission, CRUD, grant, fences, reconciliation and acknowledged journal/sequence state matched my independent run. The source and forward raw manifests also matched across runs. Independent Docker inspection found no remaining labeled container, volume or network for any of the four author cluster tokens. Its backup-hashes.json SHA256 is `c1560a3d8974ec95e499b91714737a5d7124ccc54704100ee159683165429e9a` and resources.json SHA256 is `5e92b912470f8857a73be87a154ee316c934e6063e97702dd38ecbe8aee1f43b`.
