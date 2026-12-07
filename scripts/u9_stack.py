@@ -4,8 +4,6 @@ from contextlib import ExitStack
 import hashlib
 import json
 from pathlib import Path
-import re
-import secrets
 import shutil
 import subprocess
 import time
@@ -68,6 +66,17 @@ class Joined(web.Fixture):
         src = self.stack.directory / "compose/fixture.json"
         elk = json.loads(src.read_text())
         require(set(elk["services"]) == set(PRODUCTS), "incomplete ELK fixture")
+        context = self.directory / "build/context"
+        hook = self.directory / "worker-observer"
+        hook.mkdir()
+        shutil.copyfile(REPO / "scripts/u9_receiver.py", hook / "u9_receiver.py")
+        (hook / "sitecustomize.py").write_text("import u9_receiver\n")
+        worker = self.model["services"]["worker"]
+        worker["environment"].update(U9_WORKER_OBSERVER="1", PYTHONPATH="/u9-observer:/app")
+        worker["volumes"].append({"type": "bind", "source": str(hook), "target": "/u9-observer",
+                                  "read_only": True, "bind": {"create_host_path": False}})
+        for name in ("backend", "worker"):
+            self.model["services"][name]["build"] = {"context": str(context)}
         for name, service in elk["services"].items():
             require(self.stack.inspect("container", self.stack.name(name)) is None, "prior writer still present")
             require(not service.get("ports"), "published ELK port")
@@ -112,19 +121,19 @@ class Joined(web.Fixture):
             members(net["Containers"], self.ids.values())
 
     def launch(self, receipt):
-        self.compose("create", "--no-build", "--pull", "never")
-        self.discover()
-        require(set(self.ids) == SERVICES, "missing participant")
         for stage, limit, names in (("postgres", 120, ["postgres"]), ("full", 240, [])):
             start = time.monotonic()
-            result = self.compose("up", "-d", "--no-build", "--pull", "never", "--wait",
+            build_flag = "--build" if stage == "full" else "--no-build"
+            result = self.compose("up", "-d", build_flag, "--pull", "never", "--wait",
                                   "--wait-timeout", str(limit), *names, check=False)
             receipt[stage] = {"wait_budget_seconds": limit, "elapsed_seconds": round(time.monotonic() - start, 3),
-                              "exit": result.returncode}
+                              "exit": result.returncode, "within_budget": time.monotonic() - start <= limit}
             self.discover()
             receipt["health"] = {n: base.inspect("container", cid)["State"].get("Health", {}).get("Status")
                                  for n, cid in sorted(self.ids.items())}
             require(result.returncode == 0, stage + " startup failed")
+            require(receipt[stage]["within_budget"], stage + " startup exceeded the wall-clock budget")
+        require(set(self.ids) == SERVICES, "missing participant")
         require(set(receipt["health"].values()) == {"healthy"}, "incomplete service health")
 
     def release(self):
@@ -140,6 +149,13 @@ class Joined(web.Fixture):
                     and net["Labels"].get(web.LABEL) == self.token, "refusing network cleanup")
             pg.docker("network", "rm", self.network_id)
         self.cleanup()
+        # An interrupted Cluster.start can allocate a subset before db_started becomes true.
+        # Preserve any remnant whose full ownership has not been established.
+        for label in (pg.LABEL, web.LABEL):
+            for kind in ("container", "volume", "network"):
+                args = ["-aq"] if kind == "container" else ["-q"]
+                remaining = pg.docker(kind, "ls", *args, "--filter", f"label={label}={self.token}")
+                require(not remaining.stdout.strip(), f"preserved partial {kind} allocation ({label})")
 
 
 def joined(stack, receipt):
@@ -158,12 +174,21 @@ def joined(stack, receipt):
                                 (web, "ROOT", stage), (web, "compose_binary", lambda _: stack.cli +
                                  ["compose", "--env-file", "/dev/null"])):
             context.enter_context(patch.object(obj, key, value))
+        for ref in (web.NGINX, web.PGADMIN, web.REDIS):
+            base.local_service_image(ref, stage / (ref.split("@")[0].replace("/", "-") + ".image"))
         image = pg.prepare(stage / "build")
         f = Joined(stack, stage, image)
         receipt["project"] = f.project
         try:
             f.stage()
             f.launch(receipt)
+            pg.docker("exec", "-d", f.ids["worker"], "python", "/u9-observer/u9_receiver.py")
+            for _ in range(50):
+                if pg.docker("exec", f.ids["worker"], "test", "-f", "/tmp/u9-accepts.jsonl", check=False).returncode == 0:
+                    break
+                time.sleep(.2)
+            else:
+                raise RuntimeError("worker-local observer did not start")
             probe = (Path(__file__).with_name("u9_client.py")).read_bytes()
             variables = {"U9_API_CA": (f.tls / "fullchain.pem").read_text(),
                          "U9_ELK_CA": (stack.directory / "ca.crt").read_text(),
@@ -173,6 +198,16 @@ def joined(stack, receipt):
             (stage / "probe-private.log").write_bytes(result.stderr)
             require(result.returncode == 0, "integrated HTTP/worker/search probe failed")
             receipt["journey"] = json.loads(result.stdout)
+            pushes = (REPO / "scripts/u9_notifications.py").read_bytes()
+            outcome = pg.docker("exec", "-i", *args, f.ids["backend"], "python", "-", data=pushes, check=False)
+            (stage / "push-probe-private.log").write_bytes(outcome.stderr)
+            require(outcome.returncode == 0, "integrated producer/worker probe failed")
+            receipt["journey"]["notifications"] = json.loads(outcome.stdout)
+            lines = pg.docker("exec", f.ids["worker"], "cat", "/tmp/u9-accepts.jsonl").stdout.splitlines()
+            accepted = [json.loads(line)["token"] for line in lines if json.loads(line)["accepted"]]
+            wanted = [item["destination"] for item in receipt["journey"]["notifications"]["intents"]]
+            require(len(accepted) == 3 and sorted(accepted) == sorted(wanted), "receiver effects differed")
+            receipt["journey"]["receiver_accepts"] = len(accepted)
         finally:
             f.release()
             receipt["server_cleanup"] = "removed and ownership checked"

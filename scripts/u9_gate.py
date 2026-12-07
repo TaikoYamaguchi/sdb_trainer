@@ -45,7 +45,7 @@ def validate(matrix, review, fingerprint, doc=DOC):
         errors.append("required case inventory differs")
     if review.get("matrix_sha256") != digest(json.dumps(matrix, sort_keys=True, separators=(",", ":")).encode()):
         errors.append("independent review does not cover this matrix")
-    if (not review.get("reviewer_session") or review.get("reviewer_session") == matrix.get("author_session")
+    if (not matrix.get("author_session") or not review.get("reviewer_session") or review.get("reviewer_session") == matrix.get("author_session")
             or review.get("candidate") != fingerprint or review.get("verdict") != "approved"
             or set(review.get("approved_cases", [])) != REQUIRED):
         errors.append("independent qualification pending")
@@ -61,6 +61,12 @@ def validate(matrix, review, fingerprint, doc=DOC):
                 or counts["expected"] < 1 or not counts["expected"] == counts["executed"] == counts["passed"]
                 or counts["skipped"] or counts["failed"]):
             errors.append(f"{case} incomplete execution counts")
+        actual = row.get("executed_ids", [])
+        expected = review.get("required_ids", {}).get(case, [])
+        if (not isinstance(actual, list) or not all(isinstance(i, str) and i.strip() for i in actual)
+                or len(actual) != len(set(actual)) or len(actual) != counts.get("executed")
+                or not isinstance(expected, list) or sorted(expected) != sorted(actual)):
+            errors.append(f"{case} required observations lack independent confirmation")
         refs = row.get("evidence", {})
         if not refs:
             errors.append(f"{case} missing evidence")

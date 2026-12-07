@@ -78,6 +78,6 @@ while True:
     time.sleep(1)
 assert len(hits) == 1 and hits[0]["_source"]["url"]["original"] == path
 print(json.dumps({"observer": "backend", "stored_row": row["id"], "sha256": hashlib.sha256(payload).hexdigest(),
-                  "api_read": read.status_code, "worker_task": next(iter(received)),
+                  "api_read": read.status_code, "worker_task": next(iter(succeeded)),
                   "worker_result": next(iter(succeeded.values())), "kibana_count": len(hits),
                   "kibana_index": hits[0]["_index"], "request_id": hits[0]["_id"]}))

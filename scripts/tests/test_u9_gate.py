@@ -20,7 +20,7 @@ class QualificationTest(unittest.TestCase):
         proof = self.doc / "evidence/fixture"
         proof.write_bytes(b"synthetic observation")
         self.fingerprint = "a" * 64
-        row = {"status": "PASS", "counts": dict(expected=2, executed=2, passed=2, skipped=0, failed=0),
+        row = {"status": "PASS", "executed_ids": ["first", "second"], "counts": dict(expected=2, executed=2, passed=2, skipped=0, failed=0),
                "evidence": {"evidence/fixture": hashlib.sha256(proof.read_bytes()).hexdigest()}}
         self.matrix = {"candidate": self.fingerprint, "author_session": "author",
                        "cases": {key: deepcopy(row) for key in gate.REQUIRED}}
@@ -28,7 +28,8 @@ class QualificationTest(unittest.TestCase):
     def review(self):
         return {"matrix_sha256": gate.digest(json.dumps(self.matrix, sort_keys=True, separators=(",", ":")).encode()),
                 "reviewer_session": "reviewer", "candidate": self.fingerprint, "verdict": "approved",
-                "approved_cases": sorted(gate.REQUIRED)}
+                "approved_cases": sorted(gate.REQUIRED),
+                "required_ids": {key: ["first", "second"] for key in gate.REQUIRED}}
 
     def issues(self, review=None):
         return gate.validate(self.matrix, self.review() if review is None else review, self.fingerprint, self.doc)
@@ -58,6 +59,19 @@ class QualificationTest(unittest.TestCase):
                       dict(expected=0, executed=0, passed=0, skipped=0, failed=0)):
             self.matrix["cases"]["G2/backend-suite"]["counts"] = count
             self.assertIn("G2/backend-suite incomplete execution counts", self.issues())
+
+    def test_independent_inventory_rejects_replacement_or_deleted_case(self):
+        expected = self.review()
+        row = self.matrix["cases"]["G2/backend-suite"]
+        row["executed_ids"] = ["first", "substitute"]
+        self.assertIn("G2/backend-suite required observations lack independent confirmation", self.issues(expected))
+        row["executed_ids"] = ["first"]
+        row["counts"].update(expected=1, passed=1, executed=1)
+        self.assertIn("G2/backend-suite required observations lack independent confirmation", self.issues(expected))
+
+    def test_missing_author(self):
+        del self.matrix["author_session"]
+        self.assertIn("independent qualification pending", self.issues())
 
     def test_changed_evidence(self):
         (self.doc / "evidence/fixture").write_text("changed receipt")
