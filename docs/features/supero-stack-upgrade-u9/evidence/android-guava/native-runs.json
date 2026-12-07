@@ -1,0 +1,326 @@
+[
+  {
+    "id": 47804929706,
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929706",
+    "name": "Supero U2 Android application compile",
+    "head_sha": "695d36ea1bc97b0e4213da476ce940e5366a351a",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 146580279235,
+        "name": "application",
+        "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929706/job/146580279235",
+        "started_at": "2026-12-07T10:55:33Z",
+        "completed_at": "2026-12-07T11:13:47Z",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Select exact source and generate the synthetic provider configuration",
+            "conclusion": "success"
+          },
+          {
+            "name": "Resolve exact graph and run app regressions",
+            "conclusion": "success"
+          },
+          {
+            "name": "Compile actual Android release APK and app bundle",
+            "conclusion": "success"
+          },
+          {
+            "name": "Preserve the release runtime dependency graph for U9",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify the emitted app bundle and its packaged application",
+            "conclusion": "success"
+          },
+          {
+            "name": "Inspect release identity and start the actual app on the isolated API 24 target",
+            "conclusion": "success"
+          },
+          {
+            "name": "Capture paired original Android release artifacts for U9",
+            "conclusion": "success"
+          },
+          {
+            "name": "Preserve paired inventories and Guava selection evidence",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "raw_log_sha256": "09066af30c0483192a809ac07b4231bf6101a76821a4b46a7ac538520be3459f",
+        "observations": [
+          "00:29 +61: All tests passed!",
+          "V2 Signer: certificate SHA-256 digest: cad5fbff5ef8a23c86b7c1fcfdb8eb005443c4938168f706d9efe4023e8d94b3",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "sdkVersion:'24'",
+          "targetSdkVersion:'36'",
+          "b7891282da161ba81eff2bba6a7b60684419dd00838a3a2971f79847e44c334e  build/app/outputs/flutter-apk/app-release.apk",
+          "e5823ed39f13c10abf94cc962ed758fc1c53e3377c0f8cf915c28e102b14bf30  build/app/outputs/bundle/release/app-release.aab",
+          "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab  pubspec.lock",
+          "Verified AAB signature and APK certificate SHA-256 cad5fbff5ef8a23c86b7c1fcfdb8eb005443c4938168f706d9efe4023e8d94b3",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "e5823ed39f13c10abf94cc962ed758fc1c53e3377c0f8cf915c28e102b14bf30  flutter/build/app/outputs/bundle/release/app-release.aab",
+          "cedec00b77707c0a28786c67d4c8bc1ab639ed3372c9612bd2e0d6a6e689e586  /home/runner/work/_temp/bundle-universal.apk",
+          "U2_API24_PROCESS mode=first previous=none pid=2723",
+          "U2_PROVIDER_REJECTIONS 4 native_calls=0",
+          "U2_CALLBACK_RESOLVED",
+          "U2_PRODUCT_LOGIN_READY first API24 PID=2723",
+          "U2_API24_PROCESS mode=cold previous=2723 pid=2830",
+          "U2_PROVIDER_REJECTIONS 4 native_calls=0",
+          "U2_CALLBACK_RESOLVED",
+          "U2_PRODUCT_LOGIN_READY cold API24 PID=2830",
+          "U2_API24_PROCESS mode=kakao-cancel previous=2830 pid=2950",
+          "U2_KAKAO_BUTTON_PRESSED",
+          "U2_KAKAO_NATIVE_REQUEST",
+          "U2_KAKAO_TYPED_ACCESS_DENIED",
+          "U2_KAKAO_CANCEL_PASS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 47804929908,
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929908",
+    "name": "Supero U2 full application update",
+    "head_sha": "695d36ea1bc97b0e4213da476ce940e5366a351a",
+    "run_attempt": 1,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "id": 146580278560,
+        "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+        "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929908/job/146580278560",
+        "started_at": "2026-12-07T10:55:33Z",
+        "completed_at": "2026-12-07T11:12:38Z",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Select prior and updated application inputs and generate an ephemeral signer",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the coherent prior app with the locally issued synthetic credential",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the full updated product with the same signer and check package identity",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install over both prior account states and exercise the real protected routes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "raw_log_sha256": "23119a4b1142bdce2b85780c93fceed4aaac357868c080cc95238c2c6e543cfa",
+        "observations": [
+          "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+          "V2 Signer: certificate SHA-256 digest: 9bdb9cd506a79fbd7e91be27df12d44ebdc7cb7341ee04668ff917e2a4ec72f5",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "V2 Signer: certificate SHA-256 digest: 9bdb9cd506a79fbd7e91be27df12d44ebdc7cb7341ee04668ff917e2a4ec72f5",
+          "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "5f049522a25dc9f2f3ad7624cc4152d25a57908480afeabe5dddf1ec1dff0d8a  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+          "8d441f436b62492005d6daaf808276427630ed36c3c8e3a9209f69604aa0c892  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+          "Installing previous app for normal update",
+          "U2_DEVICE_PROCESS mode=seed previous=none pid=2272",
+          "U2_LAB_PRIOR_PASS seed",
+          "U2_DEVICE_PROCESS mode=prior-cold previous=2272 pid=2346",
+          "U2_LAB_PRIOR_PASS prior-cold",
+          "U2_DEVICE_PROCESS mode=product-outage previous=2346 pid=2533",
+          "U2_PRODUCT_OUTAGE_CLOSED",
+          "U2_PRODUCT_UPDATE_PASS product-after-retry",
+          "U2_DEVICE_PROCESS mode=product-restore previous=2533 pid=2648",
+          "U2_PRODUCT_UPDATE_PASS product-restore",
+          "U2_DEVICE_PROCESS mode=product-logout previous=2648 pid=2751",
+          "U2_PRODUCT_UPDATE_PASS product-revoked",
+          "U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=1",
+          "U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=453",
+          "U2_DEVICE_PROCESS mode=product-revoked previous=2751 pid=2863",
+          "U2_PRODUCT_UPDATE_PASS product-revoked",
+          "Installing previous app for expired update",
+          "U2_DEVICE_PROCESS mode=seed previous=2863 pid=3026",
+          "U2_LAB_PRIOR_PASS seed",
+          "U2_DEVICE_PROCESS mode=prior-cold previous=3026 pid=3093",
+          "U2_LAB_PRIOR_PASS prior-cold",
+          "U2_DEVICE_PROCESS mode=product-expired previous=3093 pid=3183",
+          "U2_PRODUCT_UPDATE_PASS product-expired",
+          "U2_DEVICE_PROCESS mode=product-revoked previous=3183 pid=3281",
+          "U2_PRODUCT_UPDATE_PASS product-revoked"
+        ]
+      },
+      {
+        "id": 146580278903,
+        "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+        "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929908/job/146580278903",
+        "started_at": "2026-12-07T10:55:32Z",
+        "completed_at": "2026-12-07T11:09:31Z",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Select prior and updated application inputs and generate an ephemeral signer",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the coherent prior app with the locally issued synthetic credential",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build the full updated product with the same signer and check package identity",
+            "conclusion": "success"
+          },
+          {
+            "name": "Install over both prior account states and exercise the real protected routes",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Reuse public Maven artifacts for the isolated builds",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "raw_log_sha256": "b321c201fdf1e4b0eaead4146b9edb6744b5b34cb80729fdb33c604c8e3d44f9",
+        "observations": [
+          "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+          "V2 Signer: certificate SHA-256 digest: 50d544dda400ba82254143f8774a269b155d9de682259a87622be3af20d84418",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "V2 Signer: certificate SHA-256 digest: 50d544dda400ba82254143f8774a269b155d9de682259a87622be3af20d84418",
+          "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+          "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+          "176ca79458c01d76203d4da92560b22da86a349c7537d1fb7143c6e01846e0ec  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+          "fb88049b0672d49ab94b3b7b25ffcbdfe35a9595265e201ed5902b39e2583d39  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+          "Installing previous app for normal update",
+          "U2_DEVICE_PROCESS mode=seed previous=none pid=2247",
+          "U2_LAB_PRIOR_PASS seed",
+          "U2_DEVICE_PROCESS mode=prior-cold previous=2247 pid=2326",
+          "U2_LAB_PRIOR_PASS prior-cold",
+          "U2_DEVICE_PROCESS mode=product-outage previous=2326 pid=2504",
+          "U2_PRODUCT_OUTAGE_CLOSED",
+          "U2_PRODUCT_UPDATE_PASS product-after-retry",
+          "U2_DEVICE_PROCESS mode=product-restore previous=2504 pid=2612",
+          "U2_PRODUCT_UPDATE_PASS product-restore",
+          "U2_DEVICE_PROCESS mode=product-logout previous=2612 pid=2713",
+          "U2_PRODUCT_UPDATE_PASS product-revoked",
+          "U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=0",
+          "U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=459",
+          "U2_DEVICE_PROCESS mode=product-revoked previous=2713 pid=2824",
+          "U2_PRODUCT_UPDATE_PASS product-revoked",
+          "Installing previous app for expired update",
+          "U2_DEVICE_PROCESS mode=seed previous=2824 pid=2989",
+          "U2_LAB_PRIOR_PASS seed",
+          "U2_DEVICE_PROCESS mode=prior-cold previous=2989 pid=3055",
+          "U2_LAB_PRIOR_PASS prior-cold",
+          "U2_DEVICE_PROCESS mode=product-expired previous=3055 pid=3147",
+          "U2_PRODUCT_UPDATE_PASS product-expired",
+          "U2_DEVICE_PROCESS mode=product-revoked previous=3147 pid=3243",
+          "U2_PRODUCT_UPDATE_PASS product-revoked"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 47804929710,
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929710",
+    "name": "Supero U9 integration qualification",
+    "head_sha": "695d36ea1bc97b0e4213da476ce940e5366a351a",
+    "run_attempt": 1,
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "id": 146580278523,
+        "name": "qualification",
+        "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47804929710/job/146580278523",
+        "started_at": "2026-12-07T10:55:32Z",
+        "completed_at": "2026-12-07T10:56:09Z",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Materialize only the verification inputs",
+            "conclusion": "success"
+          },
+          {
+            "name": "Prove preconnection refusals before any application test",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check exact candidate and independent qualification evidence",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "raw_log_sha256": "5ee6ca9bd90a02b56bdb7479cbb599393023cbc2b98a336369d6472448799d2a",
+        "observations": [
+          "Ran 11 tests in 0.043s",
+          "U9 qualification withheld",
+          "candidate changed",
+          "independent qualification pending",
+          "G1/all-latest FAIL",
+          "G3/analyzer FAIL",
+          "G3/ios-signed-archive BLOCKED",
+          "G4/android-old-new BLOCKED",
+          "G4/clear-logout-retry BLOCKED",
+          "G4/identity-assurance BLOCKED",
+          "G4/ios-old-new BLOCKED",
+          "G4/real-oauth BLOCKED",
+          "G4/real-push BLOCKED",
+          "G5/representative-recovery BLOCKED",
+          "G7/advisories BLOCKED",
+          "G7/old-client-backout BLOCKED",
+          "G7/operational-checklist BLOCKED",
+          "G7/representative-load BLOCKED",
+          "auxiliary/usage-and-qualification BLOCKED"
+        ]
+      }
+    ]
+  }
+]

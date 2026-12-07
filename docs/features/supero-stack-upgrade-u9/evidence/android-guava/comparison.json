@@ -1,0 +1,1045 @@
+{
+  "checked_at_utc": "2026-12-07T11:14:38.356663+00:00",
+  "configuration": "releaseRuntimeClasspath",
+  "input_sha256": {
+    "historical.json": "0277ce307cebb331ad1f4f15dae47d7d22cf0d44684b025bc8153c989260de4c",
+    "control.json": "0c1e1f51ab843d0a1f942370ceb3fa3989dcd70cf2e3699d291a8ec2d4cb3331",
+    "candidate.json": "bf46ab831a543190749d599ebe8b5db683411c031bfc5afb4700654b9cccc76e",
+    "control-guava.txt": "8ea35f729b05eb28bf7fe99bb329391533f2a7085c09fdcf02c62f7a33d726c2",
+    "candidate-guava.txt": "42a94764f9db7beeb535cc3823d068f8473ecdaff1107d02d664f30c3d021ed0",
+    "control-tree.txt": "ad3a35b8728008db4fc66013284029c55279818f36022d4cf383ddc6626395dc",
+    "candidate-tree.txt": "fbf108aaede058904ff7573a18516465a6954a7f94e40724c17a2133657abfc7",
+    "inventory.init.gradle": "d9424fa5a80e633f2e45b52a1bd91f86f521396204201b75e1aeb4e431f74c62"
+  },
+  "counts": {
+    "historical": 178,
+    "control": 178,
+    "candidate": 177,
+    "changed_modules": 6,
+    "unchanged_modules_and_files": 172
+  },
+  "metadata_only": {
+    "control": [
+      "androidx.annotation:annotation:1.11.0",
+      "androidx.collection:collection:1.5.0",
+      "androidx.compose.runtime:runtime-annotation:1.9.0",
+      "androidx.datastore:datastore-core-okio:1.2.1",
+      "androidx.datastore:datastore-core:1.2.1",
+      "androidx.datastore:datastore-preferences-core:1.2.1",
+      "androidx.datastore:datastore-preferences:1.2.1",
+      "androidx.lifecycle:lifecycle-common:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+      "androidx.navigationevent:navigationevent:1.0.0",
+      "androidx.savedstate:savedstate:1.4.0",
+      "com.google.firebase:firebase-bom:35.2.0",
+      "com.squareup.okio:okio:3.9.1",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3"
+    ],
+    "candidate": [
+      "androidx.annotation:annotation:1.11.0",
+      "androidx.collection:collection:1.5.0",
+      "androidx.compose.runtime:runtime-annotation:1.9.0",
+      "androidx.datastore:datastore-core-okio:1.2.1",
+      "androidx.datastore:datastore-core:1.2.1",
+      "androidx.datastore:datastore-preferences-core:1.2.1",
+      "androidx.datastore:datastore-preferences:1.2.1",
+      "androidx.lifecycle:lifecycle-common:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+      "androidx.navigationevent:navigationevent:1.0.0",
+      "androidx.savedstate:savedstate:1.4.0",
+      "com.google.firebase:firebase-bom:35.2.0",
+      "com.squareup.okio:okio:3.9.1",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3"
+    ]
+  },
+  "changed_modules": [
+    {
+      "module": "com.google.errorprone:error_prone_annotations",
+      "control": {
+        "gav": "com.google.errorprone:error_prone_annotations:2.50.0",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+            "bytes": 20252,
+            "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+            "publisher_sidecar": {
+              "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.firebase:firebase-components:20.0.0",
+            "requested": "com.google.errorprone:error_prone_annotations:2.26.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.guava:guava:31.1-android",
+            "requested": "com.google.errorprone:error_prone_annotations:2.11.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.firebase:firebase-messaging:26.0.2",
+            "requested": "com.google.errorprone:error_prone_annotations:2.26.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.code.gson:gson:2.13.2",
+            "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.crypto.tink:tink-android:1.23.0",
+            "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+            "constraint": false
+          },
+          {
+            "from": "project :google_mobile_ads",
+            "requested": "com.google.errorprone:error_prone_annotations:2.50.0",
+            "constraint": false
+          }
+        ]
+      },
+      "candidate": {
+        "gav": "com.google.errorprone:error_prone_annotations:2.52.0",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.52.0/error_prone_annotations-2.52.0.jar",
+            "bytes": 20729,
+            "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+            "publisher_sidecar": {
+              "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.firebase:firebase-components:20.0.0",
+            "requested": "com.google.errorprone:error_prone_annotations:2.26.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.guava:guava:33.8.0-android",
+            "requested": "com.google.errorprone:error_prone_annotations:2.52.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.firebase:firebase-messaging:26.0.2",
+            "requested": "com.google.errorprone:error_prone_annotations:2.26.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.code.gson:gson:2.13.2",
+            "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.crypto.tink:tink-android:1.23.0",
+            "requested": "com.google.errorprone:error_prone_annotations:2.41.0",
+            "constraint": false
+          },
+          {
+            "from": "project :google_mobile_ads",
+            "requested": "com.google.errorprone:error_prone_annotations:2.50.0",
+            "constraint": false
+          }
+        ]
+      }
+    },
+    {
+      "module": "com.google.guava:failureaccess",
+      "control": {
+        "gav": "com.google.guava:failureaccess:1.0.1",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar",
+            "bytes": 4617,
+            "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26",
+            "publisher_sidecar": {
+              "sha1": "1dcf1de382a0bf95a3d8b0849546c88bac1292c9"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.guava:guava:31.1-android",
+            "requested": "com.google.guava:failureaccess:1.0.1",
+            "constraint": false
+          }
+        ]
+      },
+      "candidate": {
+        "gav": "com.google.guava:failureaccess:1.0.3",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+            "bytes": 10763,
+            "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+            "publisher_sidecar": {
+              "sha1": "aeaffd00d57023a2c947393ed251f0354f0985fc"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.guava:guava:33.8.0-android",
+            "requested": "com.google.guava:failureaccess:1.0.3",
+            "constraint": false
+          }
+        ]
+      }
+    },
+    {
+      "module": "com.google.guava:guava",
+      "control": {
+        "gav": "com.google.guava:guava:31.1-android",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.jar",
+            "bytes": 2785359,
+            "sha256": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309",
+            "publisher_sidecar": {
+              "sha1": "9222c47cc3ae890f07f7c961bbb3cb69050fe4aa"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.android.gms:play-services-measurement-impl:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": "com.google.android.gms:play-services-measurement-api:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          }
+        ]
+      },
+      "candidate": {
+        "gav": "com.google.guava:guava:33.8.0-android",
+        "variants": [
+          "androidRuntimeElements"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar",
+            "bytes": 2992246,
+            "sha256": "c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e",
+            "publisher_sidecar": {
+              "sha256": "c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.android.gms:play-services-measurement-impl:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": "com.google.android.gms:play-services-measurement-api:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": ":app",
+            "requested": "com.google.guava:guava:33.8.0-android",
+            "constraint": true
+          }
+        ]
+      }
+    },
+    {
+      "module": "com.google.j2objc:j2objc-annotations",
+      "control": {
+        "gav": "com.google.j2objc:j2objc-annotations:1.3",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/1.3/j2objc-annotations-1.3.jar",
+            "bytes": 8781,
+            "sha256": "21af30c92267bd6122c0e0b4d20cccb6641a37eaf956c6540ec471d584e64a7b",
+            "publisher_sidecar": {
+              "sha1": "ba035118bc8bac37d7eff77700720999acd9986d"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.guava:guava:31.1-android",
+            "requested": "com.google.j2objc:j2objc-annotations:1.3",
+            "constraint": false
+          }
+        ]
+      },
+      "candidate": {
+        "gav": "com.google.j2objc:j2objc-annotations:3.1",
+        "variants": [
+          "runtime"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar",
+            "bytes": 16762,
+            "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+            "publisher_sidecar": {
+              "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.guava:guava:33.8.0-android",
+            "requested": "com.google.j2objc:j2objc-annotations:3.1",
+            "constraint": false
+          }
+        ]
+      }
+    },
+    {
+      "module": "org.checkerframework:checker-qual",
+      "control": {
+        "gav": "org.checkerframework:checker-qual:3.12.0",
+        "variants": [
+          "runtimeElements"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.12.0/checker-qual-3.12.0.jar",
+            "bytes": 208835,
+            "sha256": "ff10785ac2a357ec5de9c293cb982a2cbb605c0309ea4cc1cb9b9bc6dbe7f3cb",
+            "publisher_sidecar": {
+              "sha256": "ff10785ac2a357ec5de9c293cb982a2cbb605c0309ea4cc1cb9b9bc6dbe7f3cb"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "com.google.guava:guava:31.1-android",
+            "requested": "org.checkerframework:checker-qual:3.12.0",
+            "constraint": false
+          }
+        ]
+      }
+    },
+    {
+      "module": "org.jspecify:jspecify",
+      "control": {
+        "gav": "org.jspecify:jspecify:1.0.0",
+        "variants": [
+          "runtimeElements"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar",
+            "bytes": 3819,
+            "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+            "publisher_sidecar": {
+              "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.core:core:1.19.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.exifinterface:exifinterface:1.4.2",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.browser:browser:1.9.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.credentials:credentials:1.6.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.webkit:webkit:1.15.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-livedata:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          }
+        ]
+      },
+      "candidate": {
+        "gav": "org.jspecify:jspecify:1.0.1",
+        "variants": [
+          "runtimeElements"
+        ],
+        "public_files": [
+          {
+            "url": "https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+            "bytes": 3064,
+            "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+            "publisher_sidecar": {
+              "sha1": "3d60fd98eb8ade73004f4195c37b6317e02cf3d7"
+            }
+          }
+        ],
+        "metadata_only": false,
+        "requested_by": [
+          {
+            "from": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.core:core:1.19.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.exifinterface:exifinterface:1.4.2",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "com.google.guava:guava:33.8.0-android",
+            "requested": "org.jspecify:jspecify:1.0.1",
+            "constraint": false
+          },
+          {
+            "from": "androidx.browser:browser:1.9.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.credentials:credentials:1.6.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.webkit:webkit:1.15.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          },
+          {
+            "from": "androidx.lifecycle:lifecycle-livedata:2.11.0",
+            "requested": "org.jspecify:jspecify:1.0.0",
+            "constraint": false
+          }
+        ]
+      }
+    }
+  ],
+  "measurement_parents": {
+    "com.google.android.gms:play-services-measurement-api:24.0.0": [
+      {
+        "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-measurement-api/24.0.0/play-services-measurement-api-24.0.0.aar",
+        "bytes": 78156,
+        "sha256": "39c4fa9ed5bd723dea35d5ab47007c8453bc90be5e588a4630101adfcb1e9268",
+        "publisher_sidecar": {
+          "sha256": "39c4fa9ed5bd723dea35d5ab47007c8453bc90be5e588a4630101adfcb1e9268"
+        }
+      }
+    ],
+    "com.google.android.gms:play-services-measurement-impl:24.0.0": [
+      {
+        "url": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-measurement-impl/24.0.0/play-services-measurement-impl-24.0.0.aar",
+        "bytes": 851163,
+        "sha256": "61fcc5d07fecc206f757f4f65906c35de7b67134ad19b2761591a799f6b428cf",
+        "publisher_sidecar": {
+          "sha256": "61fcc5d07fecc206f757f4f65906c35de7b67134ad19b2761591a799f6b428cf"
+        }
+      }
+    ]
+  },
+  "osv": {
+    "endpoint": "https://api.osv.dev/v1/querybatch",
+    "ecosystem": "Maven",
+    "versions_queried": [
+      "androidx.activity:activity-ktx:1.13.0",
+      "androidx.activity:activity:1.13.0",
+      "androidx.annotation:annotation-experimental:1.4.1",
+      "androidx.annotation:annotation-jvm:1.11.0",
+      "androidx.annotation:annotation:1.11.0",
+      "androidx.appcompat:appcompat-resources:1.4.1",
+      "androidx.appcompat:appcompat:1.2.0",
+      "androidx.arch.core:core-common:2.2.0",
+      "androidx.arch.core:core-runtime:2.2.0",
+      "androidx.asynclayoutinflater:asynclayoutinflater:1.0.0",
+      "androidx.biometric:biometric:1.1.0",
+      "androidx.browser:browser:1.9.0",
+      "androidx.collection:collection-jvm:1.5.0",
+      "androidx.collection:collection-ktx:1.5.0",
+      "androidx.collection:collection:1.5.0",
+      "androidx.compose.runtime:runtime-annotation-android:1.9.0",
+      "androidx.compose.runtime:runtime-annotation:1.9.0",
+      "androidx.concurrent:concurrent-futures:1.1.0",
+      "androidx.constraintlayout:constraintlayout-core:1.1.2",
+      "androidx.constraintlayout:constraintlayout:2.2.2",
+      "androidx.coordinatorlayout:coordinatorlayout:1.0.0",
+      "androidx.core:core-ktx:1.19.0",
+      "androidx.core:core-viewtree:1.0.0",
+      "androidx.core:core:1.19.0",
+      "androidx.credentials:credentials-play-services-auth:1.6.0",
+      "androidx.credentials:credentials:1.6.0",
+      "androidx.cursoradapter:cursoradapter:1.0.0",
+      "androidx.customview:customview:1.1.0",
+      "androidx.datastore:datastore-android:1.2.1",
+      "androidx.datastore:datastore-core-android:1.2.1",
+      "androidx.datastore:datastore-core-okio-jvm:1.2.1",
+      "androidx.datastore:datastore-core-okio:1.2.1",
+      "androidx.datastore:datastore-core:1.2.1",
+      "androidx.datastore:datastore-preferences-android:1.2.1",
+      "androidx.datastore:datastore-preferences-core-android:1.2.1",
+      "androidx.datastore:datastore-preferences-core:1.2.1",
+      "androidx.datastore:datastore-preferences-external-protobuf:1.2.1",
+      "androidx.datastore:datastore-preferences-proto:1.2.1",
+      "androidx.datastore:datastore-preferences:1.2.1",
+      "androidx.datastore:datastore:1.2.1",
+      "androidx.documentfile:documentfile:1.0.0",
+      "androidx.drawerlayout:drawerlayout:1.0.0",
+      "androidx.exifinterface:exifinterface:1.4.2",
+      "androidx.fragment:fragment-ktx:1.7.1",
+      "androidx.fragment:fragment:1.7.1",
+      "androidx.interpolator:interpolator:1.0.0",
+      "androidx.legacy:legacy-support-core-ui:1.0.0",
+      "androidx.legacy:legacy-support-core-utils:1.0.0",
+      "androidx.lifecycle:lifecycle-common-java8:2.11.0",
+      "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+      "androidx.lifecycle:lifecycle-common:2.11.0",
+      "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
+      "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+      "androidx.lifecycle:lifecycle-livedata:2.11.0",
+      "androidx.lifecycle:lifecycle-process:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
+      "androidx.lifecycle:lifecycle-runtime:2.11.0",
+      "androidx.lifecycle:lifecycle-service:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+      "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
+      "androidx.loader:loader:1.1.0",
+      "androidx.localbroadcastmanager:localbroadcastmanager:1.1.0",
+      "androidx.media:media:1.1.0",
+      "androidx.navigationevent:navigationevent-android:1.0.0",
+      "androidx.navigationevent:navigationevent:1.0.0",
+      "androidx.preference:preference:1.2.1",
+      "androidx.print:print:1.0.0",
+      "androidx.privacysandbox.ads:ads-adservices-java:1.1.0-beta11",
+      "androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11",
+      "androidx.profileinstaller:profileinstaller:1.4.0",
+      "androidx.recyclerview:recyclerview:1.0.0",
+      "androidx.room:room-common:2.2.5",
+      "androidx.room:room-runtime:2.2.5",
+      "androidx.savedstate:savedstate-android:1.4.0",
+      "androidx.savedstate:savedstate-ktx:1.4.0",
+      "androidx.savedstate:savedstate:1.4.0",
+      "androidx.slidingpanelayout:slidingpanelayout:1.2.0",
+      "androidx.sqlite:sqlite-framework:2.1.0",
+      "androidx.sqlite:sqlite:2.1.0",
+      "androidx.startup:startup-runtime:1.1.1",
+      "androidx.swiperefreshlayout:swiperefreshlayout:1.0.0",
+      "androidx.tracing:tracing:1.2.0",
+      "androidx.transition:transition:1.4.1",
+      "androidx.vectordrawable:vectordrawable-animated:1.1.0",
+      "androidx.vectordrawable:vectordrawable:1.1.0",
+      "androidx.versionedparcelable:versionedparcelable:1.1.1",
+      "androidx.viewpager:viewpager:1.0.0",
+      "androidx.webkit:webkit:1.15.0",
+      "androidx.window.extensions.core:core:1.0.0",
+      "androidx.window:window-java:1.2.0",
+      "androidx.window:window:1.2.0",
+      "androidx.work:work-runtime:2.7.0",
+      "com.getkeepsafe.relinker:relinker:1.4.5",
+      "com.google.android.datatransport:transport-api:5.0.0",
+      "com.google.android.datatransport:transport-backend-cct:5.0.0",
+      "com.google.android.datatransport:transport-runtime:5.0.0",
+      "com.google.android.gms:play-services-ads-api:25.5.0",
+      "com.google.android.gms:play-services-ads-identifier:18.0.0",
+      "com.google.android.gms:play-services-ads:25.5.0",
+      "com.google.android.gms:play-services-appset:16.0.1",
+      "com.google.android.gms:play-services-auth-api-phone:18.0.2",
+      "com.google.android.gms:play-services-auth-base:18.0.10",
+      "com.google.android.gms:play-services-auth-blockstore:16.4.0",
+      "com.google.android.gms:play-services-auth:22.0.0",
+      "com.google.android.gms:play-services-base:18.9.0",
+      "com.google.android.gms:play-services-basement:18.9.0",
+      "com.google.android.gms:play-services-cloud-messaging:17.4.0",
+      "com.google.android.gms:play-services-fido:21.0.0",
+      "com.google.android.gms:play-services-identity-credentials:16.0.0-alpha08",
+      "com.google.android.gms:play-services-measurement-api:24.0.0",
+      "com.google.android.gms:play-services-measurement-base:24.0.0",
+      "com.google.android.gms:play-services-measurement-impl:24.0.0",
+      "com.google.android.gms:play-services-measurement-sdk-api:24.0.0",
+      "com.google.android.gms:play-services-measurement-sdk:24.0.0",
+      "com.google.android.gms:play-services-measurement:24.0.0",
+      "com.google.android.gms:play-services-stats:17.0.2",
+      "com.google.android.gms:play-services-tasks:18.4.0",
+      "com.google.android.libraries.identity.googleid:googleid:1.2.0",
+      "com.google.android.play:core-common:2.0.4",
+      "com.google.android.play:hsdp:2.0.1",
+      "com.google.android.play:integrity:1.3.0",
+      "com.google.android.play:review-ktx:2.0.2",
+      "com.google.android.play:review:2.0.2",
+      "com.google.android.recaptcha:recaptcha:18.6.1",
+      "com.google.android.ump:user-messaging-platform:4.0.0",
+      "com.google.code.findbugs:jsr305:3.0.2",
+      "com.google.code.gson:gson:2.13.2",
+      "com.google.crypto.tink:tink-android:1.23.0",
+      "com.google.errorprone:error_prone_annotations:2.50.0",
+      "com.google.errorprone:error_prone_annotations:2.52.0",
+      "com.google.firebase:firebase-analytics:24.0.0",
+      "com.google.firebase:firebase-annotations:18.0.0",
+      "com.google.firebase:firebase-appcheck-interop:17.0.0",
+      "com.google.firebase:firebase-auth-interop:20.0.0",
+      "com.google.firebase:firebase-auth:25.0.0",
+      "com.google.firebase:firebase-bom:35.2.0",
+      "com.google.firebase:firebase-common:23.0.0",
+      "com.google.firebase:firebase-components:20.0.0",
+      "com.google.firebase:firebase-datatransport:21.0.0",
+      "com.google.firebase:firebase-encoders-json:19.0.0",
+      "com.google.firebase:firebase-encoders-proto:17.0.0",
+      "com.google.firebase:firebase-encoders:18.0.0",
+      "com.google.firebase:firebase-iid-interop:17.1.0",
+      "com.google.firebase:firebase-installations-interop:18.0.0",
+      "com.google.firebase:firebase-installations:20.0.0",
+      "com.google.firebase:firebase-measurement-connector:19.0.0",
+      "com.google.firebase:firebase-messaging:26.0.2",
+      "com.google.guava:failureaccess:1.0.1",
+      "com.google.guava:failureaccess:1.0.3",
+      "com.google.guava:guava:31.1-android",
+      "com.google.guava:guava:33.8.0-android",
+      "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+      "com.google.j2objc:j2objc-annotations:1.3",
+      "com.google.j2objc:j2objc-annotations:3.1",
+      "com.squareup.okio:okio-jvm:3.9.1",
+      "com.squareup.okio:okio:3.9.1",
+      "io.flutter:arm64_v8a_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "io.flutter:armeabi_v7a_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "io.flutter:flutter_embedding_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "io.flutter:x86_64_release:1.0.0-243fd893673d44defeb76ee3f6d310a5f386b419",
+      "javax.inject:javax.inject:1",
+      "org.checkerframework:checker-qual:3.12.0",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.1.21",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.21",
+      "org.jetbrains.kotlin:kotlin-stdlib:2.4.20",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0",
+      "org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.7.3",
+      "org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3",
+      "org.jetbrains:annotations:23.0.0",
+      "org.jspecify:jspecify:1.0.0",
+      "org.jspecify:jspecify:1.0.1"
+    ],
+    "matches": {
+      "com.google.guava:guava:31.1-android": [
+        {
+          "id": "GHSA-5mg8-w23w-74h3",
+          "modified": "2026-09-10T03:49:26.651391Z"
+        },
+        {
+          "id": "GHSA-7g45-4rm6-3mm3",
+          "modified": "2026-09-10T03:49:53.859811Z"
+        },
+        {
+          "id": "GHSA-xxph-c9ww-hj94",
+          "modified": "2026-12-01T16:30:34.141113Z"
+        }
+      ]
+    },
+    "details": {
+      "GHSA-5mg8-w23w-74h3": {
+        "url": "https://api.osv.dev/v1/vulns/GHSA-5mg8-w23w-74h3",
+        "summary": "Information Disclosure in Guava",
+        "aliases": [
+          "CVE-2020-8908",
+          "SNYK-JAVA-COMGOOGLEGUAVA-1015415"
+        ],
+        "modified": "2026-09-10T03:49:26.651391253Z",
+        "withdrawn": null,
+        "database_specific": {
+          "cwe_ids": [
+            "CWE-173",
+            "CWE-200",
+            "CWE-378",
+            "CWE-732"
+          ],
+          "severity": "LOW",
+          "github_reviewed": true,
+          "github_reviewed_at": "2021-03-25T17:01:09Z",
+          "nvd_published_at": "2020-12-10T23:15:00Z"
+        },
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "name": "com.google.guava:guava",
+              "ecosystem": "Maven",
+              "purl": "pkg:maven/com.google.guava/guava"
+            },
+            "ranges": [
+              {
+                "type": "ECOSYSTEM",
+                "events": [
+                  {
+                    "introduced": "0"
+                  },
+                  {
+                    "fixed": "32.0.0-android"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "GHSA-7g45-4rm6-3mm3": {
+        "url": "https://api.osv.dev/v1/vulns/GHSA-7g45-4rm6-3mm3",
+        "summary": "Guava vulnerable to insecure use of temporary directory",
+        "aliases": [
+          "CVE-2023-2976"
+        ],
+        "modified": "2026-09-10T03:49:53.859811124Z",
+        "withdrawn": null,
+        "database_specific": {
+          "cwe_ids": [
+            "CWE-379",
+            "CWE-552"
+          ],
+          "severity": "MODERATE",
+          "github_reviewed": true,
+          "github_reviewed_at": "2023-06-14T21:01:07Z",
+          "nvd_published_at": "2023-06-14T18:15:09Z"
+        },
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "name": "com.google.guava:guava",
+              "ecosystem": "Maven",
+              "purl": "pkg:maven/com.google.guava/guava"
+            },
+            "ranges": [
+              {
+                "type": "ECOSYSTEM",
+                "events": [
+                  {
+                    "introduced": "1.0"
+                  },
+                  {
+                    "fixed": "32.0.0-android"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "GHSA-xxph-c9ww-hj94": {
+        "url": "https://api.osv.dev/v1/vulns/GHSA-xxph-c9ww-hj94",
+        "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
+        "aliases": [
+          "CVE-2026-102554"
+        ],
+        "modified": "2026-12-01T16:30:34.141113764Z",
+        "withdrawn": null,
+        "database_specific": {
+          "github_reviewed_at": "2026-10-27T14:27:53Z",
+          "nvd_published_at": "2026-10-09T16:17:20Z",
+          "cwe_ids": [
+            "CWE-400",
+            "CWE-502",
+            "CWE-770"
+          ],
+          "severity": "HIGH",
+          "github_reviewed": true
+        },
+        "severity": [
+          {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+          },
+          {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+          }
+        ],
+        "affected": [
+          {
+            "package": {
+              "name": "com.google.guava:guava",
+              "ecosystem": "Maven",
+              "purl": "pkg:maven/com.google.guava/guava"
+            },
+            "ranges": [
+              {
+                "type": "ECOSYSTEM",
+                "events": [
+                  {
+                    "introduced": "4.0"
+                  },
+                  {
+                    "fixed": "33.7.2-android"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "upstream": {
+    "release": {
+      "html_url": "https://github.com/google/guava/releases/tag/v33.8.0",
+      "tag_name": "v33.8.0",
+      "published_at": "2026-11-02T18:08:43Z"
+    },
+    "advisory": {
+      "html_url": "https://github.com/google/guava/security/advisories/GHSA-v5x9-67m3-7m56",
+      "ghsa_id": "GHSA-v5x9-67m3-7m56",
+      "cve_id": "CVE-2026-118042",
+      "severity": "low",
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "maven",
+            "name": "com.google.guava:guava"
+          },
+          "vulnerable_version_range": ">= 13.0, <= 33.7.2-jre",
+          "patched_versions": ">= 33.8.0-jre",
+          "vulnerable_functions": []
+        }
+      ]
+    },
+    "fix": {
+      "url": "https://github.com/google/guava/commit/7cd44b3506796c329f450e053673b74bed9db108",
+      "sha": "7cd44b3506796c329f450e053673b74bed9db108",
+      "source_files": [
+        "android/guava/src/com/google/common/collect/LinkedHashMultimap.java",
+        "guava/src/com/google/common/collect/HashBiMap.java",
+        "guava/src/com/google/common/collect/LinkedHashMultimap.java"
+      ]
+    }
+  },
+  "compile_graphs": {
+    "control": {
+      "raw_sha256": "0f23f927d71fd138b2c4addee97ab1f7c2157c41992b4652a3bc0ab0b6b68c68",
+      "replay_edges_match": true,
+      "module_count": 178,
+      "project_count": 29,
+      "maven_edges": 975,
+      "guava_edges": {
+        "com.google.guava:guava:31.1-android": [
+          {
+            "from": "com.google.android.gms:play-services-measurement-impl:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": "com.google.android.gms:play-services-measurement-api:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "raw_sha256": "5d5d6a80bc25f5fc797c94669137b0292ce75a3cac9de2891251de3bc9cf853b",
+      "replay_edges_match": true,
+      "module_count": 177,
+      "project_count": 29,
+      "maven_edges": 975,
+      "guava_edges": {
+        "com.google.guava:guava:33.8.0-android": [
+          {
+            "from": "com.google.android.gms:play-services-measurement-impl:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": "com.google.android.gms:play-services-measurement-api:24.0.0",
+            "requested": "com.google.guava:guava:31.1-android",
+            "constraint": false
+          },
+          {
+            "from": ":app",
+            "requested": "com.google.guava:guava:33.8.0-android",
+            "constraint": true
+          }
+        ]
+      }
+    }
+  },
+  "guava_metadata": {
+    "control": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.pom",
+      "sha256": "66292995644e95537ee97a89e8990171d8f3c26acf984830a7791997073d451d",
+      "dependencies": [
+        "com.google.guava:failureaccess",
+        "com.google.guava:listenablefuture",
+        "com.google.code.findbugs:jsr305",
+        "org.checkerframework:checker-qual",
+        "com.google.errorprone:error_prone_annotations",
+        "com.google.j2objc:j2objc-annotations"
+      ]
+    },
+    "candidate": {
+      "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.module",
+      "sha256": "2a7cb1eeca07d600049158a871bb79f2f2d9ae5d748d8260cdd2d7e618190344",
+      "selected_variant": {
+        "name": "androidRuntimeElements",
+        "attributes": {
+          "org.gradle.category": "library",
+          "org.gradle.dependency.bundling": "external",
+          "org.gradle.jvm.version": "8",
+          "org.gradle.jvm.environment": "android",
+          "org.gradle.libraryelements": "jar",
+          "org.gradle.usage": "java-runtime"
+        },
+        "dependencies": [
+          {
+            "group": "com.google.guava",
+            "module": "failureaccess",
+            "version": {
+              "requires": "1.0.3"
+            }
+          },
+          {
+            "group": "com.google.guava",
+            "module": "listenablefuture",
+            "version": {
+              "requires": "9999.0-empty-to-avoid-conflict-with-guava"
+            }
+          },
+          {
+            "group": "org.jspecify",
+            "module": "jspecify",
+            "version": {
+              "requires": "1.0.1"
+            }
+          },
+          {
+            "group": "com.google.errorprone",
+            "module": "error_prone_annotations",
+            "version": {
+              "requires": "2.52.0"
+            }
+          },
+          {
+            "group": "com.google.j2objc",
+            "module": "j2objc-annotations",
+            "version": {
+              "requires": "3.1"
+            }
+          }
+        ],
+        "files": [
+          {
+            "name": "guava-33.8.0-android.jar",
+            "url": "guava-33.8.0-android.jar"
+          }
+        ],
+        "capabilities": [
+          {
+            "group": "com.google.guava",
+            "name": "guava",
+            "version": "33.8.0-android"
+          },
+          {
+            "group": "com.google.collections",
+            "name": "google-collections",
+            "version": "33.8.0-android"
+          }
+        ]
+      }
+    }
+  }
+}

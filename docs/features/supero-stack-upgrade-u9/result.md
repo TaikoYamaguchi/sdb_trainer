@@ -1,6 +1,10 @@
 # U9 integrated regression and release review
 
-**Overall qualification and release readiness are BLOCKED.** This branch starts at the merge of U8, `4d8c1d06775e44975a36cb0940be507ddfe38e85`, which contains all nine predecessor PRs. The integration candidate is `b40234a67fb2af18f85fe6d7e0e4b0561a4218d2`. Its Flutter and secure-storage trees match mobile build revision `3bef523e751afd1b6888d5c6c2c8326545280fe5`; the Dart lock SHA-256 is `e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab`. Each matrix row names its evidence. The independent qualification and outstanding inputs determine whether #14 can advance to a draft PR.
+**Overall qualification and release readiness are BLOCKED.** The Android follow-up on `695d36ea1bc97b0e4213da476ce940e5366a351a` selected Guava 33.8.0-android. The real release graph, APK/AAB, API 24 launches and both same-signer API 30 cohorts passed their scoped checks. The 34-group matrix below describes the reviewed pre-constraint control. [Android follow-up, evidence and rollback](evidence/android-guava/result.md)
+
+## Previously reviewed integration control
+
+This branch starts at the merge of U8, `4d8c1d06775e44975a36cb0940be507ddfe38e85`, which contains all nine predecessor PRs. The integration candidate is `b40234a67fb2af18f85fe6d7e0e4b0561a4218d2`. Its Flutter and secure-storage trees match mobile build revision `3bef523e751afd1b6888d5c6c2c8326545280fe5`; the Dart lock SHA-256 is `e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab`. Each matrix row names its evidence. The independent qualification and outstanding inputs determine whether #14 can advance to a draft PR.
 
 | Gate | Measured outcome | Remaining qualification |
 | --- | --- | --- |
