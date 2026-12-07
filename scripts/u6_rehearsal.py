@@ -99,6 +99,10 @@ class Cluster:
         self.image = image
         self.runner_image = runner_image
         self.admin = ADMIN if restore else APP
+        # The official image creates this isolated maintenance DB at initdb.
+        # Only the restore bootstrap uses it to allocate the actual mapped DB.
+        self.bootstrap_token = secrets.token_hex(6) if restore else self.token
+        self.bootstrap_db = "supero_upgrade_test_" + self.bootstrap_token
         self.mount = "/var/lib/postgresql" if image == PG19 else "/var/lib/postgresql/data"
         self.fenced = False
         self.label = LABEL + "=" + self.token
@@ -115,15 +119,34 @@ class Cluster:
                "--network", self.network, "--network-alias", self.host,
                "--mount", f"type=volume,source={self.volume},target={self.mount}",
                "-e", f"POSTGRES_USER={self.admin}", "-e", f"POSTGRES_PASSWORD={PASSWORD}",
-               "-e", f"POSTGRES_DB={self.db}", "-e", "POSTGRES_INITDB_ARGS=--locale=C --encoding=UTF8",
+               "-e", f"POSTGRES_DB={self.bootstrap_db}", "-e", "POSTGRES_INITDB_ARGS=--locale=C --encoding=UTF8",
                self.image)
         self.verify()
         for _ in range(90):
             if docker("exec", self.server, "pg_isready", "-h", "127.0.0.1", "-U", self.admin,
-                      "-d", self.db, check=False).returncode == 0:
+                      "-d", self.bootstrap_db, check=False).returncode == 0:
+                if self.admin == ADMIN:
+                    self.create_restore_database()
                 return
             time.sleep(0.3)
         raise RuntimeError("isolated server startup timed out")
+
+    def create_restore_database(self):
+        self.verify()
+        if (self.admin != ADMIN or self.bootstrap_db == self.db or
+                not re.fullmatch(r"supero_upgrade_test_[a-f0-9]{12}", self.bootstrap_db) or
+                self.bootstrap_db != "supero_upgrade_test_" + self.bootstrap_token):
+            raise ValueError("U6: unexpected maintenance DB")
+        # New cluster, exact owned server/socket and generated maintenance name.
+        # CREATE without IF NOT EXISTS also rejects a competing allocation.
+        result = docker("exec","-i",self.server,"psql","-XqAt","-v","ON_ERROR_STOP=1",
+                        "-U",ADMIN,"-d",self.bootstrap_db,"-v",f"dest={self.db}",
+                        data=b"SELECT EXISTS (SELECT 1 FROM pg_database WHERE datname=:'dest');")
+        if result.stdout.strip() != b"f":
+            raise ValueError("U6: destination database already exists")
+        docker("exec","-i",self.server,"psql","-Xq","-v","ON_ERROR_STOP=1","-U",ADMIN,
+               "-d",self.bootstrap_db,"-v",f"dest={self.db}",
+               data=b'''CREATE DATABASE :"dest" WITH TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C';''')
 
     def verify(self, server=True):
         target(self.token, self.host, self.db)
