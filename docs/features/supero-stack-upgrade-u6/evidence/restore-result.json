@@ -11,6 +11,7 @@
     "dev": [
       "missing refused",
       "verified external application read and committed write",
+      "bootstrap login refused",
       "crossed identity refused",
       "wrong volume refused",
       "revoked restart refused",
@@ -20,6 +21,7 @@
     "prod": [
       "missing refused",
       "verified external application read and committed write",
+      "bootstrap login refused",
       "crossed identity refused",
       "wrong volume refused",
       "revoked restart refused",
@@ -29,13 +31,13 @@
   },
   "backup_sha256": {
     "forward": {
-      "database.dump": "a8379df8284beeae6b85b6cf4c896ea852302831b37debe614ca279698ca877f",
-      "metadata.json": "82bea9506e2396af4b8ef91bfcd0052674a24eb6021c811f85eaf456c7dadc52",
-      "roles.sql": "a144e3de4a8bb9e0aa69df9810126da324354e4f803a2f046b415f281d321840"
+      "database.dump": "b778722090de0fcecb666013ad96a2acdf1d66c094defff1bd097f9733a53180",
+      "metadata.json": "db66b42e97853f27f188ae3bbff1ee4bd629ca09dfb81b61600dcabb44dd0a34",
+      "roles.sql": "c69d5f7ba72290a19b230ee4dda735c75098df9115aabff2d14dbc1cec962e2e"
     },
     "rollback": {
-      "database.dump": "74587a3c3c9dc86e3fd102b61f211a91db85543ecda3decc3b9f832d11bb154b",
-      "metadata.json": "82bea9506e2396af4b8ef91bfcd0052674a24eb6021c811f85eaf456c7dadc52",
+      "database.dump": "f23fd6b1c2f6eaa2c313e8152f13763d57d48bf1cc35f2fe02e4e0f106ba454c",
+      "metadata.json": "db66b42e97853f27f188ae3bbff1ee4bd629ca09dfb81b61600dcabb44dd0a34",
       "roles.sql": "2b4e87f9c321f26c92a7bd3d5765972cdc955a75922eaebfc8cf8f0d6e9494e6"
     }
   },
@@ -65,16 +67,16 @@
     "7s",
     "2"
   ],
-  "forward_normal_service_seconds": 32.964,
-  "forward_verified_seconds": 12.975,
-  "last_ack_to_verified_pg19_seconds": 14.285,
+  "forward_normal_service_seconds": 28.594,
+  "forward_verified_seconds": 12.191,
+  "last_ack_to_verified_pg19_seconds": 13.309,
   "no_unreconciled_rows": true,
   "ordinary_writer_denied": [
     "pg12 source",
     "pg19 final cutoff",
     "pg12 reconciliation"
   ],
-  "pg12_recovery_through_crud_seconds": 7.244,
+  "pg12_recovery_through_crud_seconds": 6.395,
   "populated_crud": {
     "CRUD": [
       "create",
@@ -95,8 +97,8 @@
     ],
     "spent_slots": 3
   },
-  "quarantined": "supero_u6_18750d704e54_data",
-  "reconciled_seconds": 18.073,
+  "quarantined": "supero_u6_deb6924eb4ca_data",
+  "reconciled_seconds": 14.829,
   "recovery_targets": "Awaiting operator RPO, RTO, write window and representative workload.",
   "rollback_crud": {
     "CRUD": [
@@ -109,7 +111,7 @@
     ],
     "id": 20
   },
-  "snapshot_recovery_seconds": 6.019,
+  "snapshot_recovery_seconds": 5.391,
   "source": {
     "database_bytes": 9241455,
     "forward_archive_bytes": 43876,
@@ -131,5 +133,5 @@
     }
   },
   "source_offline_during_both_restores": true,
-  "write_fence_to_verified_crud_seconds": 14.224
+  "write_fence_to_verified_crud_seconds": 13.261
 }

@@ -18,8 +18,8 @@ Qualifies PostgreSQL 19.0 using a populated PG12 source, separate PG19 storage a
 - `python3 scripts/u6_rehearsal.py negative`, `suite` and `data`.
 - `alembic heads`, clean and repeated `alembic upgrade head`, populated predecessor, unversioned, missing-object, duplicate, additional schema/view, UNLOGGED relation, NULL and nonintegral data, downgrade and purge cases.
 - `python u0_probe.py`, `python -m pytest -q app/tests/test_u0_safety.py`, `python -m pytest -q`, `python -m pip check`; paired U1 HTTP/OpenAPI and wire captures.
-- On the final fixture, the source was 9,241,455 bytes with 15 rows in 13 tables. The source fence through first PG19 CRUD took 14.224 seconds, native rollback through CRUD took 7.244 seconds and post-write reconciliation through CRUD took 18.073 seconds. These are synthetic timings.
-- All-table PG12/19 catalog and data comparisons, separate application reads/writes, interrupted restore, revoked and crossed approvals, same backing volume, native rollback with PG12 offline and complete post-write reconciliation.
+- On the final fixture, the source was 9,241,455 bytes with 15 rows in 13 tables. The source fence through first PG19 CRUD took 13.261 seconds, native rollback through CRUD took 6.395 seconds and post-write reconciliation through CRUD took 14.829 seconds. These are synthetic timings.
+- All-table PG12/19 catalog and data comparisons, separate application reads/writes, interrupted restore, revoked and crossed approvals, same backing volume, native rollback with PG12 offline and complete post-write reconciliation. Both normal-overlay checks also reject the retired restore administrator. Both versioned Alembic paths refuse a misbound serial.
 - Redis and both worker overlay render-only regressions using inert volume names. The U6 result and independent report give the command outputs, exact revisions and limits.
 
 ## Risk notes
