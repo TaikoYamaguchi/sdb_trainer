@@ -1,45 +1,42 @@
 version: 1
 taskId: supero-stack-upgrade-u9
 phaseId: tech_spec_validate
-result: needs_revision
+result: approved
 summary: |
-  Blocker — G7 in spec.md requires recording dispositions and exceptions and holds unassessed components, but never rejects an assessed, relevant, exploitable Critical/High advisory that remains open. A completed assessment listing one such advisory can meet the stated predicate. The merged total spec line 133 requires zero unresolved. Specify that known affected components fail G7, unknown coverage blocks, and an intermediate exception cannot be used as release clearance.
-  Medium — The full backend and nonempty Flutter suite requirements allow a success exit with all required cases skipped. The phase plan line 127 bars empty/skipped qualification. Require actual executed counts and independent evidence for each required row, with a skipped/deleted required case keeping its gate open.
-  Low — The U5 decision is pinned, but the abbreviated G6 summary omits the distinct no-accept/lost-reply versus accepted/lost-reply terminal observations. Bind the runner explicitly to every row of its acceptance table including receiver and durable-outcome evidence.
-  Independent reviewer /root/u9_spec_review evaluated 46ef35c7738817d9e06397e4caceccba970b74c3 and verified the reviewed bytes, base tree, current source digests, nine service names, U5 decision, U6 restore receipt, U7/U8 fixture boundary and existing startup budgets. Earlier U4 approvals cover progression; physical devices, sandbox providers, operational recovery, auxiliary facts and matched staging remain implementation evidence. This review read tracked code and artifacts and ran no application or infrastructure tests.
+  No remaining findings on the reviewed specification. Its G7 decision now fails an assessed, applicable, exploitable and unresolved Critical/High advisory. Unknown severity, coverage or reachability blocks assessment. Required suite and journey identities are compared against observed counts, including missing, deleted, skipped and zero-execution cases. Every U5 decision-table row now calls for per-intent slot, POST, acceptance and terminal-state observations through redelivery.
+  Independent reviewer /root/u9_spec_review verified the working bytes at a31bba9b3b065545cb084c2d45d2311cb5547d38, the delta from 46ef35c7738817d9e06397e4caceccba970b74c3, the G0–G7 and U9 source contracts and the pinned U5 decision. The earlier report is preserved at commit a31bba9b. The scoped verdict approves drafting the implementation plan. Runtime claims, physical devices, signed updates, real test OAuth/FCM, representative staging and operational targets, auxiliary facts and the current dependency/advisory graph still require execution or owner evidence.
 dimensions:
   - name: correctness
-    earned: 28
+    earned: 30
     max: 30
-    evidence: ["spec.md G7", "docs/features/supero-stack-upgrade/supero-stack-upgrade_total_spec.md line 133", "scripts/build.sh"]
-    deductions: "Two points for missing the decision for an assessed, unresolved exploitable Critical/High advisory. Architectural and timing facts match the merged source."
+    evidence: ["spec.md frozen-input table, G0–G7 and Required gate observations", "merged total spec lines 126–133", "scripts/build.sh"]
+    deductions: "Full credit. The quantitative thresholds and advisory refusal agree with the governing source, and the two-stage wrapper budgets describe the candidate."
   - name: contracts
-    earned: 24
+    earned: 25
     max: 25
-    evidence: ["spec.md frozen-input table and G3/G4–G6", "docs/features/supero-stack-upgrade/u5-delivery-decision.md acceptance table", "U6 evidence/restore-result.json"]
-    deductions: "One point for abbreviating the U5 receiver and durable-outcome matrix. Residual operator facts and ownership of the quantitative G5 criteria are explicit."
+    evidence: ["spec.md G3/G4–G6 and Required gate observations", "u5-delivery-decision.md acceptance table", "U6 evidence/restore-result.json"]
+    deductions: "Full credit. Fresh per-intent observations distinguish ambiguous effects, conclusive failures and retries. Operational thresholds and signed update inputs have identifiable owners."
   - name: failure_handling
     earned: 20
     max: 20
-    evidence: ["spec.md G0, G4–G7, Auxiliary", "docs/features/supero-stack-upgrade-u8/result.md", "docs/features/supero-stack-upgrade/u4-progression-decision.md"]
-    deductions: "Full credit for preconnection refusals, write fencing and reconciliation, logout and uncertain submissions, crash/restart and exhausted budgets, remaining operator and device requirements."
+    evidence: ["spec.md G0, G3/G4–G7, Auxiliary and final two paragraphs", "U4 progression decision", "U8 result.md"]
+    deductions: "Full credit. The proposed checks cover preconnection refusals, inconclusive callbacks, logout, missed and duplicate effects, exhausted sends, write reconciliation and unqualified operator inputs."
   - name: testability
-    earned: 13
+    earned: 15
     max: 15
-    evidence: ["spec.md Acceptance and implementation boundary, G2–G4", "docs/features/supero-stack-upgrade/supero-stack-upgrade_phase_plan.md line 127"]
-    deductions: "Two points because aggregate successful exit/nonempty discovery can conceal skipped required cases."
+    evidence: ["spec.md G2, G3/G4, G6, G7 and Required gate observations", "merged phase plan line 127"]
+    deductions: "Full credit. Gate observations distinguish collected and executed cases and identify missing required journeys. Integrated startup, fault effects and post-rollback writes have observable outcomes."
   - name: scope
     earned: 10
     max: 10
-    evidence: ["spec.md introduction, G7, Auxiliary and final paragraph", "merged phase plan U9"]
-    deductions: "Full credit. Existing endpoints, test-only resources, operational handoff and prior/current compatibility stay within issue scope."
-score: 95
-blockers:
-  - "Restore the explicit G7 refusal for any unresolved applicable exploitable Critical/High advisory."
+    evidence: ["spec.md introduction, G7, Auxiliary and qualification boundary", "merged phase plan U9"]
+    deductions: "Full credit. Qualification remains on the merged candidate with isolated data, authorized test inputs and independent review. Production access and release operations are outside the task."
+score: 100
+blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/spec.md
-    sha256: 4d8a2a8a47d9a460fbe34f7af2a791050ad03f8488e1700ae4115f1c80f60875
+    sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The merged advisory threshold and skipped-suite condition are available in the source contract but incompletely expressed in the U9 decision rules."
+  summary: "Revision a31bba9b resolves all three prior findings in the acceptance criteria. No prompt or workflow change is implicated."
