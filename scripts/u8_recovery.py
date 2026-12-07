@@ -28,7 +28,12 @@ def snapshot(stack, major=False):
 def restore(stack, major, expected, uuid):
     repo=register(stack,major,True)
     absent=stack.es(f"/_snapshot/{repo}/missing/_restore",{},user=RECOVERY,checked=False)
-    require(absent[0]==404,"missing snapshot did not fail")
+    status, error = absent
+    cause = error.get("error",{}) if isinstance(error,dict) else {}
+    reason = str(cause.get("reason","")).lower()
+    require(status in (404,500) and cause.get("type") in ("snapshot_restore_exception","snapshot_missing_exception")
+            and "missing" in reason and ("does not exist" in reason or "missing" in reason.rsplit("]",1)[-1]),
+            f"unexpected missing snapshot response: {status} {cause}")
     require(stack.es(f"/_snapshot/{repo}/cut",user=RECOVERY)["snapshots"][0]["uuid"]==uuid,
             "unexpected snapshot")
     restored=stack.es(f"/_snapshot/{repo}/cut/_restore?wait_for_completion=true",{
