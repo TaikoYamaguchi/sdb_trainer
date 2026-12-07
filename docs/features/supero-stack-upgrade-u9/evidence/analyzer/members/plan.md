@@ -1,0 +1,15 @@
+# Private Flutter fields on the published U9 control
+
+At `440069ef1474013cf0d1acd69ecf61d728636049`, the frozen U3 projection reproduced all 264 location, severity, rule and message tuples in the previous candidate comparison. The tracked options, manifest and lock matched before and after analysis. The default analyzer exited 1. The ordinary suite passed all 61 original identities. [Control commands, digests and exits](control.json) · [Published occurrence list](../positional/comparison.json.gz)
+
+Apply the 93 token substitutions in the [field ledger](fields.json.gz) as one isolated commit. Coordinates are one-based UTF-16. The zero-based control index selects the declaration's diagnostic. All 16 fields in 13 single-unit libraries have type dynamic. All 55 reads resolve to the field getter and the 22 plain assignments resolve to its setter. Within each library, every exact spelling in source has a corresponding identifier or declaration. Each replacement is absent from that library. All accesses use implicit this. Some fields hold dynamic providers whose downstream selectors must keep their spelling. No part files, reflective calls, string keys, symbols, qualified dynamic member uses or argument labels require a substitution.
+
+| Fields | Behavior to preserve |
+| --- | --- |
+| _final_history_id and _final_interview_id | Keep the pagination read and later cursor update, including the public final_history_id and final_interview_id call labels. |
+| _PopProvider, _PrefProvider and _RoutineMenuProvider | Keep each provider assignment, lookup timing, listen mode, method, argument and ordering. Keep the unrelated _PopProvider in each_plan.dart, a different library and outside the diagnostic inventory. |
+| _testdata_s, _testdata_f1 and _testdata_f2 | Preserve the public getters, list assignments, filter folds and notification behavior. Only their private backing fields change. |
+
+Re-resolve every candidate site, including assignment writeElement, and reconstruct product and projected bytes from the exact 93 replacements. Require the same owner, type, access kind and AST contexts. Compare every diagnostic one to one after token column adjustments. Exactly 16 naming diagnostics should disappear. Run the 61 unchanged ordinary tests before staging any supplemental fixtures. Restore the tracked YAML immediately after enforced offline setup and verify all projected hashes before and after default analysis and ordinary tests. Preserve manifests, lockfiles, public identifiers and serialized representations.
+
+Run both preconnection guards, the 11 checker tests and the full qualification command. For the final product replay all 15 mobile supplements and 13 focused cases, and require hosted Android APK/AAB, API 24 launches, API 30 CBC/GCM same-signer upgrades and iOS simulator/unsigned device checks. Seek independent review of the exact candidate and receipts. Each later analyzer batch requires its own location comparison and ordinary suite. Keep failures and external inputs visible. Roll back this isolated source commit to recover the 264-tuple control.
