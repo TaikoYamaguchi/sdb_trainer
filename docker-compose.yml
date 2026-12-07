@@ -72,9 +72,12 @@ services:
 
   postgres:
     image: postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e
-    entrypoint: ["/bin/sh", "/usr/local/bin/supero-start-verified"]
+    entrypoint: ["/bin/bash", "/usr/local/bin/supero-postgres-drain"]
+    stop_signal: SIGTERM
+    stop_grace_period: 75s
     command: ["postgres"]
     environment:
+      SUPERO_HTTP_DRAIN_PROJECT: ${COMPOSE_PROJECT_NAME}
       PGHOST: postgres
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
@@ -82,11 +85,13 @@ services:
       SUPERO_PG_VOLUME: ${SUPERO_PG19_VOLUME:?verified PG19 volume required}
       SUPERO_PG_ADMISSION_VOLUME: ${SUPERO_PG_ADMISSION_VOLUME:?independent admission volume required}
     volumes:
+      - http-drain:/run/supero-http-drain
+      - ./scripts/postgres-drain.sh:/usr/local/bin/supero-postgres-drain:ro
       - pg19-data:/var/lib/postgresql
       - pg-admission:/run/supero-admission:ro
       - ./postgres/start-verified.sh:/usr/local/bin/supero-start-verified:ro
     healthcheck:
-      test: ["CMD-SHELL", "test -n \"$$POSTGRES_PASSWORD\" && PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -XwqAt -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -c 'SELECT 1' | grep -qx 1"]
+      test: ["CMD-SHELL", "test -f /run/supero-http-drain/accepting && test -n \"$$POSTGRES_PASSWORD\" && PGPASSWORD=\"$$POSTGRES_PASSWORD\" psql -XwqAt -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\" -c 'SELECT 1' | grep -qx 1"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -121,6 +126,7 @@ services:
     command: python app/main.py
     volumes:
       - ./scripts/start-media.sh:/usr/local/bin/supero-media:ro
+      - http-drain:/run/supero-http-drain:ro
       - image-store:/app/app/images
       - video-store:/app/app/videos
     healthcheck:
@@ -132,6 +138,7 @@ services:
     expose:
       - "8888"
     environment:
+      SUPERO_HTTP_DRAIN_PROJECT: ${COMPOSE_PROJECT_NAME}
       SUPERO_IMAGES_VOLUME: ${SUPERO_IMAGES_VOLUME:-}
       SUPERO_VIDEOS_VOLUME: ${SUPERO_VIDEOS_VOLUME:-}
       PYTHONPATH: .
@@ -206,6 +213,7 @@ services:
       - supero_net
 
 volumes:
+  http-drain:
   image-store:
     external: true
     name: ${SUPERO_IMAGES_VOLUME:-supero-unconfigured-images}

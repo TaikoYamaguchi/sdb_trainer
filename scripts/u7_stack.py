@@ -66,7 +66,7 @@ class Fixture:
         self.mode, self.directory, self.image = mode, directory, image
         self.network = self.project + "_net"
         self.stores = {key: self.project + "_" + key for key in
-                       ("admission", "images", "videos", "admin", "redis", "logs")}
+                       ("admission", "images", "videos", "admin", "redis", "logs", "drain")}
         self.allocated = set()
         self.started = False
         self.db_started = False
@@ -91,6 +91,8 @@ class Fixture:
                    "backend": {"image-store": self.stores["images"], "video-store": self.stores["videos"]},
                    "pgadmin": {"admin-store": self.stores["admin"]}}
         volumes = {"nginx-logs": self.stores["logs"], "redis-data": self.stores["redis"]}
+        require(model["volumes"]["http-drain"] == {"name": self.project + "_http-drain"}, "foreign coordination volume")
+        volumes["http-drain"] = self.stores["drain"]
         for pairs in sources.values():
             for key, name in pairs.items():
                 require(model["volumes"][key] == {"name": name, "external": True}, "unexpected source volume")
@@ -101,16 +103,18 @@ class Fixture:
                            "./nginx/nginx.conf": "/etc/nginx/nginx.conf", str(self.tls): "/run/supero-tls"},
                  "backend": {"./scripts/start-media.sh": "/usr/local/bin/supero-media"},
                  "pgadmin": {"./pgadmin/start.py": "/usr/local/bin/supero-pgadmin.py"},
-                 "postgres": {"./postgres/start-verified.sh": "/usr/local/bin/supero-start-verified"}}
-        destinations = {"pg19-data": "/var/lib/postgresql", "pg-admission": "/run/supero-admission",
+                 "postgres": {"./scripts/postgres-drain.sh": "/usr/local/bin/supero-postgres-drain",
+                              "./postgres/start-verified.sh": "/usr/local/bin/supero-start-verified"}}
+        destinations = {"http-drain": "/run/supero-http-drain", "pg19-data": "/var/lib/postgresql", "pg-admission": "/run/supero-admission",
                         "image-store": "/app/app/images", "video-store": "/app/app/videos", "admin-store": "/var/lib/pgadmin",
                         "nginx-logs": "/var/log/nginx", "redis-data": "/data"}
         inputs = {"nginx": {"SUPERO_NGINX_TLS"}, "pgadmin": {"SUPERO_PGADMIN_VOLUME"},
-                  "backend": {"DATABASE_URL","PYTHONPATH","SUPERO_IMAGES_VOLUME","SUPERO_VIDEOS_VOLUME"},
+                  "backend": {"SUPERO_HTTP_DRAIN_PROJECT","DATABASE_URL","PYTHONPATH","SUPERO_IMAGES_VOLUME","SUPERO_VIDEOS_VOLUME"},
                   "worker": {"DATABASE_URL"}, "redis": set(), "postgres": {"POSTGRES_USER","POSTGRES_DB","POSTGRES_PASSWORD",
-                          "SUPERO_PG_VOLUME","SUPERO_PG_ADMISSION_VOLUME","PGHOST"}}
+                          "SUPERO_PG_VOLUME","SUPERO_PG_ADMISSION_VOLUME","PGHOST","SUPERO_HTTP_DRAIN_PROJECT"}}
         for name, service in services.items():
-            require(set(service) <= {"image","build","command","entrypoint","environment","networks","healthcheck","depends_on",
+            extra = {"stop_signal","stop_grace_period"} if name == "postgres" else set()
+            require(set(service) <= extra | {"image","build","command","entrypoint","environment","networks","healthcheck","depends_on",
                                      "tty","expose","ports","restart","volumes"}, "unexpected service capabilities")
             require(set(service.get("environment", {})) == inputs[name], "unexpected service environment")
             require(set(service["networks"]) == {"supero_net"}, "unexpected service network")
@@ -122,7 +126,12 @@ class Fixture:
                 if name == "pgadmin":
                     expected = {(18088 if self.mode=="dev" else 8088,80,"127.0.0.1")}
                 require(mapping == expected, "published port contract changed")
+            if name in {"backend", "postgres"}:
+                require(service["environment"]["SUPERO_HTTP_DRAIN_PROJECT"] == self.project, "coordination project mismatch")
+                drains = [m for m in service["volumes"] if m.get("source")=="http-drain"]
+                require(len(drains)==1 and bool(drains[0].get("read_only"))==(name=="backend"), "invalid coordination mount")
             if name == "postgres":
+                require(service["stop_signal"]=="SIGTERM" and service["stop_grace_period"] in ("1m15s","75s"), "invalid PG stop budget")
                 require(service["environment"]["PGHOST"] == "postgres", "unexpected readiness host")
                 service["environment"]["PGHOST"] = self.cluster.host
             if name in images:

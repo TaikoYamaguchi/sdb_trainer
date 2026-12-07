@@ -36,3 +36,5 @@ python3 scripts/u7_stack.py prod
 ```
 
 The dev and prod runs render their actual overlay with an empty env file, then start their six services on the generated internal-only network. The scripts/test.sh alias forwards its pytest arguments to the isolated backend suite. The application-facing tests use generated accounts and media. If an ownership check stops cleanup, retain the local model and compare each project label, volume identity, container ID and network member before removing any owned resources.
+
+Ordinary Compose restarts give PostgreSQL 75 seconds before Docker escalates its stop signal. The PostgreSQL entrypoint closes a project-local HTTP admission marker, waits for admitted API transactions to finish and forwards fast shutdown. The backend reads the same local volume read-only. Keep that coordination volume attached to the same project during restarts. It contains the project identity and readiness state only. New arrivals wait up to 50 seconds for authenticated readiness before receiving HTTP 503. Power loss, forced shutdowns and long-running external SQL are outside the local qualification.
