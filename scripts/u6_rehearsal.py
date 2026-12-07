@@ -323,6 +323,11 @@ def restore(copy, image, backup):
     # The public schema is created by initdb with a version-specific owner/ACL.
     # This fixture's frozen PG12 catalog grants CREATE and USAGE to PUBLIC.
     copy.sql("ALTER SCHEMA public OWNER TO supero_test")
+    # The bootstrap principal has finished allocating the destination. Retain
+    # its ownership history without leaving another login on application intake.
+    copy.sql("ALTER ROLE u6_restore_admin NOLOGIN", admin=APP)
+    copy.admin = APP
+    assert copy.sql("SELECT rolcanlogin FROM pg_roles WHERE rolname='u6_restore_admin'") == "f"
     return copy.client("psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-d", copy.db, admin="u6_reader",
                        data=b"SHOW statement_timeout; SELECT count(*) FROM push_attempt;").stdout.decode().splitlines()
 
@@ -632,6 +637,11 @@ def check_admission(candidate, final, directory, failed):
                                      b" assert db.exec_driver_sql('SELECT count(*) FROM push_attempt').scalar_one()==2\n"
                                      b" assert db.exec_driver_sql('UPDATE workout SET date=date WHERE id=1').rowcount==1\n")
                 assert result.returncode == 0
+                denied = docker("run","--rm","--network",candidate.network,"--label",candidate.label,
+                                "-e",f"PGPASSWORD={PASSWORD}","--entrypoint","psql",PG19,
+                                "-Xqw","-h",candidate.host,"-U",ADMIN,"-d",candidate.db,
+                                "-c","SELECT 1",check=False)
+                assert denied.returncode and b'is not permitted to log in' in denied.stderr
             else:
                 for _ in range(100):
                     state = baseline.inspect("container",cid)["State"]
@@ -661,7 +671,7 @@ def check_admission(candidate, final, directory, failed):
         file_op(name, "/admit", "rm /admit/sha256")
         ownership(baseline.inspect("container", server), candidate.token)
         docker("rm", cid)
-        results[env] = ["missing refused", "verified external application read and committed write", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
+        results[env] = ["missing refused", "verified external application read and committed write", "bootstrap login refused", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
     # A data volume carrying its own matching digest cannot issue approval.
     # Check both the explicit same-name mistake and a misleading control label.
     file_op(candidate.volume, candidate.mount,
