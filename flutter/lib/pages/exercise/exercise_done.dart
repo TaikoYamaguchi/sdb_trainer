@@ -72,9 +72,9 @@ class _ExerciseDoneState extends State<ExerciseDone> {
   }
 
   Widget _exerciseDoneWidget() {
-    int time_hour = widget.routinetime ~/ 3600;
-    int time_min = (widget.routinetime % 3600) ~/ 60;
-    int time_sec = widget.routinetime % 60;
+    int timeHour = widget.routinetime ~/ 3600;
+    int timeMin = (widget.routinetime % 3600) ~/ 60;
+    int timeSec = widget.routinetime % 60;
     return GestureDetector(
         onTap: () {
           FocusScope.of(context).unfocus();
@@ -165,7 +165,7 @@ class _ExerciseDoneState extends State<ExerciseDone> {
                             width: 120,
                             child: Center(
                               child: Text(
-                                  "$time_hour시 $time_min분 $time_sec초",
+                                  "$timeHour시 $timeMin분 $timeSec초",
                                   style: TextStyle(
                                       color:
                                           Theme.of(context).primaryColorLight)),

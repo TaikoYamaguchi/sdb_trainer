@@ -167,7 +167,7 @@ class _FeedState extends State<Feed> {
                             : ListView.separated(
                                 controller: _pageController,
                                 itemBuilder:
-                                    (BuildContext _context, int index) {
+                                    (BuildContext _, int index) {
                                   if (index <
                                       _historydata.length +
                                           (_historydata.length / 3).floor()) {
@@ -203,7 +203,7 @@ class _FeedState extends State<Feed> {
                                   }
                                 },
                                 separatorBuilder:
-                                    (BuildContext _context, int index) {
+                                    (BuildContext _, int index) {
                                   return Container(
                                     alignment: Alignment.center,
                                     height: 0,
@@ -232,7 +232,7 @@ class _FeedState extends State<Feed> {
   }
 
   Widget _feedControllerWidget() {
-    Map<int, Widget> _feedList = <int, Widget>{
+    Map<int, Widget> feedList = <int, Widget>{
       1: Padding(
         padding: const EdgeInsets.all(5.0),
         child: Text("모두 보기",
@@ -268,7 +268,7 @@ class _FeedState extends State<Feed> {
         padding: const EdgeInsets.symmetric(horizontal: 10.0),
         child: CupertinoSlidingSegmentedControl(
             groupValue: _feedListCtrl,
-            children: _feedList,
+            children: feedList,
             padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
             thumbColor: Theme.of(context).primaryColor,
             onValueChanged: (i) {
@@ -364,8 +364,8 @@ class _FeedState extends State<Feed> {
     );
   }
 
-  void _feedController(dynamic _feedListCtrl) {
-    if (_feedListCtrl == 2) {
+  void _feedController(dynamic feedListCtrl) {
+    if (feedListCtrl == 2) {
       _historydata = _hisProvider.historydataFriends.sdbdatas.where((sdbdata) {
         if (sdbdata.isVisible == true) {
           return true;
@@ -373,7 +373,7 @@ class _FeedState extends State<Feed> {
           return false;
         }
       }).toList();
-    } else if (_feedListCtrl == 1) {
+    } else if (feedListCtrl == 1) {
       _historydata = _hisProvider.historydataAll.sdbdatas.where((sdbdata) {
         if (sdbdata.isVisible == true) {
           return true;
@@ -381,7 +381,7 @@ class _FeedState extends State<Feed> {
           return false;
         }
       }).toList();
-    } else if (_feedListCtrl == 3) {
+    } else if (feedListCtrl == 3) {
       _historydata = _hisProvider.historydata.sdbdatas;
     }
   }

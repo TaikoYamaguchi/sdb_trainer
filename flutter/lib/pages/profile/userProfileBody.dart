@@ -77,7 +77,7 @@ class _ProfileBodyState extends State<ProfileBody> {
   }
 
   PreferredSizeWidget _appbarWidget() {
-    var _btnDisabled = false;
+    var btnDisabled = false;
     return PreferredSize(
         preferredSize: const Size.fromHeight(40.0), // here the desired height
         child: AppBar(
@@ -86,11 +86,11 @@ class _ProfileBodyState extends State<ProfileBody> {
             icon: const Icon(Icons.arrow_back_ios_outlined),
             color: Theme.of(context).primaryColorLight,
             onPressed: () {
-              _btnDisabled == true
+              btnDisabled == true
                   ? null
                   : [
                       Navigator.of(context).pop(),
-                      _btnDisabled = true,
+                      btnDisabled = true,
                     ];
             },
           ),

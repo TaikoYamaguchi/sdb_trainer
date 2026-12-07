@@ -11,11 +11,11 @@ class ThemeProvider extends ChangeNotifier {
     const storage = appStorage;
     _userFontSize = 0.8;
     try {
-      var _fontsize = await storage.read(key: "sdb_fontSize");
-      if (_fontsize != null && _fontsize != "") {
-        _userFontSize = double.parse(_fontsize);
+      var fontSize = await storage.read(key: "sdb_fontSize");
+      if (fontSize != null && fontSize != "") {
+        _userFontSize = double.parse(fontSize);
         notifyListeners();
-        return double.parse(_fontsize);
+        return double.parse(fontSize);
       } else {
         _userFontSize = 0.8;
         notifyListeners();
@@ -44,16 +44,16 @@ class ThemeProvider extends ChangeNotifier {
     const storage = appStorage;
     _userThemeDark = "white";
     try {
-      var _userThemeStorage = await storage.read(key: "sdb_theme");
-      if (_userThemeStorage != null && _userThemeStorage != "") {
-        if (_userThemeStorage != "dark" && _userThemeStorage != "white") {
+      var userThemeStorage = await storage.read(key: "sdb_theme");
+      if (userThemeStorage != null && userThemeStorage != "") {
+        if (userThemeStorage != "dark" && userThemeStorage != "white") {
           _userThemeDark = "white";
         } else {
-          _userThemeDark = _userThemeStorage;
+          _userThemeDark = userThemeStorage;
         }
         notifyListeners();
 
-        return _userThemeStorage;
+        return userThemeStorage;
       } else {
         _userThemeDark = "white";
         notifyListeners();

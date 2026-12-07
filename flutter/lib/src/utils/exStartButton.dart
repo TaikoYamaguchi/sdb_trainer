@@ -142,19 +142,19 @@ class _ExStartButtonState extends State<ExStartButton> {
           monerm = recordedsets[i].weight;
         }
       }
-      var _eachex = _exercises[_exercises
+      var eachExercise = _exercises[_exercises
           .indexWhere((element) => element.name == exerciseAll[n].name)];
       if (!recordedsets.isEmpty) {
         exerciseList.add(hisdata.Exercises(
             name: exerciseAll[n].name,
             sets: recordedsets,
             onerm: monerm,
-            goal: _eachex.goal,
+            goal: eachExercise.goal,
             date: DateTime.now().toString().substring(0, 10),
-            isCardio: _eachex.category == "유산소" ? true : false));
+            isCardio: eachExercise.category == "유산소" ? true : false));
       }
 
-      if (monerm > _eachex.onerm) {
+      if (monerm > eachExercise.onerm) {
         modifyExercise(monerm, exerciseAll[n].name);
       }
     }

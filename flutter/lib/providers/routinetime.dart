@@ -206,13 +206,13 @@ class RoutineTimeProvider extends ChangeNotifier {
       await storage.delete(key: 'sdb_timer_cancel_pending');
       return;
     }
-    String? _isInitialStart = await storage.read(key: "sdb_isStart");
-    String? _isInitialTime = await storage.read(key: "sdb_startTime");
-    String? _initialRindex = await storage.read(key: "sdb_initialRindex");
+    String? isInitialStart = await storage.read(key: "sdb_isStart");
+    String? isInitialTime = await storage.read(key: "sdb_startTime");
+    String? initialRindex = await storage.read(key: "sdb_initialRindex");
 
-    if (_isInitialStart == "true") {
-      final started = DateTime.tryParse(_isInitialTime ?? '');
-      final index = int.tryParse(_initialRindex ?? '');
+    if (isInitialStart == "true") {
+      final started = DateTime.tryParse(isInitialTime ?? '');
+      final index = int.tryParse(initialRindex ?? '');
       if (started == null || index == null) {
         throw const FormatException('Incomplete routine');
       }

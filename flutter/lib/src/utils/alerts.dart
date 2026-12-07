@@ -208,7 +208,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
   String comment = '';
 
   Widget _moveToExButton(dynamic context) {
-    var _bodyStater = Provider.of<BodyStater>(context, listen: false);
+    var bodyStater = Provider.of<BodyStater>(context, listen: false);
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -227,7 +227,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
             onPressed: () {
               Navigator.of(context).pushNamedAndRemoveUntil(
                   '/', (Route<dynamic> route) => false);
-              _bodyStater.change(1);
+              bodyStater.change(1);
             },
             child: Text("바로 운동 하기",
                 textScaler: TextScaler.linear(1.5),
@@ -235,17 +235,17 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
   }
 
   Widget _deleteConfirmButton_r(dynamic rindex, dynamic context) {
-    var _workoutProvider =
+    var workoutProvider =
         Provider.of<WorkoutdataProvider>(context, listen: false);
-    var _userProvider = Provider.of<UserdataProvider>(context, listen: false);
+    var userProvider = Provider.of<UserdataProvider>(context, listen: false);
     void _editWorkoutCheck() async {
       WorkoutEdit(
-              user_email: _userProvider.userdata.email,
-              id: _workoutProvider.workoutdata.id,
-              routinedatas: _workoutProvider.workoutdata.routinedatas)
+              user_email: userProvider.userdata.email,
+              id: workoutProvider.workoutdata.id,
+              routinedatas: workoutProvider.workoutdata.routinedatas)
           .editWorkout()
           .then((data) => data["user_email"] != null
-              ? [showToast("done!"), _workoutProvider.getdata()]
+              ? [showToast("done!"), workoutProvider.getdata()]
               : showToast("입력을 확인해주세요"));
     }
 
@@ -265,7 +265,7 @@ class _showsimpleAlertsState extends State<showsimpleAlerts> {
               padding: const EdgeInsets.all(12.0),
             ),
             onPressed: () {
-              _workoutProvider.removeroutineAt(rindex);
+              workoutProvider.removeroutineAt(rindex);
               _editWorkoutCheck();
               Navigator.of(context, rootNavigator: true).pop();
             },
@@ -553,12 +553,12 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
 
   @override
   Widget build(BuildContext context) {
-    var _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
-    var _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-    late ConfettiController _controllerCenter;
-    _controllerCenter =
+    var themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    var userProvider = Provider.of<UserdataProvider>(context, listen: false);
+    late ConfettiController controllerCenter;
+    controllerCenter =
         ConfettiController(duration: const Duration(seconds: 3));
-    _controllerCenter.play();
+    controllerCenter.play();
 
     return AlertDialog(
       buttonPadding: const EdgeInsets.all(12.0),
@@ -601,7 +601,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                 Center(
                   child: Text(
                       widget.onerm.toStringAsFixed(1) +
-                          _userProvider.userdata.weight_unit,
+                          userProvider.userdata.weight_unit,
                       textScaler: TextScaler.linear(1.7),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
@@ -618,7 +618,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                         width: 120,
                         child: Center(
                             child: Text(
-                          "${widget.sets.weight.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
+                          "${widget.sets.weight.toStringAsFixed(1)}${userProvider.userdata.weight_unit}",
                           textScaler: TextScaler.linear(1.5),
                           style: const TextStyle(
                             color: Colors.grey,
@@ -628,7 +628,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
                         width: 20,
                         child: SvgPicture.asset("assets/svg/multiply.svg",
                             color: Colors.grey,
-                            height: 16 * _themeProvider.userFontSize / 0.8)),
+                            height: 16 * themeProvider.userFontSize / 0.8)),
                     Container(
                         width: 120,
                         child: Center(
@@ -646,7 +646,7 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
             Align(
               alignment: Alignment.center,
               child: ConfettiWidget(
-                confettiController: _controllerCenter,
+                confettiController: controllerCenter,
                 blastDirectionality: BlastDirectionality
                     .explosive, // don't specify a direction, blast randomly
                 shouldLoop:
@@ -671,30 +671,30 @@ class _newOnermAlertsState extends State<newOnermAlerts> {
 }
 
 Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
-  dynamic _exProvider;
-  dynamic _userProvider;
+  dynamic exProvider;
+  dynamic userProvider;
 
   void _postExerciseCheck() async {
     ExerciseEdit(
-            user_email: _userProvider.userdata.email,
-            exercises: _exProvider.exercisesdata.exercises)
+            user_email: userProvider.userdata.email,
+            exercises: exProvider.exercisesdata.exercises)
         .editExercise()
         .then((data) => data["user_email"] != null
-            ? {showToast("수정 완료"), _exProvider.getdata()}
+            ? {showToast("수정 완료"), exProvider.getdata()}
             : showToast("입력을 확인해주세요"));
   }
 
-  var _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
-  _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
+  var themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+  userProvider = Provider.of<UserdataProvider>(context, listen: false);
+  exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
 
-  var index = _exProvider.exercisesdata.exercises
+  var index = exProvider.exercisesdata.exercises
       .indexWhere((element) => element.name == exercise.name);
-  var _exOnermController = TextEditingController(
+  var exOnermController = TextEditingController(
       text:
-          _exProvider.exercisesdata.exercises[index].onerm.toStringAsFixed(1));
-  var _exGoalController = TextEditingController(
-      text: _exProvider.exercisesdata.exercises[index].goal.toStringAsFixed(1));
+          exProvider.exercisesdata.exercises[index].onerm.toStringAsFixed(1));
+  var exGoalController = TextEditingController(
+      text: exProvider.exercisesdata.exercises[index].goal.toStringAsFixed(1));
 
   return showDialog<void>(
       context: context,
@@ -721,11 +721,11 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                   style: TextStyle(color: Colors.grey)),
               const SizedBox(height: 20),
               TextField(
-                controller: _exOnermController,
+                controller: exOnermController,
                 keyboardType: const TextInputType.numberWithOptions(
                     signed: false, decimal: true),
                 style: TextStyle(
-                  fontSize: 21 * _themeProvider.userFontSize / 0.8,
+                  fontSize: 21 * themeProvider.userFontSize / 0.8,
                   color: Theme.of(context).primaryColorLight,
                 ),
                 textAlign: TextAlign.center,
@@ -740,24 +740,24 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                           color: Theme.of(context).primaryColor, width: 1.5),
                     ),
                     labelText: "1RM (" +
-                        _exProvider.exercisesdata.exercises[index].name +
+                        exProvider.exercisesdata.exercises[index].name +
                         ")",
                     labelStyle: TextStyle(
-                        fontSize: 16.0 * _themeProvider.userFontSize / 0.8,
+                        fontSize: 16.0 * themeProvider.userFontSize / 0.8,
                         color: Colors.grey),
                     hintText: "1RM",
                     hintStyle: TextStyle(
-                        fontSize: 24.0 * _themeProvider.userFontSize / 0.8,
+                        fontSize: 24.0 * themeProvider.userFontSize / 0.8,
                         color: Theme.of(context).primaryColorLight)),
                 onChanged: (text) {},
               ),
               const SizedBox(height: 8),
               TextField(
-                controller: _exGoalController,
+                controller: exGoalController,
                 keyboardType: const TextInputType.numberWithOptions(
                     signed: false, decimal: true),
                 style: TextStyle(
-                  fontSize: 21 * _themeProvider.userFontSize / 0.8,
+                  fontSize: 21 * themeProvider.userFontSize / 0.8,
                   color: Theme.of(context).primaryColorLight,
                 ),
                 textAlign: TextAlign.center,
@@ -772,14 +772,14 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                           color: Theme.of(context).primaryColor, width: 1.5),
                     ),
                     labelText: "목표 (" +
-                        _exProvider.exercisesdata.exercises[index].name +
+                        exProvider.exercisesdata.exercises[index].name +
                         ")",
                     labelStyle: TextStyle(
-                        fontSize: 16.0 * _themeProvider.userFontSize / 0.8,
+                        fontSize: 16.0 * themeProvider.userFontSize / 0.8,
                         color: Colors.grey),
                     hintText: "목표",
                     hintStyle: TextStyle(
-                        fontSize: 24.0 * _themeProvider.userFontSize / 0.8,
+                        fontSize: 24.0 * themeProvider.userFontSize / 0.8,
                         color: Theme.of(context).primaryColorLight)),
                 onChanged: (text) {},
               ),
@@ -806,10 +806,10 @@ Future<dynamic> exGoalEditAlert(dynamic context, dynamic exercise) async {
                     textScaler: TextScaler.linear(1.5),
                     style: TextStyle(color: Theme.of(context).highlightColor)),
                 onPressed: () {
-                  _exProvider.putOnermGoalValue(
+                  exProvider.putOnermGoalValue(
                       index,
-                      double.parse(_exOnermController.text),
-                      double.parse(_exGoalController.text));
+                      double.parse(exOnermController.text),
+                      double.parse(exGoalController.text));
                   _postExerciseCheck();
                   Navigator.of(context, rootNavigator: true).pop();
                 },
@@ -895,7 +895,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
 
   @override
   Widget build(BuildContext context) {
-    var _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    var themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
     _routinemenuProvider =
@@ -957,7 +957,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
                   keyboardType: const TextInputType.numberWithOptions(
                       signed: false, decimal: true),
                   style: TextStyle(
-                    fontSize: 21 * _themeProvider.userFontSize / 0.8,
+                    fontSize: 21 * themeProvider.userFontSize / 0.8,
                     color: provider.ispositive
                         ? Theme.of(context).primaryColorLight
                         : Colors.red,
@@ -969,7 +969,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
                         provider.ispositive ? "+" : "-",
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 35 * _themeProvider.userFontSize / 0.8,
+                          fontSize: 35 * themeProvider.userFontSize / 0.8,
                           color: provider.ispositive
                               ? Theme.of(context).primaryColorLight
                               : Colors.red,
@@ -988,7 +988,7 @@ class _setWeightAlertState extends State<setWeightAlert> {
                       ),
                       hintText: "입력",
                       hintStyle: TextStyle(
-                          fontSize: 21.0 * _themeProvider.userFontSize / 0.8,
+                          fontSize: 21.0 * themeProvider.userFontSize / 0.8,
                           color: provider.ispositive
                               ? Theme.of(context).primaryColorLight
                               : Colors.red)),
@@ -1036,16 +1036,16 @@ class _setWeightAlertState extends State<setWeightAlert> {
 }
 
 Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
-  dynamic _userProvider;
+  dynamic userProvider;
   String title = '';
   String subtitle = '';
   String comment = '';
 
-  _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-  var _userWeightController = TextEditingController(
-      text: _userProvider.userdata.bodyStats.last.weight.toString());
-  var _userWeightGoalController = TextEditingController(
-      text: _userProvider.userdata.bodyStats.last.weight_goal.toString());
+  userProvider = Provider.of<UserdataProvider>(context, listen: false);
+  var userWeightController = TextEditingController(
+      text: userProvider.userdata.bodyStats.last.weight.toString());
+  var userWeightGoalController = TextEditingController(
+      text: userProvider.userdata.bodyStats.last.weight_goal.toString());
 
   switch (layer) {
     case 1:
@@ -1086,7 +1086,7 @@ Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
                   style: const TextStyle(color: Colors.grey)),
               const SizedBox(height: 20),
               TextField(
-                controller: _userWeightController,
+                controller: userWeightController,
                 keyboardType: const TextInputType.numberWithOptions(
                     signed: false, decimal: true),
                 style: TextStyle(
@@ -1115,7 +1115,7 @@ Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
               ),
               const SizedBox(height: 6),
               TextField(
-                controller: _userWeightGoalController,
+                controller: userWeightGoalController,
                 keyboardType: const TextInputType.numberWithOptions(
                     signed: false, decimal: true),
                 style: TextStyle(
@@ -1166,7 +1166,7 @@ Future<dynamic> bodyWeightCtrlAlert(dynamic context, dynamic layer) async {
                     style: TextStyle(color: Theme.of(context).highlightColor)),
                 onPressed: () {
                   Navigator.of(context, rootNavigator: true)
-                      .pop([_userWeightController, _userWeightGoalController]);
+                      .pop([userWeightController, userWeightGoalController]);
                 },
               ),
             ),

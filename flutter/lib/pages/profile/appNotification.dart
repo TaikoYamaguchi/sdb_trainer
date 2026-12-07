@@ -35,9 +35,9 @@ class _AppNotificationState extends State<AppNotification> {
     _notificationprovider =
         Provider.of<NotificationdataProvider>(context, listen: false);
     _onRefresh();
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isprostacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isprostacking;
+      canPop == false
           ? null
           : [
               provider.profilestackdown(),
@@ -55,7 +55,7 @@ class _AppNotificationState extends State<AppNotification> {
   }
 
   PreferredSizeWidget _appbarWidget() {
-    var _btnDisabled = false;
+    var btnDisabled = false;
     return PreferredSize(
         preferredSize: const Size.fromHeight(40.0), // here the desired height
         child: AppBar(
@@ -64,11 +64,11 @@ class _AppNotificationState extends State<AppNotification> {
             icon: const Icon(Icons.arrow_back_ios_outlined),
             color: Theme.of(context).primaryColorLight,
             onPressed: () {
-              _btnDisabled == true
+              btnDisabled == true
                   ? null
                   : [
                       Navigator.of(context).pop(),
-                      _btnDisabled = true,
+                      btnDisabled = true,
                     ];
             },
           ),
@@ -114,7 +114,7 @@ class _AppNotificationState extends State<AppNotification> {
       height: MediaQuery.of(context).size.height,
       child: Consumer<NotificationdataProvider>(
           builder: (builder, provider, child) {
-        var _notificationDatas = provider.notificationdata != null
+        var notificationDatas = provider.notificationdata != null
             ? provider.notificationdata.notifications
             : [];
         return _userProvider.userdata != null
@@ -148,8 +148,8 @@ class _AppNotificationState extends State<AppNotification> {
                           ),
                           ListView.separated(
                               controller: _scrollController,
-                              itemBuilder: (BuildContext _context, int index) {
-                                if (index < _notificationDatas.length) {
+                              itemBuilder: (BuildContext _, int index) {
+                                if (index < notificationDatas.length) {
                                   return SizedBox(
                                     width: MediaQuery.of(context).size.width,
                                     child: Padding(
@@ -163,7 +163,7 @@ class _AppNotificationState extends State<AppNotification> {
                                             child: GestureDetector(
                                               onTap: () {
                                                 _showNotificationDetailBottomSheet(
-                                                    _notificationDatas[index]);
+                                                    notificationDatas[index]);
                                               },
                                               child: Padding(
                                                 padding: const EdgeInsets.only(
@@ -183,7 +183,7 @@ class _AppNotificationState extends State<AppNotification> {
                                                       children: [
                                                         Expanded(
                                                           child: Text(
-                                                            _notificationDatas[
+                                                            notificationDatas[
                                                                     index]
                                                                 .title,
                                                             textAlign:
@@ -210,7 +210,7 @@ class _AppNotificationState extends State<AppNotification> {
                                                                     .only(
                                                                     right: 4.0),
                                                             child: Text(
-                                                              _notificationDatas[
+                                                              notificationDatas[
                                                                       index]
                                                                   .date
                                                                   .substring(
@@ -243,7 +243,7 @@ class _AppNotificationState extends State<AppNotification> {
                                 return null;
                               },
                               separatorBuilder:
-                                  (BuildContext _context, int index) {
+                                  (BuildContext _, int index) {
                                 return Container(
                                   alignment: Alignment.center,
                                   height: 0,
@@ -255,7 +255,7 @@ class _AppNotificationState extends State<AppNotification> {
                                 );
                               },
                               shrinkWrap: true,
-                              itemCount: _notificationDatas.length + 1),
+                              itemCount: notificationDatas.length + 1),
                         ],
                       ),
                     ))

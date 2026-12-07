@@ -14,9 +14,9 @@ import 'package:sdb_trainer/src/model/historydata.dart';
 class ExerciseService {
   static Future<String> _loadSDBdataFromServer() async {
     const storage = appStorage;
-    String? user_email = await storage.read(key: "sdb_email");
+    String? userEmail = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse("${LocalHost.getLocalHost()}/api/history/${user_email!}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/history/${userEmail!}");
     var response = await http.get(url).timeout(const Duration(seconds: 20));
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
@@ -107,9 +107,9 @@ class HistorydataPagination {
 class HistorydataFriends {
   Future<String> _loadFriendsSDBdataFromServer() async {
     const storage = appStorage;
-    String? user_email = await storage.read(key: "sdb_email");
+    String? userEmail = await storage.read(key: "sdb_email");
     var url = Uri.parse(
-        "${LocalHost.getLocalHost()}/api/historyFriends/$user_email");
+        "${LocalHost.getLocalHost()}/api/historyFriends/$userEmail");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

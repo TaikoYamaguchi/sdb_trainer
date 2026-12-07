@@ -466,15 +466,15 @@ class _CalendarCardState extends State<CalendarCard> {
                   top = 0;
                   bottom = 0;
                 }
-                dynamic _exImage;
+                dynamic exImage;
                 try {
-                  _exImage = extra_completely_new_Ex[
+                  exImage = extra_completely_new_Ex[
                   extra_completely_new_Ex.indexWhere(
                           (element) => element.name == exuniq[index].name)]
                       .image;
-                  _exImage ??= "";
+                  exImage ??= "";
                 } catch (e) {
-                  _exImage = "";
+                  exImage = "";
                 }
                 double totalDistance = 0;
                 num totalTime = 0;
@@ -494,9 +494,9 @@ class _CalendarCardState extends State<CalendarCard> {
                   height: 52,
                   child: Row(
                     children: [
-                      _exImage != ""
+                      exImage != ""
                           ? Image.asset(
-                        _exImage,
+                        exImage,
                         height: 48,
                         width: 48,
                         fit: BoxFit.cover,

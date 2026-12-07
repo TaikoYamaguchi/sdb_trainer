@@ -194,11 +194,11 @@ class UserdataProvider extends AccountDataNotifier {
     const storage = appStorage;
     _userFontSize = 1.0;
     try {
-      var _fontsize = await storage.read(key: "sdb_fontSize");
-      if (_fontsize != null && _fontsize != "") {
-        _userFontSize = double.parse(_fontsize);
+      var fontSize = await storage.read(key: "sdb_fontSize");
+      if (fontSize != null && fontSize != "") {
+        _userFontSize = double.parse(fontSize);
         notifyListeners();
-        return double.parse(_fontsize);
+        return double.parse(fontSize);
       } else {
         _userFontSize = 1.0;
         notifyListeners();

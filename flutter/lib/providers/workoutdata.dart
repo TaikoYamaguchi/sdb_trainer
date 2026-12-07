@@ -225,32 +225,32 @@ class WorkoutdataProvider extends AccountDataNotifier {
   }
 
   dynamic plansetsplus(dynamic rindex, dynamic eindex) {
-    var cur_ex_sets = _workoutdata
+    var curExSets = _workoutdata
         .routinedatas[rindex]
         .exercises[0]
         .plans[_workoutdata.routinedatas[rindex].exercises[0].progress]
         .exercises[eindex]
         .sets;
-    if (cur_ex_sets.isEmpty) {
-      cur_ex_sets.add(Sets(index: 40, weight: 5, reps: 12, ischecked: false));
+    if (curExSets.isEmpty) {
+      curExSets.add(Sets(index: 40, weight: 5, reps: 12, ischecked: false));
     } else {
-      cur_ex_sets.add(Sets(
-          index: cur_ex_sets.last.index,
-          weight: cur_ex_sets.last.weight,
-          reps: cur_ex_sets.last.reps,
+      curExSets.add(Sets(
+          index: curExSets.last.index,
+          weight: curExSets.last.weight,
+          reps: curExSets.last.reps,
           ischecked: false));
     }
     notifyListeners();
   }
 
   dynamic planSetsCheck(dynamic rIndex, dynamic eIndex, dynamic onerm) {
-    List<Sets> cur_ex_sets = _workoutdata
+    List<Sets> curExSets = _workoutdata
         .routinedatas[rIndex]
         .exercises[0]
         .plans[_workoutdata.routinedatas[rIndex].exercises[0].progress]
         .exercises[eIndex]
         .sets;
-    for (Sets set in cur_ex_sets) {
+    for (Sets set in curExSets) {
       if (onerm != 0) {
         if (set.ischecked == false) {
           set.weight =

@@ -370,9 +370,9 @@ class UserLike {
 class UserLikeFriends {
   Future<String> _userLikeFriendsFromServer() async {
     const storage = appStorage;
-    String? user_email = await storage.read(key: "sdb_email");
+    String? userEmail = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse("${LocalHost.getLocalHost()}/api/friends/$user_email");
+        Uri.parse("${LocalHost.getLocalHost()}/api/friends/$userEmail");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

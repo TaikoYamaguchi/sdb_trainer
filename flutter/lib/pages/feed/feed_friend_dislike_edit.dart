@@ -92,11 +92,11 @@ class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
                       ),
                     )
                   : ListView.separated(
-                      itemBuilder: (BuildContext _context, int index) {
+                      itemBuilder: (BuildContext _, int index) {
                         return _dislikeListWidget(
                             _userProvider.userdata.dislike[index]);
                       },
-                      separatorBuilder: (BuildContext _context, int index) {
+                      separatorBuilder: (BuildContext _, int index) {
                         return Container(
                           alignment: Alignment.center,
                           height: 1,

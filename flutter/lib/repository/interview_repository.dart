@@ -10,9 +10,9 @@ import 'package:sdb_trainer/src/model/interviewdata.dart';
 class InterviewService {
   static Future<String> _loadInterviewDataFromServer() async {
     const storage = appStorage;
-    String? user_email = await storage.read(key: "sdb_email");
+    String? userEmail = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse("${LocalHost.getLocalHost()}/api/interview/${user_email!}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/interview/${userEmail!}");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

@@ -569,7 +569,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
               });
             },
             padding: const EdgeInsets.symmetric(horizontal: 2),
-            itemBuilder: (BuildContext _context, int index) {
+            itemBuilder: (BuildContext _, int index) {
               if (exlist.length == 1) {
                 top = 20;
                 bottom = 20;
@@ -584,15 +584,15 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                 bottom = 0;
               }
 
-              dynamic _exImage;
+              dynamic exImage;
               try {
-                _exImage = extra_completely_new_Ex[
+                exImage = extra_completely_new_Ex[
                         extra_completely_new_Ex.indexWhere(
                             (element) => element.name == exlist[index].name)]
                     .image;
-                _exImage ??= "";
+                exImage ??= "";
               } catch (e) {
-                _exImage = "";
+                exImage = "";
               }
 
               return GestureDetector(
@@ -626,9 +626,9 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                _exImage != ""
+                                exImage != ""
                                     ? Image.asset(
-                                        _exImage,
+                                        exImage,
                                         height: 50,
                                         width: 50,
                                         fit: BoxFit.cover,
@@ -1067,7 +1067,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
           return ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 2),
               controller: _exScrollController,
-              itemBuilder: (BuildContext _context, int index) {
+              itemBuilder: (BuildContext _, int index) {
                 if (exuniq.length == 1) {
                   top = 20;
                   bottom = 20;
@@ -1082,17 +1082,17 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                   bottom = 0;
                 }
 
-                dynamic _exImage;
+                dynamic exImage;
                 try {
-                  _exImage = extra_completely_new_Ex[
+                  exImage = extra_completely_new_Ex[
                           extra_completely_new_Ex.indexWhere(
                               (element) => element.name == exuniq[index].name)]
                       .image;
-                  _exImage ??= "";
+                  exImage ??= "";
                 } catch (e) {
-                  _exImage = "";
+                  exImage = "";
                 }
-                bool _isExIncluded =
+                bool isExIncluded =
                     exlist.any((element) => element.name == exuniq[index].name);
 
                 return GestureDetector(
@@ -1123,7 +1123,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
                     decoration: BoxDecoration(
-                        color: _isExIncluded
+                        color: isExIncluded
                             ? Theme.of(context).primaryColorDark
                             : Theme.of(context).cardColor,
                         borderRadius: BorderRadius.only(
@@ -1136,9 +1136,9 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        _exImage != ""
+                        exImage != ""
                             ? Image.asset(
-                                _exImage,
+                                exImage,
                                 height: 50,
                                 width: 50,
                                 fit: BoxFit.cover,
@@ -1174,7 +1174,7 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
                   ),
                 );
               },
-              separatorBuilder: (BuildContext _context, int index) {
+              separatorBuilder: (BuildContext _, int index) {
                 return Container(
                   alignment: Alignment.center,
                   height: 0.5,
@@ -1300,8 +1300,8 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
       suggestions2 =
           await _exProvider.exercisesdata.exercises.where((exercise) {
         final extarget = Set.from(exercise.target);
-        final query_s = Set.from(tags);
-        return (query_s.intersection(extarget).isNotEmpty);
+        final queryS = Set.from(tags);
+        return (queryS.intersection(extarget).isNotEmpty);
       }).toList();
     }
 
@@ -1326,9 +1326,9 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _exercises = _exProvider.exercisesdata.exercises;
 
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isstacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isstacking;
+      canPop == false
           ? null
           : [
               provider.exstackdown(),

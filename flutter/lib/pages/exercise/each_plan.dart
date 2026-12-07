@@ -1637,7 +1637,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
         provider.workoutdata.routinedatas[widget.rindex].exercises;
         return ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 5),
-            itemBuilder: (BuildContext _context, int index) {
+            itemBuilder: (BuildContext _, int index) {
               if (index == 0) {
                 top = 20;
                 bottom = 0;
@@ -1649,15 +1649,15 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 bottom = 0;
               }
 
-              dynamic _exImage;
+              dynamic exImage;
               try {
-                _exImage = extra_completely_new_Ex[
+                exImage = extra_completely_new_Ex[
                         extra_completely_new_Ex.indexWhere(
                             (element) => element.name == _testdata[index].name)]
                     .image;
-                _exImage ??= "";
+                exImage ??= "";
               } catch (e) {
-                _exImage = "";
+                exImage = "";
               }
               return GestureDetector(
                 onTap: () {
@@ -1711,7 +1711,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _exImage != ""
+                      exImage != ""
                           ? GestureDetector(
                               onTap: () {
                                 Navigator.push(
@@ -1727,7 +1727,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                                             TransitionEffect.RIGHT_TO_LEFT));
                               },
                               child: Image.asset(
-                                _exImage,
+                                exImage,
                                 height: 48,
                                 width: 48,
                                 fit: BoxFit.cover,
@@ -1774,7 +1774,7 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 ),
               );
             },
-            separatorBuilder: (BuildContext _context, int index) {
+            separatorBuilder: (BuildContext _, int index) {
               return Container(
                 alignment: Alignment.center,
                 height: 0.3,
@@ -1817,18 +1817,18 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
           monerm = recordedsets[i].weight;
         }
       }
-      var _eachex = _exercises[_exercises
+      var eachExercise = _exercises[_exercises
           .indexWhere((element) => element.name == exerciseAll[n].name)];
       if (!recordedsets.isEmpty) {
         exerciseList.add(hisdata.Exercises(
             name: exerciseAll[n].name,
             sets: recordedsets,
             onerm: monerm,
-            goal: _eachex.goal,
+            goal: eachExercise.goal,
             date: DateTime.now().toString().substring(0, 10),
-            isCardio: _eachex.category == "유산소" ? true : false));
+            isCardio: eachExercise.category == "유산소" ? true : false));
       }
-      if (monerm > _eachex.onerm) {
+      if (monerm > eachExercise.onerm) {
         modifyExercise(monerm, exerciseAll[n].name);
       }
     }
@@ -1911,9 +1911,9 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
     _PopProvider = Provider.of<PopProvider>(context, listen: false);
     _PopProvider.tutorpopoff();
 
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isstacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isstacking;
+      canPop == false
           ? null
           : [
               provider.exstackdown(),
@@ -1922,8 +1922,8 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
                 Navigator.of(context).pop();
               })
             ];
-      bool _tutorpop = provider.tutorpop;
-      _tutorpop == false
+      bool showTutorial = provider.tutorpop;
+      showTutorial == false
           ? null
           : [
               provider.exstackup(0),

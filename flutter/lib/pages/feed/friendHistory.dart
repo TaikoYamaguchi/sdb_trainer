@@ -136,7 +136,7 @@ class _FriendHistoryState extends State<FriendHistory>
             },
             onReorderStart: (index) {},
             onReorderEnd: (index) {},
-            itemBuilder: (BuildContext _context, int index) {
+            itemBuilder: (BuildContext _, int index) {
               return Row(key: Key("$index"), children: [
                 _isEdited == true
                     ? ReorderableDragStartListener(
@@ -228,16 +228,16 @@ class _FriendHistoryState extends State<FriendHistory>
 
   Widget _onechartExerciseWidget(
       dynamic exuniq, dynamic history_id, dynamic userdata, bool shirink, index) {
-    dynamic _exImage;
+    dynamic exImage;
     final exerciseIndex = _exProvider.exercisesdata.exercises
         .indexWhere((element) => element.name == exuniq[index].name);
     try {
-      _exImage = extra_completely_new_Ex[extra_completely_new_Ex
+      exImage = extra_completely_new_Ex[extra_completely_new_Ex
               .indexWhere((element) => element.name == exuniq[index].name)]
           .image;
-      _exImage ??= "";
+      exImage ??= "";
     } catch (e) {
-      _exImage = "";
+      exImage = "";
     }
 
     return Padding(
@@ -262,9 +262,9 @@ class _FriendHistoryState extends State<FriendHistory>
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      _exImage != ""
+                      exImage != ""
                           ? Image.asset(
-                              _exImage,
+                              exImage,
                               height: 48,
                               width: 48,
                               fit: BoxFit.cover,
@@ -414,7 +414,7 @@ class _FriendHistoryState extends State<FriendHistory>
               child: Padding(
                   padding: EdgeInsets.zero,
                   child: ListView.separated(
-                      itemBuilder: (BuildContext _context, int index) {
+                      itemBuilder: (BuildContext _, int index) {
                         return Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 4.0, vertical: 2.0),
@@ -496,7 +496,7 @@ class _FriendHistoryState extends State<FriendHistory>
                           ),
                         );
                       },
-                      separatorBuilder: (BuildContext _context, int index) {
+                      separatorBuilder: (BuildContext _, int index) {
                         return Container(
                           alignment: Alignment.center,
                           height: 0,
@@ -599,7 +599,7 @@ class _FriendHistoryState extends State<FriendHistory>
             )),
         SizedBox(
           child: ListView.separated(
-              itemBuilder: (BuildContext _context, int index) {
+              itemBuilder: (BuildContext _, int index) {
                 return Container(
                   padding: const EdgeInsets.symmetric(
                       horizontal: 4.0, vertical: 2.0),
@@ -662,7 +662,7 @@ class _FriendHistoryState extends State<FriendHistory>
                   ),
                 );
               },
-              separatorBuilder: (BuildContext _context, int index) {
+              separatorBuilder: (BuildContext _, int index) {
                 return Container(
                   alignment: Alignment.center,
                   height: 0,

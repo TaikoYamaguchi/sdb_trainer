@@ -411,7 +411,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 padding: const EdgeInsets.symmetric(horizontal: 5),
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   return GestureDetector(
                     onTap: () {
                       _workoutProvider.addexAt(
@@ -749,13 +749,13 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
   }
 
   Future<void> initialHistorydataGet() async {
-    final _initHistorydataProvider =
+    final initHistorydataProvider =
         Provider.of<HistorydataProvider>(context, listen: false);
-    final _initExercisesdataProvider =
+    final initExercisesdataProvider =
         Provider.of<ExercisesdataProvider>(context, listen: false);
 
-    _initExercisesdataProvider.getdata();
-    await _initHistorydataProvider.getdata();
+    initExercisesdataProvider.getdata();
+    await initHistorydataProvider.getdata();
   }
 
   Widget _chartWidget(dynamic context) {
@@ -795,11 +795,11 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
         builder: (builder, chartProvider, child) {
       if (_resettingChart || chartProvider.staticChartPointIndex < 0 || chartProvider.staticChartPointIndex >= exercises.length) {
         return ListView.separated(
-            itemBuilder: (BuildContext _context, int index) {
+            itemBuilder: (BuildContext _, int index) {
               return _onechartExerciseWidget(
                   exercises[index], 0, _userProvider.userdata, true, index);
             },
-            separatorBuilder: (BuildContext _context, int index) {
+            separatorBuilder: (BuildContext _, int index) {
               return Container(
                 alignment: Alignment.center,
                 height: 0,
@@ -949,7 +949,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
             )),
         SizedBox(
           child: ListView.separated(
-              itemBuilder: (BuildContext _context, int index) {
+              itemBuilder: (BuildContext _, int index) {
                 return Container(
                   padding: const EdgeInsets.all(5.0),
                   child: Row(
@@ -1024,7 +1024,7 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                   ),
                 );
               },
-              separatorBuilder: (BuildContext _context, int index) {
+              separatorBuilder: (BuildContext _, int index) {
                 return Container(
                   alignment: Alignment.center,
                   height: 0.5,
@@ -1056,8 +1056,8 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
 
     return Consumer<PopProvider>(builder: (builder, provider, child) {
-      bool _popable = provider.isstacking;
-      _popable == false
+      bool canPop = provider.isstacking;
+      canPop == false
           ? null
           : [
               provider.exstackdown(),
@@ -1129,27 +1129,27 @@ class _ExerciseGuideState extends State<ExerciseGuide> {
                 ),
                 SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, _index) {
-                      dynamic _exImage;
+                    (context, _) {
+                      dynamic exImage;
                       try {
-                        _exImage = extra_completely_new_Ex[
+                        exImage = extra_completely_new_Ex[
                                 extra_completely_new_Ex.indexWhere((element) =>
                                     element.name ==
                                     _exProvider.exercisesdata
                                         .exercises[widget.eindex].name)]
                             .image;
-                        _exImage ??= "";
+                        exImage ??= "";
                       } catch (e) {
-                        _exImage = "";
+                        exImage = "";
                       }
 
                       return Container(
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              _exImage != ""
+                              exImage != ""
                                   ? Image.asset(
-                                      _exImage,
+                                      exImage,
                                       height: 240,
                                       width: 240,
                                       fit: BoxFit.cover,

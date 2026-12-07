@@ -22,9 +22,9 @@ class _UserNotificationState extends State<UserNotification> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isprostacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isprostacking;
+      canPop == false
           ? null
           : [
               provider.profilestackdown(),
@@ -42,7 +42,7 @@ class _UserNotificationState extends State<UserNotification> {
   }
 
   PreferredSizeWidget _appbarWidget() {
-    var _btnDisabled = false;
+    var btnDisabled = false;
     return PreferredSize(
         preferredSize: const Size.fromHeight(40.0), // here the desired height
         child: AppBar(
@@ -51,11 +51,11 @@ class _UserNotificationState extends State<UserNotification> {
             icon: const Icon(Icons.arrow_back_ios_outlined),
             color: Theme.of(context).primaryColorLight,
             onPressed: () {
-              _btnDisabled == true
+              btnDisabled == true
                   ? null
                   : [
                       Navigator.of(context).pop(),
-                      _btnDisabled = true,
+                      btnDisabled = true,
                     ];
             },
           ),

@@ -305,7 +305,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                 dragstart = false;
               },
               padding: const EdgeInsets.symmetric(horizontal: 4),
-              itemBuilder: (BuildContext _context, int index) {
+              itemBuilder: (BuildContext _, int index) {
                 List doneex = wdp.workoutdata.routinedatas[widget.rindex]
                     .exercises[index].sets
                     .where((e) => e.ischecked == true)
@@ -327,15 +327,15 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                   bottom = 0;
                 }
 
-                dynamic _exImage;
+                dynamic exImage;
                 try {
-                  _exImage = extra_completely_new_Ex[
+                  exImage = extra_completely_new_Ex[
                           extra_completely_new_Ex.indexWhere(
                               (element) => element.name == exlist[index].name)]
                       .image;
-                  _exImage ??= "";
+                  exImage ??= "";
                 } catch (e) {
-                  _exImage = "";
+                  exImage = "";
                 }
 
                 return Container(
@@ -521,9 +521,9 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
                                               child: Row(
                                                 children: [
                                                   _exImageOpen
-                                                      ? _exImage != ""
+                                                      ? exImage != ""
                                                           ? Image.asset(
-                                                              _exImage,
+                                                              exImage,
                                                               height: 64,
                                                               width: 64,
                                                               fit: BoxFit.cover,
@@ -844,7 +844,7 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
       ),
       SliverList(
         delegate: SliverChildBuilderDelegate(
-          (context, _index) {
+          (context, _) {
             return Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
                 child: _exercisesWidget(true, true));
@@ -865,9 +865,9 @@ class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
         Provider.of<RoutineTimeProvider>(context, listen: false);
     _PopProvider.tutorpopoff();
 
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isstacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isstacking;
+      canPop == false
           ? null
           : [
               provider.exstackdown(),

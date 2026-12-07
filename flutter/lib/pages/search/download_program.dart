@@ -496,17 +496,17 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                           Controllerlist.add(ExpandableController(
                             initialExpanded: true,
                           ));
-                          dynamic _exImage;
+                          dynamic exImage;
                           try {
-                            _exImage = extra_completely_new_Ex[
+                            exImage = extra_completely_new_Ex[
                                     extra_completely_new_Ex.indexWhere(
                                         (element) =>
                                             element.name ==
                                             inplandata[index].name)]
                                 .image;
-                            _exImage ??= "";
+                            exImage ??= "";
                           } catch (e) {
-                            _exImage = "";
+                            exImage = "";
                           }
                           return Column(
                             children: [
@@ -582,12 +582,12 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
                                     children: [
-                                      _exImage != ""
+                                      exImage != ""
                                           ? Padding(
                                               padding:
                                                   const EdgeInsets.all(8.0),
                                               child: Image.asset(
-                                                _exImage,
+                                                exImage,
                                                 height: 80,
                                                 width: 80,
                                                 fit: BoxFit.cover,
@@ -607,7 +607,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
                                         child: ListView.builder(
                                           physics:
                                               const NeverScrollableScrollPhysics(),
-                                          itemBuilder: (BuildContext _context,
+                                          itemBuilder: (BuildContext _,
                                               int setindex) {
                                             return Text(
                                               '기준 1rm   X   ${(inplandata[index].sets[setindex].weight).toStringAsFixed(0)}%    X    ${inplandata[index].sets[setindex].reps}회',
@@ -1067,7 +1067,7 @@ class _ProgramDownloadState extends State<ProgramDownload> {
   Widget _neededlist() {
     return Expanded(
       child: ListView.builder(
-        itemBuilder: (BuildContext _context, int index) {
+        itemBuilder: (BuildContext _, int index) {
           return Center(
               child: _exerciseWidget(
                   _exProvider
@@ -1215,8 +1215,8 @@ class _ProgramDownloadState extends State<ProgramDownload> {
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
 
     return Consumer<PopProvider>(builder: (builder, provider, child) {
-      bool _popable = provider.issearchstacking;
-      _popable == false
+      bool canPop = provider.issearchstacking;
+      canPop == false
           ? null
           : [
               provider.searchstackdown(),

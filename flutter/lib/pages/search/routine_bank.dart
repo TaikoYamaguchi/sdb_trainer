@@ -54,7 +54,7 @@ class _RoutineBankState extends State<RoutineBank> {
             child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: userFamous.length,
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   var program = userFamous[index];
                   return GestureDetector(
                     onTap: () {
@@ -228,7 +228,7 @@ class _RoutineBankState extends State<RoutineBank> {
             child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: userFamous.length,
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   var program = userFamous[index];
                   return GestureDetector(
                     onTap: () {

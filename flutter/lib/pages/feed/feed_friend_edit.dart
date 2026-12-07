@@ -132,10 +132,10 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
           child: _usersdata == null
               ? Container()
               : ListView.separated(
-                  itemBuilder: (BuildContext _context, int index) {
+                  itemBuilder: (BuildContext _, int index) {
                     return _friend_listWidget(_usersdata.userdatas[index]);
                   },
-                  separatorBuilder: (BuildContext _context, int index) {
+                  separatorBuilder: (BuildContext _, int index) {
                     return Container(
                       alignment: Alignment.center,
                       height: 0.5,
@@ -211,13 +211,13 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
     ));
   }
 
-  Widget _feedLikeButton(dynamic User) {
+  Widget _feedLikeButton(dynamic user) {
     var buttonSize = 28.0;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: LikeButton(
         size: buttonSize,
-        isLiked: onIsLikedCheck(User),
+        isLiked: onIsLikedCheck(user),
         circleColor:
             const CircleColor(start: Color(0xff00ddff), end: Color(0xff0099cc)),
         bubblesColor: const BubblesColor(
@@ -225,7 +225,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
           dotSecondaryColor: Color(0xff0099cc),
         ),
         likeBuilder: (bool isLiked) {
-          return User.email == _userProvider.userdata.email
+          return user.email == _userProvider.userdata.email
               ? Container()
               : Icon(
                   Icons.favorite,
@@ -234,7 +234,7 @@ class _FeedFriendEditState extends State<FeedFriendEdit> {
                 );
         },
         onTap: (bool isLiked) async {
-          return onLikeButtonTapped(isLiked, User);
+          return onLikeButtonTapped(isLiked, user);
         },
       ),
     );

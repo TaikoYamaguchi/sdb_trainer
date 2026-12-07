@@ -124,7 +124,7 @@ class LoginPageState extends State<LoginPage> {
   }
 
   Widget _loginSocialButton(String content, context) {
-    final Map<String, String> _loginList = <String, String>{
+    final Map<String, String> loginList = <String, String>{
       "kakao": 'assets/svg/kakao.png',
       "google":
           _isiOS ? 'assets/svg/google_ios.png' : 'assets/svg/google_and.png',
@@ -134,7 +134,7 @@ class LoginPageState extends State<LoginPage> {
     return InkWell(
       child: IconButton(
         icon: Image.asset(
-          _loginList[content]!,
+          loginList[content]!,
         ),
         constraints: BoxConstraints(
             minWidth: MediaQuery.of(context).size.width, minHeight: 70),
@@ -352,7 +352,7 @@ class LoginPageState extends State<LoginPage> {
   }, provider: LoginProvider.apple);
 
   Widget _signInUpButton(String content, context) {
-    final Map<String, Color> _loginColor = <String, Color>{
+    final Map<String, Color> loginColor = <String, Color>{
       "로그인": Theme.of(context).cardColor,
       "회원가입": Theme.of(context).primaryColor,
     };
@@ -364,12 +364,12 @@ class LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.fromLTRB(8.0, 0.0, 8.0, 0.0),
           child: TextButton(
               style: TextButton.styleFrom(
-                foregroundColor: _loginColor[content],
-                backgroundColor: _loginColor[content],
+                foregroundColor: loginColor[content],
+                backgroundColor: loginColor[content],
                 textStyle: TextStyle(
                   color: Theme.of(context).primaryColorLight,
                 ),
-                disabledForegroundColor: _loginColor[content],
+                disabledForegroundColor: loginColor[content],
                 padding: const EdgeInsets.all(8.0),
               ),
               onPressed: () => isLoading

@@ -175,9 +175,9 @@ class _PhotoEditorState extends State<PhotoEditor> {
 
   Widget _watermarkSet(dynamic index) {
     List exlist = widget.sdbdata.exercises;
-    num _setNumber = 0;
+    num setNumber = 0;
     for (int i = 0; i < exlist.length; i++) {
-      _setNumber += exlist[i].sets.length;
+      setNumber += exlist[i].sets.length;
     }
     return Padding(
       padding: const EdgeInsets.all(10),
@@ -190,7 +190,7 @@ class _PhotoEditorState extends State<PhotoEditor> {
             color: _settings[index].a ? Colors.white : Colors.black,
           ),
           Text(
-            "${_setNumber}Sets",
+            "${setNumber}Sets",
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
               color: _settings[index].a ? Colors.white : Colors.black,

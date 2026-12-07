@@ -153,7 +153,7 @@ class ExerciseState extends State<Exercise> {
                   dragstart = false;
                 },
                 padding: const EdgeInsets.symmetric(horizontal: 4),
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   final List<Color> color = <Color>[];
                   color.add(const Color(0xFffc60a8).withOpacity(1.0));
                   color.add(Theme.of(context).primaryColor.withOpacity(1.0));
@@ -507,8 +507,8 @@ class ExerciseState extends State<Exercise> {
         return true;
       } else {
         final extarget = Set.from(exercise.target);
-        final query_s = Set.from(query);
-        return (query_s.intersection(extarget).isNotEmpty);
+        final queryS = Set.from(query);
+        return (queryS.intersection(extarget).isNotEmpty);
       }
     }).toList();
     _exProvider.settestdata_f1(suggestions);
@@ -524,12 +524,12 @@ class ExerciseState extends State<Exercise> {
           mainAxisSpacing: 10,
         ),
         itemBuilder: (BuildContext context, int index) {
-          var key_list = ExImage().body_part_image.keys.toList();
+          var keyList = ExImage().body_part_image.keys.toList();
           return GestureDetector(
             onTap: () {
               _PopProvider.exstackup(1);
               _exProvider.inittestdata();
-              _exProvider.settags([key_list[index].toString()]);
+              _exProvider.settags([keyList[index].toString()]);
               _exProvider.settags2(['All']);
 
               filterExercise(_exProvider.tags);
@@ -547,7 +547,7 @@ class ExerciseState extends State<Exercise> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(1.0),
-                      child: ExImage().body_part_image[key_list[index]] != ''
+                      child: ExImage().body_part_image[keyList[index]] != ''
                           ? Container(
                               height: MediaQuery.of(context).size.width / 4,
                               width: MediaQuery.of(context).size.width / 4,
@@ -556,7 +556,7 @@ class ExerciseState extends State<Exercise> {
                                       Radius.circular(50)),
                                   image: DecorationImage(
                                     image: AssetImage(ExImage()
-                                        .body_part_image[key_list[index]]),
+                                        .body_part_image[keyList[index]]),
                                     fit: BoxFit.cover,
                                   )))
                           : Container(
@@ -569,7 +569,7 @@ class ExerciseState extends State<Exercise> {
                     Container(
                       alignment: Alignment.center,
                       child: Text(
-                        '${key_list[index]}',
+                        '${keyList[index]}',
                         textScaler: TextScaler.linear(1.3),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight,
@@ -608,9 +608,9 @@ class ExerciseState extends State<Exercise> {
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
 
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _goto = provider.goto;
-      _goto == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool destination = provider.goto;
+      destination == false
           ? null
           : [
               provider.exstackup(0),

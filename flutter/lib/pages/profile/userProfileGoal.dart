@@ -34,9 +34,9 @@ class _ProfileGoalState extends State<ProfileGoal> {
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _exerciseList = _exProvider.exercisesdata.exercises;
 
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isprostacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isprostacking;
+      canPop == false
           ? null
           : [
               provider.profilestackdown(),
@@ -50,7 +50,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
   }
 
   PreferredSizeWidget _appbarWidget() {
-    var _btnDisabled = false;
+    var btnDisabled = false;
     return PreferredSize(
         preferredSize: const Size.fromHeight(40.0), // here the desired height
         child: AppBar(
@@ -59,11 +59,11 @@ class _ProfileGoalState extends State<ProfileGoal> {
             icon: const Icon(Icons.arrow_back_ios_outlined),
             color: Theme.of(context).primaryColorLight,
             onPressed: () {
-              _btnDisabled == true
+              btnDisabled == true
                   ? null
                   : [
                       Navigator.of(context).pop(),
-                      _btnDisabled = true,
+                      btnDisabled = true,
                     ];
             },
           ),
@@ -151,13 +151,13 @@ class _ProfileGoalState extends State<ProfileGoal> {
                       Expanded(
                         flex: 10,
                         child: ListView.separated(
-                            itemBuilder: (BuildContext _context, int index) {
+                            itemBuilder: (BuildContext _, int index) {
                               return Center(
                                   child: _exerciseWidget(
                                       _exerciseList[index], index));
                             },
                             separatorBuilder:
-                                (BuildContext _context, int index) {
+                                (BuildContext _, int index) {
                               return Container(
                                 alignment: Alignment.center,
                                 height: 0.5,
@@ -180,11 +180,11 @@ class _ProfileGoalState extends State<ProfileGoal> {
                     ]))));
   }
 
-  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
+  Widget _exerciseWidget(dynamic exercises, dynamic index) {
     _onermController
-        .add(TextEditingController(text: Exercises.onerm.toStringAsFixed(1)));
+        .add(TextEditingController(text: exercises.onerm.toStringAsFixed(1)));
     _goalController
-        .add(TextEditingController(text: Exercises.goal.toStringAsFixed(1)));
+        .add(TextEditingController(text: exercises.goal.toStringAsFixed(1)));
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
@@ -194,7 +194,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
             SizedBox(
               width: 120,
               child: Text(
-                Exercises.name,
+                exercises.name,
                 textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
@@ -210,7 +210,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
                       border: InputBorder.none,
-                      hintText: Exercises.onerm.toStringAsFixed(1),
+                      hintText: exercises.onerm.toStringAsFixed(1),
                       hintStyle: TextStyle(
                           fontSize: 18,
                           color: Theme.of(context).primaryColorLight)),
@@ -237,7 +237,7 @@ class _ProfileGoalState extends State<ProfileGoal> {
                   textAlign: TextAlign.center,
                   decoration: InputDecoration(
                       border: InputBorder.none,
-                      hintText: Exercises.goal.toStringAsFixed(1),
+                      hintText: exercises.goal.toStringAsFixed(1),
                       hintStyle: TextStyle(
                           fontSize: 18,
                           color: Theme.of(context).primaryColorLight)),

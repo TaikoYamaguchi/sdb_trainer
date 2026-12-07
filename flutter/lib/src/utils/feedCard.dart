@@ -147,7 +147,7 @@ class FeedCardState extends State<FeedCard> {
     return _feedCard(widget.sdbdata, widget.index);
   }
 
-  Widget _feedCard(dynamic SDBdata, dynamic index) {
+  Widget _feedCard(dynamic sdbData, dynamic index) {
     //(index+1)%5 == 0 ? _ad = true : _ad = false;
     //num_ad = ((index+1)/5).floor();
     //ad_index = index-num_ad;
@@ -156,14 +156,14 @@ class FeedCardState extends State<FeedCard> {
     _historyProvider = Provider.of<HistorydataProvider>(context, listen: false);
     if (_historyProvider.commentAll != null) {
       _commentListbyId = _historyProvider.commentAll.comments
-          .where((comment) => comment.history_id == SDBdata.id)
+          .where((comment) => comment.history_id == sdbData.id)
           .toList();
     } else {
       _commentListbyId = [];
     }
     _popProvider = Provider.of<PopProvider>(context, listen: false);
     User user = _userProvider.userFriendsAll.userdatas
-        .where((user) => user.email == SDBdata.user_email)
+        .where((user) => user.email == sdbData.user_email)
         .toList()[0];
 
     return widget.ad
@@ -203,27 +203,27 @@ class FeedCardState extends State<FeedCard> {
                 child: Consumer2<HistorydataProvider, UserdataProvider>(
                     builder: (builder, provider, provider2, child) {
                   var time_diff = DateTime.now()
-                      .difference(DateTime.parse(SDBdata.date))
+                      .difference(DateTime.parse(sdbData.date))
                       .inMinutes;
-                  String time_calculate;
+                  String timeCalculate;
                   if (time_diff < 1) {
                     var time_diff = DateTime.now()
-                        .difference(DateTime.parse(SDBdata.date))
+                        .difference(DateTime.parse(sdbData.date))
                         .inSeconds;
-                    time_calculate = "$time_diff초 전";
+                    timeCalculate = "$time_diff초 전";
                   } else if (time_diff < 60) {
-                    time_calculate = "$time_diff분 전";
+                    timeCalculate = "$time_diff분 전";
                   } else if (time_diff < 1440) {
                     var time_diff = DateTime.now()
-                        .difference(DateTime.parse(SDBdata.date))
+                        .difference(DateTime.parse(sdbData.date))
                         .inHours;
-                    time_calculate = "$time_diff시간 전";
+                    timeCalculate = "$time_diff시간 전";
                   } else {
-                    time_calculate =
+                    timeCalculate =
                         DateTime.now().toString().substring(2, 4) ==
-                                SDBdata.date.substring(2, 4)
-                            ? SDBdata.date.substring(5, 10)
-                            : SDBdata.date.substring(2, 10);
+                                sdbData.date.substring(2, 4)
+                            ? sdbData.date.substring(5, 10)
+                            : sdbData.date.substring(2, 10);
                   }
                   return _userProvider.userdata.dislike.contains(user.email)
                       ? const Padding(
@@ -310,7 +310,7 @@ class FeedCardState extends State<FeedCard> {
                                                             MainAxisAlignment.end,
                                                         children: [
                                                           Text(
-                                                            SDBdata.nickname,
+                                                            sdbData.nickname,
                                                             textScaler: TextScaler.linear(1.6),
                                                             style: TextStyle(
                                                                 color: Theme.of(
@@ -323,7 +323,7 @@ class FeedCardState extends State<FeedCard> {
                                                                     .only(
                                                                     right: 4.0),
                                                             child: Text(
-                                                                time_calculate,
+                                                                timeCalculate,
                                                                 textScaler: TextScaler.linear(1.1),
                                                                 style:
                                                                     const TextStyle(
@@ -342,11 +342,11 @@ class FeedCardState extends State<FeedCard> {
                                                 : GestureDetector(
                                                     onTapDown: _storePosition,
                                                     onTap: () {
-                                                      SDBdata.user_email ==
+                                                      sdbData.user_email ==
                                                               _userProvider
                                                                   .userdata.email
-                                                          ? _myFeedMenu(SDBdata)
-                                                          : _otherFeedMenu(SDBdata);
+                                                          ? _myFeedMenu(sdbData)
+                                                          : _otherFeedMenu(sdbData);
                                                     },
                                                     child: const Padding(
                                                       padding: EdgeInsets.all(8.0),
@@ -358,8 +358,8 @@ class FeedCardState extends State<FeedCard> {
                                         )),
                                     widget.isExEdit
                                         ? _commentWidget()
-                                        : SDBdata.comment != ""
-                                            ? _feedTextField(SDBdata.comment)
+                                        : sdbData.comment != ""
+                                            ? _feedTextField(sdbData.comment)
                                             : Container(),
                                     const Padding(
                                       padding: EdgeInsets.symmetric(
@@ -405,7 +405,7 @@ class FeedCardState extends State<FeedCard> {
                                             context,
                                             Transition(
                                                 child:
-                                                    FriendHistory(sdbdata: SDBdata),
+                                                    FriendHistory(sdbdata: sdbData),
                                                 transitionEffect: TransitionEffect
                                                     .RIGHT_TO_LEFT));
                                       },
@@ -414,14 +414,14 @@ class FeedCardState extends State<FeedCard> {
                                           physics:
                                               const NeverScrollableScrollPhysics(),
                                           itemBuilder:
-                                              (BuildContext _context, int index) {
+                                              (BuildContext _, int index) {
                                             return Center(
                                                 child: _exerciseWidget(
-                                                    SDBdata.exercises[index],
+                                                    sdbData.exercises[index],
                                                     index));
                                           },
                                           separatorBuilder:
-                                              (BuildContext _context, int index) {
+                                              (BuildContext _, int index) {
                                             return Container(
                                               alignment: Alignment.center,
                                               height: 0,
@@ -433,7 +433,7 @@ class FeedCardState extends State<FeedCard> {
                                               ),
                                             );
                                           },
-                                          itemCount: SDBdata.exercises.length),
+                                          itemCount: sdbData.exercises.length),
                                     ),
                                     Padding(
                                       padding: const EdgeInsets.only(
@@ -441,22 +441,22 @@ class FeedCardState extends State<FeedCard> {
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         children: [
-                                          SDBdata.isVisible == false
+                                          sdbData.isVisible == false
                                               ? const Text("숨겨진 피드",
                                                   textScaler: TextScaler.linear(1.1),
                                                   style:
                                                       TextStyle(color: Colors.grey))
                                               : Container(),
-                                          _feedPhotoButton(SDBdata),
-                                          _feedLikeButton(SDBdata),
-                                          _feedCommentButton(SDBdata)
+                                          _feedPhotoButton(sdbData),
+                                          _feedLikeButton(sdbData),
+                                          _feedCommentButton(sdbData)
                                         ],
                                       ),
                                     ),
-                                    SDBdata.like.length != 0
+                                    sdbData.like.length != 0
                                         ? GestureDetector(
                                             onTap: () {
-                                              _showLikeFreindBottomSheet(SDBdata);
+                                              _showLikeFreindBottomSheet(sdbData);
                                             },
                                             child: Padding(
                                               padding: const EdgeInsets.only(
@@ -469,13 +469,13 @@ class FeedCardState extends State<FeedCard> {
                                                     MainAxisAlignment.start,
                                                 children: [
                                                   Text(
-                                                      SDBdata.like.length == 1
+                                                      sdbData.like.length == 1
                                                           ? _userProvider
                                                                   .userFriendsAll
                                                                   .userdatas
                                                                   .where((user) =>
                                                                       user.email ==
-                                                                      SDBdata
+                                                                      sdbData
                                                                           .like[0])
                                                                   .toList()[0]
                                                                   .nickname +
@@ -485,11 +485,11 @@ class FeedCardState extends State<FeedCard> {
                                                                   .userdatas
                                                                   .where((user) =>
                                                                       user.email ==
-                                                                      SDBdata
+                                                                      sdbData
                                                                           .like[0])
                                                                   .toList()[0]
                                                                   .nickname +
-                                                              "님 외 ${SDBdata.like.length - 1}명이 좋아합니다",
+                                                              "님 외 ${sdbData.like.length - 1}명이 좋아합니다",
                                                       textScaler: TextScaler.linear(1.1),
                                                       style: const TextStyle(
                                                           color: Colors.grey))
@@ -512,13 +512,13 @@ class FeedCardState extends State<FeedCard> {
                                                   color: const Color(0xFF717171),
                                                 ),
                                               ),
-                                              _imageExEditContent(SDBdata),
+                                              _imageExEditContent(sdbData),
                                             ],
                                           )
                                         : _photoInfo["feedList"] ==
                                                     widget.feedListCtrl &&
                                                 _photoInfo["feedVisible"] == true &&
-                                                SDBdata.image.length != 0
+                                                sdbData.image.length != 0
                                             ? Column(
                                                 mainAxisSize: MainAxisSize.max,
                                                 children: [
@@ -533,7 +533,7 @@ class FeedCardState extends State<FeedCard> {
                                                           const Color(0xFF717171),
                                                     ),
                                                   ),
-                                                  _imageContent(SDBdata),
+                                                  _imageContent(sdbData),
                                                 ],
                                               )
                                             : Container(),
@@ -782,7 +782,7 @@ class FeedCardState extends State<FeedCard> {
     return file;
   }
 
-  Future<dynamic> _myFeedMenu(dynamic SDBdata) {
+  Future<dynamic> _myFeedMenu(dynamic sdbData) {
     return showMenu(
       color: Theme.of(context).cardColor,
       context: context,
@@ -803,7 +803,7 @@ class FeedCardState extends State<FeedCard> {
               Navigator.push(
                   context,
                   Transition(
-                      child: FeedEdit(sdbdata: SDBdata),
+                      child: FeedEdit(sdbdata: sdbData),
                       transitionEffect: TransitionEffect.RIGHT_TO_LEFT));
             }),
         PopupMenuItem(
@@ -820,7 +820,7 @@ class FeedCardState extends State<FeedCard> {
               Navigator.push(
                   context,
                   Transition(
-                      child: FriendHistory(sdbdata: SDBdata),
+                      child: FriendHistory(sdbdata: sdbData),
                       transitionEffect: TransitionEffect.RIGHT_TO_LEFT));
             }),
         PopupMenuItem(
@@ -834,17 +834,17 @@ class FeedCardState extends State<FeedCard> {
                         TextStyle(color: Theme.of(context).primaryColorLight))),
             onTap: () => _share((current) async {
               List<XFile> imageFilelist = [];
-              final _cachemanager = DefaultCacheManager();
-              for (int i = 0; i < SDBdata.image.length; i++) {
-                final _file =
-                    await _cachemanager.getSingleFile(SDBdata.image[i]);
-                imageFilelist.add(XFile(_file.path));
+              final cacheManager = DefaultCacheManager();
+              for (int i = 0; i < sdbData.image.length; i++) {
+                final file =
+                    await cacheManager.getSingleFile(sdbData.image[i]);
+                imageFilelist.add(XFile(file.path));
               }
               if (!current()) return;
               if (_photoInfo["feedList"] == widget.feedListCtrl && _photoInfo["feedVisible"] == true && imageFilelist.isNotEmpty) {
                 await Share.shareXFiles(imageFilelist);
               } else {
-                await Share.share(SDBdata.comment);
+                await Share.share(sdbData.comment);
               }
             })),
         PopupMenuItem(
@@ -861,12 +861,12 @@ class FeedCardState extends State<FeedCard> {
             child: ListTile(
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 4.0, vertical: 0.0),
-                leading: SDBdata.isVisible
+                leading: sdbData.isVisible
                     ? Icon(Icons.filter_list_off,
                         color: Theme.of(context).primaryColorLight)
                     : Icon(Icons.filter_list,
                         color: Theme.of(context).primaryColorLight),
-                title: SDBdata.isVisible
+                title: sdbData.isVisible
                     ? Text("숨김",
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight))
@@ -874,13 +874,13 @@ class FeedCardState extends State<FeedCard> {
                         style: TextStyle(
                             color: Theme.of(context).primaryColorLight))),
             onTap: () {
-              if (SDBdata.isVisible) {
-                _historyProvider.patchHistoryVisible(SDBdata, false);
-                HistoryVisibleEdit(history_id: SDBdata.id, status: "false")
+              if (sdbData.isVisible) {
+                _historyProvider.patchHistoryVisible(sdbData, false);
+                HistoryVisibleEdit(history_id: sdbData.id, status: "false")
                     .patchHistoryVisible();
               } else {
-                _historyProvider.patchHistoryVisible(SDBdata, true);
-                HistoryVisibleEdit(history_id: SDBdata.id, status: "true")
+                _historyProvider.patchHistoryVisible(sdbData, true);
+                HistoryVisibleEdit(history_id: sdbData.id, status: "true")
                     .patchHistoryVisible();
               }
             }),
@@ -895,7 +895,7 @@ class FeedCardState extends State<FeedCard> {
     return file;
   }
 
-  Future<dynamic> _otherFeedMenu(dynamic SDBdata) {
+  Future<dynamic> _otherFeedMenu(dynamic sdbData) {
     return showMenu(
       color: Theme.of(context).cardColor,
       context: context,
@@ -915,33 +915,33 @@ class FeedCardState extends State<FeedCard> {
             onTap: () {
               Future<void>.delayed(
                   const Duration(), // OR const Duration(milliseconds: 500),
-                  () => _displayDislikeAlert(SDBdata.user_email));
+                  () => _displayDislikeAlert(sdbData.user_email));
             }),
       ],
     );
   }
 
-  Widget _imageContent(dynamic SDBdata) {
-    dynamic container_size;
+  Widget _imageContent(dynamic sdbData) {
+    dynamic containerSize;
     if (MediaQuery.of(context).size.height / 1.5 >
         MediaQuery.of(context).size.width) {
-      container_size = MediaQuery.of(context).size.width - 12;
+      containerSize = MediaQuery.of(context).size.width - 12;
     } else {
-      container_size = MediaQuery.of(context).size.height / 3;
+      containerSize = MediaQuery.of(context).size.height / 3;
     }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-            height: container_size,
+            height: containerSize,
             child: Padding(
                 padding: const EdgeInsets.all(0.0),
                 child: PageView.builder(
                     controller: _controller,
-                    itemCount: SDBdata.image.length,
+                    itemCount: sdbData.image.length,
                     scrollDirection: Axis.horizontal,
-                    itemBuilder: (BuildContext _context, int index) {
+                    itemBuilder: (BuildContext _, int index) {
                       return Center(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -967,19 +967,19 @@ class FeedCardState extends State<FeedCard> {
                                 animationCurve: Curves.fastOutSlowIn,
                                 onScaleStop: () {},
                                 child: CachedNetworkImage(
-                                    imageUrl: SDBdata.image[index]),
+                                    imageUrl: sdbData.image[index]),
                               ),
                             ),
                           ),
                         ),
                       );
                     }))),
-        SDBdata.image.length > 1
+        sdbData.image.length > 1
             ? Padding(
                 padding: const EdgeInsets.all(4.0),
                 child: SmoothPageIndicator(
                   controller: _controller,
-                  count: SDBdata.image.length,
+                  count: sdbData.image.length,
                   effect: WormEffect(
                     dotHeight: 8,
                     dotWidth: 8,
@@ -1024,13 +1024,13 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _imageExEditContent(dynamic SDBdata) {
-    dynamic container_size;
+  Widget _imageExEditContent(dynamic sdbData) {
+    dynamic containerSize;
     if (MediaQuery.of(context).size.height / 1.5 >
         MediaQuery.of(context).size.width) {
-      container_size = MediaQuery.of(context).size.width - 12;
+      containerSize = MediaQuery.of(context).size.width - 12;
     } else {
-      container_size = MediaQuery.of(context).size.height / 3;
+      containerSize = MediaQuery.of(context).size.height / 3;
     }
     return Card(
       color: Theme.of(context).cardColor,
@@ -1042,14 +1042,14 @@ class FeedCardState extends State<FeedCard> {
         return Column(
           children: [
             SizedBox(
-                height: container_size,
+                height: containerSize,
                 child: Padding(
                     padding: const EdgeInsets.all(0.0),
                     child: PageView.builder(
                         controller: _feedEditcontroller,
                         scrollDirection: Axis.horizontal,
                         itemCount: _initImage.length + _image.length + 1,
-                        itemBuilder: (BuildContext _context, int index) {
+                        itemBuilder: (BuildContext _, int index) {
                           return Center(
                             child: Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -1160,7 +1160,7 @@ class FeedCardState extends State<FeedCard> {
                                   onTap: () {
                                     if (_initImage.length + _image.length <=
                                         index) {
-                                      _displayPhotoAlert(SDBdata);
+                                      _displayPhotoAlert(sdbData);
                                     }
                                   },
                                 )),
@@ -1189,7 +1189,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  void _displayPhotoAlert(dynamic SDBdata) {
+  void _displayPhotoAlert(dynamic sdbData) {
     showDialog(
         context: context,
         builder: (context) {
@@ -1233,7 +1233,7 @@ class FeedCardState extends State<FeedCard> {
                                     context,
                                     Transition(
                                         child: PhotoEditor(
-                                            sdbdata: SDBdata,
+                                            sdbdata: sdbData,
                                             imageSource: ImageSource.camera),
                                         transitionEffect:
                                             TransitionEffect.RIGHT_TO_LEFT));
@@ -1275,7 +1275,7 @@ class FeedCardState extends State<FeedCard> {
                                     context,
                                     Transition(
                                         child: PhotoEditor(
-                                            sdbdata: SDBdata,
+                                            sdbdata: sdbData,
                                             imageSource: ImageSource.gallery),
                                         transitionEffect:
                                             TransitionEffect.RIGHT_TO_LEFT));
@@ -1303,10 +1303,10 @@ class FeedCardState extends State<FeedCard> {
         });
   }
 
-  Widget _commentContent(dynamic SDBdata, StateSetter setState) {
+  Widget _commentContent(dynamic sdbData, StateSetter setState) {
     if (_historyProvider.commentAll != null) {
       _commentListbyId = _historyProvider.commentAll.comments
-          .where((comment) => comment.history_id == SDBdata.id)
+          .where((comment) => comment.history_id == sdbData.id)
           .toList();
     } else {
       _commentListbyId = [];
@@ -1314,12 +1314,12 @@ class FeedCardState extends State<FeedCard> {
     return ListView.separated(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (BuildContext _context, int index) {
+        itemBuilder: (BuildContext _, int index) {
           return Padding(
               padding: const EdgeInsets.all(4.0),
               child: _commentContentCore(_commentListbyId[index], setState));
         },
-        separatorBuilder: (BuildContext _context, int index) {
+        separatorBuilder: (BuildContext _, int index) {
           return Container(
             alignment: Alignment.center,
             height: 0.3,
@@ -1333,11 +1333,11 @@ class FeedCardState extends State<FeedCard> {
         itemCount: _commentListbyId.length);
   }
 
-  Widget _commentContentCore(dynamic Comment, StateSetter setState) {
+  Widget _commentContentCore(dynamic comment, StateSetter setState) {
     User user = _userProvider.userFriendsAll.userdatas
-        .where((user) => user.email == Comment.writer_email)
+        .where((user) => user.email == comment.writer_email)
         .toList()[0];
-    return _userProvider.userdata.dislike.contains(Comment.writer_email)
+    return _userProvider.userdata.dislike.contains(comment.writer_email)
         ? const Padding(
             padding: EdgeInsets.only(left: 4.0),
             child: Text("차단된 사용자 입니다",
@@ -1387,10 +1387,10 @@ class FeedCardState extends State<FeedCard> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(Comment.writer_nickname,
+                            Text(comment.writer_nickname,
                                 textScaler: TextScaler.linear(1.0),
                                 style: const TextStyle(color: Colors.grey)),
-                            Text(Comment.content,
+                            Text(comment.content,
                                 textScaler: TextScaler.linear(1.1),
                                 style: TextStyle(
                                     color:
@@ -1404,8 +1404,8 @@ class FeedCardState extends State<FeedCard> {
                                 });
                                 setState(() {
                                   _commentInputCtrl.text =
-                                      "@" + Comment.writer_nickname + "  ";
-                                  _replyId = Comment.id ?? 0;
+                                      "@" + comment.writer_nickname + "  ";
+                                  _replyId = comment.id ?? 0;
                                   _focus = true;
                                   _focusNode.requestFocus();
                                 });
@@ -1430,7 +1430,7 @@ class FeedCardState extends State<FeedCard> {
                   : GestureDetector(
                       onTapDown: _storePosition,
                       onTap: () {
-                        _userProvider.userdata.email == Comment.writer_email
+                        _userProvider.userdata.email == comment.writer_email
                             ? showMenu(
                                 color: Theme.of(context).cardColor,
                                 context: context,
@@ -1441,7 +1441,7 @@ class FeedCardState extends State<FeedCard> {
                                     PopupMenuItem(
                                         onTap: () async {
                                           try {
-                                            await _historyProvider.deleteConfirmedComment(Comment);
+                                            await _historyProvider.deleteConfirmedComment(comment);
                                           } catch (_) {
                                             if (mounted) {
                                               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('삭제 결과를 확인할 수 없습니다.')));
@@ -1475,7 +1475,7 @@ class FeedCardState extends State<FeedCard> {
                                               const Duration(),
                                               // OR const Duration(milliseconds: 500),
                                               () => _displayDislikeAlert(
-                                                  Comment.writer_email));
+                                                  comment.writer_email));
                                         },
                                         padding: const EdgeInsets.all(0.0),
                                         child: ListTile(
@@ -1525,12 +1525,12 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _feedCommentButton(dynamic SDBdata) {
+  Widget _feedCommentButton(dynamic sdbData) {
     return Padding(
         padding: const EdgeInsets.all(4.0),
         child: GestureDetector(
             onTap: () {
-              _showCommentBottomSheet(SDBdata);
+              _showCommentBottomSheet(sdbData);
             },
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
@@ -1548,7 +1548,7 @@ class FeedCardState extends State<FeedCard> {
             )));
   }
 
-  void _showCommentBottomSheet(dynamic SDBdata) {
+  void _showCommentBottomSheet(dynamic sdbData) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1587,7 +1587,7 @@ class FeedCardState extends State<FeedCard> {
                                 const BorderRadius.all(Radius.circular(8.0))),
                       ),
                     ),
-                    _feedTextField(SDBdata.comment),
+                    _feedTextField(sdbData.comment),
                     Container(
                       alignment: Alignment.center,
                       height: 0.3,
@@ -1604,7 +1604,7 @@ class FeedCardState extends State<FeedCard> {
                     controller: _commentScrollController,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                      child: _commentContent(SDBdata, setState),
+                      child: _commentContent(sdbData, setState),
                     ),
                   ),
                 ),
@@ -1622,7 +1622,7 @@ class FeedCardState extends State<FeedCard> {
                     Padding(
                       padding: const EdgeInsets.only(
                           left: 12.0, right: 12.0, bottom: 8.0),
-                      child: _commentTextInput(SDBdata, setState),
+                      child: _commentTextInput(sdbData, setState),
                     ),
                   ],
                 ),
@@ -1634,7 +1634,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _feedPhotoButton(dynamic SDBdata) {
+  Widget _feedPhotoButton(dynamic sdbData) {
     return Padding(
         padding: const EdgeInsets.fromLTRB(4.0, 4.0, 12.0, 4.0),
         child: GestureDetector(
@@ -1667,7 +1667,7 @@ class FeedCardState extends State<FeedCard> {
                     child: Icon(Icons.camera_alt_rounded,
                         color: Theme.of(context).primaryColorLight,
                         size: 24.0)),
-                Text(SDBdata.image.length.toString(),
+                Text(sdbData.image.length.toString(),
                     textScaler: TextScaler.linear(1.3),
                     style:
                         TextStyle(color: Theme.of(context).primaryColorLight))
@@ -1675,13 +1675,13 @@ class FeedCardState extends State<FeedCard> {
             )));
   }
 
-  Widget _feedLikeButton(dynamic SDBdata) {
+  Widget _feedLikeButton(dynamic sdbData) {
     var buttonSize = 24.0;
     return Padding(
       padding: const EdgeInsets.all(4.0),
       child: LikeButton(
         size: buttonSize,
-        isLiked: onIsLikedCheck(SDBdata),
+        isLiked: onIsLikedCheck(sdbData),
         circleColor:
             const CircleColor(start: Color(0xff00ddff), end: Color(0xff0099cc)),
         bubblesColor: const BubblesColor(
@@ -1701,9 +1701,9 @@ class FeedCardState extends State<FeedCard> {
           );
         },
         onTap: (bool isLiked) async {
-          return onLikeButtonTapped(isLiked, SDBdata);
+          return onLikeButtonTapped(isLiked, sdbData);
         },
-        likeCount: SDBdata.like.length,
+        likeCount: sdbData.like.length,
         countBuilder: (int? count, bool isLiked, String text) {
           var color = isLiked
               ? Theme.of(context).primaryColor
@@ -1850,7 +1850,7 @@ class FeedCardState extends State<FeedCard> {
         });
   }
 
-  Widget _commentTextInput(dynamic SDBdata, StateSetter setState) {
+  Widget _commentTextInput(dynamic sdbData, StateSetter setState) {
     return Row(
       children: [
         _userProvider.userdata.image == ""
@@ -1923,7 +1923,7 @@ class FeedCardState extends State<FeedCard> {
                 child: GestureDetector(
                   child: Icon(Icons.arrow_upward,
                       size: 32, color: Theme.of(context).primaryColor),
-                  onTap: () => _sendComment(SDBdata),
+                  onTap: () => _sendComment(sdbData),
                 ),
               )
             : Container()
@@ -1931,10 +1931,10 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
+  Widget _exerciseWidget(dynamic exercises, dynamic index) {
     var cardioValueSec = 0;
-    if (Exercises.isCardio) {
-      Exercises.sets.forEach((set) {
+    if (exercises.isCardio) {
+      exercises.sets.forEach((set) {
         cardioValueSec = cardioValueSec + set.reps as int;
       });
     }
@@ -1947,7 +1947,7 @@ class FeedCardState extends State<FeedCard> {
             Expanded(
               child: Container(
                 child: Text(
-                  Exercises.name,
+                  exercises.name,
                   textScaler: TextScaler.linear(1.3),
                   style: TextStyle(color: Theme.of(context).primaryColorLight),
                 ),
@@ -1956,7 +1956,7 @@ class FeedCardState extends State<FeedCard> {
             SizedBox(
               width: 50,
               child: Text(
-                Exercises.sets.length.toString(),
+                exercises.sets.length.toString(),
                 textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
                 textAlign: TextAlign.center,
@@ -1965,11 +1965,11 @@ class FeedCardState extends State<FeedCard> {
             SizedBox(
               width: 70,
               child: Text(
-                Exercises.isCardio
+                exercises.isCardio
                     ? cardioValueSec > 60
                         ? "${cardioValueSec ~/ 60}분"
                         : "$cardioValueSec초"
-                    : Exercises.onerm.toStringAsFixed(1),
+                    : exercises.onerm.toStringAsFixed(1),
                 textScaler: TextScaler.linear(1.3),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
                 textAlign: TextAlign.center,
@@ -1981,7 +1981,7 @@ class FeedCardState extends State<FeedCard> {
     );
   }
 
-  void _showLikeFreindBottomSheet(dynamic SDBdata) {
+  void _showLikeFreindBottomSheet(dynamic sdbData) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -2022,11 +2022,11 @@ class FeedCardState extends State<FeedCard> {
                                 physics: const NeverScrollableScrollPhysics(),
                                 shrinkWrap: true,
                                 itemBuilder:
-                                    (BuildContext _context, int index) {
+                                    (BuildContext _, int index) {
                                   var userLikesEmail = _userProvider
                                       .userFriendsAll.userdatas
                                       .where((user) =>
-                                          user.email == SDBdata.like[index])
+                                          user.email == sdbData.like[index])
                                       .toList()[0];
                                   return Padding(
                                       padding: const EdgeInsets.symmetric(
@@ -2102,7 +2102,7 @@ class FeedCardState extends State<FeedCard> {
                                           ]));
                                 },
                                 separatorBuilder:
-                                    (BuildContext _context, int index) {
+                                    (BuildContext _, int index) {
                                   return Container(
                                     alignment: Alignment.center,
                                     height: 0.3,
@@ -2113,7 +2113,7 @@ class FeedCardState extends State<FeedCard> {
                                     ),
                                   );
                                 },
-                                itemCount: SDBdata.like.length))),
+                                itemCount: sdbData.like.length))),
                   ],
                 ));
           },

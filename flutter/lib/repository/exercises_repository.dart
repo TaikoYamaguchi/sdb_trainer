@@ -7,9 +7,9 @@ import 'package:sdb_trainer/src/utils/app_storage.dart';
 class ExercisesRepository {
   static Future<String> _loadExercisesdataFromServer() async {
     const storage = appStorage;
-    String? user_email = await storage.read(key: "sdb_email");
+    String? userEmail = await storage.read(key: "sdb_email");
     var url =
-        Uri.parse("${LocalHost.getLocalHost()}/api/exercise/${user_email!}");
+        Uri.parse("${LocalHost.getLocalHost()}/api/exercise/${userEmail!}");
     var response = await http.get(url);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.

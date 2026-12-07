@@ -254,15 +254,15 @@ class _ProfileState extends State<Profile> {
                         ])))),
         GestureDetector(
             onTap: () {
-              const _appStoreURL =
+              const appStoreURL =
                   "https://apps.apple.com/kr/app/supero/id6444859542";
-              const _playStoreURL =
+              const playStoreURL =
                   "https://play.google.com/store/apps/details?id=com.tk_lck.supero";
 
               displayShareAlert(
                   context,
                   "Supero에서 같이 운동해요💪\n\n운동과 기록도 하고 무게도 올리고 공유 할 수 있어요😁\n\n아래 눌러서 설치해요",
-                  "- PlayStore : $_playStoreURL \n\n- AppStore : $_appStoreURL");
+                  "- PlayStore : $playStoreURL \n\n- AppStore : $appStoreURL");
             },
             child: Container(
                 width: MediaQuery.of(context).size.width,

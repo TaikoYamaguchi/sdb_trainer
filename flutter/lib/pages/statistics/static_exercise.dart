@@ -290,7 +290,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
           Flexible(
             child: ListView.separated(
                 shrinkWrap: true,
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   weightController.add(TextEditingController());
                   repsController.add(TextEditingController());
                   return Container(
@@ -457,7 +457,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                         ),
                       ));
                 },
-                separatorBuilder: (BuildContext _context, int index) {
+                separatorBuilder: (BuildContext _, int index) {
                   return Container(
                     alignment: Alignment.center,
                     height: 0.5,
@@ -555,10 +555,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
           Flexible(
             child: ListView.separated(
                 shrinkWrap: true,
-                itemBuilder: (BuildContext _context, int index) {
+                itemBuilder: (BuildContext _, int index) {
                   weightController.add(TextEditingController());
                   repsController.add(TextEditingController());
-                  Duration _time =
+                  Duration time =
                       Duration(seconds: widget.exercise.sets[index].reps);
                   return Container(
                       padding: const EdgeInsets.only(right: 10),
@@ -666,7 +666,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                         context: context,
                                         builder: (BuildContext context) {
                                           return _buildContainer(
-                                              _timerPicker(_time, index));
+                                              _timerPicker(time, index));
                                         });
                                   },
                                   child: Column(
@@ -675,7 +675,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                         padding: const EdgeInsets.only(
                                             top: 8, bottom: 8),
                                         child: Text(
-                                          "${_time.inHours.toString().length == 1 ? "0${_time.inHours}" : _time.inHours}:${_time.inMinutes.remainder(60).toString().length == 1 ? "0${_time.inMinutes.remainder(60)}" : _time.inMinutes.remainder(60)}:${_time.inSeconds.remainder(60).toString().length == 1 ? "0${_time.inSeconds.remainder(60)}" : _time.inSeconds.remainder(60)}",
+                                          "${time.inHours.toString().length == 1 ? "0${time.inHours}" : time.inHours}:${time.inMinutes.remainder(60).toString().length == 1 ? "0${time.inMinutes.remainder(60)}" : time.inMinutes.remainder(60)}:${time.inSeconds.remainder(60).toString().length == 1 ? "0${time.inSeconds.remainder(60)}" : time.inSeconds.remainder(60)}",
                                           style: TextStyle(
                                             fontSize:
                                                 _themeProvider.userFontSize *
@@ -695,7 +695,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                         ),
                       ));
                 },
-                separatorBuilder: (BuildContext _context, int index) {
+                separatorBuilder: (BuildContext _, int index) {
                   return Container(
                     alignment: Alignment.center,
                     height: 0.5,

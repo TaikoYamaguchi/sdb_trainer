@@ -467,13 +467,13 @@ class _SignUpPageState extends State<SignUpPage> {
                           context: context,
                           removeTop: true,
                           child: ListView.separated(
-                              itemBuilder: (BuildContext _context, int index) {
+                              itemBuilder: (BuildContext _, int index) {
                                 return Center(
                                     child: _exerciseWidget(
                                         exerciseList[index], index));
                               },
                               separatorBuilder:
-                                  (BuildContext _context, int index) {
+                                  (BuildContext _, int index) {
                                 return Container(
                                   alignment: Alignment.center,
                                   height: 0.5,
@@ -496,10 +496,10 @@ class _SignUpPageState extends State<SignUpPage> {
                 ])));
   }
 
-  Widget _exerciseWidget(dynamic Exercises, dynamic index) {
+  Widget _exerciseWidget(dynamic exercises, dynamic index) {
     _onermController.add(TextEditingController(text: ""));
     _goalController
-        .add(TextEditingController(text: Exercises.goal.toStringAsFixed(1)));
+        .add(TextEditingController(text: exercises.goal.toStringAsFixed(1)));
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
@@ -509,7 +509,7 @@ class _SignUpPageState extends State<SignUpPage> {
             SizedBox(
               width: 120,
               child: Text(
-                Exercises.name,
+                exercises.name,
                 textScaler: TextScaler.linear(1.5),
                 style: TextStyle(color: Theme.of(context).primaryColorLight),
               ),
@@ -533,7 +533,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             color: Theme.of(context).primaryColorLight,
                             width: 1.0),
                       ),
-                      hintText: Exercises.onerm.toStringAsFixed(1),
+                      hintText: exercises.onerm.toStringAsFixed(1),
                       hintStyle: TextStyle(
                           fontSize: 18,
                           color: Theme.of(context).primaryColorDark)),
@@ -568,7 +568,7 @@ class _SignUpPageState extends State<SignUpPage> {
                             color: Theme.of(context).primaryColorLight,
                             width: 1.0),
                       ),
-                      hintText: Exercises.goal.toStringAsFixed(1),
+                      hintText: exercises.goal.toStringAsFixed(1),
                       hintStyle: TextStyle(
                           fontSize: 18,
                           color: Theme.of(context).primaryColorLight)),
@@ -911,7 +911,7 @@ class _SignUpPageState extends State<SignUpPage> {
     if (isLoading) return;
     setState(() => isLoading = true);
     showToast("회원가입이 완료 중이니 기다려주세요");
-    DateTime _toDay = DateTime.now();
+    DateTime today = DateTime.now();
     try {
     final attempt = await AccountSessions.platform.begin();
     if (!mounted) { AccountSessions.platform.cancel(attempt); return; }
@@ -929,7 +929,7 @@ class _SignUpPageState extends State<SignUpPage> {
             userGender: _userGenderCtrl,
             bodyStats: [
               BodyStat(
-                  date: _toDay.toString(),
+                  date: today.toString(),
                   weight: double.parse(_userWeightCtrl.text),
                   weight_goal: double.parse(_userWeightCtrl.text),
                   height: double.parse(_userHeightCtrl.text),

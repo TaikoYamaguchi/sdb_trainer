@@ -229,8 +229,8 @@ class _FriendProfileState extends State<FriendProfile> {
         ));
   }
 
-  Widget _feedLikeButton(dynamic provider, dynamic User) {
-    bool isLiked = onIsLikedCheck(provider, User);
+  Widget _feedLikeButton(dynamic provider, dynamic user) {
+    bool isLiked = onIsLikedCheck(provider, user);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 0.0),
       child: TextButton(
@@ -244,7 +244,7 @@ class _FriendProfileState extends State<FriendProfile> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                  provider.userdata.email == User.email
+                  provider.userdata.email == user.email
                       ? "본 계정입니다"
                       : isLiked
                           ? "팔로잉 중 "
@@ -255,8 +255,8 @@ class _FriendProfileState extends State<FriendProfile> {
           ),
         ),
         onPressed: () {
-          if (provider.userdata.email != User.email) {
-            onLikeButtonTapped(isLiked, User);
+          if (provider.userdata.email != user.email) {
+            onLikeButtonTapped(isLiked, user);
           }
         },
       ),
@@ -302,7 +302,7 @@ class _FriendProfileState extends State<FriendProfile> {
                           child: ListView.separated(
                               physics: const NeverScrollableScrollPhysics(),
                               shrinkWrap: true,
-                              itemBuilder: (BuildContext _context, int index) {
+                              itemBuilder: (BuildContext _, int index) {
                                 var userLikesEmail = _userProvider
                                     .userFriendsAll.userdatas
                                     .where((user) => user.email == users[index])
@@ -376,7 +376,7 @@ class _FriendProfileState extends State<FriendProfile> {
                                         ]));
                               },
                               separatorBuilder:
-                                  (BuildContext _context, int index) {
+                                  (BuildContext _, int index) {
                                 return Container(
                                   alignment: Alignment.center,
                                   height: 0.3,
@@ -434,7 +434,7 @@ Widget _feedCardList(dynamic context) {
         try {
           return provider.historydataUserEmail.sdbdatas.isEmpty != true
               ? ListView.separated(
-                  itemBuilder: (BuildContext _context, int index) {
+                  itemBuilder: (BuildContext _, int index) {
                     if (index < provider.historydataUserEmail.sdbdatas.length) {
                       return Center(
                           child: provider.historydataUserEmail.sdbdatas[index]
@@ -459,7 +459,7 @@ Widget _feedCardList(dynamic context) {
                     }
                   },
                   physics: const NeverScrollableScrollPhysics(),
-                  separatorBuilder: (BuildContext _context, int index) {
+                  separatorBuilder: (BuildContext _, int index) {
                     return Container(
                       alignment: Alignment.center,
                       height: 0,

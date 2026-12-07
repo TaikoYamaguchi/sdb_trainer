@@ -480,7 +480,7 @@ class _AppState extends State<App> {
   }
 
   void recordExercise_plan() {
-    var exercise_all = _workoutProvider
+    var exerciseAll = _workoutProvider
         .workoutdata
         .routinedatas[_routinetimeProvider.nowonrindex]
         .exercises[0]
@@ -490,8 +490,8 @@ class _AppState extends State<App> {
             .exercises[0]
             .progress]
         .exercises;
-    for (int n = 0; n < exercise_all.length; n++) {
-      var recordedsets = exercise_all[n].sets.where((sets) {
+    for (int n = 0; n < exerciseAll.length; n++) {
+      var recordedsets = exerciseAll[n].sets.where((sets) {
         return (sets.ischecked as bool && sets.weight != 0);
       }).toList();
       double monerm = 0;
@@ -507,10 +507,10 @@ class _AppState extends State<App> {
       }
       var eachex = _exProvider.exercisesdata.exercises[_exProvider
           .exercisesdata.exercises
-          .indexWhere((element) => element.name == exercise_all[n].name)];
+          .indexWhere((element) => element.name == exerciseAll[n].name)];
       if (!recordedsets.isEmpty) {
         exerciseList.add(hisdata.Exercises(
-            name: exercise_all[n].name,
+            name: exerciseAll[n].name,
             sets: recordedsets,
             onerm: monerm,
             goal: eachex.goal,
@@ -518,17 +518,17 @@ class _AppState extends State<App> {
             isCardio: eachex.category == "유산소" ? true : false));
       }
       if (monerm > eachex.onerm) {
-        modifyExercise(monerm, exercise_all[n].name);
+        modifyExercise(monerm, exerciseAll[n].name);
       }
     }
     _postExerciseCheck();
   }
 
   void recordExercise() {
-    var exercise_all = _workoutProvider
+    var exerciseAll = _workoutProvider
         .workoutdata.routinedatas[_routinetimeProvider.nowonrindex].exercises;
-    for (int n = 0; n < exercise_all.length; n++) {
-      var recordedsets = exercise_all[n].sets.where((sets) {
+    for (int n = 0; n < exerciseAll.length; n++) {
+      var recordedsets = exerciseAll[n].sets.where((sets) {
         return (sets.ischecked as bool && sets.weight != 0);
       }).toList();
       double monerm = 0;
@@ -544,10 +544,10 @@ class _AppState extends State<App> {
       }
       var eachex = _exProvider.exercisesdata.exercises[_exProvider
           .exercisesdata.exercises
-          .indexWhere((element) => element.name == exercise_all[n].name)];
+          .indexWhere((element) => element.name == exerciseAll[n].name)];
       if (!recordedsets.isEmpty) {
         exerciseList.add(hisdata.Exercises(
-            name: exercise_all[n].name,
+            name: exerciseAll[n].name,
             sets: recordedsets,
             onerm: monerm,
             goal: eachex.goal,
@@ -556,7 +556,7 @@ class _AppState extends State<App> {
       }
 
       if (monerm > eachex.onerm) {
-        modifyExercise(monerm, exercise_all[n].name);
+        modifyExercise(monerm, exerciseAll[n].name);
       }
     }
     _postExerciseCheck();

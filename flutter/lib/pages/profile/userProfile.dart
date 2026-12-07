@@ -32,9 +32,9 @@ class _UserProfileState extends State<UserProfile> {
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _PopProvider = Provider.of<PopProvider>(context, listen: false);
-    return Consumer<PopProvider>(builder: (Builder, provider, child) {
-      bool _popable = provider.isprostacking;
-      _popable == false
+    return Consumer<PopProvider>(builder: (_, provider, child) {
+      bool canPop = provider.isprostacking;
+      canPop == false
           ? null
           : [
               provider.profilestackdown(),

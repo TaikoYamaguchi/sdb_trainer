@@ -204,7 +204,7 @@ class _InterviewState extends State<Interview> {
                           ),
                           ListView.separated(
                               controller: _pageController,
-                              itemBuilder: (BuildContext _context, int index) {
+                              itemBuilder: (BuildContext _, int index) {
                                 if (index < _interviewDatas.length) {
                                   return SizedBox(
                                     width: MediaQuery.of(context).size.width,
@@ -469,7 +469,7 @@ class _InterviewState extends State<Interview> {
                                 }
                               },
                               separatorBuilder:
-                                  (BuildContext _context, int index) {
+                                  (BuildContext _, int index) {
                                 return Container(
                                   alignment: Alignment.center,
                                   height: 0,
@@ -1325,19 +1325,19 @@ class _InterviewState extends State<Interview> {
     }
   }
 
-  Widget _commentContent(dynamic InterviewData) {
-    var _commentListbyId = _historyProvider.commentAll.comments
-        .where((comment) => comment.reply_id == InterviewData.id)
+  Widget _commentContent(dynamic interviewData) {
+    var commentListById = _historyProvider.commentAll.comments
+        .where((comment) => comment.reply_id == interviewData.id)
         .toList();
     return ListView.separated(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (BuildContext _context, int index) {
+        itemBuilder: (BuildContext _, int index) {
           return Padding(
               padding: const EdgeInsets.all(4.0),
-              child: _commentContentCore(_commentListbyId[index]));
+              child: _commentContentCore(commentListById[index]));
         },
-        separatorBuilder: (BuildContext _context, int index) {
+        separatorBuilder: (BuildContext _, int index) {
           return Container(
             alignment: Alignment.center,
             height: 0.3,
@@ -1348,14 +1348,14 @@ class _InterviewState extends State<Interview> {
             ),
           );
         },
-        itemCount: _commentListbyId.length);
+        itemCount: commentListById.length);
   }
 
-  Widget _commentContentCore(dynamic Comment) {
+  Widget _commentContentCore(dynamic comment) {
     User user = _userProvider.userFriendsAll.userdatas
-        .where((user) => user.email == Comment.writer_email)
+        .where((user) => user.email == comment.writer_email)
         .toList()[0];
-    return _userProvider.userdata.dislike.contains(Comment.writer_email)
+    return _userProvider.userdata.dislike.contains(comment.writer_email)
         ? Container(
             child: const Padding(
                 padding: EdgeInsets.only(left: 4.0),
@@ -1406,10 +1406,10 @@ class _InterviewState extends State<Interview> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(Comment.writer_nickname,
+                                Text(comment.writer_nickname,
                                     textScaler: TextScaler.linear(1.0),
                                     style: const TextStyle(color: Colors.grey)),
-                                Text(Comment.content,
+                                Text(comment.content,
                                     textScaler: TextScaler.linear(1.1),
                                     style: TextStyle(
                                         color: Theme.of(context)
@@ -1425,7 +1425,7 @@ class _InterviewState extends State<Interview> {
                 GestureDetector(
                   onTapDown: _storePosition,
                   onTap: () {
-                    _userProvider.userdata.email == Comment.writer_email
+                    _userProvider.userdata.email == comment.writer_email
                         ? showMenu(
                             context: context,
                             position: RelativeRect.fromRect(
@@ -1435,7 +1435,7 @@ class _InterviewState extends State<Interview> {
                                 PopupMenuItem(
                                     onTap: () async {
                                           try {
-                                            await _historyProvider.deleteConfirmedComment(Comment);
+                                            await _historyProvider.deleteConfirmedComment(comment);
                                           } catch (_) {
                                             if (mounted) {
                                               ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('삭제 결과를 확인할 수 없습니다.')));
@@ -1466,7 +1466,7 @@ class _InterviewState extends State<Interview> {
                                       Future<void>.delayed(
                                           const Duration(), // OR const Duration(milliseconds: 500),
                                           () => _displayDislikeAlert(
-                                              Comment.writer_email));
+                                              comment.writer_email));
                                     },
                                     padding: const EdgeInsets.all(0.0),
                                     child: ListTile(
@@ -1492,7 +1492,7 @@ class _InterviewState extends State<Interview> {
               ]);
   }
 
-  Widget _commentTextInput(dynamic Interview, StateSetter setState) {
+  Widget _commentTextInput(dynamic interview, StateSetter setState) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
@@ -1545,13 +1545,13 @@ class _InterviewState extends State<Interview> {
                   onTap: () {
                     _historyProvider.addCommentAll(Comment(
                         history_id: 0,
-                        reply_id: Interview.id,
+                        reply_id: interview.id,
                         writer_email: _userProvider.userdata.email,
                         writer_nickname: _userProvider.userdata.nickname,
                         content: _commentInputCtrl.text));
                     CommentCreate(
                             history_id: 0,
-                            reply_id: Interview.id,
+                            reply_id: interview.id,
                             writer_email: _userProvider.userdata.email,
                             writer_nickname: _userProvider.userdata.nickname,
                             content: _commentInputCtrl.text)

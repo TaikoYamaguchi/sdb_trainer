@@ -128,8 +128,8 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     } else {
       suggestions2 = _exProvider.exercisesdata.exercises.where((exercise) {
         var extarget = Set.from(exercise.target);
-        var query_s = Set.from(tags);
-        return (query_s.intersection(extarget).isNotEmpty);
+        var queryS = Set.from(tags);
+        return (queryS.intersection(extarget).isNotEmpty);
       }).toList();
     }
 
@@ -512,7 +512,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
       return ListView.separated(
           physics: const NeverScrollableScrollPhysics(),
           padding: const EdgeInsets.symmetric(horizontal: 2),
-          itemBuilder: (BuildContext _context, int index) {
+          itemBuilder: (BuildContext _, int index) {
             if (index == 0) {
               top = 20;
               bottom = 0;
@@ -523,15 +523,15 @@ class _ExerciseFilterState extends State<ExerciseFilter>
               top = 0;
               bottom = 0;
             }
-            dynamic _exImage;
+            dynamic exImage;
             try {
-              _exImage = extra_completely_new_Ex[
+              exImage = extra_completely_new_Ex[
                       extra_completely_new_Ex.indexWhere(
                           (element) => element.name == exuniq[index].name)]
                   .image;
-              _exImage ??= "";
+              exImage ??= "";
             } catch (e) {
-              _exImage = "";
+              exImage = "";
             }
 
             return GestureDetector(
@@ -564,9 +564,9 @@ class _ExerciseFilterState extends State<ExerciseFilter>
                           vertical: 12.0, horizontal: 4.0),
                       child: Row(
                         children: [
-                          _exImage != ""
+                          exImage != ""
                               ? Image.asset(
-                                  _exImage,
+                                  exImage,
                                   height: 48,
                                   width: 48,
                                   fit: BoxFit.cover,
@@ -597,7 +597,7 @@ class _ExerciseFilterState extends State<ExerciseFilter>
               ),
             );
           },
-          separatorBuilder: (BuildContext _context, int index) {
+          separatorBuilder: (BuildContext _, int index) {
             return Container(
               alignment: Alignment.center,
               height: 0.5,
@@ -702,8 +702,8 @@ class _ExerciseFilterState extends State<ExerciseFilter>
     _PopProvider = Provider.of<PopProvider>(context, listen: false);
 
     return Consumer<PopProvider>(builder: (builder, provider, child) {
-      bool _popable = provider.issearchstacking;
-      _popable == false
+      bool canPop = provider.issearchstacking;
+      canPop == false
           ? null
           : [
               provider.searchstackdown(),
