@@ -1,57 +1,68 @@
 {
-  "owner": "u5-backout-8fb05544e4657f564c7d",
+  "owner": "u5-backout-e7370b432aa07fb0ef58",
   "old_worker": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
   "old_server": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
   "server": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
-  "worker": "sha256:49e351fc25702a31e8ef071b4365efa58b0d2b7d8b946933b6492ae1bb23c29a",
-  "original_id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-  "pre_backup_sha256": "c61d44d2010efe288df01ce3e60cb968f35e1919914cbf77d0159800cd34ffe9",
+  "worker": "sha256:462bcc95cad0936d364b079638b0b985e129c9527e9f1597d26dc9d98edee480",
+  "original_id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+  "pre_backup_sha256": "90306b793288c0e349f34a66c619a3a50e24ed38da4e214544af3d19f8a444f0",
   "unconverted_exit": "1",
-  "preserved_sha256": "6d19c5a8ba5b67e433fb76914d02c9b9bbbbf3e0b69a5b3dcc4ef5fd8bd0dd1b",
+  "preserved_sha256": "85497de9bcfcb3b76f26455435106c49263fdc39a2e4e176ac846aef17a6f987",
   "candidate_legacy": [
     {
       "event": "reserved",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959562.307223676,
-      "pid": 38,
-      "tag": "bc36064f-d6d9-4daf-95d7-f04912f51f70",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.063119614,
+      "pid": 37,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8",
       "type": "application/json"
     },
     {
       "event": "attempt",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959562.308097707,
-      "pid": 40,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.063869856,
+      "pid": 39,
       "retries": 0,
       "redelivered": false,
       "eta": null
     },
     {
       "event": "outcome",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959562.30851885,
-      "pid": 40,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.0642345,
+      "pid": 39,
       "state": "SUCCESS",
       "result": "test task returns original"
     },
     {
       "event": "ack",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959562.309465105,
-      "pid": 38,
-      "tag": "bc36064f-d6d9-4daf-95d7-f04912f51f70"
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.064942455,
+      "pid": 37,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8"
     }
   ],
+  "truncated_tail": {
+    "id": "29f50117-f76f-4bf1-98af-181146941689",
+    "previous_ready": [],
+    "source_bytes": 2993,
+    "copied_bytes": 2736,
+    "corrupt_sha256": "6a94edb5012e19299fd487b0ea4690187a453152c2ec944cb9f76c419046e819",
+    "previous_repaired_bytes": 1961,
+    "retained_sha256": "6a94edb5012e19299fd487b0ea4690187a453152c2ec944cb9f76c419046e819",
+    "file": "appendonly.aof.1.incr.aof",
+    "strict_exit": "1"
+  },
   "partial_manifest": {
-    "id": "2bca7384-83cd-43a4-b7b6-5339d11f9fd4",
+    "id": "29f50117-f76f-4bf1-98af-181146941689",
     "previous_ready": [
-      "963d2fdc-817c-4fe9-8704-9164fb7965a2"
+      "d2fe5a0a-e46c-41c3-802b-0e154ccccd70"
     ],
     "prior_revision": "d0e9387e",
     "rejected_exit": "1",
     "dangling_exit": "1",
     "retained_segments": {
-      "appendonly.aof.1.incr.aof": "e9fc0c080638828a9fc3ca68c5591d703b89f43ba3ff0dcafa63b7581f79596f"
+      "appendonly.aof.1.incr.aof": "ea322d7dadb29f8c5b714d07658205f263b5763e6131b0469564f01428ec61fc"
     },
     "intact_manifest": [
       "file appendonly.aof.1.base.rdb seq 1 type b",
@@ -60,51 +71,51 @@
     "intact_control": [
       {
         "event": "reserved",
-        "id": "2bca7384-83cd-43a4-b7b6-5339d11f9fd4",
-        "time": 10959567.620145448,
-        "pid": 65,
-        "tag": "283c4039-1a69-4284-b6c3-c1ccc7a5e0e1",
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.544661043,
+        "pid": 71,
+        "tag": "34045242-7c9b-4d4e-a373-a9028b66be13",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "2bca7384-83cd-43a4-b7b6-5339d11f9fd4",
-        "time": 10959567.620945096,
-        "pid": 67,
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.545479648,
+        "pid": 73,
         "retries": 0,
         "redelivered": false,
         "eta": null
       },
       {
         "event": "outcome",
-        "id": "2bca7384-83cd-43a4-b7b6-5339d11f9fd4",
-        "time": 10959567.621346207,
-        "pid": 67,
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.545893395,
+        "pid": 73,
         "state": "SUCCESS",
         "result": "test task returns incremental queue"
       },
       {
         "event": "ack",
-        "id": "2bca7384-83cd-43a4-b7b6-5339d11f9fd4",
-        "time": 10959567.62214125,
-        "pid": 65,
-        "tag": "283c4039-1a69-4284-b6c3-c1ccc7a5e0e1"
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.546851791,
+        "pid": 71,
+        "tag": "34045242-7c9b-4d4e-a373-a9028b66be13"
       }
     ]
   },
   "restored_legacy": [
     {
       "event": "reserved",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959571.037394725,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.98157547,
       "pid": 43,
-      "tag": "bc36064f-d6d9-4daf-95d7-f04912f51f70",
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8",
       "type": "application/json"
     },
     {
       "event": "attempt",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959571.042949056,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.985883772,
       "pid": 45,
       "retries": 0,
       "redelivered": false,
@@ -112,18 +123,18 @@
     },
     {
       "event": "outcome",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959571.04334426,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.986313572,
       "pid": 45,
       "state": "SUCCESS",
       "result": "test task returns original"
     },
     {
       "event": "ack",
-      "id": "963d2fdc-817c-4fe9-8704-9164fb7965a2",
-      "time": 10959571.043879975,
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.986864746,
       "pid": 43,
-      "tag": "bc36064f-d6d9-4daf-95d7-f04912f51f70"
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8"
     }
   ],
   "old_registry": {
@@ -131,18 +142,18 @@
       "events": [
         {
           "event": "reserved",
-          "id": "0b387d0d-77f2-4de5-82be-442d28e9866f",
-          "time": 10959574.34082398,
+          "id": "a7d8e54f-b013-41e5-abca-5afeb5c73214",
+          "time": 10960722.261753336,
           "pid": 52,
-          "tag": "33bdf645-0904-4013-9410-8c0eb9f0ea94",
+          "tag": "35a10c16-342a-4770-8438-b729d1d0dfd5",
           "type": "application/json"
         },
         {
           "event": "reject",
-          "id": "0b387d0d-77f2-4de5-82be-442d28e9866f",
-          "time": 10959574.341953857,
+          "id": "a7d8e54f-b013-41e5-abca-5afeb5c73214",
+          "time": 10960722.26294438,
           "pid": 52,
-          "tag": "33bdf645-0904-4013-9410-8c0eb9f0ea94",
+          "tag": "35a10c16-342a-4770-8438-b729d1d0dfd5",
           "requeue": false
         }
       ],
@@ -156,18 +167,18 @@
       "events": [
         {
           "event": "reserved",
-          "id": "11774424-c4ed-4e44-96c4-4f8391db4b55",
-          "time": 10959577.640344864,
+          "id": "6b75d6d8-7000-4e04-9d7d-0c7f79afc33a",
+          "time": 10960725.466657583,
           "pid": 61,
-          "tag": "b2b26434-87b8-46c0-b936-a2dc7b190b50",
+          "tag": "9ede2059-31be-4c2e-8a8a-2b33c371ef4a",
           "type": "application/json"
         },
         {
           "event": "reject",
-          "id": "11774424-c4ed-4e44-96c4-4f8391db4b55",
-          "time": 10959577.641233368,
+          "id": "6b75d6d8-7000-4e04-9d7d-0c7f79afc33a",
+          "time": 10960725.467359675,
           "pid": 61,
-          "tag": "b2b26434-87b8-46c0-b936-a2dc7b190b50",
+          "tag": "9ede2059-31be-4c2e-8a8a-2b33c371ef4a",
           "requeue": false
         }
       ],

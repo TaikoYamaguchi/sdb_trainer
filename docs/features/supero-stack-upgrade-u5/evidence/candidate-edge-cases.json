@@ -1,6 +1,6 @@
 {
-  "candidate": "7968b187460fa6959ec9eeae9076c24b490dd952",
-  "project": "supero_u0_83f2d1242056",
+  "candidate": "131b58b9c02573f60d02f600e577e56a9346f3ad",
+  "project": "supero_u0_e50df6b0e5fa",
   "source_hashes": {
     "broker_trace.py": "18d9f917a2f27989bdbf0782851b471e3a9a50f3707c8e63e3fe43d16e08e3eb",
     "product_fixture.py": "234ceedccb78ca42925dc8720af275275e010643fb499bc501301aa144f4a621",
@@ -19,9 +19,9 @@
         5
       ]
     },
-    "postcommit_task": "2ce59fd6-2451-4529-9480-19a119c0089f",
-    "hard_limit_task": "6b64040a-9850-42a6-a815-23eaf3b5cda1",
-    "contended_task": "bef47be3-0da3-414a-900a-6406ce66b8a7",
+    "postcommit_task": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+    "hard_limit_task": "69498215-881c-419b-9e04-cfd9a9a05f95",
+    "contended_task": "c5dd55ba-b556-4acf-aa19-c78da18f73c2",
     "pending": [
       0,
       0,
@@ -34,21 +34,21 @@
           "kind": "history",
           "state": "suppressed",
           "reason": "source_ineligible",
-          "published": "2026-12-07 02:44:06.658509+00:00",
+          "published": "2026-12-07 03:03:05.807206+00:00",
           "recipient": 2,
           "slots": [
             {
               "slot": 1,
               "outcome": "retryable",
               "reason": "http_429",
-              "reserved": "2026-12-07 02:43:05.079549+00:00",
-              "observed": "2026-12-07 02:43:05.113783+00:00"
+              "reserved": "2026-12-07 03:02:03.861378+00:00",
+              "observed": "2026-12-07 03:02:03.894383+00:00"
             }
           ]
         },
         "posts": [
           {
-            "time": 10959632.028955888,
+            "time": 10960778.317448052,
             "action": "reject",
             "payload": {
               "title": "edgehiddenauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -64,28 +64,28 @@
           "kind": "history",
           "state": "accepted",
           "reason": "acknowledged",
-          "published": "2026-12-07 02:44:08.664285+00:00",
+          "published": "2026-12-07 03:03:07.814213+00:00",
           "recipient": 5,
           "slots": [
             {
               "slot": 1,
               "outcome": "unknown",
               "reason": "worker_lost",
-              "reserved": "2026-12-07 02:43:01.400553+00:00",
-              "observed": "2026-12-07 02:43:07.144247+00:00"
+              "reserved": "2026-12-07 03:02:00.174902+00:00",
+              "observed": "2026-12-07 03:02:05.918072+00:00"
             },
             {
               "slot": 2,
               "outcome": "accepted",
               "reason": "acknowledged",
-              "reserved": "2026-12-07 02:44:08.669691+00:00",
-              "observed": "2026-12-07 02:44:11.719451+00:00"
+              "reserved": "2026-12-07 03:03:07.818836+00:00",
+              "observed": "2026-12-07 03:03:10.866664+00:00"
             }
           ]
         },
         "posts": [
           {
-            "time": 10959631.36458868,
+            "time": 10960777.679182444,
             "action": "kill_yes",
             "payload": {
               "title": "edgetimeoutauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -94,7 +94,7 @@
             "accepted": true
           },
           {
-            "time": 10959698.970118823,
+            "time": 10960845.289501892,
             "action": "ok",
             "payload": {
               "title": "edgetimeoutauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -117,14 +117,14 @@
               "slot": 1,
               "outcome": "accepted",
               "reason": "acknowledged",
-              "reserved": "2026-12-07 02:42:59.758615+00:00",
-              "observed": "2026-12-07 02:42:59.800135+00:00"
+              "reserved": "2026-12-07 03:01:58.437132+00:00",
+              "observed": "2026-12-07 03:01:58.475438+00:00"
             }
           ]
         },
         "posts": [
           {
-            "time": 10959626.589965247,
+            "time": 10960772.89826598,
             "action": "ok",
             "payload": {
               "title": "edgepostcommitauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -140,28 +140,28 @@
           "kind": "history",
           "state": "unknown",
           "reason": "http_404",
-          "published": "2026-12-07 02:44:06.658509+00:00",
+          "published": "2026-12-07 03:03:05.807206+00:00",
           "recipient": 11,
           "slots": [
             {
               "slot": 1,
               "outcome": "unknown",
               "reason": "transport",
-              "reserved": "2026-12-07 02:43:05.119127+00:00",
-              "observed": "2026-12-07 02:43:05.124317+00:00"
+              "reserved": "2026-12-07 03:02:03.901492+00:00",
+              "observed": "2026-12-07 03:02:03.907294+00:00"
             },
             {
               "slot": 2,
               "outcome": "permanent",
               "reason": "http_404",
-              "reserved": "2026-12-07 02:44:06.665207+00:00",
-              "observed": "2026-12-07 02:44:06.671146+00:00"
+              "reserved": "2026-12-07 03:03:05.815861+00:00",
+              "observed": "2026-12-07 03:03:05.822796+00:00"
             }
           ]
         },
         "posts": [
           {
-            "time": 10959632.039870333,
+            "time": 10960778.330749303,
             "action": "lost_yes",
             "payload": {
               "title": "edgelateinvalidauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -170,7 +170,7 @@
             "accepted": true
           },
           {
-            "time": 10959693.922079775,
+            "time": 10960840.245851329,
             "action": "invalid",
             "payload": {
               "title": "edgelateinvalidauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -186,21 +186,21 @@
           "kind": "history",
           "state": "accepted",
           "reason": "acknowledged",
-          "published": "2026-12-07 02:43:04.822943+00:00",
+          "published": "2026-12-07 03:02:03.611661+00:00",
           "recipient": 14,
           "slots": [
             {
               "slot": 1,
               "outcome": "accepted",
               "reason": "acknowledged",
-              "reserved": "2026-12-07 02:43:05.128154+00:00",
-              "observed": "2026-12-07 02:43:05.132659+00:00"
+              "reserved": "2026-12-07 03:02:03.914790+00:00",
+              "observed": "2026-12-07 03:02:03.921305+00:00"
             }
           ]
         },
         "posts": [
           {
-            "time": 10959632.047975523,
+            "time": 10960778.344190644,
             "action": "ok",
             "payload": {
               "title": "edgecontendedauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -214,124 +214,124 @@
     "trace": [
       {
         "event": "reserved",
-        "id": "bef47be3-0da3-414a-900a-6406ce66b8a7",
-        "time": 10959626.141673772,
-        "pid": 127,
-        "tag": "f8fa97e1-fa3c-42cb-a632-4f9624f1a5ca",
+        "id": "c5dd55ba-b556-4acf-aa19-c78da18f73c2",
+        "time": 10960772.440790216,
+        "pid": 129,
+        "tag": "69820f08-47c0-4fb2-8294-c8ef4489b147",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "bef47be3-0da3-414a-900a-6406ce66b8a7",
-        "time": 10959626.142510733,
-        "pid": 129,
+        "id": "c5dd55ba-b556-4acf-aa19-c78da18f73c2",
+        "time": 10960772.441775458,
+        "pid": 131,
         "retries": 0,
         "redelivered": false,
         "eta": null
       },
       {
         "event": "outcome",
-        "id": "bef47be3-0da3-414a-900a-6406ce66b8a7",
-        "time": 10959626.378331058,
-        "pid": 129,
+        "id": "c5dd55ba-b556-4acf-aa19-c78da18f73c2",
+        "time": 10960772.721478073,
+        "pid": 131,
         "state": "SUCCESS",
         "result": "busy"
       },
       {
         "event": "ack",
-        "id": "bef47be3-0da3-414a-900a-6406ce66b8a7",
-        "time": 10959626.380147992,
-        "pid": 127,
-        "tag": "f8fa97e1-fa3c-42cb-a632-4f9624f1a5ca"
+        "id": "c5dd55ba-b556-4acf-aa19-c78da18f73c2",
+        "time": 10960772.723251117,
+        "pid": 129,
+        "tag": "69820f08-47c0-4fb2-8294-c8ef4489b147"
       },
       {
         "event": "reserved",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959626.547694428,
-        "pid": 127,
-        "tag": "589c85cd-32c8-4775-a5c9-a29a1468cf15",
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960772.856637532,
+        "pid": 129,
+        "tag": "157126d0-9f7a-4d9e-9bf5-f72b9f32a314",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959626.548284266,
-        "pid": 129,
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960772.85729653,
+        "pid": 131,
         "retries": 0,
         "redelivered": false,
         "eta": null
       },
       {
         "event": "outcome",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959626.593948925,
-        "pid": 129,
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960772.903112924,
+        "pid": 131,
         "state": "SUCCESS",
         "result": "accepted"
       },
       {
         "event": "reserved",
-        "id": "6b64040a-9850-42a6-a815-23eaf3b5cda1",
-        "time": 10959628.081905464,
-        "pid": 132,
-        "tag": "d1ba5211-1f3b-4731-9baa-04635da733ca",
+        "id": "69498215-881c-419b-9e04-cfd9a9a05f95",
+        "time": 10960774.350430349,
+        "pid": 134,
+        "tag": "d191f659-6a3b-4e89-b117-7d8cf9a342c9",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "6b64040a-9850-42a6-a815-23eaf3b5cda1",
-        "time": 10959628.082864128,
-        "pid": 134,
+        "id": "69498215-881c-419b-9e04-cfd9a9a05f95",
+        "time": 10960774.351233095,
+        "pid": 136,
         "retries": 0,
         "redelivered": false,
         "eta": null
       },
       {
         "event": "outcome",
-        "id": "6b64040a-9850-42a6-a815-23eaf3b5cda1",
-        "time": 10959633.097513124,
-        "pid": 134,
+        "id": "69498215-881c-419b-9e04-cfd9a9a05f95",
+        "time": 10960779.38451862,
+        "pid": 136,
         "state": null,
         "result": "None"
       },
       {
         "event": "ack",
-        "id": "6b64040a-9850-42a6-a815-23eaf3b5cda1",
-        "time": 10959633.210426694,
-        "pid": 132,
-        "tag": "d1ba5211-1f3b-4731-9baa-04635da733ca"
+        "id": "69498215-881c-419b-9e04-cfd9a9a05f95",
+        "time": 10960779.486346183,
+        "pid": 134,
+        "tag": "d191f659-6a3b-4e89-b117-7d8cf9a342c9"
       },
       {
         "event": "reserved",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959717.09476554,
-        "pid": 132,
-        "tag": "589c85cd-32c8-4775-a5c9-a29a1468cf15",
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960863.368369007,
+        "pid": 134,
+        "tag": "157126d0-9f7a-4d9e-9bf5-f72b9f32a314",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959717.096630692,
-        "pid": 141,
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960863.371031936,
+        "pid": 143,
         "retries": 0,
         "redelivered": true,
         "eta": null
       },
       {
         "event": "outcome",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959717.102307232,
-        "pid": 141,
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960863.377137307,
+        "pid": 143,
         "state": "SUCCESS",
         "result": "inactive"
       },
       {
         "event": "ack",
-        "id": "2ce59fd6-2451-4529-9480-19a119c0089f",
-        "time": 10959717.104272736,
-        "pid": 132,
-        "tag": "589c85cd-32c8-4775-a5c9-a29a1468cf15"
+        "id": "e89d8222-0035-43ae-9e18-4bce7cea415a",
+        "time": 10960863.379098924,
+        "pid": 134,
+        "tag": "157126d0-9f7a-4d9e-9bf5-f72b9f32a314"
       }
     ]
   }

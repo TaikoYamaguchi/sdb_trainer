@@ -1,6 +1,6 @@
 {
-  "candidate": "7968b187460fa6959ec9eeae9076c24b490dd952",
-  "project": "supero_u0_d26625ba0ba6",
+  "candidate": "131b58b9c02573f60d02f600e577e56a9346f3ad",
+  "project": "supero_u0_d711f289f6db",
   "source_hashes": {
     "broker_trace.py": "18d9f917a2f27989bdbf0782851b471e3a9a50f3707c8e63e3fe43d16e08e3eb",
     "product_fixture.py": "234ceedccb78ca42925dc8720af275275e010643fb499bc501301aa144f4a621",
@@ -19,15 +19,15 @@
         "kind": "history",
         "state": "pending",
         "reason": "http_429",
-        "published": "2026-12-07 02:42:58.788509+00:00",
+        "published": "2026-12-07 03:01:56.932042+00:00",
         "recipient": 2,
         "slots": [
           {
             "slot": 1,
             "outcome": "retryable",
             "reason": "http_429",
-            "reserved": "2026-12-07 02:42:59.979985+00:00",
-            "observed": "2026-12-07 02:43:00.020852+00:00"
+            "reserved": "2026-12-07 03:01:58.082155+00:00",
+            "observed": "2026-12-07 03:01:58.126640+00:00"
           }
         ]
       },
@@ -35,14 +35,14 @@
         "kind": "comment",
         "state": "pending",
         "reason": null,
-        "published": "2026-12-07 02:42:58.788509+00:00",
+        "published": "2026-12-07 03:01:56.932042+00:00",
         "recipient": 1,
         "slots": [
           {
             "slot": 1,
             "outcome": "reserved",
             "reason": null,
-            "reserved": "2026-12-07 02:43:00.029043+00:00",
+            "reserved": "2026-12-07 03:01:58.138068+00:00",
             "observed": "None"
           }
         ]
@@ -51,7 +51,7 @@
         "kind": "mention",
         "state": "pending",
         "reason": null,
-        "published": "2026-12-07 02:42:58.788509+00:00",
+        "published": "2026-12-07 03:01:56.932042+00:00",
         "recipient": 3,
         "slots": []
       }
@@ -61,22 +61,22 @@
         "kind": "history",
         "state": "accepted",
         "reason": "acknowledged",
-        "published": "2026-12-07 02:44:00.206888+00:00",
+        "published": "2026-12-07 03:02:58.699288+00:00",
         "recipient": 2,
         "slots": [
           {
             "slot": 1,
             "outcome": "retryable",
             "reason": "http_429",
-            "reserved": "2026-12-07 02:42:59.979985+00:00",
-            "observed": "2026-12-07 02:43:00.020852+00:00"
+            "reserved": "2026-12-07 03:01:58.082155+00:00",
+            "observed": "2026-12-07 03:01:58.126640+00:00"
           },
           {
             "slot": 2,
             "outcome": "accepted",
             "reason": "acknowledged",
-            "reserved": "2026-12-07 02:44:00.225638+00:00",
-            "observed": "2026-12-07 02:44:00.230618+00:00"
+            "reserved": "2026-12-07 03:02:58.720094+00:00",
+            "observed": "2026-12-07 03:02:58.726471+00:00"
           }
         ]
       },
@@ -84,15 +84,15 @@
         "kind": "comment",
         "state": "accepted",
         "reason": "acknowledged",
-        "published": "2026-12-07 02:42:58.788509+00:00",
+        "published": "2026-12-07 03:01:56.932042+00:00",
         "recipient": 1,
         "slots": [
           {
             "slot": 1,
             "outcome": "accepted",
             "reason": "acknowledged",
-            "reserved": "2026-12-07 02:43:00.029043+00:00",
-            "observed": "2026-12-07 02:43:00.050122+00:00"
+            "reserved": "2026-12-07 03:01:58.138068+00:00",
+            "observed": "2026-12-07 03:01:58.155642+00:00"
           }
         ]
       },
@@ -100,15 +100,15 @@
         "kind": "mention",
         "state": "accepted",
         "reason": "acknowledged",
-        "published": "2026-12-07 02:42:58.788509+00:00",
+        "published": "2026-12-07 03:01:56.932042+00:00",
         "recipient": 3,
         "slots": [
           {
             "slot": 1,
             "outcome": "accepted",
             "reason": "acknowledged",
-            "reserved": "2026-12-07 02:43:00.063777+00:00",
-            "observed": "2026-12-07 02:43:00.117188+00:00"
+            "reserved": "2026-12-07 03:01:58.163284+00:00",
+            "observed": "2026-12-07 03:01:58.169115+00:00"
           }
         ]
       }
@@ -116,7 +116,7 @@
     "posts": {
       "drainfollower": [
         {
-          "time": 10959626.810781464,
+          "time": 10960772.549569132,
           "action": "reject",
           "payload": {
             "title": "drainauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -125,7 +125,7 @@
           "accepted": false
         },
         {
-          "time": 10959687.371165097,
+          "time": 10960833.149635304,
           "action": "ok",
           "payload": {
             "title": "drainauthor\ub2d8\uc774 \uc6b4\ub3d9\uc744 \uc644\ub8cc\ud588\uc5b4\uc694",
@@ -136,7 +136,7 @@
       ],
       "drainauthor": [
         {
-          "time": 10959626.837605463,
+          "time": 10960772.577833803,
           "action": "ok",
           "payload": {
             "title": "drainwriter\ub2d8\uc774 \ub313\uae00\uc744 \ub2ec\uc558\uc5b4\uc694",
@@ -147,7 +147,7 @@
       ],
       "drainwriter": [
         {
-          "time": 10959626.907284208,
+          "time": 10960772.5922824,
           "action": "ok",
           "payload": {
             "title": "drainwriter\ub2d8\uc774 \ub2f5\uae00\uc744 \ub2ec\uc558\uc5b4\uc694",
@@ -165,31 +165,31 @@
     "observed_acks": [
       {
         "event": "ack",
-        "id": "f6634b96-35f0-42dc-9464-36de0ea965ae",
-        "time": 10959626.817277016,
+        "id": "4412f699-73cb-47c8-93d2-0d6f197af0dd",
+        "time": 10960772.558138257,
         "pid": 127,
-        "tag": "304aed4d-52e0-47ff-9e45-60c4c398bdcc"
+        "tag": "8d1ecb7f-1da1-4d55-9762-cd8bb77ec84a"
       },
       {
         "event": "ack",
-        "id": "1ab6e795-2fe0-45a3-bc95-793f21c65abe",
-        "time": 10959626.849624775,
+        "id": "61ef39dc-5c88-49ea-8525-83fbf8a70bb7",
+        "time": 10960772.583101356,
         "pid": 127,
-        "tag": "eae59a2f-8d2d-4452-be6f-7e0819000229"
+        "tag": "6fa8ff9a-0a6e-4d64-a31a-6d40fc9e01e1"
       },
       {
         "event": "ack",
-        "id": "1e52f881-b6ef-4544-8bc5-0eac0e035d7d",
-        "time": 10959626.915609745,
+        "id": "e454bc8e-23fd-40a7-b032-ce33c3a0eca2",
+        "time": 10960772.5949163,
         "pid": 127,
-        "tag": "640ebc79-8ba0-417b-a910-8a1f4efdc2c4"
+        "tag": "f77b733d-fd72-4dad-adbe-66ee8d7fe658"
       },
       {
         "event": "ack",
-        "id": "ee932c7a-dc11-4888-bf54-e92fa70ff370",
-        "time": 10959687.37359902,
+        "id": "160722b0-dd7e-424a-aad2-304b7ba9d98f",
+        "time": 10960833.152511459,
         "pid": 127,
-        "tag": "b2666672-7b7b-423c-b972-484134ed52ce"
+        "tag": "7f125810-6a62-4cc2-b758-a3545047fa13"
       }
     ]
   }

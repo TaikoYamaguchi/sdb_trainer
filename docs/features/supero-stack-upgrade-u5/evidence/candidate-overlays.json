@@ -1,77 +1,77 @@
 {
   "devdeadamb": {
     "old_processes": [
-      "2096241             Mon Dec 7 11:42:57 2026",
-      "2096306             Mon Dec 7 11:42:57 2026",
-      "2096307             Mon Dec 7 11:42:57 2026",
-      "2096419             Mon Dec 7 11:42:58 2026"
+      "2137640             Mon Dec 7 12:01:54 2026",
+      "2137770             Mon Dec 7 12:01:55 2026",
+      "2137772             Mon Dec 7 12:01:55 2026",
+      "2137804             Mon Dec 7 12:01:55 2026"
     ],
     "new_processes": [
-      "2097956             Mon Dec 7 11:43:14 2026",
-      "2097969             Mon Dec 7 11:43:14 2026",
-      "2097970             Mon Dec 7 11:43:14 2026",
-      "2097975             Mon Dec 7 11:43:14 2026"
+      "2139496             Mon Dec 7 12:02:13 2026",
+      "2139511             Mon Dec 7 12:02:13 2026",
+      "2139512             Mon Dec 7 12:02:13 2026",
+      "2139514             Mon Dec 7 12:02:14 2026"
     ],
-    "old_namespace": "pid:[4026532709]",
-    "new_namespace": "pid:[4026532709]",
+    "old_namespace": "pid:[4026533689]",
+    "new_namespace": "pid:[4026533689]",
     "row": {
       "kind": "history",
       "state": "accepted",
       "reason": "acknowledged",
-      "published": "2026-12-07 02:44:17.804272+00:00",
+      "published": "2026-12-07 03:03:16.949861+00:00",
       "recipient": 2,
       "slots": [
         {
           "slot": 1,
           "outcome": "unknown",
           "reason": "worker_lost",
-          "reserved": "2026-12-07 02:43:02.596463+00:00",
-          "observed": "2026-12-07 02:43:17.159686+00:00"
+          "reserved": "2026-12-07 03:02:00.867828+00:00",
+          "observed": "2026-12-07 03:02:15.960290+00:00"
         },
         {
           "slot": 2,
           "outcome": "accepted",
           "reason": "acknowledged",
-          "reserved": "2026-12-07 02:44:17.818439+00:00",
-          "observed": "2026-12-07 02:44:17.853779+00:00"
+          "reserved": "2026-12-07 03:03:16.964325+00:00",
+          "observed": "2026-12-07 03:03:16.999189+00:00"
         }
       ]
     },
-    "original": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
+    "original": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
     "receipt": [
       {
         "token": "devdeadambfollower",
-        "time": 10959629.545610834,
-        "utc": 1796611382.6298065,
+        "time": 10960775.32389062,
+        "utc": 1796612520.9002209,
         "accepted": true
       },
       {
         "token": "devdeadambfollower",
-        "time": 10959705.104503715,
-        "utc": 1796611457.8529809,
+        "time": 10960851.421966748,
+        "utc": 1796612596.998297,
         "accepted": true
       }
     ],
     "events": [
       {
         "event": "published",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959629.24470892,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960775.04641872,
         "pid": 8,
         "intent": 1
       },
       {
         "event": "reserved",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959629.24569022,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960775.047844168,
         "pid": 7,
-        "tag": "0f660531-86cf-42e7-abfb-1fe4a90dde64",
+        "tag": "602f2db3-959a-4984-8821-7cbd34f37f1e",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959629.246586224,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960775.048838068,
         "pid": 10,
         "retries": 0,
         "redelivered": false,
@@ -79,16 +79,16 @@
       },
       {
         "event": "reserved",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959643.828596955,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960790.137089904,
         "pid": 7,
-        "tag": "0f660531-86cf-42e7-abfb-1fe4a90dde64",
+        "tag": "602f2db3-959a-4984-8821-7cbd34f37f1e",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959643.829812547,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960790.138834754,
         "pid": 10,
         "retries": 0,
         "redelivered": true,
@@ -96,26 +96,26 @@
       },
       {
         "event": "outcome",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959644.079670267,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960790.387687085,
         "pid": 10,
         "state": "SUCCESS",
         "result": "pending"
       },
       {
         "event": "ack",
-        "id": "28380b78-bca0-4dc7-b80f-8d47effdcc9e",
-        "time": 10959644.082268655,
+        "id": "95c2ddf9-4006-4224-b0e1-ee28f383f9cf",
+        "time": 10960790.388851222,
         "pid": 7,
-        "tag": "0f660531-86cf-42e7-abfb-1fe4a90dde64"
+        "tag": "602f2db3-959a-4984-8821-7cbd34f37f1e"
       }
     ],
-    "first_start": "2026-12-07T02:42:57.279978657Z",
-    "replacement_start": "2026-12-07T02:43:15.461057827Z",
+    "first_start": "2026-12-07T03:01:55.464503105Z",
+    "replacement_start": "2026-12-07T03:02:14.275072316Z",
     "restart": 0,
     "policy": "no",
-    "ready_seconds": 2.4025672506541014,
-    "terminal_seconds": 61.53099124878645,
+    "ready_seconds": 2.4776148311793804,
+    "terminal_seconds": 61.52636429294944,
     "pending": [
       0,
       0,
@@ -124,64 +124,64 @@
   },
   "devstallpre": {
     "old_processes": [
-      "2103404             Mon Dec 7 11:44:19 2026",
-      "2103417             Mon Dec 7 11:44:19 2026",
-      "2103418             Mon Dec 7 11:44:19 2026",
-      "2103420             Mon Dec 7 11:44:19 2026"
+      "2144728             Mon Dec 7 12:03:18 2026",
+      "2144741             Mon Dec 7 12:03:18 2026",
+      "2144742             Mon Dec 7 12:03:18 2026",
+      "2144744             Mon Dec 7 12:03:18 2026"
     ],
     "new_processes": [
-      "2106095             Mon Dec 7 11:45:29 2026",
-      "2106149             Mon Dec 7 11:45:29 2026",
-      "2106150             Mon Dec 7 11:45:29 2026",
-      "2106152             Mon Dec 7 11:45:29 2026"
+      "2147456             Mon Dec 7 12:04:28 2026",
+      "2147468             Mon Dec 7 12:04:28 2026",
+      "2147469             Mon Dec 7 12:04:28 2026",
+      "2147471             Mon Dec 7 12:04:28 2026"
     ],
-    "old_namespace": "pid:[4026532709]",
-    "new_namespace": "pid:[4026532709]",
+    "old_namespace": "pid:[4026532901]",
+    "new_namespace": "pid:[4026532779]",
     "row": {
       "kind": "history",
       "state": "accepted",
       "reason": "acknowledged",
-      "published": "2026-12-07 02:45:29.983858+00:00",
+      "published": "2026-12-07 03:04:29.243109+00:00",
       "recipient": 5,
       "slots": [
         {
           "slot": 1,
           "outcome": "accepted",
           "reason": "acknowledged",
-          "reserved": "2026-12-07 02:45:31.161351+00:00",
-          "observed": "2026-12-07 02:45:31.195571+00:00"
+          "reserved": "2026-12-07 03:04:30.421889+00:00",
+          "observed": "2026-12-07 03:04:30.458926+00:00"
         }
       ]
     },
-    "original": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
+    "original": "d4a0b419-dd65-4893-adce-5c998e6e3676",
     "receipt": [
       {
         "token": "devstallprefollower",
-        "time": 10959778.89969282,
-        "utc": 1796611531.1947403,
+        "time": 10960924.881655905,
+        "utc": 1796612670.457986,
         "accepted": true
       }
     ],
     "events": [
       {
         "event": "published",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959709.911414124,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960856.017375993,
         "pid": 8,
         "intent": 2
       },
       {
         "event": "reserved",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959709.912404954,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960856.018072868,
         "pid": 7,
-        "tag": "6e802f6e-eb05-4ce1-bcef-1d9986a6a9a3",
+        "tag": "7bfbbe53-f08a-4cef-aad6-1878296d9f45",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959709.913073989,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960856.01867401,
         "pid": 10,
         "retries": 0,
         "redelivered": false,
@@ -189,24 +189,24 @@
       },
       {
         "event": "outcome",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959766.84536086,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960912.924585426,
         "pid": 10,
         "state": null,
         "result": "None"
       },
       {
         "event": "reserved",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959778.622272,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960924.602251898,
         "pid": 7,
-        "tag": "6e802f6e-eb05-4ce1-bcef-1d9986a6a9a3",
+        "tag": "7bfbbe53-f08a-4cef-aad6-1878296d9f45",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959778.624130232,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960924.6041168,
         "pid": 10,
         "retries": 0,
         "redelivered": true,
@@ -214,26 +214,26 @@
       },
       {
         "event": "outcome",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959778.902948212,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960924.885932496,
         "pid": 10,
         "state": "SUCCESS",
         "result": "accepted"
       },
       {
         "event": "ack",
-        "id": "d0590f71-a8b5-4916-8c96-63020d58ccb4",
-        "time": 10959778.903871793,
+        "id": "d4a0b419-dd65-4893-adce-5c998e6e3676",
+        "time": 10960924.887819823,
         "pid": 7,
-        "tag": "6e802f6e-eb05-4ce1-bcef-1d9986a6a9a3"
+        "tag": "7bfbbe53-f08a-4cef-aad6-1878296d9f45"
       }
     ],
-    "first_start": "2026-12-07T02:44:20.047427176Z",
-    "replacement_start": "2026-12-07T02:45:29.465869463Z",
+    "first_start": "2026-12-07T03:03:18.962003235Z",
+    "replacement_start": "2026-12-07T03:04:28.733687171Z",
     "restart": 0,
     "policy": "no",
-    "ready_seconds": 2.3851043321192265,
-    "terminal_seconds": 1.1052548363804817,
+    "ready_seconds": 2.4240848757326603,
+    "terminal_seconds": 1.164606748148799,
     "pending": [
       0,
       0,
@@ -242,77 +242,77 @@
   },
   "proddeadamb": {
     "old_processes": [
-      "2106602             Mon Dec 7 11:45:33 2026",
-      "2106661             Mon Dec 7 11:45:33 2026",
-      "2106662             Mon Dec 7 11:45:33 2026",
-      "2106689             Mon Dec 7 11:45:33 2026"
+      "2147990             Mon Dec 7 12:04:32 2026",
+      "2148004             Mon Dec 7 12:04:32 2026",
+      "2148005             Mon Dec 7 12:04:32 2026",
+      "2148007             Mon Dec 7 12:04:32 2026"
     ],
     "new_processes": [
-      "2108578             Mon Dec 7 11:45:50 2026",
-      "2108590             Mon Dec 7 11:45:50 2026",
-      "2108591             Mon Dec 7 11:45:50 2026",
-      "2108593             Mon Dec 7 11:45:50 2026"
+      "2148859             Mon Dec 7 12:04:47 2026",
+      "2148871             Mon Dec 7 12:04:47 2026",
+      "2148872             Mon Dec 7 12:04:47 2026",
+      "2148874             Mon Dec 7 12:04:47 2026"
     ],
-    "old_namespace": "pid:[4026532709]",
-    "new_namespace": "pid:[4026532709]",
+    "old_namespace": "pid:[4026532779]",
+    "new_namespace": "pid:[4026532779]",
     "row": {
       "kind": "history",
       "state": "accepted",
       "reason": "acknowledged",
-      "published": "2026-12-07 02:46:53.558138+00:00",
+      "published": "2026-12-07 03:05:50.285857+00:00",
       "recipient": 8,
       "slots": [
         {
           "slot": 1,
           "outcome": "unknown",
           "reason": "worker_lost",
-          "reserved": "2026-12-07 02:45:38.571909+00:00",
-          "observed": "2026-12-07 02:45:53.000028+00:00"
+          "reserved": "2026-12-07 03:04:35.899059+00:00",
+          "observed": "2026-12-07 03:04:49.309840+00:00"
         },
         {
           "slot": 2,
           "outcome": "accepted",
           "reason": "acknowledged",
-          "reserved": "2026-12-07 02:46:53.574870+00:00",
-          "observed": "2026-12-07 02:46:53.608247+00:00"
+          "reserved": "2026-12-07 03:05:50.332601+00:00",
+          "observed": "2026-12-07 03:05:50.377319+00:00"
         }
       ]
     },
-    "original": "e993b246-fa14-42af-8899-3bdc278c7cc8",
+    "original": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
     "receipt": [
       {
         "token": "proddeadambfollower",
-        "time": 10959786.312790768,
-        "utc": 1796611538.607838,
+        "time": 10960930.3549656,
+        "utc": 1796612675.9312956,
         "accepted": true
       },
       {
         "token": "proddeadambfollower",
-        "time": 10959861.775357451,
-        "utc": 1796611613.6074097,
+        "time": 10961004.902525961,
+        "utc": 1796612750.376485,
         "accepted": true
       }
     ],
     "events": [
       {
         "event": "published",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959786.023454431,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960930.074648978,
         "pid": 8,
         "intent": 3
       },
       {
         "event": "reserved",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959786.024408499,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960930.075744472,
         "pid": 7,
-        "tag": "94db510c-5952-4853-99b5-3d4228f887d1",
+        "tag": "19c43e23-a339-4e7b-9cda-e3db28e6a1f4",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959786.024962315,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960930.076376114,
         "pid": 10,
         "retries": 0,
         "redelivered": false,
@@ -320,16 +320,16 @@
       },
       {
         "event": "reserved",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959800.505992912,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960943.501508731,
         "pid": 7,
-        "tag": "94db510c-5952-4853-99b5-3d4228f887d1",
+        "tag": "19c43e23-a339-4e7b-9cda-e3db28e6a1f4",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959800.506814556,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960943.502673885,
         "pid": 10,
         "retries": 0,
         "redelivered": true,
@@ -337,26 +337,26 @@
       },
       {
         "event": "outcome",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959800.832803292,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960943.737303236,
         "pid": 10,
         "state": "SUCCESS",
         "result": "pending"
       },
       {
         "event": "ack",
-        "id": "e993b246-fa14-42af-8899-3bdc278c7cc8",
-        "time": 10959800.83422236,
+        "id": "32ce3148-44d9-4d76-bbe8-25f6efd982b5",
+        "time": 10960943.73853803,
         "pid": 7,
-        "tag": "94db510c-5952-4853-99b5-3d4228f887d1"
+        "tag": "19c43e23-a339-4e7b-9cda-e3db28e6a1f4"
       }
     ],
-    "first_start": "2026-12-07T02:45:33.668592141Z",
-    "replacement_start": "2026-12-07T02:45:51.233646374Z",
+    "first_start": "2026-12-07T03:04:33.050659813Z",
+    "replacement_start": "2026-12-07T03:04:47.651056169Z",
     "restart": 1,
     "policy": "always",
-    "ready_seconds": 2.1521359998732805,
-    "terminal_seconds": 61.75324224866927,
+    "ready_seconds": 1.661771334707737,
+    "terminal_seconds": 62.66484083421528,
     "pending": [
       0,
       0,
@@ -365,64 +365,64 @@
   },
   "prodstallpre": {
     "old_processes": [
-      "2112887             Mon Dec 7 11:46:55 2026",
-      "2112899             Mon Dec 7 11:46:55 2026",
-      "2112900             Mon Dec 7 11:46:55 2026",
-      "2112902             Mon Dec 7 11:46:55 2026"
+      "2152239             Mon Dec 7 12:05:52 2026",
+      "2152252             Mon Dec 7 12:05:52 2026",
+      "2152253             Mon Dec 7 12:05:52 2026",
+      "2152255             Mon Dec 7 12:05:52 2026"
     ],
     "new_processes": [
-      "2116270             Mon Dec 7 11:48:07 2026",
-      "2116282             Mon Dec 7 11:48:07 2026",
-      "2116283             Mon Dec 7 11:48:07 2026",
-      "2116285             Mon Dec 7 11:48:08 2026"
+      "2154667             Mon Dec 7 12:07:02 2026",
+      "2154679             Mon Dec 7 12:07:02 2026",
+      "2154680             Mon Dec 7 12:07:02 2026",
+      "2154721             Mon Dec 7 12:07:02 2026"
     ],
-    "old_namespace": "pid:[4026532709]",
-    "new_namespace": "pid:[4026532709]",
+    "old_namespace": "pid:[4026532779]",
+    "new_namespace": "pid:[4026532779]",
     "row": {
       "kind": "history",
       "state": "accepted",
       "reason": "acknowledged",
-      "published": "2026-12-07 02:48:08.702615+00:00",
+      "published": "2026-12-07 03:07:03.217550+00:00",
       "recipient": 11,
       "slots": [
         {
           "slot": 1,
           "outcome": "accepted",
           "reason": "acknowledged",
-          "reserved": "2026-12-07 02:48:09.886055+00:00",
-          "observed": "2026-12-07 02:48:09.925605+00:00"
+          "reserved": "2026-12-07 03:07:04.396552+00:00",
+          "observed": "2026-12-07 03:07:04.430311+00:00"
         }
       ]
     },
-    "original": "1af42ff8-1028-4444-b8f6-03e551204138",
+    "original": "096307db-40b8-4b49-85b2-ca412f079530",
     "receipt": [
       {
         "token": "prodstallprefollower",
-        "time": 10959938.564856684,
-        "utc": 1796611689.9246585,
+        "time": 10961078.9555395,
+        "utc": 1796612824.4294987,
         "accepted": true
       }
     ],
     "events": [
       {
         "event": "published",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959868.643476728,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961009.896750877,
         "pid": 8,
         "intent": 4
       },
       {
         "event": "reserved",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959868.645301765,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961009.897304788,
         "pid": 7,
-        "tag": "d091e2d6-cc5d-4879-a35c-d535d8444696",
+        "tag": "3e710483-c8d5-4f34-b5fd-84231fdfe396",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959868.646116337,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961009.897882288,
         "pid": 10,
         "retries": 0,
         "redelivered": false,
@@ -430,24 +430,24 @@
       },
       {
         "event": "outcome",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959926.583342088,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961066.923176317,
         "pid": 10,
         "state": null,
         "result": "None"
       },
       {
         "event": "reserved",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959938.279539108,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961078.679413,
         "pid": 7,
-        "tag": "d091e2d6-cc5d-4879-a35c-d535d8444696",
+        "tag": "3e710483-c8d5-4f34-b5fd-84231fdfe396",
         "type": "application/json"
       },
       {
         "event": "attempt",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959938.281389322,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961078.681218935,
         "pid": 10,
         "retries": 0,
         "redelivered": true,
@@ -455,26 +455,26 @@
       },
       {
         "event": "outcome",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959938.569030186,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961078.958880007,
         "pid": 10,
         "state": "SUCCESS",
         "result": "accepted"
       },
       {
         "event": "ack",
-        "id": "1af42ff8-1028-4444-b8f6-03e551204138",
-        "time": 10959938.570340086,
+        "id": "096307db-40b8-4b49-85b2-ca412f079530",
+        "time": 10961078.959798144,
         "pid": 7,
-        "tag": "d091e2d6-cc5d-4879-a35c-d535d8444696"
+        "tag": "3e710483-c8d5-4f34-b5fd-84231fdfe396"
       }
     ],
-    "first_start": "2026-12-07T02:46:55.849069693Z",
-    "replacement_start": "2026-12-07T02:48:08.193152788Z",
+    "first_start": "2026-12-07T03:05:52.758277311Z",
+    "replacement_start": "2026-12-07T03:07:02.698642932Z",
     "restart": 1,
     "policy": "always",
-    "ready_seconds": 2.304024001583457,
-    "terminal_seconds": 1.1700647473335266,
+    "ready_seconds": 2.0527723357081413,
+    "terminal_seconds": 1.1004767902195454,
     "pending": [
       0,
       0,

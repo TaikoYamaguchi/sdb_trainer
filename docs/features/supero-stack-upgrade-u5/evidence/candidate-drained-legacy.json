@@ -1,20 +1,20 @@
 {
-  "project": "supero_u0_d26625ba0ba6",
+  "project": "supero_u0_d711f289f6db",
   "legacy_image": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
-  "control": "3ba44293-727e-461a-9211-1bfee02d1641",
+  "control": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
   "events": [
     {
       "event": "reserved",
-      "id": "3ba44293-727e-461a-9211-1bfee02d1641",
-      "time": 10959692.83256268,
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.92742902,
       "pid": 19,
-      "tag": "b29e0c2a-848d-466b-bca2-197223a804f4",
+      "tag": "6ffac9ed-46e1-4d64-ade2-bc3e18d182d2",
       "type": "application/json"
     },
     {
       "event": "attempt",
-      "id": "3ba44293-727e-461a-9211-1bfee02d1641",
-      "time": 10959692.835638853,
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.930134524,
       "pid": 21,
       "retries": 0,
       "redelivered": false,
@@ -22,18 +22,18 @@
     },
     {
       "event": "outcome",
-      "id": "3ba44293-727e-461a-9211-1bfee02d1641",
-      "time": 10959692.836049218,
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.930412987,
       "pid": 21,
       "state": "SUCCESS",
       "result": "test task returns Hello World"
     },
     {
       "event": "ack",
-      "id": "3ba44293-727e-461a-9211-1bfee02d1641",
-      "time": 10959692.836930044,
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.93114506,
       "pid": 19,
-      "tag": "b29e0c2a-848d-466b-bca2-197223a804f4"
+      "tag": "6ffac9ed-46e1-4d64-ade2-bc3e18d182d2"
     }
   ],
   "unchanged_intents": [
@@ -41,5 +41,5 @@
     "2",
     "3"
   ],
-  "states_sha256": "ec932c45eb4c0c07974982fbaed2a31fe8283fad597d9d844e573ad18ce07bbb"
+  "states_sha256": "1ea88118c5420a8ea0eef2712b0b3a186f76e66408c09b3aae29d76605b2bd6a"
 }
