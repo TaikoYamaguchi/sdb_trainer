@@ -1,0 +1,38 @@
+# U8 independent G0 review
+
+Reviewer session `/root/fixture_review` evaluated issue #13 and PlaySpec task `supero-stack-upgrade-u8`. **Approved for the isolated pre-execution safety gate** at commit `47b4974d9da730a578b065adfe0963f6e20c27d7`. No unresolved safety findings on the reviewed command.
+
+```sh
+python3 -B scripts/u8_rehearsal.py run --workspace /Users/chanwook.lee/PJ/.u8-3b0a485a
+```
+
+## Evidence and limits
+
+- The CLI runs the preconnection checks before provisioning. The transport fixes the Unix socket below the dedicated workspace, checks the local ARM64 engine identity, verifies fresh names and labels, and admits only a new internal network and owned volumes. Service mutations use a verified container ID or a TLS-authenticated internal alias. The harness generates its credentials and CA inside a private run directory.
+- The baseline copies fixed product paths and historic Git objects, emits synthetic Nginx requests and uses its own log volume. The two snapshot writers use distinct project repositories. Restoration checks the expected snapshot UUID and mounts/registers the source repository read-only. Credentials, Kibana feature state, reindex source and destination all originate in this fixture. Forward upgrades use its working copy. Rollback starts the earlier version on a separate volume.
+- File sealing, rotation and replay operate on fixed paths in the owned logs and replay volumes. Writer-denial and invalid-CA checks use the generated local account and CA material. The forced Logstash stop targets its verified ID. The receipt-corruption test writes only the stopped fixture store and its control volume. The Java preflight reads that store's Lucene commit metadata.
+- Compose renders the tracked base, dev and prod models in a new directory with an explicit empty env file. Startup selects the three pinned ELK services from the resolved prod model. Before startup the harness removes port publication, checks read-only private binds and the owned volumes/network, creates without pull/build, and verifies container IDs, mounts and image identity. Cleanup uses its allocation list and checks ownership again.
+- Verification limit, low. The transport exposes low-level Docker and in-container execution methods to its callers. Approval covers the traced arguments and revisions in this report. It assumes the operator controls the dedicated VM and workspace. Different callers, sources or mount/endpoint choices require review.
+- Runtime outcomes belong to G1/G6 verification. This reviewer made zero service, database or snapshot calls. Live TLS, restore, mapping compatibility, replay counts, local resource cleanup and the user's Kibana search result require execution evidence.
+
+## Revisions and independent checks
+
+| Revision | Scope and observation |
+|---|---|
+| `0bbc53345e7f60ff52d13103c85ded08c9788116` | Reviewed transport and ownership. An in-memory Python 3 harness trapped subprocess calls during the 12 negative cases and observed zero. Mocked wrong engine and occupied fixture stopped before creation. Four invalid bind paths reached zero Docker creations. |
+| `a047a0b5f14e869107e35f5f02d23027fe832d9f` | Reviewed baseline runner, setup, HTTP targets and cleanup. The negative CLI exited 0 with 12 refusals. |
+| `ea3eaad7073ceec9631eb9a0bf14a6a742f17349` | Verified exact Docker missing-resource recognition. Independent mocks accepted three correctly typed and named missing-resource responses and rejected 15 near matches, wrong names/kinds and unrelated failures. Negative CLI passed. |
+| `1a80e9bc246629a31a34ef062cf503594a63e7fe` | Reviewed upgrade action, repository ownership, scoped writes and fresh restore destinations. Negative CLI passed. |
+| `1aa6eba9618ff3fee470491aa337c69603973697` | Reviewed the complete command including target failures, rollback, offline maintenance and ordinary Compose admission. Negative CLI passed. |
+| `47b4974d9da730a578b065adfe0963f6e20c27d7` | Re-reviewed the changes to sealed log archives, replay volume, generated writer/CA failures, incorrect UUID refusal and tracked Java source. Negative CLI exited 0 with 12 refusals. |
+
+The negative CLI invocation was `PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/u8_rehearsal.py negative`. Reviewed Git objects and checked-out files were compared using Git and SHA-256. The following hashes identify the final reviewed scripts.
+
+| File | SHA-256 |
+|---|---|
+| scripts/u8_fixture.py | `f9805055685721b9e44f559aea4ecd0bbda63e7e54752dfa964fac4721df906b` |
+| scripts/u8_stack.py | `1a9cb945db1bc073a56377a4b705f01577716e30d2e6ccec2a03a2f638841d1a` |
+| scripts/u8_rehearsal.py | `cb4fbc851338f6e0ae03f8faa44e04d8152e1248d82897323175c6c6c48f9cfd` |
+| scripts/u8_recovery.py | `37b5fe4abb716266f9d4446652600d30232928466262ada8108d1eec25da5e9f` |
+| scripts/u8_target.py | `2c3ad865158e9747d402742c5158690239cdfb6cef29ea655b3392060b7a1ac2` |
+| scripts/u8_compose.py | `90461907c74d1a780529e3a484179ca8355cf253fcbf6a9c6219ef76bd9df8f4` |

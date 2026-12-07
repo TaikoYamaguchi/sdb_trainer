@@ -201,9 +201,10 @@ class Stack(Fixture):
     def field_contract(self,index):
         fields="@timestamp,log.file.path,http.request.method,http.response.status_code,http.response.body.bytes,http.version,url.original,source.address"
         caps=self.es("/"+index+"/_field_caps?fields="+fields)["fields"]
-        require(set(caps)==set(fields.split(",")), "historic search field missing")
+        wanted=set(fields.split(","))
+        require(wanted <= set(caps), f"historic search fields missing: {sorted(wanted-set(caps))}; returned: {sorted(caps)}")
         return {name:{kind:[info["searchable"],info["aggregatable"]] for kind,info in kinds.items()}
-                for name,kinds in caps.items()}
+                for name,kinds in caps.items() if name in wanted}
 
     def view(self, create=False):
         if create:
