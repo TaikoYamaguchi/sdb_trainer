@@ -23,7 +23,7 @@ def admitted():
             SELECT 1 FROM user u
             JOIN roles_users ru ON ru.user_id = u.id
             JOIN role r ON r.id = ru.role_id
-            WHERE u.active AND u.auth_source = 'internal' AND length(u.password) > 0
+            WHERE u.active AND NOT coalesce(u.locked, 0) AND u.auth_source = 'internal' AND length(u.password) > 0
               AND r.name = 'Administrator' LIMIT 1
         """).fetchone())
 

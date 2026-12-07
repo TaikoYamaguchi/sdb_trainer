@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+from urllib.parse import urljoin
 import re
 import sys
 
@@ -27,10 +28,18 @@ def request(method, url, **kwargs):
 
 
 def root():
-    for origin in ("http://nginx/api", api):
+    ports = {"dev":(28000,28443),"prod":(8000,443)}[os.environ["U7_OVERLAY"]]
+    redirects = []
+    for origin,port in zip(("http://nginx/api", api), ports):
         response = request("GET", origin + "/v1", params={"fixture":marker})
         assert response.status_code == 200 and response.json() == {"message":"hello from Backend"}
-    return {"http":200,"tls":200}
+        authority = f"nginx:{port}"
+        slash = request("GET",origin+"/v1/",headers={"Host":authority},allow_redirects=False)
+        public = origin.replace("//nginx","//"+authority)
+        assert slash.status_code in (301,307,308)
+        assert urljoin(public+"/v1/",slash.headers["location"])==public+"/v1"
+        redirects.append(slash.headers["location"])
+    return {"http":200,"tls":200,"slash_redirects":redirects}
 
 
 def upload():

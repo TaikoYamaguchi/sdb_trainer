@@ -75,7 +75,7 @@ services:
     entrypoint: ["/bin/sh", "/usr/local/bin/supero-start-verified"]
     command: ["postgres"]
     environment:
-      PGHOST: ${SUPERO_PG_HEALTH_HOST:-postgres}
+      PGHOST: postgres
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
       POSTGRES_DB: ${POSTGRES_DB:-postgres}
@@ -132,8 +132,8 @@ services:
     expose:
       - "8888"
     environment:
-      SUPERO_IMAGES_VOLUME: ${SUPERO_IMAGES_VOLUME:-supero-unconfigured-images}
-      SUPERO_VIDEOS_VOLUME: ${SUPERO_VIDEOS_VOLUME:-supero-unconfigured-videos}
+      SUPERO_IMAGES_VOLUME: ${SUPERO_IMAGES_VOLUME:-}
+      SUPERO_VIDEOS_VOLUME: ${SUPERO_VIDEOS_VOLUME:-}
       PYTHONPATH: .
       DATABASE_URL: ${DATABASE_URL:-}
     depends_on:
@@ -148,7 +148,7 @@ services:
     image: dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83
     entrypoint: ["/venv/bin/python3", "/usr/local/bin/supero-pgadmin.py"]
     environment:
-      SUPERO_PGADMIN_VOLUME: ${SUPERO_PGADMIN_VOLUME:-supero-unconfigured-pgadmin}
+      SUPERO_PGADMIN_VOLUME: ${SUPERO_PGADMIN_VOLUME:-}
     volumes:
       - admin-store:/var/lib/pgadmin
       - ./pgadmin/start.py:/usr/local/bin/supero-pgadmin.py:ro

@@ -77,7 +77,7 @@ class Fixture:
         self.tls = directory / "tls"
         self.env = dict(ENV, SUPERO_PG19_VOLUME=self.cluster.volume,
                         SUPERO_PG_ADMISSION_VOLUME=self.stores["admission"], POSTGRES_DB=self.cluster.db,
-                        POSTGRES_USER=u6.APP, POSTGRES_PASSWORD=u6.PASSWORD, SUPERO_PG_HEALTH_HOST=self.cluster.host,
+                        POSTGRES_USER=u6.APP, POSTGRES_PASSWORD=u6.PASSWORD,
                         DATABASE_URL=f"postgresql://{u6.APP}:{u6.PASSWORD}@{self.cluster.host}:5432/{self.cluster.db}",
                         SUPERO_IMAGES_VOLUME=self.stores["images"], SUPERO_VIDEOS_VOLUME=self.stores["videos"],
                         SUPERO_PGADMIN_VOLUME=self.stores["admin"], SUPERO_NGINX_TLS="on", SUPERO_TLS_DIR=str(self.tls))
@@ -122,6 +122,9 @@ class Fixture:
                 if name == "pgadmin":
                     expected = {(18088 if self.mode=="dev" else 8088,80,"127.0.0.1")}
                 require(mapping == expected, "published port contract changed")
+            if name == "postgres":
+                require(service["environment"]["PGHOST"] == "postgres", "unexpected readiness host")
+                service["environment"]["PGHOST"] = self.cluster.host
             if name in images:
                 require(service["image"] == images[name], "unqualified service image")
             else:
@@ -212,8 +215,11 @@ class Fixture:
                 raise RuntimeError("offline pgAdmin bootstrap failed")
         finally:
             require(base.inspect("container",cid)["Config"]["Labels"].get(LABEL)==self.token,"bootstrap owner mismatch")
+            log = docker("logs",cid)
+            leaked = self.admin_password.encode() in log.stdout+log.stderr
             docker("rm","-f",cid)
             password_file.unlink()
+            require(not leaked, "bootstrap logged its credential")
         self.helper("admin",'printf "pgadmin:%s\\n" "$1" > /target/.supero-store',self.stores["admin"])
 
     def cid(self, service):
