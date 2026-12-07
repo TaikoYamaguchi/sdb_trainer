@@ -1,45 +1,45 @@
 version: 1
 taskId: supero-stack-upgrade-u9
 phaseId: implementation_plan_validate
-result: needs_revision
+result: approved
 summary: |
-  Blocker, joined-runner ownership. Step 5 proposes one local engine and one network for the U7 and U8 bootstraps, but the active harnesses admit disjoint engine identities and reject each other's containers. U7 resolves only the default Colima socket and checks every network member against its six-service set. U8 requires a project-local socket, engine colima-u8, a different name/label scheme and its own closed network membership. The U8 admission receipt commits the actual volume root identity, so copying the admitted data to the other daemon invalidates it. Decide which single exact engine and private mount root own the joined run, how each guarded bootstrap operates there, and when ownership of admitted resources and cleanup transfers to the nine-service verifier. Include an independent negative for an unexpected endpoint/member and preserve stores on a mismatch. The existing subsystem rehearsals can still run independently.
-  The remaining steps trace old/new app journeys, lost responses, receiver counts, G0 refusal, conditional G5 and auxiliary/hosted requirements to observable outcomes. The candidate-bound CI, skipped case handling, advisory rule and load threshold are specified. Independent reviewer /root/u9_plan_review inspected the committed inputs at 17a04cdccd5d5eaf8002928c8df643227db7d3a0, the merged U9 contracts, U4–U8 handoffs and active fixture guards. Read-only static review, no runtime or external qualification. A changed plan needs independent re-review.
+  No unresolved plan blocker. The joined-fixture section selects the exact local default Colima endpoint and Linux/ARM64 engine, calls for U9-specific fixture admission on that engine, preserves existing U8 standalone admission and retains volume inode, cluster and snapshot identity through the handoff. It specifies the writer fence, closed membership, three ownership ledgers, failure cleanup by inspected immutable IDs and preservation on an ownership mismatch.
+  Low clarification for implementation. The test observer must execute through an existing allowed service as specified. Record that service identity so the mention of an observer on the private network cannot be mistaken for permission to attach a tenth container.
+  Independent reviewer /root/u9_plan_review verified current plan and spec bytes at fd0d889bf839c37ca834641c962b9a3a5ec3eca4, the plan diff since 17a04cdccd5d5eaf8002928c8df643227db7d3a0, U0/U7 endpoint and membership guards, U8 receipt and lifecycle, and source U9 requirements. The previous review is retained in Git history. Verdict covers implementation planning. Runtime results, device/provider evidence, operational inventory/objectives, auxiliary usage and readiness remain open.
 dimensions:
   - name: correctness
-    earned: 27
+    earned: 30
     max: 30
-    evidence: ["plan.md steps 3–6", "scripts/u7_stack.py:48", "scripts/u8_fixture.py:40", "scripts/u8_fixture.py:203", "U8 runbook admission record"]
-    deductions: "Three points for the unresolved single-daemon bootstrap path. Both subsystem suites can pass while the combined fixture cannot start."
+    evidence: ["plan.md steps 3–6 and Joined fixture ownership", "scripts/u7_stack.py:48", "scripts/u8_fixture.py:40", "scripts/u8_fixture.py:203", "U8 runbook admission record"]
+    deductions: "Full credit. The endpoint and same-store handoff are explicit and consistent with the original guards and immutable U8 receipt."
   - name: contracts
-    earned: 23
+    earned: 25
     max: 25
-    evidence: ["plan.md steps 1–5", "scripts/u7_stack.py:256", "scripts/u8_fixture.py:161", "spec.md Required gate observations"]
-    deductions: "Two points for unspecified ownership transfer between the closed service allowlists. The U5 effects and U4/G5 contracts are explicit."
+    evidence: ["plan.md steps 1–5 and last paragraph", "scripts/u7_stack.py:256", "scripts/u8_fixture.py:161", "spec.md Required gate observations"]
+    deductions: "Full credit. Same-engine bootstraps and independent ledgers preserve the ownership boundary. Mobile, push, data and CI outcome contracts have identifiable inputs and observations."
   - name: failure_handling
-    earned: 19
+    earned: 20
     max: 20
-    evidence: ["plan.md steps 3, 5–7", "scripts/u7_stack.py:265", "scripts/u8_fixture.py:288"]
-    deductions: "One point for the undefined joined-run cleanup owner after a partial admission. Standalone failure and data reconciliation boundaries are intact."
+    evidence: ["plan.md steps 3, 5–7 and Joined fixture ownership", "scripts/u7_stack.py:265", "scripts/u8_fixture.py:288"]
+    deductions: "Full credit. Pre-mutation refusals and verified teardown cover both successful and partial joined startup; post-write reconciliation and unverified external gates remain explicit."
   - name: testability
     earned: 14
     max: 15
-    evidence: ["plan.md steps 2–6", "scripts/build.sh", "U8 result.md"]
-    deductions: "One point for missing joined-endpoint and foreign-member refusal checks. Exact wrapper bounds, test counts and matrix failure cases are specified."
+    evidence: ["plan.md steps 2–6 and last paragraph", "scripts/build.sh", "U8 result.md", "spec.md G6"]
+    deductions: "One point for the unspecified identity of the existing integration client service. The closed membership, use of docker exec and individual container IDs make this a bounded implementation detail."
   - name: scope
     earned: 10
     max: 10
     evidence: ["plan.md introduction and steps 1, 4, 6, 7", "supero-stack-upgrade_phase_plan.md U9"]
-    deductions: "Full credit. The plan preserves the frozen product and external-input boundaries."
-score: 93
-blockers:
-  - "Decide a single qualified joined-fixture engine, same-engine admission and explicit ownership/cleanup protocol compatible with U7/U8 guards."
+    deductions: "Full credit. Only synthetic verification and handoff are authorized until confirmed lab inputs are available."
+score: 99
+blockers: []
 artifacts:
   - path: docs/features/supero-stack-upgrade-u9/plan.md
-    sha256: 73f8dfce08843d2b1013d2a11dd531b42233715e7ee94581cbaee461708db58f
+    sha256: 3d26cf234d96bed530d42711b51c9c6fe4f2684377dc7f8934302ee252f09dc6
   - path: docs/features/supero-stack-upgrade-u9/spec.md
     sha256: d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f
 cause:
   category: artifact_quality_issue
   confidence: high
-  summary: "The proposed shared engine leaves two incompatible pre-existing socket and ownership contracts unresolved."
+  summary: "The revised plan resolves the prior engine and store-ownership gap. A low-level observer naming clarification remains."
