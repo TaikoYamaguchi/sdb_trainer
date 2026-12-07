@@ -61,3 +61,7 @@ Both overlays qualified a 49 MiB video upload and byte-identical retrieval after
 ## Focused verification
 
 On the corrected product, `scripts/test_backend.sh -q` independently of the stack fixture passed 51 tests with 20 warnings in 4.38s after the 64 preconnection checks. The new engine-lifetime safety test rejects an unguarded DBAPI connection if test mode disappears after initialization. The service tests drive the actual HTTP and pgAdmin routes across replacement, hold a real row during a restart, time the exhausted-waiter response and check the resulting database state and lock release. Existing focused coverage was retained. Full suite transcript SHA256 e8f0f7045fcb7e107947bc81f601f714c934156aacf81ef57a06e19259c112fd.
+
+## Final branch review
+
+Compared the service and fixture changes with origin/master at 4aa8afd2. The normal entrypoints still use the code exercised at 7b40fe3e, including their shutdown and cleanup paths. The focused reviewer additionally verified cancellation both while waiting for admission and after admission, and ran seven safety tests. The service boundaries and fixture separation already follow the reviewed plan. This phase adds review records only. Formatting across the existing Compose files would create unrelated CRLF churn. [Focused verification](focused-tests-review.md)
