@@ -171,44 +171,106 @@ services:
       - supero_net
 
   elasticsearch:
-    image: arm64v8/elasticsearch:8.14.3
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.7@sha256:8aa3b18f6a26880f4c2fa1ffb37a48213e201b0b6a1a47412c66b1f5d533de91
+    entrypoint: ["/bin/sh", "/run/supero-es-start"]
+    command: ["eswrapper"]
     environment:
-      - discovery.type=single-node
-      - xpack.security.enabled=true
-      - xpack.security.enrollment.enabled=true
-      - ELASTIC_PASSWORD=elastic
-      - bootstrap.memory_lock=true
-    ulimits:
-      memlock:
-        soft: -1
-        hard: -1
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      xpack.security.enrollment.enabled: "false"
+      xpack.security.http.ssl.enabled: "true"
+      xpack.security.http.ssl.key: tls/server.key
+      xpack.security.http.ssl.certificate: tls/server.crt
+      xpack.security.http.ssl.certificate_authorities: tls/ca.crt
+      path.repo: /mnt/snapshots
+      SUPERO_ES_VOLUME: ${SUPERO_ES_VOLUME:-}
+      SUPERO_ES_HEALTH_PASSWORD: ${SUPERO_ES_HEALTH_PASSWORD:-}
     volumes:
-      - esdata:/usr/share/elasticsearch/data
+      - ./elasticsearch/start-verified.sh:/run/supero-es-start:ro
+      - ./elasticsearch/CheckCluster.java:/run/CheckCluster.java:ro
+      - type: bind
+        source: ${SUPERO_ES_TLS_DIR:-./elasticsearch}
+        target: /usr/share/elasticsearch/config/tls
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: volume
+        source: es9-data
+        target: /usr/share/elasticsearch/data
+        volume:
+          nocopy: true
+      - type: volume
+        source: es9-admission
+        target: /run/supero-es-admission
+        read_only: true
+        volume:
+          nocopy: true
+      - es9-snapshots:/mnt/snapshots
+    healthcheck:
+      test: ["CMD", "/bin/sh", "/run/supero-es-start", "health"]
+      interval: 10s
+      timeout: 7s
+      retries: 20
     networks:
       - supero_net
 
   logstash:
-    image: arm64v8/logstash:8.14.3
+    image: docker.elastic.co/logstash/logstash:9.5.7@sha256:f5a6622629188d48b9e45ddc659384b35e097931ca2ea09df4394508ba900c21
     environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - ELASTICSEARCH_USERNAME=elastic
-      - ELASTICSEARCH_PASSWORD=elastic
+      SUPERO_LOGSTASH_PASSWORD: ${SUPERO_LOGSTASH_PASSWORD:-}
+      QUEUE_TYPE: persisted
+      QUEUE_CHECKPOINT_WRITES: "1"
+      DEAD_LETTER_QUEUE_ENABLE: "true"
+      API_HTTP_HOST: "127.0.0.1"
     volumes:
       - ./logstash/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+      - type: bind
+        source: ${SUPERO_ELK_CA_FILE:-./elasticsearch/ca.crt}
+        target: /usr/share/logstash/config/ca.crt
+        read_only: true
+        bind:
+          create_host_path: false
       - nginx-logs:/var/log/nginx:ro
+      - logstash-data:/usr/share/logstash/data
     depends_on:
-      - elasticsearch
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "http://127.0.0.1:9600/_node/pipelines/main"]
+      interval: 10s
+      timeout: 6s
+      retries: 20
     networks:
       - supero_net
 
   kibana:
-    image: arm64v8/kibana:8.14.3
+    image: docker.elastic.co/kibana/kibana:9.5.7@sha256:e34ecf8da9b5d858cbdff21a9049b4f21ee99e1039933b20c4fbdf8b500eabf5
     environment:
-      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - ELASTICSEARCH_USERNAME=kibana
-      - ELASTICSEARCH_PASSWORD=kibana
+      ELASTICSEARCH_HOSTS: '["https://elasticsearch:9200"]'
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ${SUPERO_KIBANA_PASSWORD:-}
+      ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES: /usr/share/kibana/config/tls/ca.crt
+      XPACK_SECURITY_ENCRYPTIONKEY: ${SUPERO_KIBANA_SESSION_KEY:-}
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: ${SUPERO_KIBANA_OBJECT_KEY:-}
+      XPACK_REPORTING_ENCRYPTIONKEY: ${SUPERO_KIBANA_REPORT_KEY:-}
+      SERVER_SSL_ENABLED: "true"
+      SERVER_SSL_CERTIFICATE: /usr/share/kibana/config/tls/server.crt
+      SERVER_SSL_KEY: /usr/share/kibana/config/tls/server.key
+    volumes:
+      - type: bind
+        source: ${SUPERO_KIBANA_TLS_DIR:-./elasticsearch}
+        target: /usr/share/kibana/config/tls
+        read_only: true
+        bind:
+          create_host_path: false
     depends_on:
-      - elasticsearch
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "5", "--cacert", "/usr/share/kibana/config/tls/ca.crt", "https://localhost:5601/api/status"]
+      interval: 10s
+      timeout: 7s
+      retries: 30
     networks:
       - supero_net
 
@@ -230,7 +292,14 @@ volumes:
     external: true
     name: ${SUPERO_PG_ADMISSION_VOLUME:?independent admission volume required}
   redis-data:
-  esdata:
+  es9-data:
+    external: true
+    name: ${SUPERO_ES_VOLUME:-supero-unconfigured-es9}
+  es9-admission:
+    external: true
+    name: ${SUPERO_ES_ADMISSION_VOLUME:-supero-unconfigured-es9-admission}
+  es9-snapshots:
+  logstash-data:
   nginx-logs:
 
 networks:

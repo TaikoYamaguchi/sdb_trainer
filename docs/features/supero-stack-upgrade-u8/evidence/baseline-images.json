@@ -1,0 +1,141 @@
+[
+  {
+    "product": "elasticsearch",
+    "compose_registry": {
+      "url": "https://registry-1.docker.io/v2/arm64v8/elasticsearch/manifests/8.14.3",
+      "tag": "sha256:652bb499ec256ace38f5b453abcacf591cfb8733bde3aaf2af8ace2c3a9e61dc",
+      "arm64": "sha256:c36e6d78c75781986589729963e3a7bfb08ddea67d862f6bd2cfe319ce5ab1e0",
+      "config": "sha256:c359bb77b58216a54a4d53a7fa95f9ded45f3b19a647e85be1f7e87bca48953d",
+      "layers": [
+        "sha256:f02209be4ee528c246399de81af4552e52adb005a8a499815607b6b0d42746bf",
+        "sha256:918ce06f3ebdd8fad176f7e7b06b32bb2e58ec533924c4527290efd4a012f77d",
+        "sha256:c7c67457edb7cfc5cffdf9c4e2a2536ef5c4fe78798f863acba17125b6abc9cb",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:423f8b5c24e985cacf1919d6c8b5481fe963700b5581ad5ae65c38f043a08145",
+        "sha256:0d597e584ad2f31416c78f48ed5d578dad22000115d736687303116b4583a5c5",
+        "sha256:c8544774e1fac869670e803191ff2377e7c980698c7ca93da45721295505bbaa",
+        "sha256:e862c67af347a812c03add9c36551a02c05e5beced08318607f5b1c4a591a2fb",
+        "sha256:d5a1c2618377d8ad25fb22e9ca63d26389631b6e2a8ca4b1673b93a2cba1a05c",
+        "sha256:a9837b875bdb12ffc59e0fbe2171f864cc7bd57f33f0a77874eb7f125f8b29fc"
+      ]
+    },
+    "elastic_registry": {
+      "url": "https://docker.elastic.co/v2/elasticsearch/elasticsearch/manifests/8.14.3",
+      "tag": "sha256:96ae58e574cb40b2caf8bdebc6dda7b789e1fae7d56346cc83c288374e18b1c2",
+      "arm64": "sha256:b3fdf0a3be0b7fcf0f46845f220602071dbe46b25c592c8d954289c145c482a9",
+      "config": "sha256:0a1deb71063b17d7d80e63db8a29e8fa46ec0801f69e08a9cc61afdfc545efd0",
+      "layers": [
+        "sha256:b14b0d0a76108ca948d6cd4788d0446dc1d4113a6babb8821c86ec8fd9c95a70",
+        "sha256:3ae55e482fee9866396b0b37215157e9082353bb3e9bcd1835678e1fa74dc8cd",
+        "sha256:d88103d45ed52725a7d68ee50e53e4096f3b916aecf37f12c8cf0f89d8ab7703",
+        "sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3",
+        "sha256:4bf4fc955450065b0948417d042547e600ccd6060604f8678f19eae4529b81cb",
+        "sha256:30e5571f90e88ac3e9b67bd19fa12071f62c61a58f9d04213599cd44b02b63a3",
+        "sha256:6565eff56c7e4b972e78141c9986218034a0947ab649513797cef8c2bae7df1e",
+        "sha256:f7eac3f9e347df09df4c585b9ff16e69f503c28cc106f6f51d20c4e4beb84ae3",
+        "sha256:7d1f2cf3d7f36c8fa6b491db4ac0c8b4d805144671f24692b2ee5c807697b469",
+        "sha256:d33abce29ee780ef7e2f14da2cd33769cfcc1766b01f4d4ba04195b622bde764"
+      ]
+    },
+    "identical_config": false,
+    "identical_layers": false
+  },
+  {
+    "product": "logstash",
+    "compose_registry": {
+      "url": "https://registry-1.docker.io/v2/arm64v8/logstash/manifests/8.14.3",
+      "tag": "sha256:8a4569066afa16ea0bcb3c4c0e4b86cd29f4c815c82f6272c25b58e61c7387ed",
+      "arm64": "sha256:f7b0ab46c15ec1c81a0969ca5779332911389d54026fa09d8c126660e6bcdf97",
+      "config": "sha256:062a8a121139dc4c28fac26262f6bbc5cf0cc6ca9821c9155d3549b9adba5013",
+      "layers": [
+        "sha256:f02209be4ee528c246399de81af4552e52adb005a8a499815607b6b0d42746bf",
+        "sha256:22016c99f4b1eaa60a0dbf418d06655ada9612082dcdd79893edc4df3ef6932a",
+        "sha256:f81526eaa62eda1ab282198e2d9de62fb2795dd9974d9d2715d59cf7c8ddf01f",
+        "sha256:49982f270c379f5d0df8acbb550950dfc3560e1823627a287da16f515c0f3026",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:741972cbe8dfdc972e3f83d306cc6cf825882ba0335ede3f182d9f4c305d3289",
+        "sha256:21dcaac9c57bdf6a04890b6afac6ed44e17349755f336448cbf20b04603a7dc9",
+        "sha256:05583f3f9088d713c1a46cce595ad1924220fac49a2229c0085e5460fc665f44",
+        "sha256:1b37b4752defbe8eb900569c2a4b1e12cc0b9e56b860c990740be6b928106cc2",
+        "sha256:5dd0d094ff49be07b5ec16b78f53f273192152ff6cc010f9fc373be19b51fe35",
+        "sha256:859c6a6916ee5fcd4a0e54c16a2f7c121afcf9fba369302f57e3db9826ed5ed3",
+        "sha256:6270a7bd82bbf1693336f5b93e4f2997a98a21c3f02b1c6828af1698405ce617",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1"
+      ]
+    },
+    "elastic_registry": {
+      "url": "https://docker.elastic.co/v2/logstash/logstash/manifests/8.14.3",
+      "tag": "sha256:ffaa712ad39cc62cbea34f0d55a2aeab6f149ad17d5edd8d1648acee51da4298",
+      "arm64": "sha256:0c00ad0736d31e12d11fa9ed253598674b3060a9a8e74c96dfccc18f89e4fc1c",
+      "config": "sha256:b1db1acd6192edb0a66f39697af375b2b79a02cdb6e156875bf1ad2a566a1db3",
+      "layers": [
+        "sha256:b14b0d0a76108ca948d6cd4788d0446dc1d4113a6babb8821c86ec8fd9c95a70",
+        "sha256:9dbc414cd9ab48038ba4e5b614257009ceedaf589617175c9ba1f066a8641a8c",
+        "sha256:a100692f13992461d1c6b6829103ff04d40ee28b9ec2de12d53f0a352fb0cd34",
+        "sha256:c6fba5b193d99d89b866ccb64abb2581cac6796d4f0838046f54a5a3cd88d372",
+        "sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3",
+        "sha256:fadc3398873a83fef0f58219861ada5650031dae3c4985a443ce1d1ae113b1a0",
+        "sha256:6189b1bd7270c2831fd5dad0c6d33de302a4325de457aa9ca25183724290028b",
+        "sha256:6bedfc673cb24e0c672e845b0213f300188a034da338969cae6188e92bdda494",
+        "sha256:86afa43751a3b41084e678669f82a89d69253e62d6b78452caccf0190df104b8",
+        "sha256:600dc0684eb71c38eea4fe14d3e6af09ad56d622db5db8da2034bd0a754ce5f3",
+        "sha256:84e81cd0c0add57b27b8dded0ea0c3ca079d50f179805f2324664d6113dba3a0",
+        "sha256:d4c973b249ee9c700cfc17178f17cf2485edec6335c86dd856d9c615e22bdc18",
+        "sha256:d4c973b249ee9c700cfc17178f17cf2485edec6335c86dd856d9c615e22bdc18"
+      ]
+    },
+    "identical_config": false,
+    "identical_layers": false
+  },
+  {
+    "product": "kibana",
+    "compose_registry": {
+      "url": "https://registry-1.docker.io/v2/arm64v8/kibana/manifests/8.14.3",
+      "tag": "sha256:23cb94d5ade3ce853de7ffaa4a1d6000b5cf090471c0a023a94948fcdc0fab9b",
+      "arm64": "sha256:6584a54457f40b1e74f87829d19e9f681afe5845b2c2b8531d8079d7cd6ef33e",
+      "config": "sha256:3174d4f112d9649d5b5e5186dc16ef341f8a59c9b0efb16f64af7138c5f9b714",
+      "layers": [
+        "sha256:f02209be4ee528c246399de81af4552e52adb005a8a499815607b6b0d42746bf",
+        "sha256:05d6e081d1b0fe95c95ce18ad6737677671a8252899edd1a552628d8aa4588ed",
+        "sha256:ff931329e939e36c97b8fd1b2b92a4b300e0efb44153085eab7a3204f9b53371",
+        "sha256:c808741b8a9f60dcc3352acfeeaa2a996c000ed5a6d914dad16b46439f5e69b5",
+        "sha256:5325506853020476d39f03096bda3b7c2ead8af07516cccc585fc1b6fa228a74",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:3dd62849130771c2421ea7ada13d4a382bd818b768049864d4f1867a90ca7098",
+        "sha256:69a944792e9e9277934b2ed3c80d0618b6002fae4559f0e332232d09d9ac3f2b",
+        "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+        "sha256:64df05283a9f40074c95467ea3d9bf80242746b507c33e223307f8223f5094d2",
+        "sha256:81607062c579304c79ca5e38973bb9dea3ce1df9ef8940411f0a984d058ab585",
+        "sha256:3a0057831d3c78ed29e24aa46bae807de4aad25367b4782e2872127eb5923e92",
+        "sha256:fe3fbd516cad732a8e02bb34f6d79de0f7a96be3982574c3cdc39b05359940d5",
+        "sha256:5bceec0cc05e71bc4aee4161fd7f8a99878f509563bc12e8ba3ae1374f211b25",
+        "sha256:3bb9978161f2d155a209f2ba1f4e73e3fd98a30d85c7500ce9a8a62d669a97c2"
+      ]
+    },
+    "elastic_registry": {
+      "url": "https://docker.elastic.co/v2/kibana/kibana/manifests/8.14.3",
+      "tag": "sha256:70740c7735524d4df593d2ef209f7d51e870cac51dc7ec589dfaa8ea17e32e24",
+      "arm64": "sha256:9a3cf36b7a049c1defe0ab7657e906d71019821e18399fe289c5ce3a9ee8b52c",
+      "config": "sha256:e40aff11889b946421c100da81426e1d019ee5996f1f0c12dfef11b3dc3a9078",
+      "layers": [
+        "sha256:b14b0d0a76108ca948d6cd4788d0446dc1d4113a6babb8821c86ec8fd9c95a70",
+        "sha256:677843a20827c9f4e08470701e35a9e56c0ce9f3254b9e7a7f527bbf14731bf9",
+        "sha256:87e6e6ece54773f390d6d12e5be513f49502d485af3335a567a1b5209e5fd947",
+        "sha256:93d17826c89f8ed822f4618e1ab9ef2fd01cdda386985cf6cd203cb7ad5bbbcf",
+        "sha256:4f0c18661812c957d95ff164d29215d795cbef0f1099091e18306dc0d212f16f",
+        "sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3",
+        "sha256:ebce9a3ca111451c82deaf0b2ade3bfc248c234aebf6d7ae694a567226fd68d6",
+        "sha256:8d1b4eb229d136a4876ebfca84053c8925e6bf968b3f2bf15a7ba7d28ef93acb",
+        "sha256:4ca545ee6d5db5c1170386eeb39b2ffe3bd46e5d4a73a9acbebc805f19607eb3",
+        "sha256:054a73a9cd666b102be4a9e78f2ab8f8bc10fac9c77c76666d40ea9851db4aa5",
+        "sha256:8713ab253344aa7311f885159f22ffb2aee6bc76f867254a3a4abe8bd19fd6a3",
+        "sha256:0b248b62f1286d39f787a3a333acd7bf266654cb1448385e9a4793bd19f19b00",
+        "sha256:45a184574346916e7a11112ed37ddbac596cd6ef9d74b3fae1235c34359fabd5",
+        "sha256:003d06096b80711f72e41c920d54b128a0ae849470808daf104b66d73df50dff",
+        "sha256:ed1e1f07120941bac6bdcf7d51d4b0c8ebe83e3bd167b4d3a66c10492576d8cf"
+      ]
+    },
+    "identical_config": false,
+    "identical_layers": false
+  }
+]

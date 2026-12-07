@@ -1,0 +1,44 @@
+version: 1
+taskId: supero-stack-upgrade-u8
+phaseId: tech_spec_validate
+result: approved
+summary: |
+  No unresolved blockers. Low test detail. Record how the restore drill authenticates immediately after restoring feature states. Restoring the security feature can replace the target's native users and roles. The fixture should use a generated recovery identity independent of that feature, or explicitly select and document the admitted feature states and prove the restored Kibana data view and normal writer/reader privileges. See spec lines 20, 26–29.
+  The fenced cut in line 33 closes the producer, drains the original reader, seals complete files, and compares every distinguishable tuple and multiplicity to an attributable refreshed index interval before snapshot. An unprovable legacy cut is refused. A retry verifies sealed evidence, and ID-bearing traffic enters a separate file and uses deterministic IDs at the same daily index. This resolves the missing old reader acknowledgement boundary.
+  Line 35 assigns receipt issuance to the migration operator/rehearsal after query and rollback proof on the exact target. Root device/inode, separate read-only trust digest, snapshot, cut, CPU-neutral image digest and authenticated cluster UUID/version connect startup and consumer readiness to the verified store. Wrong, copied, revoked and empty storage have concrete refusal and no-mutation tests. This resolves the prior storage ownership finding.
+  Independent reviewer /root/spec_review checked commit 72f4d04664c5d53d229866a699defcebb530dcb5, the full spec, its Git-object and working-tree hashes, and the unchanged registry receipt d0d37a3f385f2a0e2085aad348227708545590298c42f9290cd333b2c08e87d2. Rechecked the tech_spec_validate routing/rubric against the U8 source requirement, previous exclusion of operational G5, two digest sets and the pre-ID Logstash/Nginx and Compose contracts. Digest comparison covered all six U0 image rows and nine two-CPU manifests. No services or tests were run during this review. G1/G6 runtime and an actual previous-version restore remain implementation verification work.
+dimensions:
+  - name: correctness
+    earned: 30
+    max: 30
+    evidence: ["spec.md lines 9–18, 24–29, 33; U0 service-images.json and U8 evidence/registry.json"]
+    deductions: "Full credit. Two supported transitions, staged matching components, measured old fields and timestamps, and occurrence-level replay address the requested upgrade."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence: ["spec.md lines 10, 20, 24–29, 33–35; docker-compose.yml ELK and nginx-logs/esdata; logstash/logstash.conf"]
+    deductions: "Full credit. The old/new file boundary, normal entrypoint, external admission authority, separate volumes, deterministically addressed events and readiness checks now define ownership."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence: ["spec.md lines 24–29, 33–39"]
+    deductions: "Full credit. Ambiguous cuts, partial lines, duplicate-looking requests, stale/wrong volumes, denied output, TLS, snapshot failures and post-snapshot writes have refusal or recovery behavior."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence: ["spec.md lines 20, 24–29, 33–39"]
+    deductions: "One point for the restore credential-continuity detail. Snapshot and Kibana acceptance already require authenticated queries against restored data."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence: ["spec.md lines 3, 9–14, 20 and 39; outer phase plan U8"]
+    deductions: "Full credit. Changes and evidence stay within the logging path and an isolated rehearsal. Production retention and cluster access remain owner-controlled."
+score: 99
+blockers: []
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u8/spec.md
+    sha256: eca04a7be0d69c166c46d80f0341a573574eb794ac99d0f8db8df7671406d505
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: "The two initial missing ownership boundaries were resolved in the revised spec. The remaining detail concerns access during a synthetic restore of security feature state."
