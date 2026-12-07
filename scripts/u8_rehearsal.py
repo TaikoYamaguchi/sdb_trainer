@@ -44,6 +44,9 @@ def legacy(stack):
     print("Starting 8.14.3 baseline",flush=True)
     stack.start_es(OLD,"original")
     stack.accounts()
+    # A known incompatible mapping persists across both snapshots for the DLQ exercise.
+    stack.es("/nginx-logs-2001.01.01",{"settings":{"number_of_replicas":0},
+             "mappings":{"properties":{"source":{"properties":{"address":{"type":"long"}}}}}},method="PUT")
     stack.start_kb()
     stack.view(create=True)
     stack.nginx_writer(True)
@@ -70,11 +73,17 @@ def legacy(stack):
     return cut, hits
 
 
-def run(root):
+def run(root, action):
     stack=Stack(root)
     try:
         stack.prepare()
-        legacy(stack)
+        cut, hits = legacy(stack)
+        if action != "baseline":
+            from u8_recovery import upgrade
+            original, bridge, cluster = upgrade(stack,cut,hits)
+            if action == "run":
+                from u8_target import qualify
+                qualify(stack,cut,hits,original,bridge,cluster)
     except Exception:
         for service in ("elasticsearch","kibana","logstash","nginx"):
             name=stack.name(service)
@@ -91,10 +100,10 @@ def run(root):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("action", choices=["negative","run"])
+    parser.add_argument("action", choices=["negative","baseline","upgrade","run"])
     parser.add_argument("--workspace",type=Path)
     args=parser.parse_args()
     print(f"{negative()} preconnection refusals",flush=True)
-    if args.action=="run":
+    if args.action!="negative":
         require(args.workspace is not None,"dedicated U8 workspace required")
-        run(args.workspace)
+        run(args.workspace,args.action)

@@ -45,6 +45,7 @@ class Stack(Fixture):
         super().__init__(root)
         self.passwords = {u: secrets.token_hex(24) for u in (ADMIN, RECOVERY, READER, WRITER, HEALTH, KIBANA)}
         self.report = {"project": self.project, "arch": "linux/arm64"}
+        self.kibana_keys = {n: secrets.token_hex(32) for n in ("SESSION","OBJECT","REPORT")}
         self.stage = ""
         self.store = ""
 
@@ -153,6 +154,9 @@ class Stack(Fixture):
                "ELASTICSEARCH_PASSWORD":self.passwords[KIBANA],"ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES":KB_TLS+"/ca.crt",
                "SERVER_SSL_ENABLED":"true","SERVER_SSL_CERTIFICATE":KB_TLS+"/server.crt","SERVER_SSL_KEY":KB_TLS+"/server.key",
                "TELEMETRY_ENABLED":"false","NODE_OPTIONS":"--max-old-space-size=1024"}
+        env.update(XPACK_SECURITY_ENCRYPTIONKEY=self.kibana_keys["SESSION"],
+                   XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=self.kibana_keys["OBJECT"],
+                   XPACK_REPORTING_ENCRYPTIONKEY=self.kibana_keys["REPORT"])
         self.start("kibana",self.images["kibana",self.stage],configs=[("kibana",KB_TLS)],env=env)
         wait(lambda:self.kb("/api/status",checked=False)[0]==200, "Kibana "+self.stage, 360)
 
