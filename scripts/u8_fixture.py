@@ -14,7 +14,7 @@ PRODUCTS = ("elasticsearch", "kibana", "logstash")
 HOSTS = {"elasticsearch": 9200, "kibana": 5601, "nginx": 80}
 VOLUMES = {"original", "working", "rollback", "bridgecopy", "snapshot", "bridgebackup",
            "logs", "queue", "replayqueue", "control", "empty", "wrong", "scratch"}
-SERVICES = {*PRODUCTS, "nginx", "client"}
+SERVICES = {*PRODUCTS, "nginx", "client", "maintenance"}
 
 
 def require(test, message):
@@ -93,7 +93,8 @@ class Fixture:
         rows = json.loads((REPO / "docs/features/supero-stack-upgrade-u8/evidence/registry.json").read_text())["images"]
         self.images = {(r["product"], r["tag"]): f"docker.elastic.co/{r['product']}/{r['product']}@{r['index']}" for r in rows}
         self.nginx = "nginx@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
-        self.allowed_images = {self.nginx, *self.images.values()}
+        tagged = {ref.replace("@",f":{tag}@") for (_, tag), ref in self.images.items()}
+        self.allowed_images = {self.nginx, *self.images.values(), *tagged}
 
     def docker(self, *args, data=None, check=True, timeout=150):
         p = subprocess.run(self.cli + list(args), input=data, capture_output=True,
