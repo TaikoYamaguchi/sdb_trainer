@@ -105,7 +105,10 @@ class Fixture:
     def inspect(self, kind, name):
         p = self.docker(kind, "inspect", name, check=False)
         if p.returncode:
-            require(b"No such" in p.stderr or b"not found" in p.stderr, "resource inspection failed")
+            expected = { "volume": f"get {name}: no such volume", "container": f"No such container: {name}",
+                         "network": f"network {name} not found" }[kind]
+            require(p.stderr.decode().strip() == "Error response from daemon: " + expected,
+                    "resource inspection failed")
             return None
         return json.loads(p.stdout)[0]
 
