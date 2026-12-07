@@ -1,6 +1,6 @@
 # U6 PostgreSQL upgrade qualification
 
-**Synthetic PG12 → PG19 restore and native PG12 rollback qualified. Operational G5 remains open.** The measured database contains 15 generated rows in all 13 U5 application tables, including two related accounts, a nested workout and the spent notification slots. The operator has yet to supply the representative inventory, tolerated data loss, restore time and maximum write interruption. U7 remains behind the U6 gate. [Gate interpretation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/11#issuecomment-7470841325)
+**Synthetic PG12 → PG19 restore and native PG12 rollback qualified. Operational G5 remains open.** The measured database contains 15 generated rows in all 13 U5 application tables, including two related accounts, a nested workout and the spent notification slots. The operator has yet to supply the representative inventory, tolerated data loss, restore time and maximum write interruption. Under the integration decision of 2026-12-07, U7 follows the actual merge of the independently reviewed U6 PR. U9 issue #14 owns operational G5, which blocks full U9 completion and release readiness. [Initial draft gate interpretation](https://github.com/TaikoYamaguchi/sdb_trainer/issues/11#issuecomment-7470841325)
 
 ## What changed
 
@@ -38,7 +38,7 @@ The independent focused reviewer repeated the updated suite and the restore rehe
 
 Final branch qualification at `53a215c18b40e9daeb18f1e61c424790c4c3c169` added two refusal checks. Normal startup verifies that the configured names and the mounted data/control directories are distinct. A data volume carrying its own matching digest was rejected with both equal and misleadingly different names. The migration guard rejects nonpermanent application relations. On a populated UNLOGGED predecessor table, the upgrade refused before changing revision, data or sequence state. Both complete guarded replays passed again. The next review retained both regressions.
 
-[Draft PR #22](https://github.com/TaikoYamaguchi/sdb_trainer/pull/22) targets master. The independent branch review approved the synthetic scope at fa8fdb27. The U6 runbook contains the project-specific operating instructions. The operator retains the G5 decision and any future merge authorization.
+[U6 PR #22](https://github.com/TaikoYamaguchi/sdb_trainer/pull/22) targets master. The independent branch review approved the synthetic scope at fa8fdb27. The U6 runbook contains the project-specific operating instructions. The owner delegated the U6 engineering integration decision on 2026-12-07. The operator selected development integration after independent review. The operational recovery decision remains outstanding.
 
 
 ### Published PR review

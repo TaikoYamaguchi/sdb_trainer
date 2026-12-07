@@ -12,7 +12,7 @@
 | U3 | iOS toolchain/native 정합 | U2 SDK freeze | 부분 G3-iOS | P1 |
 | U4 | 모바일 plugin API 및 사용자 흐름 | U1/U2/U3 | G2/G3/G4 | P1/P2 |
 | U5 | Celery·Redis client/server | U1 | G1/G6 async | P2/P4 |
-| U6 | PostgreSQL major 복구 리허설 | U1, 비식별 DB·접근 정책 | G2/G5 | P3/P4 |
+| U6 | PostgreSQL major 복구 리허설 | U1, 비식별 DB·접근 정책 | G2 및 G5의 격리 복구 검증. 운영 목표 충족은 U9에서 판정 | P3/P4 |
 | U7 | Nginx·Compose·pgAdmin | U1/U5/U6 | G1/G6 proxy | P4/P5 |
 | U8 | ELK 지원 경로 | U0, index/snapshot 정책 | G1/G6 logs | P4 |
 | U9 | 통합 회귀 및 운영 검토 자료 | U4/U5/U6/U7/U8 | G0–G7 전체 | P1–P5 |
@@ -96,7 +96,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - 진입/상태/전파: PG12 합성 source DB에서 역할/권한·schema·data·sequence·extension을 추출해 새 major의 **별도 volume**에 복구하고 API CRUD까지 읽기/쓰기 결과를 확인한다. 공식 지원 dump/restore 경로를 우선 리허설하며 pg_upgrade 선택 시 별도 지원 경로 검증이 필요하다.
 - clear/실패: 실패 restore는 테스트 volume만 격리; source 보존. 전환 후 쓰기가 생기면 구 DB 복귀 전 변경분 reconciliation이 필요하다.
 - 사용자 결과: 모든 기존 운동 기록과 계정 관계가 보존된다.
-- 검증: `alembic heads`, 격리 DB에서 `alembic upgrade head`; 전체 table row count/정렬 checksum, PK/FK/unique/sequence, timezone/encoding/collation/roles/extensions 비교. CREATE_ALL만으로 migration 통과 금지. rollback rehearsal와 RPO/RTO 충족 증거 없이는 G5 차단.
+- 검증: `alembic heads`, 격리 DB에서 `alembic upgrade head`; 전체 table row count/정렬 checksum, PK/FK/unique/sequence, timezone/encoding/collation/roles/extensions 비교. CREATE_ALL만으로 migration 통과 금지. U6 개발 통합에는 격리 복구·원본 중단 상태의 PG12 복귀·전환 후 쓰기 보존·G2 검증과 게시된 최종 커밋의 독립 승인이 필요하다. PR의 실제 병합으로 U7 의존성을 해제한다. 운영 G5는 U9가 인수한다.
 - 제외: 운영 migration·PG12 volume을 새 major에 직접 연결·실사용 데이터 dump를 PR에 포함.
 - 롤백: pre-cutover snapshot restore + 구 server digest. 신규 쓰기 차이 미해결이면 복귀/배포 보류.
 
@@ -125,6 +125,7 @@ U2는 U1의 API fixture를 읽되 서버 API 계약 변경에 의존하지 않�
 - 범위: 구현 변경들을 합친 검증 branch, CI gate, 결과/rollback/handoff 문서. 신규 기능 개발 제외.
 - 진입/상태/전파: 기존 앱과 신규 앱 각각→후보 Nginx/API→PG/Redis/worker→push와 UI 최종 상태까지 통합 검증한다. 모든 clear/logout/retry 경로를 다시 확인한다.
 - 검증: G0–G7 전체 실행, clean runner 재현, 두 플랫폼 실기기, 시험 OAuth/FCM, 백업 복구·worker crash·DB fail 복구. 같은 staging 부하에서 p95 10%/오류율 0.1%p 회귀 기준과 advisory 기준 적용. 빈/skip suite나 mock-only OAuth/FCM으로 완료 선언 금지.
+- U6에서 인수한 운영 G5는 U9 이슈 #14가 추적한다. 운영 DB 규모와 필수 확장·권한을 확인하고, 승인된 허용 데이터 손실량(RPO), 서비스 복구 시간(RTO), 최대 쓰기 중단 시간에 맞춰 대표 부하에서 복구와 쓰기 정합성을 독립 검증한다. 증거가 부족하면 U9 전체 완료와 배포 준비는 BLOCKED다.
 - 보조 인계 종료: U0가 넘긴 보조 UNKNOWN/BLOCKED 항목은 U9 전체 완료 전 실제 사용 계약·환경·auxiliary pins·합성 회귀 증거로 해소하거나 비사용 근거와 명시적 사용자 제외 승인을 기록한다. 미해결이면 전체 최신화/운영 준비 판정은 BLOCKED다. 중간 앱·서버 PR 통과로 이를 해소한 것처럼 표시하지 않는다.
 - 산출물: 모든 후보의 exact freeze와 적용 결과, 실패/예외 승인 근거, 데이터 무결성·복구 증거, 운영 RPO/RTO, 배포 전 확인 목록. 운영 정보 미확인·credential 미비·unsigned archive만 있으면 배포 준비 BLOCKED.
 - 롤백: 전체 명세의 단계별 복구를 리허설하고 신규 쓰기 이후 데이터 reconciliation 증거를 포함한다.

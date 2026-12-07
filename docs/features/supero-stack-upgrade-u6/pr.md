@@ -4,7 +4,7 @@ Fixes #11
 
 Qualifies PostgreSQL 19.0 using a populated PG12 source, separate PG19 storage and a fresh native PG12 rollback. Compose starts the candidate only after the verified data volume matches an independent admission receipt. The merged U5 schema, workout relationships, notification intents and spent send slots are included.
 
-**Operational G5 is open.** The measured fixture and timings do not establish recovery against an operator-approved RPO, RTO or write window at a representative size and extension inventory. Keep this PR in draft and U7 queued pending the operational evidence and a separate integration decision.
+**Operational G5 is open.** The measured fixture and timings do not establish recovery against an operator-approved RPO, RTO or write window at a representative size and extension inventory. On 2026-12-07 the owner delegated the integration decision. After independent review of the final published revision, this PR may merge for development and release the U7 dependency. Issue #14 owns operational G5. Full U9 completion and release readiness require the missing objectives, representative inventory and qualifying recovery evidence. See the amended phase plan and total specification in this PR.
 
 ## Changed files
 
