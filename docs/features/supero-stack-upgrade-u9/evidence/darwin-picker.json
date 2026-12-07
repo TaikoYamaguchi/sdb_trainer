@@ -22,5 +22,19 @@
   },
   "delta_packages": 1,
   "native_control": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47790349787",
-  "offline_enforced_exit": 0
+  "offline_enforced_exit": 0,
+  "local_native_bundle": {
+    "command": "flutter build bundle --no-pub --target-platform android-arm64",
+    "exit": 1,
+    "reason": "Android SDK could not be found on the local runner",
+    "raw_sha256": "7b9a35e884c026153a131a3dd5240115aab875b2ca158834be94b884654fb182"
+  },
+  "darwin_frontend_compile": {
+    "command": "flutter test --no-pub --machine test/darwin_picker_interface_test.dart",
+    "passed": 1,
+    "skipped": 0,
+    "exit": 0,
+    "raw_sha256": "14d74df7522916f2178e1a6bb9a8cf188d1a18bbefece0cba40863133ef03bce",
+    "source": "import 'package:file_picker_darwin/file_picker_darwin.dart';\nimport 'package:file_picker_platform_interface/file_picker_platform_interface.dart';\nimport 'package:flutter_test/flutter_test.dart';\n\nvoid main() {\n  test('resolved Darwin picker implements the selected platform interface', () {\n    final FilePickerPlatform picker = FilePickerDarwin();\n    expect(picker.saveFile, isA<Function>());\n  });\n}\n"
+  }
 }
