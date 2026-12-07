@@ -90,8 +90,9 @@ def create_events(client, prefix, scenarios):
         author.liked = [follower.email]
         # All three recipients get distinct synthetic installation tokens.
         for user, scenario in zip((follower, author, writer), scenarios):
-            user.fcm_token = user.username
-            rules[user.username] = scenario
+            if scenario is not None:
+                user.fcm_token = user.username
+                rules[user.username] = scenario
         email, nickname, writer_email, writer_name = author.email, author.nickname, writer.email, writer.nickname
         recipients = [follower.id, author.id, writer.id]
         db.commit()
@@ -106,7 +107,8 @@ def create_events(client, prefix, scenarios):
     assert comment.status_code == 200, comment.status_code
     rows = snapshot()
     return {next(i for i, row in rows.items() if row["recipient"] == user): key
-            for user, key in zip(recipients, (prefix+"follower",prefix+"author",prefix+"writer"))}
+            for user, key in zip(recipients, (prefix+"follower",prefix+"author",prefix+"writer"))
+            if key in rules}
 
 
 def start_worker(port, ordinal):

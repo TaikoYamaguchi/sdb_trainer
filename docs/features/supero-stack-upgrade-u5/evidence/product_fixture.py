@@ -20,3 +20,27 @@ def send(message):
 firebase.send_message = send
 celery_app.conf.broker_transport_options = dict(celery_app.conf.broker_transport_options,
                                                 visibility_timeout=12)
+
+from celery.signals import after_task_publish, before_task_publish
+
+
+@after_task_publish.connect
+def published(sender, headers, body, **unused):
+    if sender == "app.tasks.deliver_notification":
+        broker_trace.record("published", headers["id"], intent=body[0][1])
+
+
+@before_task_publish.connect
+def wait_at_publish(sender, **unused):
+    barrier = os.environ.get("U5_PUBLISH_BARRIER")
+    if not barrier or sender != "app.tasks.deliver_notification":
+        return
+    import time
+    from pathlib import Path
+    path = Path(barrier)
+    path.touch()
+    until = time.monotonic() + 45
+    while not path.with_suffix(".release").exists():
+        if time.monotonic() > until:
+            raise TimeoutError("Lost fixture publication barrier")
+        time.sleep(.01)

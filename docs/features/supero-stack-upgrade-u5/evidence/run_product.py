@@ -41,8 +41,9 @@ def main():
         return report.returncode
     baseline.resource_check(args.token, require_runner=True)
     print(json.dumps(dict(candidate=manifest["source_revision"], project=manifest["project"],
-                          source_hashes=hashes, result=json.loads(report.stdout.split(
-                              "U5_RECEIPT\n")[-1])), indent=2))
+                          source_hashes=hashes, result=json.loads(
+                              report.stdout.splitlines()[-1] if args.scenario == "example" else
+                              report.stdout.split("U5_RECEIPT\n")[-1])), indent=2))
     return 0
 
 
