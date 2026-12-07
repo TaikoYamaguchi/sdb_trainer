@@ -1,6 +1,8 @@
 """Run the PG12/19 rehearsal on newly allocated, internal Colima resources only."""
 import argparse
+from dataclasses import dataclass, replace
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -76,7 +78,7 @@ assert not {'sqlalchemy','psycopg2','app.main','pytest'}.intersection(sys.module
     baseline.command([sys.executable, "-c", code], env=env)
     sentinel = Cluster(PG12, "unused")
     try:
-        restore(sentinel, sentinel, PG19, (b"", b""))
+        restore(sentinel, PG19, Backup(sentinel.token, sentinel.volume, b"", b"", {}))
     except ValueError as error:
         assert "distinct" in str(error)
     else:
@@ -98,6 +100,7 @@ class Cluster:
         self.runner_image = runner_image
         self.admin = ADMIN if restore else APP
         self.mount = "/var/lib/postgresql" if image == PG19 else "/var/lib/postgresql/data"
+        self.fenced = False
         self.label = LABEL + "=" + self.token
 
     def start(self):
@@ -139,9 +142,10 @@ class Cluster:
             assert [(m.get("Name"), m["Destination"]) for m in db["Mounts"]] == [(self.volume, self.mount)]
         return True
 
-    def client(self, binary, *args, image=None, data=None, admin=None, check=True):
+    def client(self, binary, *args, image=None, data=None, admin=None, check=True, ordinary=False):
         self.verify()
-        return docker("run", "--rm", "-i", "--pull", "never", "--network", self.network,
+        network = "container:" + self.server if self.fenced and not ordinary else self.network
+        return docker("run", "--rm", "-i", "--pull", "never", "--network", network,
                       "--label", self.label, "-e", f"PGPASSWORD={PASSWORD}",
                       "--entrypoint", binary, image or self.image, "-h", self.host,
                       "-U", admin or self.admin, *args, data=data, check=check)
@@ -152,8 +156,9 @@ class Cluster:
 
     def app(self, *args, data=None, check=True):
         self.verify()
+        network = "container:" + self.server if self.fenced else self.network
         return docker("run", "--rm", "-i", "--pull", "never", "--name", self.runner,
-                      "--label", self.label, "--network", self.network, "-e", "SUPERO_TEST_MODE=1",
+                      "--label", self.label, "--network", network, "-e", "SUPERO_TEST_MODE=1",
                       "-e", f"SUPERO_TEST_RUN_ID={self.token}", "-e",
                       f"DATABASE_URL=postgresql://{APP}:{PASSWORD}@{self.host}:5432/{self.db}",
                       self.runner_image, *args, data=data, check=check)
@@ -200,74 +205,148 @@ def identical(before, after):
         raise ValueError(f"U6: manifest differs: {keys}")
 
 
+@dataclass(frozen=True)
+class Backup:
+    token: str
+    volume: str
+    roles: bytes
+    database: bytes
+    metadata: dict
+
+
 def archive(source, image):
+    if not source.fenced:
+        raise ValueError("U6: source must remain fenced during capture")
     roles = source.client("pg_dumpall", "--roles-only", "--no-role-passwords",
                           "-l", source.db, image=image).stdout
     database = source.client("pg_dump", "-Fc", "--quote-all-identifiers", "-d", source.db, image=image).stdout
-    return roles, database
+    # Freeze every database property needed by pg_restore without --create.
+    # The generated commands retain identifier/literal quoting and defer only
+    # the destination database identifier to psql's quoted variable expansion.
+    metadata = json.loads(source.sql("""
+      SELECT json_build_object(
+        'owner',pg_get_userbyid(d.datdba), 'connection_limit',d.datconnlimit,
+        'encoding',pg_encoding_to_char(d.encoding),'ctype',d.datctype,'collation',d.datcollate,
+        'public_owner',(SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname='public'),
+        'grants',(SELECT json_agg(format('SET ROLE %I; GRANT %s ON DATABASE :"dest" TO %s%s; RESET ROLE;',
+             pg_get_userbyid(grantor),privilege_type,
+             CASE WHEN grantee=0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(grantee)) END,
+             CASE WHEN is_grantable THEN ' WITH GRANT OPTION' ELSE '' END) ORDER BY grantee,privilege_type)
+             FROM aclexplode(coalesce(d.datacl,acldefault('d',d.datdba)))),
+        'settings',(SELECT json_agg(CASE WHEN setrole=0 THEN 'ALTER DATABASE :"dest"'
+             ELSE format('ALTER ROLE %I IN DATABASE :"dest"',pg_get_userbyid(setrole)) END ||
+             format(' SET %I TO %L;',split_part(item,'=',1),substr(item,strpos(item,'=')+1)))
+             FROM pg_db_role_setting CROSS JOIN LATERAL unnest(setconfig) item WHERE setdatabase=d.oid)
+      ) FROM pg_database d WHERE datname=current_database()
+    """))
+    return Backup(source.token, source.volume, roles, database, metadata)
 
 
-def restore(source, copy, image, backup):
-    if copy.token == source.token or copy.volume == source.volume:
+def store_backup(directory, backup):
+    directory.mkdir(mode=0o700, exist_ok=False)
+    parts = {"roles.sql": backup.roles, "database.dump": backup.database,
+             "metadata.json": json.dumps({"token": backup.token, "volume": backup.volume,
+                                          "database": backup.metadata}, sort_keys=True).encode()}
+    hashes = {}
+    for name, data in parts.items():
+        path = directory / name
+        with path.open("xb") as stream:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+        hashes[name] = hashlib.sha256(data).hexdigest()
+    return hashes
+
+
+def load_backup(directory, hashes):
+    parts = {}
+    for name in ("roles.sql", "database.dump", "metadata.json"):
+        data = (directory / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != hashes[name]:
+            raise ValueError("U6: staged backup checksum mismatch")
+        parts[name] = data
+    metadata = json.loads(parts["metadata.json"])
+    return Backup(metadata["token"], metadata["volume"], parts["roles.sql"],
+                  parts["database.dump"], metadata["database"])
+
+
+def restore(copy, image, backup):
+    if copy.token == backup.token or copy.volume == backup.volume:
         raise ValueError("U6: source and destination must be distinct")
-    source.verify()
     copy.verify()
-    if copy.admin != ADMIN or source.admin != APP:
-        raise ValueError("U6: wrong source or bootstrap role")
+    if copy.admin != ADMIN:
+        raise ValueError("U6: wrong bootstrap role")
     initial = copy.sql("SELECT rolname FROM pg_roles WHERE rolname !~ '^pg_' ORDER BY 1")
     if initial != ADMIN or copy.sql("SELECT to_regclass('public.workout') IS NULL") != "t":
         raise ValueError("U6: target is not a fresh bootstrap cluster")
-    roles, dump = backup
-    copy.client("psql", "-Xq", "-v", "ON_ERROR_STOP=1", "-d", copy.db, data=roles, image=image)
-    # Only this generated fixture and its two login roles are eligible for the rehearsal.
+    meta = backup.metadata
+    if (meta["owner"], meta["public_owner"]) != (APP, APP):
+        raise ValueError("U6: unqualified owner mapping")
+    locale = copy.sql("SELECT pg_encoding_to_char(encoding),datctype,datcollate FROM pg_database "
+                      "WHERE datname=current_database()")
+    if locale.split("|") != [meta["encoding"],meta["ctype"],meta["collation"]]:
+        raise ValueError("U6: target locale or encoding differs")
+    copy.client("psql", "-Xq", "-v", "ON_ERROR_STOP=1", "-d", copy.db, data=backup.roles, image=image)
     copy.sql("ALTER ROLE supero_test PASSWORD 'synthetic_only'; ALTER ROLE u6_reader PASSWORD 'synthetic_only'")
-    # Reapply database-level properties to the authorized local name. pg_restore
-    # without --create deliberately leaves the destination database in place.
-    properties = source.client("psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-v",
-                               f"dest={copy.db}", "-d", source.db, data=b"""
-      SELECT format('ALTER DATABASE %I OWNER TO %I; ALTER DATABASE %I CONNECTION LIMIT %s;',
-                    :'dest',pg_get_userbyid(datdba),:'dest',datconnlimit)
-      FROM pg_database WHERE datname=current_database();
-    """).stdout.decode()
-    copy.sql(properties)
-    acl = source.client("psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-v", f"dest={copy.db}",
-                        "-d", source.db, data=b"""
-      SELECT format('REVOKE ALL ON DATABASE %I FROM PUBLIC;', :'dest');
-      SELECT format('GRANT %s ON DATABASE %I TO %s%s;', privilege_type, :'dest',
-        CASE WHEN grantee=0 THEN 'PUBLIC' ELSE quote_ident(pg_get_userbyid(grantee)) END,
-        CASE WHEN is_grantable THEN ' WITH GRANT OPTION' ELSE '' END)
-      FROM pg_database d CROSS JOIN LATERAL aclexplode(coalesce(d.datacl,acldefault('d',d.datdba))) a
-      WHERE datname=current_database() AND grantee<>datdba;
-      SELECT CASE WHEN setrole=0 THEN format('ALTER DATABASE %I', :'dest')
-              ELSE format('ALTER ROLE %I IN DATABASE %I',pg_get_userbyid(setrole),:'dest') END ||
-             format(' SET %I TO %L;',split_part(item,'=',1),substr(item,strpos(item,'=')+1))
-      FROM pg_db_role_setting CROSS JOIN LATERAL unnest(setconfig) item
-      WHERE setdatabase=(SELECT oid FROM pg_database WHERE datname=current_database());
-    """).stdout.decode()
-    copy.sql(acl, admin=APP)
+    ddl = ['ALTER DATABASE :"dest" OWNER TO supero_test;',
+           f'ALTER DATABASE :"dest" CONNECTION LIMIT {int(meta["connection_limit"])};',
+           'REVOKE ALL ON DATABASE :"dest" FROM PUBLIC, supero_test;']
+    ddl.extend(meta["grants"] or [])
+    ddl.extend(meta["settings"] or [])
+    copy.client("psql","-Xq","-v","ON_ERROR_STOP=1","-v", f"dest={copy.db}","-d",copy.db,
+                data="\n".join(ddl).encode())
     copy.client("pg_restore", "--exit-on-error", "--single-transaction", "-d", copy.db,
-                data=dump, image=image, admin=APP)
+                data=backup.database, image=image, admin=APP)
     # The public schema is created by initdb with a version-specific owner/ACL.
     # This fixture's frozen PG12 catalog grants CREATE and USAGE to PUBLIC.
-    public = source.sql("SELECT pg_get_userbyid(nspowner) FROM pg_namespace WHERE nspname='public'")
-    if public != APP:
-        raise ValueError("U6: unsupported public schema owner")
     copy.sql("ALTER SCHEMA public OWNER TO supero_test")
     return copy.client("psql", "-XqAt", "-v", "ON_ERROR_STOP=1", "-d", copy.db, admin="u6_reader",
                        data=b"SHOW statement_timeout; SELECT count(*) FROM push_attempt;").stdout.decode().splitlines()
 
 
 def freeze(cluster):
-    # Each API/client is a finite process; only the owned PostgreSQL server
-    # remains on this internal network. Existing sessions must also be drained.
+    # Ordinary clients have their own network addresses. During the cutoff
+    # only the owned server network namespace may open a TCP connection. The
+    # verifier still uses the exact G0 hostname, DB name and guarded DBAPI.
     cluster.verify()
-    sessions = cluster.sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
-                           "AND backend_type='client backend' AND pid<>pg_backend_pid()")
-    if sessions != "0":
-        raise ValueError("U6: active writers or readers remain")
+    if cluster.fenced:
+        raise ValueError("U6: cluster already fenced")
     start = time.monotonic()
+    db = baseline.inspect("container", cluster.server)
+    ip = ipaddress.IPv4Address(db["NetworkSettings"]["Networks"][cluster.network]["IPAddress"])
+    # Preserve the image's password authentication (PG12 also supports SCRAM
+    # negotiation under its md5 rule). Local socket access is container-local.
+    rules = f"host {cluster.db} all {ip}/32 md5\nhost all all 0.0.0.0/0 reject\nhost all all ::/0 reject\n"
+    docker("exec","-i","--user","postgres",cluster.server,"sh","-ec",
+           'cd "$PGDATA"; test ! -e pg_hba.u6-original; cp pg_hba.conf pg_hba.u6-original; '
+           'umask 077; cat > pg_hba.u6-next; cat pg_hba.u6-original >> pg_hba.u6-next; '
+           'mv pg_hba.u6-next pg_hba.conf; pg_ctl reload', data=rules.encode())
+    cluster.fenced = True
+    for _ in range(30):
+        denied = cluster.client("psql","-Xqw","-d",cluster.db,"-c","SELECT 1",ordinary=True,check=False)
+        if denied.returncode and b"pg_hba.conf rejects" in denied.stderr:
+            break
+        time.sleep(.1)
+    else:
+        raise ValueError("U6: ordinary credentials still admitted at write fence")
+    # Abort if a client that predates the fence has an open session.
+    others = cluster.sql("SELECT count(*) FROM pg_stat_activity WHERE datname=current_database() "
+                         "AND backend_type='client backend' AND pid<>pg_backend_pid()")
+    if others != "0":
+        raise ValueError("U6: existing sessions have not drained")
     frozen = manifest(cluster)
+    identical(frozen, manifest(cluster))
     return start, frozen
+
+
+def reopen(cluster):
+    cluster.verify()
+    if not cluster.fenced:
+        raise ValueError("U6: expected fenced cluster")
+    docker("exec","--user","postgres",cluster.server,"sh","-ec",
+           'cd "$PGDATA"; mv pg_hba.u6-original pg_hba.conf; pg_ctl reload')
+    cluster.fenced = False
+    assert cluster.sql("SELECT 1") == "1"
 
 
 def save(path, value):
@@ -294,22 +373,31 @@ def run_data(directory):
     start, before = freeze(source)
     assert len(before["tables"]) == 13 and all(n > 0 for n, h in before["tables"].values())
     save(directory / "source.json", before)
-    fwd = archive(source, PG19)
-    reverse = archive(source, PG12)
+    captured = {}
+    for label, pg in (("forward", PG19), ("rollback", PG12)):
+        captured[label] = store_backup(directory / (label+"-backup"), archive(source, pg))
+    report["backup_sha256"] = captured
+    save(directory/"backup-hashes.json", captured)
+    fwd = load_backup(directory/"forward-backup", captured["forward"])
+
     report["source"] = {"rows": {t: v[0] for t, v in before["tables"].items()},
                         "database_bytes": int(source.sql("SELECT pg_database_size(current_database())")),
-                        "forward_archive_bytes": len(fwd[1]), "rollback_archive_bytes": len(reverse[1])}
+                        "forward_archive_bytes": len(fwd.database), "rollback_archive_bytes": (directory/"rollback-backup/database.dump").stat().st_size}
+    # Prove forward retry and native rollback can recover from the captured
+    # bundle while the original PG12 server is unavailable.
+    source.verify()
+    docker("stop", source.server)
+    assert not baseline.inspect("container",source.server)["State"]["Running"]
     failed = allocate("failed", PG19, True)
     try:
-        restore(source, failed, PG19, (fwd[0], fwd[1][:len(fwd[1])//2]))
+        restore(failed, PG19, replace(fwd, database=fwd.database[:len(fwd.database)//2]))
     except RuntimeError as exc:
         assert "pg_restore" in str(exc) or "archive" in str(exc), str(exc)
         report["quarantined"] = failed.volume
     else:
         raise AssertionError("truncated archive was accepted")
-    identical(manifest(source), before)
     candidate = allocate("candidate", PG19, True)
-    report["effective_grant_probe"] = restore(source, candidate, PG19, fwd)
+    report["effective_grant_probe"] = restore(candidate, PG19, fwd)
     assert report["effective_grant_probe"] == ["7s", "2"]
     after = manifest(candidate)
     save(directory / "forward.json", after)
@@ -338,9 +426,9 @@ def run_data(directory):
     assert refusal.returncode and b"unversioned" in refusal.stderr
     identical(before, manifest(candidate))
 
-    recovery = allocate("rollback", PG12, True)
     rollback_start = time.monotonic()
-    assert restore(source, recovery, PG12, reverse) == ["7s", "2"]
+    recovery = allocate("rollback", PG12, True)
+    assert restore(recovery, PG12, load_backup(directory/"rollback-backup", captured["rollback"])) == ["7s", "2"]
     identical(before, manifest(recovery))
     report["snapshot_recovery_seconds"] = round(time.monotonic() - rollback_start, 3)
     report["rollback_crud"] = json.loads(probe(recovery, "api.py", "populated").stdout)
@@ -348,8 +436,16 @@ def run_data(directory):
     recovery.sql("SELECT setval('workout_id_seq',20,false)", admin=APP)
     identical(before, manifest(recovery))
     final = reconcile(candidate, recovery, before, report)
-    identical(manifest(source), before)
-    report["admission"] = check_admission(candidate, final, directory)
+    assert not baseline.inspect("container",source.server)["State"]["Running"]
+    docker("start",source.server)
+    for _ in range(60):
+        if not docker("exec",source.server,"pg_isready","-h","127.0.0.1",check=False).returncode:
+            break
+        time.sleep(.2)
+    identical(manifest(source),before)
+    report["source_offline_during_both_restores"] = True
+    report["ordinary_writer_denied"] = ["pg12 source", "pg19 final cutoff", "pg12 reconciliation"]
+    report["admission"] = check_admission(candidate, final, directory, failed)
     report["no_unreconciled_rows"] = True
     report["recovery_targets"] = "Awaiting operator RPO, RTO, write window and representative workload."
     save(directory / "data-result.json", report)
@@ -365,7 +461,8 @@ def reconcile(candidate, recovery, before, report):
     candidate.sql("BEGIN;" + mutation + "COMMIT; SELECT nextval('workout_id_seq'),nextval('push_intent_id_seq')",
                   admin=APP)
     start, cutoff = freeze(candidate)
-    identical(before, manifest(recovery))
+    _, rollback_snapshot = freeze(recovery)
+    identical(before, rollback_snapshot)
     assert cutoff["tables"]["public.push_attempt"] != before["tables"]["public.push_attempt"]
     assert cutoff["tables"]["public.workout"] != before["tables"]["public.workout"]
     sequences = ("workout_id_seq", "push_intent_id_seq")
@@ -417,6 +514,8 @@ def reconcile(candidate, recovery, before, report):
         repair_sequence(seq)
     identical(cutoff, manifest(recovery))
     assert recovery.sql("SELECT count(*) FROM push_attempt WHERE intent_id=1", admin=APP) == "3"
+    identical(cutoff, manifest(candidate))
+    reopen(recovery)
     verified = probe(recovery,"api.py","clean")
     assert json.loads(verified.stdout)["CRUD"][-1] == "fresh-session absence"
     report["postcutover_last_acknowledged"] = {"entity": "push_attempt", "primary_key": [1,3],
@@ -427,7 +526,7 @@ def reconcile(candidate, recovery, before, report):
     return cutoff
 
 
-def check_admission(candidate, final, directory):
+def check_admission(candidate, final, directory, failed):
     """Restart the actual service entrypoint under both resolved overlay policies."""
     name = candidate.prefix + "_admission"
     assert baseline.inspect("volume", name) is None
@@ -476,6 +575,7 @@ def check_admission(candidate, final, directory):
         docker(*args)
         cid = baseline.inspect("container", server)["Id"]
         def start(valid):
+            old_logs = docker("logs", cid).stderr
             docker("start", cid)
             if valid:
                 for _ in range(100):
@@ -484,9 +584,15 @@ def check_admission(candidate, final, directory):
                     time.sleep(.1)
                 else:
                     raise ValueError("admitted DB failed to start")
+                slots = docker("exec",cid,"psql","-XqAt","-U",APP,"-d",candidate.db,
+                               "-c","SELECT count(*) FROM push_attempt").stdout.strip()
+                assert slots == b"3"
             else:
                 for _ in range(100):
-                    if b"PostgreSQL startup refused" in docker("logs", cid).stderr:
+                    state = baseline.inspect("container",cid)["State"]
+                    recent = docker("logs",cid).stderr[len(old_logs):]
+                    if (b"PostgreSQL startup refused" in recent and state["ExitCode"] == 1
+                            and state["Status"] in {"exited","restarting"}):
                         break
                     time.sleep(.1)
                 else:
@@ -511,6 +617,19 @@ def check_admission(candidate, final, directory):
         ownership(baseline.inspect("container", server), candidate.token)
         docker("rm", cid)
         results[env] = ["missing refused", "verified ready", "crossed identity refused", "wrong volume refused", "revoked restart refused", "stale digest refused"]
+    # Feed the quarantined partial restore the valid target's external approval.
+    # It must not open the database or initialize a replacement.
+    failed.verify()
+    docker("stop", failed.server)
+    file_op(name, "/admit", "cat > /admit/sha256", expected)
+    denied = docker("run", "--rm", "--network", "none", "--label", failed.label,
+                    "--mount", f"src={failed.volume},dst={failed.mount}",
+                    "--mount", f"src={name},dst=/run/supero-admission,readonly",
+                    "--mount", f"type=bind,src={script},dst=/verify,readonly",
+                    "-e", f"POSTGRES_DB={failed.db}", "-e", f"SUPERO_PG_VOLUME={failed.volume}",
+                    "--entrypoint","sh",PG19,"/verify","postgres",check=False)
+    assert denied.returncode == 1 and b"PostgreSQL startup refused" in denied.stderr
+    results["partial_restore"] = "refused independently approved digest before postmaster"
     ownership(baseline.inspect("volume", name), candidate.token)
     docker("volume", "rm", name)
     docker("start", candidate.server)
@@ -533,6 +652,9 @@ def run_suite(directory):
     report["heads"] = migration.app("alembic", "heads").stdout.decode().strip()
     assert report["heads"] == "d1f4a9c6e302 (head)"
     migration.app("alembic", "upgrade", "3de82dbf4ebd")
+    rejected_downgrade = migration.app("alembic","downgrade","-1",check=False)
+    assert rejected_downgrade.returncode and b"downgrade or stamp refused" in rejected_downgrade.stderr
+    assert migration.sql("SELECT version_num FROM alembic_version") == "3de82dbf4ebd"
     migration.sql("INSERT INTO version (version_num) VALUES ('conflict'),('conflict')")
     before = manifest(migration)
     rejected = migration.app("alembic", "upgrade", "head", check=False)

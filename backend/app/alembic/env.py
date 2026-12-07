@@ -59,6 +59,11 @@ def run_migrations_offline():
         context.run_migrations()
 
 
+def require_forward_step(*, step, **kwargs):
+    if not step.is_upgrade or step.is_stamp:
+        raise RuntimeError("U6: downgrade or stamp refused; preserve snapshot and reconcile writes")
+
+
 def run_migrations_online():
     """Run migrations in 'online' mode.
     In this scenario we need to create an Engine
@@ -84,7 +89,8 @@ def run_migrations_online():
             if revisions not in ([LEGACY], [CURRENT]):
                 raise RuntimeError("U6: unrecognized or partial migration history; preserve database")
             validate_layout(connection, revisions[0])
-        context.configure(connection=connection, target_metadata=target_metadata)
+        context.configure(connection=connection, target_metadata=target_metadata,
+                          on_version_apply=require_forward_step)
         with context.begin_transaction():
             context.run_migrations()
 

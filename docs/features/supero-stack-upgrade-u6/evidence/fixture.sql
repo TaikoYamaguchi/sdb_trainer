@@ -2,6 +2,7 @@ CREATE ROLE u6_readers NOLOGIN;
 CREATE ROLE u6_reader LOGIN PASSWORD 'synthetic_only';
 GRANT u6_readers TO u6_reader;
 GRANT CONNECT ON DATABASE :"db" TO u6_readers WITH GRANT OPTION;
+REVOKE TEMPORARY ON DATABASE :"db" FROM PUBLIC, supero_test;
 ALTER ROLE u6_reader IN DATABASE :"db" SET statement_timeout TO '7s';
 CREATE EXTENSION "uuid-ossp";
 GRANT USAGE ON SCHEMA public TO u6_readers;
@@ -26,4 +27,5 @@ INSERT INTO push_attempt (intent_id,slot,outcome,reserved_at) VALUES (1,1,'reser
 ALTER TABLE "temporaryVideo" OWNER TO u6_readers;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO u6_readers;
 GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO u6_readers;
+REVOKE INSERT ON "temporaryVideo" FROM u6_readers;
 SELECT setval('push_intent_id_seq',41,true),setval('workout_id_seq',20,false);

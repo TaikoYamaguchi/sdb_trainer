@@ -79,7 +79,8 @@ manifest["membership"] = rows("""SELECT r.rolname,m.rolname,am.admin_option FROM
 manifest["database_settings"] = rows("""SELECT coalesce(r.rolname,'PUBLIC'),s.setconfig
     FROM pg_db_role_setting s LEFT JOIN pg_roles r ON s.setrole=r.oid
     WHERE s.setdatabase=(SELECT oid FROM pg_database WHERE datname=current_database())""")
-# Compare grants to non-owners. Ownership itself conveys the version-specific owner rights.
+# PG17 added table MAINTAIN. Compare every PG12 privilege including explicit
+# owner revocations; only the new intrinsic owner grant is version-specific.
 manifest["acl"] = rows(f"""
     WITH objects(kind,object,owner,acl) AS (
       SELECT 'database','(database)',datdba,coalesce(datacl,acldefault('d',datdba))
@@ -91,7 +92,7 @@ manifest["acl"] = rows(f"""
       FROM {relations} AND c.relkind IN ('r','p','S')
     ) SELECT kind, object, CASE WHEN a.grantee=0 THEN 'PUBLIC' ELSE pg_get_userbyid(a.grantee) END,
         pg_get_userbyid(a.grantor),a.privilege_type,a.is_grantable
-      FROM objects CROSS JOIN LATERAL aclexplode(acl) a WHERE a.grantee<>owner""")
+      FROM objects CROSS JOIN LATERAL aclexplode(acl) a WHERE NOT (a.grantee=owner AND a.privilege_type='MAINTAIN')""")
 print(json.dumps(manifest, sort_keys=True, ensure_ascii=False))
 conn.rollback()
 conn.close()
