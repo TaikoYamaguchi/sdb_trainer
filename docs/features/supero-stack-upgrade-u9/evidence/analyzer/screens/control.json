@@ -1,0 +1,25 @@
+{
+  "product": "cf2fc2e8a43bb038a2aa03da8bb14f140cdc2caa",
+  "args": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "test/signup_progress_test.dart",
+    "test/program_overflow_test.dart"
+  ],
+  "exit": 0,
+  "stdout_sha256": "2b43f1efe7bf9a43993a68e07a52afb796595680d10dfb856172219c9b25c0a0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": [
+    "program description overflow at 240 words",
+    "program description overflow at 60 words",
+    "signup reaches body settings with selectFemale=false",
+    "signup reaches body settings with selectFemale=true"
+  ],
+  "fixture_sha256": {
+    "program_overflow_test.dart": "16f68ed3eb84e8101dcfc897de55fe24a615b1c53844a0179e4d2386926fe0fa",
+    "signup_progress_test.dart": "0926d369e3215de3ce195984ddb4fec5f236a0ada80c97d595f224161719c560"
+  },
+  "initial_fixture_trials": "On 440069ef the first overflow fixture misclassified the short description. A second fixture induced an existing RenderFlex overflow by scrolling the sliver to an unnecessary position. The final fixture exercises the already visible button and checks both nonlinear/legacy overflow and expansion on the real screen."
+}
