@@ -203,15 +203,34 @@ def target_events(s):
     deny = s.es("/u8-forbidden/_doc/1", {"v": 1}, user=WRITER, method="PUT", checked=False)
     require(deny[0] == 403, "writer escaped the log namespace")
     require(s.es("/u8-forbidden", method="HEAD", checked=False)[0] == 404, "forbidden index created")
+
+    def pipeline_stats():
+        result = s.execute("logstash", "curl", "-fsS", "http://127.0.0.1:9600/_node/stats/pipelines/main")
+        return json.loads(result.stdout)["pipelines"]["main"]
+
+    before = pipeline_stats()["events"]["in"]
     s.stop("elasticsearch")
     deferred = (line(STAMP_B, "/fixture/during-outage") + " " + id_c + "\n").encode()
     s.append("access-u8.log", deferred)
 
-    def queued():
-        stats = s.execute("logstash", "curl", "-fsS", "http://127.0.0.1:9600/_node/stats/pipelines/main")
-        return json.loads(stats.stdout)["pipelines"]["main"]["queue"]["events_count"] > 0
+    def in_flight():
+        stats = pipeline_stats()
+        return stats["events"]["in"] > before and stats["events"]["in"] > stats["events"]["out"]
 
-    wait(queued, "persistent queue during outage")
+    wait(in_flight, "first offline event in flight")
+    # The worker has already taken the first copy. The pending retry stays unread in the durable queue.
+    s.append("access-u8.log", deferred)
+    wait(lambda: pipeline_stats()["queue"]["events_count"] > 0, "persistent queue during outage")
+    final_size = s.execute("client", "stat", "-c", "%s", "/u8/logs/access-u8.log").stdout.decode().strip()
+
+    def checkpointed():
+        checkpoint = s.execute("logstash", "cat", "/usr/share/logstash/data/nginx.sincedb")
+        return any(
+            len(row.split()) >= 4 and row.split()[3] == final_size
+            for row in checkpoint.stdout.decode().splitlines()
+        )
+
+    wait(checkpointed, "input checkpoint past both offline copies")
     name = s.name("logstash")
     s.verify("container", name)
     s.docker("kill", s.ids[name])
