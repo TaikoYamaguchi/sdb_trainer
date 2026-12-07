@@ -174,21 +174,21 @@ class _EachWorkoutSearchState extends State<EachWorkoutSearch>
   }
 
   dynamic _showMyDialog() async {
+    final routineIndex = widget.rindex;
     var result = await showDialog(
         context: context,
         builder: (BuildContext context) {
           return showsimpleAlerts(
             layer: 2,
-            rindex: widget.rindex,
+            rindex: routineIndex,
             eindex: 0,
           );
         });
-    if (result == true) {
-      _workoutProvider.changebudata(widget.rindex);
+    if (result == true && mounted) {
+      _workoutProvider.changebudata(routineIndex);
       _workoutNameCtrl.clear();
       _exSearchCtrl.clear();
       _searchExercise(_exSearchCtrl.text);
-      if (!mounted) return;
       btnDisabled == true
           ? null
           : [btnDisabled = true, Navigator.of(context).pop()];
