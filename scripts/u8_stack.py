@@ -82,6 +82,10 @@ class Stack(Fixture):
             "-subj",
             "/CN=U8-" + self.token,
             "-addext",
+            "basicConstraints=critical,CA:TRUE",
+            "-addext",
+            "subjectKeyIdentifier=hash",
+            "-addext",
             "keyUsage=critical,keyCertSign,cRLSign",
         )
         ssl(
