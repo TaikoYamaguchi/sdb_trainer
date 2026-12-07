@@ -1004,12 +1004,13 @@ class _InterviewState extends State<Interview> {
   // Interview editors in the same account share the provider's selected tags.
   static final _draftRevisions = Expando<Object>();
 
+  Object? _editorRevision;
+
   Object _markDraftChanged(InterviewdataProvider provider) =>
-      _draftRevisions[provider] = Object();
+      _editorRevision = _draftRevisions[provider] = Object();
 
   void _showInterviewPostBottomSheet() {
-    final provider = context.read<InterviewdataProvider>();
-    _markDraftChanged(provider);
+    _markDraftChanged(context.read<InterviewdataProvider>());
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1082,7 +1083,8 @@ class _InterviewState extends State<Interview> {
                                                 0.8,
                                             color: Theme.of(context)
                                                 .primaryColorDark)),
-                                    onChanged: (_) => _markDraftChanged(provider))),
+                                    onChanged: (_) => _markDraftChanged(
+                                        context.read<InterviewdataProvider>()))),
                             const SizedBox(height: 12),
                             Container(
                                 child: TextFormField(
@@ -1118,7 +1120,8 @@ class _InterviewState extends State<Interview> {
                                                 0.8,
                                             color: Theme.of(context)
                                                 .primaryColorDark)),
-                                    onChanged: (_) => _markDraftChanged(provider))),
+                                    onChanged: (_) => _markDraftChanged(
+                                        context.read<InterviewdataProvider>()))),
                             const SizedBox(height: 8.0),
                             Consumer<InterviewdataProvider>(
                                 builder: (context, provider, child) {
@@ -1127,18 +1130,18 @@ class _InterviewState extends State<Interview> {
                                   children: _tagsList.map(
                                     (tag) {
                                       bool isSelected = false;
-                                      if (_interviewProvider.selectedTags!
+                                      if (provider.selectedTags!
                                           .contains(tag)) {
                                         isSelected = true;
                                       }
                                       return GestureDetector(
                                         onTap: () {
                                           _markDraftChanged(provider);
-                                          if (!_interviewProvider.selectedTags!
+                                          if (!provider.selectedTags!
                                               .contains(tag)) {
-                                            _interviewProvider.addTag(tag);
+                                            provider.addTag(tag);
                                           } else {
-                                            _interviewProvider.removeTag(tag);
+                                            provider.removeTag(tag);
                                           }
                                         },
                                         child: Container(
@@ -1207,7 +1210,7 @@ class _InterviewState extends State<Interview> {
                     ),
                   ],
                 ),
-                _submitConfirmButton(ModalRoute.of<void>(context)!, provider)
+                _submitConfirmButton(context)
               ],
             ),
           ),
@@ -1216,8 +1219,8 @@ class _InterviewState extends State<Interview> {
     );
   }
 
-  Widget _submitConfirmButton(
-      ModalRoute<void> sheet, InterviewdataProvider provider) {
+  Widget _submitConfirmButton(BuildContext sheetContext) {
+    final sheet = ModalRoute.of<void>(sheetContext)!;
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -1241,12 +1244,14 @@ class _InterviewState extends State<Interview> {
                 return;
               }
 
+              final provider = sheetContext.read<InterviewdataProvider>();
+              final user = sheetContext.read<UserdataProvider>().userdata;
               final epoch = AccountSessions.platform.epoch;
               final revision = _markDraftChanged(provider);
               final tags = List<String>.of(provider.selectedTags);
               await InterviewPost(
-                user_email: _userProvider.userdata.email,
-                user_nickname: _userProvider.userdata.nickname,
+                user_email: user.email,
+                user_nickname: user.nickname,
                 title: title,
                 content: content,
                 tags: tags,
@@ -1254,8 +1259,10 @@ class _InterviewState extends State<Interview> {
 
               if (!reconcileInterviewSubmission(provider, epoch)) return;
               if (!mounted ||
-                  !identical(provider, _interviewProvider) ||
                   !sheet.isActive ||
+                  !sheetContext.mounted ||
+                  !identical(provider, sheetContext.read<InterviewdataProvider>()) ||
+                  _editorRevision != revision ||
                   _draftRevisions[provider] != revision ||
                   _titleCtrl.text != title ||
                   _contentCtrl.text != content ||

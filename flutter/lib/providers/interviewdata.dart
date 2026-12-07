@@ -1,8 +1,6 @@
-import 'package:flutter/foundation.dart' show internal;
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/interview_repository.dart';
 
-@internal
 bool reconcileInterviewSubmission(InterviewdataProvider provider, int epoch) =>
     InterviewdataProvider._reconcileSubmission(provider, epoch);
 
