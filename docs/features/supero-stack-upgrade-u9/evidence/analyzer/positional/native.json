@@ -1,0 +1,1224 @@
+{
+  "reviewer_session": "/root/g3_native_review",
+  "scope": "Hosted native verification of the U9 Flutter positional-binding candidate and accurate qualification status",
+  "review_target": "67aed03d9afc34b1e449504b4297a0ba9aee8ece",
+  "product_tree": "b399a0a49cd6d821b8a814782e6d39b9a2a012ed",
+  "flutter_lib_tree": "3f2422543fcdfc966eb0dfae9f68033e76e46974",
+  "checked_utc": "2026-12-07T15:57:51.219601+00:00",
+  "branch": "agent/issue-14-supero-u9",
+  "control": "5fa7244411fc08cb1e0d728246bd7d8ea3f0f3c1",
+  "inputs_sha256": {
+    ".github/workflows/supero-u9.yml": "9592be0a9bdbe98e5f6038001e55bd73bebacea62760f393a9626ce735dd4204",
+    ".github/workflows/supero-u2-update.yml": "31e26ce83d15614f4b2c6cf0a5ca723c4812173fa55c6fa78192cd48c84239bf",
+    ".github/workflows/supero-u2-product.yml": "1dc1dc3e709c9ba9e04223fd3befea67c58ddad088f7c0cc7ab604849c8f07d0",
+    ".github/workflows/supero-u3-ios.yml": "f8ffba13d7a3a3f97580987b0ba2ad74223acdb4f0ebf5ca98d1dadf24880214",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product.py": "71551777ea13504ef35b77e008dd71f4ee38a4626c86054e625bbfee265138da",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_prior.py": "1ce086487e3dfae5f6963e6df027cebae335e884bd006cee79dead109c84be2f",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/prepare_product_receipt.py": "a733c5fd4d35ae1eecde7630a7198fe86a36648e496944e7b21964548a9f6959",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/verify_product.py": "fd20e94c862779079e3cf64f4ef534a8540f921ac45c3ba280c581325f9a69d8",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh": "acf6d594fc94694c7f8a1b3788363ed1d7b5a9516710aadc464a40db0ebcc9e5",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_device.sh": "c5deb689bea8ba072ebad20c1853f2743681cdbec8ba197be8ca561a5f95e327",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_update_device.sh": "5997dd2d4b28e3dbdff87c52b718cf6b3c5e6f7abc4cdd89cb605f458a37bd14",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_receiver.py": "6a265213a1aa52db36c20def7cc32a3a6ca77abd7bbd35533d07bb10af2db2ca",
+    "docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/product_probe.dart": "ca66b3d03f6d1c1a23228395d20893a798ddc171955602694ef04bed10cc651c",
+    "docs/features/supero-stack-upgrade-u3/evidence/prepare_ios.py": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+    "docs/features/supero-stack-upgrade-u3/evidence/verify_ios.py": "aabc4ca623bff30265d758d2a13429c71c6a32b85296fb250a451496344c269a",
+    "docs/features/supero-stack-upgrade-u3/evidence/macho.py": "8e4b4dc50f3d71d7f820ee2594a212267d3c6b827a7d74c9ce799617ed1116a1",
+    "docs/features/supero-stack-upgrade-u9/evidence/android-guava/paired-release.sh": "6fd195da7c7c950900dc1dab7bcc807e00b41afcd9b11e08f2b6e70c373789a9",
+    "docs/features/supero-stack-upgrade-u9/evidence/android-guava/inventory.init.gradle": "d9424fa5a80e633f2e45b52a1bd91f86f521396204201b75e1aeb4e431f74c62",
+    "flutter/pubspec.yaml": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9",
+    "flutter/pubspec.lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "flutter/ios/Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+    "flutter/analysis_options.yaml": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+    "scripts/u9_gate.py": "4121b0ae1cf3756ad240ce64ab666d6ffc02db6e652d079f7724ff65c89dd552",
+    "docs/features/supero-stack-upgrade-u9/evidence/analyzer/positional/plan.md": "5ae361b38a466f636ab9dea7fd968c5305d1ac0bc8b84d776fa5cc17a01fb183",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "51cac6028dead42d8dc90442a679a98168de24db690b6653919a5955f95fad7f"
+  },
+  "verification_commands": [
+    "git rev-parse and git show for immutable revision and input hashes",
+    "gh api repos/TaikoYamaguchi/sdb_trainer/actions/runs/<id>",
+    "gh api repos/TaikoYamaguchi/sdb_trainer/actions/runs/<id>/attempts/<attempt>/jobs",
+    "gh api --allow-escape-sequences repos/TaikoYamaguchi/sdb_trainer/actions/jobs/<id>/logs",
+    "gh api repos/TaikoYamaguchi/sdb_trainer/actions/runs/<id>/artifacts",
+    "gh api --allow-escape-sequences repos/TaikoYamaguchi/sdb_trainer/actions/artifacts/<id>/zip",
+    "Python hashlib and zipfile for every downloaded archive and member; compare workflow outputs to submitted receipts and immutable repository inputs"
+  ],
+  "runs": {
+    "qualification": {
+      "id": 47852924923,
+      "name": "Supero U9 integration qualification",
+      "head_sha": "67aed03d9afc34b1e449504b4297a0ba9aee8ece",
+      "head_branch": "agent/issue-14-supero-u9",
+      "path": ".github/workflows/supero-u9.yml",
+      "run_attempt": 1,
+      "event": "push",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924923",
+      "status": "completed",
+      "conclusion": "failure",
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 146746096512,
+              "name": "qualification",
+              "status": "completed",
+              "conclusion": "failure",
+              "started_at": "2026-12-07T15:20:53Z",
+              "completed_at": "2026-12-07T15:21:40Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924923/job/146746096512",
+              "runner_name": "GitHub Actions 1000000216",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Materialize only the verification inputs",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Prove preconnection refusals before any application test",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Check exact candidate and independent qualification evidence",
+                  "completed",
+                  "failure"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 5599,
+                "sha256": "927b995ce06f26267d427726dc95166e026bfbcdd9c320e8a6ec5f679bd43db2"
+              },
+              "observed_lines": [
+                "G0: existing 58 and six U6 preconnection rejections passed",
+                "12 preconnection refusals",
+                "Ran 11 tests in 0.043s",
+                "U9 qualification withheld",
+                "candidate changed",
+                "independent qualification pending",
+                "G1/all-latest FAIL",
+                "G3/analyzer FAIL",
+                "G3/ios-signed-archive BLOCKED",
+                "G4/android-old-new BLOCKED",
+                "G4/clear-logout-retry BLOCKED",
+                "G4/identity-assurance BLOCKED",
+                "G4/ios-old-new BLOCKED",
+                "G4/real-oauth BLOCKED",
+                "G4/real-push BLOCKED",
+                "G5/representative-recovery BLOCKED",
+                "G7/advisories BLOCKED",
+                "G7/old-client-backout BLOCKED",
+                "G7/operational-checklist BLOCKED",
+                "G7/representative-load BLOCKED",
+                "auxiliary/usage-and-qualification BLOCKED",
+                "##[error]Process completed with exit code 1."
+              ],
+              "verified": {
+                "gate_exit": 1,
+                "checker_tests": 11,
+                "failed": [
+                  "G1/all-latest",
+                  "G3/analyzer"
+                ],
+                "blocked": [
+                  "G3/ios-signed-archive",
+                  "G4/android-old-new",
+                  "G4/clear-logout-retry",
+                  "G4/identity-assurance",
+                  "G4/ios-old-new",
+                  "G4/real-oauth",
+                  "G4/real-push",
+                  "G5/representative-recovery",
+                  "G7/advisories",
+                  "G7/old-client-backout",
+                  "G7/operational-checklist",
+                  "G7/representative-load",
+                  "auxiliary/usage-and-qualification"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    "updates": {
+      "id": 47852924753,
+      "name": "Supero U2 full application update",
+      "head_sha": "67aed03d9afc34b1e449504b4297a0ba9aee8ece",
+      "head_branch": "agent/issue-14-supero-u9",
+      "path": ".github/workflows/supero-u2-update.yml",
+      "run_attempt": 2,
+      "event": "push",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924753",
+      "status": "completed",
+      "conclusion": "success",
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 146746098020,
+              "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-07T15:20:53Z",
+              "completed_at": "2026-12-07T15:41:13Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924753/job/146746098020",
+              "runner_name": "GitHub Actions 1000000220",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Select prior and updated application inputs and generate an ephemeral signer",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the coherent prior app with the locally issued synthetic credential",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the full updated product with the same signer and check package identity",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify the widget control and build the signed forward fix",
+                  "completed",
+                  "skipped"
+                ],
+                [
+                  "Install over both prior account states and exercise the real protected routes",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Post Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 117442,
+                "sha256": "94523f86eaabf33285f255ac591773504e0cd3c4fd91085dd2453f1f1bbd132d"
+              },
+              "observed_lines": [
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+                "V2 Signer: certificate SHA-256 digest: 93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "V2 Signer: certificate SHA-256 digest: 93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "fa99281b14c3cf930297da8873965d08960a1f8c85b1bde3d2536cb26486ce8f  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+                "4dd70837b97671517e8c54efb5472024cdf0decc885a2a0b96319b99083d1dac  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+                "Boot verified on Android API 30 in emulator network namespace net:[4026532267] with only lo and no outside routes",
+                "Installing previous app for normal update",
+                "U2_DEVICE_PROCESS mode=seed previous=none pid=2250",
+                "12-07 15:40:34.045  2250  2301 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=2250 pid=2349",
+                "12-07 15:40:36.462  2349  2381 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "U2_DEVICE_PROCESS mode=product-outage previous=2349 pid=2534",
+                "12-07 15:40:44.931  2534  2534 I flutter : U2_PRODUCT_OUTAGE_CLOSED",
+                "12-07 15:40:47.298  2534  2534 I flutter : U2_PRODUCT_UPDATE_PASS product-after-retry",
+                "U2_DEVICE_PROCESS mode=product-restore previous=2534 pid=2646",
+                "12-07 15:40:50.526  2646  2646 I flutter : U2_PRODUCT_UPDATE_PASS product-restore",
+                "U2_DEVICE_PROCESS mode=product-logout previous=2646 pid=2753",
+                "12-07 15:40:55.006  2753  2753 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "12-07 15:40:53.322  2753  2753 I flutter : U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=1",
+                "12-07 15:40:53.864  2753  2753 I flutter : U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=454",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=2753 pid=2863",
+                "12-07 15:40:56.483  2863  2863 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "Installing previous app for expired update",
+                "U2_DEVICE_PROCESS mode=seed previous=2863 pid=3027",
+                "12-07 15:40:59.696  3027  3056 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=3027 pid=3094",
+                "12-07 15:41:01.246  3094  3118 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}",
+                "U2_DEVICE_PROCESS mode=product-expired previous=3094 pid=3181",
+                "12-07 15:41:06.142  3181  3181 I flutter : U2_PRODUCT_UPDATE_PASS product-expired",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=3181 pid=3280",
+                "12-07 15:41:07.863  3280  3280 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}"
+              ],
+              "verified": {
+                "cohort": "CBC",
+                "same_signer_sha256": "93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "prior_apk": "fa99281b14c3cf930297da8873965d08960a1f8c85b1bde3d2536cb26486ce8f",
+                "updated_apk": "4dd70837b97671517e8c54efb5472024cdf0decc885a2a0b96319b99083d1dac",
+                "observations": [
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_OUTAGE_CLOSED",
+                  "U2_PRODUCT_UPDATE_PASS product-after-retry",
+                  "U2_PRODUCT_UPDATE_PASS product-restore",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_UPDATE_PASS product-expired",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked"
+                ],
+                "channel_observations": [
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  }
+                ],
+                "timer_observations": [
+                  "true",
+                  "false"
+                ]
+              }
+            },
+            {
+              "id": 146746098636,
+              "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+              "status": "completed",
+              "conclusion": "failure",
+              "started_at": "2026-12-07T15:20:53Z",
+              "completed_at": "2026-12-07T15:38:30Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924753/job/146746098636",
+              "runner_name": "GitHub Actions 1000000219",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Select prior and updated application inputs and generate an ephemeral signer",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the coherent prior app with the locally issued synthetic credential",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the full updated product with the same signer and check package identity",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify the widget control and build the signed forward fix",
+                  "completed",
+                  "skipped"
+                ],
+                [
+                  "Install over both prior account states and exercise the real protected routes",
+                  "completed",
+                  "failure"
+                ],
+                [
+                  "Post Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "skipped"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 140936,
+                "sha256": "b2d439204b2de1781f2f421da6bb99ad56d26a68cfa140f55506ca11354b6ba5"
+              },
+              "observed_lines": [
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+                "V2 Signer: certificate SHA-256 digest: d90c12434548b2d9b33ad21464375ace5466eeb3c3388b62760d516e9c9f9b3d",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "V2 Signer: certificate SHA-256 digest: d90c12434548b2d9b33ad21464375ace5466eeb3c3388b62760d516e9c9f9b3d",
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "4eec289a7344853f261c6af63612e1675736fb2887a8722f215dbf00109823e3  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+                "b51315855fc1fba36f5f82ed89d6ee7e431c79af4e43a70a44fb8af3aa81117f  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+                "Boot verified on Android API 30 in emulator network namespace net:[4026532314] with only lo and no outside routes"
+              ],
+              "observed_failure_after_boot": [
+                "Boot verified on Android API 30 in emulator network namespace net:[4026532314] with only lo and no outside routes",
+                "RTNETLINK answers: Network is unreachable",
+                "RTNETLINK answers: Network is unreachable",
+                "/home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk: OK",
+                "/home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk: OK",
+                "cmd: Failure calling service wifi: Broken pipe (32)",
+                "##[error]Process completed with exit code 224."
+              ],
+              "failure_lines": [
+                "cmd: Failure calling service wifi: Broken pipe (32)",
+                "##[error]Process completed with exit code 224."
+              ]
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "jobs": [
+            {
+              "id": 146761114467,
+              "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-07T15:41:35Z",
+              "completed_at": "2026-12-07T15:57:31Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924753/job/146761114467",
+              "runner_name": "GitHub Actions 1000000222",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Select prior and updated application inputs and generate an ephemeral signer",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the coherent prior app with the locally issued synthetic credential",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the full updated product with the same signer and check package identity",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify the widget control and build the signed forward fix",
+                  "completed",
+                  "skipped"
+                ],
+                [
+                  "Install over both prior account states and exercise the real protected routes",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Post Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 101601,
+                "sha256": "23017f37997abb0fd3b30843c65be598b14c7010ffb4a6ffe509511206f9e951"
+              },
+              "observed_lines": [
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+                "V2 Signer: certificate SHA-256 digest: 06cc124c6199ae804a06f3bce22d96286e2a133392e8af4f1837ee3d7f34f47f",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "V2 Signer: certificate SHA-256 digest: 06cc124c6199ae804a06f3bce22d96286e2a133392e8af4f1837ee3d7f34f47f",
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.9' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "c802a223822d1fbd59a6aa42f193626761b6b7e29e599077519f9ce366865c3d  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+                "a2767d9c2d080fe71f6dcd1091be2dda125ae2d56d3238368db455b033f65078  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+                "Boot verified on Android API 30 in emulator network namespace net:[4026532750] with only lo and no outside routes",
+                "Installing previous app for normal update",
+                "U2_DEVICE_PROCESS mode=seed previous=none pid=2299",
+                "12-07 15:56:55.770  2299  2299 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=2299 pid=2377",
+                "12-07 15:56:57.486  2377  2377 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "U2_DEVICE_PROCESS mode=product-outage previous=2377 pid=2558",
+                "12-07 15:57:05.634  2558  2558 I flutter : U2_PRODUCT_OUTAGE_CLOSED",
+                "12-07 15:57:06.985  2558  2558 I flutter : U2_PRODUCT_UPDATE_PASS product-after-retry",
+                "U2_DEVICE_PROCESS mode=product-restore previous=2558 pid=2667",
+                "12-07 15:57:08.718  2667  2667 I flutter : U2_PRODUCT_UPDATE_PASS product-restore",
+                "U2_DEVICE_PROCESS mode=product-logout previous=2667 pid=2771",
+                "12-07 15:57:12.600  2771  2771 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "12-07 15:57:11.349  2771  2771 I flutter : U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=5",
+                "12-07 15:57:11.878  2771  2771 I flutter : U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=453",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=2771 pid=2881",
+                "12-07 15:57:14.981  2881  2881 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "Installing previous app for expired update",
+                "U2_DEVICE_PROCESS mode=seed previous=2881 pid=3047",
+                "12-07 15:57:17.736  3047  3047 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=3047 pid=3115",
+                "12-07 15:57:19.403  3115  3115 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}",
+                "U2_DEVICE_PROCESS mode=product-expired previous=3115 pid=3201",
+                "12-07 15:57:23.117  3201  3201 I flutter : U2_PRODUCT_UPDATE_PASS product-expired",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=3201 pid=3297",
+                "12-07 15:57:24.735  3297  3297 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}"
+              ],
+              "verified": {
+                "cohort": "GCM",
+                "same_signer_sha256": "06cc124c6199ae804a06f3bce22d96286e2a133392e8af4f1837ee3d7f34f47f",
+                "prior_apk": "c802a223822d1fbd59a6aa42f193626761b6b7e29e599077519f9ce366865c3d",
+                "updated_apk": "a2767d9c2d080fe71f6dcd1091be2dda125ae2d56d3238368db455b033f65078",
+                "observations": [
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_OUTAGE_CLOSED",
+                  "U2_PRODUCT_UPDATE_PASS product-after-retry",
+                  "U2_PRODUCT_UPDATE_PASS product-restore",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_UPDATE_PASS product-expired",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked"
+                ],
+                "channel_observations": [
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  }
+                ],
+                "timer_observations": [
+                  "true",
+                  "false"
+                ]
+              }
+            },
+            {
+              "id": 146761116744,
+              "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-07T15:20:53Z",
+              "completed_at": "2026-12-07T15:41:13Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924753/job/146761116744",
+              "runner_name": "GitHub Actions 1000000220",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Select prior and updated application inputs and generate an ephemeral signer",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the coherent prior app with the locally issued synthetic credential",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Build the full updated product with the same signer and check package identity",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify the widget control and build the signed forward fix",
+                  "completed",
+                  "skipped"
+                ],
+                [
+                  "Install over both prior account states and exercise the real protected routes",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Post Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 117442,
+                "sha256": "94523f86eaabf33285f255ac591773504e0cd3c4fd91085dd2453f1f1bbd132d"
+              },
+              "observed_lines": [
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+                "V2 Signer: certificate SHA-256 digest: 93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "V2 Signer: certificate SHA-256 digest: 93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "package: name='com.tk_lck.supero' versionCode='121' versionName='1.5.8' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "fa99281b14c3cf930297da8873965d08960a1f8c85b1bde3d2536cb26486ce8f  /home/runner/work/_temp/prior/build/app/outputs/flutter-apk/app-release.apk",
+                "4dd70837b97671517e8c54efb5472024cdf0decc885a2a0b96319b99083d1dac  /home/runner/work/_temp/product-checkout/flutter/build/app/outputs/flutter-apk/app-release.apk",
+                "Boot verified on Android API 30 in emulator network namespace net:[4026532267] with only lo and no outside routes",
+                "Installing previous app for normal update",
+                "U2_DEVICE_PROCESS mode=seed previous=none pid=2250",
+                "12-07 15:40:34.045  2250  2301 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=2250 pid=2349",
+                "12-07 15:40:36.462  2349  2381 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "U2_DEVICE_PROCESS mode=product-outage previous=2349 pid=2534",
+                "12-07 15:40:44.931  2534  2534 I flutter : U2_PRODUCT_OUTAGE_CLOSED",
+                "12-07 15:40:47.298  2534  2534 I flutter : U2_PRODUCT_UPDATE_PASS product-after-retry",
+                "U2_DEVICE_PROCESS mode=product-restore previous=2534 pid=2646",
+                "12-07 15:40:50.526  2646  2646 I flutter : U2_PRODUCT_UPDATE_PASS product-restore",
+                "U2_DEVICE_PROCESS mode=product-logout previous=2646 pid=2753",
+                "12-07 15:40:55.006  2753  2753 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "12-07 15:40:53.322  2753  2753 I flutter : U2_TIMER_OBSERVED id=0 present=true samples=1 elapsed_ms=1",
+                "12-07 15:40:53.864  2753  2753 I flutter : U2_TIMER_OBSERVED id=0 present=false samples=4 elapsed_ms=454",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=2753 pid=2863",
+                "12-07 15:40:56.483  2863  2863 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [0, 4]}",
+                "Installing previous app for expired update",
+                "U2_DEVICE_PROCESS mode=seed previous=2863 pid=3027",
+                "12-07 15:40:59.696  3027  3056 I flutter : U2_LAB_PRIOR_PASS seed",
+                "U2_DEVICE_PROCESS mode=prior-cold previous=3027 pid=3094",
+                "12-07 15:41:01.246  3094  3118 I flutter : U2_LAB_PRIOR_PASS prior-cold",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}",
+                "U2_DEVICE_PROCESS mode=product-expired previous=3094 pid=3181",
+                "12-07 15:41:06.142  3181  3181 I flutter : U2_PRODUCT_UPDATE_PASS product-expired",
+                "U2_DEVICE_PROCESS mode=product-revoked previous=3181 pid=3280",
+                "12-07 15:41:07.863  3280  3280 I flutter : U2_PRODUCT_UPDATE_PASS product-revoked",
+                "{\"Supero\": [5, 0], \"high_importance_channel\": [5, 0]}"
+              ],
+              "verified": {
+                "cohort": "CBC",
+                "same_signer_sha256": "93828dcddb40936b362e8aeed8fc3334f05c3962d8249e8a85a590f2406dfe2a",
+                "prior_apk": "fa99281b14c3cf930297da8873965d08960a1f8c85b1bde3d2536cb26486ce8f",
+                "updated_apk": "4dd70837b97671517e8c54efb5472024cdf0decc885a2a0b96319b99083d1dac",
+                "observations": [
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_OUTAGE_CLOSED",
+                  "U2_PRODUCT_UPDATE_PASS product-after-retry",
+                  "U2_PRODUCT_UPDATE_PASS product-restore",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked",
+                  "U2_LAB_PRIOR_PASS seed",
+                  "U2_LAB_PRIOR_PASS prior-cold",
+                  "U2_PRODUCT_UPDATE_PASS product-expired",
+                  "U2_PRODUCT_UPDATE_PASS product-revoked"
+                ],
+                "channel_observations": [
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      0,
+                      4
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  },
+                  {
+                    "Supero": [
+                      5,
+                      0
+                    ],
+                    "high_importance_channel": [
+                      5,
+                      0
+                    ]
+                  }
+                ],
+                "timer_observations": [
+                  "true",
+                  "false"
+                ]
+              },
+              "retained_from_job_id": 146746098020
+            }
+          ]
+        }
+      ],
+      "artifacts": []
+    },
+    "android": {
+      "id": 47852924686,
+      "name": "Supero U2 Android application compile",
+      "head_sha": "67aed03d9afc34b1e449504b4297a0ba9aee8ece",
+      "head_branch": "agent/issue-14-supero-u9",
+      "path": ".github/workflows/supero-u2-product.yml",
+      "run_attempt": 1,
+      "event": "push",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924686",
+      "status": "completed",
+      "conclusion": "success",
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 146746096638,
+              "name": "application",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-07T15:20:53Z",
+              "completed_at": "2026-12-07T15:39:42Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924686/job/146746096638",
+              "runner_name": "GitHub Actions 1000000217",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Select exact source and generate the synthetic provider configuration",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Resolve exact graph and run app regressions",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Compile actual Android release APK and app bundle",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Preserve the release runtime dependency graph for U9",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify the emitted app bundle and its packaged application",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Inspect release identity and start the actual app on the isolated API 24 target",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Capture paired original Android release artifacts for U9",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Preserve paired inventories and Guava selection evidence",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Post Reuse public Maven artifacts for the isolated builds",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 531891,
+                "sha256": "bae550fd98cc471e81ebdd43533adc8d2c63ebff5e4aab1e43f5fdb487ccf3fb"
+              },
+              "observed_lines": [
+                "00:31 +61: All tests passed!",
+                "V2 Signer: certificate SHA-256 digest: b52707544ba81b53d19654e0591210845de1a90beda0b6ce1345e75c7bf048b0",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "sdkVersion:'24'",
+                "targetSdkVersion:'36'",
+                "da575a687483f896e06ae03bd4dd7c5e40938e1ffcf4189bcff77f82ea805142  build/app/outputs/flutter-apk/app-release.apk",
+                "131ea1d499e131900eeaa0c441cc2d7d4dafe8fbfe0e2131318fd1c1ba9b6c9f  build/app/outputs/bundle/release/app-release.aab",
+                "Verified AAB signature and APK certificate SHA-256 b52707544ba81b53d19654e0591210845de1a90beda0b6ce1345e75c7bf048b0",
+                "package: name='com.tk_lck.supero' versionCode='122' versionName='1.5.9' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "131ea1d499e131900eeaa0c441cc2d7d4dafe8fbfe0e2131318fd1c1ba9b6c9f  flutter/build/app/outputs/bundle/release/app-release.aab",
+                "d0f282c6c63ff394b80af43a8da356e5b8b7702a4dbee78945133e950ee744a8  /home/runner/work/_temp/bundle-universal.apk",
+                "Verified optimized WorkDatabase_Impl superclass and public no-argument constructor",
+                "Verified application identity, SDK 24/36, matched test-only provider resources, exported receiver and compiled DEX classes",
+                "Boot verified on Android API 24 in emulator network namespace net:[4026532313] with only lo and no outside routes",
+                "U2_API24_PROCESS mode=first previous=none pid=2637",
+                "12-07 15:37:30.716  2637  2637 I flutter : U2_PROVIDER_REJECTIONS 4 native_calls=0",
+                "12-07 15:37:30.853  2637  2637 I flutter : U2_CALLBACK_RESOLVED",
+                "U2_PRODUCT_LOGIN_READY first API24 PID=2637",
+                "U2_API24_PROCESS mode=cold previous=2637 pid=2758",
+                "12-07 15:37:33.961  2758  2758 I flutter : U2_PROVIDER_REJECTIONS 4 native_calls=0",
+                "12-07 15:37:34.083  2758  2758 I flutter : U2_CALLBACK_RESOLVED",
+                "U2_PRODUCT_LOGIN_READY cold API24 PID=2758",
+                "U2_API24_PROCESS mode=kakao-cancel previous=2758 pid=2881",
+                "12-07 15:37:37.351  2881  2881 I flutter : U2_KAKAO_BUTTON_PRESSED",
+                "12-07 15:37:37.420  2881  2881 I flutter : U2_KAKAO_NATIVE_REQUEST",
+                "12-07 15:37:38.199  2881  2881 I flutter : U2_KAKAO_TYPED_ACCESS_DENIED",
+                "12-07 15:37:38.356  2881  2881 I flutter : U2_KAKAO_CANCEL_PASS"
+              ],
+              "verified": {
+                "ordinary": {
+                  "aggregate": "00:31 +61: All tests passed!",
+                  "distinct_expected_names_visible": 40,
+                  "in_full_machine_reference_but_not_displayed": [
+                    "account_session_test.dart::a disappearing restore view preserves a previously verified pair during migration",
+                    "account_session_test.dart::a transient verification error preserves the old store and an expired session clears only account fields",
+                    "account_session_test.dart::an old pair becomes active only after an accepted restore and survives a new controller",
+                    "account_session_test.dart::disposal during cold verification leaves the prior pair untouched",
+                    "account_session_test.dart::disposal during native activation clears exactly the acknowledged generation",
+                    "account_session_test.dart::disposal invalidates an exchange and ambiguous prior bytes stay unchanged",
+                    "account_session_test.dart::failed clear keeps login closed until retry confirms a durable revoked record",
+                    "account_session_test.dart::logout supersedes an exchange already awaiting the provider or server",
+                    "account_session_test.dart::mismatched acknowledgement fails even when the native method returned success",
+                    "account_session_test.dart::restore binds the accepted bearer to the requested email and distinguishes server outages",
+                    "account_session_test.dart::stale invalidation cannot revoke another engine’s accepted session on retry",
+                    "notification_submission_test.dart::a lost create acknowledgement holds the same draft without a second POST",
+                    "notification_submission_test.dart::an uncertain uploaded image requires inspection without replay",
+                    "notification_submission_test.dart::create and retry a failed ordered multipart upload on loopback",
+                    "notification_submission_test.dart::editor with no chosen image creates once and performs no upload",
+                    "notification_submission_test.dart::inspection of opaque server URLs preserves the held upload and original order",
+                    "notification_submission_test.dart::missing or refused create never attempts an upload",
+                    "notification_submission_test.dart::reopened details resolve indexed and linked media and tolerate missing images",
+                    "program_controls_test.dart::program header ink, arrow and nested exercise action in dark=true",
+                    "timer_handoff_test.dart::a refused chronometer display retries on the same restored ticker",
+                    "timer_handoff_test.dart::two pending starts share one ticker and a refused cancellation is recovered at restart"
+                  ]
+                },
+                "apk_sha256": "da575a687483f896e06ae03bd4dd7c5e40938e1ffcf4189bcff77f82ea805142",
+                "aab_sha256": "131ea1d499e131900eeaa0c441cc2d7d4dafe8fbfe0e2131318fd1c1ba9b6c9f",
+                "universal_apk_sha256": "d0f282c6c63ff394b80af43a8da356e5b8b7702a4dbee78945133e950ee744a8",
+                "apk_aab_signer": "b52707544ba81b53d19654e0591210845de1a90beda0b6ce1345e75c7bf048b0",
+                "api24_processes": [
+                  [
+                    "first",
+                    "none",
+                    "2637"
+                  ],
+                  [
+                    "cold",
+                    "2637",
+                    "2758"
+                  ],
+                  [
+                    "kakao-cancel",
+                    "2758",
+                    "2881"
+                  ]
+                ],
+                "candidate_maven_modules": 177,
+                "control_modules": 178
+              }
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16074444860,
+          "name": "android-guava-release-inventories",
+          "archive_sha256": "90e7a9a4753b85a638831335ea2a6594fee71cb4efe2dfa0f80e67da9adba13b",
+          "bytes": 55388,
+          "members": {
+            "candidate-guava.txt": "8fe41e5f84f4dfb3b8095a9144852015d8663448d9e95cf5d0887bc15244c261",
+            "candidate-tree.txt": "d2d8b338ce4dc1a341973064a589970dd395e6ab94f703658a5faa0925898e5f",
+            "candidate.json": "bf46ab831a543190749d599ebe8b5db683411c031bfc5afb4700654b9cccc76e",
+            "control-guava.txt": "be6403874722b0546c50fb324c819c144c98aa124e320a1975f0c636d340643f",
+            "control-tree.txt": "799730e4909e46c691419f4a7072c3b53e6760e69861bc2049cb43dbeaa1cae0",
+            "control.json": "0c1e1f51ab843d0a1f942370ceb3fa3989dcd70cf2e3699d291a8ec2d4cb3331",
+            "historical.json": "0277ce307cebb331ad1f4f15dae47d7d22cf0d44684b025bc8153c989260de4c",
+            "inventory.init.gradle": "d9424fa5a80e633f2e45b52a1bd91f86f521396204201b75e1aeb4e431f74c62"
+          }
+        },
+        {
+          "id": 16074373629,
+          "name": "android-release-runtime-graph",
+          "archive_sha256": "92c5c205519bac9251df12e909f4eca14d4ee92105e2fa24c775ec7016e9b9ec",
+          "bytes": 9811,
+          "members": {
+            "u2-runtime.txt": "ba95d031e2a0a0b87c764fd038f89830cb0c45d66b2f8b815729bac5795f3cc9"
+          }
+        }
+      ]
+    },
+    "ios": {
+      "id": 47852924502,
+      "name": "Supero U3 iOS native build",
+      "head_sha": "67aed03d9afc34b1e449504b4297a0ba9aee8ece",
+      "head_branch": "agent/issue-14-supero-u9",
+      "path": ".github/workflows/supero-u3-ios.yml",
+      "run_attempt": 1,
+      "event": "push",
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924502",
+      "status": "completed",
+      "conclusion": "success",
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 146746096215,
+              "name": "ios",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-07T15:21:34Z",
+              "completed_at": "2026-12-07T15:39:12Z",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47852924502/job/146746096215",
+              "runner_name": "GitHub Actions 1000000218",
+              "steps": [
+                [
+                  "Set up job",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Verify Apple toolchain",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Prepare the application and pinned SDK",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Resolve locked Dart dependencies and install Pods in a clean tree",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Save resolved lock",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Run offline application tests",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Compile and verify the simulator product",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Compile and verify the unsigned release",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Save verification receipts",
+                  "completed",
+                  "success"
+                ],
+                [
+                  "Complete job",
+                  "completed",
+                  "success"
+                ]
+              ],
+              "log": {
+                "bytes": 77608,
+                "sha256": "575c6a4d6547919fa01925247b305c22aed695460ad4b40a796901978e906d31"
+              },
+              "observed_lines": [
+                "Build version 27B52",
+                "00:38 +61: All tests passed!",
+                "Debug IOSSIMULATOR: validated 44 Mach-O images, 26 registered plugins, all three configurations",
+                "Release IOS: validated 42 Mach-O images, 26 registered plugins, all three configurations"
+              ],
+              "verified": {
+                "ordinary": {
+                  "aggregate": "00:38 +61: All tests passed!",
+                  "distinct_expected_names_visible": 61,
+                  "in_full_machine_reference_but_not_displayed": []
+                },
+                "products": {
+                  "iphoneos": {
+                    "mach_o_count": 42,
+                    "runner": {
+                      "archs": [
+                        "arm64"
+                      ],
+                      "minos": [
+                        "15.0"
+                      ],
+                      "platform": [
+                        "IOS"
+                      ],
+                      "sha256": "a69b05fdd60252ad00841aaf276f8ab48a98820c64fb24ef51c7e86f551c2334"
+                    },
+                    "app": {
+                      "archs": [
+                        "arm64"
+                      ],
+                      "minos": [
+                        "15.0"
+                      ],
+                      "platform": [
+                        "IOS"
+                      ],
+                      "sha256": "ea6fa2443f6acd1c107196e746dac1140e7eae3158985a8aee087b3f85ecbbf6"
+                    },
+                    "floor": "15.0",
+                    "bundle": "com.tklck.sdbTrainer",
+                    "plugins": 26,
+                    "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+                    "pub_lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+                    "sdk_options_migration": {
+                      "added_exclusions": [
+                        "build/**",
+                        "ios/**"
+                      ],
+                      "generated_sha256": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+                      "source_sha256": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+                    }
+                  },
+                  "iphonesimulator": {
+                    "mach_o_count": 44,
+                    "runner": {
+                      "archs": [
+                        "x86_64",
+                        "arm64"
+                      ],
+                      "minos": [
+                        "15.0",
+                        "15.0"
+                      ],
+                      "platform": [
+                        "IOSSIMULATOR",
+                        "IOSSIMULATOR"
+                      ],
+                      "sha256": "f316a5abee3a70493c08c6dd6e2936def95a7e197eb910748e2e508557813c3c"
+                    },
+                    "app": {
+                      "archs": [
+                        "x86_64",
+                        "arm64"
+                      ],
+                      "minos": [
+                        "15.0",
+                        "15.0"
+                      ],
+                      "platform": [
+                        "IOSSIMULATOR",
+                        "IOSSIMULATOR"
+                      ],
+                      "sha256": "68823f4445db80db1bd394d8c23d3906e99ec8135bc683c36a7221f636ff102a"
+                    },
+                    "floor": "15.0",
+                    "bundle": "com.tklck.sdbTrainer",
+                    "plugins": 26,
+                    "pods_lock_sha256": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92",
+                    "pub_lock_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+                    "sdk_options_migration": {
+                      "added_exclusions": [
+                        "build/**",
+                        "ios/**"
+                      ],
+                      "generated_sha256": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+                      "source_sha256": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16075417838,
+          "name": "ios-native-receipts",
+          "archive_sha256": "bfc11088f7fbcaf7ba015bdb0e56f02c323001067af2eae20a4caea5f864dcd8",
+          "bytes": 16294,
+          "members": {
+            "iphoneos.json": "640045b246a3c7ee6eae75f69a7b87f0c880a83a0c6b68b75f3371ef00b1af95",
+            "iphonesimulator.json": "ff01cd38f9a4975de85985f20f2df69a3820181b151c8698d88cf7aacf76f15f",
+            "synthetic-inputs.json": "de9f2e0f2f893a9d15037422a65463a5729c4f5229c59173c23b27ca9d91cc7c"
+          }
+        },
+        {
+          "id": 16074158428,
+          "name": "ios-pods-lock",
+          "archive_sha256": "2cbd9e8dc5f6f374b5b160d79a78410f877457813070fa62a6c5012b063215bb",
+          "bytes": 3745,
+          "members": {
+            "Podfile.lock": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+          }
+        }
+      ]
+    }
+  },
+  "latest_completed_job_by_name": {
+    "qualification": {
+      "qualification": 146746096512
+    },
+    "updates": {
+      "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...": 146761116744,
+      "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...": 146761114467
+    },
+    "android": {
+      "application": 146746096638
+    },
+    "ios": {
+      "ios": 146746096215
+    }
+  },
+  "rubric": {
+    "Exact product commit, immutable runner scripts and product lib tree": "PASS",
+    "Android ordinary suite and release build": "PASS",
+    "APK/AAB package, signer and bundle-derived universal APK": "PASS",
+    "API 24 first and cold signed-out launches and typed Kakao cancellation": "PASS",
+    "CBC prior and later APK package/signer plus retained state, retry, logout and expiry on API 30": "PASS",
+    "GCM prior and later APK package/signer plus retained state, retry, logout and expiry on API 30": "PASS",
+    "Android published runtime graph and paired candidate/control inventories": "PASS",
+    "iOS simulator build, linked Mach-O receipts, Podfile and deployment floor": "PASS",
+    "iPhoneOS unsigned arm64 Runner.app build, linked Mach-O receipts and floor": "PASS",
+    "Scope-accurate withheld U9 qualification": "PASS"
+  },
+  "score": {
+    "passed": 10,
+    "possible": 10,
+    "deductions": []
+  },
+  "limits": [
+    "Android APK/AAB hashes were emitted by CI; the downloadable Android artifacts contain inventories and dependency graphs.",
+    "The iOS output is a simulator Runner.app and a no-codesign device Runner.app; GitHub retained their verification receipts and Podfile lock.",
+    "The standard Android upgrade begins with seeded synthetic accounts, with post-logout and expired cold-launch runs. The forward-fix three-install rehearsal retains its historical revision.",
+    "This review covers hosted emulators, builds and the withheld qualification. Physical platform devices, actual providers, distribution signing, server and operations requirements retain separate evidence."
+  ]
+}

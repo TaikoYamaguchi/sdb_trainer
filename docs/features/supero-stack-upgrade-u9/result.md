@@ -2,7 +2,9 @@
 
 **Overall qualification and release readiness are BLOCKED.** The current Flutter product `67aed03d9afc34b1e449504b4297a0ba9aee8ece` reduced the tracked default analyzer from 296 to 264 infos. It still exits 1, with zero warnings or errors. All 61 original, 15 mobile supplemental and 13 focused test cases passed. The binding ledger identifies each removal and maps every survivor to the published control. [Current analyzer results and rollback](evidence/analyzer/positional/result.md) · [Earlier 2,500-finding control and remediation](evidence/analyzer/result.md)
 
-Both Android storage cohorts completed a 121→122→123 same-signer update, retaining the account, font setting and edited workout on cold restart. Historical and repaired workout clients separately reconciled their writes against the real PG12 predecessor API. Physical signed clients against the recovered API remain outstanding. [G7 forward-fix and predecessor evidence](evidence/forward-fix/result.md)
+On the current binding revision, Android APK/AAB, API 24 launch, API 30 CBC and GCM upgrades, iOS simulator and unsigned device builds passed their scoped checks. GCM passed on its second attempt after the first guest's Wi-Fi service failed before installation. The independent review records both attempts. [Native receipts and verification limits](evidence/analyzer/positional/native-review.md)
+
+In the earlier recovery rehearsal, both Android storage cohorts completed a 121→122→123 same-signer update, retaining the account, font setting and edited workout on cold restart. Historical and repaired workout clients separately reconciled their writes against the real PG12 predecessor API. Physical signed clients against the recovered API remain outstanding. [G7 forward-fix and predecessor evidence](evidence/forward-fix/result.md)
 
 On the earlier analyzer product `c9d43ad86ab872b4d5ca0bb048e6c5a442263d24`, independently reviewed hosted runs passed Android API 24, both API 30 upgrade cohorts, the iOS simulator and the unsigned iPhoneOS Runner.app build. The integration checker continued to withhold qualification. [Earlier native evidence and open decisions](evidence/analyzer/handoff.md)
 
