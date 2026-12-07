@@ -1,0 +1,14 @@
+# Independent standard Android update review
+
+**Approved, 100/100.** Session `/root/g7_evidence_review` verified the standard 121→122 API 30 emulator regression at workflow head `6f387761d92b9d22efb0adeca0e178af8de2eff8`. The delivery commit is `cebb676d93097b32cb4713a146a6fc2be583a0d5`, tree `bbfd12da12e593430da48d5bd92a56afd9d6c36d`. The Markdown SHA-256 is `9e05919dd3921a144b15d6c97328c0fc4342a68da4e2fa7fcefaf27eae075b3e`. The JSON SHA-256 is `437b52459f151f8414b23d6bb81c6e7b8f673e6235e7897c71387e3399e8efad`. There are no open findings or score deductions for this scope. [Workflow run](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914)
+
+| Actual execution | Verified outcome | Raw job log SHA-256 |
+| --- | --- | --- |
+| [CBC, attempt 1](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146649990607) | Passed both account-state scenarios | `d0760aa287f5e36ee98a6ef1843c5476f5e51cde03fce96c44a6bac0db6bcc12` |
+| [GCM, attempt 1](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146649991529) | Failed. The check annotation reported lost runner communication while the last reported step was building 122. The log service returned HTTP 404. | Unavailable |
+| [GCM, attempt 2](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146692828212) | Cancelled. The runner received a shutdown signal during the 122 build at 14:19 UTC, and the device step was skipped. | `2e0da70857a646149db30d9731aa618329cd5f966ffafb8b9add3fe55d8bbf15` |
+| [GCM, attempt 3](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/47825314914/job/146719843008) | Passed both account-state scenarios | `707e13eb201b2cb2ff6c3103c1474ce46c01f453659e30c856985edf9ad6524f` |
+
+I compared every receipt job field, step, annotation, marker and available log digest with the GitHub API and original job logs. Both successful jobs recorded exactly 11 route markers. Each exercised a prior seed and cold launch on both account scenarios, a closed outage, retry, restore, logout, a cold revoked restart and expiry. The timer appeared and cleared. In both cohorts the APKs reported package `com.tk_lck.supero`, build numbers 121 and 122, and matching disposable certificates within the pair. CBC jobs 146692830126 and 146719846346 copied the first CBC execution, with identical log bytes and step timestamps. GitHub finalized run 47825314914 as successful in attempt 3.
+
+The operator documented requesting cancellation of the stale second run at 14:39 UTC, after the runner logged shutdown. The initial trigger is unknown. This review verifies hosted Android emulation and synthetic account behavior. Physical devices, live providers, the separate 123 forward-fix rehearsal and overall U9 qualification retain their own evidence. [Operator timeline](https://github.com/TaikoYamaguchi/sdb_trainer/issues/14#issuecomment-7485621108)
