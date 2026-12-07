@@ -283,7 +283,10 @@ class Stack(Fixture):
 
     def record_version(self, product, reported):
         require(reported == self.stage, f"{product} reported {reported}, expected {self.stage}")
-        self.report.setdefault("versions", {}).setdefault(self.stage, {})[product] = reported
+        self.report.setdefault("versions", {}).setdefault(self.stage, {})[product] = {
+            "version": reported,
+            "image": self.images[product, self.stage],
+        }
 
     def accounts(self):
         self.es("/_security/user/kibana_system/_password", {"password": self.passwords[KIBANA]})

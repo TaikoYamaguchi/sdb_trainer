@@ -115,13 +115,17 @@ class Fixture:
         self.label = f"{LABEL}={self.token}"
         self.created = []
         self.ids = {}
-        rows = json.loads(
-            (REPO / "docs/features/supero-stack-upgrade-u8/evidence/registry.json").read_text()
-        )["images"]
+        evidence = REPO / "docs/features/supero-stack-upgrade-u8/evidence"
+        rows = json.loads((evidence / "registry.json").read_text())["images"]
         self.images = {
             (r["product"], r["tag"]): f"docker.elastic.co/{r['product']}/{r['product']}@{r['index']}"
             for r in rows
+            if r["tag"] != "8.14.3"
         }
+        # The old Compose ARM images have different OCI config and layers from Elastic's same-version tags.
+        for row in json.loads((evidence / "baseline-images.json").read_text()):
+            product = row["product"]
+            self.images[product, "8.14.3"] = f"arm64v8/{product}@{row['compose_registry']['tag']}"
         self.nginx = "nginx@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
         tagged = {ref.replace("@", f":{tag}@") for (_, tag), ref in self.images.items()}
         self.allowed_images = {self.nginx, *self.images.values(), *tagged}

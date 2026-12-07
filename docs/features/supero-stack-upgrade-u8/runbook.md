@@ -10,7 +10,7 @@ mkdir -m 700 "$fixture_root/c" "$fixture_root/l" "$fixture_root/cli" "$fixture_r
   colima start u8 --activate=false --cpus 4 --memory 8 --disk 60 --mount "$fixture_root/share:w")
 ```
 
-Use the Compose v5.8.1 CLI plugin with the checksum in the U0 official-targets receipt. Put it under the private cli/cli-plugins directory. On that VM pull each public image in evidence/registry.json by its index digest plus the root Compose Nginx image. Ownership checks require a local Unix socket at c/u8/docker.sock and the engine name colima-u8. The test runner passes an explicit empty Compose env file. It creates its own project, TLS material, accounts, filesystem snapshot repositories and volumes. It never requires access to SQL, existing logs or an existing ELK cluster.
+Use the Compose v5.8.1 CLI plugin with the checksum in the U0 official-targets receipt. Put it under the private cli/cli-plugins directory. On that VM pull the three original arm64v8/*:8.14.3 images using compose_registry.tag in evidence/baseline-images.json, the six bridge/target images in evidence/registry.json by index digest and the root Compose Nginx image. The original Docker Hub ARM images and the same-tag Elastic registry images have distinct OCI configurations and layers. Ownership checks require a local Unix socket at c/u8/docker.sock and the engine name colima-u8. The test runner passes an explicit empty Compose env file. It creates its own project, TLS material, accounts, filesystem snapshot repositories and volumes. It never requires access to SQL, existing logs or an existing ELK cluster.
 
 ```sh
 python3 -B scripts/u8_rehearsal.py negative
