@@ -1,7 +1,8 @@
 {
-  "product": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
-  "git_tree": "b73cae83b08e29935b86046c2b80291e6d2aba97",
-  "flutter_lib_tree": "b7d5cacd865ea1e1f10c4c6dfbca3855f178cbfa",
+  "product": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+  "git_tree": "5a985b48dc4704a936d71739aeaa9b4d8dc7cc85",
+  "flutter_lib_tree": "d5d339cb0d10b1bb60ebbf13e83eb91eab681aa4",
+  "compatibility_experiment_revision": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
   "tested_control": "2c9c69ba1d7e968e5df4bac08b67b934a06e95a2",
   "protected": {
     "flutter/test": "4875ab4dafd22c0a333a358023479a8c5ca55cfa",
@@ -235,6 +236,58 @@
           "skipped": false
         }
       ]
+    },
+    "discard-control": {
+      "revision": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+      "command": "flutter test --no-pub --machine test/workout_discard_test.dart",
+      "fixture_sha256": "0b962d8aadc1e233b42e6506b1bc78e5b8c95b826c4d9b1c04ffa2a4ab937578",
+      "exit": 1,
+      "log": {
+        "discard-control": "f3ae6e0eba034af37403708ab152297f956d436ba1daedea9d95d49175dd573d"
+      },
+      "members": [
+        {
+          "name": "workout discard dialog: confirm",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "workout discard dialog: dismiss",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "workout discard dialog: confirmAfterRemoval",
+          "outcome": "error",
+          "skipped": false
+        }
+      ]
+    },
+    "discard-candidate": {
+      "revision": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+      "command": "flutter test --no-pub --machine test/workout_discard_test.dart",
+      "fixture_sha256": "0b962d8aadc1e233b42e6506b1bc78e5b8c95b826c4d9b1c04ffa2a4ab937578",
+      "exit": 0,
+      "log": {
+        "discard-candidate": "195529e0e757966c24657ad341867304a1877146c4564767a2a24ffdceb7d1d2"
+      },
+      "members": [
+        {
+          "name": "workout discard dialog: confirm",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "workout discard dialog: dismiss",
+          "outcome": "success",
+          "skipped": false
+        },
+        {
+          "name": "workout discard dialog: confirmAfterRemoval",
+          "outcome": "success",
+          "skipped": false
+        }
+      ]
     }
   },
   "g0_and_qualification": {
@@ -253,7 +306,7 @@
     "logs": {
       "g0-u6": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
       "g0-u8": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
-      "u9-checker": "33e851977e55debeb0cae04e71e5477649d2704a6f98c8ddf23e752504e67e5c",
+      "u9-checker": "e607e96577e89de6faace24a5b0738ef35ef10461822faf24ab3c9de00b167e2",
       "u9-gate": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf"
     }
   }

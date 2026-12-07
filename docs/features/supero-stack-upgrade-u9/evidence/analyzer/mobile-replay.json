@@ -1,5 +1,5 @@
 {
-  "revision": "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+  "revision": "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
   "mobile_supplement": {
     "u4": {
       "args": [
@@ -13,7 +13,7 @@
         "test/denied_permission_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "ae71d40e301dde55c85064d503863622662c5be749a0a67680bf2ce8f26e4f2b",
+      "log_sha256": "0803b62ff5b67f84e153f3ea88df76b4ad4ae07a6682a72d6576ef7930b9b51a",
       "passed_ids": [
         "apple_handoff_test.dart::Apple button receives a completed fixture credential from the provider before Firebase and local account handoff",
         "denied_permission_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification",
@@ -33,7 +33,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "2f8f0c4831aaf37570440d885d157bc33c437afd44d77580a503cc3fdf0ac67a",
+      "log_sha256": "592cd981b043dc7b449b6171d0ef33ca85151a7ecda9c579a327e92ed66bebc5",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: text"
       ],
@@ -50,7 +50,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "ff627c03c7f92ba8e6685558d2f21c8c22aa866577f6f6ff10f649b1869b13b5",
+      "log_sha256": "0e6e041e1a4a92b1fb552f478e82527f12a6536c5d522c01baac7b941e7da85b",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: missing-image"
       ],
@@ -67,7 +67,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "13f51680800b7c3ff491b9a25b7db7a631d0e970e1e8f19ed7df568071557873",
+      "log_sha256": "42d456a0aac4c97c58b7ecc6d2ca8943e928c43cb8d344edabc6ded896386fb5",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: order"
       ],
@@ -84,7 +84,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "df777cd2826b8962c984c3ca656ffd882414d3b1b9ebfca9e193128df31cb3ef",
+      "log_sha256": "1070fd9dd68f308f18a486a71ea44d28386463bde4fce7781e45d8c6b2bf539e",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: wrong-id"
       ],
@@ -101,7 +101,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "dfef205409e64f67d0bba2e775275932cf4f1c7d551bed3f4a93d3c5a8a8fc03",
+      "log_sha256": "4f70afbea5738fe6bc02839cdb5793eec54dda29104b5211cb5cb63128ff2f69",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: wrong-owner"
       ],
@@ -118,7 +118,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "742aa7efde967778264c69170b1131b259d6428a89928e2beecabccfad52ca85",
+      "log_sha256": "29fbbb594344073389de95855535c2251ab269503e68ea67eb6ffe7e5b26cbaf",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: lookup-error"
       ],
@@ -135,7 +135,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "7fe3501aa921f964d4d1cb8a4f93ea2a72a6a826a8d45d866cff7fdb4a04d35a",
+      "log_sha256": "d688e2b37f3167dfc8ae13284cae4e4c91deda92abad8017ebcd2a94e92cbaae",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: disposed"
       ],
@@ -152,7 +152,7 @@
         "test/ambiguous_feed_edit_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "9852c96ba093cb83b256aca3d5dfcad96a23f1bf2992897adad619cb6a291fd9",
+      "log_sha256": "dce7b364d536566d6be7e1b4f210046d7bdc67e926ae295878c2314cfaf3ff59",
       "passed_ids": [
         "ambiguous_feed_edit_test.dart::lost feed reply: replaced"
       ],
@@ -169,7 +169,7 @@
         "test/login_timer_retry_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "a3143c8c96360ecc27f3e4d83ea07a4bf81d409eea41a489075f11d8b51ba85f",
+      "log_sha256": "a619dc7624230cf7aa9d506d3066032b240a7ee8e51a83f364abe961f96fe8d1",
       "passed_ids": [
         "login_timer_retry_test.dart::authenticated timer display recovery: stale"
       ],
@@ -186,7 +186,7 @@
         "test/login_timer_retry_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "3b57f1364793eb6fe048c5ea73ec26bdd6e60069c0f7d2b74d2a5a23ea4dda80",
+      "log_sha256": "8b87a59be9755946bafce6b5e878357b2494bd2e3404596eff02086fa5cd2a7e",
       "passed_ids": [
         "login_timer_retry_test.dart::authenticated timer display recovery: disposed"
       ],
@@ -202,7 +202,7 @@
         "test/append_lost_reply_test.dart"
       ],
       "exit": 0,
-      "log_sha256": "50b9af5fd4e62503c8130a7191f877644d2708ab226ea3b9ee78d9ebe088addd",
+      "log_sha256": "755050d7764fe5cb4e2c33d15d5226b4bee3e8f99434508a51c87bb38f1c63c0",
       "passed_ids": [
         "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send"
       ],
@@ -222,10 +222,11 @@
       "test/permission_route_test.dart",
       "test/share_parameters_test.dart",
       "test/synchronous_log_test.dart",
-      "test/weight_entry_test.dart"
+      "test/weight_entry_test.dart",
+      "test/workout_discard_test.dart"
     ],
     "exit": 0,
-    "log_sha256": "49d7824d5132746722cc2921f3ab1f4f3b1a550d8f66b9c7c4f60eda96aa7494",
+    "log_sha256": "9c72d04aa840ad9b26fd1c3b4ec6f8ae99cf62e8a195aac562fc456c99ba8a5c",
     "passed_ids": [
       "deferred_route_test.dart::deferred notification pop with disposeFirst=false",
       "deferred_route_test.dart::deferred notification pop with disposeFirst=true",
@@ -236,7 +237,10 @@
       "share_parameters_test.dart::share API preserves platform payload, origin, order and result",
       "synchronous_log_test.dart::diagnostics preserve synchronous zone output, including multiline messages",
       "weight_entry_test.dart::weight card submission with missing prior weight = false",
-      "weight_entry_test.dart::weight card submission with missing prior weight = true"
+      "weight_entry_test.dart::weight card submission with missing prior weight = true",
+      "workout_discard_test.dart::workout discard dialog: confirm",
+      "workout_discard_test.dart::workout discard dialog: confirmAfterRemoval",
+      "workout_discard_test.dart::workout discard dialog: dismiss"
     ],
     "failed": 0,
     "skipped": 0

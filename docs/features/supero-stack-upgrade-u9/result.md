@@ -1,6 +1,6 @@
 # U9 integrated regression and release review
 
-**Overall qualification and release readiness are BLOCKED.** The Flutter remediation at `af95d62016af1c6c4df9568e9d65cbd55b4bab74` reduced the default analyzer from 2,500 findings to 296 infos, zero warnings and zero errors. The command still exits 1. All 61 ordinary, 15 mobile supplemental and ten focused cases passed on the candidate. The public Dart name, legacy import and direct-dependency controls document the remaining compatibility decisions. [Latest analyzer results and rollback](evidence/analyzer/result.md)
+**Overall qualification and release readiness are BLOCKED.** The Flutter remediation at `c9d43ad86ab872b4d5ca0bb048e6c5a442263d24` reduced the default analyzer from 2,500 findings to 296 infos, zero warnings and zero errors. The command still exits 1. All 61 ordinary, 15 mobile supplemental and thirteen focused cases passed on the candidate. The public Dart name, legacy import and direct-dependency controls document the remaining compatibility decisions. [Latest analyzer results and rollback](evidence/analyzer/result.md)
 
 The Android follow-up on `695d36ea1bc97b0e4213da476ce940e5366a351a` selected Guava 33.8.0-android. The real release graph, APK/AAB, API 24 launches and both same-signer API 30 cohorts passed their scoped checks. The 34-group matrix below describes the reviewed pre-constraint control. [Android follow-up, evidence and rollback](evidence/android-guava/result.md)
 
