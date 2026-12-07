@@ -1,0 +1,52 @@
+version: 1
+taskId: supero-stack-upgrade-u7
+phaseId: implementation_plan_validate
+result: approved
+summary: |
+  No blocking findings. Low, test specificity. For the authenticated PostgreSQL readiness check in plan line 6, use the admitted fixture service's network address and challenge the check with an incorrect synthetic password. A local socket or a loopback trust rule can accept SELECT 1 without proving that password verification occurred. U6 check_admission already uses an independent network client to prove application credentials. Require the failed check to stay unhealthy and the positive case to return on correction. This exercises the existing authentication/startup contract.
+
+  Independent session /root/plan_review inspected commit da30f022e7269ba68e2c650d921467be6ea321f6, descended from merged U6 base 4aa8afd20351362ce2c3f636977f9c01d5471cc8. The reviewed SHA256s for plan and specification are recorded under artifacts. The worktree was clean at inspection. Checked the U7 parent phase contract, source configuration, baseline staging and target guards, app storage and session paths, worker supervision and U6 admission/recovery. Reading the active phase prompt confirmed the rubric and allowed write boundary. Static plan review only. Runtime registry pulls, health, SQL access, authentication, secret-free logs, failure behavior, and cleanup require execution evidence. Operational topology, data inventory and G5 remain unverified. No containers, databases, operational credentials or remote services were used in this review.
+
+  Score 99/100 (30 + 25 + 20 + 14 + 10). Approved for implementation, no unresolved blockers.
+dimensions:
+  - name: correctness
+    earned: 30
+    max: 30
+    evidence:
+      - "plan.md lines 3–8; docker-compose.yml services.backend, postgres, redis, worker and nginx; nginx/conf.d/default.conf; backend/app/worker.py supervise; backend/app/db/session.py create_engine."
+    deductions: "Full credit. Entry commands, dependency conditions, bounded startup, dynamic DNS, current-boot acknowledgement, stale database connections and HTTP/TLS behavior connect through to observable service behavior."
+  - name: contracts
+    earned: 25
+    max: 25
+    evidence:
+      - "plan.md lines 3–5 and 8; spec.md lines 9–15, 19, 25–27 and 34; backend/app/api/api_v1/routers/videos.py and backend/app/db/crud_video.py; dev/prod overlay mounts and ports."
+    deductions: "Full credit. Both overlays retain declared ports, separate stores and exact app paths. Selection of an existing admin store, offline first initialization, preservation of existing registrations, verified copies and reconciliation are explicit."
+  - name: failure_handling
+    earned: 20
+    max: 20
+    evidence:
+      - "plan.md lines 4–9; postgres/start-verified.sh; U6 recovery.md admission and fallback; scripts/u6_rehearsal.py target/check_admission/Cluster.clear; scripts/u0_baseline.py endpoint/stage."
+    deductions: "Full credit. Negative inputs, volume/marker refusal, guarded cleanup, bounded readiness and interruption/recovery handling are specified. Unsafe mounting of a live source or retry of a submitted mutation is excluded."
+  - name: testability
+    earned: 14
+    max: 15
+    evidence:
+      - "plan.md lines 5–9; spec.md lines 31–34; scripts/u6_rehearsal.py check_admission external-client acceptance/refusal and freeze/reopen authentication rules; backend/test_safety.py require_test_target."
+    deductions: "One point for leaving the PostgreSQL authentication negative implicit. Prove the actual startup health command rejects an incorrect password, even if socket/loopback access uses a different authentication rule. The remaining proxy, timeout, storage, pgAdmin, leak and restart tests have observable outcomes."
+  - name: scope
+    earned: 10
+    max: 10
+    evidence:
+      - "plan.md lines 3, 7–9; parent supero-stack-upgrade_phase_plan.md U7; scripts/test.sh, scripts/test_backend.sh and scripts/build.sh."
+    deductions: "Full credit. Product and isolated test paths are distinguished, and application changes are limited to service readiness and connection recovery. Operational G5, production access, deployment and subsequent phase work are outside this plan."
+score: 99
+blockers: []
+artifacts:
+  - path: docs/features/supero-stack-upgrade-u7/plan.md
+    sha256: 26d4cccbf32ff311deda3abc497580f7b0028d7260da4ce2bf59fed1061612cd
+  - path: docs/features/supero-stack-upgrade-u7/spec.md
+    sha256: 707e4f60378f4fae7afd2d64a1dc319c8ba9729c8cddf24a32fdaf5780a33609
+cause:
+  category: artifact_quality_issue
+  confidence: high
+  summary: The plan specifies an authenticated PostgreSQL health read and startup failures, while leaving the incorrect-password check for that particular probe implicit. The active prompt and rubric describe the gate adequately.
