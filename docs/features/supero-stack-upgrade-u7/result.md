@@ -57,3 +57,7 @@ Two separate runs of `python3 scripts/u6_rehearsal.py data` passed. Both restore
 | Idle / idle-in-transaction, before and after | 2 / 0 | 2 / 0 |
 
 Both overlays qualified a 49 MiB video upload and byte-identical retrieval after backend replacement, an authenticated resized image round trip, HTTP 413 for an oversized body, and a genuine upstream timeout. An authenticated pgAdmin session queried the fixture database after pgAdmin replacement. Anonymous and incorrect-password access failed. Neither overlay left any owned container, network or volume. The independent backend suite passed 51 tests with 20 warnings. [Corrected runtime review and evidence](implementation-review.md)
+
+## Focused verification
+
+On the corrected product, `scripts/test_backend.sh -q` independently of the stack fixture passed 51 tests with 20 warnings in 4.38s after the 64 preconnection checks. The new engine-lifetime safety test rejects an unguarded DBAPI connection if test mode disappears after initialization. The service tests drive the actual HTTP and pgAdmin routes across replacement, hold a real row during a restart, time the exhausted-waiter response and check the resulting database state and lock release. Existing focused coverage was retained. Full suite transcript SHA256 e8f0f7045fcb7e107947bc81f601f714c934156aacf81ef57a06e19259c112fd.
