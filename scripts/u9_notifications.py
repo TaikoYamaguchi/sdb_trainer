@@ -52,10 +52,16 @@ comment_id = comment.json()["id"]
 refresh = http.get(api + "/history/" + email, headers=author_headers, timeout=15)
 refresh.raise_for_status()
 assert any(h["id"] == history_id and h["user_email"] == email and h["nickname"] == nick for h in refresh.json())
-comments = http.get(api + "/comments/" + str(history_id), headers=author_headers, timeout=15)
+# CommentsAll.getCommentsAll uses the collection endpoint in the application.
+comments = http.get(api + "/comments", headers=author_headers, timeout=15)
 comments.raise_for_status()
-assert any(c["id"] == comment_id and c["writer_email"] == writer_email and
+assert any(c["id"] == comment_id and c["history_id"] == history_id and c["writer_email"] == writer_email and
            c["content"] == "@" + writer_nick + " synthetic" for c in comments.json())
+
+# Preserve the separate historical detail-route result while measuring the receiver.
+detail = http.get(api + "/comments/" + str(history_id), headers=author_headers, timeout=15)
+detail_match = (any(c["id"] == comment_id and c["history_id"] == history_id for c in detail.json())
+                if detail.status_code == 200 else False)
 
 due = time.monotonic() + 75
 while True:
@@ -74,4 +80,6 @@ while True:
             break
     assert time.monotonic() < due, "incomplete intents on the joined stack"
     time.sleep(.3)
-print(json.dumps(dict(history=history_id, comment=comment_id, refreshed_history=history_id, intents=rows)))
+print(json.dumps(dict(history=history_id, comment=comment_id, refreshed_history=history_id,
+                      refreshed_comment=comment_id, collection_status=comments.status_code,
+                      detail_status=detail.status_code, detail_match=detail_match, intents=rows)))
