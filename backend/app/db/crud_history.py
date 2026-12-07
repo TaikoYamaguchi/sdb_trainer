@@ -1,4 +1,3 @@
-from app.core.firebase import send_message
 import datetime
 from pytz import timezone
 from fastapi import HTTPException, status
@@ -7,31 +6,12 @@ import typing as t
 from sqlakeyset import select_page
 from sqlalchemy import select
 
-from firebase_admin import messaging
-from firebase_admin import exceptions as firebase_exceptions
+from app.db.notification_delivery import add_intent
 import json
 
 from sqlalchemy.sql import func
-import asyncio
 
 from . import models, schemas
-
-async def send_fcm_message(token, nickname):
-    message = messaging.Message(
-        notification=messaging.Notification(
-            title=nickname + "님이 운동을 완료했어요", body="운동을 확인해보세요"
-        ),
-        token=token,
-    )
-    try:
-        await asyncio.to_thread(send_message, message)
-    except firebase_exceptions.FirebaseError:
-        print("FCM 전송 중 에러 발생 - 무시됨")
-
-
-async def send_notifications(tokens, nickname):
-    await asyncio.gather(*(send_fcm_message(token, nickname) for token in tokens))
-
 
 def create_history(db: Session, history: schemas.HistoryCreate, ip:str):
     db_history = models.History(
@@ -63,14 +43,11 @@ def create_history(db: Session, history: schemas.HistoryCreate, ip:str):
 
     author = get_user_by_email(db, history.user_email)
     if author and author.liked:
-        tokens_by_email = dict(db.query(models.User.email, models.User.fcm_token)
-                               .filter(models.User.email.in_(author.liked)).all())
-        tokens = [tokens_by_email[email] for email in author.liked if tokens_by_email.get(email)]
-        if tokens:
-            nickname = author.nickname
-            db.info.setdefault("after_commit", []).append(
-                lambda: asyncio.create_task(send_notifications(tokens, nickname))
-            )
+        recipients = db.query(models.User).filter(models.User.email.in_(author.liked))
+        for recipient in recipients:
+            add_intent(db, "history", db_history.id, recipient,
+                       author.nickname + "님이 운동을 완료했어요", "운동을 확인해보세요",
+                       author_id=author.id)
 
     return db_history
 

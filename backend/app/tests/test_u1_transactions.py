@@ -9,7 +9,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.db import models, schemas
-from app.db import crud_history
+from app.db import notification_delivery
+from app.core.firebase import SendResult
 from app.db.session import engine, get_db, SessionLocal
 from app.main import app, db_session_middleware
 from conftest import make_user
@@ -256,18 +257,15 @@ def test_history_notifications(client, test_db, test_user, case, monkeypatch):
     def deliver(message):
         sent.append(
             (
-                message.token,
-                message.notification.title,
-                message.notification.body,
+                message["token"],
+                message["notification"]["title"],
+                message["notification"]["body"],
             )
         )
         delivered.set()
         if case == "delivery_failure":
-            from firebase_admin.exceptions import FirebaseError
-
-            raise FirebaseError("unavailable", "synthetic")
-
-    monkeypatch.setattr(crud_history, "send_message", deliver)
+            return SendResult("unknown", "synthetic_unavailable")
+        return SendResult("accepted", "synthetic_ack")
     if case == "commit_failure":
         factory = app.state.session_factory
 
@@ -289,6 +287,12 @@ def test_history_notifications(client, test_db, test_user, case, monkeypatch):
             json=history(email),
             headers={"x-forwarded-for": "192.0.2.1"},
         )
+        from sqlalchemy.orm import sessionmaker
+        sessions = sessionmaker(bind=test_db.get_bind(), join_transaction_mode="create_savepoint")
+        with sessions() as reading:
+            ids = reading.scalars(select(models.PushIntent.id)).all()
+        for intent_id in ids:
+            notification_delivery.dispatch(intent_id, sessions=sessions, sender=deliver)
         if case in ("mixed", "delivery_failure"):
             assert delivered.wait(3)
     assert response.status_code == (500 if case == "commit_failure" else 200)

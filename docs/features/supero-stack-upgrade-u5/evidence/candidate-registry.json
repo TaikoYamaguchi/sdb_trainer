@@ -1,0 +1,31 @@
+{
+  "celery": {
+    "url": "https://pypi.org/pypi/celery/json",
+    "queried": "2026-12-07T02:32:38.703659+00:00",
+    "sha256": "1a9a025d73d39b2dc37b97d099775e25b5db4a9b92fd3bec7c23ea90b20a4f21",
+    "version": "5.7.0"
+  },
+  "redis-py": {
+    "url": "https://pypi.org/pypi/redis/json",
+    "queried": "2026-12-07T02:32:38.765228+00:00",
+    "sha256": "3e32a2d32c2cacbb5e787a31bead1610ab0059d49f69c45ea0ecd2568e28f324",
+    "version": "8.2.0"
+  },
+  "redis-server": {
+    "url": "https://api.github.com/repos/redis/redis/releases/latest",
+    "queried": "2026-12-07T02:32:39.023976+00:00",
+    "sha256": "382bc17f8a1b6eec87596c2cb0ad3d0ce02cad26973aed7543d34fc6bd957a30",
+    "version": "8.12.1"
+  },
+  "redis-image": {
+    "url": "https://hub.docker.com/v2/repositories/library/redis/tags/8.12.1",
+    "queried": "2026-12-07T02:32:39.292981+00:00",
+    "sha256": "93e60cf3686f616ccfdca9c41c3b13a92b0a90cdee2493fdb1f1ddf0c416be1f",
+    "version": "8.12.1",
+    "digest": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+    "linux": {
+      "amd64": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+      "arm64": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a"
+    }
+  }
+}

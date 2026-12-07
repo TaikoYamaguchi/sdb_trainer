@@ -1,0 +1,64 @@
+{
+  "project": "supero_u0_18b90e60ce21",
+  "revision": "97a4cfa5a49afd652ba5f9319b741ec3c19f4118",
+  "platform": "linux/arm64",
+  "redis_image": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "postgres_image": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+  "http": {
+    "status": 200,
+    "response": {
+      "message": "success"
+    },
+    "task": "app.tasks.example_task",
+    "id": "59bc2658-7c02-4b74-8c97-cbf9bbdfd8c3",
+    "args": [
+      "Hello World"
+    ],
+    "queue": "main-queue",
+    "serializer": "application/json",
+    "redis_server": "8.12.1",
+    "pending": 0,
+    "unacked": 0,
+    "worker_result": "test task returns Hello World"
+  },
+  "exit_codes": {
+    "runtime": 0,
+    "pip-freeze": 0,
+    "pip-check": 0,
+    "g0-import-probe": 0,
+    "g0-positive": 0,
+    "baseline": 0
+  },
+  "logs": {
+    "negative-before-start.json": {
+      "sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+    },
+    "runtime.log": {
+      "sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11",
+      "last_line": "Python 3.15.2"
+    },
+    "pip-freeze.log": {
+      "sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380"
+    },
+    "pip-check.log": {
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "last_line": "No broken requirements found."
+    },
+    "g0-import-probe.log": {
+      "sha256": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+      "last_line": "{\"passed\": true, \"ddl\": [\"create_all\", \"create_all\", \"drop_all\"], \"all_ddl_targets_verified\": true, \"counts\": {\"credential_read\": 0, \"provider\": 0}, \"synthetic_jwt\": true, \"dependency_overrides_restored\": true, \"disabled_providers\": 3}"
+    },
+    "g0-positive.log": {
+      "sha256": "ad3df45cd9cd4e393a44c477d4221f1ac3905aa9885ae450b6467d8db63adf83",
+      "last_line": "========================= 6 passed, 1 warning in 0.03s ========================="
+    },
+    "baseline.log": {
+      "sha256": "c8c97de977ebd31820709a9842f76674cf968b25990cfc3574d2d1e5ef994308",
+      "last_line": "======================= 50 passed, 22 warnings in 4.33s ========================"
+    },
+    "http.stdout": {
+      "sha256": "b64797a64ed0c1a8ce7c58cb8cb4183068f6da62762a491120ba161ed475f43f"
+    }
+  },
+  "owned_cleanup_verified": true
+}

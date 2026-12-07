@@ -1,0 +1,103 @@
+"""Container init process, periodic outbox publisher and Celery group supervisor."""
+import logging
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+from uuid import uuid4
+
+from redis import Redis, RedisError
+
+from app.core.celery_app import celery_app
+
+LOG = logging.getLogger(__name__)
+
+
+def fence(child):
+    # The container runtime fences remaining descendants when PID 1 exits.
+    for sig, grace in ((signal.SIGTERM, 5), (signal.SIGKILL, 5)):
+        try:
+            os.killpg(child.pid, sig)
+        except ProcessLookupError:
+            return
+        until = time.monotonic() + grace
+        while time.monotonic() < until:
+            child.poll()  # reap the group leader
+            try:
+                os.killpg(child.pid, 0)
+            except ProcessLookupError:
+                return
+            time.sleep(.1)
+    LOG.error("Worker group still visible after SIGKILL; container fencing required")
+
+
+def scanner():
+    from app.db.notification_delivery import publish_due
+
+    def publish(intent_id):
+        celery_app.send_task("app.tasks.deliver_notification", args=[1, intent_id], retry=False)
+    broker = Redis(host="redis", socket_connect_timeout=2, socket_timeout=2)
+    while True:
+        try:
+            if broker.llen("main-queue") < 16:
+                publish_due(publish)
+        except Exception as exc:
+            LOG.warning("Notification scan deferred (%s)", type(exc).__name__)
+        time.sleep(2)
+
+
+def supervise():
+    boot = uuid4().hex
+    env = dict(os.environ, SUPERO_WORKER_BOOT=boot)
+    command = [sys.executable, "-m", "celery", "-A", "app.tasks", "worker",
+               "-Q", "main-queue", "-c", "1", "-P", "prefork", "-l", "INFO",
+               "--hostname", f"worker-{boot}@%h"]
+    worker = subprocess.Popen(command, env=env, start_new_session=True)
+    relay = None
+    try:
+        relay = subprocess.Popen([sys.executable, "-m", "app.worker", "scan"],
+                                 env=env, start_new_session=True)
+        with Redis(host="redis", socket_timeout=2, socket_connect_timeout=2) as broker:
+            nonce = None
+            progress = Path(f"/tmp/supero-consumed-{boot}")
+            while worker.poll() is None and relay.poll() is None:
+                try:
+                    broker.ping()
+                    if nonce is None:
+                        nonce = uuid4().hex
+                        deadline = time.monotonic() + 55  # 25 s hard-limit grace + 30 s
+                        celery_app.send_task("app.tasks.worker_probe", args=[boot, nonce],
+                                             expires=55, retry=False)
+                    if broker.get(f"supero:worker:{boot}:{nonce}") == b"ready":
+                        LOG.info("Consumer ready, boot=%s probe=%s", boot, nonce)
+                        nonce = None
+                        time.sleep(2)
+                    elif time.monotonic() >= deadline:
+                        # A healthy worker may still be draining older FIFO deliveries.
+                        if progress.exists() and time.time() - progress.stat().st_mtime < 25:
+                            nonce = None
+                            continue
+                        LOG.error("Consumer missed probe, boot=%s", boot)
+                        break
+                except RedisError:
+                    nonce = None
+                time.sleep(.5)
+    finally:
+        if relay:
+            fence(relay)
+        fence(worker)
+    return 1
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    if sys.argv[1:] == ["scan"]:
+        scanner()
+    else:
+        def stop(*unused):
+            raise SystemExit(0)
+        signal.signal(signal.SIGTERM, stop)
+        signal.signal(signal.SIGINT, stop)
+        sys.exit(supervise())

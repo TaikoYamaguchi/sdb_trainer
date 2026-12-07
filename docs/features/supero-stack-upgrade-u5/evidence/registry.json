@@ -1,0 +1,68 @@
+{
+  "celery": {
+    "url": "https://pypi.org/pypi/celery/json",
+    "fetched_utc": "2026-12-06T23:03:59.127464+00:00",
+    "sha256": "1a9a025d73d39b2dc37b97d099775e25b5db4a9b92fd3bec7c23ea90b20a4f21",
+    "version": "5.7.0",
+    "requires_python": ">=3.10",
+    "classifiers": [
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14"
+    ]
+  },
+  "redis-py": {
+    "url": "https://pypi.org/pypi/redis/json",
+    "fetched_utc": "2026-12-06T23:03:59.212587+00:00",
+    "sha256": "3e32a2d32c2cacbb5e787a31bead1610ab0059d49f69c45ea0ecd2568e28f324",
+    "version": "8.2.0",
+    "requires_python": ">=3.11",
+    "classifiers": [
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.12",
+      "Programming Language :: Python :: 3.13",
+      "Programming Language :: Python :: 3.14",
+      "Programming Language :: Python :: 3.15"
+    ]
+  },
+  "redis-release": {
+    "url": "https://api.github.com/repos/redis/redis/releases/latest",
+    "fetched_utc": "2026-12-06T23:03:59.548089+00:00",
+    "sha256": "531ddadb839b778c0d42b49e8825d77049d3509b30bbb8c4b92cef9dc46ae3fa",
+    "tag": "8.12.1",
+    "published_at": "2026-12-04T15:54:53Z",
+    "prerelease": false
+  },
+  "redis-image": {
+    "url": "https://hub.docker.com/v2/repositories/library/redis/tags/8.12.1",
+    "fetched_utc": "2026-12-06T23:03:59.833871+00:00",
+    "sha256": "f4e6c4a0e1d4cf2b2b46c225aba8e1da70676c7e4f123b21b2b4d6789a069e19",
+    "digest": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+    "platforms": {
+      "linux/amd64": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+      "linux/arm64": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a"
+    }
+  },
+  "redis-license": {
+    "url": "https://raw.githubusercontent.com/redis/redis/8.12.1/LICENSE.txt",
+    "fetched_utc": "2026-12-06T23:03:59.877328+00:00",
+    "sha256": "4a0e416b9537688f30dfe69ddaceb2ca64d96b7df02a0a6760d376890ddc4e40"
+  },
+  "celery-support": {
+    "url": "https://raw.githubusercontent.com/celery/celery/v5.7.0/docs/history/whatsnew-5.7.rst",
+    "fetched_utc": "2026-12-06T23:03:59.907839+00:00",
+    "sha256": "983e4db183bee59626b858e33ccd9c3bccc6dc13f460be45c518e1ce61e344e1"
+  },
+  "celery-ci": {
+    "url": "https://raw.githubusercontent.com/celery/celery/v5.7.0/.github/workflows/python-package.yml",
+    "fetched_utc": "2026-12-06T23:03:59.943059+00:00",
+    "sha256": "6de11d76b6d2e8d5900fe9d4df0abd768303563acd9ab0f09a4a7a1057c96200"
+  },
+  "firebase-send": {
+    "url": "https://raw.githubusercontent.com/firebase/firebase-admin-python/v7.8.0/firebase_admin/messaging.py",
+    "fetched_utc": "2026-12-06T23:03:59.983059+00:00",
+    "sha256": "bb9899b8d9eba91c385fff594845e4ce04bb9da740fc90d50d6d52edb2a827d0"
+  }
+}

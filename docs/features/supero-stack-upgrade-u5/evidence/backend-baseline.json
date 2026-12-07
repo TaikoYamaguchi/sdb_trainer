@@ -1,0 +1,41 @@
+{
+  "run": "163e2084db5c",
+  "base": "5052a8a1979d1bfe7104181bef20de2a05f048eb",
+  "platform": "arm64",
+  "project": "supero_u0_163e2084db5c",
+  "images": {
+    "U0_POSTGRES_IMAGE": "postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c",
+    "U0_REDIS_IMAGE": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738"
+  },
+  "commands": {
+    "runtime": 0,
+    "pip-freeze": 0,
+    "pip-check": 0,
+    "g0-import-probe": 0,
+    "g0-positive": 0,
+    "baseline": 0
+  },
+  "logs": {
+    "runtime.log": {
+      "last_line": "Python 3.15.2",
+      "sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11"
+    },
+    "pip-check.log": {
+      "last_line": "No broken requirements found.",
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+    },
+    "g0-import-probe.log": {
+      "last_line": "{\"passed\": true, \"ddl\": [\"create_all\", \"create_all\", \"drop_all\"], \"all_ddl_targets_verified\": true, \"counts\": {\"credential_read\": 0, \"provider\": 0}, \"synthetic_jwt\": true, \"dependency_overrides_restored\": true, \"disabled_providers\": 3}",
+      "sha256": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa"
+    },
+    "g0-positive.log": {
+      "last_line": "========================= 6 passed, 1 warning in 0.03s =========================",
+      "sha256": "ad3df45cd9cd4e393a44c477d4221f1ac3905aa9885ae450b6467d8db63adf83"
+    },
+    "baseline.log": {
+      "last_line": "======================= 50 passed, 22 warnings in 4.31s ========================",
+      "sha256": "0a825418a2cf9faa682e1c00129474cc4188a8dfcb298f207d0741a0a7dfd37f"
+    }
+  },
+  "owned_cleanup_verified": true
+}

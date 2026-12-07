@@ -1,0 +1,1 @@
+{"status": 200, "response": {"message": "success"}, "task": "app.tasks.example_task", "id": "0eeb3126-647b-48f6-8a20-520d707092ad", "args": ["Hello World"], "queue": "main-queue", "serializer": "application/json", "redis_server": "7.4.12", "pending": 0, "unacked": 0, "worker_result": "test task returns Hello World"}

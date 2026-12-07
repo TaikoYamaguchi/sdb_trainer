@@ -1,0 +1,45 @@
+{
+  "project": "supero_u0_d711f289f6db",
+  "legacy_image": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
+  "control": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+  "events": [
+    {
+      "event": "reserved",
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.92742902,
+      "pid": 19,
+      "tag": "6ffac9ed-46e1-4d64-ade2-bc3e18d182d2",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.930134524,
+      "pid": 21,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.930412987,
+      "pid": 21,
+      "state": "SUCCESS",
+      "result": "test task returns Hello World"
+    },
+    {
+      "event": "ack",
+      "id": "ba218474-6e40-46cc-89c1-e8ef74fa6f9f",
+      "time": 10960837.93114506,
+      "pid": 19,
+      "tag": "6ffac9ed-46e1-4d64-ade2-bc3e18d182d2"
+    }
+  ],
+  "unchanged_intents": [
+    "1",
+    "2",
+    "3"
+  ],
+  "states_sha256": "1ea88118c5420a8ea0eef2712b0b3a186f76e66408c09b3aae29d76605b2bd6a"
+}

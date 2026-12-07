@@ -13,7 +13,39 @@ services:
       - supero_net
 
   redis:
-    image: redis
+    image: redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96
+    command:
+      - sh
+      - -ec
+      - |
+        fail() { echo "Unrecognized Redis persistence; import the fenced snapshot first" >&2; exit 1; }
+        if [ -n "$$(ls -A /data)" ]; then
+          manifest=/data/appendonlydir/appendonly.aof.manifest
+          [ -f "$$manifest" ] && [ -s "$$manifest" ] && [ ! -L "$$manifest" ] && [ ! -L /data/appendonlydir ] || fail
+          for entry in /data/* /data/.[!.]* /data/..?*; do
+            [ ! -L "$$entry" ] || fail
+            [ -e "$$entry" ] || continue
+            case "$$entry" in
+              /data/dump.rdb) [ -f "$$entry" ] || fail ;;
+              /data/appendonlydir) [ -d "$$entry" ] || fail ;;
+              *) fail ;;
+            esac
+          done
+          awk '$$1=="file" && $$2 ~ /^appendonly[.]aof[.][0-9]+[.](base[.](rdb|aof)|incr[.]aof)$$/ && $$3=="seq" && $$5=="type" {if ($$6=="b") base++; next} {exit 1} END {if (base!=1) exit 1}' "$$manifest" || fail
+          while read -r field file rest; do
+            [ -f "/data/appendonlydir/$$file" ] && [ ! -L "/data/appendonlydir/$$file" ] || fail
+          done < "$$manifest"
+          for segment in /data/appendonlydir/* /data/appendonlydir/.[!.]* /data/appendonlydir/..?*; do
+            [ ! -L "$$segment" ] || fail
+            [ -e "$$segment" ] || continue
+            [ "$$segment" != "$$manifest" ] || continue
+            [ -f "$$segment" ] || fail
+            name=$${segment##*/}
+            case "$$name" in *[!a-z0-9.]*|'') fail ;; esac
+            awk -v segment="$$name" '$$1=="file" && $$2==segment {count++} END {exit(count!=1)}' "$$manifest" || fail
+          done
+        fi
+        exec docker-entrypoint.sh redis-server --appendonly yes --appendfsync always --aof-load-truncated no
     volumes:
       - redis-data:/data
     networks:
@@ -34,7 +66,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    command: celery --app app.tasks worker --loglevel=DEBUG -Q main-queue -c 1
+    command: python -m app.worker
     environment:
       DATABASE_URL: postgresql://postgres:1234@postgres:5432/postgres
     depends_on:

@@ -1,0 +1,132 @@
+{
+  "owner": "u5-backout-7fb6a0f576533ddfeaaf",
+  "old_worker": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
+  "old_server": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+  "server": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "worker": "sha256:27d92b4d00cec2848da4e6f03bf5b89dccf19510785a062028636d15ff9a95e7",
+  "original_id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+  "pre_backup_sha256": "763bf8f3d31833802b68ae1f15abc07616e29791c7fe1a56359e1f99257f7e34",
+  "unconverted_exit": "1",
+  "preserved_sha256": "896777955c60c146e39e10d27e06f01a345220d29ab81be1b19ae7dcdfbd1df9",
+  "candidate_legacy": [
+    {
+      "event": "reserved",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958649.418563908,
+      "pid": 36,
+      "tag": "e86e33e5-b459-42f2-afd7-c6d9dc48e073",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958649.419507775,
+      "pid": 38,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958649.419958817,
+      "pid": 38,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958649.420908604,
+      "pid": 36,
+      "tag": "e86e33e5-b459-42f2-afd7-c6d9dc48e073"
+    }
+  ],
+  "restored_legacy": [
+    {
+      "event": "reserved",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958652.828925287,
+      "pid": 44,
+      "tag": "e86e33e5-b459-42f2-afd7-c6d9dc48e073",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958652.83871378,
+      "pid": 46,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958652.83931911,
+      "pid": 46,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+      "time": 10958652.839996148,
+      "pid": 44,
+      "tag": "e86e33e5-b459-42f2-afd7-c6d9dc48e073"
+    }
+  ],
+  "old_registry": {
+    "app.tasks.deliver_notification": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "78c5a184-a4c7-48af-b149-5090dc12b66f",
+          "time": 10958656.03269914,
+          "pid": 53,
+          "tag": "c776ab07-66c8-4415-9082-24322263db98",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "78c5a184-a4c7-48af-b149-5090dc12b66f",
+          "time": 10958656.033630176,
+          "pid": 53,
+          "tag": "c776ab07-66c8-4415-9082-24322263db98",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "app.tasks.worker_probe": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "3d8ee584-dbd1-4716-8f2a-f3a2eb255194",
+          "time": 10958659.272043647,
+          "pid": 62,
+          "tag": "c8381844-0aee-4c1b-ad3b-919864cb9e65",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "3d8ee584-dbd1-4716-8f2a-f3a2eb255194",
+          "time": 10958659.272777854,
+          "pid": 62,
+          "tag": "c8381844-0aee-4c1b-ad3b-919864cb9e65",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    }
+  },
+  "owned_cleanup_verified": true
+}

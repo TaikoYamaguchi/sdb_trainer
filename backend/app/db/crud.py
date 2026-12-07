@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 import typing as t
 from sqlalchemy.sql import func
 from . import models, schemas
+from app.db.notification_delivery import register_destination
 from app.db.crud_exercise import delete_all_exercises_by_email
 from app.db.crud_history import delete_all_histories_by_email
 from app.db.crud_workout import delete_all_workouts_by_email
@@ -182,11 +183,7 @@ def edit_comment_nickname_by_user_edit(db: Session, email:str, user : schemas.Us
         setattr(db_comment[i], "writer_nickname", user.nickname)
 
 def edit_fcm_token(db: Session, fcm_token:schemas.UserFCMTokenIn, user:schemas.UserBase):
-    db_user = db.query(models.User).filter(models.User.email == user.email).first()
-    setattr(db_user, "fcm_token", fcm_token.fcm_token)
-    db.flush()
-    db.refresh(db_user)
-    return db_user
+    return register_destination(db, user.id, fcm_token.fcm_token)
 
 def edit_user_body_stat(db: Session, body_stats:schemas.UserBodyStatIn, user:schemas.UserBase):
     db_user = db.query(models.User).filter(models.User.email == user.email).first()

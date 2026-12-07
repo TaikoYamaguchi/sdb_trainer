@@ -1,0 +1,39 @@
+{
+  "runtime.log": {
+    "sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11",
+    "last_line": "Python 3.15.2"
+  },
+  "pip-check.log": {
+    "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+    "last_line": "No broken requirements found."
+  },
+  "g0-import-probe.log": {
+    "sha256": "2fd60cab76123f14d0d59040a2912591034175fceb5e0474e05e4fee96b879aa",
+    "last_line": "{\"passed\": true, \"ddl\": [\"create_all\", \"create_all\", \"drop_all\"], \"all_ddl_targets_verified\": true, \"counts\": {\"credential_read\": 0, \"provider\": 0}, \"synthetic_jwt\": true, \"dependency_overrides_restored\": true, \"disabled_providers\": 3}"
+  },
+  "g0-positive.log": {
+    "sha256": "30ac749a81a6978a684f74dc5151b2e1d369e42e3dbaee1e89cdc345ed21b8e0",
+    "last_line": "========================= 6 passed, 1 warning in 0.04s ========================="
+  },
+  "baseline.log": {
+    "sha256": "a46690940f35a00eefa2ae7bb664086e907bef3092453f8c5b499d2f6f0c5733",
+    "last_line": "======================= 50 passed, 20 warnings in 4.93s ========================"
+  },
+  "pip-freeze.log": {
+    "sha256": "f62240049e1821da27e83dc1d8015b5eae2f1239ea8d14df3ecc7192887eb380"
+  },
+  "manifest.json": {
+    "sha256": "17ea2c7ad19f569e6393c05509f9e631098345b0c10bbd5906f1b457d4d8583d"
+  },
+  "negative-before-start.json": {
+    "sha256": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d"
+  },
+  "results.json": {
+    "sha256": "1e924118d5f311511fe33f5dde243b8d22d96bd51196016c7efbb978ffdf6373",
+    "last_line": "}"
+  },
+  "redis-image.log": {
+    "sha256": "50277b55ba7d4d192291381f3a98caedd35fa3765d233813212a1f0bcededc65",
+    "last_line": "linux/arm64 [\"redis@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96\"]"
+  }
+}

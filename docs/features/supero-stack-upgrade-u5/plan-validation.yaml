@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u5",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 98,
+  "blockers": [],
+  "summary": "Findings. No unresolved blocker. B1 closed on the current plan. Line 10 now protects the original volume, imports a checksummed RDB to a fenced clone with AOF disabled, verifies IDs, enables synchronous AOF, verifies a completed rewrite, and requires the same pending legacy payload, result and ACK after a normal restart. The service refuses unconverted or ambiguous storage. Those checks cover the configuration transition implicit in the older evidence/broker_qualification.py lines 75–98 and 124–132.\n\nB2 closed on the current plan. Lines 8–9 acquire a per-intent advisory transaction lock before the committed reservation and maintain the guard through dispatch and outcome recording. A successor also fences the dispatch transaction, marks the orphan unknown once and starts the delay from that observation. Normal recovery starts its delay after observing the result. Both bound the interval after actual send, including delay accumulated while acquiring credentials or locks. The step explicitly requires a delayed POST and worker-kill receiver trace. The reserve cap, fencing, longer provider delay and terminal/unknown outcomes remain explicit.\n\nLow residual risk. A shared user-table lock spans a bounded provider call. Concurrent unrelated registration can wait during that call. Product evidence should capture this contention, lock release on failure, and the finite send deadline. This is an implementation qualification limit within the declared design. The PID 1 supervisor and probe are qualified for a single consumer and a bounded fault fixture; the plan records these limits.\n\nEvidence and limits. Independent reviewer /root/u5_plan_validation, target 55f2bb7588fc61477e83a279d6e1a318a82133d4. Working-tree bytes of both records below match the target. The linked decision SHA-256 is 03b864ff00d956ec5b47da9be85ec9cb988728e2d836af76575215104d6a71ae. Underlying total spec and phase plan hashes are 5d8bfe4289828a52e6eaae331cf4df0450e9a8aa844c9c032ae59b7c39f60dfa and 85b56e29f6cdc4ec4dd0bbd090f48895a2352e195bb4dcb67409291854cfc3ac. Compared the request transaction, history/comment/mention producers, legacy registration and queue/worker entrypoints, U1 savepoint test, old/new Redis startup and existing per-ID fault traces against current plan steps 1–9. I checked the technical source and recorded test evidence without issuing product commands, accessing production, or replaying broker cases.\n\nScore: 98/100. Verdict approved for implementation. No open plan blocker. Actual candidate G0, product sender/worker lifecycle, recovery/backout and independent final and PR reviews are pending.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 29,
+      "max": 30,
+      "evidence": [
+        "plan lines 5–10 and delivery decision Sender and recovery",
+        "backend/app/db/crud_history.py create_history, crud_comment.py create_comment, app/main.py db_session_middleware"
+      ],
+      "deductions": "One point for user-wide write contention during a bounded HTTP call. The intended lock/commit order, slot cap, orphan timing and terminal transitions are sufficient to implement."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "plan lines 6–10; spec lines 48–50 and 94–101",
+        "backend/app/core/celery_app.py, app/tasks.py, db/crud.py edit_fcm_token and docker-compose.yml services.redis"
+      ],
+      "deductions": "Full credit. Producer intent identity, payload, registration owner and application entrypoints match the code and decision. The revision explicitly handles the RDB-only source and candidate AOF startup."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "plan lines 7–12; evidence/broker_qualification.py first-boot and rewrite checks",
+        "U5 decision minimum delays and three-slot cap; broker-independent.json receive-gap and restart traces"
+      ],
+      "deductions": "Full credit. Guarded reservation and orphan recovery, delayed-POST kill, repeated scans, fencing both failed parent types, preserving original storage and verifying AOF rewrite and restart address the identified failure boundaries."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "plan lines 11–12; spec lines 89–92 and 98–101",
+        "backend/conftest.py test_db, app/tests/test_u1_transactions.py test_history_notifications"
+      ],
+      "deductions": "One point for the absence of a specific concurrent unrelated-registration latency measurement around the global registry lock. Required receiver counts, delayed crash spacing, ACKs, candidate RDB conversion, restart and legacy return are all independently observable."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "plan lines 3, 10–13 and issue #10 operator conditions",
+        "approved outer phase plan U5 and delivery decision"
+      ],
+      "deductions": "Full credit. No operational access or release is required. The isolated backout, exact phase scope and actual-merge dependency are preserved."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u5/plan.md",
+      "sha256": "02fc637d11f5a468614ec177f1f95ac632e971abb601885c1941570aaff103a5"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u5/spec.md",
+      "sha256": "32ee7b555daf83b0134791cb0d349b34e6ef203a523ebe9311a2aab9f03fa9ff"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The current plan contains concrete, testable recoveries for both earlier gaps. Remaining uncertainty concerns runtime contention and candidate execution. The configured review rubric applies directly."
+  }
+}

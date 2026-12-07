@@ -1,0 +1,319 @@
+{
+  "session": "/root/u5_product_inspection",
+  "scope": "Supplemental independent source re-review and isolated runtime replay",
+  "revision": "2f182248c1b53cff14c78cbdbe8d583173bcbdb5",
+  "product_revision": "e89b1c16419fe5653459b7c930527dd95db6a1d8",
+  "commands": [
+    "python3 scripts/u0_negative.py",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/transport_guard.py",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/candidate.py prepare (twice, unique tokens)",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/candidate.py run 4ed1a0a123e4",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/run_product.py 4ed1a0a123e4 matrix",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/product_backout.py supero_u0_4ed1a0a123e4_runner",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/candidate.py run c01c538b61ea",
+    "python3 .u0-runtime/independent-d978-rereview.QSpt9fUs/run_backlog.py",
+    "python3 .u0-runtime/independent-d978-rereview.QSpt9fUs/run_edges.py c01c538b61ea edges (run_product.py with fixture inputs pinned via git show 2f182248:<source>)",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/candidate.py cleanup c01c538b61ea",
+    "python3 docs/features/supero-stack-upgrade-u5/evidence/candidate.py cleanup 4ed1a0a123e4",
+    "scripts.u0_baseline.endpoint() and absent(token) for both tokens"
+  ],
+  "exit_codes": "all 0",
+  "evidence_sha256": {
+    "reviewed-hashes": "72beefd24f3250052e14f55fab007d83cd50c3fa369573ff8d67d9130f0dd0f9",
+    "matrix.json": "276c6ce7693b50266f9bc2781f32faa498dc03c1363cf1949be78fb5d603b6f0",
+    "edges.json": "c5722d2af5e054f376827d3561b81b994ab5798524edead73618d1892664f4b4",
+    "backout.json": "1dd942d9f50da2f4e45d0c4ba87811fa628891abbad13a9ec5d0e7f95a17f85d",
+    "backlog.json": "6c49c344171b43356373e4a15bf53f90d892062ca0dcacecfa168b6b03fcbd76",
+    "sitecustomize.py": "26915b1c289be3f7f50dd471584d75bfd096e1beebd1a4bbe96a71dc25e37a6f",
+    "backlog.py": "75bfdff452761f8db90f02bb7efbe72de1685cec6f8d16514b4c6b83d1e21d07",
+    "run_backlog.py": "c0c6c3fcf46feaddb56a0c880667dae1028a29da793b93aa0583b61caa60f6a4",
+    "run_edges.py": "f43b6172b0f624ea4c6d8b8872bf7a9ef0653c62bdcfba210f2478506f7692f6",
+    "run.json": "d360e2ac9d6b1c7fe4a854b8dcb83b7cb427c0740ade8c30c8f6111179358c1a",
+    "backlog-baseline.json": "a82c7a3ebc94ddd4b42219bf42db2f9992d61efa4fcbc2148a0be8f24fca0b3a",
+    "g0-negative.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+    "transport-guard.json": "14bbb5618473af069a2a5f960c4074b3136080677b2c128f79314cb236b90b86",
+    "prepare-product-hashes.json": "a9d6290c0bdad6128cdb6ece72cfb7148dda4a3461d4f02e9fa05d2e24580f1a",
+    "backlog-prepare-product-hashes.json": "a9d6290c0bdad6128cdb6ece72cfb7148dda4a3461d4f02e9fa05d2e24580f1a",
+    "prepare-baseline-hashes.json": "bb605d469c76f78c92a8d562c9139fd43efd511390acbeb01506af8b05a6440c",
+    "backlog-prepare-baseline-hashes.json": "5568395da31fe3ca7f0bf963846c86dbff8224db97a4db9928c8b44f4543dc6d",
+    "cleanup.json": "69c34758456e7e33cbea19ad9621e820fae726e6a927aa976dfa725db7753d7e",
+    "absent.txt": "ad25e8c37c621c100535db7f1b151908f97ae572bcd9b2078addfe89a6a57319",
+    "backlog-cleanup.json": "c7442d331023a318ac64e9a604e5aac8e159b0ecf6308356bb0007952dba5a55",
+    "backlog-absent.txt": "ad25e8c37c621c100535db7f1b151908f97ae572bcd9b2078addfe89a6a57319"
+  },
+  "baseline": {
+    "tokens": [
+      "4ed1a0a123e4",
+      "c01c538b61ea"
+    ],
+    "g0_preflight": 58,
+    "external_effects": 0,
+    "transport_guard": {
+      "cases": 6,
+      "transport_calls": 0
+    },
+    "backend_tests_each": 50,
+    "g0_tests_each": 6,
+    "all_pip_checks_passed": true,
+    "owned_cleanup_verified": true
+  },
+  "matrix": {
+    "cases": [
+      {
+        "id": "1",
+        "kind": "history",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "ok"
+        ],
+        "intervals_s": []
+      },
+      {
+        "id": "2",
+        "kind": "comment",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "reject",
+          "ok"
+        ],
+        "intervals_s": [
+          61.022
+        ]
+      },
+      {
+        "id": "3",
+        "kind": "mention",
+        "state": "accepted",
+        "accepts": 2,
+        "actions": [
+          "lost_yes",
+          "ok"
+        ],
+        "intervals_s": [
+          61.001
+        ]
+      },
+      {
+        "id": "4",
+        "kind": "history",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "lost_no",
+          "ok"
+        ],
+        "intervals_s": [
+          61.025
+        ]
+      },
+      {
+        "id": "5",
+        "kind": "comment",
+        "state": "unknown",
+        "accepts": 3,
+        "actions": [
+          "lost_yes",
+          "lost_yes",
+          "lost_yes"
+        ],
+        "intervals_s": [
+          61.015,
+          300.919
+        ]
+      },
+      {
+        "id": "6",
+        "kind": "mention",
+        "state": "unknown",
+        "accepts": 0,
+        "actions": [
+          "lost_no",
+          "lost_no",
+          "lost_no"
+        ],
+        "intervals_s": [
+          61.027,
+          300.906
+        ]
+      },
+      {
+        "id": "7",
+        "kind": "history",
+        "state": "failed",
+        "accepts": 0,
+        "actions": [
+          "reject",
+          "reject",
+          "reject"
+        ],
+        "intervals_s": [
+          61.034,
+          300.902
+        ]
+      },
+      {
+        "id": "8",
+        "kind": "comment",
+        "state": "failed",
+        "accepts": 0,
+        "actions": [
+          "invalid"
+        ],
+        "intervals_s": []
+      },
+      {
+        "id": "9",
+        "kind": "mention",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "auth",
+          "ok"
+        ],
+        "intervals_s": [
+          61.023
+        ]
+      },
+      {
+        "id": "10",
+        "kind": "history",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "longer",
+          "ok"
+        ],
+        "intervals_s": [
+          66.959
+        ]
+      },
+      {
+        "id": "11",
+        "kind": "comment",
+        "state": "accepted",
+        "accepts": 1,
+        "actions": [
+          "redirect",
+          "ok"
+        ],
+        "intervals_s": [
+          61.031
+        ]
+      },
+      {
+        "id": "12",
+        "kind": "mention",
+        "state": "accepted",
+        "accepts": 2,
+        "actions": [
+          "kill_yes",
+          "ok"
+        ],
+        "intervals_s": [
+          64.931
+        ]
+      }
+    ],
+    "competing_deliveries": 24,
+    "terminal_duplicates": 12,
+    "acks": 61,
+    "pending": [
+      0,
+      0,
+      0
+    ]
+  },
+  "backout": {
+    "original_id": "45494731-3077-4f35-a746-5b2cf159ffcf",
+    "pre_backup_sha256": "763bf8f3d31833802b68ae1f15abc07616e29791c7fe1a56359e1f99257f7e34",
+    "unconverted_exit": "1",
+    "owned_cleanup_verified": true
+  },
+  "edge_ids": {
+    "contended_task": "9da4a938-22e5-41d6-92fc-50cb435aae62",
+    "hard_limit_task": "c4bfe840-4cda-4941-b830-3367c364edfa",
+    "postcommit_task": "7b5fcf59-87e3-402d-9f14-80ff4e86eb53",
+    "commit_rollback": {
+      "before": [
+        5,
+        5
+      ],
+      "after": [
+        5,
+        5
+      ]
+    },
+    "pending": [
+      0,
+      0,
+      0
+    ]
+  },
+  "backlog_control": {
+    "supervisor_pid": 130,
+    "ready": [
+      [
+        "81c1f40295694d76aa31f937eb9944a7",
+        "c21221820991476cade752a6f72a41b2"
+      ]
+    ],
+    "elapsed": 82.054,
+    "trace": [
+      {
+        "id": "bbe09d37-5436-4f80-8966-898346ad0276",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958746.359313635
+      },
+      {
+        "id": "4a92e310-8834-49f5-9194-edfa8bdf809c",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958762.430462273
+      },
+      {
+        "id": "23f9f728-c702-4ee5-9ed4-b489a83d47dc",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958778.438584566
+      },
+      {
+        "id": "2e8db1f6-c729-4969-b336-868bb329b4bf",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958794.443468617
+      },
+      {
+        "id": "34cb83c7-3c87-41fd-8f37-5637efaa54f0",
+        "name": "app.tasks.example_task",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": "test task returns independent busy control",
+        "at": 10958810.447715592
+      },
+      {
+        "id": "75f2f032-8545-4ca5-8ef6-949f22dbc0db",
+        "name": "app.tasks.worker_probe",
+        "boot": "81c1f40295694d76aa31f937eb9944a7",
+        "result": null,
+        "at": 10958810.461138004
+      }
+    ],
+    "final": [
+      0,
+      0,
+      0
+    ]
+  },
+  "verdict": "PASS for independent isolated cases and four prior source findings resolved on this revision. Formal workflow review pending.",
+  "limits": [
+    "Disposable Linux arm64, single consumer for watchdog. No arbitrary load/multiworker qualification.",
+    "Synthetic HTTP receiver. No provider credential, production access or device delivery; real OAuth acquisition outside this replay.",
+    "The full overlay and pre-reservation boundary suites are separate artifacts; they were not re-executed in this session."
+  ]
+}

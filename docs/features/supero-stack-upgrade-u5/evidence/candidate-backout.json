@@ -1,0 +1,193 @@
+{
+  "owner": "u5-backout-e7370b432aa07fb0ef58",
+  "old_worker": "sha256:7722977261a33370e185bdad32897fb04a2a8add7478607ca4db96ec6c6bb7f7",
+  "old_server": "redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+  "server": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+  "worker": "sha256:462bcc95cad0936d364b079638b0b985e129c9527e9f1597d26dc9d98edee480",
+  "original_id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+  "pre_backup_sha256": "90306b793288c0e349f34a66c619a3a50e24ed38da4e214544af3d19f8a444f0",
+  "unconverted_exit": "1",
+  "preserved_sha256": "85497de9bcfcb3b76f26455435106c49263fdc39a2e4e176ac846aef17a6f987",
+  "candidate_legacy": [
+    {
+      "event": "reserved",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.063119614,
+      "pid": 37,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.063869856,
+      "pid": 39,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.0642345,
+      "pid": 39,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960709.064942455,
+      "pid": 37,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8"
+    }
+  ],
+  "truncated_tail": {
+    "id": "29f50117-f76f-4bf1-98af-181146941689",
+    "previous_ready": [],
+    "source_bytes": 2993,
+    "copied_bytes": 2736,
+    "corrupt_sha256": "6a94edb5012e19299fd487b0ea4690187a453152c2ec944cb9f76c419046e819",
+    "previous_repaired_bytes": 1961,
+    "retained_sha256": "6a94edb5012e19299fd487b0ea4690187a453152c2ec944cb9f76c419046e819",
+    "file": "appendonly.aof.1.incr.aof",
+    "strict_exit": "1"
+  },
+  "partial_manifest": {
+    "id": "29f50117-f76f-4bf1-98af-181146941689",
+    "previous_ready": [
+      "d2fe5a0a-e46c-41c3-802b-0e154ccccd70"
+    ],
+    "prior_revision": "d0e9387e",
+    "rejected_exit": "1",
+    "dangling_exit": "1",
+    "retained_segments": {
+      "appendonly.aof.1.incr.aof": "ea322d7dadb29f8c5b714d07658205f263b5763e6131b0469564f01428ec61fc"
+    },
+    "intact_manifest": [
+      "file appendonly.aof.1.base.rdb seq 1 type b",
+      "file appendonly.aof.1.incr.aof seq 1 type i startoffset 0 endoffset 18"
+    ],
+    "intact_control": [
+      {
+        "event": "reserved",
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.544661043,
+        "pid": 71,
+        "tag": "34045242-7c9b-4d4e-a373-a9028b66be13",
+        "type": "application/json"
+      },
+      {
+        "event": "attempt",
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.545479648,
+        "pid": 73,
+        "retries": 0,
+        "redelivered": false,
+        "eta": null
+      },
+      {
+        "event": "outcome",
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.545893395,
+        "pid": 73,
+        "state": "SUCCESS",
+        "result": "test task returns incremental queue"
+      },
+      {
+        "event": "ack",
+        "id": "29f50117-f76f-4bf1-98af-181146941689",
+        "time": 10960715.546851791,
+        "pid": 71,
+        "tag": "34045242-7c9b-4d4e-a373-a9028b66be13"
+      }
+    ]
+  },
+  "restored_legacy": [
+    {
+      "event": "reserved",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.98157547,
+      "pid": 43,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8",
+      "type": "application/json"
+    },
+    {
+      "event": "attempt",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.985883772,
+      "pid": 45,
+      "retries": 0,
+      "redelivered": false,
+      "eta": null
+    },
+    {
+      "event": "outcome",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.986313572,
+      "pid": 45,
+      "state": "SUCCESS",
+      "result": "test task returns original"
+    },
+    {
+      "event": "ack",
+      "id": "d2fe5a0a-e46c-41c3-802b-0e154ccccd70",
+      "time": 10960718.986864746,
+      "pid": 43,
+      "tag": "cb6254c2-c435-4d43-90ae-3aa2bc3ac0a8"
+    }
+  ],
+  "old_registry": {
+    "app.tasks.deliver_notification": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "a7d8e54f-b013-41e5-abca-5afeb5c73214",
+          "time": 10960722.261753336,
+          "pid": 52,
+          "tag": "35a10c16-342a-4770-8438-b729d1d0dfd5",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "a7d8e54f-b013-41e5-abca-5afeb5c73214",
+          "time": 10960722.26294438,
+          "pid": 52,
+          "tag": "35a10c16-342a-4770-8438-b729d1d0dfd5",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    },
+    "app.tasks.worker_probe": {
+      "events": [
+        {
+          "event": "reserved",
+          "id": "6b75d6d8-7000-4e04-9d7d-0c7f79afc33a",
+          "time": 10960725.466657583,
+          "pid": 61,
+          "tag": "9ede2059-31be-4c2e-8a8a-2b33c371ef4a",
+          "type": "application/json"
+        },
+        {
+          "event": "reject",
+          "id": "6b75d6d8-7000-4e04-9d7d-0c7f79afc33a",
+          "time": 10960725.467359675,
+          "pid": 61,
+          "tag": "9ede2059-31be-4c2e-8a8a-2b33c371ef4a",
+          "requeue": false
+        }
+      ],
+      "after": {
+        "ready": [],
+        "unacked": {},
+        "index": 0
+      }
+    }
+  },
+  "owned_cleanup_verified": true
+}
