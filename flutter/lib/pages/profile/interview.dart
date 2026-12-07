@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show debugPrintSynchronously;
+import 'package:flutter/foundation.dart' show debugPrintSynchronously, listEquals;
 import 'package:material_ui/material_ui.dart';
 import 'package:like_button/like_button.dart';
 import 'package:provider/provider.dart';
@@ -13,6 +13,7 @@ import 'package:sdb_trainer/repository/user_repository.dart';
 import 'package:sdb_trainer/src/model/historydata.dart';
 import 'package:sdb_trainer/src/model/interviewdata.dart';
 import 'package:sdb_trainer/src/model/userdata.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/utils/util.dart';
 import 'package:transition/transition.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -1000,7 +1001,15 @@ class _InterviewState extends State<Interview> {
           );
   }
 
+  // Interview editors in the same account share the provider's selected tags.
+  static final _draftRevisions = Expando<Object>();
+
+  Object _markDraftChanged(InterviewdataProvider provider) =>
+      _draftRevisions[provider] = Object();
+
   void _showInterviewPostBottomSheet() {
+    final provider = context.read<InterviewdataProvider>();
+    _markDraftChanged(provider);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1073,7 +1082,7 @@ class _InterviewState extends State<Interview> {
                                                 0.8,
                                             color: Theme.of(context)
                                                 .primaryColorDark)),
-                                    onChanged: (text) {})),
+                                    onChanged: (_) => _markDraftChanged(provider))),
                             const SizedBox(height: 12),
                             Container(
                                 child: TextFormField(
@@ -1109,7 +1118,7 @@ class _InterviewState extends State<Interview> {
                                                 0.8,
                                             color: Theme.of(context)
                                                 .primaryColorDark)),
-                                    onChanged: (text) {})),
+                                    onChanged: (_) => _markDraftChanged(provider))),
                             const SizedBox(height: 8.0),
                             Consumer<InterviewdataProvider>(
                                 builder: (context, provider, child) {
@@ -1124,6 +1133,7 @@ class _InterviewState extends State<Interview> {
                                       }
                                       return GestureDetector(
                                         onTap: () {
+                                          _markDraftChanged(provider);
                                           if (!_interviewProvider.selectedTags!
                                               .contains(tag)) {
                                             _interviewProvider.addTag(tag);
@@ -1197,7 +1207,7 @@ class _InterviewState extends State<Interview> {
                     ),
                   ],
                 ),
-                _submitConfirmButton()
+                _submitConfirmButton(ModalRoute.of<void>(context)!, provider)
               ],
             ),
           ),
@@ -1206,7 +1216,8 @@ class _InterviewState extends State<Interview> {
     );
   }
 
-  Widget _submitConfirmButton() {
+  Widget _submitConfirmButton(
+      ModalRoute<void> sheet, InterviewdataProvider provider) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
         child: TextButton(
@@ -1222,25 +1233,45 @@ class _InterviewState extends State<Interview> {
               disabledForegroundColor: const Color.fromRGBO(246, 58, 64, 20),
               padding: const EdgeInsets.all(12.0),
             ),
-            onPressed: () {
-              if (_titleCtrl.text == "" || _contentCtrl.text == "") {
+            onPressed: () async {
+              final title = _titleCtrl.text;
+              final content = _contentCtrl.text;
+              if (title.isEmpty || content.isEmpty) {
                 showToast("제목과 내용을 확인 부탁드려요!");
-              } else {
-                InterviewPost(
-                        user_email: _userProvider.userdata.email,
-                        user_nickname: _userProvider.userdata.nickname,
-                        title: _titleCtrl.text,
-                        content: _contentCtrl.text,
-                        tags: _interviewProvider.selectedTags)
-                    .postInterview()
-                    .then((value) => {
-                          _interviewProvider.getInterviewdataFirst(),
-                          Navigator.pop(context),
-                          _titleCtrl.clear(),
-                          _interviewProvider.initTags(),
-                          _contentCtrl.clear(),
-                        });
+                return;
               }
+
+              final epoch = AccountSessions.platform.epoch;
+              final revision = _markDraftChanged(provider);
+              final tags = List<String>.of(provider.selectedTags);
+              await InterviewPost(
+                user_email: _userProvider.userdata.email,
+                user_nickname: _userProvider.userdata.nickname,
+                title: title,
+                content: content,
+                tags: tags,
+              ).postInterview();
+
+              if (!reconcileInterviewSubmission(provider, epoch)) return;
+              if (!mounted ||
+                  !identical(provider, _interviewProvider) ||
+                  !sheet.isActive ||
+                  _draftRevisions[provider] != revision ||
+                  _titleCtrl.text != title ||
+                  _contentCtrl.text != content ||
+                  !listEquals<String>(provider.selectedTags, tags)) {
+                return;
+              }
+
+              final navigator = sheet.navigator!;
+              if (sheet.isCurrent) {
+                navigator.pop();
+              } else {
+                navigator.removeRoute(sheet);
+              }
+              _titleCtrl.clear();
+              provider.initTags();
+              _contentCtrl.clear();
             },
             child: Text("제안하기",
                 textScaler: TextScaler.linear(1.5),

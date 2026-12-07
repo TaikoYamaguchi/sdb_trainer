@@ -1,5 +1,10 @@
+import 'package:flutter/foundation.dart' show internal;
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:sdb_trainer/repository/interview_repository.dart';
+
+@internal
+bool reconcileInterviewSubmission(InterviewdataProvider provider, int epoch) =>
+    InterviewdataProvider._reconcileSubmission(provider, epoch);
 
 class InterviewdataProvider extends AccountDataNotifier {
   dynamic _interviewdataAll;
@@ -7,8 +12,16 @@ class InterviewdataProvider extends AccountDataNotifier {
   dynamic get interviewdataAll => _interviewdataAll;
   dynamic get selectedTags => _selectedTags;
 
+  static bool _reconcileSubmission(InterviewdataProvider provider, int epoch) {
+    if (!provider.accepts(epoch)) return false;
+    provider.getInterviewdataFirst();
+    return true;
+  }
+
   dynamic getInterviewdataFirst() {
+    final epoch = sessionEpoch;
     InterviewdataFirst.loadInterviewDataFirst().then((value) {
+      if (!accepts(epoch)) return;
       _interviewdataAll = value;
       notifyListeners();
     });
