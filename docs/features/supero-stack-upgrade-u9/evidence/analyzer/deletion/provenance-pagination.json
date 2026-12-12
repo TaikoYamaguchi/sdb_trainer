@@ -1,0 +1,143 @@
+{
+  "revision": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+  "flutter_tree": "27e27f90375bc82d75d236e10229c4874404d4e5",
+  "input_sha256": {
+    "flutter/lib/pages/feed/feed.dart": "931e66d09f476425c85046742045532061773972aeca17c26a7a332652bc355e",
+    "flutter/lib/providers/historydata.dart": "01d2e154a3760b28592b98b1fbd6e0f943b5520623285a85a6c2acafeef5bd53",
+    "flutter/lib/repository/history_repository.dart": "632d90b638b77a83b3a20d5221e150c88db211c203682f4566afcf2d6726a4aa"
+  },
+  "projection_receipt_sha256": "dcef294eafbb56a153135a212ee19605c634dcaadea9240ec441f48d2c36b064",
+  "analyzer": {
+    "exit": 1,
+    "count": {
+      "info": 241
+    }
+  },
+  "original_cases": 61,
+  "args": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "test/feed_deletion_page_test.dart"
+  ],
+  "fixture_sha256": "ef5509dd4c25f45995ae6f8562d7f04a2a372746c4745e86e35a82a352a42e0a",
+  "observer_sha256": "3e37cef63e2af532bc22075ce469e4acc06bea4d16a884b83770c75907f7d9c9",
+  "composed_feed_sha256": "b84f9342a9d4760eab2322352ee42afea00eff253e7b3dbf937d21cf6dae6723",
+  "stdout_sha256": "486ec8940397facaf563eb277e492fb1ddf7a10c030b9abed86abfd6dd8be2c5",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "successful": true,
+  "observations": [
+    {
+      "mode": "filtered",
+      "requests": [
+        50,
+        40
+      ],
+      "cursor": 30,
+      "cache": [
+        50,
+        30
+      ],
+      "hasMore": true
+    },
+    {
+      "mode": "scroll filter",
+      "requests": [
+        50,
+        40
+      ],
+      "cursor": 30,
+      "cache": [
+        50,
+        30
+      ],
+      "hasMore": true
+    },
+    {
+      "mode": "ordinary",
+      "requests": [
+        50
+      ],
+      "cursor": 30,
+      "cache": [
+        50,
+        30
+      ],
+      "hasMore": true
+    },
+    {
+      "mode": "duplicates",
+      "requests": [
+        50
+      ],
+      "cursor": 30,
+      "cache": [
+        50,
+        30
+      ],
+      "hasMore": true
+    },
+    {
+      "mode": "hidden row",
+      "requests": [
+        50,
+        40
+      ],
+      "cursor": 30,
+      "cache": [
+        50,
+        40,
+        30
+      ],
+      "hasMore": true
+    }
+  ],
+  "outcomes": [
+    {
+      "case": "real feed pagination / filtered",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / scroll filter",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / ordinary",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / duplicates",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / provider switch",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / session switch",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / failure",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / nonadvancing",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "case": "real feed pagination / hidden row",
+      "result": "success",
+      "skipped": false
+    }
+  ]
+}

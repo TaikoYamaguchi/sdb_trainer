@@ -1,0 +1,17 @@
+# Independent review of final U9 statistics publication
+
+Reviewer session `/root/statistics_plan_review` audited issue #14, task `supero-stack-upgrade-u9`, queue job `job_20261212T041017Z_257cbe63b2dc`. The published branch `agent/issue-14-supero-u9` resolves to `ede338f73c70742a39f32d74b7e11fe448f58719`. The remote master and required ancestor are `4d8c1d06775e44975a36cb0940be507ddfe38e85`. GitHub returned zero open PRs for the issue branch. The reviewer kept all Git artifacts read-only.
+
+1. **Release blocker.** Final-head qualification run 48933450820, job 150501037687, completed on attempt 1 at the published SHA with exit 1. The U6 and U8 preconnection guards and all 11 checker tests passed. G1/all-latest and G3/analyzer failed. Thirteen groups remain blocked. They cover iOS signing, old/new physical clients, retry/logout, identity assurance, real OAuth/push, representative recovery, advisories, old-client backout, operational checklist, comparable load and auxiliary qualification. The checker also reports changed candidate inputs and pending independent qualification. Raw job log SHA-256 `41eeb50ce2b0614578a96c65296cb011d33fa2d2a4053700f5d240b899303c9e`. [Final-head qualification](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48933450820/job/150501037687)
+2. **Publication integrity.** No outstanding findings. The product and publication share Flutter tree `1aad5bc2b7afc80817f3ea250d0015c43f4a66b5`. The six product patches between the published baseline and product were previously rehearsed in reverse, and the complete restored Flutter tree matched the baseline. The final publication changes only two result documents, the independently reviewed local audit, and the native report and receipt relative to local evidence publication `e6c77e3aff74ae70cf81f6a511a2c6865259280f`. The statistics evidence tree is `8990c6e8bd7c0aa2eec38c4c2ec352773e730f6a`. Each added local link resolves at this revision.
+3. **Hosted evidence.** The archived report and machine receipt match the native review session's exact files. I independently re-fetched GitHub metadata, five raw job logs and four ZIP archives. I checked run, attempt, exact product SHA, job conclusion, raw log bytes, archive digest/size and all 13 ZIP member hashes. Android compile/API 24 job 150494009687, API 30 CBC job 150494009947, API 30 GCM job 150494010170, and iOS simulator/unsigned device job 150494009573 all passed on the first attempt on product `0018361cd27419ca26f4964c50d49e8a1a1a7b9d`. Product qualification job 150494010018 failed as documented. No physical signing, provider or operational acceptance is inferred.
+
+| Final artifact | SHA-256 |
+| --- | --- |
+| U9 result | 32a75493a4cc132f4137313fadad93779216e611d6cbc6a8672073505b5cc376 |
+| Statistics result | bd0f60a71c59a2b2e9b7b9dd6003e75d135e4ec0aa07f1c1a374c3040d961a1e |
+| Native JSON | d4cffbba5f168133a6fc20464db77946791eb5d359fa25407c6407873e950385 |
+| Native review | e2aa815b33fc5599d1b391da46d1368d1d98659ba83e9f7ee1aded9101ad0f44 |
+| Local publication review | 11745a2d5e7794b1d4dd1fdaa80d2a0e75e58608e5f24c3faf04babb3d33e55f |
+
+**Verdict APPROVED for publication fidelity, 100/100.** Ref and product binding, integrity of local and native evidence, hosted job and artifact provenance, and accurate reporting of the release decision each earned 25/25. No deductions. The existing PlaySpec implementation remains open. U9 completion, draft PR and release readiness remain blocked.

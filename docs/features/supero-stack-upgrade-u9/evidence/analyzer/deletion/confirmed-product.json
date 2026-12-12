@@ -1,0 +1,1514 @@
+{
+  "candidate": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+  "base": "ede338f73c70742a39f32d74b7e11fe448f58719",
+  "plan": "1183e5e98a3aa2599ad009eb7df86ef4e3e79788",
+  "session": "/root/product_review",
+  "product_files": {
+    "flutter/lib/pages/feed/feed.dart": "931e66d09f476425c85046742045532061773972aeca17c26a7a332652bc355e",
+    "flutter/lib/pages/feed/friendHistory.dart": "83a21e625cd4381145b435d182579dcedb2f172f0980be49a9c265d1b8359a49",
+    "flutter/lib/pages/statistics/static_exercise.dart": "4791647ba07128a74831b1ea32a0ffaa2e9fe997a6a3935a1fe0b69685475503",
+    "flutter/lib/providers/historydata.dart": "01d2e154a3760b28592b98b1fbd6e0f943b5520623285a85a6c2acafeef5bd53",
+    "flutter/lib/repository/history_repository.dart": "632d90b638b77a83b3a20d5221e150c88db211c203682f4566afcf2d6726a4aa"
+  },
+  "flutter_receipt_sha256": "1dd8175e5c0cb3f6fb47d828c965dc2fdfab1b4a5bd12c71a6c63f4ed54ae7a5",
+  "ordinary": {
+    "exit": 0,
+    "cases": 61
+  },
+  "tracked_inputs": {
+    "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+    "lock": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "manifest": "72e39d8945bc6ee29ac3b40187d91a3caf3dbae98f581307be4a5c01f45abee9"
+  },
+  "analyzer": {
+    "count": 241,
+    "severities": {
+      "info": 241
+    },
+    "exit": 1
+  },
+  "plan_sha256": "6c84481a8cde2964c7408a46b2f08098f618ca7138ae9f83202eb63e4add562b",
+  "flutter_tree": "27e27f90375bc82d75d236e10229c4874404d4e5",
+  "plan_sha256_expected": "6c84481a8cde2964c7408a46b2f08098f618ca7138ae9f83202eb63e4add562b",
+  "checks": {
+    "independent": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/independent_deletion_test.dart",
+        "test/independent_delayed_reads_test.dart"
+      ],
+      "count": 6,
+      "passed": [
+        [
+          "independent_deletion_test.dart",
+          "parent edit all feed disappears after sharing"
+        ],
+        [
+          "independent_delayed_reads_test.dart",
+          "parent edit partial before ack"
+        ],
+        [
+          "independent_deletion_test.dart",
+          "parent edit reload during pending deletion before parent"
+        ],
+        [
+          "independent_delayed_reads_test.dart",
+          "parent edit partial after ack"
+        ],
+        [
+          "independent_delayed_reads_test.dart",
+          "parent edit final before ack"
+        ],
+        [
+          "independent_delayed_reads_test.dart",
+          "parent edit final after ack"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "5d883715b1e1baef975635d838b045d7af3638397dccc88eda07ac987f5bf3c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "independent_deletion_test.dart": "bb6b69bc0c921bde879b1faf48a488f6f881663765d70122cf399dc9c1128cb1",
+        "independent_delayed_reads_test.dart": "e7131315332d46c454518a2fc7f6f222722e389d2119427fa91cb5cd3ed81c23"
+      }
+    },
+    "new": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/explicit_prior_rejection_test.dart",
+        "test/independent_read_order_test.dart"
+      ],
+      "count": 6,
+      "passed": [
+        [
+          "independent_read_order_test.dart",
+          "parent edit missing from stale read"
+        ],
+        [
+          "explicit_prior_rejection_test.dart",
+          "delete partial via Delete / edit first rejected"
+        ],
+        [
+          "independent_read_order_test.dart",
+          "parent edit newer read changed"
+        ],
+        [
+          "independent_read_order_test.dart",
+          "parent edit newer read absent"
+        ],
+        [
+          "independent_read_order_test.dart",
+          "parent edit first load"
+        ],
+        [
+          "independent_read_order_test.dart",
+          "parent edit first load ambiguous"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "0d8b7c629d152d26d54257a4d4c343383782995a24b73101d2e4bf6421349c81",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "explicit_prior_rejection_test.dart": "d9a1b0b73c49c5fa9fa5bac43c5ac858b9bb9aa674087ed64621b69aecce3df9",
+        "independent_read_order_test.dart": "5bce797b0ae7747835abdcd54e6af224ea3e8a0fc3bdcf589eedd3c49880dad9"
+      }
+    },
+    "successive": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/successive_deletion_test.dart",
+        "test/older_absent_test.dart",
+        "test/unloaded_successive_test.dart"
+      ],
+      "count": 5,
+      "passed": [
+        [
+          "older_absent_test.dart",
+          "read order / all / newer read absent before press"
+        ],
+        [
+          "unloaded_successive_test.dart",
+          "read order / all / later confirmed edit"
+        ],
+        [
+          "successive_deletion_test.dart",
+          "read order / own / later confirmed edit"
+        ],
+        [
+          "unloaded_successive_test.dart",
+          "read order / all / no edit"
+        ],
+        [
+          "successive_deletion_test.dart",
+          "read order / all / later confirmed edit"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "a098e647dc9d2ae4a6e2d5c80971b3c4892ba3130da6ff524b8ee2261c3a8ca0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "successive_deletion_test.dart": "7c2729e5a4ee7c3bedf4ab4d894ca89182de1ffe55d17517ae4656376f3bbd00",
+        "older_absent_test.dart": "ef1da23096d70f7fb49fb1dd33f390aa773135cbfa8daae16ae57a5909fb82e0",
+        "unloaded_successive_test.dart": "7ddf9b3068a674bbdfa202d15c1342a0e258e7da14dbf243b49f72813c5dd079"
+      }
+    },
+    "origin": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/shared_row_missing_test.dart",
+        "test/detached_summary_test.dart",
+        "test/detached_deletion_test.dart"
+      ],
+      "count": 3,
+      "passed": [
+        [
+          "shared_row_missing_test.dart",
+          "parent edit all feed disappears after sharing"
+        ],
+        [
+          "detached_summary_test.dart",
+          "parent edit detached workout summary"
+        ],
+        [
+          "detached_deletion_test.dart",
+          "parent edit detached workout summary"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "e6f4ac56f9e2feb6ae21c98788d4c77683457c45a2a8f2075dbc9c802c2b7f09",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "shared_row_missing_test.dart": "6e255738d55bb5c82c5d64a8453e1e61e1f444e6480cbb84340437f1bdfcb55a",
+        "detached_summary_test.dart": "42944c3c499f22a93a56ce632968ef1f8d831d0f3ee607bfaa66715d9c295745",
+        "detached_deletion_test.dart": "ba0a6da298fd587384b11a713d99e04de0a37b7c06c0fdd685b2ef626eb0347d"
+      }
+    },
+    "author": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/statistics_deletion_test.dart",
+        "test/read_order_test.dart"
+      ],
+      "count": 95,
+      "passed": [
+        [
+          "read_order_test.dart",
+          "read order / own / during"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / own / fresh added sibling"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / own / fresh absence"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / own / later confirmed edit"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / own / unchanged unrelated"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / during"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / fresh added sibling"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / fresh absence"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / later confirmed edit"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / unchanged unrelated"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / all / first load"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / during"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / fresh added sibling"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / fresh absence"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / later confirmed edit"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / unchanged unrelated"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / friends / first load"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / during"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / fresh added sibling"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / fresh absence"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / later confirmed edit"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / unchanged unrelated"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / profile / first load"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / during"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / fresh added sibling"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / fresh absence"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / later confirmed edit"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / unchanged unrelated"
+        ],
+        [
+          "read_order_test.dart",
+          "read order / change / first load"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / active"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / double"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / empty"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / covered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / disposed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Save / active"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Save / double"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Save / empty"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Save / covered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Save / disposed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / active"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / double"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / empty"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / covered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / disposed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Save / active"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Save / double"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Save / empty"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Save / covered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Save / disposed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / foreign owner"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / foreign id"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / malformed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / non-200"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / root cover"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / hidden tab"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / provider swap"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / account switch"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / new epoch"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / draft changed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / missing origin"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / missing secondary"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / duplicate row"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / foreign owner"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / foreign id"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / malformed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / non-200"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / root cover"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / hidden tab"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / provider swap"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / account switch"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / new epoch"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / draft changed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / missing origin"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / missing secondary"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / duplicate row"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / reordered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / shared list"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / shared row"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / refreshed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / unrelated only"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / stale partial"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / disagree"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / ambiguous repeated"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / distinct same name"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / shared repeated"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / edit first"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / parent first"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / edit first covered"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / edit first disposed"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / prior ambiguous"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / delete first parent"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / delete first detail"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete partial via Delete / later edited base"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / secondary sibling"
+        ],
+        [
+          "statistics_deletion_test.dart",
+          "delete final via Delete / credential switch"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "85972da6a53411d8a73a004f2fe9762b41b02e44731c4b5760f7da87bdf60bb0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "statistics_deletion_test.dart": "119b9bbb5ecb860dc4f99dabec010222c5ec2ba44398dc6e3eb16eda08b9a293",
+        "read_order_test.dart": "c658f67040d84abd2f53edb5bdde327dab2b3e9ba0461938f6924cd944d23165"
+      }
+    },
+    "prior": {
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/parent_editor_test.dart",
+        "test/statistics_edit_test.dart"
+      ],
+      "count": 70,
+      "passed": [
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / active"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit normal"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / empty"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit covered"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / covered"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / dismissed"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit disposed"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / covered empty"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit empty"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / dismissed empty"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit partial-delete"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / changed draft"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit last-delete"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / undo"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit next edit"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / replaced route"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit undo"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / retained state"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / replace history"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit new route"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / dispose history"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / replace users"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit refresh"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / epoch"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit new account"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / refresh"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit new epoch"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / missing"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit bad owner"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / foreign reply"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / foreign id"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit bad id"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / invalid JSON"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit missing after send"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / HTTP failure"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit duplicate read"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / overlap forward"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit failed read"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / overlap reverse"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / overlap empty"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit success reverse"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / overlap missing"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit double ascending"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / overlap ambiguous"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit third during GET"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / read failed"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit same epoch provider swap"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / read superseded"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / read stale"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent finish overlaps"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / replace before press"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit delete after accepted edit"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / root covered"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent reorder pending"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / tab hidden"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent writes first"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent alone"
+        ],
+        [
+          "statistics_edit_test.dart",
+          "statistics edit / picker replacement"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent reject"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit refresh all source"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit only all source"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit obsolete before press"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent reorder during ambiguous writes"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent duplicate signatures after read"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent survives cache replacement"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent survives record removal"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent survives plain replacement"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent survives plain removal"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit parent gear after replacement"
+        ],
+        [
+          "parent_editor_test.dart",
+          "parent edit invalid nested read"
+        ]
+      ],
+      "skipped": 0,
+      "stdout_sha256": "c856b516a9bd23b8bd4c9133f754450e4c2aee2605f084ae474c4c655bfad45a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fixture_sha256": {
+        "parent_editor_test.dart": "a1d3b4d901de800dcdbc61f3bd69b027c01b79e9ae9524d3e01396c913df6a4e",
+        "statistics_edit_test.dart": "394828aa8ccedb930a7546a4ca1db9c91af94b66daf39cb98617d89c3cdc4cc3"
+      }
+    }
+  },
+  "supplemental_suites": {
+    "revision": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+    "suites": {
+      "u4": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/apple_handoff_test.dart",
+          "test/kakao_handoff_test.dart",
+          "test/permission_transition_test.dart",
+          "test/denied_permission_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/apple_handoff_test.dart": "37b10b0e4d07ad4aa70062e44c1e25abd554a2190b5e0e2d91d21e07633f5e9f",
+          "test/kakao_handoff_test.dart": "86db011d5c46be3080a68bd4b9f3c490a183235f1e39d6d78d74c8b637ca81df",
+          "test/permission_transition_test.dart": "eaf284a2fdd4cb594859bffc5e17b17ed5bb3b6d8337f290e463fd45c2e13859",
+          "test/denied_permission_test.dart": "162f602dc4c71fef10eabba8308a5912e7a8961753fa05b705d75d35122e0d21"
+        },
+        "log_sha256": "02e88b32d503244dd982bbd7d001a5bab3ec40ce8b9365794f3a4d81325e44f3",
+        "passed_ids": [
+          "apple_handoff_test.dart::Apple button receives a completed fixture credential from the provider before Firebase and local account handoff",
+          "denied_permission_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification",
+          "kakao_handoff_test.dart::Kakao button waits for the SDK to confirm a returning fixture account before publishing the verified profile",
+          "permission_transition_test.dart::duplicate setting checks with denied permission release one existing association and suppress foreground notification"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-text": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=text",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "842a28e4b2b5df658c397d11163b97f3aec565ef3e3f1c1f4424ec18083a45c2",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: text"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-missing-image": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=missing-image",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "3b321ab332da0765524481d3d8513b0dfddedc81f6227e3092152d61d8a3705e",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: missing-image"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-order": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=order",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "43c435c216e9f9b42809854c78ec369ef215df187b4a9b9b9b95f7868397cfb2",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: order"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-wrong-id": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-id",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "eab56eea3b8cf5132e09736ffc0719e6f577efb8a23b6fd532e061db517f1197",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: wrong-id"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-wrong-owner": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-owner",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "1d8a9a649f144b196c8909c2913d46db8cd4173ce9bf4e204b7fc58980215a66",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: wrong-owner"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-lookup-error": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=lookup-error",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "6bc957352c4049f2819f3a71bc7427d014fe9d1f676d02d27ee085adb21dc115",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: lookup-error"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-disposed": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=disposed",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "5dfa999090225138cfb9564d4b87622a43bc604fb62fa9f5d9f9e0b6fa57ee44",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: disposed"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "feed-replaced": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=replaced",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "634afdac319452ee8976d5ccf8fef77256b553744ca61afb22242b7fd397ecaa",
+        "passed_ids": [
+          "ambiguous_feed_edit_test.dart::lost feed reply: replaced"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "timer-stale": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=stale",
+          "test/login_timer_retry_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "5303e7cee06078248ad9712f5add85c2bd43ef4672789db35e635d3491be7897",
+        "passed_ids": [
+          "login_timer_retry_test.dart::authenticated timer display recovery: stale"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "timer-disposed": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=disposed",
+          "test/login_timer_retry_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {},
+        "log_sha256": "2776d61bf794b2a2d411fdd53b30975696134f6d02c73bf691bb61a9f68fa48c",
+        "passed_ids": [
+          "login_timer_retry_test.dart::authenticated timer display recovery: disposed"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "append-lost-reply": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/append_lost_reply_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/append_lost_reply_test.dart": "d56ad9914dd1b4e52b7b31d1389ba3fef9e02c0d4460c3e7293b3ffadfa760d2"
+        },
+        "log_sha256": "54f8d65a43a297d402c0fdf17e392be6ede365f5c8319cae28719cba1a5045bd",
+        "passed_ids": [
+          "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send"
+        ],
+        "failed": 0,
+        "skipped": 0
+      },
+      "focused": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/deferred_route_test.dart",
+          "test/fixed_scale_test.dart",
+          "test/painting_api_test.dart",
+          "test/permission_route_test.dart",
+          "test/share_parameters_test.dart",
+          "test/synchronous_log_test.dart",
+          "test/weight_entry_test.dart",
+          "test/workout_discard_test.dart"
+        ],
+        "exit": 0,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "fixtures": {
+          "test/deferred_route_test.dart": "eebf4333ab76e2dbae867256f3ca4e886badbbb29064d1370a86ec97d109116e",
+          "test/fixed_scale_test.dart": "89808e9276058999fecca840e14655b7cfcb51b2035900500c02d2d998380b83",
+          "test/painting_api_test.dart": "38f290e8086315d65b795ef92847cfffb444531e0c4748569e21daf8df8d9ce8",
+          "test/permission_route_test.dart": "9d5e5825ac532e2aa8b2e15175c2904d00e906c613d2284e9bb6e91d96eef9ad",
+          "test/share_parameters_test.dart": "4c6f5ff14bb3b98656acd8b206fa37840387387552babd2bb63907b96bd23e7a",
+          "test/synchronous_log_test.dart": "fc31dc330d24b7a7b4862b4c3dfda1c9aafcc44871d6ba1439f98348384271c6",
+          "test/weight_entry_test.dart": "82133ee2cabeed1061c13d08b05d105ff89352989b3551d769d5a84023022a81",
+          "test/workout_discard_test.dart": "0b962d8aadc1e233b42e6506b1bc78e5b8c95b826c4d9b1c04ffa2a4ab937578"
+        },
+        "log_sha256": "b0507953b5d57670c0e2d8508fb43b53d49bf07de1e2fce827e2906fd823c480",
+        "passed_ids": [
+          "deferred_route_test.dart::deferred notification pop with disposeFirst=false",
+          "deferred_route_test.dart::deferred notification pop with disposeFirst=true",
+          "fixed_scale_test.dart::fixed text factors retain render scale and layout under ambient scaling",
+          "painting_api_test.dart::fixed alpha, SVG source-in filters, matrix scaling and button states match",
+          "permission_route_test.dart::denied notification permission with disposeFirst=false",
+          "permission_route_test.dart::denied notification permission with disposeFirst=true",
+          "share_parameters_test.dart::share API preserves platform payload, origin, order and result",
+          "synchronous_log_test.dart::diagnostics preserve synchronous zone output, including multiline messages",
+          "weight_entry_test.dart::weight card submission with missing prior weight = false",
+          "weight_entry_test.dart::weight card submission with missing prior weight = true",
+          "workout_discard_test.dart::workout discard dialog: confirm",
+          "workout_discard_test.dart::workout discard dialog: confirmAfterRemoval",
+          "workout_discard_test.dart::workout discard dialog: dismiss"
+        ],
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "earlier_screens_interview_external": {
+    "revision": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+    "fixture_sha256": {
+      "interview_submission_test.dart": "3989e34d8b360a915612f5f173c37be67300f80ce15ba73afc87f413ca4a696f",
+      "external_provider_test.dart": "7534a353e3b84771446187907f03c46569b32d4215ff79903ade42b30bb6d5ff",
+      "external_provider.dart": "8e56ed67b638007908dbf66f8b8fe98ee2e1099a29f69735360f3e3cc80cc8ac",
+      "signup_progress_test.dart": "0926d369e3215de3ce195984ddb4fec5f236a0ada80c97d595f224161719c560",
+      "program_overflow_test.dart": "16f68ed3eb84e8101dcfc897de55fe24a615b1c53844a0179e4d2386926fe0fa"
+    },
+    "suites": {
+      "interview": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/interview_submission_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "bb66bc628c854c1626eb511a1f92cb819a07d5a8e81efd808b5af3605ed1b41c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "interview submission / HTTP failure",
+          "interview submission / active",
+          "interview submission / changed content",
+          "interview submission / changed tags",
+          "interview submission / changed title",
+          "interview submission / covered",
+          "interview submission / detached before POST reply",
+          "interview submission / detached during refresh",
+          "interview submission / dismissed",
+          "interview submission / dispose displaced provider before submit",
+          "interview submission / disposed",
+          "interview submission / edit undo",
+          "interview submission / empty input",
+          "interview submission / empty object",
+          "interview submission / malformed JSON",
+          "interview submission / new editor",
+          "interview submission / overlapping submits",
+          "interview submission / refresh error",
+          "interview submission / reopened identical",
+          "interview submission / replace after submit",
+          "interview submission / replace before submit",
+          "interview submission / stale before POST reply",
+          "interview submission / stale during refresh",
+          "interview submission / wrong JSON type"
+        ],
+        "skipped": 0
+      },
+      "consumer": {
+        "args": [
+          "dart",
+          "analyze",
+          "--format",
+          "machine",
+          "test/external_provider.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "consumer-runtime": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/external_provider_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "53e2ed0a194b8681573de11b710ee06196b8cd87df6789cbb5fb096e3c4924d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "concrete external provider reconciles a live epoch exactly once"
+        ],
+        "skipped": 0
+      },
+      "screens": {
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/signup_progress_test.dart",
+          "test/program_overflow_test.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "daa0c4698c8cf2f5f81887d1853ace8e8ceea9531d0a70c23ea114e662eab19b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "passed": [
+          "program description overflow at 240 words",
+          "program description overflow at 60 words",
+          "signup reaches body settings with selectFemale=false",
+          "signup reaches body settings with selectFemale=true"
+        ],
+        "skipped": 0
+      }
+    }
+  },
+  "compatibility": {
+    "revision": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+    "commands": [
+      {
+        "id": "setup",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline",
+          "--enforce-lockfile"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "public-control",
+        "args": [
+          "dart",
+          "../../control/consumer.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "public-renamed",
+        "args": [
+          "dart",
+          "../../renamed/consumer.dart"
+        ],
+        "exit": 254,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "49a958d1d4d73fdb41befe7be76a0b9cf62dff9b1ee9ac262f3d229fac534077"
+      },
+      {
+        "id": "forwarder-compile",
+        "args": [
+          "dart",
+          "../../forwarder/consumer.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "forwarder-lint",
+        "args": [
+          "dart",
+          "analyze",
+          "--format",
+          "machine",
+          "../../forwarder/lib/exSearch_navi.dart"
+        ],
+        "exit": 0,
+        "stdout_sha256": "04430c7a9759572bd2dc764b76cace68b1a1ea5777b84b4b0345164cf3d8c5d3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-enforced",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline",
+          "--enforce-lockfile"
+        ],
+        "exit": 0,
+        "stdout_sha256": "b6a64e7d96f2fce644bdbe4361b0b3aba5c7f72cfbe7a24660eb4a4fa5c055c6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-solve",
+        "args": [
+          "flutter",
+          "pub",
+          "get",
+          "--offline"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9070963c9ea7c02e216fa8d4b5290bd909581b67c1650b24224a27d00ab958b3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "direct-analyze",
+        "args": [
+          "flutter",
+          "analyze",
+          "--no-pub"
+        ],
+        "exit": 1,
+        "stdout_sha256": "0dba86f20c321b66e4409483b248c65e31e3f33e0426f8ae2ee042437f90a1e3",
+        "stderr_sha256": "eea53325cd87f13dd2a294b59c34169814663032641a543ec792517c7cb9bc94"
+      }
+    ],
+    "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62",
+    "locked_sha256": "e72312efe9b625cddfab31eef43d09836e5cc083a2fd50f0526a8572e4d23bab",
+    "reclassified_lock_sha256": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+    "consumer_sha256": "fdd3a3b0547d88495a3e5ec99769e187d4f478cf901fe42ee86274f0e17b453e",
+    "model_original_sha256": "4b59a87b0e9e9b82b95c9c826980c18c7493a941938768be71fd95dcc57cd5ab",
+    "model_renamed_sha256": "b34d812d9d80772a0748ac20288c4ec3dc5312332a586b5d1067d4e50dd05370",
+    "forwarder_diagnostic": "INFO|LINT|FILE_NAMES|SCRATCH/forwarder/lib/exSearch_navi.dart|1|1|0|The file name 'exSearch_navi.dart' isn't a lower_case_with_underscores identifier.",
+    "direct_remaining": 239
+  },
+  "gates": [
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u6_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "stdout": "G0: existing 58 and six U6 preconnection rejections passed\n",
+      "stderr": "",
+      "stdout_sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u8_rehearsal.py",
+        "negative"
+      ],
+      "exit": 0,
+      "stdout": "12 preconnection refusals\n",
+      "stderr": "",
+      "stdout_sha256": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/tests/test_u9_gate.py"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.060s\n\nOK\n",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e1780b97ca703b132ec5d6d31631fdc52d403152b5b417e49e6e25ba95c226d5"
+    },
+    {
+      "args": [
+        "python3",
+        "-B",
+        "scripts/u9_gate.py"
+      ],
+      "exit": 1,
+      "stdout": "U9 qualification withheld\ncandidate changed\nindependent qualification pending\nG1/all-latest FAIL\nG3/analyzer FAIL\nG3/ios-signed-archive BLOCKED\nG4/android-old-new BLOCKED\nG4/clear-logout-retry BLOCKED\nG4/identity-assurance BLOCKED\nG4/ios-old-new BLOCKED\nG4/real-oauth BLOCKED\nG4/real-push BLOCKED\nG5/representative-recovery BLOCKED\nG7/advisories BLOCKED\nG7/old-client-backout BLOCKED\nG7/operational-checklist BLOCKED\nG7/representative-load BLOCKED\nauxiliary/usage-and-qualification BLOCKED\n",
+      "stderr": "",
+      "stdout_sha256": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "rollback": {
+    "product": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+    "baseline": "ede338f73c70742a39f32d74b7e11fe448f58719",
+    "reversed": [
+      {
+        "commit": "bdbee6c232a22836bdd6a62c51aa8fb4403e317f",
+        "patch_sha256": "f89e80966ad13fa0dbcc570d700320bb91d597293f4c8bbddb07b913e1d41d1d"
+      },
+      {
+        "commit": "e7cd2dd3f1cf323b0f27111b76c33486078449a2",
+        "patch_sha256": "17659c3d0a645d7cb503cda34851d3652513669d2f09a6e4dbd61a8700b54984"
+      },
+      {
+        "commit": "6b3bf632d4880d8323d6443fe33e92f46a8058ce",
+        "patch_sha256": "e94b9e74eed37321078b60495fedb42dd5c9da5fcfdc754c0b9a0bf1e54fe5e9"
+      },
+      {
+        "commit": "5d6f235bddd7f7432bbf3898527783510c5e4dbd",
+        "patch_sha256": "4b8fa0678acde2fcbeea0475b79b8fe78ecb03ba9031df1a12a3bd7930667c1c"
+      },
+      {
+        "commit": "cac1126bf5ca0e2fac887fc4f1d0f21863ecf29e",
+        "patch_sha256": "1040f7bfa05a4c275a015cc2e1ab8d11c0bdd21134fce8fe47b5dfa26caacfb0"
+      },
+      {
+        "commit": "123c696d6e94e3e42b1c18f0c5bd26b70f414eae",
+        "patch_sha256": "fedb7fae0027b262ab43bfb5aae978f7246bb96d77222348040d00ede2d8940a"
+      },
+      {
+        "commit": "de688c14742501f0ccb88b788da4d8e00d98042f",
+        "patch_sha256": "799b08277682ff2161503aaa13000646c5de978aa9fa8ce2e2a76c7743ac23dc"
+      },
+      {
+        "commit": "af3b455cc1a26d85d14ed1dcec77fe1bd4585e2a",
+        "patch_sha256": "eb99fc7af4ae01566c85baadbc2b5efe19750de9065b95db60cd7551ce96c8c8"
+      }
+    ],
+    "result_flutter_tree": "1aad5bc2b7afc80817f3ea250d0015c43f4a66b5",
+    "baseline_flutter_tree": "1aad5bc2b7afc80817f3ea250d0015c43f4a66b5",
+    "historical_replay": "5898848263216ce2652fcb03dd1e8ec62efd9f0d82f2661881db43b4c6d79624",
+    "projected_61_and_historical_13": "5898848263216ce2652fcb03dd1e8ec62efd9f0d82f2661881db43b4c6d79624"
+  },
+  "diagnostic_comparison": {
+    "mapped": 241,
+    "removed": [
+      [
+        "lib/pages/statistics/static_exercise.dart",
+        860,
+        51,
+        "info",
+        "use_build_context_synchronously",
+        "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+      ],
+      [
+        "lib/pages/statistics/static_exercise.dart",
+        868,
+        32,
+        "info",
+        "use_build_context_synchronously",
+        "Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check"
+      ]
+    ],
+    "new": [],
+    "full_mapping_sha256": "59076442026ef68106dbedfc688b7b2f155bcc10637b0aee855154247c6acdde",
+    "control_occurrences": "a251b68923fb6320e30630b033f76582a5e00d56ef2ba11a31cb34ba09db0aa7",
+    "product_occurrences": "9964f2a75e0ab4306f4d5dc441aef6fb4e6b12469e2c5f96d901ba8cd5b0210f",
+    "raw_log": "da212124502f39db2f06180209e13b17d3148730107c2b3a8acb990609703a99"
+  },
+  "scope": "Independent synthetic Flutter product and local qualification replay, including eight-patch reversal; hosted artifact and publication audit are separate."
+}
