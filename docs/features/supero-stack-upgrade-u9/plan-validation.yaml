@@ -3,16 +3,16 @@
   "taskId": "supero-stack-upgrade-u9",
   "phaseId": "implementation_plan_validate",
   "result": "approved",
-  "score": 100,
+  "score": 99,
   "blockers": [],
-  "summary": "Approved the bounded mobile cutoff amendment at d5af8978e384fb3d8e9d4e447e3df120033a1ab4. Both earlier high-priority findings are addressed. Separate service publication approval remains required. Independent report SHA-256 75ad0df7a84b3af341567eece0b5ea524b8e0638dd3a427aef61027ab7e5714a.",
+  "summary": "Scoped server plan approved at 4d07d5d64fa0032fb6cdd58089f9b068c020dff5. Independent review SHA-256 246c4c4ea29491069fdb1d0192ccd0de692f8ecc9b964ae9c6d457a263584ae7. Separate mobile hosted/publication and release gates remain in force.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "Exact baseline parent and product inputs match; independently verified the official SDK archive, 38 Pub artifacts and license bytes, all 239 lock keys, 19 changed records and proposed lock and manifest hashes. See evidence/mobile-dec12/plan.md and the independent report."
+        "server-dec12/plan.md, package-registry.json, backend/Dockerfile and requirements.txt. Verified exact predecessor, frozen deploy/build boundaries and official old/new selected releases."
       ],
       "deductions": ""
     },
@@ -21,7 +21,7 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "The plan requires equivalent product selectors, debug and release graph inspection, old and current toolkit separation, signed migrations, real app plugin call sites and independently checked physical/provider boundaries. See evidence/mobile-dec12/plan.md and the independent report."
+        "server-dec12/plan.md specifies the actual Compose backend and worker startup, API contract, both database versions and three client cohorts. The normal freeze reader and recovery entry points must select the image-bound actual inventory."
       ],
       "deductions": ""
     },
@@ -30,25 +30,25 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "New diagnostic occurrences, missing case identities, unapproved edges or native component exclusions block acceptance; the inverse restores the preceding product tree, SDK, guards, native locks, diagnostic ledger and original tests. See evidence/mobile-dec12/plan.md and the independent report."
+        "Strict failure retained; fence, revert, recover accepted SQL writes and make a fresh old-server write. U6/G0 controls and G6/G7 conditions survive candidate changes."
       ],
       "deductions": ""
     },
     {
       "name": "testability",
-      "earned": 15,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "The new plan binds actual Android and iOS checks, both ordinary and both historical-forward upgrade cohorts, two distinct Guava control products, and route/permission/share/Ads behavior to immutable before/after inputs. See evidence/mobile-dec12/plan.md and the independent report."
+        "52 identical baseline cases verified on both PG versions; plan specifies actual candidate timing, contexts, full flows, receiver and independent outcomes. The normal current-freeze reader stale-input negative is implicit."
       ],
-      "deductions": ""
+      "deductions": "Stale freeze-receipt refusal test is implicit."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Issue 14 release-cutoff and owner decisions govern SDK and ten direct dependency updates. Publication prerequisites, G0\u2013G7, advisory and field qualifications persist separately. See evidence/mobile-dec12/plan.md and the independent report."
+        "Only two backend pins plus the bounded evidence/reader correction and directed verification. Historical snapshots, independent mobile publication, required field inputs and G0\u2013G7 govern separate outcomes."
       ],
       "deductions": ""
     }
@@ -56,12 +56,12 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The earlier draft omitted the Android Ads global-exclusion/debug proof and explicit SDK selection across historical native cohorts. The current plan supplies both checks and their exact control outcomes."
+    "summary": "Preflight gaps in actual Uvicorn/worker startup, PG12 regression, image-bound graph and recovery after fresh writes are addressed. One minor test-specificity deduction remains."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "6614c16adbc1ac8545aed62009ffe214849eebe0946fec4701cc756e4cb657f2"
+      "sha256": "ec7a4d63de0426098b161bab023960053eafc153dbe48e8e7d8320fc40924dec"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
