@@ -1,0 +1,623 @@
+{
+  "revision": "4ab33ae6338b98646382c72388f214e4b96ad91a",
+  "source_and_harness": {
+    "lib/pages/app.dart": {
+      "product": "37d2a3cd7346df52ae0beca8b8e33f4dcb63a4348e4f23e250b5b3f15788b1fa",
+      "harness": "423a81a05bc8bfd6b906bfbea9f15573ddbcec22542be18d251d18e3122b8f27"
+    },
+    "lib/pages/exercise/each_exercise.dart": {
+      "product": "f0e091faaa203f8d6325a583cfe0bc7d52afda2ea38848cb924414072fee872d",
+      "harness": "cbf6febc41b0a1b77dbdc0b3d2fcf701c9405b1fe48a465e781df9927bd26ef8"
+    },
+    "lib/pages/exercise/each_plan.dart": {
+      "product": "65d54308a23a51af66797b48d3a611b4a7364e5b46760b1b6c480484a6b2a53a",
+      "harness": "2cf463841cf36c657cb39be02416812304a550625a364c13fa297889c6f2b3d5"
+    },
+    "lib/src/utils/exStartButton.dart": {
+      "product": "703d691c52179afb0f592f46506e483abd30b66e371d8907e4fc0cf925d0be2b",
+      "harness": "6173234455b59a7afce410afd90f043f8548509c47fa0ead1ff62c540443b26e"
+    }
+  },
+  "fixture": "74ee2d826536325873169f311bf411c338a20020cbddb7d612a0c5d640622823",
+  "command": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "test/operator_workout_completion_test.dart"
+  ],
+  "exit": 0,
+  "scope": "Real callbacks and repository, recording providers and follow-up helpers, matching synthetic account, isolated delayed HTTP. No actual provider refresh, secondary mutation, storage or released app tested.",
+  "stdout": "88090f2dc5a08a46657207ea8b7b7a02174710d3039fec388980a82a882156a4",
+  "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "baseline_receipt": "4ef74dc70f0e98ebd718ea6ee856ed4893b8040e87e49dabcd4f7fbaca3121f6",
+  "observations": [
+    {
+      "target": "app",
+      "mode": "active",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/getprefs",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "app",
+      "mode": "covered",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/getprefs",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "app",
+      "mode": "disposed",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": false,
+      "errors": [
+        "This widget has been unmounted, so the State no longer has a context (and should be considered defunct)."
+      ]
+    },
+    {
+      "target": "app",
+      "mode": "rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/toast"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "exercise",
+      "mode": "active",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "exercise",
+      "mode": "covered",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "exercise",
+      "mode": "disposed",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": false,
+      "errors": [
+        "This widget has been unmounted, so the State no longer has a context (and should be considered defunct)."
+      ]
+    },
+    {
+      "target": "exercise",
+      "mode": "rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/toast"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "plan",
+      "mode": "active",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "plan",
+      "mode": "covered",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "plan",
+      "mode": "disposed",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": false,
+      "errors": [
+        "This widget has been unmounted, so the State no longer has a context (and should be considered defunct)."
+      ]
+    },
+    {
+      "target": "plan",
+      "mode": "rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/toast"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "start",
+      "mode": "active",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:owned-overlay",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "start",
+      "mode": "covered",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/editWorkoutwo",
+        "A/routinecheck",
+        "A/lastplan",
+        "A/getdata",
+        "A/getHistorydataAll"
+      ],
+      "nav": [
+        "pop:unrelated",
+        "push:null"
+      ],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        0
+      ],
+      "mounted": true,
+      "errors": []
+    },
+    {
+      "target": "start",
+      "mode": "disposed",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": false,
+      "errors": [
+        "This widget has been unmounted, so the State no longer has a context (and should be considered defunct)."
+      ]
+    },
+    {
+      "target": "start",
+      "mode": "rejected",
+      "request": {
+        "method": "POST",
+        "path": "/api/historycreate",
+        "body": {
+          "user_email": "A@fixture.invalid",
+          "exercises": "[{\"name\":\"fixture\",\"sets\":[{\"index\":0.0,\"weight\":20.0,\"reps\":4,\"ischecked\":true}],\"onerm\":null,\"goal\":null,\"date\":null,\"isCardio\":false}]",
+          "new_record": 0,
+          "workout_time": 20,
+          "like": [],
+          "dislike": [],
+          "image": [],
+          "comment": "",
+          "nickname": "A"
+        }
+      },
+      "before": [],
+      "after": [
+        "A/toast"
+      ],
+      "nav": [],
+      "oldState": [
+        1
+      ],
+      "newState": [
+        1
+      ],
+      "mounted": true,
+      "errors": []
+    }
+  ]
+}
