@@ -16,7 +16,7 @@ class ExStartButton extends StatefulWidget {
   State<ExStartButton> createState() => _ExStartButtonState();
 }
 
-class _ExStartButtonState extends State<ExStartButton> {
+class _ExStartButtonState extends State<ExStartButton> with WorkoutRecording<ExStartButton> {
   dynamic _workoutProvider;
   dynamic _routinetimeProvider;
 
@@ -75,8 +75,12 @@ class _ExStartButtonState extends State<ExStartButton> {
     }));
   }
 
-  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(
-      context, WorkoutFinishEntry.startButton, widget.rindex);
+  @override
+  WorkoutFinishEntry get workoutEntry => WorkoutFinishEntry.startButton;
+  @override
+  int get workoutIndex => widget.rindex;
+
+  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(this);
 
   @override
   void dispose() {

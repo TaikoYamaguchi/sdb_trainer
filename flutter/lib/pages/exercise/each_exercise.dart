@@ -39,7 +39,7 @@ class EachExerciseDetails extends StatefulWidget {
 }
 
 class _EachExerciseDetailsState extends State<EachExerciseDetails>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, WorkoutRecording<EachExerciseDetails> {
   dynamic _userProvider;
   dynamic _exProvider;
   dynamic _themeProvider;
@@ -1262,6 +1262,11 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
         }));
   }
 
+  @override
+  WorkoutFinishEntry get workoutEntry => WorkoutFinishEntry.exercise;
+  @override
+  int get workoutIndex => widget.rindex;
+
   Future<void> _showMyDialog(dynamic pindex, dynamic index, dynamic newvalue, [dynamic initDuration]) async {
     final sets = _workoutProvider
         .workoutdata.routinedatas[widget.rindex].exercises[pindex].sets;
@@ -1302,8 +1307,7 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     }
   }
 
-  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(
-      context, WorkoutFinishEntry.exercise, widget.rindex);
+  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(this);
 
   void _workoutOnermCheck(Sets sets, ueindex) {
     final exercise = _exProvider.exercisesdata.exercises[ueindex];

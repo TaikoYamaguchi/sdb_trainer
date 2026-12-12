@@ -38,7 +38,7 @@ class EachPlanDetails extends StatefulWidget {
   State<EachPlanDetails> createState() => _EachPlanDetailsState();
 }
 
-class _EachPlanDetailsState extends State<EachPlanDetails> {
+class _EachPlanDetailsState extends State<EachPlanDetails> with WorkoutRecording<EachPlanDetails> {
   final TextEditingController _weightctrl = TextEditingController(text: "");
   final TextEditingController _weightRatioctrl =
       TextEditingController(text: "");
@@ -182,8 +182,12 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
         ));
   }
 
-  Future<void> _showMyDialog_finish() => confirmWorkoutFinish(
-      context, WorkoutFinishEntry.plan, widget.rindex);
+  @override
+  WorkoutFinishEntry get workoutEntry => WorkoutFinishEntry.plan;
+  @override
+  int get workoutIndex => widget.rindex;
+
+  Future<void> _showMyDialog_finish() => confirmWorkoutFinish(this);
 
   dynamic _showMyDialog(dynamic pindex, dynamic index, dynamic newvalue, [dynamic initDuration]) async {
     final plandata =

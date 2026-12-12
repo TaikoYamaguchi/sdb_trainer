@@ -28,11 +28,10 @@ class RoutineTimeProvider extends ChangeNotifier {
   // Each start or restoration creates its own periodic timer, even when a
   // later workout reuses the same routine index.
   int _workoutGeneration = 0;
-  int get workoutGeneration => _workoutGeneration;
-  Object? get activeWorkout => _isstarted && _change == null && _restore == null ? timer1 : null;
+  Object? get _activeWorkout => _isstarted && _change == null && _restore == null ? timer1 : null;
 
-  Future<void> finishWorkout(Object run, int index, bool Function() eligible) {
-    if (activeWorkout != run || !eligible()) return Future.value();
+  Future<void> _finishWorkout(Object run, int index, bool Function() eligible) {
+    if (_activeWorkout != run || !eligible()) return Future.value();
     return _change = _inStorageOrder(() => _changeRoutine(index, mayStop: () => identical(timer1, run) && eligible()))
         .whenComplete(() { _change = null; });
   }
@@ -118,8 +117,7 @@ class RoutineTimeProvider extends ChangeNotifier {
     return _starttime;
   }
 
-  dynamic getprefs(dynamic value, {bool Function()? eligible, int? expectedVersion}) =>
-      LastRoutinePreference.write(value, eligible: eligible, expectedVersion: expectedVersion);
+  dynamic getprefs(dynamic value) => LastRoutinePreference.write(value);
 
   // The storage keys and notification ID are shared by all provider instances.
   // Finish an earlier durable change before another instance writes its start.
@@ -281,4 +279,12 @@ class RoutineTimeProvider extends ChangeNotifier {
     timer1?.cancel();
     super.dispose();
   }
+}
+
+
+extension WorkoutTimerLifetime on RoutineTimeProvider {
+  Object? get activeWorkout => _activeWorkout;
+  int get workoutGeneration => _workoutGeneration;
+  Future<void> finishWorkout(Object run, int index, bool Function() eligible) =>
+      _finishWorkout(run, index, eligible);
 }

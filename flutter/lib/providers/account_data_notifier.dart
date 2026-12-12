@@ -15,8 +15,6 @@ class AccountDataNotifier extends ChangeNotifier {
   bool accepts(int epoch) =>
       !_disposed && AccountSessions.platform.current(epoch);
 
-  bool ownsSession(int epoch) => accepts(epoch);
-
   @override
   void notifyListeners() {
     if (!_disposed) super.notifyListeners();
@@ -27,4 +25,9 @@ class AccountDataNotifier extends ChangeNotifier {
     _disposed = true;
     super.dispose();
   }
+}
+
+
+extension WorkoutAccountLifetime on AccountDataNotifier {
+  bool ownsSession(int epoch) => !_disposed && AccountSessions.platform.current(epoch);
 }

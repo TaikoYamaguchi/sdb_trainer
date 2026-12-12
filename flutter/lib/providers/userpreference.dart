@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -7,12 +8,26 @@ class LastRoutinePreference {
   static int _version = 0;
   static int get version => _version;
   static Future<void>? _writing;
+  static final _finish = Object();
+
+  // Preserve virtual dispatch to the provider's original one-argument API.
+  static Future<void> forFinish(int version, bool Function() eligible, FutureOr<dynamic> Function() save) async {
+    if (version != _version || !eligible()) return;
+    await runZoned(save, zoneValues: {_finish: (version: version, eligible: eligible)});
+  }
+
+  static bool get canNotify {
+    final scope = Zone.current[_finish] as ({int version, bool Function() eligible})?;
+    return scope?.eligible() ?? true;
+  }
 
   static Future<void> initialize() =>
       _writing ?? write('', ifAbsent: true);
 
-  static Future<void> write(String value, {bool Function()? eligible, int? expectedVersion,
-      bool ifAbsent = false}) {
+  static Future<void> write(String value, {bool ifAbsent = false}) {
+    final scope = Zone.current[_finish] as ({int version, bool Function() eligible})?;
+    final expectedVersion = scope?.version;
+    final eligible = scope?.eligible;
     if ((expectedVersion != null && expectedVersion != _version) || eligible?.call() == false) {
       return Future.value();
     }
@@ -93,12 +108,12 @@ class PrefsProvider extends ChangeNotifier {
     }
   }
 
-  dynamic lastplan(dynamic value, {bool Function()? eligible, int? expectedVersion}) async {
+  dynamic lastplan(dynamic value) async {
     await Future.wait([
-      LastRoutinePreference.write(value, eligible: eligible, expectedVersion: expectedVersion),
+      LastRoutinePreference.write(value),
       SharedPreferences.getInstance().then<void>((prefs) { _prefs = prefs; }),
     ]);
-    if (eligible?.call() != false) notifyListeners();
+    if (LastRoutinePreference.canNotify) notifyListeners();
   }
 
   dynamic setplan(dynamic name) async {

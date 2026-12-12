@@ -67,13 +67,19 @@ class WorkoutEdit {
   final String user_email;
   final int id;
   final List<Routinedatas> routinedatas;
-  final void Function(int)? onStatus;
+  final void Function(int)? _onStatus;
   WorkoutEdit({
-    this.onStatus,
     required this.user_email,
     required this.id,
     required this.routinedatas,
-  });
+  }) : _onStatus = null;
+
+  WorkoutEdit.forFinish({
+    required this.id,
+    required this.user_email,
+    required this.routinedatas,
+    required void Function(int) onStatus,
+  }) : _onStatus = onStatus;
   Future<String> _workoutEditFromServer() async {
     var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
@@ -84,7 +90,7 @@ class WorkoutEdit {
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
-    onStatus?.call(response.statusCode);
+    _onStatus?.call(response.statusCode);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
 

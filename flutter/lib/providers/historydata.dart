@@ -592,7 +592,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }, confirmOwner: confirmOwner).catchError((Object _) => false);
   }
 
-  Future<void> refreshAfterFinish(Future<bool> Function() confirmOwner) async {
+  Future<void> _refreshAfterFinish(Future<bool> Function() confirmOwner) async {
     await Future.wait([_loadOwn(confirmOwner: confirmOwner), _loadAll(confirmOwner: confirmOwner)]);
   }
 
@@ -875,4 +875,9 @@ class HistorydataProvider extends AccountDataNotifier {
         .removeAt(exerciseIndex);
     notifyListeners();
   }
+}
+
+extension FinishedHistoryRefresh on HistorydataProvider {
+  Future<void> refreshAfterFinish(Future<bool> Function() confirmOwner) =>
+      _refreshAfterFinish(confirmOwner);
 }

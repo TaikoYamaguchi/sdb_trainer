@@ -17,7 +17,7 @@ class WorkoutdataProvider extends AccountDataNotifier {
     });
   }
 
-  Future<void> refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) async {
+  Future<void> _refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) async {
     final epoch = sessionEpoch;
     final value = await RoutineRepository.loadRoutinedata();
     if (!await confirmOwner() || !accepts(epoch) || value.user_email != email || !eligible()) return;
@@ -273,4 +273,9 @@ class WorkoutdataProvider extends AccountDataNotifier {
       }
     }
   }
+}
+
+extension FinishedRoutineRefresh on WorkoutdataProvider {
+  Future<void> refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) =>
+      _refreshAfterFinish(email, confirmOwner, eligible);
 }

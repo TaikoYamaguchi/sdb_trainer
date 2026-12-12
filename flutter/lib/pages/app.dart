@@ -38,7 +38,7 @@ class App extends StatefulWidget {
   State<App> createState() => _AppState();
 }
 
-class _AppState extends State<App> {
+class _AppState extends State<App> with WorkoutRecording<App> {
   dynamic _hisProvider;
   dynamic _routinetimeProvider;
   dynamic _popProvider;
@@ -400,8 +400,14 @@ class _AppState extends State<App> {
     );
   }
 
-  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(
-      context, WorkoutFinishEntry.app, _routinetimeProvider.nowonrindex);
+  @override
+  WorkoutFinishEntry get workoutEntry => WorkoutFinishEntry.app;
+  @override
+  int get workoutIndex => _routinetimeProvider.nowonrindex;
+
+  void recordExercise_plan() => recordAppProgram(this);
+
+  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(this);
 
   Widget _initialLoginWidget() {
     return Center(
