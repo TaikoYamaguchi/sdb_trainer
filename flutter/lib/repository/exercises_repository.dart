@@ -85,7 +85,9 @@ class ExercisePost {
 class ExerciseEdit {
   final String user_email;
   final List<Exercises> exercises;
+  final void Function(int)? onStatus;
   ExerciseEdit({
+    this.onStatus,
     required this.user_email,
     required this.exercises,
   });
@@ -99,6 +101,7 @@ class ExerciseEdit {
     var response = await http.put(url,
         headers: {"Content-Type": "application/json"},
         body: json.encode(formData));
+    onStatus?.call(response.statusCode);
     if (response.statusCode == 200) {
       // 만약 서버가 OK 응답을 반환하면, JSON을 파싱합니다.
       return utf8.decode(response.bodyBytes);

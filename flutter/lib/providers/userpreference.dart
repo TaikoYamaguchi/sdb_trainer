@@ -63,8 +63,9 @@ class PrefsProvider extends ChangeNotifier {
     }
   }
 
-  dynamic lastplan(dynamic value) async {
+  dynamic lastplan(dynamic value, {bool Function()? eligible}) async {
     _prefs = await SharedPreferences.getInstance();
+    if (eligible?.call() == false) return;
     await _prefs.setString('lastroutine', value);
     notifyListeners();
   }

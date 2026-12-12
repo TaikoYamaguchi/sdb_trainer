@@ -6,12 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:sdb_trainer/pages/mystat/my_stat.dart';
-import 'package:sdb_trainer/providers/exercisesdata.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/providers/notification.dart';
 import 'package:sdb_trainer/providers/popmanage.dart';
-import 'package:sdb_trainer/repository/exercises_repository.dart';
-import 'package:sdb_trainer/repository/history_repository.dart';
 import 'package:sdb_trainer/repository/notification_repository.dart';
 import 'package:sdb_trainer/repository/version_repository.dart';
 import 'package:sdb_trainer/src/model/exerciseList.dart';
@@ -31,12 +28,10 @@ import 'package:sdb_trainer/providers/routinetime.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/providers/loginState.dart';
 import 'package:sdb_trainer/providers/workoutdata.dart';
-import 'package:sdb_trainer/repository/workout_repository.dart';
-import 'package:sdb_trainer/src/model/historydata.dart' as hisdata;
 import 'package:sdb_trainer/supero_version.dart';
 import 'dart:math' as math;
 import 'package:transition/transition.dart';
-import 'package:sdb_trainer/pages/exercise/exercise_done.dart';
+import 'package:sdb_trainer/src/utils/workout_finish.dart';
 
 class App extends StatefulWidget {
   const App({super.key});
@@ -47,11 +42,8 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   dynamic _hisProvider;
-  dynamic _exProvider;
   dynamic _routinetimeProvider;
   dynamic _popProvider;
-  late List<hisdata.Exercises> exerciseList = [];
-  dynamic _workoutProvider;
   dynamic _bodyStater;
   dynamic _loginState;
   dynamic _userProvider;
@@ -410,221 +402,8 @@ class _AppState extends State<App> {
     );
   }
 
-  void _editWorkoutCheck() async {
-    WorkoutEdit(
-            user_email: _userProvider.userdata.email,
-            id: _workoutProvider.workoutdata.id,
-            routinedatas: _workoutProvider.workoutdata.routinedatas)
-        .editWorkout()
-        .then((data) => data["user_email"] != null
-            ? [showToast("done!"), _workoutProvider.getdata()]
-            : showToast("입력을 확인해주세요"));
-  }
-
-  void _editWorkoutwoCheck() async {
-    _uncheckAllSets();
-
-    WorkoutEdit(
-      id: _workoutProvider.workoutdata.id,
-      user_email: _userProvider.userdata.email,
-      routinedatas: _workoutProvider.workoutdata.routinedatas,
-    ).editWorkout().then((data) {
-      if (data["user_email"] != null) {
-        showToast("완료");
-      } else {
-        showToast("입력을 확인해주세요");
-      }
-    });
-  }
-
-  void _uncheckAllSets() {
-    var routineIndex = _routinetimeProvider.nowonrindex;
-    var routineData = _workoutProvider.workoutdata.routinedatas[routineIndex];
-
-    for (var exercise in routineData.exercises) {
-      for (var set in exercise.sets) {
-        set.ischecked = false;
-      }
-    }
-  }
-
-  dynamic _showMyDialogFinish() async {
-    var result = await showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return showsimpleAlerts(
-            layer: 5,
-            rindex: -1,
-            eindex: -1,
-          );
-        });
-    if (result == true) {
-      if (_workoutProvider.workoutdata
-              .routinedatas[_routinetimeProvider.nowonrindex].mode ==
-          1) {
-        recordExercise_plan();
-        _editHistoryCheck();
-      } else {
-        recordExercise();
-        _editHistoryCheck();
-      }
-      if (mounted && exerciseList.isNotEmpty) {
-        showDialog(
-            context: context,
-            builder: (BuildContext context) {
-              return showsimpleAlerts(
-                layer: 5,
-                rindex: -1,
-                eindex: 1,
-              );
-            });
-      }
-    }
-  }
-
-  void recordExercise_plan() {
-    var exerciseAll = _workoutProvider
-        .workoutdata
-        .routinedatas[_routinetimeProvider.nowonrindex]
-        .exercises[0]
-        .plans[_workoutProvider
-            .workoutdata
-            .routinedatas[_routinetimeProvider.nowonrindex]
-            .exercises[0]
-            .progress]
-        .exercises;
-    for (int n = 0; n < exerciseAll.length; n++) {
-      var recordedsets = exerciseAll[n].sets.where((sets) {
-        return (sets.ischecked as bool && sets.weight != 0);
-      }).toList();
-      double monerm = 0;
-      for (int i = 0; i < recordedsets.length; i++) {
-        if (recordedsets[i].reps != 1) {
-          if (monerm <
-              recordedsets[i].weight * (1 + recordedsets[i].reps / 30)) {
-            monerm = recordedsets[i].weight * (1 + recordedsets[i].reps / 30);
-          }
-        } else if (monerm < recordedsets[i].weight) {
-          monerm = recordedsets[i].weight;
-        }
-      }
-      var eachex = _exProvider.exercisesdata.exercises[_exProvider
-          .exercisesdata.exercises
-          .indexWhere((element) => element.name == exerciseAll[n].name)];
-      if (!recordedsets.isEmpty) {
-        exerciseList.add(hisdata.Exercises(
-            name: exerciseAll[n].name,
-            sets: recordedsets,
-            onerm: monerm,
-            goal: eachex.goal,
-            date: DateTime.now().toString().substring(0, 10),
-            isCardio: eachex.category == "유산소" ? true : false));
-      }
-      if (monerm > eachex.onerm) {
-        modifyExercise(monerm, exerciseAll[n].name);
-      }
-    }
-    _postExerciseCheck();
-  }
-
-  void recordExercise() {
-    var exerciseAll = _workoutProvider
-        .workoutdata.routinedatas[_routinetimeProvider.nowonrindex].exercises;
-    for (int n = 0; n < exerciseAll.length; n++) {
-      var recordedsets = exerciseAll[n].sets.where((sets) {
-        return (sets.ischecked as bool && sets.weight != 0);
-      }).toList();
-      double monerm = 0;
-      for (int i = 0; i < recordedsets.length; i++) {
-        if (recordedsets[i].reps != 1) {
-          if (monerm <
-              recordedsets[i].weight * (1 + recordedsets[i].reps / 30)) {
-            monerm = recordedsets[i].weight * (1 + recordedsets[i].reps / 30);
-          }
-        } else if (monerm < recordedsets[i].weight) {
-          monerm = recordedsets[i].weight;
-        }
-      }
-      var eachex = _exProvider.exercisesdata.exercises[_exProvider
-          .exercisesdata.exercises
-          .indexWhere((element) => element.name == exerciseAll[n].name)];
-      if (!recordedsets.isEmpty) {
-        exerciseList.add(hisdata.Exercises(
-            name: exerciseAll[n].name,
-            sets: recordedsets,
-            onerm: monerm,
-            goal: eachex.goal,
-            date: DateTime.now().toString().substring(0, 10),
-            isCardio: eachex.category == "유산소" ? true : false));
-      }
-
-      if (monerm > eachex.onerm) {
-        modifyExercise(monerm, exerciseAll[n].name);
-      }
-    }
-    _postExerciseCheck();
-  }
-
-  void _editHistoryCheck() async {
-    if (exerciseList.isNotEmpty) {
-      HistoryPost(
-              user_email: _userProvider.userdata.email,
-              exercises: exerciseList,
-              new_record: _routinetimeProvider.routineNewRecord,
-              workout_time: _routinetimeProvider.routineTime,
-              nickname: _userProvider.userdata.nickname)
-          .postHistory()
-          .then((data) => data["user_email"] != null
-              ? {
-                  _hisProvider.getdata(),
-                  _hisProvider.getHistorydataAll(),
-                  Navigator.of(context, rootNavigator: true).pop(),
-                  Navigator.push(
-                      context,
-                      Transition(
-                          child: ExerciseDone(
-                              exerciseList: exerciseList,
-                              routinetime: _routinetimeProvider.routineTime,
-                              sdbdata: hisdata.SDBdata.fromJson(data)),
-                          transitionEffect: TransitionEffect.RIGHT_TO_LEFT)),
-                  if (_workoutProvider
-                          .workoutdata
-                          .routinedatas[_routinetimeProvider.nowonrindex]
-                          .mode ==
-                      1)
-                    {_editWorkoutCheck()}
-                  else
-                    {_editWorkoutwoCheck()},
-                  _routinetimeProvider.routinecheck(0),
-                  _routinetimeProvider.getprefs(_workoutProvider.workoutdata
-                      .routinedatas[_routinetimeProvider.nowonrindex].name),
-                  _hisProvider.getdata(),
-                  _hisProvider.getHistorydataAll(),
-                  exerciseList = []
-                }
-              : showToast("입력을 확인해주세요"));
-    } else {
-      _routinetimeProvider.routinecheck(0);
-    }
-  }
-
-  void modifyExercise(double newonerm, exname) {
-    _exProvider
-        .exercisesdata
-        .exercises[_exProvider.exercisesdata.exercises
-            .indexWhere((element) => element.name == exname)]
-        .onerm = newonerm;
-  }
-
-  void _postExerciseCheck() async {
-    ExerciseEdit(
-            user_email: _userProvider.userdata.email,
-            exercises: _exProvider.exercisesdata.exercises)
-        .editExercise()
-        .then((data) => data["user_email"] != null
-            ? {showToast("수정 완료"), _exProvider.getdata()}
-            : showToast("입력을 확인해주세요"));
-  }
+  Future<void> _showMyDialogFinish() => confirmWorkoutFinish(
+      context, WorkoutFinishEntry.app, _routinetimeProvider.nowonrindex);
 
   Widget _initialLoginWidget() {
     return Center(
@@ -678,8 +457,6 @@ class _AppState extends State<App> {
     _bodyStater = Provider.of<BodyStater>(context, listen: false);
     _loginState = Provider.of<LoginPageProvider>(context, listen: false);
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
-    _workoutProvider = Provider.of<WorkoutdataProvider>(context, listen: false);
-    _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
     Provider.of<NotificationdataProvider>(context, listen: false);

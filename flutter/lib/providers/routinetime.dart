@@ -22,6 +22,18 @@ class RoutineTimeProvider extends ChangeNotifier {
   int get nowoneindex => _nowoneindex;
 
   Timer? timer1;
+
+  // Each start or restoration creates its own periodic timer, even when a
+  // later workout reuses the same routine index.
+  int _workoutGeneration = 0;
+  int get workoutGeneration => _workoutGeneration;
+  Object? get activeWorkout => _isstarted && _change == null && _restore == null ? timer1 : null;
+
+  Future<void> finishWorkout(Object run, int index, bool Function() eligible) {
+    if (activeWorkout != run || !eligible()) return Future.value();
+    return _change = _changeRoutine(index, mayStop: () => identical(timer1, run) && eligible())
+        .whenComplete(() { _change = null; });
+  }
   bool _isstarted = false;
   bool get isstarted => _isstarted;
   bool _userest = false;
@@ -104,8 +116,9 @@ class RoutineTimeProvider extends ChangeNotifier {
     return _starttime;
   }
 
-  dynamic getprefs(dynamic value) async {
+  dynamic getprefs(dynamic value, {bool Function()? eligible}) async {
     _prefs = await SharedPreferences.getInstance();
+    if (eligible?.call() == false) return;
     await _prefs.setString('lastroutine', value);
   }
 
@@ -119,11 +132,16 @@ class RoutineTimeProvider extends ChangeNotifier {
     _notificationPending = false;
   }
 
-  Future<void> routinecheck(dynamic rindex) => _change ??= _changeRoutine(rindex)
-      .whenComplete(() { _change = null; });
+  Future<void> routinecheck(dynamic rindex) {
+    final changing = _change;
+    if (changing != null) return changing;
+    ++_workoutGeneration;
+    return _change = _changeRoutine(rindex).whenComplete(() { _change = null; });
+  }
 
-  Future<void> _changeRoutine(int rindex) async {
+  Future<void> _changeRoutine(int rindex, {bool Function()? mayStop}) async {
     await _restore;
+    if (mayStop != null && (!_isstarted || !mayStop())) return;
     const storage = appStorage;
     if (!_isstarted) {
       if (await storage.read(key: 'sdb_timer_cancel_pending') == 'true') {

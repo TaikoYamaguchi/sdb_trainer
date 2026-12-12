@@ -15,6 +15,8 @@ class AccountDataNotifier extends ChangeNotifier {
   bool accepts(int epoch) =>
       !_disposed && AccountSessions.platform.current(epoch);
 
+  bool ownsSession(int epoch) => accepts(epoch);
+
   @override
   void notifyListeners() {
     if (!_disposed) super.notifyListeners();
