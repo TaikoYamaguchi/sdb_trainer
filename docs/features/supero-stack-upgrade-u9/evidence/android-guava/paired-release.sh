@@ -40,8 +40,8 @@ for side in control previous candidate; do
             cd flutter
             "$sdk/bin/flutter" pub get --enforce-lockfile
             # Keep the same Android SDK/build settings with an independently pinned Flutter SDK.
-            sed '/^flutter.sdk=/d' "$product/flutter/android/local.properties" > android/local.properties
-            echo "flutter.sdk=$sdk" >> android/local.properties
+            awk -v sdk="$sdk" '$0 !~ /^flutter\.sdk=/ { print } END { print "flutter.sdk=" sdk }' \
+                "$product/flutter/android/local.properties" > android/local.properties
         fi
         export PATH="$sdk/bin:$PATH"
         cd "$project/flutter"
