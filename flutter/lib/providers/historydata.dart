@@ -370,6 +370,7 @@ class _HistoryRead {
   bool newerFullRead = false;
   bool supersededByWorkout = false;
   final newerPageRows = <_EditKey>{};
+  final appendedRows = <_EditKey>{};
   final confirmedEdits = <_EditKey, List<history.Exercises>>{};
 
   _HistoryRead(this.feed);
@@ -490,11 +491,11 @@ class HistorydataProvider extends AccountDataNotifier {
       if (!append && (read.supersededByWorkout || (confirmOwner != null && read.newerFullRead))) return false;
       final incomingIds = {for (final row in incoming.sdbdatas) (epoch, row.user_email, row.id)};
       read.reconcile(this, incoming, append: append);
-      if (!append && confirmOwner != null && read.newerPageRows.isNotEmpty) {
+      if (!append && confirmOwner != null && read.appendedRows.isNotEmpty) {
         final loaded = feed._rows(this);
         if (loaded is history.SDBdataList) {
           final later = {for (final row in loaded.sdbdatas)
-            if (read.newerPageRows.contains((epoch, row.user_email, row.id))) (row.user_email, row.id): row};
+            if (read.appendedRows.contains((epoch, row.user_email, row.id))) (row.user_email, row.id): row};
           for (var i = 0; i < incoming.sdbdatas.length; i++) {
             final row = incoming.sdbdatas[i];
             final replacement = later.remove((row.user_email, row.id));
@@ -515,6 +516,15 @@ class HistorydataProvider extends AccountDataNotifier {
         }
       }
       publish(incoming);
+      if (append && feed._rows(this) is history.SDBdataList) {
+        // The page publisher removes duplicate IDs. Only rows it actually
+        // appended should displace values from an overlapping full response.
+        final added = {for (final row in incoming.sdbdatas) (epoch, row.user_email, row.id)};
+        for (final earlier in _historyReads) {
+          if (identical(earlier, read)) break;
+          if (earlier.feed == feed) earlier.appendedRows.addAll(added);
+        }
+      }
       return true;
     } finally {
       _historyReads.remove(read);
