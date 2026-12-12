@@ -46,7 +46,6 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
   dynamic _workoutProvider;
   dynamic _routinetimeProvider;
   dynamic _exercise;
-  dynamic _exercises;
   dynamic _currentExindex;
   Duration initialTimer = const Duration();
   List exControllerlist = [];
@@ -2726,7 +2725,6 @@ class _EachExerciseDetailsState extends State<EachExerciseDetails>
     _routinetimeProvider =
         Provider.of<RoutineTimeProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
-    _exercises = _exProvider.exercisesdata.exercises;
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
 
     return Scaffold(

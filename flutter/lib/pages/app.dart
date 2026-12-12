@@ -27,10 +27,8 @@ import 'package:sdb_trainer/providers/bodystate.dart';
 import 'package:sdb_trainer/providers/routinetime.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:sdb_trainer/providers/loginState.dart';
-import 'package:sdb_trainer/providers/workoutdata.dart';
 import 'package:sdb_trainer/supero_version.dart';
 import 'dart:math' as math;
-import 'package:transition/transition.dart';
 import 'package:sdb_trainer/src/utils/workout_finish.dart';
 
 class App extends StatefulWidget {

@@ -58,7 +58,6 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
   Duration initialTimer = const Duration();
   late var _testdata = _testdata0;
   String _addexinput = '';
-  dynamic _exercises;
   bool ctrlController = true;
 
   final List<CountDownController> _countcontroller = [];
@@ -1781,7 +1780,6 @@ class _EachPlanDetailsState extends State<EachPlanDetails> {
 
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
-    _exercises = _exProvider.exercisesdata.exercises;
     _testdata0 = _exProvider.exercisesdata.exercises;
     _prefsProvider = Provider.of<PrefsProvider>(context, listen: false);
     _routinetimeProvider =

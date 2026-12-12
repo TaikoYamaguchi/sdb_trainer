@@ -31,7 +31,7 @@ typedef _Document = ({int epoch, String email, String kind, int id});
 final _writes = <_Document, Future<bool>>{};
 final _uncertain = <_Document>{};
 
-Future<void> _writeOnce(_Document document, Future<bool> Function() send) async {
+Future<void> _writeOnce(_Document document, Future<bool> Function(bool waited) send) async {
   _uncertain.removeWhere((key) => !AccountSessions.platform.current(key.epoch));
   final previous = _writes[document];
   Future<bool> dispatch() async {
@@ -44,7 +44,7 @@ Future<void> _writeOnce(_Document document, Future<bool> Function() send) async 
     }
     if (_uncertain.contains(document) || !AccountSessions.platform.current(document.epoch)) return false;
     try {
-      final settled = await send();
+      final settled = await send(previous != null);
       if (!settled && AccountSessions.platform.current(document.epoch)) _uncertain.add(document);
       return settled;
     } catch (_) {
@@ -82,7 +82,9 @@ Future<void> confirmWorkoutFinish(BuildContext context, WorkoutFinishEntry entry
   final document = context.read<WorkoutdataProvider>().workoutdata;
   if (run == null || _finishing[run] == true || timer.nowonrindex != index ||
       route == null || document is! workout.Routinedata ||
-      index < 0 || index >= document.routinedatas.length) return;
+      index < 0 || index >= document.routinedatas.length) {
+    return;
+  }
   final finish = _WorkoutFinish(context, route, entry, index, run, document);
   if (!finish.foreground || !finish.sameTarget) return;
   _finishing[run] = true;
@@ -131,13 +133,18 @@ class _WorkoutFinish {
   late final catalog.Exercisesdata catalogDocument;
   late final List<catalog.Exercises> exerciseWrite;
   DialogRoute<void>? progress;
-  bool summaryVisible = false;
+  bool get appIsForeground {
+    final state = WidgetsBinding.instance.lifecycleState;
+    return state == null || state == AppLifecycleState.resumed;
+  }
   bool get program => entry == WorkoutFinishEntry.plan || (entry == WorkoutFinishEntry.app && target.mode == 1);
 
   bool get owner {
     if (!AccountSessions.platform.current(epoch) || users.userdata?.email != email ||
         !users.ownsSession(epoch) || !histories.ownsSession(epoch) ||
-        !workouts.ownsSession(epoch) || !catalogProvider.ownsSession(epoch)) return false;
+        !workouts.ownsSession(epoch) || !catalogProvider.ownsSession(epoch)) {
+      return false;
+    }
     if (!origin.mounted || !route.isActive) return true;
     return identical(origin.read<UserdataProvider>(), users) &&
         identical(origin.read<HistorydataProvider>(), histories) &&
@@ -155,10 +162,11 @@ class _WorkoutFinish {
   }
 
   bool get foreground {
-    final lifecycle = WidgetsBinding.instance.lifecycleState;
     if (!origin.mounted || !route.isActive || !navigator.mounted || !root.mounted ||
-        (lifecycle != null && lifecycle != AppLifecycleState.resumed) ||
-        !Visibility.of(origin) || !identical(ModalRoute.of(origin), route)) return false;
+        !appIsForeground ||
+        !Visibility.of(origin) || !identical(ModalRoute.of(origin), route)) {
+      return false;
+    }
     ModalRoute<dynamic>? current = route;
     while (current != null) {
       if (!current.isCurrent) return false;
@@ -175,8 +183,8 @@ class _WorkoutFinish {
     if (!owner || !sameRun) return;
     final dialog = progress;
     if (foreground || (dialog != null && dialog.isCurrent && origin.mounted && route.isActive &&
-        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) ||
-        (summaryVisible && summaryRoute?.isCurrent == true && WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed)) {
+        appIsForeground) ||
+        (summaryRoute?.isCurrent == true && appIsForeground)) {
       showToast(message);
     }
   }
@@ -196,7 +204,10 @@ class _WorkoutFinish {
     workoutBase = jsonEncode(document.routinedatas);
     final exercises = _recordExercises();
     catalogBase = jsonEncode(catalogDocument.exercises);
-    exerciseWrite = List.of(catalogDocument.exercises);
+    exerciseWrite = catalogDocument.exercises.map((item) => catalog.Exercises(
+        name: item.name, onerm: item.onerm, goal: item.goal, custom: item.custom,
+        target: item.target == null ? null : jsonDecode(jsonEncode(item.target)) as List,
+        category: item.category, image: item.image, note: item.note)).toList();
     post = HistoryPost(user_email: email, exercises: exercises, new_record: recordCount,
         workout_time: elapsed, nickname: users.userdata.nickname);
 
@@ -270,7 +281,9 @@ class _WorkoutFinish {
     }
     if (data['user_email'] != email || data['id'] is! int || (data['id'] as int) <= 0 ||
         data['nickname'] != post.nickname || data['new_record'] != recordCount ||
-        data['workout_time'] != elapsed || !_same(_nested(data['exercises']), jsonDecode(jsonEncode(post.exercises)))) return;
+        data['workout_time'] != elapsed || !_same(_nested(data['exercises']), jsonDecode(jsonEncode(post.exercises)))) {
+      return;
+    }
     final row = history.SDBdata.fromJson(data);
     final reads = <Future<dynamic>>[histories.getdata(), histories.getHistorydataAll()];
     final actions = <Future<void>>[];
@@ -278,7 +291,6 @@ class _WorkoutFinish {
       if (present && foreground) {
         final next = Transition(child: ExerciseDone(exerciseList: post.exercises, routinetime: elapsed, sdbdata: row),
             transitionEffect: TransitionEffect.RIGHT_TO_LEFT);
-        summaryVisible = true;
         summaryRoute = next;
         navigator.push(next);
       }
@@ -303,8 +315,8 @@ class _WorkoutFinish {
       return owner && current is catalog.Exercisesdata && current.user_email == email &&
           current.id == catalogDocument.id && jsonEncode(current.exercises) == catalogBase;
     }
-    return _writeOnce(key, () async {
-      if (!await active() || !sameCatalog()) return true;
+    return _writeOnce(key, (waited) async {
+      if ((waited && !await active()) || !sameCatalog()) return true;
       int? status;
       try {
         final result = await ExerciseEdit(user_email: email, exercises: exerciseWrite,
@@ -335,10 +347,12 @@ class _WorkoutFinish {
       return owner && current is workout.Routinedata && current.id == document.id &&
           current.user_email == email && jsonEncode(current.routinedatas) == base;
     }
-    return _writeOnce(key, () async {
-      if (!await active() || !sameDocument(workoutBase) || !sameRun ||
+    return _writeOnce(key, (waited) async {
+      if ((waited && !await active()) || !sameDocument(workoutBase) || !sameRun ||
           !identical(workouts.workoutdata.routinedatas[index], target) ||
-          timer.routineNewRecord != recordCount) return true;
+          timer.routineNewRecord != recordCount) {
+        return true;
+      }
       if (!independent && !program) {
         for (final exercise in target.exercises) {
           for (final set in exercise.sets as List<workout.Sets>) {
@@ -347,11 +361,12 @@ class _WorkoutFinish {
         }
         targetBase = jsonEncode(target);
       }
-      final intended = jsonEncode(document.routinedatas);
+      final current = workouts.workoutdata as workout.Routinedata;
+      final intended = jsonEncode(current.routinedatas);
       int? status;
       try {
         final result = await WorkoutEdit(id: document.id, user_email: email,
-            routinedatas: document.routinedatas, onStatus: (value) => status = value).editWorkout();
+            routinedatas: current.routinedatas, onStatus: (value) => status = value).editWorkout();
         if (result['user_email'] != email || result['id'] != document.id ||
             !_same(_nested(result['routinedatas']), jsonDecode(intended))) {
           if (await active() && sameDocument(intended)) feedback('입력을 확인해주세요');
