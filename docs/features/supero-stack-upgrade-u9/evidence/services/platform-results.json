@@ -1,0 +1,150 @@
+[
+  {
+    "image": "library/nginx@sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+    "tag": "1.30.8",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.8"
+  },
+  {
+    "image": "library/nginx@sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+    "tag": "1.30.8",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.8"
+  },
+  {
+    "image": "library/nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+    "tag": "1.30.9",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.9"
+  },
+  {
+    "image": "library/nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+    "tag": "1.30.9",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.9"
+  },
+  {
+    "image": "dpage/pgadmin4@sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+    "tag": "9.19",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "/venv/bin/python3",
+      "-c",
+      "import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)"
+    ],
+    "exit": 0,
+    "output": "9.19"
+  },
+  {
+    "image": "dpage/pgadmin4@sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+    "tag": "9.19",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "/venv/bin/python3",
+      "-c",
+      "import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)"
+    ],
+    "exit": 0,
+    "output": "9.19"
+  },
+  {
+    "image": "dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+    "tag": "9.20",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "/venv/bin/python3",
+      "-c",
+      "import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)"
+    ],
+    "exit": 0,
+    "output": "9.20"
+  },
+  {
+    "image": "dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+    "tag": "9.20",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "/venv/bin/python3",
+      "-c",
+      "import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)"
+    ],
+    "exit": 0,
+    "output": "9.20"
+  },
+  {
+    "image": "library/redis@sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+    "tag": "8.12.1",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "redis-server",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Redis server v=8.12.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=66a4476b2ea91d4"
+  },
+  {
+    "image": "library/redis@sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+    "tag": "8.12.1",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "redis-server",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Redis server v=8.12.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=214920e3897e8a6d\n<jemalloc>: MADV_DONTNEED does not work (memset will be used instead)\n<jemalloc>: (This is the expected behaviour if you are running under QEMU)"
+  },
+  {
+    "image": "library/redis@sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+    "tag": "8.12.2",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "redis-server",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60"
+  },
+  {
+    "image": "library/redis@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+    "tag": "8.12.2",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "redis-server",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60\n<jemalloc>: MADV_DONTNEED does not work (memset will be used instead)\n<jemalloc>: (This is the expected behaviour if you are running under QEMU)"
+  }
+]

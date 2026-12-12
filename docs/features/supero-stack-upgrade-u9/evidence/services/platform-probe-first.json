@@ -1,0 +1,63 @@
+[
+  {
+    "image": "library/nginx@sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+    "tag": "1.30.8",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.8"
+  },
+  {
+    "image": "library/nginx@sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+    "tag": "1.30.8",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.8"
+  },
+  {
+    "image": "library/nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+    "tag": "1.30.9",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.9"
+  },
+  {
+    "image": "library/nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+    "tag": "1.30.9",
+    "platform": "linux/amd64",
+    "execution": "emulated",
+    "command": [
+      "nginx",
+      "-v"
+    ],
+    "exit": 0,
+    "output": "nginx version: nginx/1.30.9"
+  },
+  {
+    "image": "dpage/pgadmin4@sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+    "tag": "9.19",
+    "platform": "linux/arm64",
+    "execution": "native",
+    "command": [
+      "/venv/bin/python3",
+      "-c",
+      "import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(str(version.APP_MAJOR)+\".\"+str(version.APP_MINOR))"
+    ],
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(str(version.APP_MAJOR)+\".\"+str(version.APP_MINOR))\n                                                                       ^^^^^^^^^^^^^^^^^\nAttributeError: module 'version' has no attribute 'APP_MAJOR'"
+  }
+]

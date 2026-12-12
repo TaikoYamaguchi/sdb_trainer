@@ -1,0 +1,6227 @@
+{
+  "session": "/root/path_product",
+  "candidate": "94bde50354d2527022b13aa24a3634650bbc0d65",
+  "proxy_product": "ad41a483e1939ac271797cbeb6b9925024ca07c1",
+  "baseline": "29ea4d45ef03a39624a98174642b8bd9da082c42",
+  "stock_registry": {
+    "checked": "2026-12-12T08:06:10.244854+00:00",
+    "records": [
+      {
+        "repo": "library/nginx",
+        "tag": "1.30.8",
+        "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+            "config": "sha256:bf39b7f1563696c015b37c33ae7a255e9a50f18af9b0dae0e1fdd6d21521dfbf",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:950660913f465bdfb00f621ca6d1ebde5da827d14c2d868be8cf1d362e316280",
+              "sha256:a1499c615a268e1b40d0e9366abf8966220c00a5d5a31f1d2c46ec02b7477073",
+              "sha256:fdad5df7afeab5c72c1da47f5fc633bd18214369f3d376fa2d948a6479b92a15",
+              "sha256:94acc79955d9d57580dd129e35fdb8e2ab6cf35b97c0791f36c62aed92a47ffc",
+              "sha256:38f09f93c48b0d8e0728f81be12c118a868e02c5d29f9f87b97578c27f15e927",
+              "sha256:80c549134d00c16973bf355c4d83ea7cf09b4f492dfb939fffcc85cd5dc14777"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:00f9afed7808b16adda35bd59b7fa34871f691d438d7597d69afb9c7b6642f19",
+              "sha256:d10ba1401ea92d20fcaaa632690e439a61b44359527ea07528645f7463b174f3",
+              "sha256:fdcafad1b18963f063936e7eb12c5e5af9f8e631c9000afd2eb5559f2d25e6ae",
+              "sha256:bb4de9698a74d9a3f84f51285ec9234f0aa9f19d3720f3fccb25bbbcab1d9913",
+              "sha256:5fe45803a496258abf2b35dc0dea0dc38e0b9d4827f1cb28dfd79835d9a6141a",
+              "sha256:781790ee13eccd2d55ad04116b9a3537d1799cffb19eae8adea20c53ccd347dc"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+            "config": "sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:6ceef181c6145b27e864df5db732bcd9c1158bac884a90edda00be8d3b198923",
+              "sha256:2aa14e7b2c461a6bbcbc9129ec499c564291b64972e680ef7f94d57a0c07ed8e",
+              "sha256:ee1d33bfeafb03647646c943d303ca3962d66353876f36cc60a279074e586b29",
+              "sha256:3228aab0b81dbbfdf28db9cc1d3b74c85dedf6290d8d2f3bb7ca21170d1380b2",
+              "sha256:6666119ed60630ef702be4ba4ecf472fa7479206fec559d9f360376214f3dbe7",
+              "sha256:8dca759e8d6f162ae92b15c3298cc79da8c841f3c75f8484bd6f1cccb6c0984a"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:4c3e40c776725dadd1875e0023923ad96879625601a23d82f710601ebdaa210e",
+              "sha256:7711be587602f29f493df782e303f811781c2432d23ab9eb7ae99953a691b8ed",
+              "sha256:6fdd5b30ba1364b0ea6e45062654ccf82043e2219cc3d9131816c3d4cfd7eb85",
+              "sha256:efe4b5845070d233e6e7bd506b7d981da37c6cd514e0495946ccdf00ae3f86f6",
+              "sha256:8f757d53ab7e22f2c3a306808b8d6fdd30cc9eaff7ea102d33e3dd36be1892c0",
+              "sha256:c3c11fab5514debc7555e7cf50ab98b43b939b0073b071d7dff982195fc90c6c"
+            ]
+          }
+        }
+      },
+      {
+        "repo": "library/nginx",
+        "tag": "1.30.9",
+        "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+            "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576",
+              "sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208",
+              "sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9",
+              "sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56",
+              "sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2",
+              "sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:b0c1ef7db0c92e87ce170e6ac067da0cf54b03192ba84116584e61024aa8161e",
+              "sha256:4176fcdd232d41a882c64a9ce40652cc3c1c4d185d2ed80922e829117a0e932a",
+              "sha256:1b13fdb207dc239fb31b4d7c57a7bb17717e44e09745fbb874dc38159f8a126e",
+              "sha256:afbd9e625b1b2e21c551b6d7b9061f9945a4e2c4ee6a9edc78fca518e857245f",
+              "sha256:306e5feaf4353e69ba9fa1e051c30e6ba1177717c9747c5ecf468bc4da1f1244",
+              "sha256:dab7da1a07b1450f0c2126ca315001e09d8784d54713b5c8a898fc66ab0e1336"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+            "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:39d2a78d3af1ca60c2329913b89efa9cc48c447b215fa2ead25da149e27b4b7c",
+              "sha256:408618bce41ec07492ef808d6cf57a01c68c4abc89dbea867131fc9310f017a3",
+              "sha256:10c301c772ab19ada05237d30a91dccd10b185749483351edef5d5bcd42db051",
+              "sha256:982fec0f49ad73533d75683bef583323f89085eaf59735b22671db8d8c16dde4",
+              "sha256:339df8b898288f3706e43f9fcfbd92c36283ebc2d948e7b616efba54159c26ed",
+              "sha256:bb6940a170b8accd89064e1e324ff8c115d287a4f231b6f90a671a4d352ab372"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:b4bc404844d31c020a73aa1272a2ffc798e1e052c6f2da973048fdb884b6f7e5",
+              "sha256:d6f7565d8e5a7f6ed7a6bacb6c30d5001db483fcd8e7b88d921e51e893c0a0c8",
+              "sha256:ad760732d14276a244ea9b713570d6c98b68e55dea933c1465e16ce82feac5f3",
+              "sha256:c7115cecb0dfc07a363e4f353ef060f01a63f52840a8e84f1c358bdb91a38bf0",
+              "sha256:7d4632201138eaec5cea3a8356fedb97a8e72162af7971df4febe44fbd103b5c",
+              "sha256:6064fe0f7cadc2e2eb9eb5d46ff3ab8970dcfc9cac072c218fc98d28d0acee40"
+            ]
+          }
+        }
+      },
+      {
+        "repo": "dpage/pgadmin4",
+        "tag": "9.19",
+        "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+            "config": "sha256:8f63ce48c83c986324fdd2195473315722adc50efea6bf785af91aade1ec0019",
+            "layer_digests": [
+              "sha256:d3531b7a4f217bdc3426c57bcff84c170f086f456a39689d4a615c6d026c4be0",
+              "sha256:d2521f7ab0b815cf80ad40aa1f09cbb45d2e6b624a2b663f3fe12637e9387bbc",
+              "sha256:751c374ac99211996b4333d728ff05b268ad6b8193f0f2e699334ee9c98d7254",
+              "sha256:5357b35191ba6f3ca20171c690020a2d05aae49349f74cd1be6241c6f0004809",
+              "sha256:e2868b6a4ee49b610d621b3aceb4c96803e036739e4e43228c216dacd8c83d63",
+              "sha256:80da13ef345e65582951e77bd0a63e8f291352864d2240a52341430d256aebec",
+              "sha256:b9e2b11e6565a44211274c0b73b525a256ed911dd1b96c9d9c00d85d77a93da3",
+              "sha256:2b290d389999ff698cf99fe3ddc74cb1f6240c3fc3f1161ac671136b7d63ff1d",
+              "sha256:62f6b52ca895efa2a7734146d732cd09545d08d207d60555b5e6a11274551502",
+              "sha256:2ca32b169cc46ee775bc23aae8be25f95149ef0514e802c2d70de46939cc35f9",
+              "sha256:029dac397f6af4fcecc2a6ef7688eea9342257292a57568040c4a798a7cfb38e",
+              "sha256:8b2fb7bad7541a5d7a3b8c19701611a0198ec78f0700e954620a95685672c767",
+              "sha256:78815a5833324ce695043a62ee83604514e858d07e377a92deeeb9af70d58b82",
+              "sha256:da5e39b7e9d8612f018c516a1567cc298f8b4fc4a86063d2f0f283c866972582",
+              "sha256:7d123115ab34e12912a131f01339db0ce3aa6c124a616fcd0ad66780144fb8f1",
+              "sha256:9c21e0ca7ac4ba130ef868ced47e8bd6fd99c5dccf54bbfa6a1abee8e5194bc0"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:a278e6f39431cd0ed74238a3d377893ad0d905d68b676bf9a65529080669756b",
+              "sha256:d1f7e7fd9025f972f44b67b76aa2c8979253755508c059fe1a358de9bc1fdc89",
+              "sha256:ab91a47c172aaaea7e9dbaa6cf2345bc812698c64f1436b2701b84a2540317b6",
+              "sha256:afbeb635f6ba425597d53750f4a7125b2ec1a2988cee28f6542b287552866b82",
+              "sha256:d23a9c2c581e2b1a94b7e1548b4b4c41ab758f72f553260f50178091aaa64bf2",
+              "sha256:cd579df173a2422894f71cd6db14e5b9b8d337b422ac0026ae3eb7248a4ff2d3",
+              "sha256:f36c1d87e0fd1413ba2f8691f2fc7fb19ec6ac99298c45ff1ab084ca22c283f2",
+              "sha256:42a9ea8a146045cc919e28a442a14e3077805f58419cc64da260955356075683",
+              "sha256:5dff0d8edc999026bad27769ffe60436f03dbe5b1ae60effd5dab113d9de302a",
+              "sha256:5af5183ec8805541f8a2e8a82cb38bf3aee2178133ad180b4ffb7e70be0faa6f",
+              "sha256:b7f3d3bef96357bb50ca988d02711347724c1a1bc33457c316897c79d03954aa",
+              "sha256:9bd780ebc0b02c600f8cbbdb6321a5ea738f19714120c79131d1e9adf3f51a1a",
+              "sha256:82d2b958f9b2207c7cbd18186b98d1903e26d49d42ecd9007a5a6706380e0cb6",
+              "sha256:0ae00b89a154d17813a60a2c5f0dbc149489150572cfd28444f36ec6c28803e8",
+              "sha256:4bddc1624424b76aa0415b72a405dca3c6a4857349bcef758cb3bfbab1a0094a",
+              "sha256:58e9b932067019d5200d4ac16b8cef556ffdc67b89afeb0265f4a7940e0487b9"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+            "config": "sha256:8f8a3ca44e030af956ea82c2690319f3010ff2b37ddb1405525de15cd154b5e6",
+            "layer_digests": [
+              "sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788",
+              "sha256:9e0270056964b3864b9aeaf7065244362315324ac991646bee6488862a8d82de",
+              "sha256:1c9cc35ec3800ac16f4f428c7cd849d6d8b7b5835e6071bb6a38aaa06fdb20de",
+              "sha256:a30f13ed68715dbb466b47c0eb10aadc1b9562603a2972ea2f12ed7e88fe89ac",
+              "sha256:c50256bf4a3ffe6319aff2384a086718a2dde63f465b6afb9f9c85e71b3a0244",
+              "sha256:b012a19d1d67dd2840f64632d3ba6eff87b56967904fed2aaf57ee067c0914b3",
+              "sha256:f378963453868a8c4ae6b6f0346f82d5f1f36a2ee0640a2ed17131a6d5e2fdda",
+              "sha256:eeb47ffdf62ff6e3ed38418e9751e24760a9b38da6704a6ecd1c6dafe63b29e3",
+              "sha256:b277aed9d48dd52c6e61755b99df3f6b5da85d10a9e20ffac1196eaf3fe50e43",
+              "sha256:7a707c69dee1fd0e68c8c2fe5aff036d3bbee1412e38dcd7842700b7aa578c8e",
+              "sha256:86c0f51575351d68c0cd6180e73d8171d4e794c5c3933c0a818e8b8e6dc0f6a4",
+              "sha256:670e4cbd325a7a6b03fe500a1d918973fe8ff43186199aecde8959bb5aa996de",
+              "sha256:574fa68bb4e86f4c9d796893a76b35db96155f6acfc2525e6560125ff360a6da",
+              "sha256:da5e39b7e9d8612f018c516a1567cc298f8b4fc4a86063d2f0f283c866972582",
+              "sha256:9b83ea704a1b743b6f50a1f02026c752793e05b164238a78a6c7abbb1061036b",
+              "sha256:0a6449e9caa9fd189d5be8d73c61b58e4a01a11735f921e0e6a0767e0e4f7039"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:75c137aedfb2760f88629236cb7b797630aed0c3d91d626d1d1bb694878fc2ba",
+              "sha256:ee695973fab0dfbd429cc7a2b0054a3493141c7510d3b2ecfd469fa11b052804",
+              "sha256:758ef57aa76c88065510d940a7745ec2d7a289f89de839064928be1a38453518",
+              "sha256:13fbbd62064f9048a8b01b2516090cdc41214d01c8688b0eccfa8e1f4c5ad800",
+              "sha256:35acd1f1fe7dbb0911f773eae583feea59f855ca1249ebdc118f9a80c8d9fdad",
+              "sha256:bd28b8bcb63e4a8a59877b50030576e1314a97c9ab2ccb8b96c07008dbec19d8",
+              "sha256:545f0234ca080dcc0e24c2e1149fbc331ec4d24291bc82e0b893e1b5efb9602e",
+              "sha256:9859a42f904cc92229037da49f6879e97d34e7f9e40b969eef7979aebca7dd07",
+              "sha256:e72500dc4cf6a55efd3152ba396467bd551b641876aaaa152a0da7e2fff51d94",
+              "sha256:098799830ad2afa4ace780445c41b2b5f1c932312685a9cb0f90706961f14f6c",
+              "sha256:8e87286d9c82b23bb462016e8a3f554d04fb94b445f624b7db1dd01cd2027459",
+              "sha256:634764775f532db9b5871fc0397058b68ef8738ef825b56242ed0e9c3e23e771",
+              "sha256:d537159f94b0f723c5f7aa54f6ba93142502386a24553763bf07f0c5cae69001",
+              "sha256:0ae00b89a154d17813a60a2c5f0dbc149489150572cfd28444f36ec6c28803e8",
+              "sha256:857f21c7d84ebeff07350c54171701c8ba3194f3e742a2fe9461e9593bb97bb3",
+              "sha256:62bdd04ffabebd452e23e458d7238cd1c60f2c618354eaf94fa9dd7e941b1b28"
+            ]
+          }
+        }
+      },
+      {
+        "repo": "dpage/pgadmin4",
+        "tag": "9.20",
+        "index": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+            "config": "sha256:dcb2caf6859e2b1e30524658d48b2344fbbb6133a91b194f12f082fef68f285c",
+            "layer_digests": [
+              "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+              "sha256:c632ef003c7253b36f741efd13178d5e8f18d66e7d4030605e9a98e3a3b76c07",
+              "sha256:42ec35200e924d9fe1cc898392be7d0b2739c6f5ba61d4e19ea6769479783756",
+              "sha256:aa8081fd43a10025e4caf9839ed3f6c6af735e8b9555ad65df2c70d8d3f9ff8b",
+              "sha256:12d1b77c563f6ba9896803e9a536a6b1f5b7c77f025af61b491163d4243c7834",
+              "sha256:b23d83f7f5ac0048203e1e80b65d509d46c135fcd6dc9f6b5c8a50fe3fccf79e",
+              "sha256:84f40143ef8ee530d368ce0ac47adf5549dbaf3d4238d857b30407b8f57a9800",
+              "sha256:53f532ffffeb8d8f4121987cdb6bdc3083825836a9601eba94dd1212e40943de",
+              "sha256:90656dd37ae8b6aa860126819e63246aeaaf6605ac02250bfc08c0a3bf9980e9",
+              "sha256:d3565f9a2e05c9d59d3c3136addacc80ea34de4649f56fc1b4bf14f3949169af",
+              "sha256:36dd88726dd1a693c3d6d6e332b3230f1d5f3cad7d087d0d300c5c4f4275cfbb",
+              "sha256:294376da593befe7272990d440805f2f34af3aa83578ea37371071ca735b47b2",
+              "sha256:c3a496a118123c44fd3f168c2871a5ea2946736f716a3fbf59bccffd55c5483a",
+              "sha256:7e05a9e048d585974d41ce630a4427cb822907842a1ef7aa0fdc652e7a21b554",
+              "sha256:be783dc4404c3f973c0c33373acd0835d82f513e233705149a810e5bfbf1f847",
+              "sha256:9e81faf2e5bb9ac3f2103fced9587ac1c250fcb168fcb24287dddbad113f748f"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871",
+              "sha256:b7b1b8cee790a644612dab9ed6c4214397342d7b648a88304b91a504b58c3770",
+              "sha256:9efaa49dd4c689bde061574d15e462771f1c670b086dd6b312ddaf40b8325602",
+              "sha256:7533f0f2c48fb42b80f0670a6fdfa525453526b15c03838df8d2c6a23c0d13a4",
+              "sha256:e9f61ba217f6c5d1e708078235a6517575f23235d2b51dc871b498f52bf0cc32",
+              "sha256:cadba67b860c8795f0a1349aba8dbbc303481dd68f79aec4b3b0af1154445b9d",
+              "sha256:a2a9752b574b9edb81f1bbebb10c9eac1749dbb7eec88cd72db9246401f9604b",
+              "sha256:a7db5fb39b2e1c43b32f7d6919c32b4bdcabcf7df93a135a5c1cf264b22719d8",
+              "sha256:90ee5744f72ad0603b23319ed61811cf891ec522fd0b3d5333181aa4f419c2af",
+              "sha256:01fe1291d8108ccc62bb82c8f94ab56d68b1c490c5367acc28c219f6208b3826",
+              "sha256:e9fbb13e05def570cf87c63e9699c95969ba0ea2c3106b97397076cdb087adaa",
+              "sha256:2209cd37ef3fe29fa152035aa74c2360a6759916d3f9a09d7853d0600af4a2e5",
+              "sha256:71628ca3915bb2994f3d8ef4797327a6b8ea30a970a0712a444955dfbc2f3abc",
+              "sha256:800010874c27afd32e845469ab0829a9905cc8720349415a4568b4e4c204c7ed",
+              "sha256:fe56260100c6d8f28fafa386069788c94b8ad4560a47e71e3e81f9f268635c52",
+              "sha256:67db4be269aa5fa6f67ec61615dc6e5d940ac86baff1cafa3ef79bdc78745b42"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+            "config": "sha256:03864bcac7bcb617b9372f2e528ec33526279561ec0308c17c6678a22f0acaae",
+            "layer_digests": [
+              "sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b",
+              "sha256:0cec95e1c621e61a22ef6ea9071e2d03a94ed8535a2a01c51e9221c4616e45c5",
+              "sha256:e8c7cfb4daccb7927122273f2acf94ab8c739d7599d35a9c43653c3f78d7f5ef",
+              "sha256:9b227f0660a989947ddfb1f48a4a71ea24ab152a11728a9a8be79dda5e36a305",
+              "sha256:22c98d51a9bf142f7b7063a334c47fe9146ae4d0b8f6e0b8df099fa890f4445f",
+              "sha256:a599f9905acbbd76d25823437dc3bf7f3e386b7da040d9f8d5c13dba1db0124b",
+              "sha256:5d0dcdf7abf1a3aa3cdf9f19985bf94cdbd82f61969dd5172306fae36594d76d",
+              "sha256:5aef6aba36ed55403e978f55d18c9a3cc0d4861d6565f22aafd24a91ce620ff7",
+              "sha256:b86733fd17b90e24eaa0bf4d8739decb37c560ec9a2665a255ef4307c007e73d",
+              "sha256:fa8871ab19b65c9e843bf8db79252ea9fc1e5b03351e0bdac58692916b1bea1e",
+              "sha256:5e8f522dd4cd511b0928bea7ff16763d9c8fd1059d749cc88ef325ff1d41d3ab",
+              "sha256:185a2d7af12fd09b42154b37c7a02103d56eb9693c2b887476bdbeea5a7add68",
+              "sha256:ba08b190c8fe37ef53df8d1cb0fa9794614c2e146bcd60c2e5962360c5e3ac89",
+              "sha256:7e05a9e048d585974d41ce630a4427cb822907842a1ef7aa0fdc652e7a21b554",
+              "sha256:6181d67805195d46b0c5ae108428bd8e9286157f60be6be0402221e45c243a84",
+              "sha256:19f67fd220be4780d9ffd16d7a41661dcd4c3d91731980fb167dc811de679781"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
+              "sha256:d84721655873bce8b32c8ca12310ea248cb124bb97bf351191063003661addb0",
+              "sha256:7187b77c022a77dde77239b14babd554fa9d4031c4338fdd99b2d782ee898f0c",
+              "sha256:6a19448b39e0167859bd59d9f8a1c5b97f590c9c6e0e1bf48b2f2039c6ebae51",
+              "sha256:b000e9720aaf0a3d11e37455a49a94df0069601a8f1169dfa68f69e24c58f341",
+              "sha256:ba1cf9eaa5f0ed192f6a17de8971965bd6f2cdda6f67266ce050e9484bc092b8",
+              "sha256:344d4352de8a261829fb50b40a9e9a3aaaa55805f718a025c77a389a33475f62",
+              "sha256:bb4b6e92a3dc82783c3b15b0341686ac7674b631c2203c6b9d77776bcde263f9",
+              "sha256:c3b2e9f43c342e8df7868641614ed62615c34ad25713812f80c0c88ee364b47e",
+              "sha256:06ff46cd60f2d1a2ffde8365c3c8d52aa1bd8b80020fc8ecf1e0c84a88e353c6",
+              "sha256:9076adce219e5ece9733cb32b3190af4fcc57f6fe96c9ab7139ed64b77e8de90",
+              "sha256:99b61879242aace60c25d3584d9975f84aed39c6ea8c430d89bef57764b9fcf2",
+              "sha256:73436b49dd306923f7f84afeed4ee748f965119c686cef44b3ac7141128ea015",
+              "sha256:800010874c27afd32e845469ab0829a9905cc8720349415a4568b4e4c204c7ed",
+              "sha256:4ea443281b233a50e101b02e88456d427d14cd3259c28bbf72378c0d2ada57f7",
+              "sha256:4810566e3ea102e8d0771cdf734a2825df2c0d23de2d859bf2d9675818ab08cc"
+            ]
+          }
+        }
+      },
+      {
+        "repo": "library/redis",
+        "tag": "8.12.1",
+        "index": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+            "config": "sha256:f2cb141058a3996dba119c9d6bce8ac982e69bd4eb584a172ada0d9640dbd66d",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:f7c68c1b0c5bcc4d4337febf7ddeaa3f9fd507311114e850518943520fca70d1",
+              "sha256:e4de50247f9ac8176226b4e7e22be459e3290ece5107356204b7f2b4013ef021",
+              "sha256:d831e4cd92ef4803748fc064ceed04108716c43f3b5354f772fd25555bfc993a",
+              "sha256:e2a42292539741633ed826ad72e8ddea08906bd490b4d09b7c2576cdda6fa265",
+              "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "sha256:9c7fcd3613e95a54a8074cb2b88d1c584c9df14e8d57896e498aa1330a604af7"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:a61e9584ad179dd69ef074a81bcd2c4ccceb0de34be2eba02ea5dec123620fac",
+              "sha256:3420a1a84ec53ddd58ecece4b115b58b1f7691bd47130156f7c8579925b2acaa",
+              "sha256:d40f6ceb98e5f7d36e973b25b13abdebc12f64ffeddd50a459a0379d82b5c990",
+              "sha256:40b34b260cfeae85cdbf6ffd7eb9a8bf9b4361868776d9a559d49a7d4bdc2314",
+              "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+              "sha256:a2ad37500dfc60346e34685b0f6530b19ebe3363dce1e8196cea9894f04f3718"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+            "config": "sha256:e59656e23f07f7d1326902626a6851094b10283e2e4235dd4e93fdc11588d3c9",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:56d198eca828150be37398e8231c2375c877976b8e9b94d5231e1b04b50598f4",
+              "sha256:c2049f1ea42ea8d4bf4576ef8a5c984121f645b2f949ad4ec24c0d80988106d5",
+              "sha256:d974b44c6eb698bf9a51db1aedab4ce751578a1cfed21fe8b41359e7e11d2b30",
+              "sha256:672005a1316e1efc2ea72905efffcbd6f46bc95a896c3f6bde9d0c2fc89868e9",
+              "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "sha256:bb1a135ce8703e8b40189404acd51ba3da082ad25a7cbdfba87d36ffd6cb4caa"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:c97fe95711abcc1fa00cb9e733678e301408c87c697b589c3449196a39097454",
+              "sha256:0be2adf8dedb0f4ef1532d8e4e371f14feedb651b8f9b05626e241a6bb6ddfe4",
+              "sha256:ab151f4c3ba6587d4bb3fcda56bd0ecdf1416a953d8fb451507e06485f680df1",
+              "sha256:be3eff0fbd5ea1e1cc8da12cfcf11b613c732d87ab714a1d4617a6cb60d4dfaf",
+              "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+              "sha256:ef1c4ca24854052b357184acd82d1c11a2f22e09870aec81cce391113cf65a0d"
+            ]
+          }
+        }
+      },
+      {
+        "repo": "library/redis",
+        "tag": "8.12.2",
+        "index": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+        "platforms": {
+          "arm64": {
+            "manifest": "sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+            "config": "sha256:ce92e0e9858a2f34186e2b317d6b36ff116e38c1279c58f783768893f703036f",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:a5066e62b426fcdc323ae3aa8eb523fd6b4288b97830b7969d60a9dc295c3335",
+              "sha256:594c821bcd3d4e1c71350307b437b3020725b61544c150afa206c46ed83ba476",
+              "sha256:29e057c50529000bd4817bfc7a345fa4789bdf988ddd68c258772759f6537346",
+              "sha256:023472fb588b0c25519bebee2813d757a33c64542e0bfc152ad5b79461857a19",
+              "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "sha256:638bdeaba4c331059d4897fcb592e2baff3e7896f5da7293eea56f0a8aaabee8"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:32fb1ddaf1651277709edac0c98ed5af8fdbfc7bc9bfe5849fd84921ebc9ea1c",
+              "sha256:3a31650dcc2614b0a05bc6a06bdc8ddf52866e93c42ede0583524524d5213eb3",
+              "sha256:47a3db4e34c6eba232d1e5759c8ef9c5c78585f035141ca583bf8222d6bed2e7",
+              "sha256:1f42752ef972ff622c419ccd73f5d3e998a16fdfbe405e94c0dc0533f1677e2c",
+              "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+              "sha256:c8dd6ad7645ffca08f4170ba7b308592e9a7ecc05bf3dbaee6df45b928fa6c1e"
+            ]
+          },
+          "amd64": {
+            "manifest": "sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+            "config": "sha256:0c5aa71b4cd1ca5d6eab1d82dff694d1fd12d90fa732bab9215b4ea15dee440d",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:390355413507c85a269b6b4b9142503edd98ed94c8616eb61197a81b4dca3c61",
+              "sha256:3a2d0bb70443fed9bdd127240cc53ce5fd04f940ab719c0066ec791855709c71",
+              "sha256:c9f1b95d208378ceafb0d66db1e3d36d9f9456bf686825678e9782d972fa0ff1",
+              "sha256:2ed359c7274531a60e64dd03d9dd60460fc85991a84e55b91de26b71e1090d7d",
+              "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "sha256:30e20a74fb104f6031e9c708d1f3b10d6f62c5135466dac7a37c8edc65c0cf3f"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:c946192352288dcfcc59efe04ec3f1bab16c15bd6cc77a0c5a5e965c61066cc9",
+              "sha256:0955586dd7e47093e18a3f9917689eff1f11df88e495bfe218e70965b7760569",
+              "sha256:12b4f8f54d6557854f3fa5ff10762560833110d3e596d8629d06727cf759da95",
+              "sha256:5d0aa0453baa0d6903b961e02c7e5e21701df929edbd22b7a8dde5f9f36c9b63",
+              "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+              "sha256:cf6b65c75fb8a06a906c2eab058ae27799880da8c01bfe50092cafd201be0148"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "scanner": {
+    "scanner_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+    "db_sha256": "128919c335177d21247763f6b989685d76e444dce1cd9a95cfcfab3c5f431abf",
+    "db": {
+      "Version": 2,
+      "NextUpdate": "2026-12-13T01:13:03.771656213Z",
+      "UpdatedAt": "2026-12-12T01:13:03.771656443Z",
+      "DownloadedAt": "2026-12-12T06:28:33.558534Z"
+    },
+    "started_utc": "2026-12-12T08:04:32.745528+00:00",
+    "java_db_sha256": "8fc41a780d31138c11a7f4b7df8925d31e87ba2080ea7b152caafae82591181f",
+    "java_db": {
+      "Version": 1,
+      "NextUpdate": "2026-12-15T01:00:02.336295111Z",
+      "UpdatedAt": "2026-12-12T01:00:02.336295652Z",
+      "DownloadedAt": "2026-12-12T06:31:21.18265Z"
+    }
+  },
+  "scanner_version": "Version: 0.77.0",
+  "images": {
+    "nginx-1.30.8-arm64": {
+      "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "platform": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+      "config": "sha256:bf39b7f1563696c015b37c33ae7a255e9a50f18af9b0dae0e1fdd6d21521dfbf",
+      "sha256": "9dfaced5833388230cb847b8faf9427b3614e86545dd5d11be0aae3f6d0bda3f",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-113351",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-115506",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-117610",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-118370",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-137992",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libssl3t64",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "libssl3t64",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtiff6",
+          "4.7.0-3+deb13u3",
+          "CVE-2026-52490",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-6",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-data",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-6653",
+          "CRITICAL",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-74860",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86138",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86140",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86142",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86143",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86144",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libzstd1",
+          "1.5.7+dfsg-1",
+          "CVE-2026-124851",
+          "HIGH",
+          "1.5.7+dfsg-1+deb13u1"
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "openssl",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl-provider-legacy",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl-provider-legacy",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 73,
+        "CRITICAL": 1
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "92e3fa4cd60ebc5ba1b62871f564084881ca9ca44fccca53bb7f835033a86a69",
+        "components": 152,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 151
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:05:05.925658+09:00"
+      }
+    },
+    "nginx-1.30.8-amd64": {
+      "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "platform": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+      "config": "sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5",
+      "sha256": "05423f86a4c349a10f5c0c979a520ed1b2b61d3f84a62dda614da65b820ade8e",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-113351",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-115506",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-117610",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-118370",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-137992",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libssl3t64",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "libssl3t64",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtiff6",
+          "4.7.0-3+deb13u3",
+          "CVE-2026-52490",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-6",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-data",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-6653",
+          "CRITICAL",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-74860",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86138",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86140",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86142",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86143",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86144",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libzstd1",
+          "1.5.7+dfsg-1",
+          "CVE-2026-124851",
+          "HIGH",
+          "1.5.7+dfsg-1+deb13u1"
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "openssl",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl-provider-legacy",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "openssl-provider-legacy",
+          "3.5.9-1~deb13u1",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.10-1~deb13u1"
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 73,
+        "CRITICAL": 1
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "e5567d93f0351eea9826bf4045ed2b6511ff8641cbe74aa3325cb4f2f19981b3",
+        "components": 152,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 151
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:04:55.170145+09:00"
+      }
+    },
+    "nginx-1.30.9-arm64": {
+      "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+      "platform": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+      "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+      "sha256": "3f9758793a8b0fd3290344c8aa4edb3a5bc389818c2fa4d244b076ceaf2ad838",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-113351",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-115506",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-117610",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-118370",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-137992",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtiff6",
+          "4.7.0-3+deb13u3",
+          "CVE-2026-52490",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-6",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-data",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-6653",
+          "CRITICAL",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-74860",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86138",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86140",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86142",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86143",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86144",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libzstd1",
+          "1.5.7+dfsg-1",
+          "CVE-2026-124851",
+          "HIGH",
+          "1.5.7+dfsg-1+deb13u1"
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 67,
+        "CRITICAL": 1
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "49cb832331cb355aa1c2d55d3499af87dc617e0dce4e321397cee797306f9ac1",
+        "components": 152,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 151
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:05:07.65826+09:00"
+      }
+    },
+    "nginx-1.30.9-amd64": {
+      "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+      "platform": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+      "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+      "sha256": "485dc830f875d4aeaf61fc6237f79e0255231f090cc64f1758132f365d3d7349",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "curl",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-12064",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libcurl4t64",
+          "8.14.1-2+deb13u7",
+          "CVE-2026-8458",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-113351",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-115506",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-117610",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-118370",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libexpat1",
+          "2.9.0-1~deb13u1",
+          "CVE-2026-137992",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtiff6",
+          "4.7.0-3+deb13u3",
+          "CVE-2026-52490",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-6",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libx11-data",
+          "2:1.8.12-1",
+          "CVE-2026-88806",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-6653",
+          "CRITICAL",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-74860",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86138",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86140",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86142",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86143",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libxml2",
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          "CVE-2026-86144",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libzstd1",
+          "1.5.7+dfsg-1",
+          "CVE-2026-124851",
+          "HIGH",
+          "1.5.7+dfsg-1+deb13u1"
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 67,
+        "CRITICAL": 1
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "92377685f6c9f05bb55d711d437deb3ea9d5a54dae5ff7a765d8cf7d78814bf9",
+        "components": 152,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 151
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:05:16.889628+09:00"
+      }
+    },
+    "pgadmin4-9.19-arm64": {
+      "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "platform": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+      "config": "sha256:8f63ce48c83c986324fdd2195473315722adc50efea6bf785af91aade1ec0019",
+      "sha256": "22594de66e59ba03395b875d9c0fd88f4e5f75bba1b91b233e90e8e6ff274909",
+      "findings": [
+        [
+          "alpine",
+          "busybox",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "alpine",
+          "busybox-binsh",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-107364",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112315",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112316",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112317",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112318",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112319",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112320",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112321",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112322",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112323",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-118380",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-119079",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-40355",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-40356",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-71199",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-71200",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "libcrypto3",
+          "3.5.9-r0",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-r0"
+        ],
+        [
+          "alpine",
+          "libcrypto3",
+          "3.5.9-r0",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.9-r2"
+        ],
+        [
+          "alpine",
+          "libssl3",
+          "3.5.9-r0",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-r0"
+        ],
+        [
+          "alpine",
+          "libssl3",
+          "3.5.9-r0",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.9-r2"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119373",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119374",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119379",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "ssl_client",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "python-pkg",
+          "dnspython",
+          "2.9.0",
+          "CVE-2026-128089",
+          "HIGH",
+          "2.9.2"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "CVE-2026-114613",
+          "HIGH",
+          "1.2.3"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "GHSA-6v7p-g79w-8964",
+          "HIGH",
+          "1.2.1"
+        ],
+        [
+          "python-pkg",
+          "oauthlib",
+          "4.0.0",
+          "CVE-2026-49272",
+          "HIGH",
+          "4.0.1"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119194",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119195",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119196",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119197",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "setuptools",
+          "70.3.0",
+          "CVE-2025-47273",
+          "HIGH",
+          "78.1.1"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97687",
+          "HIGH",
+          "2.8.0"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97689",
+          "HIGH",
+          "2.8.0"
+        ]
+      ],
+      "counts": {
+        "HIGH": 37
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "ad5c3e4218f066fbf28e75c59a42a58782600cb44b33efcd149cdb686e280945",
+        "components": 201,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "alpine": 67,
+        "python-pkg": 133
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:05:43.423765+09:00"
+      }
+    },
+    "pgadmin4-9.19-amd64": {
+      "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "platform": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+      "config": "sha256:8f8a3ca44e030af956ea82c2690319f3010ff2b37ddb1405525de15cd154b5e6",
+      "sha256": "104ce64c3d04b330004394ec81edbf5cc19e63d80f506cc3a653f1db517e6891",
+      "findings": [
+        [
+          "alpine",
+          "busybox",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "alpine",
+          "busybox-binsh",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-107364",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112315",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112316",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112317",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112318",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112319",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112320",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112321",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112322",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-112323",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-118380",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-119079",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-40355",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-40356",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-71199",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "krb5-libs",
+          "1.22.2-r1",
+          "CVE-2026-71200",
+          "HIGH",
+          "1.22.3-r0"
+        ],
+        [
+          "alpine",
+          "libcrypto3",
+          "3.5.9-r0",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-r0"
+        ],
+        [
+          "alpine",
+          "libcrypto3",
+          "3.5.9-r0",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.9-r2"
+        ],
+        [
+          "alpine",
+          "libssl3",
+          "3.5.9-r0",
+          "CVE-2026-107494",
+          "HIGH",
+          "3.5.10-r0"
+        ],
+        [
+          "alpine",
+          "libssl3",
+          "3.5.9-r0",
+          "CVE-2026-124709",
+          "HIGH",
+          "3.5.9-r2"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119373",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119374",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "sqlite-libs",
+          "3.53.4-r0",
+          "CVE-2026-119379",
+          "HIGH",
+          "3.54.1-r0"
+        ],
+        [
+          "alpine",
+          "ssl_client",
+          "1.37.0-r31",
+          "CVE-2026-140044",
+          "HIGH",
+          "1.37.0-r32"
+        ],
+        [
+          "python-pkg",
+          "dnspython",
+          "2.9.0",
+          "CVE-2026-128089",
+          "HIGH",
+          "2.9.2"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "CVE-2026-114613",
+          "HIGH",
+          "1.2.3"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "GHSA-6v7p-g79w-8964",
+          "HIGH",
+          "1.2.1"
+        ],
+        [
+          "python-pkg",
+          "oauthlib",
+          "4.0.0",
+          "CVE-2026-49272",
+          "HIGH",
+          "4.0.1"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119194",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119195",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119196",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "pyasn1",
+          "0.6.4",
+          "CVE-2026-119197",
+          "HIGH",
+          "0.6.5"
+        ],
+        [
+          "python-pkg",
+          "setuptools",
+          "70.3.0",
+          "CVE-2025-47273",
+          "HIGH",
+          "78.1.1"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97687",
+          "HIGH",
+          "2.8.0"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97689",
+          "HIGH",
+          "2.8.0"
+        ]
+      ],
+      "counts": {
+        "HIGH": 37
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "cccb8150aa1fb80c2dff7c4dfbb1f5a09b969eabb58f4818201dffa4fe927610",
+        "components": 201,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "alpine": 67,
+        "python-pkg": 133
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:06:33.818563+09:00"
+      }
+    },
+    "pgadmin4-9.20-arm64": {
+      "index": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "platform": "sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+      "config": "sha256:dcb2caf6859e2b1e30524658d48b2344fbbb6133a91b194f12f082fef68f285c",
+      "sha256": "6f05d5b2a626325480a713154b06b913105c078de320ddf9136a6f5046881a7f",
+      "findings": [
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "CVE-2026-114613",
+          "HIGH",
+          "1.2.3"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "GHSA-6v7p-g79w-8964",
+          "HIGH",
+          "1.2.1"
+        ],
+        [
+          "python-pkg",
+          "setuptools",
+          "70.3.0",
+          "CVE-2025-47273",
+          "HIGH",
+          "78.1.1"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97687",
+          "HIGH",
+          "2.8.0"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97689",
+          "HIGH",
+          "2.8.0"
+        ]
+      ],
+      "counts": {
+        "HIGH": 5
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "5b59a6b266ce27043dd749c0d54d99f19a00306ef8499201eca48cab69a25614",
+        "components": 207,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "alpine": 67,
+        "python-pkg": 139
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:06:04.916989+09:00"
+      }
+    },
+    "pgadmin4-9.20-amd64": {
+      "index": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "platform": "sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+      "config": "sha256:03864bcac7bcb617b9372f2e528ec33526279561ec0308c17c6678a22f0acaae",
+      "sha256": "1c386d53c3783a2e87119123ea01cf75c8e68110c0988f21df8954bf8f4a9f0f",
+      "findings": [
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "CVE-2026-114613",
+          "HIGH",
+          "1.2.3"
+        ],
+        [
+          "python-pkg",
+          "msgpack",
+          "1.1.2",
+          "GHSA-6v7p-g79w-8964",
+          "HIGH",
+          "1.2.1"
+        ],
+        [
+          "python-pkg",
+          "setuptools",
+          "70.3.0",
+          "CVE-2025-47273",
+          "HIGH",
+          "78.1.1"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97687",
+          "HIGH",
+          "2.8.0"
+        ],
+        [
+          "python-pkg",
+          "urllib3",
+          "2.7.0",
+          "CVE-2026-97689",
+          "HIGH",
+          "2.8.0"
+        ]
+      ],
+      "counts": {
+        "HIGH": 5
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "df231277ca04025cde44099d7ab31d76588958b9ce6d9f69a2f692d80c62e4c7",
+        "components": 207,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "alpine": 67,
+        "python-pkg": 139
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:08:23.030348+09:00"
+      }
+    },
+    "redis-8.12.1-arm64": {
+      "index": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "platform": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+      "config": "sha256:f2cb141058a3996dba119c9d6bce8ac982e69bd4eb584a172ada0d9640dbd66d",
+      "sha256": "9e8a0cbd9361c310c5975a5ff21244351cc6a78d93ad580afb5dcf11a439daf6",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 48
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "f4c5d444aa16626ed595bd88f2ba6f3b64cc52f7dc3c8e11ca6f7e49047b2630",
+        "components": 79,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 78
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:07:06.494677+09:00"
+      }
+    },
+    "redis-8.12.1-amd64": {
+      "index": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "platform": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+      "config": "sha256:e59656e23f07f7d1326902626a6851094b10283e2e4235dd4e93fdc11588d3c9",
+      "sha256": "2a9b20618e59782940e1f7c2b18d2eebb6992f926d47bf21890afe07d7e7f646",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libc-bin",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "libc6",
+          "2.41-12+deb13u5",
+          "CVE-2026-136270",
+          "HIGH",
+          "2.41-12+deb13u6"
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 48
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "3ac12e5e6e690809a48e3bd0c27e8fbb1946a74219c6a8ded0e230feb07ea2e0",
+        "components": 79,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 78
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:08:20.228461+09:00"
+      }
+    },
+    "redis-8.12.2-arm64": {
+      "index": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+      "platform": "sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+      "config": "sha256:ce92e0e9858a2f34186e2b317d6b36ff116e38c1279c58f783768893f703036f",
+      "sha256": "29f81f8a4abf98baa5d66fd2f3e06ec40eb2384b43a99900ca96fc92cb8d6328",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 46
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "33f20cbe53fd7f6b5cd0ebde830ee911447e152028dc16b26cc355d078c52bb1",
+        "components": 79,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 78
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:09:06.01934+09:00"
+      }
+    },
+    "redis-8.12.2-amd64": {
+      "index": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+      "platform": "sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+      "config": "sha256:0c5aa71b4cd1ca5d6eab1d82dff694d1fd12d90fa732bab9215b4ea15dee440d",
+      "sha256": "2d5ce2a648bbb536f2cc84631d815571d1cd8ded4cb20abf3dc474421bd2b6c5",
+      "findings": [
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "bsdutils",
+          "1:2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libacl1",
+          "2.3.2-2+b1",
+          "CVE-2026-54369",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libblkid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "liblastlog2-2",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libmount1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsmartcols1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119373",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119374",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsqlite3-0",
+          "3.46.1-7+deb13u2",
+          "CVE-2026-119379",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libsystemd0",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libtinfo6",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libudev1",
+          "257.13-1~deb13u1",
+          "CVE-2026-16742",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "libuuid1",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "login",
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "mount",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-base",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "ncurses-bin",
+          "6.5+20250216-2",
+          "CVE-2025-69720",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "perl-base",
+          "5.40.1-6+deb13u1",
+          "CVE-2026-9538",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-76642",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78408",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78409",
+          "HIGH",
+          ""
+        ],
+        [
+          "debian",
+          "util-linux",
+          "2.41.5-0+deb13u1",
+          "CVE-2026-78410",
+          "HIGH",
+          ""
+        ]
+      ],
+      "counts": {
+        "HIGH": 46
+      },
+      "exit": 0,
+      "normalized_rows_match_prior_cutoff": true,
+      "cyclonedx": {
+        "sha256": "dfa680559c674b991b89a8393c570aca218712df1118bf0ba3e7a35ec287cd91",
+        "components": 79,
+        "schema": "1.7"
+      },
+      "distributions": {
+        "debian": 78
+      },
+      "scan_fields": {
+        "SchemaVersion": 2,
+        "CreatedAt": "2026-12-12T17:09:06.665427+09:00"
+      }
+    }
+  },
+  "alternatives": {
+    "nginx-1.30.9-alpine-arm64": {
+      "stock": {
+        "index": "sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5",
+        "platform": "sha256:5cb308c346c6d2bea51b7d4b71c2a60833d97925e5460a9eb18d656016aa9559",
+        "config": "sha256:894d1b515cd29c713d845c034598e9140fb19061e8423e60930c3726b6deebfe",
+        "sha256": "875ea0c282b10b048dba21eb21b29f28bc2178e312b80a565bcd83e5bfb23c57",
+        "findings": [
+          [
+            "alpine",
+            "busybox",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ],
+          [
+            "alpine",
+            "busybox-binsh",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ],
+          [
+            "alpine",
+            "ssl_client",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ]
+        ],
+        "counts": {
+          "HIGH": 3
+        },
+        "exit": 0
+      },
+      "local_signed_apk_trial": {
+        "arch": "arm64",
+        "base": "docker.io/library/nginx@sha256:5cb308c346c6d2bea51b7d4b71c2a60833d97925e5460a9eb18d656016aa9559",
+        "branch": "v3.24",
+        "fixed": "1.37.0-r32",
+        "apk": {
+          "busybox": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/busybox-1.37.0-r32.apk",
+            "sha256": "eaeb4010d202044699cf0d58dcf4359bc05091d30cc32f1697daa984a7ec1d00"
+          },
+          "busybox-binsh": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/busybox-binsh-1.37.0-r32.apk",
+            "sha256": "532756e34e7416f67a49a95823a37930657edb122b59c43f4c30488558ad52c5"
+          },
+          "ssl_client": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/ssl_client-1.37.0-r32.apk",
+            "sha256": "35ae2327d35ec12592ee3e46718dbcb42cac665ec16a1b0b430c331cd4628a97"
+          }
+        },
+        "patched_config": "sha256:c4e1b6ca744d8299645df3785c55f53f47e57f53f100f6c074e4650f22640e54",
+        "patched_manifest": "sha256:ccea1121bb047b88b7e2f3f2b244bad93400f168639bf73cc6f5cd36d9e5f409",
+        "recipe_sha256": "2c0af204d14896c54686f5f0adcffe21c9f9f98b178f428c7525535e59cf5776",
+        "image_archive_sha256": "efb3ff17032c11ccaeb98f65a086031e9cfc77d0e407b8ec19b2fa03dfdcf5dc",
+        "scan_sha256": "62d7185885541be518a9fc9c50a926c954b45389f5102f0e8b21abb0db88be73",
+        "high_critical": []
+      }
+    },
+    "nginx-1.30.9-alpine-amd64": {
+      "stock": {
+        "index": "sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5",
+        "platform": "sha256:e34b30a4e3653605a212b827a52133b54fb40b187547e5899ecd5f0cbe5f9e90",
+        "config": "sha256:4e1344beeb5325f610d40944e24a9cdfda2854969343779710cd8bfab9b5b09b",
+        "sha256": "5525c9685dee3ea3dd17799bad6164bef4095e909008a13aa50958d74fe05b96",
+        "findings": [
+          [
+            "alpine",
+            "busybox",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ],
+          [
+            "alpine",
+            "busybox-binsh",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ],
+          [
+            "alpine",
+            "ssl_client",
+            "1.37.0-r31",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r32"
+          ]
+        ],
+        "counts": {
+          "HIGH": 3
+        },
+        "exit": 0
+      },
+      "local_signed_apk_trial": {
+        "arch": "amd64",
+        "base": "docker.io/library/nginx@sha256:e34b30a4e3653605a212b827a52133b54fb40b187547e5899ecd5f0cbe5f9e90",
+        "branch": "v3.24",
+        "fixed": "1.37.0-r32",
+        "apk": {
+          "busybox": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-1.37.0-r32.apk",
+            "sha256": "5aa726009dd00e4b0f07cc78b8ed7310c02dd628e2cc093cd8d2af577538b88b"
+          },
+          "busybox-binsh": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/busybox-binsh-1.37.0-r32.apk",
+            "sha256": "d07c503fd58968b3246c37a03084f053e58aaa81e7317a89983e603e93c30b8b"
+          },
+          "ssl_client": {
+            "version": "1.37.0-r32",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/ssl_client-1.37.0-r32.apk",
+            "sha256": "4e3079af6bfb7ff406283fca446100744543defdbae4baa61b1787028e4d7739"
+          }
+        },
+        "patched_config": "sha256:a9146b31e067a9b123cc5f284c967463eebdb53bed6827abc09da5a25423c667",
+        "patched_manifest": "sha256:21f9a27dad9aaf918131ee68b117f9434a0128588e0234bb9ddbce23412924e4",
+        "recipe_sha256": "8de44b66e142793ad724d1a80a0fd3289250363d1057f15fafc2e4cce0b0e796",
+        "image_archive_sha256": "a8225d866176d87bd7dc10d7887090375130d4eb67e3d47127339e6ce2b79119",
+        "scan_sha256": "e809f5e83eaae31eaf08b066203178fa6cf51c431ca7606f46f82ddfba4c42c2",
+        "high_critical": []
+      }
+    },
+    "redis-8.12.2-alpine-arm64": {
+      "stock": {
+        "index": "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+        "platform": "sha256:7477cffdefe5e4f27fc5ed5856e1a67c0e8748c31b0913c91d5012184c7acbb6",
+        "config": "sha256:31809a2a9162194b8e5874aef3551d0275fd9808669bed2106e3c1bccaf1ea92",
+        "sha256": "ea29c9672c054368275f00826fc0ffca6d8d3e66acbdad1442c6173e7eeaf858",
+        "findings": [
+          [
+            "alpine",
+            "busybox",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ],
+          [
+            "alpine",
+            "busybox-binsh",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ],
+          [
+            "alpine",
+            "ssl_client",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ]
+        ],
+        "counts": {
+          "HIGH": 3
+        },
+        "exit": 0
+      },
+      "local_signed_apk_trial": {
+        "arch": "arm64",
+        "base": "docker.io/library/redis@sha256:7477cffdefe5e4f27fc5ed5856e1a67c0e8748c31b0913c91d5012184c7acbb6",
+        "branch": "v3.23",
+        "fixed": "1.37.0-r31",
+        "apk": {
+          "busybox": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/busybox-1.37.0-r31.apk",
+            "sha256": "9bb7137e44588e72c42c8e2d013b940b0a6148fad06f17d1b22c5069ec689db4"
+          },
+          "busybox-binsh": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/busybox-binsh-1.37.0-r31.apk",
+            "sha256": "c2397c728822433cea79c986f68486147740b21ea7136da541b3dfc68829b9ea"
+          },
+          "ssl_client": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/ssl_client-1.37.0-r31.apk",
+            "sha256": "de5747b3f3193501d1ca7a52e7d1660543203da6cc107e76fac9c9cc7d85f0c4"
+          }
+        },
+        "patched_config": "sha256:7cec55cacc72eaaaa41dd47fc3c9032ae12baee18112cda7a60b5b0c2922dcfa",
+        "patched_manifest": "sha256:fd2bc9f635df08202a59309d3edd0be499da9f45af2a4097a3de634acb1513cc",
+        "recipe_sha256": "c0d71aa0f64b868e56712e8503a06b56a7de7f067b2a9a5cd21e9915df6b2dfa",
+        "image_archive_sha256": "4053253de4e3dc8974d655293e555c0adab7d0d59a4d0a84b5470f77ff1f472f",
+        "scan_sha256": "349b7d14087d44f18f75d326d5bfe8fa73f19ad10c93f9a1c09c4eb4d6bb79e4",
+        "high_critical": []
+      }
+    },
+    "redis-8.12.2-alpine-amd64": {
+      "stock": {
+        "index": "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+        "platform": "sha256:784c64a831a6005c2f37c2a3442beb9713360aa91f4c8c89e85af2a0e8428c1d",
+        "config": "sha256:0b68d5fc1c2e9a1dcea0d03f96ee079e5fc6ba1fe3b4e10cd3b8ce52e044d629",
+        "sha256": "eb628b11764a78411f051f73d9e55d9d1687c28fdf8f0fc6c8db120c8bbb0268",
+        "findings": [
+          [
+            "alpine",
+            "busybox",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ],
+          [
+            "alpine",
+            "busybox-binsh",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ],
+          [
+            "alpine",
+            "ssl_client",
+            "1.37.0-r30",
+            "CVE-2026-140044",
+            "HIGH",
+            "1.37.0-r31"
+          ]
+        ],
+        "counts": {
+          "HIGH": 3
+        },
+        "exit": 0
+      },
+      "local_signed_apk_trial": {
+        "arch": "amd64",
+        "base": "docker.io/library/redis@sha256:784c64a831a6005c2f37c2a3442beb9713360aa91f4c8c89e85af2a0e8428c1d",
+        "branch": "v3.23",
+        "fixed": "1.37.0-r31",
+        "apk": {
+          "busybox": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/busybox-1.37.0-r31.apk",
+            "sha256": "7e668f45921f4924b1501ecd4a80bdac49e82b091bb88f012c3066dcc9325429"
+          },
+          "busybox-binsh": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/busybox-binsh-1.37.0-r31.apk",
+            "sha256": "33c47576eb08bf356bf933648585b06adcb03007d276e8b6afdd163fd860d966"
+          },
+          "ssl_client": {
+            "version": "1.37.0-r31",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/ssl_client-1.37.0-r31.apk",
+            "sha256": "513ea9666801e180dbdd0027c35c8815256e15209032088ad0c85643a2ad5f85"
+          }
+        },
+        "patched_config": "sha256:b399f7d0e15823c0bd35bf6d82332e3f38297576c8fab86acd8a599fe73cc911",
+        "patched_manifest": "sha256:a4c70428992e250ed25a68199cb539e0279dd3e802d592922532c035b207bcda",
+        "recipe_sha256": "0404f4de11f5fafc53e5181a8e1f807a12acd2989e6c51ecca037ae66d0a2a94",
+        "image_archive_sha256": "40890d184e1b949fae8b7db7b334ac23643923382b772abe5ca56c67984bb759",
+        "scan_sha256": "8edf47a10589198f3d08aa62c06f5ea57893d28927f997b6b3ebfa8dc8f52809",
+        "high_critical": []
+      }
+    }
+  },
+  "product": {
+    "overlays": {
+      "29ea4d45ef03a39624a98174642b8bd9da082c42-dev": {
+        "rendered_stdout_sha256": "9190e304bf366f29f2dc8c8c69e6cb56d642a0031e13c6e151be191a7586c6c8",
+        "images": {
+          "nginx": "nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+          "pgadmin": "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+          "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+        },
+        "other_fields_sha256": "9a408758be0955b570b73ac65337ea744c85a1fd15bf5dc284b12abfd2effc31",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.dev.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      },
+      "29ea4d45ef03a39624a98174642b8bd9da082c42-prod": {
+        "rendered_stdout_sha256": "bcaf160374ed9b498f62fa358216932c5eae37f6cf53ebe9c6d495ab6e956fa1",
+        "images": {
+          "nginx": "nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+          "pgadmin": "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+          "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+        },
+        "other_fields_sha256": "45a71d0a35dfb77ffc1122cd826ec83fe572c798cb2385b56e8c060e59e24ec9",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.prod.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      },
+      "ad41a483e1939ac271797cbeb6b9925024ca07c1-dev": {
+        "rendered_stdout_sha256": "790fdf5e7402bad1efb9a5763b0e83acb8e5da73f22a63bd9869f1cca7c27aa7",
+        "images": {
+          "nginx": "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "pgadmin": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+          "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+        },
+        "other_fields_sha256": "9a408758be0955b570b73ac65337ea744c85a1fd15bf5dc284b12abfd2effc31",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.dev.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      },
+      "ad41a483e1939ac271797cbeb6b9925024ca07c1-prod": {
+        "rendered_stdout_sha256": "92b158613be4e5584d8d2b27cfeb257046c5ee9121e0745de291483402844454",
+        "images": {
+          "nginx": "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "pgadmin": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+          "redis": "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+        },
+        "other_fields_sha256": "45a71d0a35dfb77ffc1122cd826ec83fe572c798cb2385b56e8c060e59e24ec9",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.prod.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      },
+      "94bde50354d2527022b13aa24a3634650bbc0d65-dev": {
+        "rendered_stdout_sha256": "c0dc52f34e08e9b81609b5438ec6bd24393671e420ae92c36ccc5c704106e55c",
+        "images": {
+          "nginx": "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "pgadmin": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+          "redis": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
+        },
+        "other_fields_sha256": "9a408758be0955b570b73ac65337ea744c85a1fd15bf5dc284b12abfd2effc31",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.dev.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      },
+      "94bde50354d2527022b13aa24a3634650bbc0d65-prod": {
+        "rendered_stdout_sha256": "7be07c4c677f842cf4b096450e2d2b08d210e5845dae0231daa1fdc261ac4633",
+        "images": {
+          "nginx": "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "pgadmin": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+          "redis": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
+        },
+        "other_fields_sha256": "45a71d0a35dfb77ffc1122cd826ec83fe572c798cb2385b56e8c060e59e24ec9",
+        "services": [
+          "backend",
+          "elasticsearch",
+          "kibana",
+          "logstash",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ],
+        "command": [
+          "/opt/homebrew/bin/docker-compose",
+          "--env-file",
+          "/dev/null",
+          "-p",
+          "u9_service_review",
+          "-f",
+          "docker-compose.yml",
+          "-f",
+          "docker-compose.prod.yml",
+          "config",
+          "--no-interpolate",
+          "--no-env-resolution",
+          "--no-path-resolution",
+          "--format",
+          "json"
+        ]
+      }
+    },
+    "guards": {
+      "candidate": {
+        "sha256": "131e72b69f641c803137691248ef8049ec52a944b79dc87d1237753b79604102",
+        "full_ref": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+        "exact_comparison_results": null
+      },
+      "probe": {
+        "sha256": "f8d98295af7c9841cc6f91dc3e4bb137a507743f7c77fbbe628768ba2602ab6c",
+        "full_ref": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+        "exact_comparison_results": null
+      },
+      "overlay_qualification": {
+        "sha256": "dc903c61e7f0682f7bb9a391ffb8850526a0cc29751465cf3f7cadbd4d2784db",
+        "full_ref": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+        "exact_comparison_results": [
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "run_product": {
+        "sha256": "376312d4687ac41ff675b01486604ce691cbffcbc79ffd6648280a06a065915a",
+        "full_ref": "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+        "exact_comparison_results": [
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    },
+    "inverse": [
+      [
+        "94bde50354d2527022b13aa24a3634650bbc0d65",
+        "0b2db830cedfb29111b22a986285316bc7056eae"
+      ],
+      [
+        "ad41a483e1939ac271797cbeb6b9925024ca07c1",
+        "f10c96b5df32d003409c4e378dcc0199cd0a1b66"
+      ],
+      [
+        "4752db8224c1eba4fd0892b2641159dc8812d3f9",
+        "c4cc14180521d1d743537d4821aaa1d60d955474"
+      ],
+      [
+        "accb441e140757e937a2725db574e62e96acda25",
+        "e37f578b6287db9f2d06a2a0dce0ea6542184c3a"
+      ]
+    ],
+    "stock_registry_sha256": "b04418eb2805087ff78f5b6f4ac7a74a35ff9f33ec9d5b1438d310190baf4972"
+  },
+  "binaries": {
+    "nginx-1.30.8-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+      "config": "sha256:bf39b7f1563696c015b37c33ae7a255e9a50f18af9b0dae0e1fdd6d21521dfbf",
+      "inspected": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/nginx@sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+        "-ec",
+        "nginx -v 2>&1 && sha256sum /usr/sbin/nginx"
+      ],
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.8\n766a7894fe74cd5b928f8baa2373a655885b56e6290cc0a891a0ce1b3c845b38  /usr/sbin/nginx\n",
+      "stderr": ""
+    },
+    "nginx-1.30.8-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+      "config": "sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5",
+      "inspected": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/nginx@sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+        "-ec",
+        "nginx -v 2>&1 && sha256sum /usr/sbin/nginx"
+      ],
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.8\neca798058f59a528da87e7f7b705fcf5879fc176d5b2235d43a4793ed5c3cbeb  /usr/sbin/nginx\n",
+      "stderr": ""
+    },
+    "nginx-1.30.9-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+      "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+      "inspected": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+        "-ec",
+        "nginx -v 2>&1 && sha256sum /usr/sbin/nginx"
+      ],
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.9\n82dbfe3d750460661047f4b06a565c0d4a43aa004a7d35b3a47265baceeb7e7f  /usr/sbin/nginx\n",
+      "stderr": ""
+    },
+    "nginx-1.30.9-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+      "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+      "inspected": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+        "-ec",
+        "nginx -v 2>&1 && sha256sum /usr/sbin/nginx"
+      ],
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.9\neec1fc522cfb0e9afe9cf465bf5a4687157786000ca6ae6906cfcf803dc5feda  /usr/sbin/nginx\n",
+      "stderr": ""
+    },
+    "pgadmin4-9.19-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+      "config": "sha256:8f63ce48c83c986324fdd2195473315722adc50efea6bf785af91aade1ec0019",
+      "inspected": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/dpage/pgadmin4@sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+        "-ec",
+        "/venv/bin/python3 -c 'import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)' && sha256sum /pgadmin4/version.py /venv/bin/python3"
+      ],
+      "exit": 0,
+      "stdout": "9.19\ne3579929be4bac1ce04ffd24ea5ac1b76332aef9ddf035fcba8c9b2d210c29fc  /pgadmin4/version.py\n3fd2004f52bc99a960cdf0f8b5f0bd3b905c9f7f4a8b1021655eb657a1791d05  /venv/bin/python3\n",
+      "stderr": ""
+    },
+    "pgadmin4-9.19-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+      "config": "sha256:8f8a3ca44e030af956ea82c2690319f3010ff2b37ddb1405525de15cd154b5e6",
+      "inspected": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/dpage/pgadmin4@sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+        "-ec",
+        "/venv/bin/python3 -c 'import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)' && sha256sum /pgadmin4/version.py /venv/bin/python3"
+      ],
+      "exit": 0,
+      "stdout": "9.19\ne3579929be4bac1ce04ffd24ea5ac1b76332aef9ddf035fcba8c9b2d210c29fc  /pgadmin4/version.py\n0c108f55517b83267783cae78dbfa007949f9f8a110df753068a627a0d7ff706  /venv/bin/python3\n",
+      "stderr": ""
+    },
+    "pgadmin4-9.20-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+      "config": "sha256:dcb2caf6859e2b1e30524658d48b2344fbbb6133a91b194f12f082fef68f285c",
+      "inspected": "sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+        "-ec",
+        "/venv/bin/python3 -c 'import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)' && sha256sum /pgadmin4/version.py /venv/bin/python3"
+      ],
+      "exit": 0,
+      "stdout": "9.20\nd7e70d4e59d474ca75f53c25a6081a4e81c46374916ff7dc294f054b3d7a1f86  /pgadmin4/version.py\n3fd2004f52bc99a960cdf0f8b5f0bd3b905c9f7f4a8b1021655eb657a1791d05  /venv/bin/python3\n",
+      "stderr": ""
+    },
+    "pgadmin4-9.20-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+      "config": "sha256:03864bcac7bcb617b9372f2e528ec33526279561ec0308c17c6678a22f0acaae",
+      "inspected": "sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+        "-ec",
+        "/venv/bin/python3 -c 'import sys;sys.path.insert(0,\"/pgadmin4\");import version;print(version.APP_VERSION)' && sha256sum /pgadmin4/version.py /venv/bin/python3"
+      ],
+      "exit": 0,
+      "stdout": "9.20\nd7e70d4e59d474ca75f53c25a6081a4e81c46374916ff7dc294f054b3d7a1f86  /pgadmin4/version.py\n0c108f55517b83267783cae78dbfa007949f9f8a110df753068a627a0d7ff706  /venv/bin/python3\n",
+      "stderr": ""
+    },
+    "redis-8.12.1-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+      "config": "sha256:f2cb141058a3996dba119c9d6bce8ac982e69bd4eb584a172ada0d9640dbd66d",
+      "inspected": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/redis@sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+        "-ec",
+        "redis-server --version && sha256sum /usr/local/bin/redis-server"
+      ],
+      "exit": 0,
+      "stdout": "Redis server v=8.12.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=66a4476b2ea91d4\nef69389097f1bef77ef7448f4f2b95debc09d72603b80c8ea66941d10bf50f98  /usr/local/bin/redis-server\n",
+      "stderr": ""
+    },
+    "redis-8.12.1-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+      "config": "sha256:e59656e23f07f7d1326902626a6851094b10283e2e4235dd4e93fdc11588d3c9",
+      "inspected": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/redis@sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+        "-ec",
+        "redis-server --version && sha256sum /usr/local/bin/redis-server"
+      ],
+      "exit": 0,
+      "stdout": "Redis server v=8.12.1 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=214920e3897e8a6d\nbd7cc3c68d565a15395a18d2b2a286a5c3afabd592684621433f3a9c368a11f3  /usr/local/bin/redis-server\n",
+      "stderr": "<jemalloc>: MADV_DONTNEED does not work (memset will be used instead)\n<jemalloc>: (This is the expected behaviour if you are running under QEMU)\n"
+    },
+    "redis-8.12.2-arm64": {
+      "platform": "arm64",
+      "manifest": "sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+      "config": "sha256:ce92e0e9858a2f34186e2b317d6b36ff116e38c1279c58f783768893f703036f",
+      "inspected": "sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+      "mode": "native",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/redis@sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+        "-ec",
+        "redis-server --version && sha256sum /usr/local/bin/redis-server"
+      ],
+      "exit": 0,
+      "stdout": "Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60\n824dcb6d0ef3b149556db5db958fe91a5cc9ecc33c355ebb332ecf73ea8b5831  /usr/local/bin/redis-server\n",
+      "stderr": ""
+    },
+    "redis-8.12.2-amd64": {
+      "platform": "amd64",
+      "manifest": "sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+      "config": "sha256:0c5aa71b4cd1ca5d6eab1d82dff694d1fd12d90fa732bab9215b4ea15dee440d",
+      "inspected": "sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+      "mode": "emulated",
+      "command": [
+        "run",
+        "--rm",
+        "--pull=never",
+        "--label",
+        "supero.u9.review=service-binaries-b81e03a4",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--tmpfs",
+        "/tmp:rw,nodev,nosuid",
+        "--entrypoint",
+        "/bin/sh",
+        "docker.io/library/redis@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+        "-ec",
+        "redis-server --version && sha256sum /usr/local/bin/redis-server"
+      ],
+      "exit": 0,
+      "stdout": "Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60\n439646a5dc04cc948caa47cf522bed77c02a851b397af6a73ab35a72f957063b  /usr/local/bin/redis-server\n",
+      "stderr": "<jemalloc>: MADV_DONTNEED does not work (memset will be used instead)\n<jemalloc>: (This is the expected behaviour if you are running under QEMU)\n"
+    }
+  },
+  "runtime": {
+    "library/nginx-arm64": {
+      "ref": "docker.io/library/nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+      "cmd": "nginx -V 2>&1\nldd /usr/sbin/nginx\nfor f in /usr/lib/nginx/modules/*xslt*; do if test -f \"$f\"; then ls -l \"$f\"; ldd \"$f\"; fi; done",
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.9\nbuilt by gcc 14.2.0 (Debian 14.2.0-19) \nbuilt with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)\nTLS SNI support enabled\nconfigure arguments: --prefix=/etc/nginx --sbin-path=/usr/sbin/nginx --modules-path=/usr/lib/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --pid-path=/run/nginx.pid --lock-path=/run/nginx.lock --http-client-body-temp-path=/var/cache/nginx/client_temp --http-proxy-temp-path=/var/cache/nginx/proxy_temp --http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp --http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp --http-scgi-temp-path=/var/cache/nginx/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-http_v3_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-cc-opt='-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/home/builder/debuild/nginx-1.30.9/debian/debuild-base/nginx-1.30.9=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -mbranch-protection=standard -Wp,-D_FORTIFY_SOURCE=2 -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -Wl,--as-needed -pie'\n\tlinux-vdso.so.1 (0x0000e38147d80000)\n\tlibcrypt.so.1 => /lib/aarch64-linux-gnu/libcrypt.so.1 (0x0000e38147a60000)\n\tlibpcre2-8.so.0 => /lib/aarch64-linux-gnu/libpcre2-8.so.0 (0x0000e381479a0000)\n\tlibssl.so.3 => /lib/aarch64-linux-gnu/libssl.so.3 (0x0000e38147870000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000e38147250000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e38147210000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e38147050000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000e38147d30000)\n\tlibzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000e38146f80000)\n-rw-r--r-- 1 root root 68400 Dec  3 19:29 /usr/lib/nginx/modules/ngx_http_xslt_filter_module-debug.so\n\tlinux-vdso.so.1 (0x0000ed7a5e5f7000)\n\tlibxml2.so.2 => /lib/aarch64-linux-gnu/libxml2.so.2 (0x0000ed7a5e3b0000)\n\tlibxslt.so.1 => /lib/aarch64-linux-gnu/libxslt.so.1 (0x0000ed7a5e350000)\n\tlibexslt.so.0 => /lib/aarch64-linux-gnu/libexslt.so.0 (0x0000ed7a5e310000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ed7a5e150000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000ed7a5e5b0000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ed7a5e110000)\n\tliblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ed7a5e0c0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ed7a5e010000)\n\tlibgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000ed7a5dee0000)\n\tlibgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000ed7a5de90000)\n-rw-r--r-- 1 root root 68400 Dec  3 19:29 /usr/lib/nginx/modules/ngx_http_xslt_filter_module.so\n\tlinux-vdso.so.1 (0x0000e3ade780d000)\n\tlibxml2.so.2 => /lib/aarch64-linux-gnu/libxml2.so.2 (0x0000e3ade75c0000)\n\tlibxslt.so.1 => /lib/aarch64-linux-gnu/libxslt.so.1 (0x0000e3ade7560000)\n\tlibexslt.so.0 => /lib/aarch64-linux-gnu/libexslt.so.0 (0x0000e3ade7520000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000e3ade7360000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000e3ade77c0000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000e3ade7320000)\n\tliblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000e3ade72d0000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000e3ade7220000)\n\tlibgcrypt.so.20 => /lib/aarch64-linux-gnu/libgcrypt.so.20 (0x0000e3ade70f0000)\n\tlibgpg-error.so.0 => /lib/aarch64-linux-gnu/libgpg-error.so.0 (0x0000e3ade70a0000)\n",
+      "stderr": "docker.io/library/nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa: Pulling from library/nginx\nDigest: sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa\nStatus: Image is up to date for nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa\n"
+    },
+    "library/nginx-amd64": {
+      "ref": "docker.io/library/nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+      "cmd": "nginx -V 2>&1\nldd /usr/sbin/nginx\nfor f in /usr/lib/nginx/modules/*xslt*; do if test -f \"$f\"; then ls -l \"$f\"; ldd \"$f\"; fi; done",
+      "exit": 0,
+      "stdout": "nginx version: nginx/1.30.9\nbuilt by gcc 14.2.0 (Debian 14.2.0-19) \nbuilt with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)\nTLS SNI support enabled\nconfigure arguments: --prefix=/etc/nginx --sbin-path=/usr/sbin/nginx --modules-path=/usr/lib/nginx/modules --conf-path=/etc/nginx/nginx.conf --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --pid-path=/run/nginx.pid --lock-path=/run/nginx.lock --http-client-body-temp-path=/var/cache/nginx/client_temp --http-proxy-temp-path=/var/cache/nginx/proxy_temp --http-fastcgi-temp-path=/var/cache/nginx/fastcgi_temp --http-uwsgi-temp-path=/var/cache/nginx/uwsgi_temp --http-scgi-temp-path=/var/cache/nginx/scgi_temp --user=nginx --group=nginx --with-compat --with-file-aio --with-threads --with-http_addition_module --with-http_auth_request_module --with-http_dav_module --with-http_flv_module --with-http_gunzip_module --with-http_gzip_static_module --with-http_mp4_module --with-http_random_index_module --with-http_realip_module --with-http_secure_link_module --with-http_slice_module --with-http_ssl_module --with-http_stub_status_module --with-http_sub_module --with-http_v2_module --with-http_v3_module --with-mail --with-mail_ssl_module --with-stream --with-stream_realip_module --with-stream_ssl_module --with-stream_ssl_preread_module --with-cc-opt='-g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/home/builder/debuild/nginx-1.30.9/debian/debuild-base/nginx-1.30.9=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -Wp,-D_FORTIFY_SOURCE=2 -fPIC' --with-ld-opt='-Wl,-z,relro -Wl,-z,now -Wl,--as-needed -pie'\n\tlibcrypt.so.1 => /lib/x86_64-linux-gnu/libcrypt.so.1 (0x0000004002aab000)\n\tlibpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x0000004002ae7000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x0000004002b96000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000004002ca6000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00000040032e4000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000004003304000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00000040034fa000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000004000000000)\n-rw-r--r-- 1 root root 23400 Dec  3 19:29 /usr/lib/nginx/modules/ngx_http_xslt_filter_module-debug.so\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x0000004002848000)\n\tlibxslt.so.1 => /lib/x86_64-linux-gnu/libxslt.so.1 (0x0000004002a00000)\n\tlibexslt.so.0 => /lib/x86_64-linux-gnu/libexslt.so.0 (0x0000004002a44000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000004002a5c000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000004002c50000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x0000004002c70000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000004002ca3000)\n\tlibgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x0000004002d93000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000004000000000)\n\tlibgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x0000004002f30000)\n-rw-r--r-- 1 root root 23400 Dec  3 19:29 /usr/lib/nginx/modules/ngx_http_xslt_filter_module.so\n\tlibxml2.so.2 => /lib/x86_64-linux-gnu/libxml2.so.2 (0x0000004002848000)\n\tlibxslt.so.1 => /lib/x86_64-linux-gnu/libxslt.so.1 (0x0000004002a00000)\n\tlibexslt.so.0 => /lib/x86_64-linux-gnu/libexslt.so.0 (0x0000004002a44000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000004002a5c000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000004002c50000)\n\tliblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x0000004002c70000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000004002ca3000)\n\tlibgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x0000004002d93000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000004000000000)\n\tlibgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x0000004002f30000)\n",
+      "stderr": "docker.io/library/nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe: Pulling from library/nginx\nDigest: sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe\nStatus: Image is up to date for nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe\n"
+    },
+    "dpage/pgadmin4-arm64": {
+      "ref": "docker.io/dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+      "cmd": "/venv/bin/python3 -I -c 'import importlib.metadata as m,sys;print(sys.version);print({n:[d.version for d in m.distributions(name=n)] for n in (\"urllib3\",\"msgpack\",\"setuptools\",\"pip\")})'\n/venv/bin/python3 -I -c 'import sysconfig,glob; p=sysconfig.get_paths();print(p[\"purelib\"],glob.glob(p[\"stdlib\"]+\"/ensurepip/_bundled/pip*.whl\"))'\n",
+      "exit": 0,
+      "stdout": "3.15.2 (main, Dec  8 2026, 01:28:46) [GCC 15.2.0]\n{'urllib3': ['2.8.0'], 'msgpack': [], 'setuptools': [], 'pip': ['26.2.2']}\n/venv/lib/python3.15/site-packages ['/usr/local/lib/python3.15/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl']\n",
+      "stderr": "docker.io/dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339: Pulling from dpage/pgadmin4\nDigest: sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339\nStatus: Downloaded newer image for dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339\n"
+    },
+    "dpage/pgadmin4-amd64": {
+      "ref": "docker.io/dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+      "cmd": "/venv/bin/python3 -I -c 'import importlib.metadata as m,sys;print(sys.version);print({n:[d.version for d in m.distributions(name=n)] for n in (\"urllib3\",\"msgpack\",\"setuptools\",\"pip\")})'\n/venv/bin/python3 -I -c 'import sysconfig,glob; p=sysconfig.get_paths();print(p[\"purelib\"],glob.glob(p[\"stdlib\"]+\"/ensurepip/_bundled/pip*.whl\"))'\n",
+      "exit": 0,
+      "stdout": "3.15.2 (main, Dec  8 2026, 01:25:18) [GCC 15.2.0]\n{'urllib3': ['2.8.0'], 'msgpack': [], 'setuptools': [], 'pip': ['26.2.2']}\n/venv/lib/python3.15/site-packages ['/usr/local/lib/python3.15/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl']\n",
+      "stderr": "docker.io/dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85: Pulling from dpage/pgadmin4\n19f67fd220be: Pulling fs layer\n5d0dcdf7abf1: Pulling fs layer\n7e05a9e048d5: Pulling fs layer\n5aef6aba36ed: Pulling fs layer\nba08b190c8fe: Pulling fs layer\nb86733fd17b9: Pulling fs layer\nfa8871ab19b6: Pulling fs layer\n0cec95e1c621: Pulling fs layer\na599f9905acb: Pulling fs layer\ne8c7cfb4dacc: Pulling fs layer\n6181d6780519: Pulling fs layer\n5e8f522dd4cd: Pulling fs layer\n185a2d7af12f: Pulling fs layer\n22c98d51a9bf: Pulling fs layer\n9b227f0660a9: Pulling fs layer\n916b0eb93fde: Pulling fs layer\n7e05a9e048d5: Already exists\n6181d6780519: Download complete\n9b227f0660a9: Download complete\n19f67fd220be: Download complete\nb86733fd17b9: Download complete\nfa8871ab19b6: Download complete\n5aef6aba36ed: Download complete\n0cec95e1c621: Download complete\nba08b190c8fe: Download complete\n916b0eb93fde: Download complete\n916b0eb93fde: Pull complete\n0cec95e1c621: Pull complete\n5d0dcdf7abf1: Download complete\n22c98d51a9bf: Download complete\n5e8f522dd4cd: Download complete\ne8c7cfb4dacc: Download complete\ne8c7cfb4dacc: Pull complete\n9b227f0660a9: Pull complete\n22c98d51a9bf: Pull complete\n185a2d7af12f: Download complete\na599f9905acb: Download complete\na599f9905acb: Pull complete\n5aef6aba36ed: Pull complete\n5d0dcdf7abf1: Pull complete\nb86733fd17b9: Pull complete\nfa8871ab19b6: Pull complete\n5e8f522dd4cd: Pull complete\n7e05a9e048d5: Pull complete\n6181d6780519: Pull complete\nba08b190c8fe: Pull complete\n185a2d7af12f: Pull complete\n19f67fd220be: Pull complete\nDigest: sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85\nStatus: Downloaded newer image for dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85\n"
+    },
+    "library/redis-arm64": {
+      "ref": "docker.io/library/redis@sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+      "cmd": "ldd /usr/local/bin/redis-server\nredis-server --version",
+      "exit": 0,
+      "stdout": "\tlinux-vdso.so.1 (0x0000f5b4c32e6000)\n\tlibm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000f5b4c2c20000)\n\tlibzstd.so.1 => /lib/aarch64-linux-gnu/libzstd.so.1 (0x0000f5b4c2b50000)\n\tlibsystemd.so.0 => /lib/aarch64-linux-gnu/libsystemd.so.0 (0x0000f5b4c2a20000)\n\tlibssl.so.3 => /lib/aarch64-linux-gnu/libssl.so.3 (0x0000f5b4c28f0000)\n\tlibcrypto.so.3 => /lib/aarch64-linux-gnu/libcrypto.so.3 (0x0000f5b4c22d0000)\n\tlibc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000f5b4c2110000)\n\t/lib/ld-linux-aarch64.so.1 (0x0000f5b4c32a0000)\n\tlibcap.so.2 => /lib/aarch64-linux-gnu/libcap.so.2 (0x0000f5b4c20e0000)\n\tlibz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000f5b4c20a0000)\nRedis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60\n",
+      "stderr": "docker.io/library/redis@sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24: Pulling from library/redis\nDigest: sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24\nStatus: Downloaded newer image for redis@sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24\n"
+    },
+    "library/redis-amd64": {
+      "ref": "docker.io/library/redis@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+      "cmd": "ldd /usr/local/bin/redis-server\nredis-server --version",
+      "exit": 0,
+      "stdout": "\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000004002fd3000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00000040030c3000)\n\tlibsystemd.so.0 => /lib/x86_64-linux-gnu/libsystemd.so.0 (0x000000400318d000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00000040032a3000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00000040033b3000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00000040039f1000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000004000000000)\n\tlibcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x0000004003be7000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000004003bf3000)\nRedis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=be47412bf08a7a60\n",
+      "stderr": "docker.io/library/redis@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177: Pulling from library/redis\nDigest: sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177\nStatus: Image is up to date for redis@sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177\n<jemalloc>: MADV_DONTNEED does not work (memset will be used instead)\n<jemalloc>: (This is the expected behaviour if you are running under QEMU)\n"
+    }
+  },
+  "u6-negative.log": "G0: existing 58 and six U6 preconnection rejections passed",
+  "u8-negative.log": "12 preconnection refusals",
+  "sbom_archive_sha256": "0ab1595befe9dbbc9881a2e134810218dc4914ffbb81c044401f48ff3722278c",
+  "pgadmin_python_vendor": {
+    "arm64": {
+      "ref": "docker.io/dpage/pgadmin4@sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+      "evidence": {
+        "/usr/local/lib/python3.15/site-packages/pip/_vendor/vendor.txt": {
+          "sha256": "2b44b4bc5b7da9dcda38099dc92c52cc3dda2a714cd189b439c0668401418630",
+          "versions": {
+            "msgpack": "1.1.2",
+            "urllib3": "2.7.0",
+            "setuptools": "70.3.0"
+          }
+        },
+        "/usr/local/lib/python3.15/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl": {
+          "sha256": "2b44b4bc5b7da9dcda38099dc92c52cc3dda2a714cd189b439c0668401418630",
+          "versions": {
+            "msgpack": "1.1.2",
+            "urllib3": "2.7.0",
+            "setuptools": "70.3.0"
+          }
+        }
+      }
+    },
+    "amd64": {
+      "ref": "docker.io/dpage/pgadmin4@sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+      "evidence": {
+        "/usr/local/lib/python3.15/site-packages/pip/_vendor/vendor.txt": {
+          "sha256": "2b44b4bc5b7da9dcda38099dc92c52cc3dda2a714cd189b439c0668401418630",
+          "versions": {
+            "msgpack": "1.1.2",
+            "urllib3": "2.7.0",
+            "setuptools": "70.3.0"
+          }
+        },
+        "/usr/local/lib/python3.15/ensurepip/_bundled/pip-26.2.2-py3-none-any.whl": {
+          "sha256": "2b44b4bc5b7da9dcda38099dc92c52cc3dda2a714cd189b439c0668401418630",
+          "versions": {
+            "msgpack": "1.1.2",
+            "urllib3": "2.7.0",
+            "setuptools": "70.3.0"
+          }
+        }
+      }
+    }
+  },
+  "scanner_command_template": [
+    "trivy",
+    "--cache-dir",
+    "<private cache>",
+    "image",
+    "--image-src",
+    "remote",
+    "--platform",
+    "linux/<arch>",
+    "--skip-db-update",
+    "--skip-java-db-update",
+    "--offline-scan",
+    "--skip-version-check",
+    "--no-progress",
+    "--timeout",
+    "10m",
+    "--parallel",
+    "2",
+    "--scanners",
+    "vuln",
+    "--severity",
+    "HIGH,CRITICAL",
+    "--format",
+    "json",
+    "--output",
+    "<report>",
+    "docker.io/<repo>@<platform manifest>"
+  ],
+  "execution_sha256": {
+    "scan.py": "7038ad2e0c698ddd88d3f4fea21ae3b596323c19976ac105b4c610fa6e002eb2",
+    "package.py": "467851ea441e2258f2fd093c882dbd9503d9451fc2fe2a2f6f2b2eb1978f514b",
+    "runtime.py": "1fd1f3f5921066bf67238f84e96514e16aa0a396674ffaaedf20de5e01f365bb",
+    "registries.py": "4c701138a740760b449c703036be0fdb35cce8131f9c6a765251d21b79d8c574",
+    "product.py": "b8a43292e9f77d52297922431d9138f26ae910af124988f632d0d55820827889",
+    "binaries.py": "83e2e80fbda7dc4898ae64efd8f13244df4bf0197e1498ea2a300c979cc9f53c",
+    "vendor.py": "0647af3844f5cf16ab5621c716dc29bfa095d9c59189ca20e9e35e01ac7bced7"
+  }
+}

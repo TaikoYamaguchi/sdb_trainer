@@ -1,0 +1,2173 @@
+{
+  "reviewer": "/root/hosted",
+  "scope": "Stock Nginx writer and pgAdmin historical rollback applicability",
+  "plan": "accb441e140757e937a2725db574e62e96acda25",
+  "plan_sha256": "5254ae13ad5a10d2e0116a24ce4a64d937065ca1fba10edc4a509bac031144cc",
+  "checked_utc": "2026-12-12T08:08:14.661487+00:00",
+  "g0": [
+    [
+      "u6-negative.log",
+      "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "G0: existing 58 and six U6 preconnection rejections passed"
+    ],
+    [
+      "u8-negative.log",
+      "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "12 preconnection refusals"
+    ]
+  ],
+  "new_registry_sha256": "f27ca97412e165414bf8521ec162e43f5350fcb5257971225c5b78d57f9ac031",
+  "nginx": {
+    "94bde50354d2527022b13aa24a3634650bbc0d65": {
+      "fixture_base": "095cd47410cf87eca05cdbf60067c4125db85e38",
+      "source_commit": "94bde50354d2527022b13aa24a3634650bbc0d65",
+      "stock_version": "1.30.9",
+      "host_arch": "arm64",
+      "source_sha256": {
+        "nginx/nginx.conf": "35b7c81d7cf3e548e7bb68c72392fe960c5216612562b07f91f1447da78d075a",
+        "nginx/start.sh": "9a873c66a85ed37e22d4bc171f7bb2847274b9ae55a9998615059e79c4ef905a",
+        "logstash/logstash.conf": "a10c7de1c3e1dbe00f3f62bc422e8233b298f3f5a437543556ae4fd11ba62b79",
+        "scripts/u8_rehearsal.py": "f98341b4a8f4ca491b30bf254f6f8c1f340bcd4d8f573c15a5f7134d3054824c"
+      },
+      "plan_sha256": "d54754230937dc65b5fd433d68fe2597a2835b6c9284beba36fbefed49f16670",
+      "probe_sha256": "62424886a44c7377546a6e7949b1eabc5de938ee5f7b8598069edfb668d46e01",
+      "server_sha256": "630c0e1e282467db91ed025d8446089d816b5cb10550bfc0092d879558795f6d",
+      "platforms": [
+        {
+          "server_identity": "aarch64\nnginx version: nginx/1.30.9\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781467",
+            "/var/log/nginx/access.log 0:0 644 4781485",
+            "/var/log/nginx/access-u8.log 0:0 644 4781567"
+          ],
+          "docker_image_id": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+          "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "arch": "arm64",
+          "image": "nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+          "platform": {
+            "manifest": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+            "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576",
+              "sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208",
+              "sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9",
+              "sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56",
+              "sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2",
+              "sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:b0c1ef7db0c92e87ce170e6ac067da0cf54b03192ba84116584e61024aa8161e",
+              "sha256:4176fcdd232d41a882c64a9ce40652cc3c1c4d185d2ed80922e829117a0e932a",
+              "sha256:1b13fdb207dc239fb31b4d7c57a7bb17717e44e09745fbb874dc38159f8a126e",
+              "sha256:afbd9e625b1b2e21c551b6d7b9061f9945a4e2c4ee6a9edc78fca518e857245f",
+              "sha256:306e5feaf4353e69ba9fa1e051c30e6ba1177717c9747c5ecf468bc4da1f1244",
+              "sha256:dab7da1a07b1450f0c2126ca315001e09d8784d54713b5c8a898fc66ab0e1336"
+            ]
+          },
+          "volume": "supero_u9_log_vol_067d35caa324a0f1",
+          "container_ids": [
+            "aec0028d385b16c37641ee1a460a7c7fb82e009dea7029abe85a8ebb75c69cd8",
+            "e7196e4d2e7ae0c5cf8837a3771c52c75593c500bae07547beaf379e6f155222"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "41bde0cc18633ff164fa841b287683e6",
+            "7fc88e74432bd03b3f6fa80e785eed82",
+            "d5ab14e9b0c0e68c253c8d01f30befc5",
+            "4cd0905b2d5891b038e605bca937e596",
+            "5c95577e618837ad83daa068f7572757",
+            "2ec419a9b7c392e6a47bae0f954d9056",
+            "14c9c791983bf455d58b1113a5535cb6",
+            "ae649b431d6c0d47bd3ee12dac5f2fd6"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "20c7a25571feeeaac521feacd3db9d3b65fbb934ffb5fb6ad20e9a67db925538",
+            "e64f628c6cbd4a38106a014d76cf95aef9f0607ec584fea557448696c8df7b2b"
+          ],
+          "final_sha256": [
+            "cc644c87ac44fc28d7d521fae56f226234e8278c449bde0b843bd13e9e353468",
+            "f47dc8808d53f66a1c22cae4c9599a1cbcd22932f266974ebee4e57ea0a70bff"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:49 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 41bde0cc18633ff164fa841b287683e6",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 7fc88e74432bd03b3f6fa80e785eed82",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d5ab14e9b0c0e68c253c8d01f30befc5",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 4cd0905b2d5891b038e605bca937e596",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 5c95577e618837ad83daa068f7572757",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 2ec419a9b7c392e6a47bae0f954d9056",
+              "127.0.0.1 - - [12/Dec/2026:08:07:48 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" 14c9c791983bf455d58b1113a5535cb6",
+              "127.0.0.1 - - [12/Dec/2026:08:07:49 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" ae649b431d6c0d47bd3ee12dac5f2fd6"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "aec0028d385b16c37641ee1a460a7c7fb82e009dea7029abe85a8ebb75c69cd8": [
+              [
+                "create",
+                1797062867908213008
+              ],
+              [
+                "start",
+                1797062868075259045
+              ],
+              [
+                "die",
+                1797062868650207806
+              ],
+              [
+                "destroy",
+                1797062868730120897
+              ]
+            ],
+            "e7196e4d2e7ae0c5cf8837a3771c52c75593c500bae07547beaf379e6f155222": [
+              [
+                "create",
+                1797062869009554303
+              ],
+              [
+                "start",
+                1797062869204467983
+              ],
+              [
+                "die",
+                1797062869881812700
+              ],
+              [
+                "destroy",
+                1797062869930798293
+              ]
+            ]
+          }
+        },
+        {
+          "server_identity": "x86_64\nnginx version: nginx/1.30.9\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781464",
+            "/var/log/nginx/access.log 0:0 644 4781481",
+            "/var/log/nginx/access-u8.log 0:0 644 4781484"
+          ],
+          "docker_image_id": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+          "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "arch": "amd64",
+          "image": "nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+          "platform": {
+            "manifest": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+            "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:39d2a78d3af1ca60c2329913b89efa9cc48c447b215fa2ead25da149e27b4b7c",
+              "sha256:408618bce41ec07492ef808d6cf57a01c68c4abc89dbea867131fc9310f017a3",
+              "sha256:10c301c772ab19ada05237d30a91dccd10b185749483351edef5d5bcd42db051",
+              "sha256:982fec0f49ad73533d75683bef583323f89085eaf59735b22671db8d8c16dde4",
+              "sha256:339df8b898288f3706e43f9fcfbd92c36283ebc2d948e7b616efba54159c26ed",
+              "sha256:bb6940a170b8accd89064e1e324ff8c115d287a4f231b6f90a671a4d352ab372"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:b4bc404844d31c020a73aa1272a2ffc798e1e052c6f2da973048fdb884b6f7e5",
+              "sha256:d6f7565d8e5a7f6ed7a6bacb6c30d5001db483fcd8e7b88d921e51e893c0a0c8",
+              "sha256:ad760732d14276a244ea9b713570d6c98b68e55dea933c1465e16ce82feac5f3",
+              "sha256:c7115cecb0dfc07a363e4f353ef060f01a63f52840a8e84f1c358bdb91a38bf0",
+              "sha256:7d4632201138eaec5cea3a8356fedb97a8e72162af7971df4febe44fbd103b5c",
+              "sha256:6064fe0f7cadc2e2eb9eb5d46ff3ab8970dcfc9cac072c218fc98d28d0acee40"
+            ]
+          },
+          "volume": "supero_u9_log_vol_dba0b10f8070e4ef",
+          "container_ids": [
+            "fca0543ae612fa988c30e3312671848d411a714f50bdddf064a5aed522125f10",
+            "31fb73134d4e6639e851ecd2b8dccf108ff62264e7cc0c165aba82acf5f532fd"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "1dac44e44aaeb92f7763c9fa4a8c3ab1",
+            "d80d2807b594bd9ca6e18b6587c69d46",
+            "a8378a31fbf1686c0d9fa6a66bc4cd04",
+            "f720d421939a410568dc54388af4ea60",
+            "d70dce7d4c06ba36756c7a02b1c24595",
+            "03ed6138b9b20e0a130db3761c3bbaa1",
+            "9a6463c1a67a45d57ccfee152f8c8f06",
+            "fdd217f32cf59ae863a9932d3577aee0"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "45e12e60667b5b81f72727a9d2148d6153fe67276ccb4ce85b69d058914b3689",
+            "9710ddf335eb7af7b2487c889d34e64d92c9a34100167922f061d93ea009c498"
+          ],
+          "final_sha256": [
+            "71c9af1e71ed0ff73d2e0cd246655d158f16ae2b9f3e250688c9d5499e035592",
+            "5c66433425d544a25e4fcf2daaf595c5a807fd092bbf8c0f4d98c329bd3ddd4d"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:54 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 1dac44e44aaeb92f7763c9fa4a8c3ab1",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d80d2807b594bd9ca6e18b6587c69d46",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" a8378a31fbf1686c0d9fa6a66bc4cd04",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" f720d421939a410568dc54388af4ea60",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d70dce7d4c06ba36756c7a02b1c24595",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 03ed6138b9b20e0a130db3761c3bbaa1",
+              "127.0.0.1 - - [12/Dec/2026:08:07:53 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" 9a6463c1a67a45d57ccfee152f8c8f06",
+              "127.0.0.1 - - [12/Dec/2026:08:07:54 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" fdd217f32cf59ae863a9932d3577aee0"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "fca0543ae612fa988c30e3312671848d411a714f50bdddf064a5aed522125f10": [
+              [
+                "create",
+                1797062871860001406
+              ],
+              [
+                "start",
+                1797062872047960705
+              ],
+              [
+                "die",
+                1797062873468799753
+              ],
+              [
+                "destroy",
+                1797062873572593263
+              ]
+            ],
+            "31fb73134d4e6639e851ecd2b8dccf108ff62264e7cc0c165aba82acf5f532fd": [
+              [
+                "create",
+                1797062873806637435
+              ],
+              [
+                "start",
+                1797062873990066731
+              ],
+              [
+                "die",
+                1797062875092823593
+              ],
+              [
+                "destroy",
+                1797062875151645910
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "29ea4d45ef03a39624a98174642b8bd9da082c42": {
+      "fixture_base": "095cd47410cf87eca05cdbf60067c4125db85e38",
+      "source_commit": "29ea4d45ef03a39624a98174642b8bd9da082c42",
+      "stock_version": "1.30.8",
+      "host_arch": "arm64",
+      "source_sha256": {
+        "nginx/nginx.conf": "35b7c81d7cf3e548e7bb68c72392fe960c5216612562b07f91f1447da78d075a",
+        "nginx/start.sh": "9a873c66a85ed37e22d4bc171f7bb2847274b9ae55a9998615059e79c4ef905a",
+        "logstash/logstash.conf": "a10c7de1c3e1dbe00f3f62bc422e8233b298f3f5a437543556ae4fd11ba62b79",
+        "scripts/u8_rehearsal.py": "f98341b4a8f4ca491b30bf254f6f8c1f340bcd4d8f573c15a5f7134d3054824c"
+      },
+      "plan_sha256": "d54754230937dc65b5fd433d68fe2597a2835b6c9284beba36fbefed49f16670",
+      "probe_sha256": "62424886a44c7377546a6e7949b1eabc5de938ee5f7b8598069edfb668d46e01",
+      "server_sha256": "630c0e1e282467db91ed025d8446089d816b5cb10550bfc0092d879558795f6d",
+      "platforms": [
+        {
+          "server_identity": "aarch64\nnginx version: nginx/1.30.8\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781446",
+            "/var/log/nginx/access.log 0:0 644 4781483",
+            "/var/log/nginx/access-u8.log 0:0 644 4781484"
+          ],
+          "docker_image_id": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+          "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+          "arch": "arm64",
+          "image": "nginx@sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+          "platform": {
+            "manifest": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+            "config": "sha256:bf39b7f1563696c015b37c33ae7a255e9a50f18af9b0dae0e1fdd6d21521dfbf",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:950660913f465bdfb00f621ca6d1ebde5da827d14c2d868be8cf1d362e316280",
+              "sha256:a1499c615a268e1b40d0e9366abf8966220c00a5d5a31f1d2c46ec02b7477073",
+              "sha256:fdad5df7afeab5c72c1da47f5fc633bd18214369f3d376fa2d948a6479b92a15",
+              "sha256:94acc79955d9d57580dd129e35fdb8e2ab6cf35b97c0791f36c62aed92a47ffc",
+              "sha256:38f09f93c48b0d8e0728f81be12c118a868e02c5d29f9f87b97578c27f15e927",
+              "sha256:80c549134d00c16973bf355c4d83ea7cf09b4f492dfb939fffcc85cd5dc14777"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:00f9afed7808b16adda35bd59b7fa34871f691d438d7597d69afb9c7b6642f19",
+              "sha256:d10ba1401ea92d20fcaaa632690e439a61b44359527ea07528645f7463b174f3",
+              "sha256:fdcafad1b18963f063936e7eb12c5e5af9f8e631c9000afd2eb5559f2d25e6ae",
+              "sha256:bb4de9698a74d9a3f84f51285ec9234f0aa9f19d3720f3fccb25bbbcab1d9913",
+              "sha256:5fe45803a496258abf2b35dc0dea0dc38e0b9d4827f1cb28dfd79835d9a6141a",
+              "sha256:781790ee13eccd2d55ad04116b9a3537d1799cffb19eae8adea20c53ccd347dc"
+            ]
+          },
+          "volume": "supero_u9_log_vol_6b698e5b53fccceb",
+          "container_ids": [
+            "3ee4f037e97ce8173bcba88cf6085613eaff210a7e7d91614e176c0c4e5ef201",
+            "6fde0acb97f2227ab14f0f68d4c99a57ea208a08eda7ba5562987cc2d8bed1db"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "74c01c9388ec805ea8018d8a94dbb2c3",
+            "98d4b7a3f53ba7c6b75a81da7f903256",
+            "5b12b42da9a95bfe4de972924707b138",
+            "8ac07ff66f61b193b8b6ffe0cac9cb34",
+            "84b4b8a0f3a546b3540d4eed0093ac37",
+            "227b05b2fb743f47faadcb2b9a4d8dd4",
+            "af2b9132ca5eaca7247f58904d841758",
+            "372f2d13f75d6ae0fde5b02fac3dc085"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "e44f87db788745cffcc18cc06745c2cf101d419184d30e2d0c3f26f789391766",
+            "7849df6edef7a0e89f27d0124fcd7ab3ca5759733f2893483c0f9e8e094e9404"
+          ],
+          "final_sha256": [
+            "59f411f0a19f13ba7966b75c975420bbe3cf08c46f95b498314167bc5cc20125",
+            "d2160810fa8ff71e97e3f178667abeaf76e5733ee98b8a747dfa92292c6b8510"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:01 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 74c01c9388ec805ea8018d8a94dbb2c3",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 98d4b7a3f53ba7c6b75a81da7f903256",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 5b12b42da9a95bfe4de972924707b138",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 8ac07ff66f61b193b8b6ffe0cac9cb34",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 84b4b8a0f3a546b3540d4eed0093ac37",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 227b05b2fb743f47faadcb2b9a4d8dd4",
+              "127.0.0.1 - - [12/Dec/2026:08:08:00 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" af2b9132ca5eaca7247f58904d841758",
+              "127.0.0.1 - - [12/Dec/2026:08:08:01 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 372f2d13f75d6ae0fde5b02fac3dc085"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "3ee4f037e97ce8173bcba88cf6085613eaff210a7e7d91614e176c0c4e5ef201": [
+              [
+                "create",
+                1797062879492513261
+              ],
+              [
+                "start",
+                1797062879663325161
+              ],
+              [
+                "die",
+                1797062880243099514
+              ],
+              [
+                "destroy",
+                1797062880325667088
+              ]
+            ],
+            "6fde0acb97f2227ab14f0f68d4c99a57ea208a08eda7ba5562987cc2d8bed1db": [
+              [
+                "create",
+                1797062880547796846
+              ],
+              [
+                "start",
+                1797062880739865402
+              ],
+              [
+                "die",
+                1797062881308540769
+              ],
+              [
+                "destroy",
+                1797062881341388770
+              ]
+            ]
+          }
+        },
+        {
+          "server_identity": "x86_64\nnginx version: nginx/1.30.8\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781446",
+            "/var/log/nginx/access.log 0:0 644 4781476",
+            "/var/log/nginx/access-u8.log 0:0 644 4781483"
+          ],
+          "docker_image_id": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+          "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+          "arch": "amd64",
+          "image": "nginx@sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+          "platform": {
+            "manifest": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+            "config": "sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:6ceef181c6145b27e864df5db732bcd9c1158bac884a90edda00be8d3b198923",
+              "sha256:2aa14e7b2c461a6bbcbc9129ec499c564291b64972e680ef7f94d57a0c07ed8e",
+              "sha256:ee1d33bfeafb03647646c943d303ca3962d66353876f36cc60a279074e586b29",
+              "sha256:3228aab0b81dbbfdf28db9cc1d3b74c85dedf6290d8d2f3bb7ca21170d1380b2",
+              "sha256:6666119ed60630ef702be4ba4ecf472fa7479206fec559d9f360376214f3dbe7",
+              "sha256:8dca759e8d6f162ae92b15c3298cc79da8c841f3c75f8484bd6f1cccb6c0984a"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:4c3e40c776725dadd1875e0023923ad96879625601a23d82f710601ebdaa210e",
+              "sha256:7711be587602f29f493df782e303f811781c2432d23ab9eb7ae99953a691b8ed",
+              "sha256:6fdd5b30ba1364b0ea6e45062654ccf82043e2219cc3d9131816c3d4cfd7eb85",
+              "sha256:efe4b5845070d233e6e7bd506b7d981da37c6cd514e0495946ccdf00ae3f86f6",
+              "sha256:8f757d53ab7e22f2c3a306808b8d6fdd30cc9eaff7ea102d33e3dd36be1892c0",
+              "sha256:c3c11fab5514debc7555e7cf50ab98b43b939b0073b071d7dff982195fc90c6c"
+            ]
+          },
+          "volume": "supero_u9_log_vol_acca25b180170acf",
+          "container_ids": [
+            "3ee16c6d5bba542e5fa1a43bcf391dc2d0b81eee231b7f0a826a31d3dd7e85ed",
+            "b684118106b336af18963fa6e43c18a1b42812df4b3ab08eeb670d026bd7860d"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "f10ad2eaef237de33cd159fdc59aef50",
+            "a0b0f611b6157fcdb488ccd77dbac30f",
+            "d57cd10b77d565ae2f2d18da3dbcd078",
+            "b72afacea24a4f0fd7e3e9bd8fa9d665",
+            "aaa71fcf0cf29bd88b850b6ccc265ccb",
+            "acd370ec066cd72e104cd029e97f1e24",
+            "cd7f7d3cfb490fdcfc77dde9db046b2e",
+            "bb6f50fac2c322e1f2b21bd238f2d719"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "6fd3840464006de42a3b5188ea44a84f951cd34873e239d58bf9de9fb8a10865",
+            "9d91dffbbc120cdcdbd703746e5a1534842d8eba65e7f9344966b765c67ffca7"
+          ],
+          "final_sha256": [
+            "aef3a0fedd73964192388d6d48aef9489aeb9c906d747e8f7797cd09de87afd0",
+            "22ccf2f733b1e7392a1f10518512bf3a88d3999039715509da9cd9632a82590f"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:08:06 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" f10ad2eaef237de33cd159fdc59aef50",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" a0b0f611b6157fcdb488ccd77dbac30f",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d57cd10b77d565ae2f2d18da3dbcd078",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" b72afacea24a4f0fd7e3e9bd8fa9d665",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" aaa71fcf0cf29bd88b850b6ccc265ccb",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" acd370ec066cd72e104cd029e97f1e24",
+              "127.0.0.1 - - [12/Dec/2026:08:08:04 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" cd7f7d3cfb490fdcfc77dde9db046b2e",
+              "127.0.0.1 - - [12/Dec/2026:08:08:06 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" bb6f50fac2c322e1f2b21bd238f2d719"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "3ee16c6d5bba542e5fa1a43bcf391dc2d0b81eee231b7f0a826a31d3dd7e85ed": [
+              [
+                "create",
+                1797062883049580499
+              ],
+              [
+                "start",
+                1797062883237375768
+              ],
+              [
+                "die",
+                1797062884725477858
+              ],
+              [
+                "destroy",
+                1797062884804039586
+              ]
+            ],
+            "b684118106b336af18963fa6e43c18a1b42812df4b3ab08eeb670d026bd7860d": [
+              [
+                "create",
+                1797062885068131210
+              ],
+              [
+                "start",
+                1797062885279291838
+              ],
+              [
+                "die",
+                1797062886374068387
+              ],
+              [
+                "destroy",
+                1797062886403721479
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "ad41a483e1939ac271797cbeb6b9925024ca07c1": {
+      "fixture_base": "095cd47410cf87eca05cdbf60067c4125db85e38",
+      "source_commit": "ad41a483e1939ac271797cbeb6b9925024ca07c1",
+      "stock_version": "1.30.9",
+      "host_arch": "arm64",
+      "source_sha256": {
+        "nginx/nginx.conf": "35b7c81d7cf3e548e7bb68c72392fe960c5216612562b07f91f1447da78d075a",
+        "nginx/start.sh": "9a873c66a85ed37e22d4bc171f7bb2847274b9ae55a9998615059e79c4ef905a",
+        "logstash/logstash.conf": "a10c7de1c3e1dbe00f3f62bc422e8233b298f3f5a437543556ae4fd11ba62b79",
+        "scripts/u8_rehearsal.py": "f98341b4a8f4ca491b30bf254f6f8c1f340bcd4d8f573c15a5f7134d3054824c"
+      },
+      "plan_sha256": "d54754230937dc65b5fd433d68fe2597a2835b6c9284beba36fbefed49f16670",
+      "probe_sha256": "62424886a44c7377546a6e7949b1eabc5de938ee5f7b8598069edfb668d46e01",
+      "server_sha256": "630c0e1e282467db91ed025d8446089d816b5cb10550bfc0092d879558795f6d",
+      "platforms": [
+        {
+          "server_identity": "aarch64\nnginx version: nginx/1.30.9\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781459",
+            "/var/log/nginx/access.log 0:0 644 4781466",
+            "/var/log/nginx/access-u8.log 0:0 644 4781464"
+          ],
+          "docker_image_id": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+          "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "arch": "arm64",
+          "image": "nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+          "platform": {
+            "manifest": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+            "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+            "layer_digests": [
+              "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+              "sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576",
+              "sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208",
+              "sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9",
+              "sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56",
+              "sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2",
+              "sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+              "sha256:b0c1ef7db0c92e87ce170e6ac067da0cf54b03192ba84116584e61024aa8161e",
+              "sha256:4176fcdd232d41a882c64a9ce40652cc3c1c4d185d2ed80922e829117a0e932a",
+              "sha256:1b13fdb207dc239fb31b4d7c57a7bb17717e44e09745fbb874dc38159f8a126e",
+              "sha256:afbd9e625b1b2e21c551b6d7b9061f9945a4e2c4ee6a9edc78fca518e857245f",
+              "sha256:306e5feaf4353e69ba9fa1e051c30e6ba1177717c9747c5ecf468bc4da1f1244",
+              "sha256:dab7da1a07b1450f0c2126ca315001e09d8784d54713b5c8a898fc66ab0e1336"
+            ]
+          },
+          "volume": "supero_u9_log_vol_a09f1e8942b099ca",
+          "container_ids": [
+            "5af24bee4f8614174726f409bcb56e8cdb9db242ebbb102cafccbe22e29dac97",
+            "c6cd3894a7e914cc976b72b55ccbeb7030794655ee5a02b0bb05fc2e956ddd79"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "c53b5f77ddc8d7662c240db43ae2041d",
+            "18a6681d75c87517842915a17b144834",
+            "dbed160873852fa2ff93b944ae2004a2",
+            "7d40a7a21adfda4e5fa6538628b55d6c",
+            "bb67105576ed91a745cb12102946dc46",
+            "785d7ec0db0b53ff72e743decfb0c5a7",
+            "29a55d2cf2f68ff81fd3531be804a276",
+            "9407bbe93e8b8d2ec453f3ba0910df20"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "1560d8ff682c6024f681a4156ec33ba1c6a6f4c1d8cd7dc680b40649f26c729b",
+            "2cd48b8b488fd398cce648d33f96facde9099841e5ace8e8539cefc2c2bc6ca6"
+          ],
+          "final_sha256": [
+            "fb09a1003d6620de2d4aabb990fa767f3cfef359afe182f3ee3dbc6322e78ecb",
+            "1f769a8d6bbe7b46c76883d532b8dcf09c7f893587fde464ee57ba346085edd0"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:34 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" c53b5f77ddc8d7662c240db43ae2041d",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 18a6681d75c87517842915a17b144834",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" dbed160873852fa2ff93b944ae2004a2",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 7d40a7a21adfda4e5fa6538628b55d6c",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" bb67105576ed91a745cb12102946dc46",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 785d7ec0db0b53ff72e743decfb0c5a7",
+              "127.0.0.1 - - [12/Dec/2026:08:07:32 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" 29a55d2cf2f68ff81fd3531be804a276",
+              "127.0.0.1 - - [12/Dec/2026:08:07:34 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 9407bbe93e8b8d2ec453f3ba0910df20"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "5af24bee4f8614174726f409bcb56e8cdb9db242ebbb102cafccbe22e29dac97": [
+              [
+                "create",
+                1797062851628383128
+              ],
+              [
+                "start",
+                1797062851903607002
+              ],
+              [
+                "die",
+                1797062852854540735
+              ],
+              [
+                "destroy",
+                1797062852990365061
+              ]
+            ],
+            "c6cd3894a7e914cc976b72b55ccbeb7030794655ee5a02b0bb05fc2e956ddd79": [
+              [
+                "create",
+                1797062853397635193
+              ],
+              [
+                "start",
+                1797062853658283771
+              ],
+              [
+                "die",
+                1797062854451545079
+              ],
+              [
+                "destroy",
+                1797062854911103363
+              ]
+            ]
+          }
+        },
+        {
+          "server_identity": "x86_64\nnginx version: nginx/1.30.9\nPRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.8\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781459",
+            "/var/log/nginx/access.log 0:0 644 4781464",
+            "/var/log/nginx/access-u8.log 0:0 644 4781466"
+          ],
+          "docker_image_id": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+          "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+          "arch": "amd64",
+          "image": "nginx@sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+          "platform": {
+            "manifest": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+            "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+            "layer_digests": [
+              "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+              "sha256:39d2a78d3af1ca60c2329913b89efa9cc48c447b215fa2ead25da149e27b4b7c",
+              "sha256:408618bce41ec07492ef808d6cf57a01c68c4abc89dbea867131fc9310f017a3",
+              "sha256:10c301c772ab19ada05237d30a91dccd10b185749483351edef5d5bcd42db051",
+              "sha256:982fec0f49ad73533d75683bef583323f89085eaf59735b22671db8d8c16dde4",
+              "sha256:339df8b898288f3706e43f9fcfbd92c36283ebc2d948e7b616efba54159c26ed",
+              "sha256:bb6940a170b8accd89064e1e324ff8c115d287a4f231b6f90a671a4d352ab372"
+            ],
+            "rootfs_diff_ids": [
+              "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+              "sha256:b4bc404844d31c020a73aa1272a2ffc798e1e052c6f2da973048fdb884b6f7e5",
+              "sha256:d6f7565d8e5a7f6ed7a6bacb6c30d5001db483fcd8e7b88d921e51e893c0a0c8",
+              "sha256:ad760732d14276a244ea9b713570d6c98b68e55dea933c1465e16ce82feac5f3",
+              "sha256:c7115cecb0dfc07a363e4f353ef060f01a63f52840a8e84f1c358bdb91a38bf0",
+              "sha256:7d4632201138eaec5cea3a8356fedb97a8e72162af7971df4febe44fbd103b5c",
+              "sha256:6064fe0f7cadc2e2eb9eb5d46ff3ab8970dcfc9cac072c218fc98d28d0acee40"
+            ]
+          },
+          "volume": "supero_u9_log_vol_6eda3035d409f9de",
+          "container_ids": [
+            "f3d93f20ac739964f69b2ce3cc3619231651d62a22adee7c067cdc2902bf7769",
+            "ba4b194daf58f103f4f1e0bbf0136c1279e7219ec342ca25ee573363ce39c339"
+          ],
+          "requests": [
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/first",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            },
+            {
+              "path": "/fixture/missing",
+              "status": 404,
+              "size": 7,
+              "body_sha256": "7925d3e9a9613a093e5eb4054b32aa39de910d2b03ba7e8046c3b4550b8de1e4"
+            },
+            {
+              "path": "/fixture/recreated",
+              "status": 200,
+              "size": 10,
+              "body_sha256": "3c63e9e169db3116a3363fb90d6a435ad08b98aaa39e94e1578ac14416d04d0c"
+            }
+          ],
+          "ids": [
+            "d03987eb99ce8fc01147892377b279b6",
+            "f6143386b3de7a307dcb357dd913c239",
+            "d336a68fe165784333ba67c019401904",
+            "3f86d586d6a63acac3b5df6015538f12",
+            "f921675d189eaf61e0daf0a0288a1f5b",
+            "43f9ab7b162446dcdf3168f22cf0bf35",
+            "4962cb4e65abffc9759e5378b8742af9",
+            "81d1a12ba171b7579c3d56f24974de0c"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "initial_sha256": [
+            "6cd5516498addf77edacf1431d30c27ab203d0731050d12bd7edb5204c8f4b40",
+            "89a0b9230e31e17c23099641e4229039ae0b0b761c1a95f711146dd52360c98b"
+          ],
+          "final_sha256": [
+            "35a331a22e86a51fb51ddb67f516a5d5f660294257ce9137a4b168b385fa62ba",
+            "f99844bfa9f35c80f865c2bb345526cf1765a62d8a46b9f387625bc098715ac3"
+          ],
+          "network": "none",
+          "clean_first_exit": 0,
+          "cleanup": true,
+          "raw_final_lines": {
+            "legacy": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\"",
+              "127.0.0.1 - - [12/Dec/2026:08:07:41 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\""
+            ],
+            "identified": [
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d03987eb99ce8fc01147892377b279b6",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" f6143386b3de7a307dcb357dd913c239",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" d336a68fe165784333ba67c019401904",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 3f86d586d6a63acac3b5df6015538f12",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" f921675d189eaf61e0daf0a0288a1f5b",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/first HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 43f9ab7b162446dcdf3168f22cf0bf35",
+              "127.0.0.1 - - [12/Dec/2026:08:07:39 +0000] \"GET /fixture/missing HTTP/1.1\" 404 7 \"-\" \"-\" \"127.0.0.1\" 4962cb4e65abffc9759e5378b8742af9",
+              "127.0.0.1 - - [12/Dec/2026:08:07:41 +0000] \"GET /fixture/recreated HTTP/1.1\" 200 10 \"-\" \"-\" \"127.0.0.1\" 81d1a12ba171b7579c3d56f24974de0c"
+            ]
+          },
+          "docker_lifecycle_events": {
+            "f3d93f20ac739964f69b2ce3cc3619231651d62a22adee7c067cdc2902bf7769": [
+              [
+                "create",
+                1797062858023499901
+              ],
+              [
+                "start",
+                1797062858367284683
+              ],
+              [
+                "die",
+                1797062859883215757
+              ],
+              [
+                "destroy",
+                1797062860002728414
+              ]
+            ],
+            "ba4b194daf58f103f4f1e0bbf0136c1279e7219ec342ca25ee573363ce39c339": [
+              [
+                "create",
+                1797062860350064731
+              ],
+              [
+                "start",
+                1797062860725799985
+              ],
+              [
+                "die",
+                1797062862315850096
+              ],
+              [
+                "destroy",
+                1797062862359454451
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "admin": {
+    "original": {
+      "source_revision": "4ab33ae6338b98646382c72388f214e4b96ad91a",
+      "receipt_sha256": "5e18d775d8bd69813fb7f503a1876cd122705164a05c6df7fdfa7c6041a15f87",
+      "old": "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "new": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "wrapper_sha256": "25414ca4a992b7bcd9732a819fb7014ee90085888ecb5d86a76f349d439ffd01",
+      "fields": [
+        "host",
+        "id",
+        "maintenance_db",
+        "name",
+        "port",
+        "servergroup_id",
+        "user_id",
+        "username"
+      ],
+      "source_and_candidate_untouched": true,
+      "rows": [
+        {
+          "original": 1
+        },
+        {
+          "new": 2,
+          "original": 1
+        },
+        {
+          "new": 2,
+          "original": 1
+        }
+      ],
+      "schema": [
+        53,
+        56,
+        53
+      ],
+      "reconciliations": 2,
+      "restart": true,
+      "store_sha256": [
+        "04b46b91cc01633f1bcebd13292324f26113db99bbbcd2b83fe9182cabf1d1b9",
+        "78ebd9d94d338484e29d54fc3c71fca9387d2653755e86e5f9c3cb6bc97e139e",
+        "0bdd58a778a32c990e496371c8e058071a69287337246b14d5e01372265f2eb3"
+      ],
+      "restored_fields": [
+        {
+          "id": 1,
+          "name": "fixture-bd030107f1473c2b-original",
+          "host": "example.invalid",
+          "port": 5432,
+          "maintenance_db": "fixture",
+          "username": "fixture",
+          "servergroup_id": 1,
+          "user_id": 1
+        },
+        {
+          "id": 2,
+          "name": "fixture-bd030107f1473c2b-new",
+          "host": "example.invalid",
+          "port": 5432,
+          "maintenance_db": "fixture",
+          "username": "fixture",
+          "servergroup_id": 1,
+          "user_id": 1
+        }
+      ],
+      "sentinel_verified": true
+    },
+    "independent": {
+      "source_revision": "4ab33ae6338b98646382c72388f214e4b96ad91a",
+      "receipt_sha256": "556fc99d560354bfe38e673ecdba7bb60d3804e8855e73ee72166c35f222e68f",
+      "old": "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "new": "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "wrapper_sha256": "25414ca4a992b7bcd9732a819fb7014ee90085888ecb5d86a76f349d439ffd01",
+      "fields": [
+        "host",
+        "id",
+        "maintenance_db",
+        "name",
+        "port",
+        "servergroup_id",
+        "user_id",
+        "username"
+      ],
+      "source_and_candidate_untouched": true,
+      "rows": [
+        {
+          "original": 1
+        },
+        {
+          "new": 2,
+          "original": 1
+        },
+        {
+          "new": 2,
+          "original": 1
+        }
+      ],
+      "schema": [
+        53,
+        56,
+        53
+      ],
+      "reconciliations": 2,
+      "restart": true,
+      "store_sha256": [
+        "b091cd2191e23c7cffa72e351fc31bf9b7f89142dadf7cd9e5b86e67c0c01b6c",
+        "47d46309a93d1dbd6acebadd5ae0630209c83ada65c93309fc1e7c7cd9f67ac8",
+        "a22b2059ee1e23837788c6450fc20e6e7f889ea07fc03e0e23c63139765097de"
+      ],
+      "restored_fields": [
+        {
+          "id": 1,
+          "name": "fixture-c23bf64da7164f39-original",
+          "host": "example.invalid",
+          "port": 5432,
+          "maintenance_db": "fixture",
+          "username": "fixture",
+          "servergroup_id": 1,
+          "user_id": 1
+        },
+        {
+          "id": 2,
+          "name": "fixture-c23bf64da7164f39-new",
+          "host": "example.invalid",
+          "port": 5432,
+          "maintenance_db": "fixture",
+          "username": "fixture",
+          "servergroup_id": 1,
+          "user_id": 1
+        }
+      ],
+      "sentinel_verified": true
+    }
+  },
+  "admin_sections": {
+    "4ab33ae6338b98646382c72388f214e4b96ad91a": "cfcc99917c2d44c4b164abcfa6ed8ef6941679ab4eda72379251b933c7c713ae",
+    "29ea4d45ef03a39624a98174642b8bd9da082c42": "cfcc99917c2d44c4b164abcfa6ed8ef6941679ab4eda72379251b933c7c713ae",
+    "ad41a483e1939ac271797cbeb6b9925024ca07c1": "7ec013da3f3f714b94e0e612d4a20574f500a1073d7233f0fe51443c5808e516",
+    "94bde50354d2527022b13aa24a3634650bbc0d65": "7ec013da3f3f714b94e0e612d4a20574f500a1073d7233f0fe51443c5808e516"
+  },
+  "admin_independent_report_sha256": "ac64bade03c032c863ed078f1a89278dc6591d009e06ea5bd52439fe41e760c1",
+  "alpine_writer_report_sha256": "1a43590dd127962d79225a5b8dd98cb2461bafa9f3afd1fe181b83f1aba4beb5",
+  "verification_scripts": {
+    "stock_writer.py": "62424886a44c7377546a6e7949b1eabc5de938ee5f7b8598069edfb668d46e01",
+    "registries.py": "4c701138a740760b449c703036be0fdb35cce8131f9c6a765251d21b79d8c574",
+    "service_evidence.py": "e0c14cc78bbeedb185c038599a0bbcde05c1c825e6e361153ec13d8b57fee017",
+    "capture_events.py": "03d26ca0087c81867871f819e9c7eac5cbf9bf1aa96ab36374e26101a0feb217"
+  },
+  "first_pass": {
+    "29ea4d45ef03a39624a98174642b8bd9da082c42": {
+      "raw_receipt_sha256": "b92815a019dba678c984fc6c9ae0caaabef6bad7dd51ffa65dfa6eba47218fa2",
+      "platforms": [
+        {
+          "arch": "arm64",
+          "container_ids": [
+            "c26e7f3cb4017af500b0c7a3ce59484275ea1add601c34eadf0b329687889d28",
+            "597a6e241fe7f889f85f9e7398934fe79bd5c6148a7093b200bd320ab39eba32"
+          ],
+          "initial_sha256": [
+            "94d25df17119faeff06154fdacfadab8373e9be8684ce4e55882ba5a0c8a8532",
+            "1b751520d1a21d8d5a712207f66304d62d31a3e1d1b6d4124a842f25bad00f3f"
+          ],
+          "final_sha256": [
+            "714b0c522b12066516f11661339caf7a2e67f73cde3a85ffd0541a7b9e8268fd",
+            "e26aa267988a861214be12cea265be253365139b5a6a5782ff60419e9d9adb3a"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781073",
+            "/var/log/nginx/access.log 0:0 644 4781085",
+            "/var/log/nginx/access-u8.log 0:0 644 4781099"
+          ],
+          "cleanup": true
+        },
+        {
+          "arch": "amd64",
+          "container_ids": [
+            "e5c5eb4f8555ba3f45ae671069e70a030b32c1abcd3090afadfb4154c04cc509",
+            "cd3a205880fc6d267ce826e4205a4de1663a83dc7b22dcdad52ce1a86abfd575"
+          ],
+          "initial_sha256": [
+            "1b30696eec92f6bbaafd68a1f9f4cf4e9bc41c0c51c0c9cbc2d51d6c18ee9a47",
+            "ba69997646875c069dad59784582189980ddeec67bf5c7a87746727b8c2dfe68"
+          ],
+          "final_sha256": [
+            "5ad36d925b1eb383e252d00dc5f97f71592ae5d29ddd6ac65bbd5cd5f34f964f",
+            "2294f8793e45117f5bfdf469716f93d6dfcaf10871deeb3e68fb420a66325519"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4781427",
+            "/var/log/nginx/access.log 0:0 644 4781429",
+            "/var/log/nginx/access-u8.log 0:0 644 4781432"
+          ],
+          "cleanup": true
+        }
+      ]
+    },
+    "ad41a483e1939ac271797cbeb6b9925024ca07c1": {
+      "raw_receipt_sha256": "df558ab990c959f8149a7db4442d53ca3de3cec47e6133ac279db5d1bfc305d3",
+      "platforms": [
+        {
+          "arch": "arm64",
+          "container_ids": [
+            "ed3e0c8af659a1e4646dc2a797d82fe96d87aae8573aaa70d878fb62b26fc7b3",
+            "9e810689a38200a24176f7a1e322d3318e7449975861663ade7ec2d12ea1d2eb"
+          ],
+          "initial_sha256": [
+            "309e3e2dc8a20c74010b675a9bb9a71a82a8fa87c482e80f8071b17dfd5673a8",
+            "612ac97fdf5288d6e8d4ef18431a1d546699c983928c977bd135e9df62637a81"
+          ],
+          "final_sha256": [
+            "660297c09f3d9ceb146f65e0e4b2a0408d098c7870d057a30fa5abd460a0d604",
+            "dc7e895015de990851ea53d4258ca0a976fb9db3b295a985e18262ac7c3c0d26"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4778557",
+            "/var/log/nginx/access.log 0:0 644 4778566",
+            "/var/log/nginx/access-u8.log 0:0 644 4778565"
+          ],
+          "cleanup": true
+        },
+        {
+          "arch": "amd64",
+          "container_ids": [
+            "a8a2d8fbeaf9cfed9c5fe022a576b524bbdfa6a0297ed5e271e10992e5e29190",
+            "4def052b3a4e4f68457b3274548eb54a1910de4c212b8fb63bd6e58da7e4c2e9"
+          ],
+          "initial_sha256": [
+            "6e726136aa8917ec177ba70f8e9dc340e56b7de10073a467a362b67cd9ddc61a",
+            "9bf50b65af688225edce493f8e5b7d81cf0a93ddb13396ce0a893671bc2caae3"
+          ],
+          "final_sha256": [
+            "d6b251443629ad15c189d345306b90e96e9a5fd560c283d7d00c48175ad2df76",
+            "9311c9acc389ed4a34b689fb0243922209be1055f6e8659a7ee02524e4582111"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4778176",
+            "/var/log/nginx/access.log 0:0 644 4778214",
+            "/var/log/nginx/access-u8.log 0:0 644 4778216"
+          ],
+          "cleanup": true
+        }
+      ]
+    },
+    "94bde50354d2527022b13aa24a3634650bbc0d65": {
+      "raw_receipt_sha256": "8daaab25a26192c13c39450462408a9d8486e0c2ea073b07dee240bce3a95cb2",
+      "platforms": [
+        {
+          "arch": "arm64",
+          "container_ids": [
+            "e1729322b00c3f6dc783b6fa7ffa04e2526fccce03862ff067737a0fcfadc032",
+            "8ff35982f990c612ccdaafda4cdf2830277bd4b26b316427531d2a37e2eb40d1"
+          ],
+          "initial_sha256": [
+            "11539cf04cc4663a881e9509977e3e5cffee50eb9988319ec1fc32cea7229e8a",
+            "e74247fddec428d25a10510f1157b2325d6a1b48fe7796863a35833093a2dd94"
+          ],
+          "final_sha256": [
+            "b15c3efab98ec9dbdbc250291b5494a320663a2a79a62ae41057af92e530df2c",
+            "f072bda5e63349bd41daa689fe4cd50b5a759e9301eed127964fbc0c3062899c"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4774921",
+            "/var/log/nginx/access.log 0:0 644 4774934",
+            "/var/log/nginx/access-u8.log 0:0 644 4774932"
+          ],
+          "cleanup": true
+        },
+        {
+          "arch": "amd64",
+          "container_ids": [
+            "0fb5c6b688edefa9a20189e760add2071223aa6df14e03de7fb416205f1ec566",
+            "a1c1a82884d50feaeceee10890f53082d1abdc57a1d3dae2ccb14c3212c83701"
+          ],
+          "initial_sha256": [
+            "9255d6277ab0e58098223af2e7d4158191aeff7d169f98459d9cc319c228d434",
+            "be2c168426f2d84acd585f73b7e0afdc1f3a03ce25f3a633767de55740402170"
+          ],
+          "final_sha256": [
+            "d39e72ccbd72007ff3978025a275d6cceaa521b3f2235e6cacb23da177b0afb1",
+            "e10faefab08ec234fb8593d541bfa0dba472ec8c1e51785836f290f6557d63de"
+          ],
+          "equal_legacy_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "file_directory_uid_gid_mode_inode": [
+            "/var/log/nginx 0:0 755 4780311",
+            "/var/log/nginx/access.log 0:0 644 4780343",
+            "/var/log/nginx/access-u8.log 0:0 644 4780590"
+          ],
+          "cleanup": true
+        }
+      ]
+    }
+  },
+  "commands": [
+    "python3 -B scripts/u6_rehearsal.py negative",
+    "python3 -B scripts/u8_rehearsal.py negative",
+    "python3 -B registries.py",
+    "python3 -B stock_writer.py 29ea4d45ef03a39624a98174642b8bd9da082c42 1.30.8",
+    "python3 -B stock_writer.py ad41a483e1939ac271797cbeb6b9925024ca07c1 1.30.9",
+    "python3 -B stock_writer.py 94bde50354d2527022b13aa24a3634650bbc0d65 1.30.9",
+    "python3 -B capture_events.py",
+    "python3 -B service_evidence.py"
+  ],
+  "captured_events_sha256": "08348fe431019821d335ca8089ad3e2a3e03b48bbb9012ff6c99bac2fe0df0f4",
+  "alpine_trials": {
+    "author": {
+      "historical_revision": "095cd47410cf87eca05cdbf60067c4125db85e38",
+      "sha256": "49bacef8abe4cd1af4acacad7b05d4856c7d6f64a829af2e4c39165f86db4935",
+      "image_refs": [
+        "supero-u9-scratch-nginx@sha256:bbe791305a1a0d0d2355ccbdb26b70b035252eb60064d81658d48a31de50c7ee",
+        "supero-u9-scratch-nginx@sha256:66a079615af479e736b506c875487c4b006ceae49632f217c53ef32aa95b180b"
+      ],
+      "scope": "comparative project-built Alpine only"
+    },
+    "review": {
+      "historical_revision": "095cd47410cf87eca05cdbf60067c4125db85e38",
+      "sha256": "afb7ca5352b98cc2a95c64fb2c0f25d188e90994915bf151bf0d0d720fb9aca0",
+      "image_refs": [
+        "supero-u9-scratch-nginx@sha256:bbe791305a1a0d0d2355ccbdb26b70b035252eb60064d81658d48a31de50c7ee",
+        "supero-u9-scratch-nginx@sha256:66a079615af479e736b506c875487c4b006ceae49632f217c53ef32aa95b180b"
+      ],
+      "scope": "comparative project-built Alpine only"
+    }
+  },
+  "rubric": {
+    "input provenance and scope": 20,
+    "G0 and isolation": 20,
+    "writer content and request identities": 20,
+    "writer recreation, permissions and cleanup": 20,
+    "pgAdmin binary, configuration and restore applicability": 20
+  },
+  "verdict": "APPROVED for the native ARM64 and emulated AMD64 stock Nginx writer and retained ARM64 pgAdmin two-registration rollback applicability. Release and aggregate evaluation remain open.",
+  "limits": [
+    "Fixture server uses loopback and generated traffic. It does not exercise Logstash/Elasticsearch ingestion.",
+    "AMD64 execution was emulated on an ARM64 Docker host.",
+    "pgAdmin historical fixtures tested two registrations, eight fields and scoped file checks on ARM64. Their stored observations were compared to the exact stock candidate inputs.",
+    "Signed devices, external providers, representative recovery/load, old-client backout, advisory qualification and auxiliary gates require separate evidence."
+  ]
+}
