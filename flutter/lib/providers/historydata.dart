@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as history;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
@@ -6,6 +7,90 @@ import 'package:flutter/widgets.dart';
 import 'package:sdb_trainer/repository/history_repository.dart';
 import 'package:sdb_trainer/repository/comment_repository.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
+typedef _EditKey = (int, String, int);
+final _exerciseEdits = <_EditKey, _ExerciseEdits>{};
+
+/// Concurrent full-list PATCHes have no server revision. Once their replies
+/// arrive, only a scoped read can determine which list is authoritative.
+class _ExerciseEdits {
+  final _EditKey key;
+  final published = Completer<Set<HistorydataProvider>>();
+  final owners = <HistorydataProvider>{};
+  int outstanding = 0;
+  int generation = 0;
+  int accepted = 0;
+  int uncertain = 0;
+  List<history.Exercises>? acknowledged;
+
+  _ExerciseEdits(this.key);
+
+  Future<void> settle() async {
+    if (--outstanding != 0) return;
+    final version = generation;
+    final (epoch, email, id) = key;
+    var exercises = acknowledged;
+    if (accepted > 0 && accepted + uncertain > 1 &&
+        owners.any((owner) => HistorydataProvider._live(owner, epoch))) {
+      exercises = null;
+      try {
+        final rows = await HistorydataUserEmail(user_email: email).loadSDBdataUserEmail();
+        exercises = rows.sdbdatas.where((row) =>
+            row.id == id && row.user_email == email).singleOrNull?.exercises;
+      } on Exception {
+        // An unavailable or malformed read leaves the write order unresolved.
+      } on TypeError {
+        // Repository model decoding can also reject an invalid field type.
+      }
+    }
+    if (version != generation) return;
+    _exerciseEdits.remove(key);
+    final recipients = <HistorydataProvider>{};
+    if (exercises != null) {
+      for (final owner in owners) {
+        if (HistorydataProvider._publishExercises(owner, key, exercises)) {
+          recipients.add(owner);
+        }
+      }
+    }
+    published.complete(recipients);
+  }
+}
+
+enum StatisticsEditResult { applied, rejected, unresolved }
+
+Future<StatisticsEditResult> submitStatisticsEdit(
+  HistorydataProvider provider, int epoch, HistoryExercisesEdit edit,
+) async {
+  final key = (epoch, edit.user_email, edit.history_id);
+  final group = _exerciseEdits.putIfAbsent(key, () => _ExerciseEdits(key));
+  group.outstanding++;
+  group.generation++;
+  late final Map<String, dynamic> reply;
+  try {
+    reply = await edit.patchHistoryExercises();
+    if (reply['user_email'] == edit.user_email &&
+        (reply['id'] == null || reply['id'] == edit.history_id)) {
+      group.accepted++;
+      group.acknowledged = edit.exercises;
+      group.owners.add(provider);
+    }
+  } catch (_) {
+    group.uncertain++;
+    rethrow;
+  } finally {
+    unawaited(group.settle());
+  }
+  if (!HistorydataProvider._live(provider, epoch)) return StatisticsEditResult.unresolved;
+  if (reply['user_email'] == null) return StatisticsEditResult.rejected;
+  if (reply['user_email'] != edit.user_email ||
+      (reply['id'] != null && reply['id'] != edit.history_id)) {
+    return StatisticsEditResult.unresolved;
+  }
+  final recipients = await group.published.future;
+  return recipients.contains(provider) && HistorydataProvider._live(provider, epoch)
+      ? StatisticsEditResult.applied : StatisticsEditResult.unresolved;
+}
 
 class HistorydataProvider extends AccountDataNotifier {
   dynamic _historydata;
@@ -23,6 +108,28 @@ class HistorydataProvider extends AccountDataNotifier {
   dynamic get historydataFriends => _historydataFriends;
   dynamic get historydataUserEmail => _historydataUserEmail;
   dynamic get commentAll => _commentAll;
+
+  static bool _live(HistorydataProvider provider, int epoch) => provider.accepts(epoch);
+
+  static bool _publishExercises(HistorydataProvider provider, _EditKey key,
+      List<history.Exercises> exercises) {
+    final (epoch, email, id) = key;
+    if (!provider.accepts(epoch)) return false;
+    final entries = <history.SDBdata>{};
+    for (final data in [provider.historydata, provider.historydataAll,
+        provider.historydataFriends, provider.historydataUserEmail,
+        provider.historydataAllforChange]) {
+      if (data is history.SDBdataList) {
+        entries.addAll(data.sdbdatas.where((row) => row.id == id && row.user_email == email));
+      }
+    }
+    if (entries.isEmpty) return false;
+    for (final entry in entries) {
+      entry.exercises = exercises.toList();
+    }
+    provider.notifyListeners();
+    return true;
+  }
 
   dynamic setUploadStatus(int status) {
     _isUploaded = status;

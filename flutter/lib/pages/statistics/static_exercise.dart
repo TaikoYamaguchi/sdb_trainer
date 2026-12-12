@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'dart:async';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -43,13 +44,44 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   var runtime = 0;
   Timer? timer1;
   late List<hisdata.Exercises> exerciseList = [];
-  dynamic _exampleex;
+  late hisdata.Exercises _draft;
+  int _revision = 0;
+
+  hisdata.Exercises _copyExercise(hisdata.Exercises exercise) => hisdata.Exercises(
+        name: exercise.name,
+        sets: exercise.sets.map((set) => wod.Sets(index: set.index,
+            weight: set.weight, reps: set.reps, ischecked: set.ischecked)).toList(),
+        onerm: exercise.onerm, goal: exercise.goal,
+        date: exercise.date, isCardio: exercise.isCardio,
+      );
+
+  void _editDraft(VoidCallback edit) {
+    setState(() {
+      _revision++;
+      edit();
+    });
+  }
+
   dynamic _themeProvider;
   Duration initialTimer = const Duration();
 
   @override
   void initState() {
     super.initState();
+    _draft = _copyExercise(widget.exercise);
+  }
+
+  @override
+  void didUpdateWidget(StaticsExerciseDetails oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.history_id != widget.history_id || oldWidget.index != widget.index ||
+        !identical(oldWidget.exercise, widget.exercise) ||
+        !identical(oldWidget.origin_exercises, widget.origin_exercises)) {
+      _draft = _copyExercise(widget.exercise);
+      _revision++;
+      weightController.clear();
+      repsController.clear();
+    }
   }
 
   @override
@@ -153,16 +185,12 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         height: MediaQuery.of(context).size.height,
         child:
             Consumer<HistorydataProvider>(builder: (builder, provider, child) {
-          _exampleex = provider
-              .historydata
-              .sdbdatas[provider.historydata.sdbdatas.indexWhere((sdbdata) {
-            if (sdbdata.id == widget.history_id) {
-              return true;
-            } else {
-              return false;
-            }
-          })]
-              .exercises[widget.index];
+          final data = provider.historydata;
+          final record = data is hisdata.SDBdataList
+              ? data.sdbdatas.where((row) => row.id == widget.history_id &&
+                  row.user_email == _userProvider.userdata?.email).firstOrNull
+              : null;
+          final name = record?.exercises.elementAtOrNull(widget.index)?.name ?? _draft.name;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.max,
@@ -172,21 +200,21 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _exampleex.name.length < 8
+                      name.length < 8
                           ? Text(
-                              _exampleex.name,
+                              name,
                               textScaler: TextScaler.linear(4.0),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             )
                           : Text(
-                              _exampleex.name,
+                              name,
                               textScaler: TextScaler.linear(2.7),
                               style: TextStyle(
                                   color: Theme.of(context).primaryColorLight),
                             ),
                       Text(
-                        "Best 1RM: ${widget.exercise.onerm!.toStringAsFixed(1)}/${widget.exercise.goal!.toStringAsFixed(1)}${_userProvider.userdata.weight_unit}",
+                        "Best 1RM: ${_draft.onerm!.toStringAsFixed(1)}/${_draft.goal!.toStringAsFixed(1)}${_userProvider.userdata?.weight_unit ?? ""}",
                         textScaler: TextScaler.linear(1.7),
                         style: TextStyle(
                             color: Theme.of(context).primaryColorDark),
@@ -194,7 +222,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                     ],
                   )),
               Expanded(
-                  child: widget.exercise.isCardio!
+                  child: _draft.isCardio!
                       ? _cardioExerciseDetailBodyWidget()
                       : _exerciseDetailBodyWidget()),
               Container(
@@ -210,7 +238,6 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 textStyle: const TextStyle(fontSize: 20)),
                             onPressed: () {
                               if (true) {
-                                recordExercise();
                                 _editHistoryCheck();
                               }
                             },
@@ -251,7 +278,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
               SizedBox(
                   width: 70,
                   child: Text(
-                    "Weight(${_userProvider.userdata.weight_unit})",
+                    "Weight(${_userProvider.userdata?.weight_unit ?? ""})",
                     textScaler: TextScaler.linear(1.1),
                     style: TextStyle(
                       color: Theme.of(context).primaryColorLight,
@@ -302,8 +329,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                             children: [
                               SlidableAction(
                                 onPressed: (_) {
-                                  setState(() {
-                                    widget.exercise.sets.removeAt(index);
+                                  _editDraft(() {
+                                    _draft.sets.removeAt(index);
                                   });
                                   weightController.clear();
                                   repsController.clear();
@@ -331,11 +358,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                               Theme.of(context).highlightColor,
                                           activeColor:
                                               Theme.of(context).primaryColor,
-                                          value: widget
-                                              .exercise.sets[index].ischecked,
+                                          value: _draft.sets[index].ischecked,
                                           onChanged: (newvalue) {
-                                            setState(() {
-                                              widget.exercise.sets[index]
+                                            _editDraft(() {
+                                              _draft.sets[index]
                                                   .ischecked = newvalue;
                                             });
                                           })),
@@ -370,7 +396,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
                                   hintText:
-                                      "${widget.exercise.sets[index].weight}",
+                                      "${_draft.sets[index].weight}",
                                   hintStyle: TextStyle(
                                     fontSize:
                                         21 * _themeProvider.userFontSize / 0.8,
@@ -384,8 +410,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                   } else {
                                     changeweight = double.parse(text);
                                   }
-                                  setState(() {
-                                    widget.exercise.sets[index].weight =
+                                  _editDraft(() {
+                                    _draft.sets[index].weight =
                                         changeweight;
                                   });
                                 },
@@ -413,7 +439,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
                                   hintText:
-                                      "${widget.exercise.sets[index].reps}",
+                                      "${_draft.sets[index].reps}",
                                   hintStyle: TextStyle(
                                     fontSize:
                                         21 * _themeProvider.userFontSize / 0.8,
@@ -427,8 +453,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                   } else {
                                     changereps = int.parse(text);
                                   }
-                                  setState(() {
-                                    widget.exercise.sets[index].reps =
+                                  _editDraft(() {
+                                    _draft.sets[index].reps =
                                         changereps;
                                   });
                                 },
@@ -436,9 +462,9 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                             ),
                             SizedBox(
                                 width: 70,
-                                child: (widget.exercise.sets[index].reps != 1)
+                                child: (_draft.sets[index].reps != 1)
                                     ? Text(
-                                        (widget.exercise.sets[index].weight * (1 + widget.exercise.sets[index].reps / 30)).toStringAsFixed(1),
+                                        (_draft.sets[index].weight * (1 + _draft.sets[index].reps / 30)).toStringAsFixed(1),
                                         textScaler: TextScaler.linear(1.7),
                                         style: TextStyle(
                                             color: Theme.of(context)
@@ -446,7 +472,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                         textAlign: TextAlign.center,
                                       )
                                     : Text(
-                                        "${widget.exercise.sets[index].weight}",
+                                        "${_draft.sets[index].weight}",
                                         textScaler: TextScaler.linear(1.7),
                                         style: TextStyle(
                                             color: Theme.of(context)
@@ -469,15 +495,15 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                     ),
                   );
                 },
-                itemCount: widget.exercise.sets.length),
+                itemCount: _draft.sets.length),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
                   onPressed: () {
-                    setState(() {
-                      widget.exercise.sets.removeLast();
+                    _editDraft(() {
+                      _draft.sets.removeLast();
                     });
                   },
                   icon: Icon(
@@ -487,8 +513,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   )),
               IconButton(
                   onPressed: () {
-                    setState(() {
-                      widget.exercise.sets.add(wod.Sets(
+                    _editDraft(() {
+                      _draft.sets.add(wod.Sets(
                           index: 0, weight: 0.0, reps: 1, ischecked: true));
                     });
                   },
@@ -559,7 +585,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   weightController.add(TextEditingController());
                   repsController.add(TextEditingController());
                   Duration time =
-                      Duration(seconds: widget.exercise.sets[index].reps);
+                      Duration(seconds: _draft.sets[index].reps);
                   return Container(
                       padding: const EdgeInsets.only(right: 10),
                       child: Slidable(
@@ -569,8 +595,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                             children: [
                               SlidableAction(
                                 onPressed: (_) {
-                                  setState(() {
-                                    widget.exercise.sets.removeAt(index);
+                                  _editDraft(() {
+                                    _draft.sets.removeAt(index);
                                   });
                                   weightController.clear();
                                   repsController.clear();
@@ -597,11 +623,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                               Theme.of(context).highlightColor,
                                           activeColor:
                                               Theme.of(context).primaryColor,
-                                          value: widget
-                                              .exercise.sets[index].ischecked,
+                                          value: _draft.sets[index].ischecked,
                                           onChanged: (newvalue) {
-                                            setState(() {
-                                              widget.exercise.sets[index]
+                                            _editDraft(() {
+                                              _draft.sets[index]
                                                   .ischecked = newvalue;
                                             });
                                           })),
@@ -636,7 +661,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                 decoration: InputDecoration(
                                   border: InputBorder.none,
                                   hintText:
-                                      "${widget.exercise.sets[index].weight}",
+                                      "${_draft.sets[index].weight}",
                                   hintStyle: TextStyle(
                                     fontSize:
                                         21 * _themeProvider.userFontSize / 0.8,
@@ -650,8 +675,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                                   } else {
                                     changeweight = double.parse(text);
                                   }
-                                  setState(() {
-                                    widget.exercise.sets[index].weight =
+                                  _editDraft(() {
+                                    _draft.sets[index].weight =
                                         changeweight;
                                   });
                                 },
@@ -662,11 +687,13 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                               child: Center(
                                 child: InkWell(
                                   onTap: () {
+                                    final draft = _draft;
+                                    final set = draft.sets[index];
                                     showCupertinoModalPopup<void>(
                                         context: context,
                                         builder: (BuildContext context) {
                                           return _buildContainer(
-                                              _timerPicker(time, index));
+                                              _timerPicker(time, draft, set));
                                         });
                                   },
                                   child: Column(
@@ -707,15 +734,15 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                     ),
                   );
                 },
-                itemCount: widget.exercise.sets.length),
+                itemCount: _draft.sets.length),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
                   onPressed: () {
-                    setState(() {
-                      widget.exercise.sets.removeLast();
+                    _editDraft(() {
+                      _draft.sets.removeLast();
                     });
                   },
                   icon: Icon(
@@ -725,8 +752,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
                   )),
               IconButton(
                   onPressed: () {
-                    setState(() {
-                      widget.exercise.sets.add(wod.Sets(
+                    _editDraft(() {
+                      _draft.sets.add(wod.Sets(
                           index: 0, weight: 0.0, reps: 1, ischecked: true));
                     });
                   },
@@ -742,68 +769,73 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     ]);
   }
 
-  Widget _timerPicker(dynamic time, dynamic index) {
+  Widget _timerPicker(Duration time, hisdata.Exercises draft, wod.Sets set) {
     return CupertinoTimerPicker(
       mode: CupertinoTimerPickerMode.hms,
       minuteInterval: 1,
       secondInterval: 1,
       initialTimerDuration: time,
       onTimerDurationChanged: (Duration changeTimer) {
+        if (!mounted || !identical(_draft, draft) || !draft.sets.contains(set)) return;
         initialTimer = changeTimer;
-        setState(() {
-          widget.exercise.sets[index].reps = changeTimer.inSeconds;
+        _editDraft(() {
+          set.reps = changeTimer.inSeconds;
         });
       },
     );
   }
 
-  void recordExercise() {
-    var recordedsets = widget.exercise.sets.where((sets) {
-      return (sets.ischecked as bool && sets.weight != 0);
-    }).toList();
-    double monerm = 0;
-    for (int i = 0; i < recordedsets.length; i++) {
-      if (recordedsets[i].reps != 1) {
-        if (monerm < recordedsets[i].weight * (1 + recordedsets[i].reps / 30)) {
-          monerm = recordedsets[i].weight * (1 + recordedsets[i].reps / 30);
-        }
-      } else if (monerm < recordedsets[i].weight) {
-        monerm = recordedsets[i].weight;
-      }
+  bool _isForeground(ModalRoute<dynamic> route) {
+    if (!Visibility.of(context) || !identical(ModalRoute.of(context), route)) return false;
+    ModalRoute<dynamic>? current = route;
+    while (current != null) {
+      if (!current.isCurrent) return false;
+      final navigator = current.navigator;
+      if (navigator == null) return false;
+      current = ModalRoute.of(navigator.context);
     }
-    if (recordedsets.isNotEmpty) {
-      widget.origin_exercises[widget.index] = (hisdata.Exercises(
-          name: _exampleex.name,
-          sets: recordedsets,
-          onerm: monerm,
-          goal: widget.exercise.goal,
-          date: widget.exercise.date,
-          isCardio: widget.exercise.isCardio ?? false));
-    }
+    return true;
   }
 
-  void _editHistoryCheck() async {
-    if (widget.exercise.sets
-        .where((sets) {
-          return (sets.ischecked as bool && sets.weight != 0);
-        })
-        .toList()
-        .isNotEmpty) {
-      HistoryExercisesEdit(
-              history_id: widget.history_id,
-              user_email: _userProvider.userdata.email,
-              exercises: widget.origin_exercises)
-          .patchHistoryExercises()
-          .then((data) => data["user_email"] != null
-              ? {
-                  showToast("수정 완료"),
-                  Navigator.of(context).pop(),
-                  _hisProvider.patchHistoryExdata(
-                      widget.history_id, widget.origin_exercises)
-                }
-              : showToast("입력을 확인해주세요"));
-    } else {
+  Future<void> _editHistoryCheck() async {
+    final recorded = _draft.sets.where((set) => set.ischecked as bool && set.weight != 0).toList();
+    if (recorded.isEmpty) {
       _deleteExerciseCheck();
+      return;
+    }
+
+    final users = context.read<UserdataProvider>();
+    final provider = context.read<HistorydataProvider>();
+    final email = users.userdata?.email;
+    final route = ModalRoute.of(context);
+    final data = provider.historydata;
+    if (route == null || email is! String || data is! hisdata.SDBdataList) return;
+    final record = data.sdbdatas.where((row) =>
+        row.id == widget.history_id && row.user_email == email).firstOrNull;
+    final selected = record?.exercises.elementAtOrNull(widget.index);
+    if (record == null || selected == null || selected.name != _draft.name) return;
+
+    double maximum = 0;
+    for (final set in recorded) {
+      final value = set.reps == 1 ? set.weight : set.weight * (1 + set.reps / 30);
+      if (maximum < value) maximum = value;
+    }
+    final snapshot = record.exercises.map(_copyExercise).toList();
+    snapshot[widget.index] = _copyExercise(hisdata.Exercises(
+        name: selected.name, sets: recorded, onerm: maximum, goal: _draft.goal,
+        date: _draft.date, isCardio: _draft.isCardio ?? false));
+    final revision = ++_revision;
+    final epoch = AccountSessions.platform.epoch;
+    final outcome = await submitStatisticsEdit(provider, epoch, HistoryExercisesEdit(
+        history_id: record.id, user_email: email, exercises: snapshot));
+    if (!mounted || _revision != revision || !AccountSessions.platform.current(epoch) ||
+        !identical(context.read<UserdataProvider>(), users) || users.userdata?.email != email ||
+        !identical(context.read<HistorydataProvider>(), provider) || !_isForeground(route)) return;
+    if (outcome == StatisticsEditResult.applied) {
+      showToast("수정 완료");
+      route.navigator!.pop();
+    } else if (outcome == StatisticsEditResult.rejected) {
+      showToast("입력을 확인해주세요");
     }
   }
 
