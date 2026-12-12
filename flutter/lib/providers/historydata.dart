@@ -340,6 +340,7 @@ class _HistoryRead {
   final StatisticsHistoryFeed feed;
   final deletions = <_EditKey, _PendingDeletion>{};
   final newerRows = <_EditKey>{};
+  final confirmedEdits = <_EditKey, List<history.Exercises>>{};
 
   _HistoryRead(this.feed);
 
@@ -361,7 +362,16 @@ class _HistoryRead {
         incoming.sdbdatas.removeWhere(matches);
         continue;
       }
-      for (final row in incoming.sdbdatas.where(matches).toList()) {
+      final matchesInRead = incoming.sdbdatas.where(matches).toList();
+      if (!append && matchesInRead.isEmpty && current != null) {
+        incoming.sdbdatas.add(current);
+      }
+      for (final row in matchesInRead) {
+        final edited = confirmedEdits[key];
+        if (edited != null) {
+          row.exercises = edited.map(copyStatisticsExercise).toList();
+          continue;
+        }
         if (current != null) {
           // Existing feed owns its submitted sibling values, order and any
           // subsequent edits. The read still supplies other record fields.
@@ -380,7 +390,7 @@ class _HistoryRead {
 
 /// A filtered page can contain only a record removed while it was being
 /// loaded. Advance using the raw backend cursor until the list can progress.
-Future<history.SDBdataList?> loadHistoryPage(HistorydataProvider provider, int cursor,
+Future<({history.SDBdataList rows, int? cursor, bool hasMore})?> loadHistoryPage(HistorydataProvider provider, int cursor,
     bool Function() eligible) async {
   final epoch = AccountSessions.platform.epoch;
   while (eligible() && HistorydataProvider._live(provider, epoch)) {
@@ -399,7 +409,10 @@ Future<history.SDBdataList?> loadHistoryPage(HistorydataProvider provider, int c
       if (rows.sdbdatas.isNotEmpty) provider.addHistorydataPage(rows);
     }, append: true, eligible: eligible);
     if (!published || page == null) return null;
-    if (page!.sdbdatas.isNotEmpty || next == null || next! >= cursor) return page;
+    if (next == null || next! >= cursor) return (rows: page!, cursor: next, hasMore: false);
+    if (page!.sdbdatas.any((row) => row.isVisible == true)) {
+      return (rows: page!, cursor: next, hasMore: true);
+    }
     cursor = next!;
   }
   return null;
@@ -468,6 +481,9 @@ class HistorydataProvider extends AccountDataNotifier {
       }
     }
     if (entries.isEmpty) return false;
+    for (final read in provider._historyReads) {
+      if (read.deletions.containsKey(key)) read.confirmedEdits[key] = exercises;
+    }
     for (final entry in entries) {
       entry.exercises = exercises.map(copyStatisticsExercise).toList();
     }

@@ -25,6 +25,9 @@ class _FeedState extends State<Feed> {
   dynamic _historydata;
   dynamic _userProvider;
   dynamic _finalHistoryId;
+  Object? _pageSource;
+  int? _nextCursor;
+  (HistorydataProvider, Object?, int, int)? _loadingPage;
   final _pageController = ScrollController();
   var _hasMore = true;
 
@@ -50,13 +53,20 @@ class _FeedState extends State<Feed> {
     final epoch = AccountSessions.platform.epoch;
     final cursor = _finalHistoryId;
     if (cursor is! int) return;
-    bool eligible() => mounted && AccountSessions.platform.current(epoch) &&
-        identical(this.context.read<HistorydataProvider>(), provider);
+    final source = provider.historydataAll as Object?;
+    final request = (provider, source, epoch, cursor);
+    if (_loadingPage == request) return;
+    _loadingPage = request;
+    bool eligible() => mounted && _loadingPage == request && AccountSessions.platform.current(epoch) &&
+        identical(this.context.read<HistorydataProvider>(), provider) &&
+        identical(provider.historydataAll, source);
     _hasMore = true;
     try {
       final page = await loadHistoryPage(provider, cursor, eligible);
       if (!mounted || !eligible() || page == null) return;
-      for (final history in page.sdbdatas) {
+      _pageSource = source;
+      _nextCursor = page.cursor;
+      for (final history in page.rows.sdbdatas) {
         for (final image in history.image ?? const []) {
           precacheImage(CachedNetworkImageProvider(image), this.context);
         }
@@ -64,11 +74,13 @@ class _FeedState extends State<Feed> {
       if (_feedListCtrl == 1) {
         setState(() {
           debugPrintSynchronously("noooo");
-          _hasMore = page.sdbdatas.isNotEmpty;
+          _hasMore = page.hasMore;
         });
       }
     } catch (e) {
       if (eligible() && _feedListCtrl == 1) setState(() => _hasMore = false);
+    } finally {
+      if (_loadingPage == request) _loadingPage = null;
     }
   }
 
@@ -161,10 +173,10 @@ class _FeedState extends State<Feed> {
                                                 : false,
                                             openUserDetail: true));
                                   } else {
-                                    _finalHistoryId = _historydata[index -
-                                            ((index + 1) / 3).floor() -
-                                            1]
-                                        .id;
+                                    _finalHistoryId = _feedListCtrl == 1 &&
+                                            identical(_pageSource, provider.historydataAll) && _nextCursor != null
+                                        ? _nextCursor
+                                        : _historydata.last.id;
                                     return Padding(
                                       padding: const EdgeInsets.symmetric(
                                           vertical: 16),
