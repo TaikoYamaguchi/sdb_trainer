@@ -1,0 +1,383 @@
+{
+  "checked": "2026-12-12T07:59:27.928977+00:00",
+  "records": [
+    {
+      "repo": "library/nginx",
+      "tag": "1.30.8",
+      "index": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:5f00b1050bdfde3bca354d03619912a56b151ac332557cbd21256f89c2efd091",
+          "config": "sha256:bf39b7f1563696c015b37c33ae7a255e9a50f18af9b0dae0e1fdd6d21521dfbf",
+          "layer_digests": [
+            "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+            "sha256:950660913f465bdfb00f621ca6d1ebde5da827d14c2d868be8cf1d362e316280",
+            "sha256:a1499c615a268e1b40d0e9366abf8966220c00a5d5a31f1d2c46ec02b7477073",
+            "sha256:fdad5df7afeab5c72c1da47f5fc633bd18214369f3d376fa2d948a6479b92a15",
+            "sha256:94acc79955d9d57580dd129e35fdb8e2ab6cf35b97c0791f36c62aed92a47ffc",
+            "sha256:38f09f93c48b0d8e0728f81be12c118a868e02c5d29f9f87b97578c27f15e927",
+            "sha256:80c549134d00c16973bf355c4d83ea7cf09b4f492dfb939fffcc85cd5dc14777"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+            "sha256:00f9afed7808b16adda35bd59b7fa34871f691d438d7597d69afb9c7b6642f19",
+            "sha256:d10ba1401ea92d20fcaaa632690e439a61b44359527ea07528645f7463b174f3",
+            "sha256:fdcafad1b18963f063936e7eb12c5e5af9f8e631c9000afd2eb5559f2d25e6ae",
+            "sha256:bb4de9698a74d9a3f84f51285ec9234f0aa9f19d3720f3fccb25bbbcab1d9913",
+            "sha256:5fe45803a496258abf2b35dc0dea0dc38e0b9d4827f1cb28dfd79835d9a6141a",
+            "sha256:781790ee13eccd2d55ad04116b9a3537d1799cffb19eae8adea20c53ccd347dc"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:5fa52b9493ccae58b850274d6dcd64e4ec8cf6ab3d2db3120a3ea28aa01aef2a",
+          "config": "sha256:77a4afeb99e02e0b067b4cb9c21e59eb8d9265d61289ab5a87510706ace581b5",
+          "layer_digests": [
+            "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "sha256:6ceef181c6145b27e864df5db732bcd9c1158bac884a90edda00be8d3b198923",
+            "sha256:2aa14e7b2c461a6bbcbc9129ec499c564291b64972e680ef7f94d57a0c07ed8e",
+            "sha256:ee1d33bfeafb03647646c943d303ca3962d66353876f36cc60a279074e586b29",
+            "sha256:3228aab0b81dbbfdf28db9cc1d3b74c85dedf6290d8d2f3bb7ca21170d1380b2",
+            "sha256:6666119ed60630ef702be4ba4ecf472fa7479206fec559d9f360376214f3dbe7",
+            "sha256:8dca759e8d6f162ae92b15c3298cc79da8c841f3c75f8484bd6f1cccb6c0984a"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+            "sha256:4c3e40c776725dadd1875e0023923ad96879625601a23d82f710601ebdaa210e",
+            "sha256:7711be587602f29f493df782e303f811781c2432d23ab9eb7ae99953a691b8ed",
+            "sha256:6fdd5b30ba1364b0ea6e45062654ccf82043e2219cc3d9131816c3d4cfd7eb85",
+            "sha256:efe4b5845070d233e6e7bd506b7d981da37c6cd514e0495946ccdf00ae3f86f6",
+            "sha256:8f757d53ab7e22f2c3a306808b8d6fdd30cc9eaff7ea102d33e3dd36be1892c0",
+            "sha256:c3c11fab5514debc7555e7cf50ab98b43b939b0073b071d7dff982195fc90c6c"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "library/nginx",
+      "tag": "1.30.9",
+      "index": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa",
+          "config": "sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8",
+          "layer_digests": [
+            "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+            "sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576",
+            "sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208",
+            "sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9",
+            "sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56",
+            "sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2",
+            "sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+            "sha256:b0c1ef7db0c92e87ce170e6ac067da0cf54b03192ba84116584e61024aa8161e",
+            "sha256:4176fcdd232d41a882c64a9ce40652cc3c1c4d185d2ed80922e829117a0e932a",
+            "sha256:1b13fdb207dc239fb31b4d7c57a7bb17717e44e09745fbb874dc38159f8a126e",
+            "sha256:afbd9e625b1b2e21c551b6d7b9061f9945a4e2c4ee6a9edc78fca518e857245f",
+            "sha256:306e5feaf4353e69ba9fa1e051c30e6ba1177717c9747c5ecf468bc4da1f1244",
+            "sha256:dab7da1a07b1450f0c2126ca315001e09d8784d54713b5c8a898fc66ab0e1336"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+          "config": "sha256:bc6a5dba93b34c39834c1e3f2f7d555137bfdb80402da04ec661d1bbe735a55b",
+          "layer_digests": [
+            "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "sha256:39d2a78d3af1ca60c2329913b89efa9cc48c447b215fa2ead25da149e27b4b7c",
+            "sha256:408618bce41ec07492ef808d6cf57a01c68c4abc89dbea867131fc9310f017a3",
+            "sha256:10c301c772ab19ada05237d30a91dccd10b185749483351edef5d5bcd42db051",
+            "sha256:982fec0f49ad73533d75683bef583323f89085eaf59735b22671db8d8c16dde4",
+            "sha256:339df8b898288f3706e43f9fcfbd92c36283ebc2d948e7b616efba54159c26ed",
+            "sha256:bb6940a170b8accd89064e1e324ff8c115d287a4f231b6f90a671a4d352ab372"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+            "sha256:b4bc404844d31c020a73aa1272a2ffc798e1e052c6f2da973048fdb884b6f7e5",
+            "sha256:d6f7565d8e5a7f6ed7a6bacb6c30d5001db483fcd8e7b88d921e51e893c0a0c8",
+            "sha256:ad760732d14276a244ea9b713570d6c98b68e55dea933c1465e16ce82feac5f3",
+            "sha256:c7115cecb0dfc07a363e4f353ef060f01a63f52840a8e84f1c358bdb91a38bf0",
+            "sha256:7d4632201138eaec5cea3a8356fedb97a8e72162af7971df4febe44fbd103b5c",
+            "sha256:6064fe0f7cadc2e2eb9eb5d46ff3ab8970dcfc9cac072c218fc98d28d0acee40"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dpage/pgadmin4",
+      "tag": "9.19",
+      "index": "sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:be4b61e4b356d06108b0f2ca802e797914073226b547e4224d5ab834348a3fe8",
+          "config": "sha256:8f63ce48c83c986324fdd2195473315722adc50efea6bf785af91aade1ec0019",
+          "layer_digests": [
+            "sha256:d3531b7a4f217bdc3426c57bcff84c170f086f456a39689d4a615c6d026c4be0",
+            "sha256:d2521f7ab0b815cf80ad40aa1f09cbb45d2e6b624a2b663f3fe12637e9387bbc",
+            "sha256:751c374ac99211996b4333d728ff05b268ad6b8193f0f2e699334ee9c98d7254",
+            "sha256:5357b35191ba6f3ca20171c690020a2d05aae49349f74cd1be6241c6f0004809",
+            "sha256:e2868b6a4ee49b610d621b3aceb4c96803e036739e4e43228c216dacd8c83d63",
+            "sha256:80da13ef345e65582951e77bd0a63e8f291352864d2240a52341430d256aebec",
+            "sha256:b9e2b11e6565a44211274c0b73b525a256ed911dd1b96c9d9c00d85d77a93da3",
+            "sha256:2b290d389999ff698cf99fe3ddc74cb1f6240c3fc3f1161ac671136b7d63ff1d",
+            "sha256:62f6b52ca895efa2a7734146d732cd09545d08d207d60555b5e6a11274551502",
+            "sha256:2ca32b169cc46ee775bc23aae8be25f95149ef0514e802c2d70de46939cc35f9",
+            "sha256:029dac397f6af4fcecc2a6ef7688eea9342257292a57568040c4a798a7cfb38e",
+            "sha256:8b2fb7bad7541a5d7a3b8c19701611a0198ec78f0700e954620a95685672c767",
+            "sha256:78815a5833324ce695043a62ee83604514e858d07e377a92deeeb9af70d58b82",
+            "sha256:da5e39b7e9d8612f018c516a1567cc298f8b4fc4a86063d2f0f283c866972582",
+            "sha256:7d123115ab34e12912a131f01339db0ce3aa6c124a616fcd0ad66780144fb8f1",
+            "sha256:9c21e0ca7ac4ba130ef868ced47e8bd6fd99c5dccf54bbfa6a1abee8e5194bc0"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:a278e6f39431cd0ed74238a3d377893ad0d905d68b676bf9a65529080669756b",
+            "sha256:d1f7e7fd9025f972f44b67b76aa2c8979253755508c059fe1a358de9bc1fdc89",
+            "sha256:ab91a47c172aaaea7e9dbaa6cf2345bc812698c64f1436b2701b84a2540317b6",
+            "sha256:afbeb635f6ba425597d53750f4a7125b2ec1a2988cee28f6542b287552866b82",
+            "sha256:d23a9c2c581e2b1a94b7e1548b4b4c41ab758f72f553260f50178091aaa64bf2",
+            "sha256:cd579df173a2422894f71cd6db14e5b9b8d337b422ac0026ae3eb7248a4ff2d3",
+            "sha256:f36c1d87e0fd1413ba2f8691f2fc7fb19ec6ac99298c45ff1ab084ca22c283f2",
+            "sha256:42a9ea8a146045cc919e28a442a14e3077805f58419cc64da260955356075683",
+            "sha256:5dff0d8edc999026bad27769ffe60436f03dbe5b1ae60effd5dab113d9de302a",
+            "sha256:5af5183ec8805541f8a2e8a82cb38bf3aee2178133ad180b4ffb7e70be0faa6f",
+            "sha256:b7f3d3bef96357bb50ca988d02711347724c1a1bc33457c316897c79d03954aa",
+            "sha256:9bd780ebc0b02c600f8cbbdb6321a5ea738f19714120c79131d1e9adf3f51a1a",
+            "sha256:82d2b958f9b2207c7cbd18186b98d1903e26d49d42ecd9007a5a6706380e0cb6",
+            "sha256:0ae00b89a154d17813a60a2c5f0dbc149489150572cfd28444f36ec6c28803e8",
+            "sha256:4bddc1624424b76aa0415b72a405dca3c6a4857349bcef758cb3bfbab1a0094a",
+            "sha256:58e9b932067019d5200d4ac16b8cef556ffdc67b89afeb0265f4a7940e0487b9"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:9e31f8ca6d3d2695bd22f894cfd1f46b1e413f51d44bd516127362e1cd75e9f4",
+          "config": "sha256:8f8a3ca44e030af956ea82c2690319f3010ff2b37ddb1405525de15cd154b5e6",
+          "layer_digests": [
+            "sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788",
+            "sha256:9e0270056964b3864b9aeaf7065244362315324ac991646bee6488862a8d82de",
+            "sha256:1c9cc35ec3800ac16f4f428c7cd849d6d8b7b5835e6071bb6a38aaa06fdb20de",
+            "sha256:a30f13ed68715dbb466b47c0eb10aadc1b9562603a2972ea2f12ed7e88fe89ac",
+            "sha256:c50256bf4a3ffe6319aff2384a086718a2dde63f465b6afb9f9c85e71b3a0244",
+            "sha256:b012a19d1d67dd2840f64632d3ba6eff87b56967904fed2aaf57ee067c0914b3",
+            "sha256:f378963453868a8c4ae6b6f0346f82d5f1f36a2ee0640a2ed17131a6d5e2fdda",
+            "sha256:eeb47ffdf62ff6e3ed38418e9751e24760a9b38da6704a6ecd1c6dafe63b29e3",
+            "sha256:b277aed9d48dd52c6e61755b99df3f6b5da85d10a9e20ffac1196eaf3fe50e43",
+            "sha256:7a707c69dee1fd0e68c8c2fe5aff036d3bbee1412e38dcd7842700b7aa578c8e",
+            "sha256:86c0f51575351d68c0cd6180e73d8171d4e794c5c3933c0a818e8b8e6dc0f6a4",
+            "sha256:670e4cbd325a7a6b03fe500a1d918973fe8ff43186199aecde8959bb5aa996de",
+            "sha256:574fa68bb4e86f4c9d796893a76b35db96155f6acfc2525e6560125ff360a6da",
+            "sha256:da5e39b7e9d8612f018c516a1567cc298f8b4fc4a86063d2f0f283c866972582",
+            "sha256:9b83ea704a1b743b6f50a1f02026c752793e05b164238a78a6c7abbb1061036b",
+            "sha256:0a6449e9caa9fd189d5be8d73c61b58e4a01a11735f921e0e6a0767e0e4f7039"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:75c137aedfb2760f88629236cb7b797630aed0c3d91d626d1d1bb694878fc2ba",
+            "sha256:ee695973fab0dfbd429cc7a2b0054a3493141c7510d3b2ecfd469fa11b052804",
+            "sha256:758ef57aa76c88065510d940a7745ec2d7a289f89de839064928be1a38453518",
+            "sha256:13fbbd62064f9048a8b01b2516090cdc41214d01c8688b0eccfa8e1f4c5ad800",
+            "sha256:35acd1f1fe7dbb0911f773eae583feea59f855ca1249ebdc118f9a80c8d9fdad",
+            "sha256:bd28b8bcb63e4a8a59877b50030576e1314a97c9ab2ccb8b96c07008dbec19d8",
+            "sha256:545f0234ca080dcc0e24c2e1149fbc331ec4d24291bc82e0b893e1b5efb9602e",
+            "sha256:9859a42f904cc92229037da49f6879e97d34e7f9e40b969eef7979aebca7dd07",
+            "sha256:e72500dc4cf6a55efd3152ba396467bd551b641876aaaa152a0da7e2fff51d94",
+            "sha256:098799830ad2afa4ace780445c41b2b5f1c932312685a9cb0f90706961f14f6c",
+            "sha256:8e87286d9c82b23bb462016e8a3f554d04fb94b445f624b7db1dd01cd2027459",
+            "sha256:634764775f532db9b5871fc0397058b68ef8738ef825b56242ed0e9c3e23e771",
+            "sha256:d537159f94b0f723c5f7aa54f6ba93142502386a24553763bf07f0c5cae69001",
+            "sha256:0ae00b89a154d17813a60a2c5f0dbc149489150572cfd28444f36ec6c28803e8",
+            "sha256:857f21c7d84ebeff07350c54171701c8ba3194f3e742a2fe9461e9593bb97bb3",
+            "sha256:62bdd04ffabebd452e23e458d7238cd1c60f2c618354eaf94fa9dd7e941b1b28"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "dpage/pgadmin4",
+      "tag": "9.20",
+      "index": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:1621d00f43efed7230bddf51653c8f0ab8544b34d44c852cc3f03f517d0b9339",
+          "config": "sha256:dcb2caf6859e2b1e30524658d48b2344fbbb6133a91b194f12f082fef68f285c",
+          "layer_digests": [
+            "sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39",
+            "sha256:c632ef003c7253b36f741efd13178d5e8f18d66e7d4030605e9a98e3a3b76c07",
+            "sha256:42ec35200e924d9fe1cc898392be7d0b2739c6f5ba61d4e19ea6769479783756",
+            "sha256:aa8081fd43a10025e4caf9839ed3f6c6af735e8b9555ad65df2c70d8d3f9ff8b",
+            "sha256:12d1b77c563f6ba9896803e9a536a6b1f5b7c77f025af61b491163d4243c7834",
+            "sha256:b23d83f7f5ac0048203e1e80b65d509d46c135fcd6dc9f6b5c8a50fe3fccf79e",
+            "sha256:84f40143ef8ee530d368ce0ac47adf5549dbaf3d4238d857b30407b8f57a9800",
+            "sha256:53f532ffffeb8d8f4121987cdb6bdc3083825836a9601eba94dd1212e40943de",
+            "sha256:90656dd37ae8b6aa860126819e63246aeaaf6605ac02250bfc08c0a3bf9980e9",
+            "sha256:d3565f9a2e05c9d59d3c3136addacc80ea34de4649f56fc1b4bf14f3949169af",
+            "sha256:36dd88726dd1a693c3d6d6e332b3230f1d5f3cad7d087d0d300c5c4f4275cfbb",
+            "sha256:294376da593befe7272990d440805f2f34af3aa83578ea37371071ca735b47b2",
+            "sha256:c3a496a118123c44fd3f168c2871a5ea2946736f716a3fbf59bccffd55c5483a",
+            "sha256:7e05a9e048d585974d41ce630a4427cb822907842a1ef7aa0fdc652e7a21b554",
+            "sha256:be783dc4404c3f973c0c33373acd0835d82f513e233705149a810e5bfbf1f847",
+            "sha256:9e81faf2e5bb9ac3f2103fced9587ac1c250fcb168fcb24287dddbad113f748f"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:f9f9b7ca103292ac81a8ccdb82a3874cc27a33f3a46f479da289acf3af0fc871",
+            "sha256:b7b1b8cee790a644612dab9ed6c4214397342d7b648a88304b91a504b58c3770",
+            "sha256:9efaa49dd4c689bde061574d15e462771f1c670b086dd6b312ddaf40b8325602",
+            "sha256:7533f0f2c48fb42b80f0670a6fdfa525453526b15c03838df8d2c6a23c0d13a4",
+            "sha256:e9f61ba217f6c5d1e708078235a6517575f23235d2b51dc871b498f52bf0cc32",
+            "sha256:cadba67b860c8795f0a1349aba8dbbc303481dd68f79aec4b3b0af1154445b9d",
+            "sha256:a2a9752b574b9edb81f1bbebb10c9eac1749dbb7eec88cd72db9246401f9604b",
+            "sha256:a7db5fb39b2e1c43b32f7d6919c32b4bdcabcf7df93a135a5c1cf264b22719d8",
+            "sha256:90ee5744f72ad0603b23319ed61811cf891ec522fd0b3d5333181aa4f419c2af",
+            "sha256:01fe1291d8108ccc62bb82c8f94ab56d68b1c490c5367acc28c219f6208b3826",
+            "sha256:e9fbb13e05def570cf87c63e9699c95969ba0ea2c3106b97397076cdb087adaa",
+            "sha256:2209cd37ef3fe29fa152035aa74c2360a6759916d3f9a09d7853d0600af4a2e5",
+            "sha256:71628ca3915bb2994f3d8ef4797327a6b8ea30a970a0712a444955dfbc2f3abc",
+            "sha256:800010874c27afd32e845469ab0829a9905cc8720349415a4568b4e4c204c7ed",
+            "sha256:fe56260100c6d8f28fafa386069788c94b8ad4560a47e71e3e81f9f268635c52",
+            "sha256:67db4be269aa5fa6f67ec61615dc6e5d940ac86baff1cafa3ef79bdc78745b42"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:e0fab578f1d36ff24238b481e276492ef574d33377382e0a4b1785185ca98f85",
+          "config": "sha256:03864bcac7bcb617b9372f2e528ec33526279561ec0308c17c6678a22f0acaae",
+          "layer_digests": [
+            "sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b",
+            "sha256:0cec95e1c621e61a22ef6ea9071e2d03a94ed8535a2a01c51e9221c4616e45c5",
+            "sha256:e8c7cfb4daccb7927122273f2acf94ab8c739d7599d35a9c43653c3f78d7f5ef",
+            "sha256:9b227f0660a989947ddfb1f48a4a71ea24ab152a11728a9a8be79dda5e36a305",
+            "sha256:22c98d51a9bf142f7b7063a334c47fe9146ae4d0b8f6e0b8df099fa890f4445f",
+            "sha256:a599f9905acbbd76d25823437dc3bf7f3e386b7da040d9f8d5c13dba1db0124b",
+            "sha256:5d0dcdf7abf1a3aa3cdf9f19985bf94cdbd82f61969dd5172306fae36594d76d",
+            "sha256:5aef6aba36ed55403e978f55d18c9a3cc0d4861d6565f22aafd24a91ce620ff7",
+            "sha256:b86733fd17b90e24eaa0bf4d8739decb37c560ec9a2665a255ef4307c007e73d",
+            "sha256:fa8871ab19b65c9e843bf8db79252ea9fc1e5b03351e0bdac58692916b1bea1e",
+            "sha256:5e8f522dd4cd511b0928bea7ff16763d9c8fd1059d749cc88ef325ff1d41d3ab",
+            "sha256:185a2d7af12fd09b42154b37c7a02103d56eb9693c2b887476bdbeea5a7add68",
+            "sha256:ba08b190c8fe37ef53df8d1cb0fa9794614c2e146bcd60c2e5962360c5e3ac89",
+            "sha256:7e05a9e048d585974d41ce630a4427cb822907842a1ef7aa0fdc652e7a21b554",
+            "sha256:6181d67805195d46b0c5ae108428bd8e9286157f60be6be0402221e45c243a84",
+            "sha256:19f67fd220be4780d9ffd16d7a41661dcd4c3d91731980fb167dc811de679781"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
+            "sha256:d84721655873bce8b32c8ca12310ea248cb124bb97bf351191063003661addb0",
+            "sha256:7187b77c022a77dde77239b14babd554fa9d4031c4338fdd99b2d782ee898f0c",
+            "sha256:6a19448b39e0167859bd59d9f8a1c5b97f590c9c6e0e1bf48b2f2039c6ebae51",
+            "sha256:b000e9720aaf0a3d11e37455a49a94df0069601a8f1169dfa68f69e24c58f341",
+            "sha256:ba1cf9eaa5f0ed192f6a17de8971965bd6f2cdda6f67266ce050e9484bc092b8",
+            "sha256:344d4352de8a261829fb50b40a9e9a3aaaa55805f718a025c77a389a33475f62",
+            "sha256:bb4b6e92a3dc82783c3b15b0341686ac7674b631c2203c6b9d77776bcde263f9",
+            "sha256:c3b2e9f43c342e8df7868641614ed62615c34ad25713812f80c0c88ee364b47e",
+            "sha256:06ff46cd60f2d1a2ffde8365c3c8d52aa1bd8b80020fc8ecf1e0c84a88e353c6",
+            "sha256:9076adce219e5ece9733cb32b3190af4fcc57f6fe96c9ab7139ed64b77e8de90",
+            "sha256:99b61879242aace60c25d3584d9975f84aed39c6ea8c430d89bef57764b9fcf2",
+            "sha256:73436b49dd306923f7f84afeed4ee748f965119c686cef44b3ac7141128ea015",
+            "sha256:800010874c27afd32e845469ab0829a9905cc8720349415a4568b4e4c204c7ed",
+            "sha256:4ea443281b233a50e101b02e88456d427d14cd3259c28bbf72378c0d2ada57f7",
+            "sha256:4810566e3ea102e8d0771cdf734a2825df2c0d23de2d859bf2d9675818ab08cc"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "library/redis",
+      "tag": "8.12.1",
+      "index": "sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:d30ce5f746b971e5583b4c291b6f0da99701071977be555f85cdbee529cb4a4a",
+          "config": "sha256:f2cb141058a3996dba119c9d6bce8ac982e69bd4eb584a172ada0d9640dbd66d",
+          "layer_digests": [
+            "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+            "sha256:f7c68c1b0c5bcc4d4337febf7ddeaa3f9fd507311114e850518943520fca70d1",
+            "sha256:e4de50247f9ac8176226b4e7e22be459e3290ece5107356204b7f2b4013ef021",
+            "sha256:d831e4cd92ef4803748fc064ceed04108716c43f3b5354f772fd25555bfc993a",
+            "sha256:e2a42292539741633ed826ad72e8ddea08906bd490b4d09b7c2576cdda6fa265",
+            "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "sha256:9c7fcd3613e95a54a8074cb2b88d1c584c9df14e8d57896e498aa1330a604af7"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+            "sha256:a61e9584ad179dd69ef074a81bcd2c4ccceb0de34be2eba02ea5dec123620fac",
+            "sha256:3420a1a84ec53ddd58ecece4b115b58b1f7691bd47130156f7c8579925b2acaa",
+            "sha256:d40f6ceb98e5f7d36e973b25b13abdebc12f64ffeddd50a459a0379d82b5c990",
+            "sha256:40b34b260cfeae85cdbf6ffd7eb9a8bf9b4361868776d9a559d49a7d4bdc2314",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:a2ad37500dfc60346e34685b0f6530b19ebe3363dce1e8196cea9894f04f3718"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:fb203e9d513a16f6ac069fe15b907afefd760ce513aaf7371171d148be0ebc82",
+          "config": "sha256:e59656e23f07f7d1326902626a6851094b10283e2e4235dd4e93fdc11588d3c9",
+          "layer_digests": [
+            "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "sha256:56d198eca828150be37398e8231c2375c877976b8e9b94d5231e1b04b50598f4",
+            "sha256:c2049f1ea42ea8d4bf4576ef8a5c984121f645b2f949ad4ec24c0d80988106d5",
+            "sha256:d974b44c6eb698bf9a51db1aedab4ce751578a1cfed21fe8b41359e7e11d2b30",
+            "sha256:672005a1316e1efc2ea72905efffcbd6f46bc95a896c3f6bde9d0c2fc89868e9",
+            "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "sha256:bb1a135ce8703e8b40189404acd51ba3da082ad25a7cbdfba87d36ffd6cb4caa"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+            "sha256:c97fe95711abcc1fa00cb9e733678e301408c87c697b589c3449196a39097454",
+            "sha256:0be2adf8dedb0f4ef1532d8e4e371f14feedb651b8f9b05626e241a6bb6ddfe4",
+            "sha256:ab151f4c3ba6587d4bb3fcda56bd0ecdf1416a953d8fb451507e06485f680df1",
+            "sha256:be3eff0fbd5ea1e1cc8da12cfcf11b613c732d87ab714a1d4617a6cb60d4dfaf",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:ef1c4ca24854052b357184acd82d1c11a2f22e09870aec81cce391113cf65a0d"
+          ]
+        }
+      }
+    },
+    {
+      "repo": "library/redis",
+      "tag": "8.12.2",
+      "index": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+      "platforms": {
+        "arm64": {
+          "manifest": "sha256:a3bf4a09044b7d61c17a502b7d90497db2603fa85a7149097817f174c7d55c24",
+          "config": "sha256:ce92e0e9858a2f34186e2b317d6b36ff116e38c1279c58f783768893f703036f",
+          "layer_digests": [
+            "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+            "sha256:a5066e62b426fcdc323ae3aa8eb523fd6b4288b97830b7969d60a9dc295c3335",
+            "sha256:594c821bcd3d4e1c71350307b437b3020725b61544c150afa206c46ed83ba476",
+            "sha256:29e057c50529000bd4817bfc7a345fa4789bdf988ddd68c258772759f6537346",
+            "sha256:023472fb588b0c25519bebee2813d757a33c64542e0bfc152ad5b79461857a19",
+            "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "sha256:638bdeaba4c331059d4897fcb592e2baff3e7896f5da7293eea56f0a8aaabee8"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+            "sha256:32fb1ddaf1651277709edac0c98ed5af8fdbfc7bc9bfe5849fd84921ebc9ea1c",
+            "sha256:3a31650dcc2614b0a05bc6a06bdc8ddf52866e93c42ede0583524524d5213eb3",
+            "sha256:47a3db4e34c6eba232d1e5759c8ef9c5c78585f035141ca583bf8222d6bed2e7",
+            "sha256:1f42752ef972ff622c419ccd73f5d3e998a16fdfbe405e94c0dc0533f1677e2c",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:c8dd6ad7645ffca08f4170ba7b308592e9a7ecc05bf3dbaee6df45b928fa6c1e"
+          ]
+        },
+        "amd64": {
+          "manifest": "sha256:4c66dca3c1a2ef28c0f5967e7a12302740a331785af5d39450e02d024b234177",
+          "config": "sha256:0c5aa71b4cd1ca5d6eab1d82dff694d1fd12d90fa732bab9215b4ea15dee440d",
+          "layer_digests": [
+            "sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861",
+            "sha256:390355413507c85a269b6b4b9142503edd98ed94c8616eb61197a81b4dca3c61",
+            "sha256:3a2d0bb70443fed9bdd127240cc53ce5fd04f940ab719c0066ec791855709c71",
+            "sha256:c9f1b95d208378ceafb0d66db1e3d36d9f9456bf686825678e9782d972fa0ff1",
+            "sha256:2ed359c7274531a60e64dd03d9dd60460fc85991a84e55b91de26b71e1090d7d",
+            "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+            "sha256:30e20a74fb104f6031e9c708d1f3b10d6f62c5135466dac7a37c8edc65c0cf3f"
+          ],
+          "rootfs_diff_ids": [
+            "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+            "sha256:c946192352288dcfcc59efe04ec3f1bab16c15bd6cc77a0c5a5e965c61066cc9",
+            "sha256:0955586dd7e47093e18a3f9917689eff1f11df88e495bfe218e70965b7760569",
+            "sha256:12b4f8f54d6557854f3fa5ff10762560833110d3e596d8629d06727cf759da95",
+            "sha256:5d0aa0453baa0d6903b961e02c7e5e21701df929edbd22b7a8dde5f9f36c9b63",
+            "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+            "sha256:cf6b65c75fb8a06a906c2eab058ae27799880da8c01bfe50092cafd201be0148"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -53,3 +53,7 @@ Compare individual analyzer occurrences on every batch using path, severity, cod
 ### Direct path_provider declaration
 
 The [December 12 amendment](evidence/path-provider/plan.md) permits the scoped direct dependency, resolver classification and two current iOS lock digests on the independently published workout baseline. All other U9 gates retain their existing criteria.
+
+### December 12 service refresh
+
+Apply the [service image and recovery amendment](evidence/services/plan.md) to the independently published direct-edge baseline. The dated official service indexes and Linux platform manifests define the stock candidates. Maintain separate service regression and rollback evidence, the U5 receiver oracle, the U8 log and recovery contracts and the protected aggregate.
