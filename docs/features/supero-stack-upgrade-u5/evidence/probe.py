@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 PACKAGES = "sha256:21050e9295051efe175510cc64cd350d80baf8236ae22d3848f4edd24ec45c4e"
-REDIS = "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
+REDIS = "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
 ENV = {k: v for k, v in os.environ.items() if k not in ("DOCKER_CONTEXT", "DOCKER_HOST")}
 BOOT = """import json, os, pathlib, sys
 sources = json.load(sys.stdin)

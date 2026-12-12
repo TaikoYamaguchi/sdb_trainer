@@ -25,7 +25,7 @@ def main(token):
     _, redis, runner = containers
     b.resource_check(token, True)
     assert all(v == 0 for v in json.loads((b.LOCAL/token/"results.json").read_text()).values())
-    assert json.loads((b.LOCAL/token/"manifest.json").read_text())["env"]["U0_REDIS_IMAGE"].startswith("redis:8.12.1@")
+    assert json.loads((b.LOCAL/token/"manifest.json").read_text())["env"]["U0_REDIS_IMAGE"] == "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
     def docker(*args, check=True):
         return b.command(b.DOCKER + list(args), check=check).stdout.strip()
     for name in ("broker_trace.py","product_matrix.py","product_fixture.py","overlay_driver.py"):

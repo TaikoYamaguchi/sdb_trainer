@@ -20,7 +20,7 @@ def main():
     _, containers, _, _ = baseline.identities(args.token)
     manifest = json.loads((baseline.LOCAL / args.token / "manifest.json").read_text())
     assert manifest["token"] == args.token
-    assert manifest["env"]["U0_REDIS_IMAGE"].startswith("redis:8.12.1@sha256:0bcd6f82")
+    assert manifest["env"]["U0_REDIS_IMAGE"] == "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
     checks = json.loads((baseline.LOCAL / args.token / "results.json").read_text())
     assert checks["g0-positive"] == checks["g0-import-probe"] == checks["baseline"] == 0
     baseline.resource_check(args.token, require_runner=True)
