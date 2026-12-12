@@ -368,6 +368,7 @@ class _HistoryRead {
   final deletions = <_EditKey, _PendingDeletion>{};
   final priorRemovals = <_EditKey, List<_PendingDeletion>>{};
   bool newerFullRead = false;
+  bool supersededByWorkout = false;
   final newerPageRows = <_EditKey>{};
   final confirmedEdits = <_EditKey, List<history.Exercises>>{};
 
@@ -484,8 +485,24 @@ class HistorydataProvider extends AccountDataNotifier {
       final incoming = await request;
       if (confirmOwner != null && !await confirmOwner()) return false;
       if (!accepts(epoch) || eligible?.call() == false) return false;
+      // A newer full snapshot containing a completed workout is authoritative
+      // for this feed. An older response must not remove that workout again.
+      if (!append && (read.supersededByWorkout || (confirmOwner != null && read.newerFullRead))) return false;
       final incomingIds = {for (final row in incoming.sdbdatas) (epoch, row.user_email, row.id)};
       read.reconcile(this, incoming, append: append);
+      if (!append && confirmOwner != null && read.newerPageRows.isNotEmpty) {
+        final loaded = feed._rows(this);
+        if (loaded is history.SDBdataList) {
+          final later = {for (final row in loaded.sdbdatas)
+            if (read.newerPageRows.contains((epoch, row.user_email, row.id))) (row.user_email, row.id): row};
+          for (var i = 0; i < incoming.sdbdatas.length; i++) {
+            final row = incoming.sdbdatas[i];
+            final replacement = later.remove((row.user_email, row.id));
+            if (replacement != null) incoming.sdbdatas[i] = replacement;
+          }
+          incoming.sdbdatas.addAll(later.values);
+        }
+      }
       for (final earlier in _historyReads) {
         if (identical(earlier, read)) break;
         if (earlier.feed == feed) {
@@ -493,6 +510,7 @@ class HistorydataProvider extends AccountDataNotifier {
             earlier.newerPageRows.addAll(incomingIds);
           } else {
             earlier.newerFullRead = true;
+            if (confirmOwner != null) earlier.supersededByWorkout = true;
           }
         }
       }
