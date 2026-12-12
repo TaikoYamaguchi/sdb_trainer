@@ -3,16 +3,16 @@
   "taskId": "supero-stack-upgrade-u9",
   "phaseId": "implementation_plan_validate",
   "result": "approved",
-  "score": 100,
+  "score": 99,
   "blockers": [],
-  "summary": "Approved for implementation with no unresolved plan findings. Session /root/path_plan evaluated f7ee79ce5ac064bd9b94ac4077ecac86fd82a2d5. Amendment SHA-256 e4200e979e28676dc822a9558a4dcafb761172d8689223f7e41f627328bc124b. Independent report SHA-256 5a21786a33cff88602e792aa7465a8ba8918b7c7b47370e1c97b268545c9c3b9.",
+  "summary": "Scoped plan approved at accb441e140757e937a2725db574e62e96acda25. Independent reviewer /root/path_plan. Report SHA-256 717270d159e901385ba3786d41de3d26a6cce3d27f81e66b66e2a11bf8a8cbbe. Runtime and release qualification remain pending.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "evidence/path-provider/plan.md paragraphs 1\u20133 and frozen package-audit.json. Direct imports and prior immutable package bytes agree with independently retrieved official metadata and archive. The expected canonical lock hash follows from one changed classification."
+        "services/stock-registry.json and Compose service images. Independently reproduced six official registry indexes, twelve child images and configs with exact layer and rootfs vectors."
       ],
       "deductions": ""
     },
@@ -21,7 +21,7 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "flutter/lib/pages/feed/photo_editer.dart:120, flutter/lib/src/utils/feedCard.dart:735\u2013776 and .github/workflows/supero-u3-ios.yml:58,111. Scope preserves path semantics and all selected package/plugin implementations; both workflow guards keep their mandatory checks."
+        "scripts/u7_stack.py admission map, scripts/u8_fixture.py nginx, U5 candidate/probe and strict equality at run_product.py and overlay_qualification.py. Production volumes and Compose arguments remain fixed; real receiver oracles cover externally visible outcomes."
       ],
       "deductions": ""
     },
@@ -30,42 +30,42 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "evidence/path-provider/plan.md paragraphs 4\u20135 and scripts/u9_gate.py. Unexpected graph or test differences stop adoption and the inverse must restore the original product bytes, findings and storage control."
+        "services/plan.md Qualification and Inputs and steps; U5 broker_qualification.py and prior synthetic 7.4.12/8.12.1 trials. Stop and fence, preserve original, recover old binary, reconcile new writes twice, then restart and verify; independently reverse both commits."
       ],
       "deductions": ""
     },
     {
       "name": "testability",
-      "earned": 15,
+      "earned": 14,
       "max": 15,
       "evidence": [
-        "evidence/path-provider/plan.md paragraphs 2\u20135; control receipt SHA-256 00b46d0017dde60f557c163d74d109728023d2d1e563045a262d84794e967952. The exact original identities, published occurrence ledger, package graph, case-specific native jobs and previous workout controls give reproducible observations."
+        "U7 dev/prod synthetic overlays, U5 package and PG19 prefork tests, joined scripts/u9_stack.py, U8 writer and ELK restore; exact architecture, source and observation boundaries."
       ],
-      "deductions": ""
+      "deductions": "The plan identifies the writer outcome and linked control but does not specify a standalone exact-byte writer replacement command."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "U9 plan.md final section, spec.md G0\u2013G7 and issue #14 comments 7645163869, 7646946218, 7647021785. The single direct-edge correction and prospective adjudication of later updates preserve observed failures, admin progression direction and separate final field gates."
+        "Issue #14 comments 7646159186, 7646546467, 7646681413, 7646818726, 7646913715, 7646946218 and 7647313464. Staging official public images for engineering preserves release and operational gates and separate later mobile/server plans."
       ],
       "deductions": ""
     }
   ],
-  "cause": {
-    "category": "artifact_quality_issue",
-    "confidence": "high",
-    "summary": "The previously fixed-manifest analyzer plan did not authorize declaring the imported package directly. The amendment resolves that bounded scope and identifies the original and amended lock guards."
-  },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "84e47de720e61594d8c09ad2bad907ed371175e46161d768c79b00f8c77901d9"
+      "sha256": "9aa83d28292c06834d93e5f650a98748a9debe3be33521cbb60e2e717bf28205"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
       "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
     }
-  ]
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The bounded service amendment covers exact update and backout criteria. Its minor remaining detail is command-level traceability of the separate log-writer replacement evidence."
+  }
 }
