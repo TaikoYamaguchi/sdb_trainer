@@ -6,7 +6,7 @@ import 'package:sdb_trainer/pages/feed/feed_friend_edit.dart';
 import 'package:sdb_trainer/providers/bodystate.dart';
 import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
-import 'package:sdb_trainer/repository/history_repository.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:transition/transition.dart';
 import 'package:sdb_trainer/pages/feed/feed_friend.dart';
 import 'package:sdb_trainer/src/utils/feedCard.dart';
@@ -46,52 +46,29 @@ class _FeedState extends State<Feed> {
   }
 
   Future _fetchHistoryPage(dynamic context) async {
+    final provider = _hisProvider as HistorydataProvider;
+    final epoch = AccountSessions.platform.epoch;
+    final cursor = _finalHistoryId;
+    if (cursor is! int) return;
+    bool eligible() => mounted && AccountSessions.platform.current(epoch) &&
+        identical(this.context.read<HistorydataProvider>(), provider);
     _hasMore = true;
     try {
-      await HistorydataPagination(final_history_id: _finalHistoryId)
-          .loadSDBdataPagination()
-          .then((data) => {
-                if (data.sdbdatas.isEmpty != true)
-                  {
-                    _hisProvider.addHistorydataPage(data),
-                    if (context != null)
-                      {
-                        for (var history in data.sdbdatas)
-                          {
-                            if (history.image!.isEmpty != true)
-                              {
-                                for (var image in history.image!)
-                                  {
-                                    precacheImage(
-                                        CachedNetworkImageProvider(image),
-                                        context)
-                                  }
-                              }
-                          }
-                      },
-                    setState(() {
-                      debugPrintSynchronously("noooo");
-                      if (_feedListCtrl == 1) {
-                        _hasMore = true;
-                      }
-                    })
-                  }
-                else
-                  {
-                    setState(() {
-                      debugPrintSynchronously("noooo");
-                      if (_feedListCtrl == 1) {
-                        _hasMore = false;
-                      }
-                    })
-                  }
-              });
-    } catch (e) {
-      setState(() {
-        if (_feedListCtrl == 1) {
-          _hasMore = false;
+      final page = await loadHistoryPage(provider, cursor, eligible);
+      if (!mounted || !eligible() || page == null) return;
+      for (final history in page.sdbdatas) {
+        for (final image in history.image ?? const []) {
+          precacheImage(CachedNetworkImageProvider(image), this.context);
         }
-      });
+      }
+      if (_feedListCtrl == 1) {
+        setState(() {
+          debugPrintSynchronously("noooo");
+          _hasMore = page.sdbdatas.isNotEmpty;
+        });
+      }
+    } catch (e) {
+      if (eligible() && _feedListCtrl == 1) setState(() => _hasMore = false);
     }
   }
 

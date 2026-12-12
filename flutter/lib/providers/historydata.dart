@@ -93,6 +93,7 @@ class _ExerciseEdits {
   int generation = 0;
   int accepted = 0;
   int uncertain = 0;
+  bool onlyRejections = true;
   List<history.Exercises>? acknowledged;
 
   _ExerciseEdits(this.key);
@@ -133,8 +134,13 @@ enum StatisticsEditResult { applied, rejected, unresolved }
 // An exercise edit and a deletion both replace the full exercise list. Reserve
 // the record while deleting so an older PATCH cannot arrive after the deletion.
 class _PendingDeletion {
+  final HistorydataProvider provider;
+  final List<history.Exercises> opening;
+  final history.Exercises original;
   final settled = Completer<bool>();
   List<history.Exercises>? remaining;
+
+  _PendingDeletion(this.provider, this.opening, this.original);
 
   bool matchesSurvivors(List<history.Exercises> current) {
     final expected = remaining;
@@ -226,13 +232,15 @@ Future<StatisticsDeletionResult> submitStatisticsDeletion({
   var selection = resolve();
   if (selection == null) return StatisticsDeletionResult.unresolved;
   final finalIntent = selection.wire.isEmpty;
-  final pending = _deletions[key] = _PendingDeletion();
+  final pending = _deletions[key] = _PendingDeletion(provider, opening, original);
   var accepted = false;
   try {
     final editing = _exerciseEdits[key];
     if (editing != null) {
       final recipients = await editing.published.future;
-      if (!recipients.contains(provider) || !ownsIntent()) return StatisticsDeletionResult.unresolved;
+      if ((!recipients.contains(provider) && !editing.onlyRejections) || !ownsIntent()) {
+        return StatisticsDeletionResult.unresolved;
+      }
     }
     String? bearer;
     if (finalIntent) {
@@ -248,6 +256,9 @@ Future<StatisticsDeletionResult> submitStatisticsDeletion({
       return StatisticsDeletionResult.unresolved;
     }
     pending.remaining = selection.wire;
+    for (final read in provider._historyReads) {
+      read.deletions[key] = pending;
+    }
     selection.apply(provider);
     if (!ownsIntent() || !HistorydataProvider._live(provider, epoch)) return StatisticsDeletionResult.unresolved;
     final reply = finalIntent
@@ -298,6 +309,7 @@ Future<StatisticsEditResult> submitStatisticsEdit(
   late final Map<String, dynamic> reply;
   try {
     reply = await edit.patchHistoryExercises();
+    if (reply['user_email'] != null) group.onlyRejections = false;
     if (reply['user_email'] == edit.user_email &&
         (reply['id'] == null || reply['id'] == edit.history_id)) {
       group.accepted++;
@@ -305,6 +317,7 @@ Future<StatisticsEditResult> submitStatisticsEdit(
       group.owners.add(provider);
     }
   } catch (_) {
+    group.onlyRejections = false;
     group.uncertain++;
     rethrow;
   } finally {
@@ -319,6 +332,77 @@ Future<StatisticsEditResult> submitStatisticsEdit(
   final recipients = await group.published.future;
   return recipients.contains(provider) && HistorydataProvider._live(provider, epoch)
       ? StatisticsEditResult.applied : StatisticsEditResult.unresolved;
+}
+
+// A read carries only the deletions whose write interval it intersected. A
+// later, independent refresh may legitimately show a changed record.
+class _HistoryRead {
+  final StatisticsHistoryFeed feed;
+  final deletions = <_EditKey, _PendingDeletion>{};
+  final newerRows = <_EditKey>{};
+
+  _HistoryRead(this.feed);
+
+  void reconcile(HistorydataProvider provider, history.SDBdataList incoming, {required bool append}) {
+    for (final MapEntry(:key, value: deletion) in deletions.entries) {
+      final (_, email, id) = key;
+      final current = feed.record(provider, id, email);
+      bool matches(history.SDBdata row) => row.id == id && row.user_email == email;
+      if (newerRows.contains(key)) {
+        final index = incoming.sdbdatas.indexWhere(matches);
+        incoming.sdbdatas.removeWhere(matches);
+        if (!append && current != null) {
+          incoming.sdbdatas.insert(index < 0 ? incoming.sdbdatas.length : index, current);
+        }
+        continue;
+      }
+      final remaining = deletion.remaining!;
+      if (remaining.isEmpty || (append && current != null)) {
+        incoming.sdbdatas.removeWhere(matches);
+        continue;
+      }
+      for (final row in incoming.sdbdatas.where(matches).toList()) {
+        if (current != null) {
+          // Existing feed owns its submitted sibling values, order and any
+          // subsequent edits. The read still supplies other record fields.
+          row.exercises = current.exercises.map(copyStatisticsExercise).toList();
+          continue;
+        }
+        final removed = resolveStatisticsExercise(deletion.original, deletion.opening, row.exercises);
+        if (removed != null) {
+          row.exercises = row.exercises.where((e) => !identical(e, removed)).toList();
+        }
+        if (!deletion.matchesSurvivors(row.exercises)) incoming.sdbdatas.remove(row);
+      }
+    }
+  }
+}
+
+/// A filtered page can contain only a record removed while it was being
+/// loaded. Advance using the raw backend cursor until the list can progress.
+Future<history.SDBdataList?> loadHistoryPage(HistorydataProvider provider, int cursor,
+    bool Function() eligible) async {
+  final epoch = AccountSessions.platform.epoch;
+  while (eligible() && HistorydataProvider._live(provider, epoch)) {
+    int? next;
+    history.SDBdataList? page;
+    final request = HistorydataPagination(final_history_id: cursor).loadSDBdataPagination().then((raw) {
+      next = raw.sdbdatas.lastOrNull?.id;
+      return raw;
+    });
+    final published = await provider._readHistory(StatisticsHistoryFeed.all, request, (rows) {
+      final loaded = provider.historydataAll;
+      if (loaded is! history.SDBdataList) return;
+      final existing = {for (final row in loaded.sdbdatas) (row.user_email, row.id)};
+      rows.sdbdatas.removeWhere((row) => !existing.add((row.user_email, row.id)));
+      page = rows;
+      if (rows.sdbdatas.isNotEmpty) provider.addHistorydataPage(rows);
+    }, append: true, eligible: eligible);
+    if (!published || page == null) return null;
+    if (page!.sdbdatas.isNotEmpty || next == null || next! >= cursor) return page;
+    cursor = next!;
+  }
+  return null;
 }
 
 class HistorydataProvider extends AccountDataNotifier {
@@ -337,6 +421,37 @@ class HistorydataProvider extends AccountDataNotifier {
   dynamic get historydataFriends => _historydataFriends;
   dynamic get historydataUserEmail => _historydataUserEmail;
   dynamic get commentAll => _commentAll;
+
+  final _historyReads = <_HistoryRead>[];
+  int _profileQuery = 0;
+
+  Future<bool> _readHistory(StatisticsHistoryFeed feed, Future<history.SDBdataList> request,
+      void Function(history.SDBdataList) publish, {bool append = false, bool Function()? eligible}) async {
+    final epoch = sessionEpoch;
+    final read = _HistoryRead(feed);
+    for (final entry in _deletions.entries) {
+      if (identical(entry.value.provider, this) && entry.value.remaining != null) {
+        read.deletions[entry.key] = entry.value;
+      }
+    }
+    _historyReads.add(read);
+    try {
+      final incoming = await request;
+      if (!accepts(epoch) || eligible?.call() == false) return false;
+      final incomingIds = {for (final row in incoming.sdbdatas) (epoch, row.user_email, row.id)};
+      read.reconcile(this, incoming, append: append);
+      for (final earlier in _historyReads) {
+        if (identical(earlier, read)) break;
+        if (earlier.feed == feed) {
+          earlier.newerRows.addAll(earlier.deletions.keys.where((key) => !append || incomingIds.contains(key)));
+        }
+      }
+      publish(incoming);
+      return true;
+    } finally {
+      _historyReads.remove(read);
+    }
+  }
 
   static bool _live(HistorydataProvider provider, int epoch) => provider.accepts(epoch);
 
@@ -366,21 +481,16 @@ class HistorydataProvider extends AccountDataNotifier {
   }
 
   dynamic getdata() async {
-    final epoch = sessionEpoch;
-    return ExerciseService.loadSDBdata().then((value) {
-      if (!accepts(epoch)) return false;
+    return _readHistory(StatisticsHistoryFeed.own, ExerciseService.loadSDBdata(), (value) {
       _historydata = value;
-
       notifyListeners();
-      return true;
-    }, onError: (Object _) => false);
+    }).catchError((Object _) => false);
   }
 
   dynamic getHistorydataAll() {
     final epoch = sessionEpoch;
     final binding = WidgetsFlutterBinding.ensureInitialized();
-    return HistorydataAll.loadSDBdataAll().then((value) {
-      if (!accepts(epoch)) return false;
+    return _readHistory(StatisticsHistoryFeed.all, HistorydataAll.loadSDBdataAll(), (value) {
       _historydataAll = value;
       binding.addPostFrameCallback((_) async {
         final context = binding.rootElement;
@@ -394,18 +504,13 @@ class HistorydataProvider extends AccountDataNotifier {
         }
       });
       notifyListeners();
-      return true;
-    }, onError: (Object _) => false);
+    }).catchError((Object _) => false);
   }
 
   dynamic getHistorydataAllforChange() async {
-    final epoch = sessionEpoch;
-    await HistorydataAllGetforChange.loadSDBdataAllchange().then((value) {
-      if (!accepts(epoch)) return;
+    await _readHistory(StatisticsHistoryFeed.change, HistorydataAllGetforChange.loadSDBdataAllchange(), (value) {
       _historydataAllforChange = value;
-
       notifyListeners();
-      return _historydataAllforChange;
     });
   }
 
@@ -452,24 +557,20 @@ class HistorydataProvider extends AccountDataNotifier {
   }
 
   dynamic getFriendsHistorydata() {
-    final epoch = sessionEpoch;
-    HistorydataFriends().loadSDBdataFriends().then((value) {
-      if (!accepts(epoch)) return;
+    _readHistory(StatisticsHistoryFeed.friends, HistorydataFriends().loadSDBdataFriends(), (value) {
       _historydataFriends = value;
       notifyListeners();
     });
   }
 
   dynamic getUserEmailHistorydata(dynamic userEmail) {
-    final epoch = sessionEpoch;
+    final query = ++_profileQuery;
     _historydataUserEmail = [];
-    HistorydataUserEmail(user_email: userEmail)
-        .loadSDBdataUserEmail()
-        .then((value) {
-      if (!accepts(epoch)) return;
+    _readHistory(StatisticsHistoryFeed.profile, HistorydataUserEmail(user_email: userEmail)
+        .loadSDBdataUserEmail(), (value) {
       _historydataUserEmail = value;
       notifyListeners();
-    });
+    }, eligible: () => query == _profileQuery);
   }
 
   final _likesInFlight = <int, Future<bool>>{};
