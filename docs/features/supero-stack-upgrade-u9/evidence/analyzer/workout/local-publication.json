@@ -1,0 +1,2345 @@
+{
+  "reviewer": "/root/deletion_review",
+  "job": "job_20261212T050006Z_d2b43532953e",
+  "run": "run_supero_stack_upgrade_ee6e6869",
+  "item": "item_run_supero_stack_upgrade_ee6e6869_phase_10",
+  "playspec_task": "supero-stack-upgrade-u9",
+  "publication": "aeff6deaa8eb8f603ad0e790976ded43bf0abaf3",
+  "product": "81c9b73a501ae8c9cd4793bec30aaaa15e70a485",
+  "flutter": "56c457ff2fe789359f763de586a46d470710ccab",
+  "input_sha256": "ad0b19a40dce9a3b62ece810bf46c0cced8ba42d2bebf09a4a3711b767cf8478",
+  "sha256": {
+    "api-plan-review-v1.md": "0b889cc346d9d55fb5c4df6d55bf2c42f344236e3349f41b9f121c3ba04ca77c",
+    "api-plan-review.md": "bcfb4d01af25d5ac88b3033e3efa7ed9a07d7da47aa62b0994f9807a441ba26e",
+    "archives.json": "795371204a054aa6ed2cfe09980b94464a2e1faf18c775c572476194ce81f0de",
+    "baseline-review.md": "698292a9dfcd8849736eed928d277e2008f453630c77fb0c50ddd793cf0d019c",
+    "callback-control.json": "d569de9d24f45378f48637126261614047847183786290ecca6c7352c05d71f9",
+    "compatibility-plan.md": "cae3fc7dbf3194cb3cdb4dd87eee5f3828228ea9911d080ee059f7a434beecc7",
+    "compatibility-receipt.json.gz": "feba6e69579f6bde4d7427bf1df48c6877008b1777aed88d1fa6b3f36f22e64e",
+    "compatibility-replay.tar.gz": "6168ed6d95b164b371e44e275d080e72fa956c8599327d33ee2b33c8be8f21ce",
+    "compatibility-review.md": "a6c723d0434b62999e2da29a0204eb4a335e9b86d822eeed9d0cc55fed2e9278",
+    "full-entry-fixtures.tar.gz": "a3cd51c8a244fa2c62c1288764e6cfc44acc3c9d0135c6af81923f8894ad1dda",
+    "intermediate-reviews.tar.gz": "be0dae889960e506345a41491785f1914b6c53ccf877fc08165e85a6c4efd416",
+    "occurrences.json.gz": "0633adcce18e60e5697b282c5415bc611bf396c8c41d8479a7b1ed1f775409a8",
+    "overlap-replay.tar.gz": "869dc40cd3d244fdc499b3b89a7c87736508a5b5d92694ef21e92f4be6072773",
+    "overlap-review.md": "e9f391fd76891c470d0901556020d340203278e02a2257e1eb77c91ca9489d76",
+    "plan-review-v1.md": "a27e42a5257dbd644bf26f00d6ab8d2171e80cef420556b7fe9ddbb4f02c0b0f",
+    "plan-review.md": "88d4e4660208e8f1f483bbf2b4a746afa331c877bc03a20fc8a75e007c357e17",
+    "plan.md": "8de9bc845a40bf4cf6ac694a5de986e033afe61d38bb77709d45316c95f08925",
+    "public-runtime-control-review.md": "fd97ccc3e7a608d8eaf25ef8522a450a97ac801b81bee87086a02b71abde7bc9",
+    "qualification.json": "a02433fc715033a67e8f585b9200f369e401ad43197b88f3eaaaacfdab0cdf7c",
+    "result.md": "017f0431d890b91c780af971723f692ec48588ce176ee1014c47f307a48d64b0",
+    "rollback.json": "2895067e2c3db29277e423bee0f7feb4ca824dd772a0df0512ca6ee06a520a96",
+    "route-receipt.json.gz": "12a4b3295dad9fdcd0e2a8469d5a1633cc739eb1aeae0e3c160a43011bd341d5",
+    "route-replay.tar.gz": "7f513166609578bdfc74a99df777fd5920b39e042c42d2d8387fe085cc8c508e",
+    "route-review.md": "bb8b11736852b1b405be6bdfd2072c1f3fd5c14f06ac1e259e8b23d0974cf03e",
+    "runtime-plan-review.md": "1c0796c54c65527d388250cd0644b3776e37877e2017272bd228e826b8783542",
+    "runtime-plan.md": "9864bd62be8b3d23f0af3491b0f28b8706130e9488e6aa092725d4e36278d0a8",
+    "verification.json.gz": "406fb13d97252cc2959a48e8fdd1537ad0d9cb07a71b1e43c58ac6095223dc26",
+    "overall-result.md": "5bfa5aa90577abd8472eeda4c0dcd44f3a78c71e7378a33e65b59b05e7c472b5"
+  },
+  "recreated_archives": {
+    "compatibility-replay.tar.gz": "6168ed6d95b164b371e44e275d080e72fa956c8599327d33ee2b33c8be8f21ce",
+    "full-entry-fixtures.tar.gz": "a3cd51c8a244fa2c62c1288764e6cfc44acc3c9d0135c6af81923f8894ad1dda",
+    "intermediate-reviews.tar.gz": "be0dae889960e506345a41491785f1914b6c53ccf877fc08165e85a6c4efd416",
+    "overlap-replay.tar.gz": "869dc40cd3d244fdc499b3b89a7c87736508a5b5d92694ef21e92f4be6072773",
+    "route-replay.tar.gz": "7f513166609578bdfc74a99df777fd5920b39e042c42d2d8387fe085cc8c508e"
+  },
+  "original_projection_receipt": "5bf87a67796e06d0d3b614e97552bdd8bb816c0041bcad342f855690aa0659a6",
+  "projection_occurrences": "cd408c4876bc8cb2aa288d97a297859c918c98ec6410a783d3a6051c9c2e1f05",
+  "archive_source_comparisons": {
+    "full_pages_test.dart": "/Users/chanwook.lee/PJ/scratch/u9-workout-d2b43532/full_pages_test.dart",
+    "lifetime_test.dart": "/Users/chanwook.lee/PJ/scratch/u9-workout-d2b43532/lifetime_test.dart",
+    "run_workout_cases.py": "/Users/chanwook.lee/PJ/scratch/u9-workout-d2b43532/run_workout_cases.py",
+    "a06ccc69/overlap/sixth-overlap-review.tar.gz": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/sixth-overlap-review.tar.gz",
+    "a06ccc69/overlap/sixth-pagination.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/sixth-pagination.json",
+    "a06ccc69/overlap/sixth/review.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/sixth/review.md",
+    "a06ccc69/ui/a06c-replay.tar.gz": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/a06c-replay.tar.gz",
+    "a06ccc69/ui/compatibility-route-product-review.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/compatibility-route-product-review.md",
+    "a06ccc69/ui/review-a06ccc69.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/review-a06ccc69.json",
+    "intermediate/overlap/eighth.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/eighth/review.md",
+    "intermediate/overlap/fifth.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/fifth/review.md",
+    "intermediate/overlap/first.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/first/review.md",
+    "intermediate/overlap/fourth.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/fourth/review.md",
+    "intermediate/overlap/second.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/second/review.md",
+    "intermediate/overlap/seventh.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/seventh/review.md",
+    "intermediate/overlap/sixth.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/sixth/review.md",
+    "intermediate/overlap/third.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-followup-review-d2b43532/third/review.md",
+    "intermediate/ui/393f-replay.tar.gz": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/393f-replay.tar.gz",
+    "intermediate/ui/393f-verified.jsonl": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/393f-verified.jsonl",
+    "intermediate/ui/review-393f.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/review-393f.json",
+    "intermediate/ui/review-9399997f.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/review-9399997f.json",
+    "intermediate/ui/review-9963737f.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/review-9963737f.json",
+    "intermediate/ui/route-product-review.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/route-product-review.md",
+    "intermediate/ui/runtime-product-393f.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-prod-review-d2b43532/runtime-product-393f.md",
+    "public/ninth-compatibility-replay.tar.gz": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-compatibility-replay.tar.gz",
+    "public/ninth-compatibility-review.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-compatibility-review.json",
+    "public/ninth-compatibility-review.md": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-compatibility-review.md",
+    "public/ninth-implemented-timer-route.jsonl": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-implemented-timer-route.jsonl",
+    "public/ninth-implementor-runtime.jsonl": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-implementor-runtime.jsonl",
+    "public/ninth-public-edges.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/ninth-public-edges.json",
+    "public/rollback-implemented-timer-route.jsonl": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/rollback-implemented-timer-route.jsonl",
+    "public/rollback-public-edges.json": "/Users/chanwook.lee/PJ/scratch/u9-workout-review-d2b43532/rollback-public-edges.json"
+  },
+  "supplements_receipts": {
+    "extra.json": {
+      "interview": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/interview_submission_test.dart"
+        ],
+        "pass": [
+          "interview submission / HTTP failure",
+          "interview submission / active",
+          "interview submission / changed content",
+          "interview submission / changed tags",
+          "interview submission / changed title",
+          "interview submission / covered",
+          "interview submission / detached before POST reply",
+          "interview submission / detached during refresh",
+          "interview submission / dismissed",
+          "interview submission / dispose displaced provider before submit",
+          "interview submission / disposed",
+          "interview submission / edit undo",
+          "interview submission / empty input",
+          "interview submission / empty object",
+          "interview submission / malformed JSON",
+          "interview submission / new editor",
+          "interview submission / overlapping submits",
+          "interview submission / refresh error",
+          "interview submission / reopened identical",
+          "interview submission / replace after submit",
+          "interview submission / replace before submit",
+          "interview submission / stale before POST reply",
+          "interview submission / stale during refresh",
+          "interview submission / wrong JSON type"
+        ],
+        "skip": 0
+      },
+      "consumer": {
+        "exit": 0,
+        "args": [
+          "dart",
+          "analyze",
+          "--format",
+          "machine",
+          "test/external_provider.dart"
+        ],
+        "pass": null,
+        "skip": null
+      },
+      "consumer-runtime": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/external_provider_test.dart"
+        ],
+        "pass": [
+          "concrete external provider reconciles a live epoch exactly once"
+        ],
+        "skip": 0
+      },
+      "screens": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/signup_progress_test.dart",
+          "test/program_overflow_test.dart"
+        ],
+        "pass": [
+          "program description overflow at 240 words",
+          "program description overflow at 60 words",
+          "signup reaches body settings with selectFemale=false",
+          "signup reaches body settings with selectFemale=true"
+        ],
+        "skip": 0
+      }
+    },
+    "supplements.json": {
+      "u4": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/apple_handoff_test.dart",
+          "test/kakao_handoff_test.dart",
+          "test/permission_transition_test.dart",
+          "test/denied_permission_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-text": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=text",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-missing-image": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=missing-image",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-order": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=order",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-wrong-id": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-id",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-wrong-owner": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=wrong-owner",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-lookup-error": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=lookup-error",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-disposed": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=disposed",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "feed-replaced": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_CASE=replaced",
+          "test/ambiguous_feed_edit_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "timer-stale": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=stale",
+          "test/login_timer_retry_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "timer-disposed": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "--dart-define=U9_TIMER_CASE=disposed",
+          "test/login_timer_retry_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "append-lost-reply": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/append_lost_reply_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      },
+      "focused": {
+        "exit": 0,
+        "args": [
+          "flutter",
+          "test",
+          "--no-pub",
+          "--machine",
+          "test/deferred_route_test.dart",
+          "test/fixed_scale_test.dart",
+          "test/painting_api_test.dart",
+          "test/permission_route_test.dart",
+          "test/share_parameters_test.dart",
+          "test/synchronous_log_test.dart",
+          "test/weight_entry_test.dart",
+          "test/workout_discard_test.dart"
+        ],
+        "pass": null,
+        "skip": 0
+      }
+    }
+  },
+  "replay_groups": [
+    {
+      "group": "full-entry",
+      "cases": [
+        [
+          "wire AppRoutine empty",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine accepted",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan accepted",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart rejected",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart empty",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan empty",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram empty",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise accepted",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan rejected",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart accepted",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram accepted",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise empty",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart background",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram foreign",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram overlay replaced",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise dismissed",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart lost",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine disposed",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram secondary rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan lost",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram restarted",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine newer preference",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise new record",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan generation",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart restarted",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine logout",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine overlay replaced",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise edited",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart foreign",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram newer preference",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan new record",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan covered",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise lost",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart new record",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram background",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine secondary rejected",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram malformed",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine covered",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise malformed",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise background",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart wrong sets",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart dismissed",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram edited",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram early writes",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine unrelated edit",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise replaced routine",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan logout",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan wrong sets",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart edited",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine generation",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise restarted",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan disposed",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart malformed",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram dismissed",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise foreign",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan replaced routine",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram unrelated edit",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart replaced routine",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise wrong sets",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine early writes",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart disposed",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine background",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan malformed",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise covered",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart unrelated edit",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine wrong sets",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan edited",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise early writes",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram logout",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram replaced routine",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise generation",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan unrelated edit",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart logout",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine restarted",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine replaced routine",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise unrelated edit",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram wrong sets",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart early writes",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram disposed",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan early writes",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine foreign",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine dismissed",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan dismissed",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan foreign",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart covered",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise disposed",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise overlay replaced",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan restarted",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram generation",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine lost",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart newer preference",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise secondary rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan newer preference",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram new record",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise logout",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan overlay replaced",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart overlay replaced",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine edited",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart generation",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram covered",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine new record",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram lost",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise newer preference",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan secondary rejected",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart secondary rejected",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine malformed",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan background",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "f7f5a7d3011f4ca608ee360232ab776e1a3e94f331407d1e8f052592cfcc7155",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "public-route",
+      "cases": [
+        [
+          "actual finish route ExStart barrier-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart inactive-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart new-document-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart inactive-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart edited-unrelated-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart summary-inactive",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppRoutine edited-unrelated-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachPlan reselected-program-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart edited-reps-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.live.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.native.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.native.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.live.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.live.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.live.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.native.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.live.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.native.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.native.awaited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.live.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.native.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.native",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.native",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.dart",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.dart",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.native",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart history.dart",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachExercise nested-normal",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart empty",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart rejected",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart inner-covered-progress",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart accepted",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart restarted-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart disposed-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart covered-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart summary-hidden",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart hidden-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart early-inner-feedback",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise accepted",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart early-hidden-feedback",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine rejected",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart tab-confirm",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine accepted",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram empty",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart replaced-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart summary-replaced",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram nested-normal",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart epoch-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart switched-during-confirm-active",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart disposed-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart summary-covered",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart changed-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart covered-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart edited-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart dismissed-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart native-generation-confirm",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine empty",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart nested-normal",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart summary-popped",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart native-generation-progress",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppRoutine nested-normal",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram accepted",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachPlan nested-normal",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise empty",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan rejected",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan accepted",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart cover-in-ack-gap",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart epoch-progress",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan empty",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.old-first.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.old-last.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart catalog.old-first.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram workout.old-last.detached",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart draft-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachExercise draft-edited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachExercise draft-same-bytes",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppRoutine draft-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppRoutine draft-same-bytes",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachPlan draft-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram draft-edited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart draft-same-bytes",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachExercise draft-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppRoutine draft-edited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram draft-confirm",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachPlan draft-same-bytes",
+          "success",
+          false
+        ],
+        [
+          "actual finish route ExStart draft-edited",
+          "success",
+          false
+        ],
+        [
+          "actual finish route AppProgram draft-same-bytes",
+          "success",
+          false
+        ],
+        [
+          "actual finish route EachPlan draft-edited",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "6bf03756bb14c5581d33848c34df1e328585c50c38692ac7bad50107092063dd",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "group": "public-compatibility",
+      "cases": [
+        [
+          "wire ExStart cover",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine replace",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine dispose",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart retry",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart new-run",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram dispose",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise direct",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram direct",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram replace",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan dispose",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan accept",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart direct",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine mutate",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan replace",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan retry",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise dispose",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise replace",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan mutate",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan cover",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine direct",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart replace",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram new-run",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise accept",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart mutate",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart dispose",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan direct",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise retry",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram mutate",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine new-run",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise cover",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise mutate",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart accept",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise new-run",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine retry",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram cover",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine cover",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram retry",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan new-run",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart missing-record",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart missing-modify",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram withdraw",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart retry-pending",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram missing-record",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine retry-pending",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan retry-pending",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram missing-modify",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine missing-record",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine missing-modify",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise retry-pending",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan missing-record",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise missing-record",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise missing-modify",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan missing-modify",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart timer",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart owner",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram retry-pending",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart wrong-email",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart ok",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart invalidates",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart external",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart eligible",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan ordinary",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan superseded",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram accept",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise accept",
+          "success",
+          false
+        ],
+        [
+          "wire EachExercise held-catalog",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan accept",
+          "success",
+          false
+        ],
+        [
+          "wire AppProgram held-catalog",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan held-both",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan held-catalog",
+          "success",
+          false
+        ],
+        [
+          "wire EachPlan held-plan",
+          "success",
+          false
+        ],
+        [
+          "wire ExStart held-catalog",
+          "success",
+          false
+        ],
+        [
+          "wire AppRoutine held-catalog",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "c9167b58c4584936cb83c4a0e3783ffd8db94077951c1bce9a140a85926600d1",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "raw_route_differences": {
+    "/requests[]/body/workout_time": 14,
+    "/wire[]/body/workout_time": 18
+  },
+  "route_time_differences": 32,
+  "overlap_per_case": [
+    {
+      "case": "accepted",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart accepted",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart accepted",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "6c0e09f18a29219ef89c29fa5e2d0fdf6217d560e3cf66794be1542b00d2e496",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "definitive rejection",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart definitive rejection",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart definitive rejection",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "38fd88616dc6e632991cde278155422e0b2d8e80eeb6a9e54577eeb08d605131",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ambiguous",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart ambiguous",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart ambiguous",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "4d3e88e233cfdbaad4dc483a5ce921974292b946aef13431a7504febdbe38148",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "same slot",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart same slot",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart same slot",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "4576fe5540133fcf66af829a0622b71c59655fa60d82a59bdd2aa45b717ba68e",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new catalog",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new catalog",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new catalog",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "cedc0cec4f5c3e714703be08f34e955f3a76ced8616a803bf1539c2163021f12",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new workout",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new workout",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new workout",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "f4c65ac205551310c7a32811b5460d757a632f4da1ac1ffbe3af61e0a9a0fe10",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "failed refresh",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart failed refresh",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart failed refresh",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "5bd11f11814f7319256df73e684ad3f95dfca92df7870755cb9b015cb77e8707",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new timer during stop",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new timer during stop",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new timer during stop",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "de8b36cadce6fc9602c011e737ceb9b9c9f2601cbf4d92aa64fc32d1d43326cd",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "foreign exercise",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart foreign exercise",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart foreign exercise",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "8252dfbc4d1e090baa4f6e6d83d2168b227b95db4afd6cae36d15bb7ce79b6ec",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "foreign workout",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart foreign workout",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart foreign workout",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "a5acb45dad50789d9b1ce0639cf631daa8d9487a6a3246a16de4e3a8b4fad1f8",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "changed other routine",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart changed other routine",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart changed other routine",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "746b9b23d678dead57c14273c0ad33bb28fb58a56a4d4d72c0855b06078dfe12",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new record before ack",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new record before ack",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new record before ack",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "951aec03bf5db6e0e4fc966b2172b185ad75e41e4b634dae3a35c94ad1b9d65b",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new run before ack",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new run before ack",
+        "test/consecutive_workout_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new run before ack",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "30ef27717633f15e0e7836e8d7ecc5fcfeed7b6f37fc7994dd5a0e705ba4a0db",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new preference before history",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new preference before history",
+        "test/workout_preferences_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new preference before history",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "7eb2880ce0272fab201c1debc6a26d5c4bbaed0ce7d65c1e141fbf1049783786",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "new preference during storage",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart new preference during storage",
+        "test/workout_preferences_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart new preference during storage",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "4aef5817eab27a081f96bf6ae70ffd46a8efe39f67a9c0be4d913212567c36de",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "old history snapshot last",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart old history snapshot last",
+        "test/workout_history_order_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart old history snapshot last",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "2d3ea4ae122971bd5e957997e52af67855a6553a4ecf1c21e593599184119642",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "generic then workout",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart generic then workout",
+        "test/workout_mixed_order_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart generic then workout",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "559d26c18976111282d08b427d343587d1c534fe4d6abeaa49b3118dffe9b3b0",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "workout then generic",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart workout then generic",
+        "test/workout_mixed_order_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart workout then generic",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "4b1de900b64c109e19d9ec7466caab627916f236a7a5b5168140424b5817f927",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "page during workout",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart page during workout",
+        "test/workout_mixed_order_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart page during workout",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "f93cd45cde252cdde218731b9693c268e1b4f69d1aa0b75ac8a9db43eee2ad6d",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "page during workout",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart page during workout",
+        "test/workout_duplicate_order_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart page during workout",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "d1878a1db595faff42db9550d1ca59f69a264d540b4ece8428fc1e40061f7f7a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "accepted",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart accepted",
+        "test/workout_virtual_providers_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart accepted",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "0f62c9bcf286d5b28d2279f05674fdb11bd8c887954bfd3b62f0f70545d39aee",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "detached single",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart detached single",
+        "test/workout_detached_catalog_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart detached single",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "dd075920b32c812f38509a7bdfc5a84b2c31c83e711e398e7ec400fd410a5e1a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "detached newer writer",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart detached newer writer",
+        "test/workout_detached_catalog_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart detached newer writer",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "3ccaac980aa453175ae78a59d54f8c98cf8ae3a17abfcf4db6eb1047df1ef1f2",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "detached local edit",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "--plain-name",
+        "wire ExStart detached local edit",
+        "test/workout_detached_catalog_test.dart"
+      ],
+      "result": [
+        [
+          "wire ExStart detached local edit",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "334f74f6e02aa876fe689b868bbe4b135223cc07696807ca9d0ea04aa0da4ee2",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pagination",
+      "args": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--machine",
+        "test/feed_deletion_page_test.dart"
+      ],
+      "result": [
+        [
+          "real feed pagination / filtered",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / scroll filter",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / ordinary",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / duplicates",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / provider switch",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / session switch",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / failure",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / nonadvancing",
+          "success",
+          false
+        ],
+        [
+          "real feed pagination / hidden row",
+          "success",
+          false
+        ]
+      ],
+      "stdout": "ca51d0608c8ce2b99c34b4348d18345db0aa23a9c2ab81a87a61dc5df11b4f5e",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "overlap_original_recipes": 25,
+  "overlap_cases": 33,
+  "static_consumers": "e9dd53780b0a5e7bd82b34264d714ba67f154a05f66742e9596b54c23326c407",
+  "aggregate_evidence": "4ce45d84d6c68593a47429d9a682f351d5b5cd548927eb576b10100f8bf9f043",
+  "qualification_outcomes": [
+    0,
+    0,
+    0,
+    1
+  ],
+  "issue": {
+    "scoped-issue": "https://github.com/TaikoYamaguchi/sdb_trainer/issues/14#issuecomment-7644589637",
+    "local-checkpoint": "https://github.com/TaikoYamaguchi/sdb_trainer/issues/14#issuecomment-7646716147"
+  },
+  "published_workflow_observation": "03b4106745bb6b882433b392d07eeeb4edd7e8e4934e21fca5ee2df58e26d298"
+}
