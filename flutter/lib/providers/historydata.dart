@@ -257,7 +257,12 @@ Future<StatisticsDeletionResult> submitStatisticsDeletion({
     }
     pending.remaining = selection.wire;
     for (final read in provider._historyReads) {
+      final previous = read.deletions[key];
+      if (previous != null) {
+        read.priorRemovals.putIfAbsent(key, () => []).add(previous);
+      }
       read.deletions[key] = pending;
+      if (read.confirmedEdits.containsKey(key)) read.confirmedEdits[key] = selection.wire;
     }
     selection.apply(provider);
     if (!ownsIntent() || !HistorydataProvider._live(provider, epoch)) return StatisticsDeletionResult.unresolved;
@@ -339,6 +344,7 @@ Future<StatisticsEditResult> submitStatisticsEdit(
 class _HistoryRead {
   final StatisticsHistoryFeed feed;
   final deletions = <_EditKey, _PendingDeletion>{};
+  final priorRemovals = <_EditKey, List<_PendingDeletion>>{};
   final newerRows = <_EditKey>{};
   final confirmedEdits = <_EditKey, List<history.Exercises>>{};
 
@@ -378,9 +384,11 @@ class _HistoryRead {
           row.exercises = current.exercises.map(copyStatisticsExercise).toList();
           continue;
         }
-        final removed = resolveStatisticsExercise(deletion.original, deletion.opening, row.exercises);
-        if (removed != null) {
-          row.exercises = row.exercises.where((e) => !identical(e, removed)).toList();
+        for (final change in [...?priorRemovals[key], deletion]) {
+          final removed = resolveStatisticsExercise(change.original, change.opening, row.exercises);
+          if (removed != null) {
+            row.exercises = row.exercises.where((e) => !identical(e, removed)).toList();
+          }
         }
         if (!deletion.matchesSurvivors(row.exercises)) incoming.sdbdatas.remove(row);
       }
