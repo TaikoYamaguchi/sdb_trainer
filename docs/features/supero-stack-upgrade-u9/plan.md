@@ -61,3 +61,7 @@ Apply the [service image and recovery amendment](evidence/services/plan.md) to t
 ## December 12 mobile registry cutoff
 
 Apply the [Flutter, Dart and ten direct Pub package amendment](evidence/mobile-dec12/plan.md) from published service head `1bf369a0`. Verify both Android configurations and the historical SDK matrix, preserve the original analyzer and test controls, and retain field qualification and G7 dispositions. [Official framework metadata](evidence/mobile-dec12/sdk.json) · [38 official archives and license files](evidence/mobile-dec12/pub-registry.json) · [Independent preliminary mobile review](evidence/mobile-dec12/preflight-review.md)
+
+## December 12 server registry cutoff
+
+Apply the [FastAPI and Uvicorn qualification plan](evidence/server-dec12/plan.md) on the published mobile and service inputs. Preserve the owner-selected Firebase Admin 7.8.0 / HTTPX 0.28.1 combination and the independently measured strict-resolution failure. Verify the deployed process, old and new clients, the worker, both databases, recovery, dependency provenance and actual fixture load. [Official package records](evidence/server-dec12/package-registry.json) · [Independent preflight](evidence/server-dec12/preflight-review.md)

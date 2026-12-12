@@ -1,0 +1,471 @@
+{
+  "utc": "2026-12-12T08:29:17.693519+00:00",
+  "packages": {
+    "fastapi": {
+      "latest": "0.168.0",
+      "metadata_sha256": "df05b3f9ca0a63b002d3678c9f0494bb1cd233d53781a26fc729593a2ba45ab0",
+      "source": "https://pypi.org/pypi/fastapi/json",
+      "versions": {
+        "0.165.2": {
+          "url": "https://pypi.org/pypi/fastapi/0.165.2/json",
+          "digest": "617dbe6e78de7a30ff6ebf2b98cbe2e9f54f2bbab2cd1b087bc661b166fd44f3",
+          "python": ">=3.11",
+          "requires": [
+            "starlette>=1.6.0",
+            "anyio>=4.1.0",
+            "pydantic>=2.9.0",
+            "typing-extensions>=4.8.0",
+            "typing-inspection>=0.4.2",
+            "annotated-doc>=0.0.2",
+            "opentelemetry-api>=1.44.0",
+            "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+            "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+            "fastar>=0.9.0; extra == \"standard\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+            "httpx2>=2.0.0; extra == \"standard\"",
+            "jinja2>=3.1.5; extra == \"standard\"",
+            "python-multipart>=0.0.18; extra == \"standard\"",
+            "email-validator>=2.0.0; extra == \"standard\"",
+            "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+            "pydantic-settings>=2.0.0; extra == \"standard\"",
+            "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+            "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+            "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+            "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+            "httpx2>=2.0.0; extra == \"all\"",
+            "jinja2>=3.1.5; extra == \"all\"",
+            "python-multipart>=0.0.18; extra == \"all\"",
+            "itsdangerous>=1.1.0; extra == \"all\"",
+            "pyyaml>=5.3.1; extra == \"all\"",
+            "email-validator>=2.0.0; extra == \"all\"",
+            "uvicorn[standard]>=0.12.0; extra == \"all\"",
+            "pydantic-settings>=2.0.0; extra == \"all\"",
+            "pydantic-extra-types>=2.0.0; extra == \"all\""
+          ],
+          "license_expression": "MIT",
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Framework :: AsyncIO",
+            "Framework :: FastAPI",
+            "Framework :: Pydantic",
+            "Framework :: Pydantic :: 2",
+            "Intended Audience :: Developers",
+            "Intended Audience :: Information Technology",
+            "Intended Audience :: System Administrators",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3 :: Only",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Topic :: Internet",
+            "Topic :: Internet :: WWW/HTTP",
+            "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+            "Topic :: Software Development",
+            "Topic :: Software Development :: Libraries",
+            "Topic :: Software Development :: Libraries :: Application Frameworks",
+            "Topic :: Software Development :: Libraries :: Python Modules",
+            "Typing :: Typed"
+          ],
+          "distributions": [
+            {
+              "filename": "fastapi-0.165.2-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 160295,
+              "sha256": "152bb705f68001b485d84082cd542b33629515ec6c17038e4bc868581de8a8c1",
+              "url": "https://files.pythonhosted.org/packages/47/8b/384714796410f3b953ecd5487ba70d0df8ee5dd9021dd9165e598f962e16/fastapi-0.165.2-py3-none-any.whl"
+            },
+            {
+              "filename": "fastapi-0.165.2.tar.gz",
+              "type": "sdist",
+              "size": 558982,
+              "sha256": "ffafd88c235d7b710f37f4192ad1cb66ec893ca58dc4af7df7d40914ea703f16",
+              "url": "https://files.pythonhosted.org/packages/a4/c9/de721ad29209ed50c8a364d119462c02ff49e53c9116f31586f2b8443766/fastapi-0.165.2.tar.gz"
+            }
+          ]
+        },
+        "0.168.0": {
+          "url": "https://pypi.org/pypi/fastapi/0.168.0/json",
+          "digest": "5516aaee7955669f72823bb7479cb38f34182779d6cef0800ae5cfd01230e5ae",
+          "python": ">=3.11",
+          "requires": [
+            "starlette>=1.6.0",
+            "anyio>=4.1.0",
+            "pydantic>=2.9.0",
+            "typing-extensions>=4.13.0",
+            "typing-inspection>=0.4.2",
+            "annotated-doc>=0.0.2",
+            "opentelemetry-api>=1.44.0",
+            "opentelemetry-sdk>=1.44.0; extra == \"opentelemetry\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"opentelemetry\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"standard\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard\"",
+            "fastapi-cli[standard]>=0.0.32; extra == \"standard\"",
+            "fastar>=0.9.0; extra == \"standard\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"standard\"",
+            "httpx2>=2.0.0; extra == \"standard\"",
+            "jinja2>=3.1.5; extra == \"standard\"",
+            "python-multipart>=0.0.18; extra == \"standard\"",
+            "email-validator>=2.0.0; extra == \"standard\"",
+            "uvicorn[standard]>=0.12.0; extra == \"standard\"",
+            "pydantic-settings>=2.0.0; extra == \"standard\"",
+            "pydantic-extra-types>=2.0.0; extra == \"standard\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "fastapi-cli[standard-no-fastapi-cloud-cli]>=0.0.32; extra == \"standard-no-fastapi-cloud-cli\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "httpx2>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "jinja2>=3.1.5; extra == \"standard-no-fastapi-cloud-cli\"",
+            "python-multipart>=0.0.18; extra == \"standard-no-fastapi-cloud-cli\"",
+            "email-validator>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "uvicorn[standard]>=0.12.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "pydantic-settings>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "pydantic-extra-types>=2.0.0; extra == \"standard-no-fastapi-cloud-cli\"",
+            "opentelemetry-sdk>=1.44.0; extra == \"all\"",
+            "opentelemetry-exporter-otlp-proto-http>=1.44.0; extra == \"all\"",
+            "fastapi-cli[standard]>=0.0.32; extra == \"all\"",
+            "httpx<1.0.0,>=0.23.0; extra == \"all\"",
+            "httpx2>=2.0.0; extra == \"all\"",
+            "jinja2>=3.1.5; extra == \"all\"",
+            "python-multipart>=0.0.18; extra == \"all\"",
+            "itsdangerous>=1.1.0; extra == \"all\"",
+            "pyyaml>=5.3.1; extra == \"all\"",
+            "email-validator>=2.0.0; extra == \"all\"",
+            "uvicorn[standard]>=0.12.0; extra == \"all\"",
+            "pydantic-settings>=2.0.0; extra == \"all\"",
+            "pydantic-extra-types>=2.0.0; extra == \"all\""
+          ],
+          "license_expression": "MIT",
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Framework :: AsyncIO",
+            "Framework :: FastAPI",
+            "Framework :: Pydantic",
+            "Framework :: Pydantic :: 2",
+            "Intended Audience :: Developers",
+            "Intended Audience :: Information Technology",
+            "Intended Audience :: System Administrators",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3 :: Only",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Topic :: Internet",
+            "Topic :: Internet :: WWW/HTTP",
+            "Topic :: Internet :: WWW/HTTP :: HTTP Servers",
+            "Topic :: Software Development",
+            "Topic :: Software Development :: Libraries",
+            "Topic :: Software Development :: Libraries :: Application Frameworks",
+            "Topic :: Software Development :: Libraries :: Python Modules",
+            "Typing :: Typed"
+          ],
+          "distributions": [
+            {
+              "filename": "fastapi-0.168.0-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 162023,
+              "sha256": "9f16e57ab409c564c4e344bc40630150a37777f68166e83cac170ec23617bc98",
+              "url": "https://files.pythonhosted.org/packages/cb/0a/9fed16b3e438813648fab616ec85298f2b2293c6dc2fd489a3d31c7186b4/fastapi-0.168.0-py3-none-any.whl"
+            },
+            {
+              "filename": "fastapi-0.168.0.tar.gz",
+              "type": "sdist",
+              "size": 565019,
+              "sha256": "7f7f382445916c61eea70106ba4929099f661c17caf63f4e1d05e8013ec4e78d",
+              "url": "https://files.pythonhosted.org/packages/55/bd/f8baf322449c82a5482d7a14255fead0ce1f8466e7c609f905270c8a3f2c/fastapi-0.168.0.tar.gz"
+            }
+          ]
+        }
+      }
+    },
+    "uvicorn": {
+      "latest": "0.56.0",
+      "metadata_sha256": "b5ba08bd0385dbc1fe3acbbd30f2233afc110862240163c75d71b9ce66100861",
+      "source": "https://pypi.org/pypi/uvicorn/json",
+      "versions": {
+        "0.55.0": {
+          "url": "https://pypi.org/pypi/uvicorn/0.55.0/json",
+          "digest": "c2fd4202a004c28d6fd6ad2cdef6b21c369e1425e86c312d0df622d790ab0842",
+          "python": ">=3.11",
+          "requires": [
+            "click>=7.0",
+            "h11>=0.8",
+            "httptools>=0.8.0; extra == \"standard\"",
+            "python-dotenv>=0.13; extra == \"standard\"",
+            "pyyaml>=5.1; extra == \"standard\"",
+            "uvloop>=0.15.1; (sys_platform != \"win32\" and (sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\")) and extra == \"standard\"",
+            "watchfiles>=0.20; extra == \"standard\"",
+            "websockets>=13.0; extra == \"standard\""
+          ],
+          "license_expression": "BSD-3-Clause",
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Intended Audience :: Developers",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Programming Language :: Python :: Implementation :: CPython",
+            "Programming Language :: Python :: Implementation :: PyPy",
+            "Topic :: Internet :: WWW/HTTP"
+          ],
+          "distributions": [
+            {
+              "filename": "uvicorn-0.55.0-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 87457,
+              "sha256": "bee604c5af6e15fb0584913c632b222c09db1048c26fc05053203207c4b9e37d",
+              "url": "https://files.pythonhosted.org/packages/d2/05/3f8e143f2180eb21ed5e28b3c319143960c797c68852744c4d9116480928/uvicorn-0.55.0-py3-none-any.whl"
+            },
+            {
+              "filename": "uvicorn-0.55.0.tar.gz",
+              "type": "sdist",
+              "size": 114540,
+              "sha256": "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c",
+              "url": "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+            }
+          ]
+        },
+        "0.56.0": {
+          "url": "https://pypi.org/pypi/uvicorn/0.56.0/json",
+          "digest": "bfc9c1beb3449976a35022b6f2bf2c3b5720bcc00625c5129e66ecb24655cfb0",
+          "python": ">=3.11",
+          "requires": [
+            "click>=7.0",
+            "h11>=0.8",
+            "httptools>=0.8.0; extra == \"standard\"",
+            "python-dotenv>=0.13; extra == \"standard\"",
+            "pyyaml>=5.1; extra == \"standard\"",
+            "uvloop>=0.15.1; (sys_platform != \"win32\" and (sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\")) and extra == \"standard\"",
+            "watchfiles>=0.20; extra == \"standard\"",
+            "websockets>=13.0; extra == \"standard\""
+          ],
+          "license_expression": "BSD-3-Clause",
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Intended Audience :: Developers",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Programming Language :: Python :: Implementation :: CPython",
+            "Programming Language :: Python :: Implementation :: PyPy",
+            "Topic :: Internet :: WWW/HTTP"
+          ],
+          "distributions": [
+            {
+              "filename": "uvicorn-0.56.0-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 88595,
+              "sha256": "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d",
+              "url": "https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl"
+            },
+            {
+              "filename": "uvicorn-0.56.0.tar.gz",
+              "type": "sdist",
+              "size": 116944,
+              "sha256": "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440",
+              "url": "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+            }
+          ]
+        }
+      }
+    },
+    "firebase-admin": {
+      "latest": "7.8.0",
+      "metadata_sha256": "c64d813be08d6e41ac3bf43654189789049ddf0e82f7e6b01fb06dca211782fb",
+      "source": "https://pypi.org/pypi/firebase-admin/json",
+      "versions": {
+        "7.8.0": {
+          "url": "https://pypi.org/pypi/firebase-admin/7.8.0/json",
+          "digest": "b60c408300d2c97d36aa2130f6185a04a36f34554dc5c5dbc23b2975eb4fceed",
+          "python": ">=3.10",
+          "requires": [
+            "cachecontrol>=0.14.4",
+            "google-api-core[grpc]<3.0.0dev,>=2.44.0; platform_python_implementation != \"PyPy\"",
+            "google-cloud-firestore>=2.34.1; platform_python_implementation != \"PyPy\"",
+            "google-cloud-storage>=3.17.1",
+            "pyjwt[crypto]>=2.15.1",
+            "cryptography>=50.0.2",
+            "httpx[http2]==0.28.1"
+          ],
+          "license_expression": null,
+          "classifiers": [
+            "Development Status :: 5 - Production/Stable",
+            "Intended Audience :: Developers",
+            "License :: OSI Approved :: Apache Software License",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3.10",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Programming Language :: Python :: 3.15",
+            "Topic :: Software Development :: Build Tools"
+          ],
+          "distributions": [
+            {
+              "filename": "firebase_admin-7.8.0-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 145772,
+              "sha256": "1cb353371ad14c3233a2ddf86c85b665341123b6c5df73b3cb84e7def45397dc",
+              "url": "https://files.pythonhosted.org/packages/26/a9/856d4faf037db4dc84b0273b3d0ca785688b3117f1eb2d4b9b1a82a83727/firebase_admin-7.8.0-py3-none-any.whl"
+            },
+            {
+              "filename": "firebase_admin-7.8.0.tar.gz",
+              "type": "sdist",
+              "size": 210469,
+              "sha256": "3560733698619f1d77e2e0babc20fc24d9dcedbb96823d0f03cf1f2d21a30868",
+              "url": "https://files.pythonhosted.org/packages/8e/d4/5f4c466a706679f6023094fe1f950f0519d43affa029935fa55d127dfbf6/firebase_admin-7.8.0.tar.gz"
+            }
+          ]
+        }
+      }
+    },
+    "httpx": {
+      "latest": "0.29.0",
+      "metadata_sha256": "117dfe205e97c505896660609c1248a87b41d0ef681274324bf99d5f1ec1b8e4",
+      "source": "https://pypi.org/pypi/httpx/json",
+      "versions": {
+        "0.28.1": {
+          "url": "https://pypi.org/pypi/httpx/0.28.1/json",
+          "digest": "d0094038aa98955687867227cf32fc640f2ea0644a505d7741a1e1b77b751038",
+          "python": ">=3.8",
+          "requires": [
+            "anyio",
+            "certifi",
+            "httpcore==1.*",
+            "idna",
+            "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+            "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+            "click==8.*; extra == \"cli\"",
+            "pygments==2.*; extra == \"cli\"",
+            "rich<14,>=10; extra == \"cli\"",
+            "h2<5,>=3; extra == \"http2\"",
+            "socksio==1.*; extra == \"socks\"",
+            "zstandard>=0.18.0; extra == \"zstd\""
+          ],
+          "license_expression": null,
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Framework :: AsyncIO",
+            "Framework :: Trio",
+            "Intended Audience :: Developers",
+            "License :: OSI Approved :: BSD License",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3 :: Only",
+            "Programming Language :: Python :: 3.10",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.8",
+            "Programming Language :: Python :: 3.9",
+            "Topic :: Internet :: WWW/HTTP"
+          ],
+          "distributions": [
+            {
+              "filename": "httpx-0.28.1-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 73517,
+              "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+              "url": "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl"
+            },
+            {
+              "filename": "httpx-0.28.1.tar.gz",
+              "type": "sdist",
+              "size": 141406,
+              "sha256": "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc",
+              "url": "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
+            }
+          ]
+        },
+        "0.29.0": {
+          "url": "https://pypi.org/pypi/httpx/0.29.0/json",
+          "digest": "46de13fee15f4b35077382828b8a1f4eda038946f703ee0b4615679f3ce197ef",
+          "python": ">=3.10",
+          "requires": [
+            "anyio",
+            "certifi",
+            "httpcore==1.*",
+            "idna",
+            "brotli; platform_python_implementation == \"CPython\" and extra == \"brotli\"",
+            "brotlicffi; platform_python_implementation != \"CPython\" and extra == \"brotli\"",
+            "click==8.*; extra == \"cli\"",
+            "pygments==2.*; extra == \"cli\"",
+            "rich<15,>=10; extra == \"cli\"",
+            "h2<5,>=3; extra == \"http2\"",
+            "socksio==1.*; extra == \"socks\"",
+            "zstandard>=0.18.0; extra == \"zstd\""
+          ],
+          "license_expression": "BSD-3-Clause",
+          "classifiers": [
+            "Development Status :: 4 - Beta",
+            "Environment :: Web Environment",
+            "Framework :: AsyncIO",
+            "Framework :: Trio",
+            "Intended Audience :: Developers",
+            "License :: OSI Approved :: BSD License",
+            "Operating System :: OS Independent",
+            "Programming Language :: Python :: 3",
+            "Programming Language :: Python :: 3 :: Only",
+            "Programming Language :: Python :: 3.10",
+            "Programming Language :: Python :: 3.11",
+            "Programming Language :: Python :: 3.12",
+            "Programming Language :: Python :: 3.13",
+            "Programming Language :: Python :: 3.14",
+            "Topic :: Internet :: WWW/HTTP"
+          ],
+          "distributions": [
+            {
+              "filename": "httpx-0.29.0-py3-none-any.whl",
+              "type": "bdist_wheel",
+              "size": 73532,
+              "sha256": "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1",
+              "url": "https://files.pythonhosted.org/packages/82/c6/dddba524648da23345e446e6413530474e19e44122dba752d34ae7c4ae57/httpx-0.29.0-py3-none-any.whl"
+            },
+            {
+              "filename": "httpx-0.29.0.tar.gz",
+              "type": "sdist",
+              "size": 141642,
+              "sha256": "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593",
+              "url": "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
