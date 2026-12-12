@@ -1,0 +1,57 @@
+{
+  "revision": "0018361cd27419ca26f4964c50d49e8a1a1a7b9d",
+  "base_control": "1f592cf4e1dcf229478a4a78f1f4d6f64a8be9be",
+  "reverse_order": [
+    {
+      "revision": "0018361cd27419ca26f4964c50d49e8a1a1a7b9d",
+      "forward_patch_sha256": "452dc042f0d24e5b67e7f2d918deafbc4e3db020cb014818e8255d0be32479c3"
+    },
+    {
+      "revision": "3730d61eb2294aeeb71cb8096db16e086a07a85f",
+      "forward_patch_sha256": "a763df0ef77c61d92213ecfe3d542813eba7f10ec71da2b9485752e2d83f05a5"
+    },
+    {
+      "revision": "552228c148800f28889f642319ca55fb10ac8f3a",
+      "forward_patch_sha256": "41d2fc62cf165e345dafd388aeb82d2b16ea4b0fe55de821add26db2b8c16562"
+    },
+    {
+      "revision": "5120b4ada083a627152e946bf35e02bf666e1bd7",
+      "forward_patch_sha256": "1cadebd0e814be39c9a7848555ba2ca95f19559ab4754a06a7d1fd03be4d69fb"
+    },
+    {
+      "revision": "85ba50388efc60f4afc3760806b0c58c961754f9",
+      "forward_patch_sha256": "702e2f8d396afebc750cd78e98e3826310abb6675dd7b1c1e175ea995bf6fe73"
+    },
+    {
+      "revision": "cd45a15d72267711bc1af004df825bcb3358eef6",
+      "forward_patch_sha256": "3f01dee1eaab5ebf49ee8caba4d4336b29b36288cb9282e3fc548f932eae0971"
+    }
+  ],
+  "restored_flutter_tree": "fee56863c87155ff98e582f7479aeec4e85bbaba",
+  "changed_product_files_verified_against_restored_git_tree": [
+    "flutter/lib/pages/feed/friendHistory.dart",
+    "flutter/lib/pages/statistics/static_exercise.dart",
+    "flutter/lib/providers/historydata.dart"
+  ],
+  "verified_projection_paths": 625,
+  "restore": "git read-tree <product> in a separate GIT_INDEX_FILE; for each Flutter product git diff --binary <sha>^ <sha> -- flutter | git apply --reverse --cached -; git write-tree and compare :flutter",
+  "command": [
+    "flutter",
+    "test",
+    "--no-pub",
+    "--machine",
+    "--dart-define=CONTROL=true",
+    "test/reviewer_rollback_parent_test.dart"
+  ],
+  "fixture_sha256": "f09e6b3a2c9ab90795fb5b4dd1b5d14f84c8959c1af3e9c5bae885687c870c25",
+  "machine_sha256": "ad35dae1165514ba01c4d71dcde414eb11ee8980e873051a182248c395dfa1f7",
+  "exit": 0,
+  "passed": [
+    "parent edit normal",
+    "parent edit covered",
+    "parent edit disposed",
+    "parent edit empty",
+    "parent edit partial-delete",
+    "parent edit last-delete"
+  ]
+}

@@ -1,0 +1,9 @@
+# Supplementary independent statistics controls
+
+Session `/root/statistics_product_review` rechecked candidate `cd45a15d72267711bc1af004df825bcb3358eef6` with the same real FriendHistory entry and two loaded production history collections as its initial review.
+
+**High.** The repair read cannot handle all malformed model fields. Two different statistics PATCHes were acknowledged for the same record. The scoped GET returned HTTP 200 with a string for the selected set's numeric index. Sets.fromJson called toDouble on the string. The resulting NoSuchMethodError escaped settle, leaving the group in the map and its shared published future incomplete. The receiver counted two PATCHes, one scoped GET, zero completion toasts and an unhandled asynchronous error. Make read failures resolve uncertainty, release group waiters and permit a later nonoverlapping ordinary write. Preserve the original write-error propagation. Raw machine output SHA-256 `4768884cc08c061e0a92fb92a5a6aa992a5b08616acc9035a326cdaa4389d5db`.
+
+**High.** With the parent writing first, both full-list PATCHes were accepted and no read ran. A pending unsubmitted parent reorder reverted to its original order at the child acknowledgement. In a separate run the real parent opened from the all-feed showed exercise f2 first while the own-feed's first exercise was f1. The child sent zero PATCHes after a deliberate valid edit. Parent-only success and empty-object behavior passed. Extended real-parent output SHA-256 `df6e11a81338195465dfb25d54b6797ed9dc23dc72fc79d140a96eb8a2deb5d4`.
+
+**Verdict.** Needs revision. Score 68/100 for the expanded local matrix. Deduct 20 points for cross-entry and presented-order faults, ten for the stuck group on malformed reconciliation and two for the new info. Machine receipts use delayed synthetic HTTP and storage values. The delivered mobile and server release gates retain independent qualifications.
