@@ -146,8 +146,9 @@ void _recordStandalone(WorkoutRecording<StatefulWidget> page, bool program) {
   }
 
   void feedback(String message) {
-    if (owner() && page.mounted && ModalRoute.of(page.context)?.isCurrent == true)
+    if (owner() && page.mounted && ModalRoute.of(page.context)?.isCurrent == true) {
       showToast(message);
+    }
   }
 
   unawaited(
@@ -185,8 +186,9 @@ List<history.Exercises> _recordExercises(
     final selected = <workout.Sets>[];
     var maximum = 0.0;
     for (final set in exercise.sets as List<workout.Sets>) {
-      if (!(set.ischecked as bool) || (entry == WorkoutFinishEntry.app && set.weight == 0))
+      if (!(set.ischecked as bool) || (entry == WorkoutFinishEntry.app && set.weight == 0)) {
         continue;
+      }
       selected.add(set);
       final value = set.reps == 1 ? set.weight : set.weight * (1 + set.reps / 30);
       if (value > maximum) maximum = value;
@@ -249,9 +251,9 @@ Future<void> _writeExercises(
     int? status;
     try {
       final result = await ExerciseEdit.forFinish(
+        (value) => status = value,
         user_email: email,
         exercises: exerciseWrite,
-        onStatus: (value) => status = value,
       ).editExercise();
       if (result['user_email'] != email ||
           (result.containsKey('id') && result['id'] != catalogDocument.id) ||
@@ -299,8 +301,9 @@ Future<void> confirmWorkoutFinish(WorkoutRecording<StatefulWidget> page) async {
     if (!await finish.captureAccount() ||
         !context.mounted ||
         !finish.foreground ||
-        !finish.sameTarget)
+        !finish.sameTarget) {
       return;
+    }
     final response = await showDialog<bool>(
       context: context,
       builder: (_) => showsimpleAlerts(layer: 5, rindex: -1, eindex: -1),
@@ -518,8 +521,9 @@ class _WorkoutFinish {
   bool _closeProgress() {
     final dialog = progress;
     progress = null;
-    if (dialog == null || !root.mounted || !dialog.isActive || dialog.navigator != root)
+    if (dialog == null || !root.mounted || !dialog.isActive || dialog.navigator != root) {
       return false;
+    }
     final wasCurrent = _visibleWith(dialog);
     root.removeRoute(dialog);
     return wasCurrent && foreground;
@@ -571,10 +575,11 @@ class _WorkoutFinish {
           }
           targetBase = jsonEncode(target);
         }
-        if (canSend)
+        if (canSend) {
           actions.add(
             _writeWorkout(independent: false, expected: jsonEncode(current.routinedatas)),
           );
+        }
       }
       bool eligible() => sameTarget && timer.routineNewRecord == recordCount;
       bool preferenceEligible() => owner && sameRun && (eligible() || !timer.isstarted);
@@ -619,10 +624,10 @@ class _WorkoutFinish {
       int? status;
       try {
         final result = await WorkoutEdit.forFinish(
+          (value) => status = value,
           id: document.id,
           user_email: email,
           routinedatas: current.routinedatas,
-          onStatus: (value) => status = value,
         ).editWorkout();
         if (result['user_email'] != email ||
             result['id'] != document.id ||

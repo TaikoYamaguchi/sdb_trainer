@@ -74,12 +74,11 @@ class WorkoutEdit {
     required this.routinedatas,
   }) : _onStatus = null;
 
-  WorkoutEdit.forFinish({
+  WorkoutEdit.forFinish(this._onStatus, {
     required this.id,
     required this.user_email,
     required this.routinedatas,
-    required void Function(int) onStatus,
-  }) : _onStatus = onStatus;
+  });
   Future<String> _workoutEditFromServer() async {
     var formData = <String, dynamic>{};
     formData["user_email"] = user_email;
