@@ -22,12 +22,16 @@ gradle.beforeProject { app ->
     if (app.path != ':app') return
     app.tasks.register('u9ReleaseInventory') {
         doLast {
-            def runtime = app.configurations.getByName('releaseRuntimeClasspath')
+            def name = app.providers.gradleProperty('u9Configuration').getOrElse('releaseRuntimeClasspath')
+            if (!(name in ['debugRuntimeClasspath', 'releaseRuntimeClasspath'])) {
+                throw new GradleException("Unexpected Android runtime configuration: ${name}")
+            }
+            def runtime = app.configurations.getByName(name)
             def graph = runtime.incoming.resolutionResult
             def missing = graph.allDependencies.findAll { it instanceof UnresolvedDependencyResult }
-            if (missing) throw new GradleException("Unresolved release dependencies: ${missing*.requested}")
+            if (missing) throw new GradleException("Unresolved ${name} dependencies: ${missing*.requested}")
 
-            // Use the selected external files with the release configuration's original attributes.
+            // Use the selected external files with the selected configuration's original attributes.
             def external = runtime.incoming.artifactView {
                 componentFilter { it instanceof ModuleComponentIdentifier }
             }.artifacts.artifacts.groupBy { it.id.componentIdentifier }

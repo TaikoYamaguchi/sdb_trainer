@@ -83,15 +83,21 @@ jobs:
             python3 "$recovery/prepare_probe.py"
           fi
           python3 flutter/tool/verify_storage_source.py
-          git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
-          test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          sdk_version=3.50.3
+          sdk_revision=493b58a7f990b9f69491a0116208c713946ece77
+          if [[ "$U2_DEVICE_TEST" == forward ]]; then
+            sdk_version=3.50.2
+            sdk_revision=7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          fi
+          git clone --depth 1 --branch "$sdk_version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
+          test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = "$sdk_revision"
           keytool -genkeypair -keystore "$RUNNER_TEMP/pair.jks" -storetype JKS -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable Product Update'
       - name: Build the coherent prior app with the locally issued synthetic credential
         shell: bash
         run: |
           set -euo pipefail
           sdk="$RUNNER_TEMP/sdk"
-          if [[ "${{ matrix.sdk }}" != 3.50.2 ]]; then
+          if [[ "$(git -C "$sdk" rev-parse HEAD)" != "${{ matrix.revision }}" ]]; then
             sdk="$RUNNER_TEMP/old-sdk"
             git clone --depth 1 --branch "${{ matrix.sdk }}" https://github.com/flutter/flutter.git "$sdk"
           fi

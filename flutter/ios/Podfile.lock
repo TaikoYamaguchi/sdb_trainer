@@ -104,9 +104,9 @@ PODS:
     - Flutter
   - Google-Mobile-Ads-SDK (13.13.0):
     - GoogleUserMessagingPlatform (>= 1.1)
-  - google_mobile_ads (9.2.0):
+  - google_mobile_ads (9.3.0):
     - Flutter
-    - Google-Mobile-Ads-SDK (~> 13.11)
+    - Google-Mobile-Ads-SDK (~> 13.13)
     - webview_flutter_wkwebview
   - google_sign_in_ios (0.0.1):
     - Flutter
@@ -363,7 +363,7 @@ SPEC CHECKSUMS:
   flutter_secure_storage_darwin: 46e401699982ee74142909676535e0f6a7321e58
   fluttertoast: 1a1c71b9fbdf68f5fef34d2c548d5038ac51c0ea
   Google-Mobile-Ads-SDK: 868e0a62cf09e990ce7ac0a593072857a1ba83a3
-  google_mobile_ads: 2d3c1fe797954fe6a4103b74eff2375c08eab20e
+  google_mobile_ads: b01c3081664fbaa3199582e094a5be95225511ce
   google_sign_in_ios: 806534db1c1dd465bbc8c1f495bdf7c69cf6f08f
   GoogleAdsOnDeviceConversion: 41f168313b305040f4af27093d3c0af5ba46a9a3
   GoogleAppMeasurement: f2f676480e4c97936df934aa181bc29caea46975

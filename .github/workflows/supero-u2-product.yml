@@ -45,8 +45,8 @@ jobs:
           lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
           git restore --source="$GITHUB_SHA" --worktree -- "$lab/gradle_retry.sh" "$lab/boot_guest.sh" "$lab/product_device.sh" "$lab/receiver.py" "$lab/verify_product.py"
           python3 flutter/tool/verify_storage_source.py
-          git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
-          test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
+          git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter-sdk"
+          test "$(git -C "$RUNNER_TEMP/flutter-sdk" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
       - name: Resolve exact graph and run app regressions
         shell: bash
         run: |
