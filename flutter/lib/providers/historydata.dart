@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:sdb_trainer/src/utils/app_storage.dart';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as history;
 import 'package:sdb_trainer/src/model/workoutdata.dart' show Sets;
@@ -25,6 +26,13 @@ enum StatisticsHistoryFeed {
     final rows = _rows(provider);
     if (rows is! history.SDBdataList) return null;
     return rows.sdbdatas.where((row) => row.id == id && row.user_email == email).singleOrNull;
+  }
+
+  static StatisticsHistoryFeed? containing(HistorydataProvider provider, history.SDBdata row) {
+    for (final feed in values) {
+      if (identical(feed.record(provider, row.id, row.user_email), row)) return feed;
+    }
+    return null;
   }
 
   static StatisticsHistoryFeed? presenting(HistorydataProvider provider, int id,
@@ -126,7 +134,18 @@ enum StatisticsEditResult { applied, rejected, unresolved }
 // the record while deleting so an older PATCH cannot arrive after the deletion.
 class _PendingDeletion {
   final settled = Completer<bool>();
-  bool optimistic = false;
+  List<history.Exercises>? remaining;
+
+  bool matchesSurvivors(List<history.Exercises> current) {
+    final expected = remaining;
+    if (expected == null || expected.isEmpty || current.length != expected.length) return false;
+    final seen = <history.Exercises>{};
+    for (final item in expected) {
+      final match = resolveStatisticsExercise(item, expected, current);
+      if (match == null || !seen.add(match)) return false;
+    }
+    return true;
+  }
 }
 
 final _deletions = <_EditKey, _PendingDeletion>{};
@@ -188,7 +207,9 @@ class _DeletionSelection {
   }
 }
 
-Future<StatisticsEditResult> submitStatisticsDeletion({
+enum StatisticsDeletionResult { partial, finalRecord, rejected, unresolved }
+
+Future<StatisticsDeletionResult> submitStatisticsDeletion({
   required HistorydataProvider provider,
   required int epoch,
   required String email,
@@ -199,11 +220,11 @@ Future<StatisticsEditResult> submitStatisticsDeletion({
   required bool Function() ownsIntent,
 }) async {
   final key = (epoch, email, id);
-  if (_deletions.containsKey(key) || !ownsIntent()) return StatisticsEditResult.unresolved;
+  if (_deletions.containsKey(key) || !ownsIntent()) return StatisticsDeletionResult.unresolved;
   _DeletionSelection? resolve() =>
       _DeletionSelection.resolve(provider, key, source, opening, original);
   var selection = resolve();
-  if (selection == null) return StatisticsEditResult.unresolved;
+  if (selection == null) return StatisticsDeletionResult.unresolved;
   final finalIntent = selection.wire.isEmpty;
   final pending = _deletions[key] = _PendingDeletion();
   var accepted = false;
@@ -211,32 +232,33 @@ Future<StatisticsEditResult> submitStatisticsDeletion({
     final editing = _exerciseEdits[key];
     if (editing != null) {
       final recipients = await editing.published.future;
-      if (!recipients.contains(provider) || !ownsIntent()) return StatisticsEditResult.unresolved;
+      if (!recipients.contains(provider) || !ownsIntent()) return StatisticsDeletionResult.unresolved;
     }
     String? bearer;
     if (finalIntent) {
-      final owner = await AccountSessions.platform.active();
-      if (owner.email != email || owner.token == null || owner.token!.isEmpty) {
-        return StatisticsEditResult.unresolved;
+      final storedEmail = await appStorage.read(key: 'sdb_email');
+      bearer = await appStorage.read(key: 'sdb_token');
+      if (storedEmail != email || bearer == null || bearer.isEmpty) {
+        return StatisticsDeletionResult.unresolved;
       }
-      bearer = owner.token;
     }
-    if (!ownsIntent()) return StatisticsEditResult.unresolved;
+    if (!ownsIntent()) return StatisticsDeletionResult.unresolved;
     selection = resolve();
     if (selection == null || selection.wire.isEmpty != finalIntent) {
-      return StatisticsEditResult.unresolved;
+      return StatisticsDeletionResult.unresolved;
     }
-    pending.optimistic = true;
+    pending.remaining = selection.wire;
     selection.apply(provider);
-    if (!ownsIntent() || !HistorydataProvider._live(provider, epoch)) return StatisticsEditResult.unresolved;
+    if (!ownsIntent() || !HistorydataProvider._live(provider, epoch)) return StatisticsDeletionResult.unresolved;
     final reply = finalIntent
         ? await HistoryDelete(history_id: id, bearer: bearer).deleteHistory()
         : await HistoryExercisesEdit(history_id: id, user_email: email,
               exercises: selection.wire).patchHistoryExercises();
-    if (!HistorydataProvider._live(provider, epoch)) return StatisticsEditResult.unresolved;
-    if (reply['user_email'] == null) return StatisticsEditResult.rejected;
+    if (!HistorydataProvider._live(provider, epoch)) return StatisticsDeletionResult.unresolved;
+    if (reply['user_email'] == null) return StatisticsDeletionResult.rejected;
     accepted = reply['user_email'] == email && (reply['id'] == null || reply['id'] == id);
-    return accepted ? StatisticsEditResult.applied : StatisticsEditResult.unresolved;
+    if (!accepted) return StatisticsDeletionResult.unresolved;
+    return finalIntent ? StatisticsDeletionResult.finalRecord : StatisticsDeletionResult.partial;
   } finally {
     _deletions.remove(key);
     pending.settled.complete(accepted);
@@ -252,7 +274,10 @@ Future<StatisticsEditResult> submitStatisticsEdit(
   final deleting = _deletions[key];
   if (deleting != null) {
     final row = source?.record(provider, edit.history_id, edit.user_email);
-    if (!deleting.optimistic || row == null) return StatisticsEditResult.unresolved;
+    if (row == null || !deleting.matchesSurvivors(row.exercises) ||
+        !deleting.matchesSurvivors(edit.exercises)) {
+      return StatisticsEditResult.unresolved;
+    }
     final before = jsonEncode(row.exercises);
     final slots = row.exercises.map(_statisticsExerciseSlot).toList();
     if (!await deleting.settled.future || _deletions.containsKey(key) ||

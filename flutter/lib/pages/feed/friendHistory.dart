@@ -38,8 +38,7 @@ class _FriendHistoryState extends State<FriendHistory>
     if (!AccountSessions.platform.current(_openedEpoch)) return null;
     final provider = context.read<HistorydataProvider>();
     final original = widget.sdbdata;
-    _sourceFeed ??= StatisticsHistoryFeed.presenting(
-        provider, original.id, original.user_email, original.exercises);
+    _sourceFeed ??= StatisticsHistoryFeed.containing(provider, original);
     return _sourceFeed?.record(provider, original.id, original.user_email);
   }
 

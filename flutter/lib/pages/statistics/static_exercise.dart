@@ -820,6 +820,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   }
 
   Future<void> _editHistoryCheck() async {
+    if (_deletion != null) return;
     final recorded = _draft.sets.where((set) => set.ischecked as bool && set.weight != 0).toList();
     if (recorded.isEmpty) {
       _deleteExerciseCheck();
@@ -879,7 +880,9 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (_deletion != null || feed == null || email == null || route == null ||
         !_isForeground(route) || !identical(users, _openingUser) ||
         !identical(provider, _openingHistory) || users.userdata?.email != email ||
-        !AccountSessions.platform.current(_draftEpoch)) return;
+        !AccountSessions.platform.current(_draftEpoch)) {
+      return;
+    }
     final intent = _deletion = Object();
     final revision = ++_revision;
     final epoch = _draftEpoch;
@@ -893,11 +896,11 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
           source: feed, opening: _openingSlots, original: widget.exercise,
           ownsIntent: ownsIntent);
       if (!mounted || !ownsIntent() || !_isForeground(route)) return;
-      if (result == StatisticsEditResult.rejected) {
+      if (result == StatisticsDeletionResult.rejected) {
         showToast("입력을 확인해주세요");
-      } else if (result == StatisticsEditResult.applied) {
+      } else if (result == StatisticsDeletionResult.partial || result == StatisticsDeletionResult.finalRecord) {
         showToast("수정 완료");
-        if (_openingSlots.length == 1 && feed.record(provider, widget.history_id, email) == null) {
+        if (result == StatisticsDeletionResult.finalRecord) {
           route.navigator!.popUntil((entry) => entry.isFirst);
         } else {
           route.navigator!.pop();
