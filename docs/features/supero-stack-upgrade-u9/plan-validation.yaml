@@ -3,16 +3,16 @@
   "taskId": "supero-stack-upgrade-u9",
   "phaseId": "implementation_plan_validate",
   "result": "approved",
-  "score": 99,
+  "score": 100,
   "blockers": [],
-  "summary": "Scoped plan approved at accb441e140757e937a2725db574e62e96acda25. Independent reviewer /root/path_plan. Report SHA-256 717270d159e901385ba3786d41de3d26a6cce3d27f81e66b66e2a11bf8a8cbbe. Runtime and release qualification remain pending.",
+  "summary": "Approved the bounded mobile cutoff amendment at d5af8978e384fb3d8e9d4e447e3df120033a1ab4. Both earlier high-priority findings are addressed. Separate service publication approval remains required. Independent report SHA-256 75ad0df7a84b3af341567eece0b5ea524b8e0638dd3a427aef61027ab7e5714a.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "services/stock-registry.json and Compose service images. Independently reproduced six official registry indexes, twelve child images and configs with exact layer and rootfs vectors."
+        "Exact baseline parent and product inputs match; independently verified the official SDK archive, 38 Pub artifacts and license bytes, all 239 lock keys, 19 changed records and proposed lock and manifest hashes. See evidence/mobile-dec12/plan.md and the independent report."
       ],
       "deductions": ""
     },
@@ -21,7 +21,7 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "scripts/u7_stack.py admission map, scripts/u8_fixture.py nginx, U5 candidate/probe and strict equality at run_product.py and overlay_qualification.py. Production volumes and Compose arguments remain fixed; real receiver oracles cover externally visible outcomes."
+        "The plan requires equivalent product selectors, debug and release graph inspection, old and current toolkit separation, signed migrations, real app plugin call sites and independently checked physical/provider boundaries. See evidence/mobile-dec12/plan.md and the independent report."
       ],
       "deductions": ""
     },
@@ -30,42 +30,42 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "services/plan.md Qualification and Inputs and steps; U5 broker_qualification.py and prior synthetic 7.4.12/8.12.1 trials. Stop and fence, preserve original, recover old binary, reconcile new writes twice, then restart and verify; independently reverse both commits."
+        "New diagnostic occurrences, missing case identities, unapproved edges or native component exclusions block acceptance; the inverse restores the preceding product tree, SDK, guards, native locks, diagnostic ledger and original tests. See evidence/mobile-dec12/plan.md and the independent report."
       ],
       "deductions": ""
     },
     {
       "name": "testability",
-      "earned": 14,
+      "earned": 15,
       "max": 15,
       "evidence": [
-        "U7 dev/prod synthetic overlays, U5 package and PG19 prefork tests, joined scripts/u9_stack.py, U8 writer and ELK restore; exact architecture, source and observation boundaries."
+        "The new plan binds actual Android and iOS checks, both ordinary and both historical-forward upgrade cohorts, two distinct Guava control products, and route/permission/share/Ads behavior to immutable before/after inputs. See evidence/mobile-dec12/plan.md and the independent report."
       ],
-      "deductions": "The plan identifies the writer outcome and linked control but does not specify a standalone exact-byte writer replacement command."
+      "deductions": ""
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Issue #14 comments 7646159186, 7646546467, 7646681413, 7646818726, 7646913715, 7646946218 and 7647313464. Staging official public images for engineering preserves release and operational gates and separate later mobile/server plans."
+        "Issue 14 release-cutoff and owner decisions govern SDK and ten direct dependency updates. Publication prerequisites, G0\u2013G7, advisory and field qualifications persist separately. See evidence/mobile-dec12/plan.md and the independent report."
       ],
       "deductions": ""
-    }
-  ],
-  "artifacts": [
-    {
-      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "9aa83d28292c06834d93e5f650a98748a9debe3be33521cbb60e2e717bf28205"
-    },
-    {
-      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
-      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
     }
   ],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The bounded service amendment covers exact update and backout criteria. Its minor remaining detail is command-level traceability of the separate log-writer replacement evidence."
-  }
+    "summary": "The earlier draft omitted the Android Ads global-exclusion/debug proof and explicit SDK selection across historical native cohorts. The current plan supplies both checks and their exact control outcomes."
+  },
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "6614c16adbc1ac8545aed62009ffe214849eebe0946fec4701cc756e4cb657f2"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ]
 }
