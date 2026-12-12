@@ -126,7 +126,7 @@ class Fixture:
         for row in json.loads((evidence / "baseline-images.json").read_text()):
             product = row["product"]
             self.images[product, "8.14.3"] = f"arm64v8/{product}@{row['compose_registry']['tag']}"
-        self.nginx = "nginx@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+        self.nginx = "nginx@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc"
         tagged = {ref.replace("@", f":{tag}@") for (_, tag), ref in self.images.items()}
         self.allowed_images = {self.nginx, *self.images.values(), *tagged}
 

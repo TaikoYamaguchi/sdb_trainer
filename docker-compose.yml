@@ -1,6 +1,6 @@
 services:
   nginx:
-    image: nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
+    image: nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc
     entrypoint: ["/bin/sh", "/usr/local/bin/supero-nginx"]
     environment:
       SUPERO_NGINX_TLS: ${SUPERO_NGINX_TLS:-off}
@@ -152,7 +152,7 @@ services:
       - supero_net
 
   pgadmin:
-    image: dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83
+    image: dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
     entrypoint: ["/venv/bin/python3", "/usr/local/bin/supero-pgadmin.py"]
     environment:
       SUPERO_PGADMIN_VOLUME: ${SUPERO_PGADMIN_VOLUME:-}

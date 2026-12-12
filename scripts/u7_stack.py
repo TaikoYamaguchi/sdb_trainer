@@ -16,8 +16,8 @@ import u6_rehearsal as u6
 
 ROOT = base.ROOT
 FEATURE = ROOT / "docs/features/supero-stack-upgrade-u7"
-NGINX = "nginx:1.30.8@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
-PGADMIN = "dpage/pgadmin4:9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83"
+NGINX = "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc"
+PGADMIN = "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077"
 REDIS = "redis:8.12.1@sha256:0bcd6f821eb9c2f05eb90b2442f3dde12785a76d006f57b1c524a2ced486ff96"
 SERVICES = {"postgres", "redis", "backend", "worker", "nginx", "pgadmin"}
 LABEL = "supero.u7.run"
