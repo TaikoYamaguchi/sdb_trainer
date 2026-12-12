@@ -2,6 +2,36 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+// Both workout completion paths persist to the same platform preference.
+class LastRoutinePreference {
+  static int _version = 0;
+  static int get version => _version;
+  static Future<void>? _writing;
+
+  static Future<void> initialize() =>
+      _writing ?? write('', ifAbsent: true);
+
+  static Future<void> write(String value, {bool Function()? eligible, int? expectedVersion,
+      bool ifAbsent = false}) {
+    if ((expectedVersion != null && expectedVersion != _version) || eligible?.call() == false) {
+      return Future.value();
+    }
+    final previous = _writing;
+    final revision = ++_version;
+    Future<void> save() async {
+      final prefs = await SharedPreferences.getInstance();
+      if (revision != _version || eligible?.call() == false || (ifAbsent && prefs.containsKey('lastroutine'))) return;
+      await prefs.setString('lastroutine', value);
+    }
+    final result = previous == null ? save() : previous.then((_) => save(),
+        onError: (Object _, StackTrace _) => save());
+    _writing = result;
+    return result.whenComplete(() {
+      if (identical(_writing, result)) _writing = null;
+    });
+  }
+}
+
 class PrefsProvider extends ChangeNotifier {
   bool? _commentNotification = true;
   bool? _systemNotification = true;
@@ -16,9 +46,9 @@ class PrefsProvider extends ChangeNotifier {
   dynamic getprefs() async {
     _prefs = await SharedPreferences.getInstance();
 
-    _prefs.getString('lastroutine') == null
-        ? await _prefs.setString('lastroutine', '')
-        : null;
+    if (_prefs.getString('lastroutine') == null) {
+      await LastRoutinePreference.initialize();
+    }
 
     _prefs.getBool('userest') == null
         ? await _prefs.setBool('userest', false)
@@ -63,11 +93,12 @@ class PrefsProvider extends ChangeNotifier {
     }
   }
 
-  dynamic lastplan(dynamic value, {bool Function()? eligible}) async {
-    _prefs = await SharedPreferences.getInstance();
-    if (eligible?.call() == false) return;
-    await _prefs.setString('lastroutine', value);
-    notifyListeners();
+  dynamic lastplan(dynamic value, {bool Function()? eligible, int? expectedVersion}) async {
+    await Future.wait([
+      LastRoutinePreference.write(value, eligible: eligible, expectedVersion: expectedVersion),
+      SharedPreferences.getInstance().then<void>((prefs) { _prefs = prefs; }),
+    ]);
+    if (eligible?.call() != false) notifyListeners();
   }
 
   dynamic setplan(dynamic name) async {

@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:sdb_trainer/providers/userpreference.dart' show LastRoutinePreference;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vibration/vibration.dart';
@@ -116,11 +118,8 @@ class RoutineTimeProvider extends ChangeNotifier {
     return _starttime;
   }
 
-  dynamic getprefs(dynamic value, {bool Function()? eligible}) async {
-    _prefs = await SharedPreferences.getInstance();
-    if (eligible?.call() == false) return;
-    await _prefs.setString('lastroutine', value);
-  }
+  dynamic getprefs(dynamic value, {bool Function()? eligible, int? expectedVersion}) =>
+      LastRoutinePreference.write(value, eligible: eligible, expectedVersion: expectedVersion);
 
   // The storage keys and notification ID are shared by all provider instances.
   // Finish an earlier durable change before another instance writes its start.

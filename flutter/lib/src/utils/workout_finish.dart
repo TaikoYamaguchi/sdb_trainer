@@ -140,7 +140,7 @@ class _WorkoutFinish {
   final workout.Routinedatas target;
   String targetBase;
   late final String workoutBase, catalogBase, name;
-  late final int recordCount, elapsed;
+  late final int recordCount, elapsed, preferenceVersion;
   late final SessionSnapshot session;
   late final HistoryPost post;
   late final catalog.Exercisesdata catalogDocument;
@@ -225,6 +225,7 @@ class _WorkoutFinish {
     name = target.name;
     recordCount = timer.routineNewRecord;
     elapsed = timer.routineTime;
+    preferenceVersion = LastRoutinePreference.version;
     workoutBase = jsonEncode(document.routinedatas);
     final exercises = _recordExercises();
     catalogBase = jsonEncode(catalogDocument.exercises);
@@ -319,14 +320,26 @@ class _WorkoutFinish {
         summaryRoute = next;
         navigator.push(next);
       }
-      if (entry != WorkoutFinishEntry.plan) actions.add(_writeWorkout(independent: false));
+      if (entry != WorkoutFinishEntry.plan) {
+        final current = workouts.workoutdata as workout.Routinedata;
+        final canSend = jsonEncode(current.routinedatas) == workoutBase;
+        if (!program) {
+          for (final exercise in target.exercises) {
+            for (final set in exercise.sets as List<workout.Sets>) {
+              set.ischecked = false;
+            }
+          }
+          targetBase = jsonEncode(target);
+        }
+        if (canSend) actions.add(_writeWorkout(independent: false, expected: jsonEncode(current.routinedatas)));
+      }
       bool eligible() => sameTarget && timer.routineNewRecord == recordCount;
       bool preferenceEligible() => owner && sameRun &&
           (eligible() || !timer.isstarted);
       if (entry == WorkoutFinishEntry.app) {
-        actions.add(timer.getprefs(name, eligible: preferenceEligible));
+        actions.add(timer.getprefs(name, eligible: preferenceEligible, expectedVersion: preferenceVersion));
       } else {
-        actions.add(prefs.lastplan(name, eligible: preferenceEligible));
+        actions.add(prefs.lastplan(name, eligible: preferenceEligible, expectedVersion: preferenceVersion));
       }
       actions.add(timer.finishWorkout(run, index, eligible));
     }
@@ -367,7 +380,7 @@ class _WorkoutFinish {
     });
   }
 
-  Future<void> _writeWorkout({required bool independent}) {
+  Future<void> _writeWorkout({required bool independent, String? expected}) {
     final key = (epoch: epoch, email: email, kind: 'workout', id: document.id);
     bool sameDocument(String base) {
       final current = workouts.workoutdata;
@@ -375,18 +388,10 @@ class _WorkoutFinish {
           current.user_email == email && jsonEncode(current.routinedatas) == base;
     }
     return _writeOnce(key, (waited, settle, latest) async {
-      if ((waited && !await active()) || !sameDocument(workoutBase) || !sameRun ||
+      if ((waited && !await active()) || !sameDocument(expected ?? workoutBase) || !sameRun ||
           !identical(workouts.workoutdata.routinedatas[index], target) ||
           timer.routineNewRecord != recordCount) {
         return;
-      }
-      if (!independent && !program) {
-        for (final exercise in target.exercises) {
-          for (final set in exercise.sets as List<workout.Sets>) {
-            set.ischecked = false;
-          }
-        }
-        targetBase = jsonEncode(target);
       }
       final current = workouts.workoutdata as workout.Routinedata;
       final intended = jsonEncode(current.routinedatas);
