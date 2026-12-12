@@ -1,0 +1,172 @@
+{
+  "commits": {
+    "baseline": "1bf369a032a9ba052ba55833cf8b6c8351f4f7bc",
+    "candidate": "944b764ec7e7b0bb152de747197760f66639c302",
+    "plan": "d5af8978e384fb3d8e9d4e447e3df120033a1ab4"
+  },
+  "control_checks": {
+    ".github/workflows/supero-u9-forward-fix.yml": "5bf55723c7d91815524878b5f37a60552a501875f49ca93a4c95290aa5a2c498",
+    "docs/features/supero-stack-upgrade-u9/evidence/mobile-dec12/plan.md": "f21d819bad45fb8a6a02ea777ec44c890dd90ff174fa58a220f249db8ccc460d",
+    "flutter/android/app/build.gradle": "8f0d19d8cae66097da7000d7bb45ea344e0bb70c2ec7984252e612349e2b9503",
+    "flutter/ios/Podfile": "43a1e80e76fe835c25ce61928a187f6b4ea200171af3a9a19a7003ab7eafde3e"
+  },
+  "editor_assets": {
+    "flutter/assets/editor/at-mention-LICENSE.txt": "483e987ecfe5821c47c36b339db901c669b0b93b13b0b8bd79bfb332b04ec8f9",
+    "flutter/assets/editor/editor.js": "558d352e4f6d5940f299bbbe08a3051e9d2d2785e494a7859700835e836f448b",
+    "flutter/assets/editor/html-editor-enhanced-LICENSE.txt": "a2b92157fb10fd258236ead87c6d46cc6101a413d0f350fd4de544ddd89e1bd0",
+    "flutter/assets/editor/jquery-LICENSE.txt": "d4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d",
+    "flutter/assets/editor/jquery-migrate-LICENSE.txt": "5cb3a35c5966f3715ccd4a8bcf1d70c921c76efd1af83a9fee66923ada36e29d",
+    "flutter/assets/editor/jquery-migrate.min.js": "3bf3d2b2fd7dd169fe1897f0e5eb18aff602e6d75b0318ad6dc598d98c07c7b8",
+    "flutter/assets/editor/jquery.min.js": "86346f3e414b3b52466453171abcdda46e9396c1c3ca3a783d07aa2d645c3339",
+    "flutter/assets/editor/summernote-LICENSE.txt": "946933b8728534096a3d272856c5c33c30ec2643a7400ac55c882775d16836eb",
+    "flutter/assets/editor/summernote-at-mention.js": "238ce17886754aba41f267165c7ea1c3dc09876b2d4ade3da49b3eda9bcf2a8b",
+    "flutter/assets/editor/summernote-lite.min.css": "de26528812c62b0cd48fd776a22905acbe7de8cf02e993da8542c5e45e310010",
+    "flutter/assets/editor/summernote-lite.min.js": "584d79169efb7ab0b91acaa00b34e83aaa2fedbcaf912a48b73da4a947c97a47",
+    "flutter/assets/editor/summernote.woff2": "9c7cb1a4e1341ce24398f7742ca9ea3014dac38829aaa0cc2d0c74a8195915de"
+  },
+  "fixtures": {
+    "historical_run_sha256": "e78755f591069d3d3e3a068001c8c0863dfad9024c488b8e2fb76e4cbd7c93b5",
+    "previous_61_matches": true,
+    "previous_analyzer_set_matches": true,
+    "previous_published_independent_candidate": "e83f21ae48e5ff411dffcfecbb35847365e6c1fa"
+  },
+  "phase": "U9",
+  "project_inputs": {
+    "new": {
+      "after_analyze": {
+        "lock": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+        "manifest": "50a2857a8e43717994b53df2987cce7266c3c8c9a7d223ac3dea156dcae09a98",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "after_tests": {
+        "lock": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+        "manifest": "50a2857a8e43717994b53df2987cce7266c3c8c9a7d223ac3dea156dcae09a98",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "before_analyze": {
+        "lock": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+        "manifest": "50a2857a8e43717994b53df2987cce7266c3c8c9a7d223ac3dea156dcae09a98",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "fixture_manifest": "cd7904a5a92398a508ae7b444857ff47b55c42101609e56eb6e5469d12b56111",
+      "framework": "493b58a7f990b9f69491a0116208c713946ece77",
+      "projected_inputs": "918258bbe3f12783bc1a11dd00f2c6ad289639343bc2a89250e27360b9bebf13",
+      "revision": "944b764ec7e7b0bb152de747197760f66639c302",
+      "severities": {
+        "info": 231
+      },
+      "tracked": {
+        "lock": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+        "manifest": "50a2857a8e43717994b53df2987cce7266c3c8c9a7d223ac3dea156dcae09a98",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      }
+    },
+    "old": {
+      "after_analyze": {
+        "lock": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+        "manifest": "345621ddff4842d33a39a0b04ea2e6eae2ad89f5867385d227a011ba23ae0bc2",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "after_tests": {
+        "lock": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+        "manifest": "345621ddff4842d33a39a0b04ea2e6eae2ad89f5867385d227a011ba23ae0bc2",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "before_analyze": {
+        "lock": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+        "manifest": "345621ddff4842d33a39a0b04ea2e6eae2ad89f5867385d227a011ba23ae0bc2",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      },
+      "fixture_manifest": "429430acbd0a5b2e889d0b3086e06533db601317151d75018d0d99b57c8c32b3",
+      "framework": "7ba05ddf9b7af365a5d690bd7c42718d74a17a75",
+      "projected_inputs": "fad4900f8fd2c54d9f9f80f89400d60cb7722edd140cf84c6c6c53a78c5e71b7",
+      "revision": "319983542a6cf0d2fd94b823c58a87b9c2bd9b8a",
+      "severities": {
+        "info": 231
+      },
+      "tracked": {
+        "lock": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a",
+        "manifest": "345621ddff4842d33a39a0b04ea2e6eae2ad89f5867385d227a011ba23ae0bc2",
+        "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+      }
+    }
+  },
+  "raw_hashes": {
+    "advisories.json": "51aa4a18505f856b12fa888e834e9a11fcbfc0cdb1cf60a28045428d2eabb93d",
+    "archive.sha256": "5d6e0740ee003a581d9459f4f1ab05d5075820b93e92effbaa43b87fecf8619c",
+    "commit-osv.json": "dd7c9ad43f7e4c81067ceccc049e2efbfa9b8f53586d19c9817afed7cd4aa961",
+    "finish.py": "1bc09b6a3e0766c1164e0ebdc98fd750e555da19cb4121daecf118b4f7337608",
+    "git-osv.py": "70956e5ab4ba7cce04559915114933217f3467a79b020530d822a76f16551ced",
+    "graph-audit.json": "18c1d1edb5bbd4cdfd34eb4e82902292bedc85c954a1b31817be8b6e5ff68f4e",
+    "graphcheck.py": "663a725764698af5b91a9ba270b17878ae824bc2a99f3435acea73307758c899",
+    "inverse.json": "93c1b737261e96761dd4159d5cb40987262199f55ec5d8e2171d7f45417dce36",
+    "measure.py": "cb8c576267eeaf1779b6ad1214182ceb8f776774e1239f84a468436001b9f753",
+    "nanopb-podspec.json": "b086016b578cdc723e878eba59d26776170e4e0a788641bef0a4395e019de4e4",
+    "nanopb-upstream.json": "868638af239673c8c855e3caa21d275ab86a8f79792ae430e867f5404b5d9711",
+    "new/graph.json": "871ed15f0ef112b9d61c6e96040a59e219a9c2e96f6ea8cb78560200eb874167",
+    "new/logs/analyze": "562528177fcf29b23b1f7030eabda5a1fd2ff6df3e8a78ac4a949c04c0e6e7e9",
+    "new/logs/analyze.err": "a84b9f787298fd24882536a49b0e57068cf4f123b9d487948b6ba20731d31395",
+    "new/logs/get": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+    "new/logs/get.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new/logs/tests": "4ec82ad5b572c44eb15e61c783948126c8743fe4198a93a0c6e7f6d163b3d512",
+    "new/logs/tests.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "new/occurrences.json": "95cfc382966f1be7baf31cad7fa0861a5a1e6aaa07097bc06327c35bca47e8ad",
+    "new/outdated.json": "e17f129616a441e45448bafaf0b0573606e099534e0cc7b6a8c7b01bec8fce7a",
+    "new/receipt.json": "17e8c55c01ad981055de7258d8cc9f54a0574c50f3ceb619183bcac746948599",
+    "old/graph.json": "3d5c0c55d1ba9f1b25786ca16c40e5eb9200c8f417effa6dbdec61559684e00d",
+    "old/logs/analyze": "562528177fcf29b23b1f7030eabda5a1fd2ff6df3e8a78ac4a949c04c0e6e7e9",
+    "old/logs/analyze.err": "7d16c89e63ec1509eeaf1ee4f440374f10b958bbf12cc925c7ab7e7ecf7835d4",
+    "old/logs/get": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+    "old/logs/get.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old/logs/tests": "4f97987e53591028bc7049503aa0042f365aa52fe389c533333fd5db424b3b20",
+    "old/logs/tests.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old/occurrences.json": "95cfc382966f1be7baf31cad7fa0861a5a1e6aaa07097bc06327c35bca47e8ad",
+    "old/receipt.json": "e3649e76331529c2faf1891e6eafd4804683fb70938a4e8c54276a7a7bcba40e",
+    "pods-audit.json": "0ad6a8f6346a3d7e00d6cdf2f367ceda0de5feeb282316ae8193f55a59119716",
+    "pods.py": "a80084345cb7a4673f805c1c438ddad2045b8115000e2233787145cd5f125205",
+    "registry.json": "7dea6964a2098f566d9add5ddb872f57078f4232ff8ad242d31debea1b28746f",
+    "registry.py": "c3057ad2f5dae79af3b8a094bc7b6948ade48bf52fa0b9c22565ba5fc61ee7a2",
+    "sdk.json": "9959e3dc684d3bd8273b7b701fa87d1219642478eabfaab720d912a387325a5f",
+    "upstream.py": "6b7112adfb7d29573f0dfe6fa1a273921694fda0a19176f067538685a91841f8"
+  },
+  "review": "mobile dependency graph, source probes, rollback and G7",
+  "session": "/root/path_product",
+  "source_paths": {
+    ".github/workflows/supero-u2-product.yml": {
+      "new": "e04ebb46ca57aba46f3712c13a364c24fa1050a6597dbbcd6c14ee090b06dad1",
+      "old": "1dc1dc3e709c9ba9e04223fd3befea67c58ddad088f7c0cc7ab604849c8f07d0"
+    },
+    ".github/workflows/supero-u2-update.yml": {
+      "new": "16fa4e199eda2538832639578696ec55643accb9f05f82a5c679038d767e6674",
+      "old": "31e26ce83d15614f4b2c6cf0a5ca723c4812173fa55c6fa78192cd48c84239bf"
+    },
+    ".github/workflows/supero-u3-ios.yml": {
+      "new": "3d65eba2930ef92624ba46155b9545f24a3ef35efbe50ebcb441fd56405e87b9",
+      "old": "6167f057243597ba6e856e82078d2ca3a8474a6e2a74a7c7d1b84e9349313b5c"
+    },
+    "docs/features/supero-stack-upgrade-u9/evidence/android-guava/inventory.init.gradle": {
+      "new": "aaa27de2ed80ce58e5778928554727e343038702d80149f29bcc3847e59b47d1",
+      "old": "d9424fa5a80e633f2e45b52a1bd91f86f521396204201b75e1aeb4e431f74c62"
+    },
+    "docs/features/supero-stack-upgrade-u9/evidence/android-guava/paired-release.sh": {
+      "new": "1043ca1834f388eab3f872c275c98d7930435271d4f3dd14bdb9c6bce3aba095",
+      "old": "6fd195da7c7c950900dc1dab7bcc807e00b41afcd9b11e08f2b6e70c373789a9"
+    },
+    "flutter/.flutter-version": {
+      "new": "8cc4f91c42c551e619d11234bcc99b21de7c0c7a8d976d3552272cbb3226fade",
+      "old": "72959e8e7491e8ab6d1dffa4ea690fa339c1667fc540fbdaebfe6e33e58d9266"
+    },
+    "flutter/ios/Podfile.lock": {
+      "new": "d9c7152cbaf3e923a56ecae69948c3d5e8190325a376c3fdf8747137e07967db",
+      "old": "842f407829a09393d907002358368503ff9ba115dabccdc8f517ecf44bd1bc92"
+    },
+    "flutter/pubspec.lock": {
+      "new": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+      "old": "5f4e36b64b1de3b1d1b91b2775b08bdb3ac59baac9815ae1f39d76acc2d6b35a"
+    },
+    "flutter/pubspec.yaml": {
+      "new": "50a2857a8e43717994b53df2987cce7266c3c8c9a7d223ac3dea156dcae09a98",
+      "old": "345621ddff4842d33a39a0b04ea2e6eae2ad89f5867385d227a011ba23ae0bc2"
+    }
+  }
+}
