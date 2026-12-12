@@ -470,7 +470,8 @@ class HistorydataProvider extends AccountDataNotifier {
   int _profileQuery = 0;
 
   Future<bool> _readHistory(StatisticsHistoryFeed feed, Future<history.SDBdataList> request,
-      void Function(history.SDBdataList) publish, {bool append = false, bool Function()? eligible}) async {
+      void Function(history.SDBdataList) publish, {bool append = false, bool Function()? eligible,
+      Future<bool> Function()? confirmOwner}) async {
     final epoch = sessionEpoch;
     final read = _HistoryRead(feed);
     for (final entry in _deletions.entries) {
@@ -481,6 +482,7 @@ class HistorydataProvider extends AccountDataNotifier {
     _historyReads.add(read);
     try {
       final incoming = await request;
+      if (confirmOwner != null && !await confirmOwner()) return false;
       if (!accepts(epoch) || eligible?.call() == false) return false;
       final incomingIds = {for (final row in incoming.sdbdatas) (epoch, row.user_email, row.id)};
       read.reconcile(this, incoming, append: append);
@@ -531,14 +533,18 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic getdata() async {
+  dynamic getdata() => _loadOwn();
+
+  Future<bool> _loadOwn({Future<bool> Function()? confirmOwner}) async {
     return _readHistory(StatisticsHistoryFeed.own, ExerciseService.loadSDBdata(), (value) {
       _historydata = value;
       notifyListeners();
-    }).catchError((Object _) => false);
+    }, confirmOwner: confirmOwner).catchError((Object _) => false);
   }
 
-  dynamic getHistorydataAll() {
+  dynamic getHistorydataAll() => _loadAll();
+
+  Future<bool> _loadAll({Future<bool> Function()? confirmOwner}) {
     final epoch = sessionEpoch;
     final binding = WidgetsFlutterBinding.ensureInitialized();
     return _readHistory(StatisticsHistoryFeed.all, HistorydataAll.loadSDBdataAll(), (value) {
@@ -555,7 +561,11 @@ class HistorydataProvider extends AccountDataNotifier {
         }
       });
       notifyListeners();
-    }).catchError((Object _) => false);
+    }, confirmOwner: confirmOwner).catchError((Object _) => false);
+  }
+
+  Future<void> refreshAfterFinish(Future<bool> Function() confirmOwner) async {
+    await Future.wait([_loadOwn(confirmOwner: confirmOwner), _loadAll(confirmOwner: confirmOwner)]);
   }
 
   dynamic getHistorydataAllforChange() async {

@@ -57,10 +57,10 @@ class ExercisesdataProvider extends AccountDataNotifier {
     });
   }
 
-  Future<void> refreshAfterFinish(String email, bool Function() eligible) async {
+  Future<void> refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) async {
     final epoch = sessionEpoch;
     final value = await ExercisesRepository.loadExercisesdata();
-    if (!accepts(epoch) || value.user_email != email || !eligible()) return;
+    if (!await confirmOwner() || !accepts(epoch) || value.user_email != email || !eligible()) return;
     _exercisesdata = value;
     notifyListeners();
   }

@@ -311,7 +311,7 @@ class _WorkoutFinish {
       return;
     }
     final row = history.SDBdata.fromJson(data);
-    final reads = <Future<dynamic>>[histories.getdata(), histories.getHistorydataAll()];
+    final refresh = histories.refreshAfterFinish(active);
     final actions = <Future<void>>[];
     if (sameTarget && timer.activeWorkout == run && timer.routineNewRecord == recordCount) {
       if (present && foreground) {
@@ -343,7 +343,7 @@ class _WorkoutFinish {
       }
       actions.add(timer.finishWorkout(run, index, eligible));
     }
-    await Future.wait<dynamic>([...actions, ...reads]);
+    await Future.wait([refresh, ...actions]);
   }
 
   Future<void> _writeExercises() {
@@ -374,7 +374,7 @@ class _WorkoutFinish {
       if (await active() && sameCatalog() && latest()) {
         feedback('수정 완료');
         if (entry != WorkoutFinishEntry.exercise) {
-          await catalogProvider.refreshAfterFinish(email, () => latest() && sameCatalog());
+          await catalogProvider.refreshAfterFinish(email, active, () => latest() && sameCatalog());
         }
       }
     });
@@ -418,7 +418,7 @@ class _WorkoutFinish {
           feedback(program ? 'done!' : '완료');
         }
         if (entry == WorkoutFinishEntry.app && program && sameDocument(intended)) {
-          await workouts.refreshAfterFinish(email, () => latest() && sameDocument(intended));
+          await workouts.refreshAfterFinish(email, active, () => latest() && sameDocument(intended));
         }
       }
     });
