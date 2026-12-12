@@ -345,7 +345,8 @@ class _HistoryRead {
   final StatisticsHistoryFeed feed;
   final deletions = <_EditKey, _PendingDeletion>{};
   final priorRemovals = <_EditKey, List<_PendingDeletion>>{};
-  final newerRows = <_EditKey>{};
+  bool newerFullRead = false;
+  final newerPageRows = <_EditKey>{};
   final confirmedEdits = <_EditKey, List<history.Exercises>>{};
 
   _HistoryRead(this.feed);
@@ -355,7 +356,7 @@ class _HistoryRead {
       final (_, email, id) = key;
       final current = feed.record(provider, id, email);
       bool matches(history.SDBdata row) => row.id == id && row.user_email == email;
-      if (newerRows.contains(key)) {
+      if (newerFullRead || newerPageRows.contains(key)) {
         final index = incoming.sdbdatas.indexWhere(matches);
         incoming.sdbdatas.removeWhere(matches);
         if (!append && current != null) {
@@ -464,7 +465,11 @@ class HistorydataProvider extends AccountDataNotifier {
       for (final earlier in _historyReads) {
         if (identical(earlier, read)) break;
         if (earlier.feed == feed) {
-          earlier.newerRows.addAll(earlier.deletions.keys.where((key) => !append || incomingIds.contains(key)));
+          if (append) {
+            earlier.newerPageRows.addAll(incomingIds);
+          } else {
+            earlier.newerFullRead = true;
+          }
         }
       }
       publish(incoming);
