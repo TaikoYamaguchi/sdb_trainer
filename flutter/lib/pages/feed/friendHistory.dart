@@ -31,14 +31,17 @@ class _FriendHistoryState extends State<FriendHistory>
   dynamic _exProvider;
   bool _isEdited = false;
   List<Exercises>? _orderedDraft;
-  StatisticsHistoryFeed? _sourceFeed;
+  StatisticsHistoryOrigin? _origin;
+  StatisticsHistoryFeed? get _sourceFeed => _origin?.feed;
   int _openedEpoch = AccountSessions.platform.epoch;
 
   SDBdata? get _liveRecord {
     if (!AccountSessions.platform.current(_openedEpoch)) return null;
     final provider = context.read<HistorydataProvider>();
     final original = widget.sdbdata;
-    _sourceFeed ??= StatisticsHistoryFeed.containing(provider, original);
+    _origin ??= StatisticsHistoryOrigin.capture(provider, original.id, original.user_email,
+        (row) => identical(row, original));
+    if (_origin?.current != true) return null;
     return _sourceFeed?.record(provider, original.id, original.user_email);
   }
 
@@ -47,7 +50,7 @@ class _FriendHistoryState extends State<FriendHistory>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.sdbdata.id != widget.sdbdata.id ||
         oldWidget.sdbdata.user_email != widget.sdbdata.user_email) {
-      _sourceFeed = null;
+      _origin = null;
       _orderedDraft = null;
       _isEdited = false;
       _openedEpoch = AccountSessions.platform.epoch;
@@ -371,6 +374,7 @@ class _FriendHistoryState extends State<FriendHistory>
                                     child: StaticsExerciseDetails(
                                         exercise: selected,
                                         presentingFeed: _sourceFeed,
+                                        historyOrigin: _origin,
                                         index: visible.indexOf(selected),
                                         origin_exercises: visible,
                                         history_id: historyId),

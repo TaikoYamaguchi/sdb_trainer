@@ -28,15 +28,8 @@ enum StatisticsHistoryFeed {
     return rows.sdbdatas.where((row) => row.id == id && row.user_email == email).singleOrNull;
   }
 
-  static StatisticsHistoryFeed? containing(HistorydataProvider provider, history.SDBdata row) {
-    for (final feed in values) {
-      if (identical(feed.record(provider, row.id, row.user_email), row)) return feed;
-    }
-    return null;
-  }
-
   static StatisticsHistoryFeed? presenting(HistorydataProvider provider, int id,
-      String email, List<history.Exercises> presented, {bool exact = false}) {
+      String email, List<history.Exercises> presented) {
     StatisticsHistoryFeed? first;
     for (final feed in values) {
       final row = feed.record(provider, id, email);
@@ -44,8 +37,34 @@ enum StatisticsHistoryFeed {
       if (identical(row.exercises, presented)) return feed;
       first ??= feed;
     }
-    return exact ? null : first;
+    return first;
   }
+}
+
+/// Separate feeds normally decode independent records. When an object was
+/// shared, retain every possible source until the submitter can identify it.
+class StatisticsHistoryOrigin {
+  final HistorydataProvider provider;
+  final int id;
+  final String email;
+  final Map<StatisticsHistoryFeed, history.SDBdata> _sources;
+
+  StatisticsHistoryOrigin._(this.provider, this.id, this.email, this._sources);
+
+  static StatisticsHistoryOrigin? capture(HistorydataProvider provider, int id, String email,
+      bool Function(history.SDBdata) presented) {
+    final sources = <StatisticsHistoryFeed, history.SDBdata>{};
+    for (final feed in StatisticsHistoryFeed.values) {
+      final row = feed.record(provider, id, email);
+      if (row != null && presented(row)) sources[feed] = row;
+    }
+    return sources.isEmpty ? null : StatisticsHistoryOrigin._(provider, id, email, sources);
+  }
+
+  StatisticsHistoryFeed get feed => _sources.keys.first;
+
+  bool get current => _sources.length == 1 ||
+      _sources.entries.every((entry) => identical(entry.key.record(provider, id, email), entry.value));
 }
 
 typedef _EditKey = (int, String, int);
@@ -224,11 +243,14 @@ Future<StatisticsDeletionResult> submitStatisticsDeletion({
   required List<history.Exercises> opening,
   required history.Exercises original,
   required bool Function() ownsIntent,
+  StatisticsHistoryOrigin? origin,
 }) async {
   final key = (epoch, email, id);
   if (_deletions.containsKey(key) || !ownsIntent()) return StatisticsDeletionResult.unresolved;
-  _DeletionSelection? resolve() =>
-      _DeletionSelection.resolve(provider, key, source, opening, original);
+  _DeletionSelection? resolve() {
+    if (origin != null && (!identical(origin.provider, provider) || !origin.current)) return null;
+    return _DeletionSelection.resolve(provider, key, source, opening, original);
+  }
   var selection = resolve();
   if (selection == null) return StatisticsDeletionResult.unresolved;
   final finalIntent = selection.wire.isEmpty;

@@ -21,6 +21,7 @@ class StaticsExerciseDetails extends StatefulWidget {
   List<hisdata.Exercises> origin_exercises;
   int history_id;
   final StatisticsHistoryFeed? presentingFeed;
+  final StatisticsHistoryOrigin? historyOrigin;
 
   StaticsExerciseDetails(
       {super.key,
@@ -28,7 +29,7 @@ class StaticsExerciseDetails extends StatefulWidget {
       required this.index,
       required this.origin_exercises,
       required this.history_id,
-      this.presentingFeed});
+      this.presentingFeed, this.historyOrigin});
 
   @override
   _StaticsExerciseDetailsState createState() => _StaticsExerciseDetailsState();
@@ -50,7 +51,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   int _revision = 0;
 
   StatisticsHistoryFeed? _sourceFeed;
-  StatisticsHistoryFeed? _deletionFeed;
+  StatisticsHistoryOrigin? _deletionOrigin;
   HistorydataProvider? _openingHistory;
   UserdataProvider? _openingUser;
   late List<hisdata.Exercises> _openingSlots;
@@ -79,14 +80,14 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   void didUpdateWidget(StaticsExerciseDetails oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.history_id != widget.history_id || oldWidget.index != widget.index ||
-        oldWidget.presentingFeed != widget.presentingFeed ||
+        oldWidget.presentingFeed != widget.presentingFeed || oldWidget.historyOrigin != widget.historyOrigin ||
         !identical(oldWidget.exercise, widget.exercise) ||
         !identical(oldWidget.origin_exercises, widget.origin_exercises)) {
       _draft = copyStatisticsExercise(widget.exercise);
       _revision++;
       _sourceFeed = null;
       _openingSlots = List.of(widget.origin_exercises);
-      _deletionFeed = null;
+      _deletionOrigin = null;
       _openingHistory = null;
       _openingUser = null;
       _deletion = null;
@@ -106,9 +107,8 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
       _draftEpoch = AccountSessions.platform.epoch;
       _openingHistory = _hisProvider;
       _openingUser = _userProvider;
-      _deletionFeed = widget.presentingFeed ?? StatisticsHistoryFeed.presenting(
-          _hisProvider, widget.history_id, _draftOwner!, widget.origin_exercises,
-          exact: true);
+      _deletionOrigin = widget.historyOrigin ?? StatisticsHistoryOrigin.capture(
+          _hisProvider, widget.history_id, _draftOwner!, (row) => identical(row.exercises, widget.origin_exercises));
 
     }
     final owner = _draftOwner;
@@ -875,9 +875,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     final provider = context.read<HistorydataProvider>();
     final users = context.read<UserdataProvider>();
     final email = _draftOwner;
-    final feed = _deletionFeed;
+    final origin = _deletionOrigin;
+    final feed = widget.presentingFeed ?? origin?.feed;
     final route = ModalRoute.of(context);
-    if (_deletion != null || feed == null || email == null || route == null ||
+    if (_deletion != null || feed == null || origin == null || email == null || route == null ||
         !_isForeground(route) || !identical(users, _openingUser) ||
         !identical(provider, _openingHistory) || users.userdata?.email != email ||
         !AccountSessions.platform.current(_draftEpoch)) {
@@ -893,7 +894,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     try {
       final result = await submitStatisticsDeletion(
           provider: provider, epoch: epoch, email: email, id: widget.history_id,
-          source: feed, opening: _openingSlots, original: widget.exercise,
+          source: feed, origin: origin, opening: _openingSlots, original: widget.exercise,
           ownsIntent: ownsIntent);
       if (!mounted || !ownsIntent() || !_isForeground(route)) return;
       if (result == StatisticsDeletionResult.rejected) {
