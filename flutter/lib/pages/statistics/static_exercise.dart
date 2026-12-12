@@ -195,12 +195,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         height: MediaQuery.of(context).size.height,
         child:
             Consumer<HistorydataProvider>(builder: (builder, provider, child) {
-          final data = provider.historydata;
-          final record = data is hisdata.SDBdataList
-              ? data.sdbdatas.where((row) => row.id == widget.history_id &&
-                  row.user_email == _userProvider.userdata?.email).firstOrNull
-              : null;
-          final name = record?.exercises.elementAtOrNull(widget.index)?.name ?? _draft.name;
+          final name = _draft.name;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.max,

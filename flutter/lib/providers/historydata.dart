@@ -56,10 +56,9 @@ class _ExerciseEdits {
         final rows = await HistorydataUserEmail(user_email: email).loadSDBdataUserEmail();
         exercises = rows.sdbdatas.where((row) =>
             row.id == id && row.user_email == email).singleOrNull?.exercises;
-      } on Exception {
-        // An unavailable or malformed read leaves the write order unresolved.
-      } on TypeError {
-        // Repository model decoding can also reject an invalid field type.
+      } catch (_) {
+        // A failed read (including dynamic model decoding) cannot establish
+        // the order. Settle every waiting writer with the cache untouched.
       }
     }
     if (version != generation) return;
