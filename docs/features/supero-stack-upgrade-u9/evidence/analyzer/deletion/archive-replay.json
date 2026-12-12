@@ -1,0 +1,65 @@
+{
+  "main": {
+    "count": 179,
+    "stdout": "ce4873a36bc25b1118cd622c565d597c815632180b7049a1fab6c5daa0cf9205",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/parent_editor_test.dart",
+      "test/statistics_edit_test.dart",
+      "test/statistics_deletion_test.dart",
+      "test/independent_deletion_test.dart",
+      "test/independent_delayed_reads_test.dart",
+      "test/explicit_prior_rejection_test.dart",
+      "test/independent_read_order_test.dart",
+      "test/successive_deletion_test.dart",
+      "test/read_order_test.dart"
+    ],
+    "exit": 0
+  },
+  "focused": {
+    "count": 3,
+    "stdout": "3de9b5fe102c14e9a70f4fb6ad237f84c7d00e143eef3225d1ca843810cab49d",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/shared_row_missing_test.dart",
+      "test/detached_summary_test.dart",
+      "test/older_absent_test.dart"
+    ],
+    "exit": 0
+  },
+  "pagination": {
+    "count": 9,
+    "stdout": "8bc06163d1e29385a02b97e93e8379c1cce7ba0c3afa086037533c5f180f6909",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/feed_deletion_page_test.dart"
+    ],
+    "exit": 0
+  },
+  "detached-deletion": {
+    "count": 3,
+    "stdout": "7ae606e343a0ffda562a23445e15e3ac6fe089f8745fcb0c408ae3af8aedfa68",
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "args": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/detached_deletion_test.dart",
+      "test/unloaded_successive_test.dart"
+    ],
+    "exit": 0
+  }
+}
