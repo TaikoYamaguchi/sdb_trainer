@@ -1,0 +1,107 @@
+{
+  "scope": "Historical workflow and job status. This revision has no credit toward the final product.",
+  "product": "393f592efe001519b452347aa0bf47dbb943deae",
+  "current_product": "81c9b73a501ae8c9cd4793bec30aaaa15e70a485",
+  "retrieved_utc": "2026-12-12T07:02:31.158265+00:00",
+  "reviewer_session": "/root/native_review",
+  "runs": {
+    ".github/workflows/supero-u9.yml": {
+      "id": 48942937520,
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937520",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 150531980293,
+              "name": "qualification",
+              "status": "completed",
+              "conclusion": "failure",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937520/job/150531980293",
+              "failed_steps": [
+                "Check exact candidate and independent qualification evidence"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    ".github/workflows/supero-u2-update.yml": {
+      "id": 48942937648,
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937648",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 150531979869,
+              "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937648/job/150531979869",
+              "failed_steps": []
+            },
+            {
+              "id": 150531980085,
+              "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937648/job/150531980085",
+              "failed_steps": []
+            }
+          ]
+        }
+      ]
+    },
+    ".github/workflows/supero-u2-product.yml": {
+      "id": 48942937521,
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937521",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 150531980075,
+              "name": "application",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937521/job/150531980075",
+              "failed_steps": []
+            }
+          ]
+        }
+      ]
+    },
+    ".github/workflows/supero-u3-ios.yml": {
+      "id": 48942937552,
+      "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937552",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "attempts": [
+        {
+          "number": 1,
+          "jobs": [
+            {
+              "id": 150531979962,
+              "name": "ios",
+              "status": "completed",
+              "conclusion": "success",
+              "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/48942937552/job/150531979962",
+              "failed_steps": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
