@@ -31,7 +31,7 @@ class RoutineTimeProvider extends ChangeNotifier {
 
   Future<void> finishWorkout(Object run, int index, bool Function() eligible) {
     if (activeWorkout != run || !eligible()) return Future.value();
-    return _change = _changeRoutine(index, mayStop: () => identical(timer1, run) && eligible())
+    return _change = _inStorageOrder(() => _changeRoutine(index, mayStop: () => identical(timer1, run) && eligible()))
         .whenComplete(() { _change = null; });
   }
   bool _isstarted = false;
@@ -122,6 +122,19 @@ class RoutineTimeProvider extends ChangeNotifier {
     await _prefs.setString('lastroutine', value);
   }
 
+  // The storage keys and notification ID are shared by all provider instances.
+  // Finish an earlier durable change before another instance writes its start.
+  static Future<void>? _storageChange;
+  Future<void> _inStorageOrder(Future<void> Function() action) {
+    final previous = _storageChange;
+    final result = previous == null ? action() : previous.then((_) => action(),
+        onError: (Object _, StackTrace _) => action());
+    _storageChange = result;
+    return result.whenComplete(() {
+      if (identical(_storageChange, result)) _storageChange = null;
+    });
+  }
+
   Future<void>? _change;
   Future<void>? _restore;
   bool _notificationPending = false;
@@ -136,11 +149,10 @@ class RoutineTimeProvider extends ChangeNotifier {
     final changing = _change;
     if (changing != null) return changing;
     ++_workoutGeneration;
-    return _change = _changeRoutine(rindex).whenComplete(() { _change = null; });
+    return _change = _inStorageOrder(() => _changeRoutine(rindex)).whenComplete(() { _change = null; });
   }
 
   Future<void> _changeRoutine(int rindex, {bool Function()? mayStop}) async {
-    await _restore;
     if (mayStop != null && (!_isstarted || !mayStop())) return;
     const storage = appStorage;
     if (!_isstarted) {
@@ -208,7 +220,7 @@ class RoutineTimeProvider extends ChangeNotifier {
   Future<void> routineInitialCheck() {
     final changing = _change;
     if (changing != null) return changing;
-    return _restore ??= _restoreRoutine().whenComplete(() { _restore = null; });
+    return _restore ??= _inStorageOrder(_restoreRoutine).whenComplete(() { _restore = null; });
   }
 
   Future<void> _restoreRoutine() async {

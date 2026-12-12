@@ -31,33 +31,32 @@ typedef _Document = ({int epoch, String email, String kind, int id});
 final _writes = <_Document, Future<bool>>{};
 final _uncertain = <_Document>{};
 
-Future<void> _writeOnce(_Document document, Future<bool> Function(bool waited) send) async {
+typedef _Send = Future<void> Function(bool waited, void Function(bool) settle, bool Function() latest);
+
+Future<void> _writeOnce(_Document document, _Send send) async {
   _uncertain.removeWhere((key) => !AccountSessions.platform.current(key.epoch));
   final previous = _writes[document];
-  Future<bool> dispatch() async {
-    if (previous != null) {
-      try {
-        if (!await previous) return false;
-      } catch (_) {
-        return false;
-      }
-    }
-    if (_uncertain.contains(document) || !AccountSessions.platform.current(document.epoch)) return false;
-    try {
-      final settled = await send(previous != null);
-      if (!settled && AccountSessions.platform.current(document.epoch)) _uncertain.add(document);
-      return settled;
-    } catch (_) {
-      if (AccountSessions.platform.current(document.epoch)) _uncertain.add(document);
-      rethrow;
-    }
+  final receipt = Completer<bool>();
+  _writes[document] = receipt.future;
+  bool latest() => identical(_writes[document], receipt.future);
+  void settle(bool known) {
+    if (receipt.isCompleted) return;
+    if (!known && AccountSessions.platform.current(document.epoch)) _uncertain.add(document);
+    receipt.complete(known);
   }
-  final writing = dispatch();
-  _writes[document] = writing;
   try {
-    await writing;
+    if (previous != null) await previous;
+    if (_uncertain.contains(document) || !AccountSessions.platform.current(document.epoch)) {
+      settle(false);
+      return;
+    }
+    await send(previous != null, settle, latest);
+    settle(true);
   } finally {
-    if (identical(_writes[document], writing)) _writes.remove(document);
+    // An unclassified failure before the response is ambiguous. A failure in
+    // a subsequent GET cannot invalidate an already received PUT response.
+    settle(false);
+    if (latest()) _writes.remove(document);
   }
 }
 
@@ -75,6 +74,19 @@ bool _same(Object? a, Object? b) {
 
 Object? _nested(Object? body) => body is String ? jsonDecode(body) : body;
 
+class _ProgressRoute extends DialogRoute<void> {
+  _ProgressRoute(BuildContext context) : super(context: context,
+      builder: (_) => showsimpleAlerts(layer: 5, rindex: -1, eindex: 1));
+
+  Route<dynamic>? previous;
+
+  @override
+  void didChangePrevious(Route<dynamic>? previousRoute) {
+    super.didChangePrevious(previousRoute);
+    previous = previousRoute;
+  }
+}
+
 Future<void> confirmWorkoutFinish(BuildContext context, WorkoutFinishEntry entry, int index) async {
   final timer = context.read<RoutineTimeProvider>();
   final run = timer.activeWorkout;
@@ -89,6 +101,7 @@ Future<void> confirmWorkoutFinish(BuildContext context, WorkoutFinishEntry entry
   if (!finish.foreground || !finish.sameTarget) return;
   _finishing[run] = true;
   try {
+    if (!await finish.captureAccount() || !context.mounted || !finish.foreground || !finish.sameTarget) return;
     final response = await showDialog<bool>(context: context,
       builder: (_) => showsimpleAlerts(layer: 5, rindex: -1, eindex: -1));
     if (response == true) await finish.submit();
@@ -132,12 +145,13 @@ class _WorkoutFinish {
   late final HistoryPost post;
   late final catalog.Exercisesdata catalogDocument;
   late final List<catalog.Exercises> exerciseWrite;
-  DialogRoute<void>? progress;
+  _ProgressRoute? progress;
+  bool originFeedback = false;
   bool get appIsForeground {
     final state = WidgetsBinding.instance.lifecycleState;
     return state == null || state == AppLifecycleState.resumed;
   }
-  bool get program => entry == WorkoutFinishEntry.plan || (entry == WorkoutFinishEntry.app && target.mode == 1);
+  late final bool program = entry == WorkoutFinishEntry.plan || (entry == WorkoutFinishEntry.app && target.mode == 1);
 
   bool get owner {
     if (!AccountSessions.platform.current(epoch) || users.userdata?.email != email ||
@@ -161,40 +175,50 @@ class _WorkoutFinish {
         jsonEncode(target) == targetBase;
   }
 
-  bool get foreground {
+  bool get foreground => _visibleWith(null);
+
+  bool _visibleWith(Route<dynamic>? overlay) {
     if (!origin.mounted || !route.isActive || !navigator.mounted || !root.mounted ||
-        !appIsForeground ||
-        !Visibility.of(origin) || !identical(ModalRoute.of(origin), route)) {
+        !appIsForeground || !Visibility.of(origin) || !identical(ModalRoute.of(origin), route)) {
       return false;
     }
+    if (overlay != null && !overlay.isCurrent) return false;
     ModalRoute<dynamic>? current = route;
     while (current != null) {
-      if (!current.isCurrent) return false;
       final parent = current.navigator;
       if (parent == null) return false;
+      if (overlay != null && identical(overlay.navigator, parent)) {
+        if (overlay is _ProgressRoute && !identical(overlay.previous, current)) return false;
+      } else if (!current.isCurrent) {
+        return false;
+      }
       current = ModalRoute.of(parent.context);
     }
     return true;
   }
 
+  Future<bool> captureAccount() async {
+    try {
+      session = await AccountSessions.platform.active();
+      return session.email == email && owner;
+    } on StateError {
+      return false;
+    }
+  }
   Future<bool> active() async => owner && await AccountSessions.platform.stillActive(session) && owner;
 
   void feedback(String message) {
-    if (!owner || !sameRun) return;
-    final dialog = progress;
-    if (foreground || (dialog != null && dialog.isCurrent && origin.mounted && route.isActive &&
-        appIsForeground) ||
-        (summaryRoute?.isCurrent == true && appIsForeground)) {
-      showToast(message);
-    }
+    if (!owner || !sameRun || timer.routineNewRecord != recordCount) return;
+    if (timer.isstarted && !sameTarget) return;
+    final overlay = progress ?? summaryRoute;
+    if ((overlay != null || originFeedback) && _visibleWith(overlay)) showToast(message);
   }
 
   Route<dynamic>? summaryRoute;
 
   Future<void> submit() async {
     if (!sameTarget || !foreground || timer.activeWorkout != run) return;
-    session = await AccountSessions.platform.active();
-    if (session.email != email || !sameTarget || !foreground || timer.activeWorkout != run) return;
+    if (!await active() || !sameTarget || !foreground || timer.activeWorkout != run) return;
     final catalogData = catalogProvider.exercisesdata;
     if (catalogData is! catalog.Exercisesdata || catalogData.user_email != email) return;
     catalogDocument = catalogData;
@@ -213,12 +237,12 @@ class _WorkoutFinish {
 
     if (exercises.isNotEmpty) {
       if (!origin.mounted || !foreground) return;
-      progress = DialogRoute<void>(context: origin,
-          builder: (_) => showsimpleAlerts(layer: 5, rindex: -1, eindex: 1));
+      progress = _ProgressRoute(origin);
       root.push(progress!);
     }
     final effects = <Future<void>>[_writeExercises()];
     if (exercises.isEmpty) {
+      originFeedback = true;
       if (entry == WorkoutFinishEntry.plan) effects.add(_writeWorkout(independent: true));
       effects.add(timer.finishWorkout(run, index, () => sameTarget));
     } else {
@@ -261,7 +285,7 @@ class _WorkoutFinish {
     final dialog = progress;
     progress = null;
     if (dialog == null || !root.mounted || !dialog.isActive || dialog.navigator != root) return false;
-    final wasCurrent = dialog.isCurrent;
+    final wasCurrent = _visibleWith(dialog);
     root.removeRoute(dialog);
     return wasCurrent && foreground;
   }
@@ -271,12 +295,13 @@ class _WorkoutFinish {
     late final Map<String, dynamic> data;
     try {
       data = await post.postHistory();
+      if (!await active()) return;
     } finally {
       present = _closeProgress();
     }
-    if (!await active()) return;
     if (data['user_email'] == null) {
-      if (present && foreground && sameTarget) feedback('입력을 확인해주세요');
+      originFeedback = present;
+      if (sameTarget) feedback('입력을 확인해주세요');
       return;
     }
     if (data['user_email'] != email || data['id'] is! int || (data['id'] as int) <= 0 ||
@@ -315,28 +340,30 @@ class _WorkoutFinish {
       return owner && current is catalog.Exercisesdata && current.user_email == email &&
           current.id == catalogDocument.id && jsonEncode(current.exercises) == catalogBase;
     }
-    return _writeOnce(key, (waited) async {
-      if ((waited && !await active()) || !sameCatalog()) return true;
+    return _writeOnce(key, (waited, settle, latest) async {
+      if ((waited && !await active()) || !sameCatalog()) return;
       int? status;
       try {
         final result = await ExerciseEdit(user_email: email, exercises: exerciseWrite,
             onStatus: (value) => status = value).editExercise();
-        if (result['user_email'] != email || result['modified_number'] != 0 ||
+        if (result['user_email'] != email || (result.containsKey('id') && result['id'] != catalogDocument.id) ||
+            (result.containsKey('modified_number') && result['modified_number'] != 0) ||
             !_same(_nested(result['exercises']), jsonDecode(catalogBase))) {
+          settle(false);
           if (await active() && sameCatalog()) feedback('입력을 확인해주세요');
-          return false;
+          return;
         }
       } catch (_) {
-        if (WriteRejected.confirmed(status)) return true;
+        settle(WriteRejected.confirmed(status));
         rethrow;
       }
-      if (await active() && sameCatalog()) {
+      settle(true);
+      if (await active() && sameCatalog() && latest()) {
         feedback('수정 완료');
         if (entry != WorkoutFinishEntry.exercise) {
-          await catalogProvider.refreshAfterFinish(email, sameCatalog);
+          await catalogProvider.refreshAfterFinish(email, () => latest() && sameCatalog());
         }
       }
-      return true;
     });
   }
 
@@ -347,11 +374,11 @@ class _WorkoutFinish {
       return owner && current is workout.Routinedata && current.id == document.id &&
           current.user_email == email && jsonEncode(current.routinedatas) == base;
     }
-    return _writeOnce(key, (waited) async {
+    return _writeOnce(key, (waited, settle, latest) async {
       if ((waited && !await active()) || !sameDocument(workoutBase) || !sameRun ||
           !identical(workouts.workoutdata.routinedatas[index], target) ||
           timer.routineNewRecord != recordCount) {
-        return true;
+        return;
       }
       if (!independent && !program) {
         for (final exercise in target.exercises) {
@@ -369,20 +396,26 @@ class _WorkoutFinish {
             routinedatas: current.routinedatas, onStatus: (value) => status = value).editWorkout();
         if (result['user_email'] != email || result['id'] != document.id ||
             !_same(_nested(result['routinedatas']), jsonDecode(intended))) {
+          settle(false);
           if (await active() && sameDocument(intended)) feedback('입력을 확인해주세요');
-          return false;
+          return;
         }
       } catch (_) {
-        if (WriteRejected.confirmed(status)) return true;
+        settle(WriteRejected.confirmed(status));
         rethrow;
       }
-      if (await active() && sameDocument(intended)) {
-        if (entry != WorkoutFinishEntry.exercise) feedback(program ? 'done!' : '완료');
-        if (entry == WorkoutFinishEntry.app && program) {
-          await workouts.refreshAfterFinish(email, () => sameDocument(intended));
+      settle(true);
+      if (await active() && latest()) {
+        // EachPlan recalculates unchecked program weights when its own timer
+        // stops. A confirmed PUT still belongs to that foreground completion.
+        if (entry != WorkoutFinishEntry.exercise && (sameDocument(intended) ||
+            (independent && sameRun && !timer.isstarted))) {
+          feedback(program ? 'done!' : '완료');
+        }
+        if (entry == WorkoutFinishEntry.app && program && sameDocument(intended)) {
+          await workouts.refreshAfterFinish(email, () => latest() && sameDocument(intended));
         }
       }
-      return true;
     });
   }
 }
