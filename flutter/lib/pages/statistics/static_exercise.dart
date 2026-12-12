@@ -20,13 +20,15 @@ class StaticsExerciseDetails extends StatefulWidget {
   int index;
   List<hisdata.Exercises> origin_exercises;
   int history_id;
+  final StatisticsHistoryFeed? presentingFeed;
 
   StaticsExerciseDetails(
       {super.key,
       required this.exercise,
       required this.index,
       required this.origin_exercises,
-      required this.history_id});
+      required this.history_id,
+      this.presentingFeed});
 
   @override
   _StaticsExerciseDetailsState createState() => _StaticsExerciseDetailsState();
@@ -48,6 +50,11 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   int _revision = 0;
 
   StatisticsHistoryFeed? _sourceFeed;
+  StatisticsHistoryFeed? _deletionFeed;
+  HistorydataProvider? _openingHistory;
+  UserdataProvider? _openingUser;
+  late List<hisdata.Exercises> _openingSlots;
+  Object? _deletion;
   String? _draftOwner;
   int _draftEpoch = 0;
 
@@ -65,17 +72,24 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   void initState() {
     super.initState();
     _draft = copyStatisticsExercise(widget.exercise);
+    _openingSlots = List.of(widget.origin_exercises);
   }
 
   @override
   void didUpdateWidget(StaticsExerciseDetails oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.history_id != widget.history_id || oldWidget.index != widget.index ||
+        oldWidget.presentingFeed != widget.presentingFeed ||
         !identical(oldWidget.exercise, widget.exercise) ||
         !identical(oldWidget.origin_exercises, widget.origin_exercises)) {
       _draft = copyStatisticsExercise(widget.exercise);
       _revision++;
       _sourceFeed = null;
+      _openingSlots = List.of(widget.origin_exercises);
+      _deletionFeed = null;
+      _openingHistory = null;
+      _openingUser = null;
+      _deletion = null;
       _draftOwner = null;
       weightController.clear();
       repsController.clear();
@@ -90,6 +104,11 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (_draftOwner == null && _userProvider.userdata?.email is String) {
       _draftOwner = _userProvider.userdata.email;
       _draftEpoch = AccountSessions.platform.epoch;
+      _openingHistory = _hisProvider;
+      _openingUser = _userProvider;
+      _deletionFeed = widget.presentingFeed ?? StatisticsHistoryFeed.presenting(
+          _hisProvider, widget.history_id, _draftOwner!, widget.origin_exercises,
+          exact: true);
 
     }
     final owner = _draftOwner;
@@ -834,7 +853,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     final revision = ++_revision;
     final epoch = AccountSessions.platform.epoch;
     final outcome = await submitStatisticsEdit(provider, epoch, HistoryExercisesEdit(
-        history_id: record.id, user_email: email, exercises: snapshot));
+        history_id: record.id, user_email: email, exercises: snapshot), source: _sourceFeed,
+        ownsIntent: () => _revision == revision && users.userdata?.email == email &&
+            (!mounted || (identical(context.read<UserdataProvider>(), users) &&
+                identical(context.read<HistorydataProvider>(), provider))));
     if (!mounted || _revision != revision || !AccountSessions.platform.current(epoch) ||
         !identical(context.read<UserdataProvider>(), users) || users.userdata?.email != email ||
         !identical(context.read<HistorydataProvider>(), provider) || !_isForeground(route)) {
@@ -848,26 +870,41 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     }
   }
 
-  void _deleteExerciseCheck() async {
-    _hisProvider.deleteExercisedata(widget.history_id, widget.index);
-    if (widget.origin_exercises.isNotEmpty) {
-      HistoryExercisesEdit(
-              history_id: widget.history_id,
-              user_email: _userProvider.userdata.email,
-              exercises: widget.origin_exercises)
-          .patchHistoryExercises()
-          .then((data) => data["user_email"] != null
-              ? {showToast("수정 완료"), Navigator.of(context).pop()}
-              : showToast("입력을 확인해주세요"));
-    } else {
-      _hisProvider.deleteHistorydata(widget.history_id);
-      HistoryDelete(history_id: widget.history_id).deleteHistory().then(
-          (data) => data["user_email"] != null
-              ? {
-                  showToast("수정 완료"),
-                  Navigator.of(context).popUntil((route) => route.isFirst)
-                }
-              : showToast("입력을 확인해주세요"));
+  Future<void> _deleteExerciseCheck() async {
+    final provider = context.read<HistorydataProvider>();
+    final users = context.read<UserdataProvider>();
+    final email = _draftOwner;
+    final feed = _deletionFeed;
+    final route = ModalRoute.of(context);
+    if (_deletion != null || feed == null || email == null || route == null ||
+        !_isForeground(route) || !identical(users, _openingUser) ||
+        !identical(provider, _openingHistory) || users.userdata?.email != email ||
+        !AccountSessions.platform.current(_draftEpoch)) return;
+    final intent = _deletion = Object();
+    final revision = ++_revision;
+    final epoch = _draftEpoch;
+    bool ownsIntent() => identical(_deletion, intent) && _revision == revision &&
+        AccountSessions.platform.current(epoch) && users.userdata?.email == email &&
+        (!mounted || (identical(context.read<HistorydataProvider>(), provider) &&
+            identical(context.read<UserdataProvider>(), users)));
+    try {
+      final result = await submitStatisticsDeletion(
+          provider: provider, epoch: epoch, email: email, id: widget.history_id,
+          source: feed, opening: _openingSlots, original: widget.exercise,
+          ownsIntent: ownsIntent);
+      if (!mounted || !ownsIntent() || !_isForeground(route)) return;
+      if (result == StatisticsEditResult.rejected) {
+        showToast("입력을 확인해주세요");
+      } else if (result == StatisticsEditResult.applied) {
+        showToast("수정 완료");
+        if (_openingSlots.length == 1 && feed.record(provider, widget.history_id, email) == null) {
+          route.navigator!.popUntil((entry) => entry.isFirst);
+        } else {
+          route.navigator!.pop();
+        }
+      }
+    } finally {
+      if (identical(_deletion, intent)) _deletion = null;
     }
   }
 

@@ -79,10 +79,14 @@ class _FriendHistoryState extends State<FriendHistory>
     final provider = context.read<HistorydataProvider>();
     final email = context.read<UserdataProvider>().userdata.email as String;
     final epoch = AccountSessions.platform.epoch;
+    final users = context.read<UserdataProvider>();
     final snapshot = presented.map(copyStatisticsExercise).toList();
     _orderedDraft = null;
     final result = await submitStatisticsEdit(provider, epoch,
-        HistoryExercisesEdit(history_id: widget.sdbdata.id, user_email: email, exercises: snapshot));
+        HistoryExercisesEdit(history_id: widget.sdbdata.id, user_email: email, exercises: snapshot),
+        source: _sourceFeed, ownsIntent: () => users.userdata?.email == email &&
+            (!mounted || (identical(context.read<HistorydataProvider>(), provider) &&
+                identical(context.read<UserdataProvider>(), users))));
     if (result == StatisticsEditResult.rejected && mounted &&
         AccountSessions.platform.current(epoch) && identical(context.read<HistorydataProvider>(), provider) &&
         context.read<UserdataProvider>().userdata?.email == email) {
@@ -360,13 +364,14 @@ class _FriendHistoryState extends State<FriendHistory>
                             final visible = _presentedExercises;
                             final selected = resolveStatisticsExercise(exuniq[index], exuniq, visible);
                             if (selected == null) return;
-                            // Optimistic deletion below the editor also reads this list.
+                            // Bind the editor to the current presentation, including a pending reorder.
                             row.exercises = visible;
                             Navigator.push(
                                 context,
                                 Transition(
                                     child: StaticsExerciseDetails(
                                         exercise: selected,
+                                        presentingFeed: _sourceFeed,
                                         index: visible.indexOf(selected),
                                         origin_exercises: visible,
                                         history_id: historyId),

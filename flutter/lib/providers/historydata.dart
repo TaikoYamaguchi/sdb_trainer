@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as history;
 import 'package:sdb_trainer/src/model/workoutdata.dart' show Sets;
@@ -12,20 +13,22 @@ import 'package:cached_network_image/cached_network_image.dart';
 enum StatisticsHistoryFeed {
   own, all, friends, profile, change;
 
-  history.SDBdata? record(HistorydataProvider provider, int id, String email) {
-    final rows = switch (this) {
+  dynamic _rows(HistorydataProvider provider) => switch (this) {
       own => provider.historydata,
       all => provider.historydataAll,
       friends => provider.historydataFriends,
       profile => provider.historydataUserEmail,
       change => provider.historydataAllforChange,
     };
+
+  history.SDBdata? record(HistorydataProvider provider, int id, String email) {
+    final rows = _rows(provider);
     if (rows is! history.SDBdataList) return null;
     return rows.sdbdatas.where((row) => row.id == id && row.user_email == email).singleOrNull;
   }
 
   static StatisticsHistoryFeed? presenting(HistorydataProvider provider, int id,
-      String email, List<history.Exercises> presented) {
+      String email, List<history.Exercises> presented, {bool exact = false}) {
     StatisticsHistoryFeed? first;
     for (final feed in values) {
       final row = feed.record(provider, id, email);
@@ -33,7 +36,7 @@ enum StatisticsHistoryFeed {
       if (identical(row.exercises, presented)) return feed;
       first ??= feed;
     }
-    return first;
+    return exact ? null : first;
   }
 }
 
@@ -119,10 +122,151 @@ class _ExerciseEdits {
 
 enum StatisticsEditResult { applied, rejected, unresolved }
 
+// An exercise edit and a deletion both replace the full exercise list. Reserve
+// the record while deleting so an older PATCH cannot arrive after the deletion.
+class _PendingDeletion {
+  final settled = Completer<bool>();
+  bool optimistic = false;
+}
+
+final _deletions = <_EditKey, _PendingDeletion>{};
+
+class _DeletionSelection {
+  final List<history.SDBdataList> feeds = [];
+  final survivors = <history.SDBdata, List<history.Exercises>>{};
+  final List<history.Exercises> wire;
+
+  _DeletionSelection(this.wire);
+
+  static _DeletionSelection? resolve(HistorydataProvider provider, _EditKey key,
+      StatisticsHistoryFeed source, List<history.Exercises> opening,
+      history.Exercises original) {
+    final (epoch, email, id) = key;
+    if (!HistorydataProvider._live(provider, epoch)) return null;
+    final row = source.record(provider, id, email);
+    if (row == null) return null;
+    final current = row.exercises;
+    final selected = resolveStatisticsExercise(original, opening, current);
+    if (selected == null || (current.length == 1 && opening.length != 1)) return null;
+    final result = _DeletionSelection([
+      for (final item in current)
+        if (!identical(item, selected)) copyStatisticsExercise(item),
+    ]);
+    for (final feed in StatisticsHistoryFeed.values) {
+      final rows = feed._rows(provider);
+      if (rows is! history.SDBdataList) continue;
+      final matches = rows.sdbdatas.where((entry) => entry.id == id && entry.user_email == email);
+      if (matches.isEmpty) continue;
+      final entry = matches.singleOrNull;
+      if (entry == null || entry.exercises.length != current.length) return null;
+      result.feeds.add(rows);
+      if (result.survivors.containsKey(entry)) continue;
+      final matched = <history.Exercises>{};
+      history.Exercises? remove;
+      for (final item in current) {
+        final equivalent = resolveStatisticsExercise(item, current, entry.exercises);
+        if (equivalent == null || !matched.add(equivalent)) return null;
+        if (identical(item, selected)) remove = equivalent;
+      }
+      result.survivors[entry] = [
+        for (final item in entry.exercises)
+          if (!identical(remove, item)) item,
+      ];
+    }
+    return result;
+  }
+
+  void apply(HistorydataProvider provider) {
+    if (wire.isEmpty) {
+      for (final rows in feeds) {
+        rows.sdbdatas.removeWhere(survivors.containsKey);
+      }
+    } else {
+      survivors.forEach((row, remaining) => row.exercises = remaining);
+    }
+    provider.notifyListeners();
+  }
+}
+
+Future<StatisticsEditResult> submitStatisticsDeletion({
+  required HistorydataProvider provider,
+  required int epoch,
+  required String email,
+  required int id,
+  required StatisticsHistoryFeed source,
+  required List<history.Exercises> opening,
+  required history.Exercises original,
+  required bool Function() ownsIntent,
+}) async {
+  final key = (epoch, email, id);
+  if (_deletions.containsKey(key) || !ownsIntent()) return StatisticsEditResult.unresolved;
+  _DeletionSelection? resolve() =>
+      _DeletionSelection.resolve(provider, key, source, opening, original);
+  var selection = resolve();
+  if (selection == null) return StatisticsEditResult.unresolved;
+  final finalIntent = selection.wire.isEmpty;
+  final pending = _deletions[key] = _PendingDeletion();
+  var accepted = false;
+  try {
+    final editing = _exerciseEdits[key];
+    if (editing != null) {
+      final recipients = await editing.published.future;
+      if (!recipients.contains(provider) || !ownsIntent()) return StatisticsEditResult.unresolved;
+    }
+    String? bearer;
+    if (finalIntent) {
+      final owner = await AccountSessions.platform.active();
+      if (owner.email != email || owner.token == null || owner.token!.isEmpty) {
+        return StatisticsEditResult.unresolved;
+      }
+      bearer = owner.token;
+    }
+    if (!ownsIntent()) return StatisticsEditResult.unresolved;
+    selection = resolve();
+    if (selection == null || selection.wire.isEmpty != finalIntent) {
+      return StatisticsEditResult.unresolved;
+    }
+    pending.optimistic = true;
+    selection.apply(provider);
+    if (!ownsIntent() || !HistorydataProvider._live(provider, epoch)) return StatisticsEditResult.unresolved;
+    final reply = finalIntent
+        ? await HistoryDelete(history_id: id, bearer: bearer).deleteHistory()
+        : await HistoryExercisesEdit(history_id: id, user_email: email,
+              exercises: selection.wire).patchHistoryExercises();
+    if (!HistorydataProvider._live(provider, epoch)) return StatisticsEditResult.unresolved;
+    if (reply['user_email'] == null) return StatisticsEditResult.rejected;
+    accepted = reply['user_email'] == email && (reply['id'] == null || reply['id'] == id);
+    return accepted ? StatisticsEditResult.applied : StatisticsEditResult.unresolved;
+  } finally {
+    _deletions.remove(key);
+    pending.settled.complete(accepted);
+  }
+}
+
 Future<StatisticsEditResult> submitStatisticsEdit(
-  HistorydataProvider provider, int epoch, HistoryExercisesEdit edit,
-) async {
+  HistorydataProvider provider, int epoch, HistoryExercisesEdit edit, {
+  StatisticsHistoryFeed? source,
+  bool Function()? ownsIntent,
+}) async {
   final key = (epoch, edit.user_email, edit.history_id);
+  final deleting = _deletions[key];
+  if (deleting != null) {
+    final row = source?.record(provider, edit.history_id, edit.user_email);
+    if (!deleting.optimistic || row == null) return StatisticsEditResult.unresolved;
+    final before = jsonEncode(row.exercises);
+    final slots = row.exercises.map(_statisticsExerciseSlot).toList();
+    if (!await deleting.settled.future || _deletions.containsKey(key) ||
+        !HistorydataProvider._live(provider, epoch) || ownsIntent?.call() != true) {
+      return StatisticsEditResult.unresolved;
+    }
+    final current = source?.record(provider, edit.history_id, edit.user_email)?.exercises;
+    if (current == null || current.length != slots.length || before != jsonEncode(current)) {
+      return StatisticsEditResult.unresolved;
+    }
+    for (var i = 0; i < slots.length; i++) {
+      if (!identical(slots[i], _statisticsExerciseSlot(current[i]))) return StatisticsEditResult.unresolved;
+    }
+  }
   final group = _exerciseEdits.putIfAbsent(key, () => _ExerciseEdits(key));
   group.outstanding++;
   group.generation++;

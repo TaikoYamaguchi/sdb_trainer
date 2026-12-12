@@ -348,12 +348,14 @@ class HistoryVisibleEdit {
 
 class HistoryDelete {
   final int history_id;
+  final String? bearer;
   HistoryDelete({
     required this.history_id,
+    this.bearer,
   });
   Future<String> _historyDeletefromServer() async {
     const storage = appStorage;
-    String? token = await storage.read(key: "sdb_token");
+    final token = bearer ?? await storage.read(key: "sdb_token");
 
     var url = Uri.parse(
         "${LocalHost.getLocalHost()}/api/historyDelete/$history_id");
