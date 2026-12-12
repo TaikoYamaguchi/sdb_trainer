@@ -561,7 +561,7 @@ class HistorydataProvider extends AccountDataNotifier {
     notifyListeners();
   }
 
-  dynamic getdata() => _loadOwn();
+  dynamic getdata() => _loadOwn(confirmOwner: WorkoutRefresh.current(this)?.confirmOwner);
 
   Future<bool> _loadOwn({Future<bool> Function()? confirmOwner}) async {
     return _readHistory(StatisticsHistoryFeed.own, ExerciseService.loadSDBdata(), (value) {
@@ -570,7 +570,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }, confirmOwner: confirmOwner).catchError((Object _) => false);
   }
 
-  dynamic getHistorydataAll() => _loadAll();
+  dynamic getHistorydataAll() => _loadAll(confirmOwner: WorkoutRefresh.current(this)?.confirmOwner);
 
   Future<bool> _loadAll({Future<bool> Function()? confirmOwner}) {
     final epoch = sessionEpoch;
@@ -590,10 +590,6 @@ class HistorydataProvider extends AccountDataNotifier {
       });
       notifyListeners();
     }, confirmOwner: confirmOwner).catchError((Object _) => false);
-  }
-
-  Future<void> _refreshAfterFinish(Future<bool> Function() confirmOwner) async {
-    await Future.wait([_loadOwn(confirmOwner: confirmOwner), _loadAll(confirmOwner: confirmOwner)]);
   }
 
   dynamic getHistorydataAllforChange() async {
@@ -878,6 +874,8 @@ class HistorydataProvider extends AccountDataNotifier {
 }
 
 extension FinishedHistoryRefresh on HistorydataProvider {
-  Future<void> refreshAfterFinish(Future<bool> Function() confirmOwner) =>
-      _refreshAfterFinish(confirmOwner);
+  Future<void> refreshAfterFinish(Future<bool> Function() confirmOwner) async {
+    final scope = WorkoutRefresh(this, confirmOwner);
+    await Future.wait([scope.read(getdata), scope.read(getHistorydataAll)]);
+  }
 }

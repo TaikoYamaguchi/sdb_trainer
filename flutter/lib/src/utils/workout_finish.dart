@@ -27,7 +27,7 @@ import 'package:sdb_trainer/src/utils/util.dart';
 enum WorkoutFinishEntry { app, exercise, plan, startButton }
 
 // Only this run's first confirmed finish is allowed to send its history POST.
-final _finishing = Expando<bool>();
+final _finishing = Expando<_WorkoutFinish>();
 typedef _Document = ({int epoch, String email, String kind, int id});
 final _writes = <_Document, Future<bool>>{};
 final _uncertain = <_Document>{};
@@ -100,7 +100,8 @@ mixin WorkoutRecording<T extends StatefulWidget> on State<T> {
 
   void modifyExercise(double newonerm, dynamic exname) {
     final data = context.read<ExercisesdataProvider>().exercisesdata as catalog.Exercisesdata;
-    data.exercises.firstWhere((item) => item.name == exname).onerm = newonerm;
+    final index = data.exercises.indexWhere((item) => item.name == exname);
+    data.exercises[index].onerm = newonerm;
   }
 
   void recordExercise() => _recordStandalone(this, workoutEntry == WorkoutFinishEntry.plan);
@@ -124,14 +125,13 @@ void _recordStandalone(WorkoutRecording<StatefulWidget> page, bool program) {
       document.user_email == email &&
       routines.user_email == email;
   if (!owner()) return;
-  page.exerciseList.addAll(
-    _recordExercises(
-      routines.routinedatas[page.workoutIndex],
-      document,
-      entry,
-      program,
-      page.modifyExercise,
-    ),
+  _recordExercises(
+    routines.routinedatas[page.workoutIndex],
+    document,
+    entry,
+    program,
+    page.modifyExercise,
+    page.exerciseList,
   );
   final account = AccountSessions.platform.active().then<SessionSnapshot?>(
     (snapshot) => snapshot,
@@ -166,12 +166,13 @@ void _recordStandalone(WorkoutRecording<StatefulWidget> page, bool program) {
   );
 }
 
-List<history.Exercises> _recordExercises(
+void _recordExercises(
   workout.Routinedatas target,
   catalog.Exercisesdata catalogDocument,
   WorkoutFinishEntry entry,
   bool program,
   void Function(double, dynamic) updateMaximum,
+  List<history.Exercises> records,
 ) {
   final List source;
   if (program) {
@@ -180,9 +181,9 @@ List<history.Exercises> _recordExercises(
   } else {
     source = target.exercises;
   }
-  final records = <history.Exercises>[];
   for (final exercise in source) {
-    final definition = catalogDocument.exercises.firstWhere((item) => item.name == exercise.name);
+    final index = catalogDocument.exercises.indexWhere((item) => item.name == exercise.name);
+    final definition = catalogDocument.exercises[index];
     final selected = <workout.Sets>[];
     var maximum = 0.0;
     for (final set in exercise.sets as List<workout.Sets>) {
@@ -207,7 +208,6 @@ List<history.Exercises> _recordExercises(
     }
     if (maximum > definition.onerm!) updateMaximum(maximum, exercise.name);
   }
-  return records;
 }
 
 Future<void> _writeExercises(
@@ -286,7 +286,7 @@ Future<void> confirmWorkoutFinish(WorkoutRecording<StatefulWidget> page) async {
   final route = ModalRoute.of(context);
   final document = context.read<WorkoutdataProvider>().workoutdata;
   if (run == null ||
-      _finishing[run] == true ||
+      _finishing[run] != null ||
       timer.nowonrindex != index ||
       route == null ||
       document is! workout.Routinedata ||
@@ -296,7 +296,7 @@ Future<void> confirmWorkoutFinish(WorkoutRecording<StatefulWidget> page) async {
   }
   final finish = _WorkoutFinish(page, context, route, entry, index, run, document);
   if (!finish.foreground || !finish.sameTarget) return;
-  _finishing[run] = true;
+  _finishing[run] = finish;
   try {
     if (!await finish.captureAccount() ||
         !context.mounted ||
@@ -310,7 +310,7 @@ Future<void> confirmWorkoutFinish(WorkoutRecording<StatefulWidget> page) async {
     );
     if (response == true) await finish.submit();
   } finally {
-    _finishing[run] = null;
+    finish.release();
   }
 }
 
@@ -458,6 +458,10 @@ class _WorkoutFinish {
 
   Route<dynamic>? summaryRoute;
 
+  void release() {
+    if (identical(_finishing[run], this)) _finishing[run] = null;
+  }
+
   Future<void> submit() async {
     if (!sameTarget || !foreground || timer.activeWorkout != run) return;
     if (!await active() || !sameTarget || !foreground || timer.activeWorkout != run) return;
@@ -469,12 +473,14 @@ class _WorkoutFinish {
     elapsed = timer.routineTime;
     preferenceVersion = LastRoutinePreference.version;
     workoutBase = jsonEncode(document.routinedatas);
-    final collected = _recordExercises(
+    final collected = <history.Exercises>[];
+    _recordExercises(
       target,
       catalogDocument,
       entry,
       program,
       page.modifyExercise,
+      collected,
     );
     // Published draft, immutable request and mutable routine have different
     // lifetimes. Preserve a caller-held previous draft when rebuilding a retry.
@@ -512,7 +518,7 @@ class _WorkoutFinish {
       if (entry == WorkoutFinishEntry.plan) effects.add(_writeWorkout(independent: true));
       effects.add(timer.finishWorkout(run, index, () => sameTarget));
     } else {
-      effects.add(_completeHistory());
+      effects.add(_completeHistory().whenComplete(release));
       if (entry == WorkoutFinishEntry.plan) effects.add(_writeWorkout(independent: true));
     }
     await Future.wait(effects);

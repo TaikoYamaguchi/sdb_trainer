@@ -10,19 +10,17 @@ class WorkoutdataProvider extends AccountDataNotifier {
 
   dynamic getdata() {
     final epoch = sessionEpoch;
-    RoutineRepository.loadRoutinedata().then((value) {
+    final scope = WorkoutRefresh.current(this);
+    final result = RoutineRepository.loadRoutinedata().then((value) async {
+      if (scope != null &&
+          (!await scope.confirmOwner() || value.user_email != scope.email || scope.eligible?.call() == false)) {
+        return;
+      }
       if (!accepts(epoch)) return;
       _workoutdata = value;
       notifyListeners();
     });
-  }
-
-  Future<void> _refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) async {
-    final epoch = sessionEpoch;
-    final value = await RoutineRepository.loadRoutinedata();
-    if (!await confirmOwner() || !accepts(epoch) || value.user_email != email || !eligible()) return;
-    _workoutdata = value;
-    notifyListeners();
+    if (scope != null) return result;
   }
 
   dynamic getdatawbu() {
@@ -277,5 +275,5 @@ class WorkoutdataProvider extends AccountDataNotifier {
 
 extension FinishedRoutineRefresh on WorkoutdataProvider {
   Future<void> refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) =>
-      _refreshAfterFinish(email, confirmOwner, eligible);
+      WorkoutRefresh(this, confirmOwner, email: email, eligible: eligible).read(getdata);
 }

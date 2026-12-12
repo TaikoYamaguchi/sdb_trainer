@@ -50,19 +50,17 @@ class ExercisesdataProvider extends AccountDataNotifier {
 
   dynamic getdata() async {
     final epoch = sessionEpoch;
-    await ExercisesRepository.loadExercisesdata().then((value) {
+    final scope = WorkoutRefresh.current(this);
+    final result = ExercisesRepository.loadExercisesdata().then((value) async {
+      if (scope != null &&
+          (!await scope.confirmOwner() || value.user_email != scope.email || scope.eligible?.call() == false)) {
+        return;
+      }
       if (!accepts(epoch)) return;
       _exercisesdata = value;
       notifyListeners();
     });
-  }
-
-  Future<void> _refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) async {
-    final epoch = sessionEpoch;
-    final value = await ExercisesRepository.loadExercisesdata();
-    if (!await confirmOwner() || !accepts(epoch) || value.user_email != email || !eligible()) return;
-    _exercisesdata = value;
-    notifyListeners();
+    await result;
   }
 
   dynamic getdata_all() async {
@@ -196,5 +194,5 @@ class ExercisesdataProvider extends AccountDataNotifier {
 
 extension WorkoutCatalogRefresh on ExercisesdataProvider {
   Future<void> refreshAfterFinish(String email, Future<bool> Function() confirmOwner, bool Function() eligible) =>
-      _refreshAfterFinish(email, confirmOwner, eligible);
+      WorkoutRefresh(this, confirmOwner, email: email, eligible: eligible).read(getdata);
 }

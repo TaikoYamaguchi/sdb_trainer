@@ -25,16 +25,6 @@ class RoutineTimeProvider extends ChangeNotifier {
 
   Timer? timer1;
 
-  // Each start or restoration creates its own periodic timer, even when a
-  // later workout reuses the same routine index.
-  int _workoutGeneration = 0;
-  Object? get _activeWorkout => _isstarted && _change == null && _restore == null ? timer1 : null;
-
-  Future<void> _finishWorkout(Object run, int index, bool Function() eligible) {
-    if (_activeWorkout != run || !eligible()) return Future.value();
-    return _change = _inStorageOrder(() => _changeRoutine(index, mayStop: () => identical(timer1, run) && eligible()))
-        .whenComplete(() { _change = null; });
-  }
   bool _isstarted = false;
   bool get isstarted => _isstarted;
   bool _userest = false;
@@ -132,8 +122,6 @@ class RoutineTimeProvider extends ChangeNotifier {
     });
   }
 
-  Future<void>? _change;
-  Future<void>? _restore;
   bool _notificationPending = false;
 
   Future<void> _showChronometer() async {
@@ -143,10 +131,14 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   Future<void> routinecheck(dynamic rindex) {
-    final changing = _change;
+    final state = _transitions[this] ??= _TimerTransitions();
+    final changing = state.change;
     if (changing != null) return changing;
-    ++_workoutGeneration;
-    return _change = _inStorageOrder(() => _changeRoutine(rindex)).whenComplete(() { _change = null; });
+    final intent = Zone.current[_finishTimer] as _TimerFinish?;
+    final stop = identical(intent?.provider, this) ? intent : null;
+    if (stop == null) state.generation++;
+    return state.change = _inStorageOrder(() => _changeRoutine(rindex, mayStop: stop?.eligible))
+        .whenComplete(() { state.change = null; });
   }
 
   Future<void> _changeRoutine(int rindex, {bool Function()? mayStop}) async {
@@ -215,9 +207,10 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 
   Future<void> routineInitialCheck() {
-    final changing = _change;
+    final state = _transitions[this] ??= _TimerTransitions();
+    final changing = state.change;
     if (changing != null) return changing;
-    return _restore ??= _inStorageOrder(_restoreRoutine).whenComplete(() { _restore = null; });
+    return state.restore ??= _inStorageOrder(_restoreRoutine).whenComplete(() { state.restore = null; });
   }
 
   Future<void> _restoreRoutine() async {
@@ -281,10 +274,28 @@ class RoutineTimeProvider extends ChangeNotifier {
   }
 }
 
+class _TimerTransitions {
+  int generation = 0;
+  Future<void>? change;
+  Future<void>? restore;
+}
+
+final _transitions = Expando<_TimerTransitions>();
+final _finishTimer = Object();
+typedef _TimerFinish = ({RoutineTimeProvider provider, bool Function() eligible});
 
 extension WorkoutTimerLifetime on RoutineTimeProvider {
-  Object? get activeWorkout => _activeWorkout;
-  int get workoutGeneration => _workoutGeneration;
-  Future<void> finishWorkout(Object run, int index, bool Function() eligible) =>
-      _finishWorkout(run, index, eligible);
+  Object? get activeWorkout {
+    final state = _transitions[this];
+    return isstarted && state?.change == null && state?.restore == null ? timer1 : null;
+  }
+
+  int get workoutGeneration => _transitions[this]?.generation ?? 0;
+
+  Future<void> finishWorkout(Object run, int index, bool Function() eligible) {
+    bool mayStop() => identical(timer1, run) && isstarted && nowonrindex == index && eligible();
+    if (!identical(activeWorkout, run) || !mayStop()) return Future.value();
+    final _TimerFinish intent = (provider: this, eligible: mayStop);
+    return runZoned(() => routinecheck(index), zoneValues: {_finishTimer: intent});
+  }
 }
