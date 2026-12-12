@@ -47,13 +47,9 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   late hisdata.Exercises _draft;
   int _revision = 0;
 
-  hisdata.Exercises _copyExercise(hisdata.Exercises exercise) => hisdata.Exercises(
-        name: exercise.name,
-        sets: exercise.sets.map((set) => wod.Sets(index: set.index,
-            weight: set.weight, reps: set.reps, ischecked: set.ischecked)).toList(),
-        onerm: exercise.onerm, goal: exercise.goal,
-        date: exercise.date, isCardio: exercise.isCardio,
-      );
+  hisdata.SDBdata? _source;
+  String? _draftOwner;
+  int _draftEpoch = 0;
 
   void _editDraft(VoidCallback edit) {
     setState(() {
@@ -68,7 +64,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   @override
   void initState() {
     super.initState();
-    _draft = _copyExercise(widget.exercise);
+    _draft = copyStatisticsExercise(widget.exercise);
   }
 
   @override
@@ -77,8 +73,10 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (oldWidget.history_id != widget.history_id || oldWidget.index != widget.index ||
         !identical(oldWidget.exercise, widget.exercise) ||
         !identical(oldWidget.origin_exercises, widget.origin_exercises)) {
-      _draft = _copyExercise(widget.exercise);
+      _draft = copyStatisticsExercise(widget.exercise);
       _revision++;
+      _source = null;
+      _draftOwner = null;
       weightController.clear();
       repsController.clear();
     }
@@ -89,6 +87,18 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _hisProvider = Provider.of<HistorydataProvider>(context, listen: false);
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+    if (_draftOwner == null && _userProvider.userdata?.email is String) {
+      _draftOwner = _userProvider.userdata.email;
+      _draftEpoch = AccountSessions.platform.epoch;
+      for (final collection in [_hisProvider.historydata, _hisProvider.historydataAll,
+          _hisProvider.historydataFriends, _hisProvider.historydataUserEmail,
+          _hisProvider.historydataAllforChange]) {
+        if (collection is hisdata.SDBdataList) {
+          _source ??= collection.sdbdatas.where((row) => row.id == widget.history_id &&
+              row.user_email == _draftOwner && identical(row.exercises, widget.origin_exercises)).firstOrNull;
+        }
+      }
+    }
     return Scaffold(
       appBar: _appbarWidget(),
       body: _exercisedetailWidget(),
@@ -812,16 +822,22 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (route == null || email is! String || data is! hisdata.SDBdataList) return;
     final record = data.sdbdatas.where((row) =>
         row.id == widget.history_id && row.user_email == email).firstOrNull;
-    final selected = record?.exercises.elementAtOrNull(widget.index);
-    if (record == null || selected == null || selected.name != _draft.name) return;
+    if (record == null || email != _draftOwner || !AccountSessions.platform.current(_draftEpoch)) {
+      return;
+    }
+    final presented = _source?.exercises ?? widget.origin_exercises;
+    final slot = statisticsExerciseSlot(widget.exercise);
+    final index = presented.indexWhere((exercise) => identical(statisticsExerciseSlot(exercise), slot));
+    if (index < 0) return;
+    final selected = presented[index];
 
     double maximum = 0;
     for (final set in recorded) {
       final value = set.reps == 1 ? set.weight : set.weight * (1 + set.reps / 30);
       if (maximum < value) maximum = value;
     }
-    final snapshot = record.exercises.map(_copyExercise).toList();
-    snapshot[widget.index] = _copyExercise(hisdata.Exercises(
+    final snapshot = presented.map(copyStatisticsExercise).toList();
+    snapshot[index] = copyStatisticsExercise(selected, values: hisdata.Exercises(
         name: selected.name, sets: recorded, onerm: maximum, goal: _draft.goal,
         date: _draft.date, isCardio: _draft.isCardio ?? false));
     final revision = ++_revision;
@@ -830,7 +846,9 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         history_id: record.id, user_email: email, exercises: snapshot));
     if (!mounted || _revision != revision || !AccountSessions.platform.current(epoch) ||
         !identical(context.read<UserdataProvider>(), users) || users.userdata?.email != email ||
-        !identical(context.read<HistorydataProvider>(), provider) || !_isForeground(route)) return;
+        !identical(context.read<HistorydataProvider>(), provider) || !_isForeground(route)) {
+      return;
+    }
     if (outcome == StatisticsEditResult.applied) {
       showToast("수정 완료");
       route.navigator!.pop();

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/historydata.dart' as history;
+import 'package:sdb_trainer/src/model/workoutdata.dart' show Sets;
 import 'package:sdb_trainer/src/utils/account_upload.dart';
 import 'package:sdb_trainer/providers/account_data_notifier.dart';
 import 'package:flutter/widgets.dart';
@@ -10,6 +11,24 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 typedef _EditKey = (int, String, int);
 final _exerciseEdits = <_EditKey, _ExerciseEdits>{};
+
+// Track slots through locally acknowledged copies, including repeated exercise
+// names. A separately fetched record has no comparable server-side slot ID.
+final _exerciseSlots = Expando<Object>();
+Object statisticsExerciseSlot(history.Exercises exercise) =>
+    _exerciseSlots[exercise] ??= Object();
+
+history.Exercises copyStatisticsExercise(history.Exercises source, {history.Exercises? values}) {
+  final value = values ?? source;
+  final copy = history.Exercises(
+    name: value.name,
+    sets: value.sets.map((set) => Sets(index: set.index, weight: set.weight,
+        reps: set.reps, ischecked: set.ischecked)).toList(),
+    onerm: value.onerm, goal: value.goal, date: value.date, isCardio: value.isCardio,
+  );
+  _exerciseSlots[copy] = statisticsExerciseSlot(source);
+  return copy;
+}
 
 /// Concurrent full-list PATCHes have no server revision. Once their replies
 /// arrive, only a scoped read can determine which list is authoritative.
@@ -125,7 +144,7 @@ class HistorydataProvider extends AccountDataNotifier {
     }
     if (entries.isEmpty) return false;
     for (final entry in entries) {
-      entry.exercises = exercises.toList();
+      entry.exercises = exercises.map(copyStatisticsExercise).toList();
     }
     provider.notifyListeners();
     return true;

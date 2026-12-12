@@ -6,6 +6,7 @@ import 'package:sdb_trainer/providers/historydata.dart';
 import 'package:sdb_trainer/providers/userdata.dart';
 import 'package:provider/provider.dart';
 import 'package:sdb_trainer/repository/history_repository.dart';
+import 'package:sdb_trainer/src/utils/account_session.dart';
 import 'package:sdb_trainer/src/model/exerciseList.dart';
 import 'package:sdb_trainer/src/model/historydata.dart';
 import 'package:sdb_trainer/src/utils/exercise_util.dart';
@@ -27,9 +28,37 @@ class _FriendHistoryState extends State<FriendHistory>
     with TickerProviderStateMixin {
   dynamic _userProvider;
   dynamic _themeProvider;
-  dynamic _hisProvider;
   dynamic _exProvider;
   bool _isEdited = false;
+  List<Exercises>? _orderedDraft;
+  SDBdata? _orderedRecord;
+
+  List<Exercises> get _presentedExercises {
+    final current = widget.sdbdata.exercises;
+    final draft = _orderedDraft;
+    if (draft == null || !identical(_orderedRecord, widget.sdbdata) ||
+        identical(current, draft) || current.length != draft.length) {
+      return current;
+    }
+    final bySlot = {for (final item in current) statisticsExerciseSlot(item): item};
+    return draft.map((item) => bySlot[statisticsExerciseSlot(item)] ?? item).toList();
+  }
+
+  Future<void> _finishOrder() async {
+    final provider = context.read<HistorydataProvider>();
+    final email = context.read<UserdataProvider>().userdata.email as String;
+    final epoch = AccountSessions.platform.epoch;
+    final snapshot = _presentedExercises.map(copyStatisticsExercise).toList();
+    _orderedDraft = null;
+    final result = await submitStatisticsEdit(provider, epoch,
+        HistoryExercisesEdit(history_id: widget.sdbdata.id, user_email: email, exercises: snapshot));
+    if (result == StatisticsEditResult.rejected && mounted &&
+        AccountSessions.platform.current(epoch) && identical(context.read<HistorydataProvider>(), provider) &&
+        context.read<UserdataProvider>().userdata?.email == email) {
+      showToast("입력을 확인해주세요");
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -64,18 +93,7 @@ class _FriendHistoryState extends State<FriendHistory>
                     onTap: () {
                       setState(() {
                         if (_isEdited == true) {
-                          HistoryExercisesEdit(
-                                  history_id: widget.sdbdata.id,
-                                  user_email: _userProvider.userdata.email,
-                                  exercises: widget.sdbdata.exercises)
-                              .patchHistoryExercises()
-                              .then((data) => data["user_email"] != null
-                                  ? {
-                                      _hisProvider.patchHistoryExdata(
-                                          widget.sdbdata.id,
-                                          widget.sdbdata.exercises)
-                                    }
-                                  : showToast("입력을 확인해주세요"));
+                          _finishOrder();
                         }
                         _isEdited = !_isEdited;
                       });
@@ -113,7 +131,7 @@ class _FriendHistoryState extends State<FriendHistory>
                 width: MediaQuery.of(context).size.width,
                 child: Consumer<HistorydataProvider>(
                     builder: (builder, provider, child) {
-                  return _onechartExercisesWidget(widget.sdbdata.exercises);
+                  return _onechartExercisesWidget(_presentedExercises);
                 }))),
       ),
     );
@@ -130,8 +148,11 @@ class _FriendHistoryState extends State<FriendHistory>
               if (_isEdited) {
                 setState(() {
 
-                  final item = widget.sdbdata.exercises.removeAt(oldIndex);
-                  widget.sdbdata.exercises.insert(newIndex, item);
+                  final ordered = _presentedExercises;
+                  final item = ordered.removeAt(oldIndex);
+                  ordered.insert(newIndex, item);
+                  _orderedRecord = widget.sdbdata;
+                  _orderedDraft = ordered;
                 });
               }
             },
@@ -293,6 +314,9 @@ class _FriendHistoryState extends State<FriendHistory>
                   ? _isEdited
                       ? GestureDetector(
                           onTap: () {
+                            // Both legacy deletion paths consult this same list
+                            // after the provider performs its optimistic removal.
+                            widget.sdbdata.exercises = exuniq;
                             Navigator.push(
                                 context,
                                 Transition(
@@ -330,7 +354,7 @@ class _FriendHistoryState extends State<FriendHistory>
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  widget.sdbdata.exercises[index].isCardio!
+                  exuniq[index].isCardio!
                       ? _cardioExerciseSetsWidget(exuniq[index].sets)
                       : _chartExerciseSetsWidget(exuniq[index].sets,
                           exuniq[index].onerm, exuniq[index].goal, userdata),
@@ -696,7 +720,6 @@ class _FriendHistoryState extends State<FriendHistory>
   Widget build(BuildContext context) {
     _userProvider = Provider.of<UserdataProvider>(context, listen: false);
     _themeProvider = Provider.of<ThemeProvider>(context, listen: false);
-    _hisProvider = Provider.of<HistorydataProvider>(context, listen: false);
     _exProvider = Provider.of<ExercisesdataProvider>(context, listen: false);
     return Scaffold(
       appBar: _appbarWidget(),
