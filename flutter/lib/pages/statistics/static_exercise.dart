@@ -47,7 +47,34 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   late hisdata.Exercises _draft;
   int _revision = 0;
 
-  hisdata.SDBdata? _source;
+  int? _sourceFeed;
+
+  List<dynamic> _feeds(HistorydataProvider provider) => [
+    provider.historydata, provider.historydataAll, provider.historydataFriends,
+    provider.historydataUserEmail, provider.historydataAllforChange,
+  ];
+
+  hisdata.SDBdata? _matchingRecord(dynamic feed) {
+    if (feed is! hisdata.SDBdataList) return null;
+    return feed.sdbdatas.where((row) =>
+        row.id == widget.history_id && row.user_email == _draftOwner).singleOrNull;
+  }
+
+  int _selectedIndex(List<hisdata.Exercises> current) {
+    final original = widget.exercise;
+    final slot = statisticsExerciseSlot(original);
+    final exact = current.indexWhere((item) => identical(statisticsExerciseSlot(item), slot));
+    if (exact >= 0) return exact;
+    // A refreshed feed has fresh objects. Only rebind an unambiguous exercise.
+    bool sameExercise(hisdata.Exercises item) => item.name == original.name &&
+        item.date == original.date && item.isCardio == original.isCardio;
+    if (widget.origin_exercises.where(sameExercise).length != 1 ||
+        current.where(sameExercise).length != 1) {
+      return -1;
+    }
+    return current.indexWhere(sameExercise);
+  }
+
   String? _draftOwner;
   int _draftEpoch = 0;
 
@@ -75,7 +102,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         !identical(oldWidget.origin_exercises, widget.origin_exercises)) {
       _draft = copyStatisticsExercise(widget.exercise);
       _revision++;
-      _source = null;
+      _sourceFeed = null;
       _draftOwner = null;
       weightController.clear();
       repsController.clear();
@@ -90,12 +117,11 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (_draftOwner == null && _userProvider.userdata?.email is String) {
       _draftOwner = _userProvider.userdata.email;
       _draftEpoch = AccountSessions.platform.epoch;
-      for (final collection in [_hisProvider.historydata, _hisProvider.historydataAll,
-          _hisProvider.historydataFriends, _hisProvider.historydataUserEmail,
-          _hisProvider.historydataAllforChange]) {
-        if (collection is hisdata.SDBdataList) {
-          _source ??= collection.sdbdatas.where((row) => row.id == widget.history_id &&
-              row.user_email == _draftOwner && identical(row.exercises, widget.origin_exercises)).firstOrNull;
+      final feeds = _feeds(_hisProvider);
+      for (var i = 0; i < feeds.length; i++) {
+        if (identical(_matchingRecord(feeds[i])?.exercises, widget.origin_exercises)) {
+          _sourceFeed = i;
+          break;
         }
       }
     }
@@ -813,16 +839,17 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     final provider = context.read<HistorydataProvider>();
     final email = users.userdata?.email;
     final route = ModalRoute.of(context);
-    final data = provider.historydata;
-    if (route == null || email is! String || data is! hisdata.SDBdataList) return;
-    final record = data.sdbdatas.where((row) =>
-        row.id == widget.history_id && row.user_email == email).firstOrNull;
-    if (record == null || email != _draftOwner || !AccountSessions.platform.current(_draftEpoch)) {
+    if (route == null || email is! String || email != _draftOwner ||
+        !AccountSessions.platform.current(_draftEpoch)) {
       return;
     }
-    final presented = _source?.exercises ?? widget.origin_exercises;
-    final slot = statisticsExerciseSlot(widget.exercise);
-    final index = presented.indexWhere((exercise) => identical(statisticsExerciseSlot(exercise), slot));
+    final feeds = _feeds(provider);
+    final feed = _sourceFeed;
+    final record = feed != null ? _matchingRecord(feeds[feed]) :
+        feeds.map(_matchingRecord).nonNulls.firstOrNull;
+    if (record == null) return;
+    final presented = record.exercises;
+    final index = _selectedIndex(presented);
     if (index < 0) return;
     final selected = presented[index];
 
