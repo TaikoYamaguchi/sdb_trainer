@@ -1,0 +1,450 @@
+{
+  "backend_revision": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "reader_revision": "e0e5dc29cb6c1f581f976c0030ae53b709f37a43",
+  "actual_previous_image": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+  "actual_current_image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+  "installed_package_count": {
+    "before": 104,
+    "after": 104
+  },
+  "changed_installed_versions": {
+    "fastapi": {
+      "before": "0.165.2",
+      "after": "0.168.0"
+    },
+    "google-api-core": {
+      "before": "2.45.0",
+      "after": "2.46.1"
+    },
+    "google-auth": {
+      "before": "2.63.3",
+      "after": "2.63.5"
+    },
+    "google-cloud-core": {
+      "before": "2.8.0",
+      "after": "2.9.1"
+    },
+    "google-cloud-firestore": {
+      "before": "2.34.2",
+      "after": "2.34.3"
+    },
+    "google-cloud-storage": {
+      "before": "3.17.3",
+      "after": "3.18.1"
+    },
+    "idna": {
+      "before": "3.21",
+      "after": "3.22"
+    },
+    "jedi": {
+      "before": "0.20.1",
+      "after": "0.20.2"
+    },
+    "parso": {
+      "before": "0.8.7",
+      "after": "0.8.8"
+    },
+    "protobuf": {
+      "before": "7.36.2",
+      "after": "7.37.0"
+    },
+    "uvicorn": {
+      "before": "0.55.0",
+      "after": "0.56.0"
+    }
+  },
+  "preconnection_members": 76,
+  "solver": {
+    "strict_record": {
+      "name": "strict",
+      "image": "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+      "requirements_sha256": "b42254f4bd42f9b0f42f99ef4338b826d23d3c254ad88af63a60dedc1bdcc32a",
+      "exit": 1
+    },
+    "strict_report_bytes": 0,
+    "selected_record": {
+      "name": "interim",
+      "image": "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+      "requirements_sha256": "e5d08f30603668f6965840b9f1cab3b51d35fa6dc55dd32acf6ac23720b10fec",
+      "exit": 0,
+      "resolved": {
+        "alembic": "1.20.1",
+        "Authlib": "1.9.11",
+        "fastapi": "0.168.0",
+        "pydantic": "2.14.4",
+        "celery": "5.7.0",
+        "redis": "8.2.0",
+        "httpx": "0.28.1",
+        "ipython": "9.19.1",
+        "itsdangerous": "2.2.0",
+        "Jinja2": "3.1.6",
+        "pytest": "9.2.0",
+        "requests": "2.34.2",
+        "SQLAlchemy": "2.1.10",
+        "uvicorn": "0.56.0",
+        "passlib": "1.9.6",
+        "bcrypt": "5.1.0",
+        "SQLAlchemy-Utils": "0.43.0",
+        "python-multipart": "0.0.34",
+        "PyJWT": "2.15.1",
+        "pytz": "2026.6",
+        "aiofiles": "25.1.0",
+        "pillow": "13.0.0",
+        "psycopg2": "2.9.13",
+        "twilio": "9.14.0",
+        "sqlakeyset": "2.0.1796008381",
+        "firebase_admin": "7.8.0",
+        "pydantic_core": "2.50.5",
+        "python-dateutil": "2.9.0.post0",
+        "charset-normalizer": "3.5.3",
+        "click": "8.5.1",
+        "google-api-core": "2.46.1",
+        "google-auth": "2.63.5",
+        "googleapis-common-protos": "1.76.0",
+        "grpcio": "1.86.0",
+        "grpcio-status": "1.86.0",
+        "h2": "4.4.1",
+        "hpack": "4.2.0",
+        "httpcore": "1.0.9",
+        "hyperframe": "6.1.0",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.1",
+        "pluggy": "1.7.0",
+        "prompt_toolkit": "3.0.53",
+        "proto-plus": "1.29.0",
+        "protobuf": "7.37.0",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0",
+        "vine": "5.1.0",
+        "aiohttp": "3.14.5",
+        "multidict": "7.2.1",
+        "yarl": "1.25.1",
+        "aiohappyeyeballs": "2.7.1",
+        "aiohttp-retry": "2.9.1",
+        "aiosignal": "1.4.0",
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "attrs": "26.1.0",
+        "billiard": "4.3.2",
+        "CacheControl": "0.15.0",
+        "msgpack": "1.2.4",
+        "certifi": "2026.11.20",
+        "click-didyoumean": "0.3.1",
+        "click-plugins": "1.1.1.2",
+        "click-repl": "0.4.1",
+        "cryptography": "51.0.1",
+        "cffi": "2.1.1",
+        "frozenlist": "1.8.0",
+        "google-cloud-firestore": "2.34.3",
+        "google-cloud-core": "2.9.1",
+        "google-cloud-storage": "3.18.1",
+        "google-crc32c": "1.9.1",
+        "google-resumable-media": "2.11.0",
+        "h11": "0.16.0",
+        "iniconfig": "2.3.1",
+        "ipython_pygments_lexers": "1.2.0",
+        "jedi": "0.20.2",
+        "parso": "0.8.8",
+        "joserfc": "1.8.0",
+        "kombu": "5.7.0",
+        "amqp": "5.4.2",
+        "MarkupSafe": "3.0.4",
+        "matplotlib-inline": "0.2.2",
+        "packaging": "26.4",
+        "pexpect": "4.9.0",
+        "propcache": "0.5.4",
+        "psutil": "7.2.2",
+        "ptyprocess": "0.7.0",
+        "pyasn1_modules": "0.4.2",
+        "pyasn1": "0.6.5",
+        "Pygments": "2.21.0",
+        "six": "1.17.0",
+        "stack-data": "0.6.3",
+        "asttokens": "3.0.2",
+        "executing": "2.3.0",
+        "starlette": "1.10.0",
+        "traitlets": "5.16.1",
+        "typing-inspection": "0.4.5",
+        "wcwidth": "0.9.6",
+        "Mako": "1.4.3",
+        "pure_eval": "0.2.4",
+        "pycparser": "3.12",
+        "tzlocal": "5.4.5"
+      }
+    }
+  },
+  "freeze_reader_negatives": {
+    "previous": {
+      "exit": 1,
+      "remote_calls": 0,
+      "message": "The Python inventory does not match the current backend build inputs",
+      "stderr_sha256": "dd8f3a1eed7aa6e7645cf2c280fbd13fc501991b77b5d6617b1eaedce18d9401"
+    },
+    "changed_direct": {
+      "exit": 1,
+      "remote_calls": 0,
+      "message": "The recorded image does not contain fastapi==0.168.0",
+      "stderr_sha256": "4f86c1edddf92f3cf7d1f47ced9f8403fb99e95253b93bdef89f3c58cb2e57b2"
+    },
+    "inconsistent": {
+      "exit": 1,
+      "remote_calls": 0,
+      "message": "The recorded freeze disagrees with the installed distributions",
+      "stderr_sha256": "39221e72b9938dae92bba1c15cc5114eb8df7b68077516fb9c679cb9ca7fb05d"
+    },
+    "missing_image": {
+      "exit": 1,
+      "remote_calls": 0,
+      "message": "The Python inventory has no immutable image ID",
+      "stderr_sha256": "3447550a183ee22327bf3cb64b64cbef442e696b74ebd24ccde2f339eb9c812d"
+    }
+  },
+  "tests": {
+    "before/pg12": {
+      "details": "members-before-all/result.json",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "pip_check": "No broken requirements found.",
+      "pytest_sha256": "ae2b4e839176213a1cc9c3e15102f49787751de2c9819592075fe9bf1cf3adc9"
+    },
+    "after/pg12": {
+      "details": "members-after/result.json",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "pip_check": "No broken requirements found.",
+      "pytest_sha256": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+    },
+    "before/pg19": {
+      "details": "members-before-all/result.json",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "pip_check": "No broken requirements found.",
+      "pytest_sha256": "8596319e7d4a77a5fd981a8a62cc3866da517e41c02d5235a48120722c79c55c"
+    },
+    "after/pg19": {
+      "details": "members-after/result.json",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "pip_check": "No broken requirements found.",
+      "pytest_sha256": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+    }
+  },
+  "route_and_wire": {
+    "pg12/capture.py": {
+      "bytes": 136263,
+      "sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+      "identical": true
+    },
+    "pg12/capture_wire.py": {
+      "bytes": 16730,
+      "sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+      "identical": true
+    },
+    "pg19/capture.py": {
+      "bytes": 136263,
+      "sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+      "identical": true
+    },
+    "pg19/capture_wire.py": {
+      "bytes": 16730,
+      "sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+      "identical": true
+    }
+  },
+  "backout": {
+    "pg12": {
+      "previous_image": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+      "candidate_image": "sha256:512ff633b6d8a5de8a76e4ee18afe0e4fc8c296dd1079cae922c6c0f450830b9",
+      "observations": 28,
+      "sql_cutoffs": 11,
+      "status": "passed",
+      "cleanup_verified": true
+    },
+    "pg19": {
+      "previous_image": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+      "candidate_image": "sha256:512ff633b6d8a5de8a76e4ee18afe0e4fc8c296dd1079cae922c6c0f450830b9",
+      "observations": 28,
+      "sql_cutoffs": 11,
+      "status": "passed",
+      "cleanup_verified": true
+    }
+  },
+  "restore": {
+    "control": {
+      "acknowledged_source_marker": {
+        "entity": "push_attempt",
+        "lost_rows": 0,
+        "primary_key": [
+          1,
+          2
+        ]
+      },
+      "forward_normal_service_seconds": 34.563,
+      "forward_verified_seconds": 12.735,
+      "last_ack_to_verified_pg19_seconds": 13.849,
+      "no_unreconciled_rows": true,
+      "pg12_recovery_through_crud_seconds": 6.83,
+      "postcutover_last_acknowledged": {
+        "entity": "push_attempt",
+        "lost_rows": 0,
+        "primary_key": [
+          1,
+          3
+        ],
+        "spent_slots": 3
+      },
+      "reconciled_seconds": 16.027,
+      "recovery_targets": "Awaiting operator RPO, RTO, write window and representative workload.",
+      "snapshot_recovery_seconds": 5.705,
+      "source_offline_during_both_restores": true,
+      "write_fence_to_verified_crud_seconds": 13.805
+    },
+    "candidate": {
+      "acknowledged_source_marker": {
+        "entity": "push_attempt",
+        "lost_rows": 0,
+        "primary_key": [
+          1,
+          2
+        ]
+      },
+      "forward_normal_service_seconds": 49.679,
+      "forward_verified_seconds": 18.929,
+      "last_ack_to_verified_pg19_seconds": 20.465,
+      "no_unreconciled_rows": true,
+      "pg12_recovery_through_crud_seconds": 13.459,
+      "postcutover_last_acknowledged": {
+        "entity": "push_attempt",
+        "lost_rows": 0,
+        "primary_key": [
+          1,
+          3
+        ],
+        "spent_slots": 3
+      },
+      "reconciled_seconds": 22.783,
+      "recovery_targets": "Awaiting operator RPO, RTO, write window and representative workload.",
+      "snapshot_recovery_seconds": 11.669,
+      "source_offline_during_both_restores": true,
+      "write_fence_to_verified_crud_seconds": 20.415
+    }
+  },
+  "archive_member_sha256": {
+    "candidate-data.log": "dea9dc145431e56b9717cd78e36ef7e280eb2807ecde7c3cbe7b1c4d92bd4525",
+    "candidate-ordinary.log": "c4cb773704b5c82aad54ce125f0ec4eafc5b414505f0e6a1156cb596a47644a6",
+    "candidate-suite.log": "be00d3e52e31b85d354a60e0cf99518c657a5249223d040f8885a1f428f4f44e",
+    "candidate-transition-r3.log": "4858bdc38c654b62491647b042852a7dd45872cbd414da243af5bde2eb611da3",
+    "candidate-transition.log": "d36b6f0f3f298d1f8b356155eeb38be6e16b7b15f5bf763aec4576b5d3b120cd",
+    "candidate/.u0-runtime/u6-0acf503e9149/backup-hashes.json": "cdbd75f3b7e55317db20e0fbda6a71da223e4a3aff465c220fbdc3c627ea34e5",
+    "candidate/.u0-runtime/u6-0acf503e9149/data-result.json": "d0f55023302da1cb85196214583d044535f17e9f654d7c0f19d85d7c0e1249b4",
+    "candidate/.u0-runtime/u6-def1298ef8f1/pg12-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+    "candidate/.u0-runtime/u6-def1298ef8f1/pg12-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+    "candidate/.u0-runtime/u6-def1298ef8f1/pg19-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+    "candidate/.u0-runtime/u6-def1298ef8f1/pg19-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+    "candidate/.u0-runtime/u6-def1298ef8f1/suite-result.json": "c837e8e0f76d95e0a1662beee430754f2e0aee4721bcf53401233bad43df1c03",
+    "control-data.log": "88d3220813943ff7f138c44223b9975eec48d9b42d4bc3cf352191e292e92765",
+    "control-pytest.log": "f902f34c8fe07a9804924293ac29d9fb14afbc959aa896ee351a034fe89628f7",
+    "control-suite.log": "e934f09c114286cd22269311eeeec36cc14cd6700b93e2f1e150021122c70090",
+    "control/.u0-runtime/u6-1ebbe01d75f0/pg12-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+    "control/.u0-runtime/u6-1ebbe01d75f0/pg12-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+    "control/.u0-runtime/u6-1ebbe01d75f0/pg19-capture.py.json": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+    "control/.u0-runtime/u6-1ebbe01d75f0/pg19-capture_wire.py.json": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+    "control/.u0-runtime/u6-1ebbe01d75f0/suite-result.json": "112f61ea46500db26407a4f6e4743c0e1f337f38743319bf7c0a63bd7fa92d00",
+    "control/.u0-runtime/u6-8b23934ddc80/backup-hashes.json": "6667d83a213a1f0888c6b11ab23ff0e5ce85914855f2aa393eed8880b4bc2d98",
+    "control/.u0-runtime/u6-8b23934ddc80/data-result.json": "1b9a8086780050dc4a0b9892d7fad13f31d6b56e09b271ce251f52705c464b45",
+    "freeze-negative.json": "919a557454cfbab35797cef9e9708ba824b83f7394ece9d606399c2ea6bcdf42",
+    "installed-after.json": "47310555ca2936c8914f50163a4634c4f0c8c20b4b93e2b4e1bec97116695599",
+    "installed-before.json": "8533985c9cf88bba639b1fc3e7efe62f7db222ee8ab5d552cb8188b0a0f57df4",
+    "installed.py": "f3d54db19cba56c84ecf442843286bb6886b4379da04bac63027b1fd17e65a7e",
+    "interim-pip-report.json": "ddbc92585e373e530c2b454155d36155653a9eaa5847b48fd5eb07da47090ee9",
+    "interim-result.json": "86c86d2f694421d5ded73d9ef1481c8afada0d59dc483b3d5b9e7017349ce314",
+    "joined.py": "357f7569b56666b3478a5fa9cbf34d5124622d0b76a0bfe51e007d3f82ac7d91",
+    "load.py": "784746041834aac134d8ac2776fe0fd3c7bcb795fede311ad431b5c24db9a538",
+    "member-suites.py": "98b103c38005ee37dafe4d7eab17dba3e35781bc0efa8eaa02a8a4483b8cfabe",
+    "members-after/pg12-collect.log": "bd493a05c0c5fbb47a60d9d745958b98b378846fd793c6ed3491cc05ce438e59",
+    "members-after/pg12-run.log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+    "members-after/pg19-collect.log": "b228696819f1c2b2e1d20a016f3750c7bddd12f0fc4c6946e0e357a45ae825a9",
+    "members-after/pg19-run.log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+    "members-after/result.json": "6ea0559ab0bc89b03294d27e4b90ca1d2e6fb83fae5e4d845f483f4dc72b43de",
+    "members-before-all/pg12-collect.log": "15c17dadc040803fda343f3e7d15606ec171cad1f419c7e6715bd2e71eccdd00",
+    "members-before-all/pg12-run.log": "ae2b4e839176213a1cc9c3e15102f49787751de2c9819592075fe9bf1cf3adc9",
+    "members-before-all/pg19-collect.log": "b228696819f1c2b2e1d20a016f3750c7bddd12f0fc4c6946e0e357a45ae825a9",
+    "members-before-all/pg19-run.log": "8596319e7d4a77a5fd981a8a62cc3866da517e41c02d5235a48120722c79c55c",
+    "members-before-all/result.json": "7f49504b8cad3c2fa11f5f96e30d95bb88346ff17541b64281753e40a7a8f055",
+    "negative-freeze.py": "ea9e370f48e6e94fdc63430fdc5d7209a96ab9671b8209a2cdc4145f5657a748",
+    "negative_members.py": "73945dfd5c58211ca112d87d63d88eb0dfe6e9738bea0c75a22dc7438793d1e8",
+    "preconnection-members.json": "02fb8d1880cc5faf65dd85b966e6d0e07989cc6d818586142d8f6ee64f0c0d4e",
+    "prepare.py": "ec64dfefc1b812f4f0213bef186eef8089e4aada9745e68b3e392d4192005dd2",
+    "project.py": "09e39befb35391a1459c9726de766eac47256929daf87464b09ec609cda917d6",
+    "refresh-current.py": "0c4b2be3415eb2f0fbbdff6b635b156ed2078de3abe046a6bbdace6757218ce9",
+    "registry.py": "1b5f69c58c41413795a6ba8be9cbbcf07e64a362ac2df154783e29193437df3a",
+    "resolver-pre.py": "008d1242c5302ac7893f50578b08c9b3f354313e90ecf202904041d9cfc68b5f",
+    "strict-pip-report.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "strict-pip.log": "2bc554e255e4db922305e61208dd4f4ab5eb76e42f7c37563a10531629584e7a",
+    "strict-result.json": "bb19ba0a9b4892c381e8ec3b80dfbfe503295084a8732fc952b176139ab02726",
+    "transition-r2/pg12.json": "b91306eec8f377164e775a8937ab9c14fb911c6b0acbca81f45d1f44819facbb",
+    "transition-r2/pg19.json": "d76d9fc62edddb5bee5ee6c421ffdf4797d2c9b9489ac246a0bab0f09263220e",
+    "transition-r3.py": "2753ebcabb63f20b97dd3d20e77b2ea16339976cd77669b9379ccbf56df5a2fd",
+    "transition-r3/pg12.json": "d69f9cfb82a9eb07a948d122bf3ddac8a69b44450309629fef1def0900575f57",
+    "transition-r3/pg19.json": "6e00cf5dc434ae565938a0951c7c175fe1e268f129f16804ac9f216109d57e4d",
+    "worker-extra.py": "4f823eec25772b95e92b87b7e9a0737e9591af8a77cbcf6f996e72104b07bc71",
+    "worker.py": "f419776292eaf4aee551f3d8df455fb45a91458c1368f0d6978c2fff238ef921"
+  }
+}

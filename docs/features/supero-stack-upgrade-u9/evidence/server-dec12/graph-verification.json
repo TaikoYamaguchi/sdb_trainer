@@ -1,0 +1,245 @@
+{
+  "baseline": "5b887a3d1ae405fa558f8a2c54b303ad073fff34",
+  "g7": {
+    "complete_rows_equal": true,
+    "db": {
+      "DownloadedAt": "2026-12-12T06:28:33.558534Z",
+      "NextUpdate": "2026-12-13T01:13:03.771656213Z",
+      "UpdatedAt": "2026-12-12T01:13:03.771656443Z",
+      "Version": 2
+    },
+    "installed_matches": {
+      "compatible": [],
+      "old": []
+    },
+    "queries": {
+      "compatible": 104,
+      "old": 104
+    },
+    "whole_image": {
+      "after": {
+        "counts": {
+          "CRITICAL": 5,
+          "HIGH": 492
+        },
+        "input": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+        "report_sha256": "96c386ae60eb49093de2f84a3f4e73fa01fffb938209d08a767c912035b65889",
+        "reported": "sha256:196382d42a508ef83e06e17b23b7bf354267a63da6d46b07253ea43463c89af8"
+      },
+      "before": {
+        "counts": {
+          "CRITICAL": 5,
+          "HIGH": 492
+        },
+        "input": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+        "report_sha256": "1afdbfefd66d9ccc929a3181ef3bc1fca2043f8fed764d40a82da5a0df9cdb6b",
+        "reported": "sha256:68191ba39c4a397696915a861d32a612bf7ac8286241771cd9763ab9d45f4f86"
+      }
+    }
+  },
+  "issue": 14,
+  "package_data": {
+    "artifact_bytes": 2499242133,
+    "new": {
+      "abi": "cpython-315-aarch64-linux-gnu",
+      "archive_inputs": 104,
+      "checked_sha256_files": 12343,
+      "image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+      "pip": "26.2.2",
+      "pip_check": "No broken requirements found.",
+      "psycopg2": "76652644ed2e21aeca6183970414f53a269822c4212ab78503ea19fccca62129",
+      "reported_revision": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+      "requirements": "e5d08f30603668f6965840b9f1cab3b51d35fa6dc55dd32acf6ac23720b10fec"
+    },
+    "official_files": 1988,
+    "old": {
+      "abi": "cpython-315-aarch64-linux-gnu",
+      "archive_inputs": 104,
+      "checked_sha256_files": 12341,
+      "image": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+      "pip": "26.2.2",
+      "pip_check": "No broken requirements found.",
+      "psycopg2": "705cb2cc9a88e7dde788310be9da20ccdf26569b5e2890f4ea072f9ba2997d75",
+      "reported_revision": "944b764ec7e7b0bb152de747197760f66639c302",
+      "requirements": "a8763d4136f43ae4d98c0c6eb0454a252ea132423fdd31cdc749a355480f664f"
+    },
+    "versions": 116,
+    "wheel_payload_hash_checks_by_image": {
+      "after": 12181,
+      "before": 12179
+    },
+    "yanked_archive_records": 0
+  },
+  "plan": "4d07d5d64fa0032fb6cdd58089f9b068c020dff5",
+  "product": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "raw_files": {
+    "actual-old-sources-receipt.json": "6a507e7f09d63121336f0dea562f7520a4dea763e5daac746a27c79dcbc345fc",
+    "actual-old-sources.json": "7f6ba761de5284925ae920f61bb035c34f42fed2f62ee7a85b0c4b4ad261e3ff",
+    "actual-old-sources.log": "f78274827b37cdcdfc9f282acdde6a97ae1a53efe8ea3fc3c3c0f3591ed40c43",
+    "advisories.json": "552c6b52f276f3ba28819ee80736e69425b788f0e59a6e6311fd37e19f8010dc",
+    "after-image.json": "1f48bbf3c061ce01d1039e5f4a499ca490f1adce2ffb096c38750a7416183423",
+    "after-trivy.log": "53174f4251c64b9566bbc122f305ccec4b55445b7a372060aa2bd3242a88bda1",
+    "all-archive-bytes.jsonl": "5751b6d18eb02cef70c6fd5d64123d34456d6f9e7a31b68d05f292e57ccee0eb",
+    "all-archives.py": "c6843c60bf635c8c7ff9b6a2fa391f4052064daed5c136a6e7eee6a5afa43935",
+    "base-image.json": "27a388d3089c97767bfea4c2aa5782e4949181a2a23836207fd0cae58ae33006",
+    "baseline-receipt.json": "a2ef0ad8217d2c960ed5eb165812f7976b741f0fddafea579e4881ef5836b170",
+    "baseline.json": "0c0f824413cb2b8612cfbb3095ea4544d39ce236d3694483a213ae7bd5d6a670",
+    "baseline.log": "a7de6e6bbdf4b7460df462c03d6e0c18ffb5a279234133dfd067d8a5a54fb14f",
+    "before-image.json": "7d142057b22c853a714265bf30ba1a5ee3a892eca489724dad0c49c072ef7551",
+    "before-trivy.log": "8ee46505df7c6b4b56a162b55ec5f2312abe660a4682d5af1ab24d0db817b18c",
+    "build.log": "f072c65616137c6bdbfa6808e98f0d29ebf0ce20c52f170f76c51c6568a413ce",
+    "changed_dockerfile.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.json": "f0276a1adde2b14e2ba45f64300b53f1cb17781904594a93405910e809851674",
+    "compare.py": "5aefdb56f34d9eaba144c78cb7f0845d41e123827bc575377bd2192c48389497",
+    "compatible-receipt.json": "4e2312fe43ee78f2a08c0e3b4b1ce0fd41d323dc09eaf739c743fe0c5950567c",
+    "compatible.json": "ddbc92585e373e530c2b454155d36155653a9eaa5847b48fd5eb07da47090ee9",
+    "compatible.log": "c99048756a27b485e9ae83e6c88075058b76e4b9e64bf1af1a17dfb0de139343",
+    "context.py": "f4864400c020d1d2491c531564be08772c32e993fda6200e94bb6ec4179b5223",
+    "contexts.json": "cac8fc070da98a4cee9ef1a63feb3875b2b216e16c3408db12be7f160d99dbc0",
+    "current_pin_absent.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "distributions.py": "07239d5bed1f0ddde48792e7210b2ff316e2de7a0c5e0a34e5382d106cb14216",
+    "duplicate_list.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "duplicate_metadata.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "historical_receipt.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "image-advisories.py": "ca0bcc5c50a7148d9e103b08b2d2ee4ab7458be1f68ca32074301c23f760da07",
+    "image_id.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "images.py": "10ad2268cd5442eadd33a1cb501e36c10d44fdeb0200581d0189b4deb57f4d97",
+    "inverse.json": "63a42310a06f281b6bc3e0cfe7a61d1c6dc696eee89fe1e5a39735fc3d31e695",
+    "inverse.py": "6ffd9bba78338aa00b50fa1878f8ad59f1daad4aef331152dc0ed697860b1111",
+    "matrix.py": "05dd7ab55f7d4c900ddb6433390c39a5adbd8376916f3a432bc280c467ad459e",
+    "native-advisories.json": "b8fff4e50a1383d77b9f420aa3ae7bc553eb562da3c248b414bbb73bf1ee58c1",
+    "native-osv.json": "406ea98db4beacb3b51427986f5372dae7eda4975ba4824f422867ade1f495d5",
+    "native.py": "d3b319b61817d388f7f427216826e9e8dfa6ebd3275f70ca6e5372758887cc4a",
+    "oci-arm64.json": "21f172649727325a720a802f65612b6cad4871166cb91a1013ff250f4c1bd81c",
+    "oci-base.json": "05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+    "official.json": "36c137f9b7ea6a01db12732253315374fa9ca9abb03f8c5a05a80bcbc076badb",
+    "old_base.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "old_requirements.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "package.py": "7777f828bdf2a7566adf1c1d9297541f312f2c15f8d7120bd4000b3eac251147",
+    "payload.py": "b06e19d8cdc8e0b5dc0552133b9759852389bb7c3030689b19f801f18d5c983e",
+    "positive.requests": "e212bb7b423c21f2b3f2bc5f122aeff80a8121ed6c89316428592477bc8835b7",
+    "prior-sources.py": "653f79d06e466216a8545517b6c02afe1eced1472ee8c5b5a5ad5d40e2b36d7a",
+    "reader-output.json": "69323dea3548dc6454400a1fe2ffb1f7709fa47aa26292393e1dab0c61f789ba",
+    "reader-results.json": "43478142e83ec87f27db6f14cd7721c06cb84c54bd9ec7dfe7dff974845b9e2b",
+    "reader.py": "4150d34d5206873b9a44cd28637205f9b9030c59128d5d15ac4426201b39da6e",
+    "rebuild.json": "3d6a3ebb8f8bf3b04c6fca6e5047a808bae28a7894ec0a8b4cbafa101c422e72",
+    "rebuild.py": "5ef0005e659a241faa36e2b08d05a8253c47f5fb735e94f8fc7955572ce86c7f",
+    "registry-platforms.json": "9e5fdc156a2b862315c7fb655e767868d5be8fa7b06bac8aeed1355d2d9fe43e",
+    "resolver.py": "b590e968db48d97e31f969b24ed2fe3d28c57a82e7779743786bbd12f274856d",
+    "scan-bindings.json": "e5da19595571d3572c1889aee5ce5bc4dac09b5f58273b9e8ee5f57fa4d411ae",
+    "scanner-bind.py": "6e7e8d338ab28a6fc5fa408c6851c6f90cd8e6c80557918802c5dd27a61d6ad8",
+    "snapshot.py": "5d92722e2771d0e6f37085ab145a130ed46338e23f1e714b88378634d1b6e29f",
+    "strict-receipt.json": "14cb044d8ec1623f6a20a9a9355a68c6a789a7dee8009cd89e897a40f2edfeab",
+    "strict.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "strict.log": "2bc554e255e4db922305e61208dd4f4ab5eb76e42f7c37563a10531629584e7a",
+    "support.json": "0219b179354407fc40df2848125fda0cde178db914111881c5bfd22619e3886e",
+    "support.py": "6e44cad462ea802453533e17fa15087484f57691b79f19096c5ec38e8a5554f2",
+    "unmatched_list.requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "wheel-payload.json": "9a0a21041c599780cea65b1b7370f059eea56609d740908ee8bb1da5e98ca111",
+    "whole-image-advisories.json": "a20cdb10580a244f10101d8aefd74cc7e50620ce7de2288da0739b87dfb421df"
+  },
+  "reader": {
+    "cases": {
+      "changed_dockerfile": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The Python inventory does not match the current backend build inputs",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "current_pin_absent": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The recorded image does not contain fastapi==0.168.0",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "duplicate_list": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The recorded freeze disagrees with the installed distributions",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "duplicate_metadata": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The recorded freeze disagrees with the installed distributions",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "historical_receipt": {
+        "calls": 0,
+        "exit": 1,
+        "last": "KeyError: 'requirements_sha256'",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "image_id": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The Python inventory has no immutable image ID",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "old_base": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The Python inventory does not match the current backend build inputs",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "old_requirements": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The Python inventory does not match the current backend build inputs",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      },
+      "positive": {
+        "calls": 92,
+        "exit": 0,
+        "last": "",
+        "request_sha256": "e212bb7b423c21f2b3f2bc5f122aeff80a8121ed6c89316428592477bc8835b7",
+        "stdout": "direct comparisons 91 OSV queries 340 with matches 0\n"
+      },
+      "unmatched_list": {
+        "calls": 0,
+        "exit": 1,
+        "last": "ValueError: The recorded freeze disagrees with the installed distributions",
+        "request_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout": ""
+      }
+    },
+    "freeze_keys": [
+      "checked_utc",
+      "original_direct",
+      "python_inventory",
+      "direct",
+      "inputs_sha256",
+      "pod_install",
+      "pod_checksums",
+      "cocoapods",
+      "queries",
+      "osv_endpoint",
+      "matches",
+      "coverage"
+    ],
+    "freeze_sha256": "69323dea3548dc6454400a1fe2ffb1f7709fa47aa26292393e1dab0c61f789ba",
+    "hits": [],
+    "python_count": 104,
+    "query_count": 340,
+    "source": "e0e5dc29cb6c1f581f976c0030ae53b709f37a43",
+    "source_sha256": "a47786d6c9c4cfa29f6b7c7a47d3b199c71d3c11349a46f1e7784c4f24ba76fd"
+  },
+  "reviewed_plan": "9dac16a29ece83d7daa727f55185e72ec93b0f74c12985ec4cac7cf3cc6cdea5",
+  "reviewed_reader": "e0e5dc29cb6c1f581f976c0030ae53b709f37a43",
+  "session": "/root/path_product",
+  "snapshot_sha256": "1530be417862d42447da5eccc7ff7aee5490b8fe7b2150b78a5ff0e435c63e02",
+  "source_hashes": {
+    "backend/Dockerfile": "043e63a1016b0ee06d7e769172981ac28eb2722010209420f9c77b5b2c071ebf",
+    "backend/requirements.txt": "e5d08f30603668f6965840b9f1cab3b51d35fa6dc55dd32acf6ac23720b10fec",
+    "docs/features/supero-stack-upgrade-u9/recovery.md": "9b3e2de02e163f403ce4400432709b2e89eb0a0adfb307d7221b9ace8652bb5b",
+    "scripts/u9_freeze.py": "a47786d6c9c4cfa29f6b7c7a47d3b199c71d3c11349a46f1e7784c4f24ba76fd"
+  }
+}

@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**U9 release readiness is blocked.** The December 12 server product passed all 52 original backend tests on PostgreSQL 12 and 19. The two locally inspected ARM64 images each contained five Critical and 492 High scanner findings. The mobile product preserved all 61 original Flutter tests and the same 231 analyzer infos. The strict Python resolver and default Flutter analyzer still exit 1. [Server qualification and recovery](evidence/server-dec12/result.md) · [Mobile qualification](evidence/mobile-dec12/result.md)
+
 The December 12 service candidate at `94bde50354d2527022b13aa24a3634650bbc0d65` updates Nginx, pgAdmin and Redis. Both architectures retain one Critical and 118 High scanner rows. The release qualification workflow exited 1. [Service results, scoped recovery and remaining gates](evidence/services/result.md)
 
 **U9 remains blocked.** The direct path_provider product `e83f21ae48e5ff411dffcfecbb35847365e6c1fa` passed all 61 original Flutter tests. Its two direct-import diagnostics cleared, leaving 231 infos and analyzer exit 1. The owner selected Firebase Admin 7.8.0 / HTTPX 0.28.1 for continued engineering. The strict resolver and external release requirements retain their measured statuses. [Dependency change, independent checks and rollback](evidence/path-provider/result.md)
