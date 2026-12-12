@@ -29,8 +29,13 @@ enum WorkoutFinishEntry { app, exercise, plan, startButton }
 // Only this run's first confirmed finish is allowed to send its history POST.
 final _finishing = Expando<_WorkoutFinish>();
 typedef _Document = ({int epoch, String email, String kind, int id});
-final _writes = <_Document, Future<bool>>{};
-final _uncertain = <_Document>{};
+class _DocumentWrites {
+  int version = 0;
+  Future<bool>? pending;
+  bool uncertain = false;
+}
+
+final _writes = <_Document, _DocumentWrites>{};
 
 typedef _Send = Future<void> Function(
   bool waited,
@@ -39,20 +44,24 @@ typedef _Send = Future<void> Function(
 );
 
 Future<void> _writeOnce(_Document document, _Send send) async {
-  _uncertain.removeWhere((key) => !AccountSessions.platform.current(key.epoch));
-  final previous = _writes[document];
+  _writes.removeWhere((key, _) => !AccountSessions.platform.current(key.epoch));
+  final writes = _writes.putIfAbsent(document, _DocumentWrites.new);
+  final previous = writes.pending;
+  final version = ++writes.version;
   final receipt = Completer<bool>();
-  _writes[document] = receipt.future;
-  bool latest() => identical(_writes[document], receipt.future);
+  writes.pending = receipt.future;
+  // A legacy override may return before its delegated GET publishes. Only a
+  // later writer to this document supersedes that read.
+  bool latest() => version == writes.version;
   void settle(bool known) {
     if (receipt.isCompleted) return;
-    if (!known && AccountSessions.platform.current(document.epoch)) _uncertain.add(document);
+    if (!known && AccountSessions.platform.current(document.epoch)) writes.uncertain = true;
     receipt.complete(known);
   }
 
   try {
     if (previous != null) await previous;
-    if (_uncertain.contains(document) || !AccountSessions.platform.current(document.epoch)) {
+    if (writes.uncertain || !AccountSessions.platform.current(document.epoch)) {
       settle(false);
       return;
     }
@@ -62,7 +71,7 @@ Future<void> _writeOnce(_Document document, _Send send) async {
     // An unclassified failure before the response is ambiguous. A failure in
     // a subsequent GET cannot invalidate an already received PUT response.
     settle(false);
-    if (latest()) _writes.remove(document);
+    if (latest()) writes.pending = null;
   }
 }
 
