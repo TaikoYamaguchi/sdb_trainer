@@ -49,3 +49,7 @@ Use product revision `2c9c69ba1d7e968e5df4bac08b67b934a06e95a2` as the control f
 5. Keep the existing U9 verifier bound to reviewed evidence. A scoped change may reduce diagnostics; analyzer qualification requires an observed default exit 0. Full U9 still requires the strict resolver, representative G5/G7, complete advisory and auxiliary evidence, signed devices and real test providers. Revert individual commits in reverse order if the candidate fails behavioral comparison.
 
 Compare individual analyzer occurrences on every batch using path, severity, code, full message and source-mapped line/column. Retain the compressed normalized location lists from the exact control and each replay, together with raw-log hashes. Map diagnostics on unchanged source through the diff. For edited lines and renamed or moved declarations, inspect the diagnostic token and enclosing source on both sides and record the pairing or rationale. An unmatched new warning or info fails the comparison even when another finding with the same code disappears. Retain the per-batch reconciliation and independently verify it against the final candidate and control.
+
+### Direct path_provider declaration
+
+The [December 12 amendment](evidence/path-provider/plan.md) permits the scoped direct dependency, resolver classification and two current iOS lock digests on the independently published workout baseline. All other U9 gates retain their existing criteria.
