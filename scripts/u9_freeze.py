@@ -29,12 +29,40 @@ def canonical(name):
     return re.sub("[-_.]+", "-", name).lower()
 
 
+def deployed_python():
+    path = DOC / "server-dec12/python-freeze.json"
+    raw = path.read_bytes()
+    snapshot = json.loads(raw)
+    requirements = (ROOT / "backend/requirements.txt").read_bytes()
+    dockerfile = (ROOT / "backend/Dockerfile").read_bytes()
+    if (hashlib.sha256(requirements).hexdigest() != snapshot["requirements_sha256"] or
+            hashlib.sha256(dockerfile).hexdigest() != snapshot["dockerfile_sha256"] or
+            dockerfile.splitlines()[0].decode() != "FROM " + snapshot["base_image"]):
+        raise ValueError("The Python inventory does not match the current backend build inputs")
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", snapshot["image_id"]):
+        raise ValueError("The Python inventory has no immutable image ID")
+    installed = {canonical(p["name"]): p["version"] for p in snapshot["distributions"]}
+    lines = [item.split("==") for item in snapshot["packages"]]
+    frozen = {canonical(name): version for name, version in lines}
+    if (len(frozen) != len(lines) or len(installed) != len(snapshot["distributions"]) or
+            installed != frozen):
+        raise ValueError("The recorded freeze disagrees with the installed distributions")
+    for entry in requirements.decode().splitlines():
+        line = entry.partition("#")[0].strip()
+        if not line:
+            continue
+        name, version = line.split("==")
+        if installed.get(canonical(name)) != version:
+            raise ValueError(f"The recorded image does not contain {name}=={version}")
+    return installed, {"image_id": snapshot["image_id"], "source": str(path.relative_to(ROOT)),
+                       "sha256": hashlib.sha256(raw).hexdigest()}
+
+
 def main():
     lock = yaml(ROOT / "flutter/pubspec.lock")["packages"]
     pods = yaml(ROOT / "flutter/ios/Podfile.lock")
     old = json.loads((U0 / "direct-registry.json").read_text())
-    pip = dict(item.split("==") for item in json.loads((DOC / "server/python-freeze.json").read_text())["packages"])
-    python = {canonical(k): v for k, v in pip.items()}
+    python, python_source = deployed_python()
     hosted = {n: p["version"] for n, p in lock.items() if p["source"] == "hosted"}
     js = {p["name"]: p["version"] for p in json.loads((U0 / "package-audit.json").read_text())["packages"]
           if p["ecosystem"] == "npm"}
@@ -64,7 +92,7 @@ def main():
         direct = list(pool.map(check, sorted(candidates.items())))
     assert original == 79
     queries = [{"package": {"ecosystem": eco, "name": n}, "version": v}
-               for eco, versions in (("Pub", hosted), ("PyPI", pip), ("npm", js)) for n, v in sorted(versions.items())]
+               for eco, versions in (("Pub", hosted), ("PyPI", python), ("npm", js)) for n, v in sorted(versions.items())]
     result = fetch("https://api.osv.dev/v1/querybatch", {"queries": queries})["results"]
     assert len(result) == len(queries)
     matches = [{**q, "ids": [v["id"] for v in row.get("vulns", [])]}
@@ -75,7 +103,7 @@ def main():
                    "flutter/android/settings.gradle", "flutter/android/app/build.gradle",
                    "flutter/android/gradle/wrapper/gradle-wrapper.properties",
                    "flutter/android/app/gradle/wrapper/gradle-wrapper.properties"]
-    receipt = {"checked_utc": datetime.now(timezone.utc).isoformat(), "original_direct": original,
+    receipt = {"checked_utc": datetime.now(timezone.utc).isoformat(), "original_direct": original, "python_inventory": python_source,
                "direct": direct, "inputs_sha256": {p: hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in spec_inputs},
                "pod_install": pods["PODS"], "pod_checksums": pods["SPEC CHECKSUMS"], "cocoapods": pods["COCOAPODS"],
                "queries": queries, "osv_endpoint": "https://api.osv.dev/v1/querybatch", "matches": matches,
