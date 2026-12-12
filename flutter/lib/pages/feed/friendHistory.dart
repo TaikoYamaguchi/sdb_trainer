@@ -32,16 +32,21 @@ class _FriendHistoryState extends State<FriendHistory>
   bool _isEdited = false;
   List<Exercises>? _orderedDraft;
   StatisticsHistoryOrigin? _origin;
-  StatisticsHistoryFeed? get _sourceFeed => _origin?.feed;
+  StatisticsHistoryFeed? _sourceFeed;
   int _openedEpoch = AccountSessions.platform.epoch;
 
   SDBdata? get _liveRecord {
     if (!AccountSessions.platform.current(_openedEpoch)) return null;
     final provider = context.read<HistorydataProvider>();
     final original = widget.sdbdata;
-    _origin ??= StatisticsHistoryOrigin.capture(provider, original.id, original.user_email,
-        (row) => identical(row, original));
-    if (_origin?.current != true) return null;
+    if (_sourceFeed == null) {
+      _origin = StatisticsHistoryOrigin.capture(provider, original.id, original.user_email,
+          (row) => identical(row, original));
+      // Workout summaries carry a separately decoded response. Ordinary
+      // edits can use the existing matching feed; deletion needs provenance.
+      _sourceFeed = _origin?.feed ?? StatisticsHistoryFeed.presenting(
+          provider, original.id, original.user_email, original.exercises);
+    }
     return _sourceFeed?.record(provider, original.id, original.user_email);
   }
 
@@ -51,6 +56,7 @@ class _FriendHistoryState extends State<FriendHistory>
     if (oldWidget.sdbdata.id != widget.sdbdata.id ||
         oldWidget.sdbdata.user_email != widget.sdbdata.user_email) {
       _origin = null;
+      _sourceFeed = null;
       _orderedDraft = null;
       _isEdited = false;
       _openedEpoch = AccountSessions.platform.epoch;

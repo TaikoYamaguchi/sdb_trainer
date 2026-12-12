@@ -107,13 +107,16 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
       _draftEpoch = AccountSessions.platform.epoch;
       _openingHistory = _hisProvider;
       _openingUser = _userProvider;
-      _deletionOrigin = widget.historyOrigin ?? StatisticsHistoryOrigin.capture(
-          _hisProvider, widget.history_id, _draftOwner!, (row) => identical(row.exercises, widget.origin_exercises));
+      _deletionOrigin = widget.historyOrigin;
+      if (widget.presentingFeed == null) {
+        _deletionOrigin = StatisticsHistoryOrigin.capture(_hisProvider, widget.history_id,
+            _draftOwner!, (row) => identical(row.exercises, widget.origin_exercises));
+      }
 
     }
     final owner = _draftOwner;
     if (owner != null) {
-      _sourceFeed ??= StatisticsHistoryFeed.presenting(
+      _sourceFeed ??= widget.presentingFeed ?? StatisticsHistoryFeed.presenting(
           _hisProvider, widget.history_id, owner, widget.origin_exercises);
     }
     return Scaffold(
