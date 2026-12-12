@@ -60,20 +60,6 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         row.id == widget.history_id && row.user_email == _draftOwner).singleOrNull;
   }
 
-  int _selectedIndex(List<hisdata.Exercises> current) {
-    final original = widget.exercise;
-    final slot = statisticsExerciseSlot(original);
-    final exact = current.indexWhere((item) => identical(statisticsExerciseSlot(item), slot));
-    if (exact >= 0) return exact;
-    // A refreshed feed has fresh objects. Only rebind an unambiguous exercise.
-    bool sameExercise(hisdata.Exercises item) => item.name == original.name &&
-        item.date == original.date && item.isCardio == original.isCardio;
-    if (widget.origin_exercises.where(sameExercise).length != 1 ||
-        current.where(sameExercise).length != 1) {
-      return -1;
-    }
-    return current.indexWhere(sameExercise);
-  }
 
   String? _draftOwner;
   int _draftEpoch = 0;
@@ -849,9 +835,9 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         feeds.map(_matchingRecord).nonNulls.firstOrNull;
     if (record == null) return;
     final presented = record.exercises;
-    final index = _selectedIndex(presented);
-    if (index < 0) return;
-    final selected = presented[index];
+    final selected = resolveStatisticsExercise(widget.exercise, widget.origin_exercises, presented);
+    if (selected == null) return;
+    final index = presented.indexOf(selected);
 
     double maximum = 0;
     for (final set in recorded) {

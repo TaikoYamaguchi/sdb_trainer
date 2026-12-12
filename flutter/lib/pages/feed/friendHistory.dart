@@ -33,22 +33,30 @@ class _FriendHistoryState extends State<FriendHistory>
   List<Exercises>? _orderedDraft;
   SDBdata? _orderedRecord;
 
-  List<Exercises> get _presentedExercises {
+  List<Exercises>? get _resolvedOrder {
     final current = widget.sdbdata.exercises;
     final draft = _orderedDraft;
-    if (draft == null || !identical(_orderedRecord, widget.sdbdata) ||
-        identical(current, draft) || current.length != draft.length) {
+    if (draft == null || !identical(_orderedRecord, widget.sdbdata) || identical(current, draft)) {
       return current;
     }
-    final bySlot = {for (final item in current) statisticsExerciseSlot(item): item};
-    return draft.map((item) => bySlot[statisticsExerciseSlot(item)] ?? item).toList();
+    if (current.length != draft.length) return null;
+    final ordered = <Exercises>[];
+    final used = <Exercises>{};
+    for (final previous in draft) {
+      final item = resolveStatisticsExercise(previous, draft, current);
+      if (item == null || !used.add(item)) return null;
+      ordered.add(item);
+    }
+    return ordered;
   }
 
-  Future<void> _finishOrder() async {
+  List<Exercises> get _presentedExercises => _resolvedOrder ?? widget.sdbdata.exercises;
+
+  Future<void> _finishOrder(List<Exercises> presented) async {
     final provider = context.read<HistorydataProvider>();
     final email = context.read<UserdataProvider>().userdata.email as String;
     final epoch = AccountSessions.platform.epoch;
-    final snapshot = _presentedExercises.map(copyStatisticsExercise).toList();
+    final snapshot = presented.map(copyStatisticsExercise).toList();
     _orderedDraft = null;
     final result = await submitStatisticsEdit(provider, epoch,
         HistoryExercisesEdit(history_id: widget.sdbdata.id, user_email: email, exercises: snapshot));
@@ -93,7 +101,12 @@ class _FriendHistoryState extends State<FriendHistory>
                     onTap: () {
                       setState(() {
                         if (_isEdited == true) {
-                          _finishOrder();
+                          final order = _resolvedOrder;
+                          if (order == null) {
+                            showToast("운동 기록이 변경되었어요. 순서를 다시 확인해주세요");
+                            return;
+                          }
+                          _finishOrder(order);
                         }
                         _isEdited = !_isEdited;
                       });
@@ -152,7 +165,7 @@ class _FriendHistoryState extends State<FriendHistory>
                   final item = ordered.removeAt(oldIndex);
                   ordered.insert(newIndex, item);
                   _orderedRecord = widget.sdbdata;
-                  _orderedDraft = ordered;
+                  _orderedDraft = List.of(ordered);
                 });
               }
             },

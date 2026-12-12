@@ -18,6 +18,20 @@ final _exerciseSlots = Expando<Object>();
 Object statisticsExerciseSlot(history.Exercises exercise) =>
     _exerciseSlots[exercise] ??= Object();
 
+/// Locate a slot after local publication or a scoped reload. A server reload
+/// supplies fresh objects and no slot IDs, so repeated signatures stay unresolved.
+history.Exercises? resolveStatisticsExercise(history.Exercises original,
+    List<history.Exercises> source, List<history.Exercises> current) {
+  final slot = statisticsExerciseSlot(original);
+  final retained = current.where((item) => identical(statisticsExerciseSlot(item), slot));
+  if (retained.isNotEmpty) return retained.singleOrNull;
+
+  bool sameExercise(history.Exercises item) => item.name == original.name &&
+      item.date == original.date && item.isCardio == original.isCardio;
+  if (source.where(sameExercise).length != 1) return null;
+  return current.where(sameExercise).singleOrNull;
+}
+
 history.Exercises copyStatisticsExercise(history.Exercises source, {history.Exercises? values}) {
   final value = values ?? source;
   final copy = history.Exercises(
