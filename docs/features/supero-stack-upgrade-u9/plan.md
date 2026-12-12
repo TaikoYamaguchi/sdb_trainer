@@ -57,3 +57,7 @@ The [December 12 amendment](evidence/path-provider/plan.md) permits the scoped d
 ### December 12 service refresh
 
 Apply the [service image and recovery amendment](evidence/services/plan.md) to the independently published direct-edge baseline. The dated official service indexes and Linux platform manifests define the stock candidates. Maintain separate service regression and rollback evidence, the U5 receiver oracle, the U8 log and recovery contracts and the protected aggregate.
+
+## December 12 mobile registry cutoff
+
+Apply the [Flutter, Dart and ten direct Pub package amendment](evidence/mobile-dec12/plan.md) from published service head `1bf369a0`. Verify both Android configurations and the historical SDK matrix, preserve the original analyzer and test controls, and retain field qualification and G7 dispositions. [Official framework metadata](evidence/mobile-dec12/sdk.json) · [38 official archives and license files](evidence/mobile-dec12/pub-registry.json) · [Independent preliminary mobile review](evidence/mobile-dec12/preflight-review.md)

@@ -1,0 +1,627 @@
+{
+  "queried_utc": "2026-12-12T08:22:08.988161+00:00",
+  "packages": {
+    "android_file_picker": {
+      "latest": "2.4.0",
+      "registry": "https://pub.dev/api/packages/android_file_picker",
+      "metadata_digest": "75a42907f18754cacbc399a475dafa17d7b48e52c4946cdbb3b4dc22086b42c6",
+      "versions": {
+        "2.3.0": {
+          "source": "https://pub.dev/api/packages/android_file_picker/versions/2.3.0",
+          "registry_sha256": "602b0f5aec4e1d854d9cb50815f3b1745d0fcabc53b170ee4be7b465f4493261",
+          "archive": "https://pub.dev/api/archives/android_file_picker-2.3.0.tar.gz",
+          "sha256": "4c6ec5c5178a75566ac6eceb72dfc32891aac3cb2349b377b300401387d74d4e",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "2.4.0": {
+          "source": "https://pub.dev/api/packages/android_file_picker/versions/2.4.0",
+          "registry_sha256": "f4b54f90e6a697be7bec1a4acee65544c1a40c6ebe36432d4785ed605c26bcf9",
+          "archive": "https://pub.dev/api/archives/android_file_picker-2.4.0.tar.gz",
+          "sha256": "1b741285ad9a1f1e095d2e4ce54c8f27b58029f9cb5f04f735273d98f1f1ed7c",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        }
+      }
+    },
+    "cupertino_ui": {
+      "latest": "1.1.8",
+      "registry": "https://pub.dev/api/packages/cupertino_ui",
+      "metadata_digest": "6d7d39518b8e13a0b2daa33f1fe37afb85009f20a946feae6608f0f5ed488d6a",
+      "versions": {
+        "1.1.7": {
+          "source": "https://pub.dev/api/packages/cupertino_ui/versions/1.1.7",
+          "registry_sha256": "c717408876efa7e3e570c97432cf97e55c50db12dd9ca93bce5c52c5077582eb",
+          "archive": "https://pub.dev/api/archives/cupertino_ui-1.1.7.tar.gz",
+          "sha256": "c3eaf7f5bdfee36deb0b14a4cbf7602f1b6b8d8b8576b81f38fc08c25881c94c",
+          "license_files": {
+            "LICENSE": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+          },
+          "environment": {
+            "sdk": "^3.13.0",
+            "flutter": ">=3.47.0"
+          }
+        },
+        "1.1.8": {
+          "source": "https://pub.dev/api/packages/cupertino_ui/versions/1.1.8",
+          "registry_sha256": "4982e09d3ab157d220cf5638676e9651b97f922c9722510a9b4ac7493db018ca",
+          "archive": "https://pub.dev/api/archives/cupertino_ui-1.1.8.tar.gz",
+          "sha256": "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f",
+          "license_files": {
+            "LICENSE": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+          },
+          "environment": {
+            "sdk": "^3.13.0",
+            "flutter": ">=3.47.0"
+          }
+        }
+      }
+    },
+    "file_picker": {
+      "latest": "13.6.1",
+      "registry": "https://pub.dev/api/packages/file_picker",
+      "metadata_digest": "1fc9fd96e03451f9f03be41f60020e07f048b75c91d9ed8731cfec57fae1f5d3",
+      "versions": {
+        "13.5.0": {
+          "source": "https://pub.dev/api/packages/file_picker/versions/13.5.0",
+          "registry_sha256": "df8adb2b2429cc7d9d1a74f21fa9f403583aef72f2bfae12ed4e63dca582b056",
+          "archive": "https://pub.dev/api/archives/file_picker-13.5.0.tar.gz",
+          "sha256": "663dc22de86d21568065bf2d08bd284ea1838d7dbda6ab72e6035a79e1b21b49",
+          "license_files": {
+            "LICENSE": "6278994817bd65fa32404e53c3a62a09d824d3f9a71f7fadcaca3e4f02641d66"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "13.6.1": {
+          "source": "https://pub.dev/api/packages/file_picker/versions/13.6.1",
+          "registry_sha256": "553931c7073b9c933106b998c266115362ecc74e73ebdb9782bb5b58c299c300",
+          "archive": "https://pub.dev/api/archives/file_picker-13.6.1.tar.gz",
+          "sha256": "3716f87695a8247e6dcf739cf97e1189ff5a28c90abbbbae02622beb6e2a7412",
+          "license_files": {
+            "LICENSE": "6278994817bd65fa32404e53c3a62a09d824d3f9a71f7fadcaca3e4f02641d66"
+          },
+          "environment": {
+            "sdk": ">=3.11.0 <4.0.0",
+            "flutter": ">=3.41.0"
+          }
+        }
+      }
+    },
+    "file_picker_darwin": {
+      "latest": "2.7.0",
+      "registry": "https://pub.dev/api/packages/file_picker_darwin",
+      "metadata_digest": "160f88d5b1a3518fabf0a65c7b436c68da7952b70ad3e017a939abfa2c9c6d03",
+      "versions": {
+        "2.6.0": {
+          "source": "https://pub.dev/api/packages/file_picker_darwin/versions/2.6.0",
+          "registry_sha256": "330d176b48556455451847b72fa9523e3ab947100d0b39005381898a11f3924c",
+          "archive": "https://pub.dev/api/archives/file_picker_darwin-2.6.0.tar.gz",
+          "sha256": "c35394871f095d277bfd44b6c97ab2f9318707a30b42cfe809aa776cea143cf0",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.11.0 <4.0.0",
+            "flutter": ">=3.41.0"
+          }
+        },
+        "2.7.0": {
+          "source": "https://pub.dev/api/packages/file_picker_darwin/versions/2.7.0",
+          "registry_sha256": "0d2ad238f23b6ef4cbc4cc0fc95f5af5d6a2877e21f594bba0c0e4e297af1bda",
+          "archive": "https://pub.dev/api/archives/file_picker_darwin-2.7.0.tar.gz",
+          "sha256": "0a5cf2524770928655aa2156c2901d3eb6a61d146a821e434c24e72e2231a0b6",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.11.0 <4.0.0",
+            "flutter": ">=3.41.0"
+          }
+        }
+      }
+    },
+    "file_picker_linux": {
+      "latest": "2.1.0",
+      "registry": "https://pub.dev/api/packages/file_picker_linux",
+      "metadata_digest": "64dbf151b1d117c360855152d06772d3e90dcd585610cca2ce177ef43ad52377",
+      "versions": {
+        "2.0.6": {
+          "source": "https://pub.dev/api/packages/file_picker_linux/versions/2.0.6",
+          "registry_sha256": "9dd6242e97d3b191a407484626f5a449aeeee2b5cebe62e42d9f690d464fa5b6",
+          "archive": "https://pub.dev/api/archives/file_picker_linux-2.0.6.tar.gz",
+          "sha256": "ae371f2b6f4927774c30974dbcd7e97ad3905899833075b26b0802436d76e8a4",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "2.1.0": {
+          "source": "https://pub.dev/api/packages/file_picker_linux/versions/2.1.0",
+          "registry_sha256": "74375f747bbc486a5b2dc153134e2a31ab1fa72fb4fbc7c404dcdd7a38b7644f",
+          "archive": "https://pub.dev/api/archives/file_picker_linux-2.1.0.tar.gz",
+          "sha256": "bb50ad23ba926b90b572705a7d13e1db4d84261e841d09d72218a749b292b678",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        }
+      }
+    },
+    "file_picker_platform_interface": {
+      "latest": "4.5.0",
+      "registry": "https://pub.dev/api/packages/file_picker_platform_interface",
+      "metadata_digest": "e8058c816408fbd7b02d1ed900d8d514fccdea699073c5db6577153eb6a4126a",
+      "versions": {
+        "4.4.0": {
+          "source": "https://pub.dev/api/packages/file_picker_platform_interface/versions/4.4.0",
+          "registry_sha256": "6f1e68343aeabdf0ed8b626cb537ed708b231db52ae1cd42a5224b2310d91eae",
+          "archive": "https://pub.dev/api/archives/file_picker_platform_interface-4.4.0.tar.gz",
+          "sha256": "0c45fa9950b79f5c1f0a0c35e3287ebe7ec72e2ab7649ed6412a6d9e44e6fed4",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "4.5.0": {
+          "source": "https://pub.dev/api/packages/file_picker_platform_interface/versions/4.5.0",
+          "registry_sha256": "76538037e328b97d71a3133ff39eeb3e8e5d97f19579152916b37e16baefc7e0",
+          "archive": "https://pub.dev/api/archives/file_picker_platform_interface-4.5.0.tar.gz",
+          "sha256": "9d94eb4c82bb1cc49a986fe8c463f320c65b429c0b47caa1d3e857645babb8d4",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        }
+      }
+    },
+    "file_picker_web": {
+      "latest": "4.3.0",
+      "registry": "https://pub.dev/api/packages/file_picker_web",
+      "metadata_digest": "707b16952304368b52c665cc4de8408b69b0a7ef74f1c8a91e4a161a47cc917b",
+      "versions": {
+        "4.2.3": {
+          "source": "https://pub.dev/api/packages/file_picker_web/versions/4.2.3",
+          "registry_sha256": "cfff2fa2ce8788c4b55a4819ab214243ba2fd58e2bc2e3791389b26c7d9d4ba7",
+          "archive": "https://pub.dev/api/archives/file_picker_web-4.2.3.tar.gz",
+          "sha256": "b2fff8baba38b9d41cea0d5c39215e396d93d71b1f436e246530c64e19031acb",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "4.3.0": {
+          "source": "https://pub.dev/api/packages/file_picker_web/versions/4.3.0",
+          "registry_sha256": "ba53275d8fdd554be6e28ec389910598b3e819245398e31a84376d9a2335053b",
+          "archive": "https://pub.dev/api/archives/file_picker_web-4.3.0.tar.gz",
+          "sha256": "39ba9d00344b6bb4c08cc2d561287d7850a998ef6ee55b6b94e12ee6d4529f9c",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        }
+      }
+    },
+    "flutter_cache_manager": {
+      "latest": "3.6.0",
+      "registry": "https://pub.dev/api/packages/flutter_cache_manager",
+      "metadata_digest": "8768e49e609d9971c466ac2c1995a646d11a66e647939d954740c6a246d85eb2",
+      "versions": {
+        "3.5.0": {
+          "source": "https://pub.dev/api/packages/flutter_cache_manager/versions/3.5.0",
+          "registry_sha256": "6f89c5abb1d26ee01474a10e8417631adec02908d2e37ab1f847e92c8a141a10",
+          "archive": "https://pub.dev/api/archives/flutter_cache_manager-3.5.0.tar.gz",
+          "sha256": "a42024cf8bbb7e1f4d2875301660f62543601a4c3b20119ea9a683e4d191d0f4",
+          "license_files": {
+            "LICENSE": "c18c2b23af83fdb3dc1c857b1df7561f7807fc3667a01d9475878733258d840e"
+          },
+          "environment": {
+            "sdk": ">=3.8.0 <4.0.0"
+          }
+        },
+        "3.6.0": {
+          "source": "https://pub.dev/api/packages/flutter_cache_manager/versions/3.6.0",
+          "registry_sha256": "12464321627dc9d51656a4ff3ec41861eb2b7fd80983a3f39e63f75ebf5333f0",
+          "archive": "https://pub.dev/api/archives/flutter_cache_manager-3.6.0.tar.gz",
+          "sha256": "d2be040b4d61122ad05b9d27c3f916d1e8cc9b22d04be9fcc58c52c4b80a3677",
+          "license_files": {
+            "LICENSE": "c18c2b23af83fdb3dc1c857b1df7561f7807fc3667a01d9475878733258d840e"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "flutter_svg": {
+      "latest": "2.6.0",
+      "registry": "https://pub.dev/api/packages/flutter_svg",
+      "metadata_digest": "cfa6c8a2d48c5417309aeff19d82edf51cb40bd6369fce576b293fea10f9b41b",
+      "versions": {
+        "2.5.1": {
+          "source": "https://pub.dev/api/packages/flutter_svg/versions/2.5.1",
+          "registry_sha256": "bbaa4358c2e370f651d03174334a9976408ce9997bfdfb256306d07ab65dac29",
+          "archive": "https://pub.dev/api/archives/flutter_svg-2.5.1.tar.gz",
+          "sha256": "5b0dd02de78d110e4acaca042e3be80c9b2ec04c1f41a83ca39a717497c7e2d2",
+          "license_files": {
+            "LICENSE": "dc54ae36c905edfbf3c6678ee34d8da5989d7ccc7b993857a9d89db06a67eb18"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        },
+        "2.6.0": {
+          "source": "https://pub.dev/api/packages/flutter_svg/versions/2.6.0",
+          "registry_sha256": "0e9c47f265e29795daade5f8b15afc8cd6f4b26dabb0bad645fbadb017347e7a",
+          "archive": "https://pub.dev/api/archives/flutter_svg-2.6.0.tar.gz",
+          "sha256": "3122d9b4bca546250b635096913d35a5e7ffd646a71fc31f83460a74d6132ac8",
+          "license_files": {
+            "LICENSE": "dc54ae36c905edfbf3c6678ee34d8da5989d7ccc7b993857a9d89db06a67eb18"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "google_mobile_ads": {
+      "latest": "9.3.0",
+      "registry": "https://pub.dev/api/packages/google_mobile_ads",
+      "metadata_digest": "de37b6c12efc2c0ad586ca6fb19d690946cc9d043bbee9e25b76b380e7d5c1d9",
+      "versions": {
+        "9.2.0": {
+          "source": "https://pub.dev/api/packages/google_mobile_ads/versions/9.2.0",
+          "registry_sha256": "4109120c268627f6d4ad75fe30ebce08fdef11d5fefe48b81ad116eb4ed538bf",
+          "archive": "https://pub.dev/api/archives/google_mobile_ads-9.2.0.tar.gz",
+          "sha256": "439e018d73b47565d1cf21410e893a8f46d5fb95110c41c266a6fb78449d7106",
+          "license_files": {
+            "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.1"
+          }
+        },
+        "9.3.0": {
+          "source": "https://pub.dev/api/packages/google_mobile_ads/versions/9.3.0",
+          "registry_sha256": "8d4ffa64839d1018de63863d882bd096fc112c00546800f11b579bee46cbc51a",
+          "archive": "https://pub.dev/api/archives/google_mobile_ads-9.3.0.tar.gz",
+          "sha256": "f3b900073dc0f73eaa7b5c2bee516d74deb365a9ebeff1eec9f17cc1125a8ae2",
+          "license_files": {
+            "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.1"
+          }
+        }
+      }
+    },
+    "html": {
+      "latest": "0.15.8",
+      "registry": "https://pub.dev/api/packages/html",
+      "metadata_digest": "3ea4964061978ca0de4abf65f4088c84cf1681bbec71cbfa5cd0ef7995843f73",
+      "versions": {
+        "0.15.7": {
+          "source": "https://pub.dev/api/packages/html/versions/0.15.7",
+          "registry_sha256": "186a9d21eca34714f0b754c3f38c8913a662a21f1c37de50355c0b799ae829c2",
+          "archive": "https://pub.dev/api/archives/html-0.15.7.tar.gz",
+          "sha256": "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699",
+          "license_files": {
+            "LICENSE": "6ed8a26ed0f30589422f86356eed53bb6dacffc3e2fd4feddc944c4331945151"
+          },
+          "environment": {
+            "sdk": "^3.6.0"
+          }
+        },
+        "0.15.8": {
+          "source": "https://pub.dev/api/packages/html/versions/0.15.8",
+          "registry_sha256": "5181e1977f9c9de8277ad70cadb8ab8dc255251829905436e5429a100a82f480",
+          "archive": "https://pub.dev/api/archives/html-0.15.8.tar.gz",
+          "sha256": "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8",
+          "license_files": {
+            "LICENSE": "16a39991619e92f18680932da2a9199fdf7d95df3ecaedc52ea06218aabafd6f"
+          },
+          "environment": {
+            "sdk": "^3.6.0"
+          }
+        }
+      }
+    },
+    "http": {
+      "latest": "1.7.0",
+      "registry": "https://pub.dev/api/packages/http",
+      "metadata_digest": "6492df4b422cbb18cdacddb83567d005b3a42e3bdb0b5b66bec3ac6cf1cf908f",
+      "versions": {
+        "1.6.0": {
+          "source": "https://pub.dev/api/packages/http/versions/1.6.0",
+          "registry_sha256": "4701101bef1d5f08fa14a6e6bcc04202e6ab6b3a2592cb9b26ba9628e0bb05b3",
+          "archive": "https://pub.dev/api/archives/http-1.6.0.tar.gz",
+          "sha256": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412",
+          "license_files": {
+            "LICENSE": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+          },
+          "environment": {
+            "sdk": "^3.4.0"
+          }
+        },
+        "1.7.0": {
+          "source": "https://pub.dev/api/packages/http/versions/1.7.0",
+          "registry_sha256": "daa7a56920dbc118c0a770bce2e84629d869467eba34522409dcc0a7e936ca1f",
+          "archive": "https://pub.dev/api/archives/http-1.7.0.tar.gz",
+          "sha256": "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c",
+          "license_files": {
+            "LICENSE": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+          },
+          "environment": {
+            "sdk": "^3.5.0"
+          }
+        }
+      }
+    },
+    "material_ui": {
+      "latest": "1.13.0",
+      "registry": "https://pub.dev/api/packages/material_ui",
+      "metadata_digest": "a0e4b1008951966403367496222a951447b95a41f3036fbf3b780ab856c29449",
+      "versions": {
+        "1.12.0": {
+          "source": "https://pub.dev/api/packages/material_ui/versions/1.12.0",
+          "registry_sha256": "3963438fecbaaa590565f01ed3bdbd07e2f5d76b2d186890dbed5493ed7e34a6",
+          "archive": "https://pub.dev/api/archives/material_ui-1.12.0.tar.gz",
+          "sha256": "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88",
+          "license_files": {
+            "LICENSE": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+          },
+          "environment": {
+            "sdk": "^3.13.0",
+            "flutter": ">=3.47.0"
+          }
+        },
+        "1.13.0": {
+          "source": "https://pub.dev/api/packages/material_ui/versions/1.13.0",
+          "registry_sha256": "152e4fbc13a8d13bb8a686d1b371a62d5caf3d0de56bc19c83d76aa3444df3ba",
+          "archive": "https://pub.dev/api/archives/material_ui-1.13.0.tar.gz",
+          "sha256": "a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7",
+          "license_files": {
+            "LICENSE": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+          },
+          "environment": {
+            "sdk": "^3.13.0",
+            "flutter": ">=3.47.0"
+          }
+        }
+      }
+    },
+    "permission_handler": {
+      "latest": "13.1.1",
+      "registry": "https://pub.dev/api/packages/permission_handler",
+      "metadata_digest": "a91e3990774038841d37168ded24d77c89121fadc6fec4af54be26053ee44c21",
+      "versions": {
+        "13.0.2": {
+          "source": "https://pub.dev/api/packages/permission_handler/versions/13.0.2",
+          "registry_sha256": "fd82ea8b6fd43a9eb8fa24e2e11668f84410372e18424b1f5e93be5272f06e00",
+          "archive": "https://pub.dev/api/archives/permission_handler-13.0.2.tar.gz",
+          "sha256": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.6.0",
+            "flutter": ">=3.24.0"
+          }
+        },
+        "13.1.1": {
+          "source": "https://pub.dev/api/packages/permission_handler/versions/13.1.1",
+          "registry_sha256": "8bd8caa9ef0f6adba5cdf86f85cf9195ac8899126b6f4862a04f277c21301412",
+          "archive": "https://pub.dev/api/archives/permission_handler-13.1.1.tar.gz",
+          "sha256": "92a4974876c5481afe75e7e08a368eac3e4a6983ec8932236f97cb17a606b060",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "permission_handler_android": {
+      "latest": "14.2.1",
+      "registry": "https://pub.dev/api/packages/permission_handler_android",
+      "metadata_digest": "35ecd0f6709bbab40f44f60f84c7a825b950729baaf2a368bd5243cf3f679ec2",
+      "versions": {
+        "14.1.1": {
+          "source": "https://pub.dev/api/packages/permission_handler_android/versions/14.1.1",
+          "registry_sha256": "0de1087324df14589f8153e48fa75495f9cb9125192efd82936194786cfbacb6",
+          "archive": "https://pub.dev/api/archives/permission_handler_android-14.1.1.tar.gz",
+          "sha256": "baf93fbf80008c240b2cf5e6d62e9495ea7727fe327444d135c44bfff9af6b6e",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.6.0",
+            "flutter": ">=3.24.0"
+          }
+        },
+        "14.2.1": {
+          "source": "https://pub.dev/api/packages/permission_handler_android/versions/14.2.1",
+          "registry_sha256": "58f7eb76b6a3bd54b06933032c581c041abfb6b6858afeabee0bcadad689787f",
+          "archive": "https://pub.dev/api/archives/permission_handler_android-14.2.1.tar.gz",
+          "sha256": "15d9e8147b5903c4ffa5b5e72df7183d3987f31c25d1bb07198e3c2aca0ae098",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "permission_handler_apple": {
+      "latest": "9.7.0",
+      "registry": "https://pub.dev/api/packages/permission_handler_apple",
+      "metadata_digest": "bb303da00803b3233d27f4f6d87f25810ffc2837345f51cbe99375b914fb307f",
+      "versions": {
+        "9.6.5": {
+          "source": "https://pub.dev/api/packages/permission_handler_apple/versions/9.6.5",
+          "registry_sha256": "d03cb57c8819f6f5359d968d358321b6036eab71297cc821fb0b12cece25b757",
+          "archive": "https://pub.dev/api/archives/permission_handler_apple-9.6.5.tar.gz",
+          "sha256": "82d31c9b321c45785ccd73bce9c63af17037116193b4000b998a4363059adb6e",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.6.0",
+            "flutter": ">=3.24.0"
+          }
+        },
+        "9.7.0": {
+          "source": "https://pub.dev/api/packages/permission_handler_apple/versions/9.7.0",
+          "registry_sha256": "03b69dac14b2b545d13437158ef16de9948c38cc8fdbb1d3738dcd31329bc742",
+          "archive": "https://pub.dev/api/archives/permission_handler_apple-9.7.0.tar.gz",
+          "sha256": "9937fe2979530e9b74bf8a7ce76a7b2e79bcf1151eceba048d98d9bb931d7319",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "permission_handler_html": {
+      "latest": "0.1.5",
+      "registry": "https://pub.dev/api/packages/permission_handler_html",
+      "metadata_digest": "f1e8009afc3cf7fc55dbc9c9435ca4d2b5e5accc0f738f674a41d6bcd732f815",
+      "versions": {
+        "0.1.4+1": {
+          "source": "https://pub.dev/api/packages/permission_handler_html/versions/0.1.4+1",
+          "registry_sha256": "22f6fd700fddd0a9d3c07de6e7599de59c9ed971c91c88753879b7eaa17e845b",
+          "archive": "https://pub.dev/api/archives/permission_handler_html-0.1.4%2B1.tar.gz",
+          "sha256": "6ea98b3f17f60d3b527f2647ed2ab4dc0f6bfe25b22cb1c363f5d8f62252f6ac",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.5.0",
+            "flutter": ">=3.24.0"
+          }
+        },
+        "0.1.5": {
+          "source": "https://pub.dev/api/packages/permission_handler_html/versions/0.1.5",
+          "registry_sha256": "fd4cb2bd55f1a7e1f791722d00fc1f1456f3dfe9ba388c51747d484514d23493",
+          "archive": "https://pub.dev/api/archives/permission_handler_html-0.1.5.tar.gz",
+          "sha256": "1dffed7ec8822bc73bcf3ed63a881557764de8588dc1a8997b5e18ad430705c8",
+          "license_files": {
+            "LICENSE": "65a603f544989f5cff639d5c55f56e781796e5e1b2f8546a7cb4cb26763133f3"
+          },
+          "environment": {
+            "sdk": "^3.12.0",
+            "flutter": ">=3.44.0"
+          }
+        }
+      }
+    },
+    "provider": {
+      "latest": "6.1.6",
+      "registry": "https://pub.dev/api/packages/provider",
+      "metadata_digest": "888b7c21c81e87ef169e41e968480441e63e067b214aead8414b96d8d6e9ccfc",
+      "versions": {
+        "6.1.5+1": {
+          "source": "https://pub.dev/api/packages/provider/versions/6.1.5+1",
+          "registry_sha256": "6f5dc83bb5529ffe5cb149c24222785921433606981c7f54fd26911dc7713620",
+          "archive": "https://pub.dev/api/archives/provider-6.1.5%2B1.tar.gz",
+          "sha256": "4e82183fa20e5ca25703ead7e05de9e4cceed1fbd1eadc1ac3cb6f565a09f272",
+          "license_files": {
+            "LICENSE": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+          },
+          "environment": {
+            "sdk": ">=2.12.0 <4.0.0",
+            "flutter": ">=1.16.0"
+          }
+        },
+        "6.1.6": {
+          "source": "https://pub.dev/api/packages/provider/versions/6.1.6",
+          "registry_sha256": "dfd9ecacd0a475d9101d701d1bdc3691cb5447e664ad4109a0def0483bbded82",
+          "archive": "https://pub.dev/api/archives/provider-6.1.6.tar.gz",
+          "sha256": "5dbf77c164cf7730079b62deafe5b9c7f34a800fa2f6c50e60f4a3e5c0feee92",
+          "license_files": {
+            "LICENSE": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4"
+          },
+          "environment": {
+            "sdk": ">=3.0.0 <4.0.0",
+            "flutter": ">=1.16.0"
+          }
+        }
+      }
+    },
+    "windows_file_picker": {
+      "latest": "2.2.0",
+      "registry": "https://pub.dev/api/packages/windows_file_picker",
+      "metadata_digest": "429f9e1cb0e70a9012c0b47b8b2e794483e54717e448415156f4dcf150e1d43a",
+      "versions": {
+        "2.1.0": {
+          "source": "https://pub.dev/api/packages/windows_file_picker/versions/2.1.0",
+          "registry_sha256": "41eeb1da1750b221710007b2544c35f69682c0323ad3b861c67822544f6225bb",
+          "archive": "https://pub.dev/api/archives/windows_file_picker-2.1.0.tar.gz",
+          "sha256": "33e9617a28492932ec11519b55d324052daf7d1e1123ca379efdbf2b51354282",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        },
+        "2.2.0": {
+          "source": "https://pub.dev/api/packages/windows_file_picker/versions/2.2.0",
+          "registry_sha256": "81418c20480cf8107acb16f94707b253a2c8582c59c028c0e33fe9e2006ad7bc",
+          "archive": "https://pub.dev/api/archives/windows_file_picker-2.2.0.tar.gz",
+          "sha256": "b71e85917b0ec2bae23c2c08336c22384590231e6572cc61b6e1060eff66c892",
+          "license_files": {
+            "LICENSE": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+          },
+          "environment": {
+            "sdk": ">=3.10.0 <4.0.0",
+            "flutter": ">=3.38.0"
+          }
+        }
+      }
+    }
+  }
+}
