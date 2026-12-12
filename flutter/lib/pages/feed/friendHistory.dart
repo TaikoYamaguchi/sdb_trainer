@@ -31,12 +31,35 @@ class _FriendHistoryState extends State<FriendHistory>
   dynamic _exProvider;
   bool _isEdited = false;
   List<Exercises>? _orderedDraft;
-  SDBdata? _orderedRecord;
+  StatisticsHistoryFeed? _sourceFeed;
+  int _openedEpoch = AccountSessions.platform.epoch;
+
+  SDBdata? get _liveRecord {
+    if (!AccountSessions.platform.current(_openedEpoch)) return null;
+    final provider = context.read<HistorydataProvider>();
+    final original = widget.sdbdata;
+    _sourceFeed ??= StatisticsHistoryFeed.presenting(
+        provider, original.id, original.user_email, original.exercises);
+    return _sourceFeed?.record(provider, original.id, original.user_email);
+  }
+
+  @override
+  void didUpdateWidget(FriendHistory oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.sdbdata.id != widget.sdbdata.id ||
+        oldWidget.sdbdata.user_email != widget.sdbdata.user_email) {
+      _sourceFeed = null;
+      _orderedDraft = null;
+      _isEdited = false;
+      _openedEpoch = AccountSessions.platform.epoch;
+    }
+  }
 
   List<Exercises>? get _resolvedOrder {
-    final current = widget.sdbdata.exercises;
+    final current = _liveRecord?.exercises;
+    if (current == null) return null;
     final draft = _orderedDraft;
-    if (draft == null || !identical(_orderedRecord, widget.sdbdata) || identical(current, draft)) {
+    if (draft == null || identical(current, draft)) {
       return current;
     }
     if (current.length != draft.length) return null;
@@ -50,7 +73,7 @@ class _FriendHistoryState extends State<FriendHistory>
     return ordered;
   }
 
-  List<Exercises> get _presentedExercises => _resolvedOrder ?? widget.sdbdata.exercises;
+  List<Exercises> get _presentedExercises => _resolvedOrder ?? _liveRecord?.exercises ?? widget.sdbdata.exercises;
 
   Future<void> _finishOrder(List<Exercises> presented) async {
     final provider = context.read<HistorydataProvider>();
@@ -99,6 +122,10 @@ class _FriendHistoryState extends State<FriendHistory>
             widget.sdbdata.user_email == _userProvider.userdata.email
                 ? GestureDetector(
                     onTap: () {
+                      if (_liveRecord == null ||
+                          context.read<UserdataProvider>().userdata?.email != widget.sdbdata.user_email) {
+                        return;
+                      }
                       setState(() {
                         if (_isEdited == true) {
                           final order = _resolvedOrder;
@@ -164,7 +191,6 @@ class _FriendHistoryState extends State<FriendHistory>
                   final ordered = _presentedExercises;
                   final item = ordered.removeAt(oldIndex);
                   ordered.insert(newIndex, item);
-                  _orderedRecord = widget.sdbdata;
                   _orderedDraft = List.of(ordered);
                 });
               }
@@ -327,16 +353,22 @@ class _FriendHistoryState extends State<FriendHistory>
                   ? _isEdited
                       ? GestureDetector(
                           onTap: () {
-                            // Both legacy deletion paths consult this same list
-                            // after the provider performs its optimistic removal.
-                            widget.sdbdata.exercises = exuniq;
+                            final row = _liveRecord;
+                            if (row == null || context.read<UserdataProvider>().userdata?.email != row.user_email) {
+                              return;
+                            }
+                            final visible = _presentedExercises;
+                            final selected = resolveStatisticsExercise(exuniq[index], exuniq, visible);
+                            if (selected == null) return;
+                            // Optimistic deletion below the editor also reads this list.
+                            row.exercises = visible;
                             Navigator.push(
                                 context,
                                 Transition(
                                     child: StaticsExerciseDetails(
-                                        exercise: exuniq[index],
-                                        index: index,
-                                        origin_exercises: exuniq,
+                                        exercise: selected,
+                                        index: visible.indexOf(selected),
+                                        origin_exercises: visible,
                                         history_id: historyId),
                                     transitionEffect:
                                         TransitionEffect.RIGHT_TO_LEFT));

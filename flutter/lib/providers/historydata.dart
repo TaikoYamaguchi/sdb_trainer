@@ -9,21 +9,49 @@ import 'package:sdb_trainer/repository/history_repository.dart';
 import 'package:sdb_trainer/repository/comment_repository.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
+enum StatisticsHistoryFeed {
+  own, all, friends, profile, change;
+
+  history.SDBdata? record(HistorydataProvider provider, int id, String email) {
+    final rows = switch (this) {
+      own => provider.historydata,
+      all => provider.historydataAll,
+      friends => provider.historydataFriends,
+      profile => provider.historydataUserEmail,
+      change => provider.historydataAllforChange,
+    };
+    if (rows is! history.SDBdataList) return null;
+    return rows.sdbdatas.where((row) => row.id == id && row.user_email == email).singleOrNull;
+  }
+
+  static StatisticsHistoryFeed? presenting(HistorydataProvider provider, int id,
+      String email, List<history.Exercises> presented) {
+    StatisticsHistoryFeed? first;
+    for (final feed in values) {
+      final row = feed.record(provider, id, email);
+      if (row == null) continue;
+      if (identical(row.exercises, presented)) return feed;
+      first ??= feed;
+    }
+    return first;
+  }
+}
+
 typedef _EditKey = (int, String, int);
 final _exerciseEdits = <_EditKey, _ExerciseEdits>{};
 
 // Track slots through locally acknowledged copies, including repeated exercise
 // names. A separately fetched record has no comparable server-side slot ID.
 final _exerciseSlots = Expando<Object>();
-Object statisticsExerciseSlot(history.Exercises exercise) =>
+Object _statisticsExerciseSlot(history.Exercises exercise) =>
     _exerciseSlots[exercise] ??= Object();
 
 /// Locate a slot after local publication or a scoped reload. A server reload
 /// supplies fresh objects and no slot IDs, so repeated signatures stay unresolved.
 history.Exercises? resolveStatisticsExercise(history.Exercises original,
     List<history.Exercises> source, List<history.Exercises> current) {
-  final slot = statisticsExerciseSlot(original);
-  final retained = current.where((item) => identical(statisticsExerciseSlot(item), slot));
+  final slot = _statisticsExerciseSlot(original);
+  final retained = current.where((item) => identical(_statisticsExerciseSlot(item), slot));
   if (retained.isNotEmpty) return retained.singleOrNull;
 
   bool sameExercise(history.Exercises item) => item.name == original.name &&
@@ -40,7 +68,7 @@ history.Exercises copyStatisticsExercise(history.Exercises source, {history.Exer
         reps: set.reps, ischecked: set.ischecked)).toList(),
     onerm: value.onerm, goal: value.goal, date: value.date, isCardio: value.isCardio,
   );
-  _exerciseSlots[copy] = statisticsExerciseSlot(source);
+  _exerciseSlots[copy] = _statisticsExerciseSlot(source);
   return copy;
 }
 

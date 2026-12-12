@@ -47,20 +47,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
   late hisdata.Exercises _draft;
   int _revision = 0;
 
-  int? _sourceFeed;
-
-  List<dynamic> _feeds(HistorydataProvider provider) => [
-    provider.historydata, provider.historydataAll, provider.historydataFriends,
-    provider.historydataUserEmail, provider.historydataAllforChange,
-  ];
-
-  hisdata.SDBdata? _matchingRecord(dynamic feed) {
-    if (feed is! hisdata.SDBdataList) return null;
-    return feed.sdbdatas.where((row) =>
-        row.id == widget.history_id && row.user_email == _draftOwner).singleOrNull;
-  }
-
-
+  StatisticsHistoryFeed? _sourceFeed;
   String? _draftOwner;
   int _draftEpoch = 0;
 
@@ -103,13 +90,12 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
     if (_draftOwner == null && _userProvider.userdata?.email is String) {
       _draftOwner = _userProvider.userdata.email;
       _draftEpoch = AccountSessions.platform.epoch;
-      final feeds = _feeds(_hisProvider);
-      for (var i = 0; i < feeds.length; i++) {
-        if (identical(_matchingRecord(feeds[i])?.exercises, widget.origin_exercises)) {
-          _sourceFeed = i;
-          break;
-        }
-      }
+
+    }
+    final owner = _draftOwner;
+    if (owner != null) {
+      _sourceFeed ??= StatisticsHistoryFeed.presenting(
+          _hisProvider, widget.history_id, owner, widget.origin_exercises);
     }
     return Scaffold(
       appBar: _appbarWidget(),
@@ -829,10 +815,7 @@ class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
         !AccountSessions.platform.current(_draftEpoch)) {
       return;
     }
-    final feeds = _feeds(provider);
-    final feed = _sourceFeed;
-    final record = feed != null ? _matchingRecord(feeds[feed]) :
-        feeds.map(_matchingRecord).nonNulls.firstOrNull;
+    final record = _sourceFeed?.record(provider, widget.history_id, email);
     if (record == null) return;
     final presented = record.exercises;
     final selected = resolveStatisticsExercise(widget.exercise, widget.origin_exercises, presented);
