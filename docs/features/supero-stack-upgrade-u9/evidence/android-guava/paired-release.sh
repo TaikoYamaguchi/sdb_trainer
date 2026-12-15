@@ -3,7 +3,7 @@
 set -euo pipefail
 : "${RUNNER_TEMP:?}" "${GITHUB_SHA:?}"
 control=db32ba0ec848743e82e9f6db6f63e92edfc235b1
-previous=1bf369a032a9ba052ba55833cf8b6c8351f4f7bc
+previous=1ac8f7484a71af735524fc816364a077aae00c04
 product="$RUNNER_TEMP/product-checkout"
 lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
 feature=docs/features/supero-stack-upgrade-u9
@@ -14,7 +14,7 @@ git fetch --no-tags --depth=1 --filter=blob:none origin "$control"
 git show "$GITHUB_SHA:$feature/evidence/android-guava/inventory.init.gradle" > "$output/inventory.init.gradle"
 git show "$control:$feature/evidence/native/maven-3bef523e.json" > "$output/historical.json"
 
-# Keep the historical Guava control and the immediately preceding app on their own SDK.
+# Only the historical Guava control uses 3.50.2. Both adjacent locks use 3.50.3.
 old_sdk="$RUNNER_TEMP/paired-flutter-3.50.2"
 git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$old_sdk"
 test "$(git -C "$old_sdk" rev-parse HEAD)" = 7ba05ddf9b7af365a5d690bd7c42718d74a17a75
@@ -28,7 +28,7 @@ for side in control previous candidate; do
         if [[ "$side" != candidate ]]; then
             revision="$control"
             [[ "$side" != previous ]] || revision="$previous"
-            sdk="$old_sdk"
+            [[ "$side" != control ]] || sdk="$old_sdk"
             project="$RUNNER_TEMP/u9-$side/product-checkout"
             mkdir -p "$project"
             cd "$project"
