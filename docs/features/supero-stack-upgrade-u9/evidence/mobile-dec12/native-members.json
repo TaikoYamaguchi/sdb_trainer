@@ -1,0 +1,693 @@
+{
+  "android_evidence_revision": "5b887a3d1ae405fa558f8a2c54b303ad073fff34",
+  "android_retry_run": 48954696944,
+  "ios_product_run": 48953165056,
+  "members": {
+    "G1/native-freeze": {
+      "android-package-and-floor": {
+        "abi_shared_libraries": {
+          "arm64-v8a": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ],
+          "armeabi-v7a": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ],
+          "x86_64": [
+            "libapp.so",
+            "libdartjni.so",
+            "libdatastore_shared_counter.so",
+            "libflutter.so"
+          ]
+        },
+        "apk_aab_certificate_sha256": "e7b4abd9b139c5e99f790cce61424404d9970d1a5b6504f56519b500f421c16d",
+        "job_id": 150569830220,
+        "outcome": "PASS",
+        "package": "com.tk_lck.supero",
+        "sdk_min_target_compile": [
+          24,
+          36,
+          37
+        ],
+        "version_code": 122,
+        "version_name": "1.5.9"
+      },
+      "android-runtime-gav": {
+        "classpaths_sha256": {
+          "candidate-debug.json": "849ac9a3800b5efb2887daacf97d9ecc95fce49ae3db4ca6e55397df8629c4c3",
+          "candidate.json": "bc72d50f9482b8cf00ded365c7a2f07f2181e1029305701f4b3954adc79b1cdb",
+          "control.json": "0c1e1f51ab843d0a1f942370ceb3fa3989dcd70cf2e3699d291a8ec2d4cb3331",
+          "previous-debug.json": "770675666f550bd07dd0b881b57db9eb53861fc737bfcde3da0c4f004c27fc89",
+          "previous.json": "bf46ab831a543190749d599ebe8b5db683411c031bfc5afb4700654b9cccc76e"
+        },
+        "debug": 177,
+        "no_unresolved_dependencies": true,
+        "outcome": "PASS",
+        "release": 177
+      },
+      "flutter-enforced-plugin-graph": {
+        "all_packages": 90,
+        "dependency_graph": {
+          "android_file_picker": [],
+          "device_info_plus": [],
+          "file_picker": [
+            "android_file_picker",
+            "file_picker_darwin",
+            "file_picker_linux",
+            "file_picker_web",
+            "windows_file_picker"
+          ],
+          "file_picker_darwin": [],
+          "file_picker_linux": [],
+          "file_picker_web": [],
+          "file_selector_linux": [],
+          "file_selector_macos": [],
+          "file_selector_windows": [],
+          "firebase_analytics": [
+            "firebase_analytics_web",
+            "firebase_core"
+          ],
+          "firebase_analytics_web": [
+            "firebase_core",
+            "firebase_core_web"
+          ],
+          "firebase_auth": [
+            "firebase_auth_web",
+            "firebase_core"
+          ],
+          "firebase_auth_web": [
+            "firebase_core",
+            "firebase_core_web"
+          ],
+          "firebase_core": [
+            "firebase_core_web"
+          ],
+          "firebase_core_web": [],
+          "firebase_messaging": [
+            "firebase_core",
+            "firebase_messaging_web"
+          ],
+          "firebase_messaging_web": [
+            "firebase_core",
+            "firebase_core_web"
+          ],
+          "flutter_email_sender": [
+            "flutter_email_sender_linux",
+            "flutter_email_sender_method_channel",
+            "flutter_email_sender_web",
+            "flutter_email_sender_windows"
+          ],
+          "flutter_email_sender_linux": [
+            "url_launcher"
+          ],
+          "flutter_email_sender_method_channel": [],
+          "flutter_email_sender_web": [
+            "url_launcher"
+          ],
+          "flutter_email_sender_windows": [
+            "url_launcher"
+          ],
+          "flutter_keyboard_visibility": [
+            "flutter_keyboard_visibility_linux",
+            "flutter_keyboard_visibility_macos",
+            "flutter_keyboard_visibility_web",
+            "flutter_keyboard_visibility_windows"
+          ],
+          "flutter_keyboard_visibility_linux": [],
+          "flutter_keyboard_visibility_macos": [],
+          "flutter_keyboard_visibility_web": [],
+          "flutter_keyboard_visibility_windows": [],
+          "flutter_local_notifications": [
+            "flutter_local_notifications_linux",
+            "flutter_local_notifications_web",
+            "flutter_local_notifications_windows"
+          ],
+          "flutter_local_notifications_linux": [],
+          "flutter_local_notifications_web": [],
+          "flutter_local_notifications_windows": [],
+          "flutter_plugin_android_lifecycle": [],
+          "flutter_secure_storage": [
+            "flutter_secure_storage_darwin",
+            "flutter_secure_storage_linux",
+            "flutter_secure_storage_web",
+            "flutter_secure_storage_windows"
+          ],
+          "flutter_secure_storage_darwin": [],
+          "flutter_secure_storage_linux": [],
+          "flutter_secure_storage_web": [],
+          "flutter_secure_storage_windows": [
+            "path_provider"
+          ],
+          "fluttertoast": [],
+          "google_mobile_ads": [
+            "webview_flutter",
+            "webview_flutter_android",
+            "webview_flutter_wkwebview"
+          ],
+          "google_sign_in": [
+            "google_sign_in_android",
+            "google_sign_in_ios",
+            "google_sign_in_web"
+          ],
+          "google_sign_in_android": [],
+          "google_sign_in_ios": [],
+          "google_sign_in_web": [],
+          "image_picker": [
+            "image_picker_android",
+            "image_picker_for_web",
+            "image_picker_ios",
+            "image_picker_linux",
+            "image_picker_macos",
+            "image_picker_windows"
+          ],
+          "image_picker_android": [
+            "flutter_plugin_android_lifecycle"
+          ],
+          "image_picker_for_web": [],
+          "image_picker_ios": [],
+          "image_picker_linux": [
+            "file_selector_linux"
+          ],
+          "image_picker_macos": [
+            "file_selector_macos"
+          ],
+          "image_picker_windows": [
+            "file_selector_windows"
+          ],
+          "in_app_review": [],
+          "jni": [],
+          "jni_flutter": [
+            "jni"
+          ],
+          "kakao_flutter_sdk_auth": [
+            "kakao_flutter_sdk_common",
+            "shared_preferences"
+          ],
+          "kakao_flutter_sdk_common": [
+            "shared_preferences"
+          ],
+          "package_info_plus": [],
+          "path_provider": [
+            "path_provider_android",
+            "path_provider_foundation",
+            "path_provider_linux",
+            "path_provider_windows"
+          ],
+          "path_provider_android": [
+            "jni",
+            "jni_flutter"
+          ],
+          "path_provider_foundation": [],
+          "path_provider_linux": [],
+          "path_provider_windows": [],
+          "permission_handler": [
+            "permission_handler_android",
+            "permission_handler_apple",
+            "permission_handler_html",
+            "permission_handler_windows"
+          ],
+          "permission_handler_android": [],
+          "permission_handler_apple": [],
+          "permission_handler_html": [],
+          "permission_handler_windows": [],
+          "share_plus": [
+            "url_launcher_linux",
+            "url_launcher_web",
+            "url_launcher_windows"
+          ],
+          "shared_preferences": [
+            "shared_preferences_android",
+            "shared_preferences_foundation",
+            "shared_preferences_linux",
+            "shared_preferences_web",
+            "shared_preferences_windows"
+          ],
+          "shared_preferences_android": [
+            "jni"
+          ],
+          "shared_preferences_foundation": [],
+          "shared_preferences_linux": [
+            "path_provider_linux"
+          ],
+          "shared_preferences_web": [],
+          "shared_preferences_windows": [
+            "path_provider_windows"
+          ],
+          "sign_in_with_apple": [
+            "sign_in_with_apple_web"
+          ],
+          "sign_in_with_apple_web": [],
+          "sqflite": [
+            "sqflite_android",
+            "sqflite_darwin"
+          ],
+          "sqflite_android": [],
+          "sqflite_darwin": [],
+          "url_launcher": [
+            "url_launcher_android",
+            "url_launcher_ios",
+            "url_launcher_linux",
+            "url_launcher_macos",
+            "url_launcher_web",
+            "url_launcher_windows"
+          ],
+          "url_launcher_android": [],
+          "url_launcher_ios": [],
+          "url_launcher_linux": [],
+          "url_launcher_macos": [],
+          "url_launcher_web": [],
+          "url_launcher_windows": [],
+          "vibration": [],
+          "webview_flutter": [
+            "webview_flutter_android",
+            "webview_flutter_wkwebview"
+          ],
+          "webview_flutter_android": [],
+          "webview_flutter_wkwebview": [],
+          "windows_file_picker": []
+        },
+        "lock_sha256": "ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65",
+        "outcome": "PASS",
+        "platform_android": 30,
+        "platform_ios": 27,
+        "platform_registration_receipt_raw_sha256": "357424e8e270388e9237da23e2de6cbfda7ede3b008d6e199f4405d43fc6b782",
+        "platforms": {
+          "android": [
+            "android_file_picker",
+            "device_info_plus",
+            "firebase_analytics",
+            "firebase_auth",
+            "firebase_core",
+            "firebase_messaging",
+            "flutter_email_sender_method_channel",
+            "flutter_keyboard_visibility",
+            "flutter_local_notifications",
+            "flutter_plugin_android_lifecycle",
+            "flutter_secure_storage",
+            "fluttertoast",
+            "google_mobile_ads",
+            "google_sign_in_android",
+            "image_picker_android",
+            "in_app_review",
+            "jni",
+            "jni_flutter",
+            "kakao_flutter_sdk_auth",
+            "kakao_flutter_sdk_common",
+            "package_info_plus",
+            "path_provider_android",
+            "permission_handler_android",
+            "share_plus",
+            "shared_preferences_android",
+            "sign_in_with_apple",
+            "sqflite_android",
+            "url_launcher_android",
+            "vibration",
+            "webview_flutter_android"
+          ],
+          "ios": [
+            "device_info_plus",
+            "file_picker_darwin",
+            "firebase_analytics",
+            "firebase_auth",
+            "firebase_core",
+            "firebase_messaging",
+            "flutter_email_sender_method_channel",
+            "flutter_keyboard_visibility",
+            "flutter_local_notifications",
+            "flutter_secure_storage_darwin",
+            "fluttertoast",
+            "google_mobile_ads",
+            "google_sign_in_ios",
+            "image_picker_ios",
+            "in_app_review",
+            "kakao_flutter_sdk_auth",
+            "kakao_flutter_sdk_common",
+            "package_info_plus",
+            "path_provider_foundation",
+            "permission_handler_apple",
+            "share_plus",
+            "shared_preferences_foundation",
+            "sign_in_with_apple",
+            "sqflite_darwin",
+            "url_launcher_ios",
+            "vibration",
+            "webview_flutter_wkwebview"
+          ],
+          "linux": [
+            "device_info_plus",
+            "file_picker_linux",
+            "file_selector_linux",
+            "flutter_email_sender_linux",
+            "flutter_keyboard_visibility_linux",
+            "flutter_local_notifications_linux",
+            "flutter_secure_storage_linux",
+            "image_picker_linux",
+            "jni",
+            "package_info_plus",
+            "path_provider_linux",
+            "share_plus",
+            "shared_preferences_linux",
+            "url_launcher_linux"
+          ],
+          "macos": [
+            "device_info_plus",
+            "file_picker_darwin",
+            "file_selector_macos",
+            "firebase_analytics",
+            "firebase_auth",
+            "firebase_core",
+            "firebase_messaging",
+            "flutter_email_sender_method_channel",
+            "flutter_keyboard_visibility_macos",
+            "flutter_local_notifications",
+            "flutter_secure_storage_darwin",
+            "google_sign_in_ios",
+            "image_picker_macos",
+            "in_app_review",
+            "package_info_plus",
+            "path_provider_foundation",
+            "share_plus",
+            "shared_preferences_foundation",
+            "sign_in_with_apple",
+            "sqflite_darwin",
+            "url_launcher_macos",
+            "webview_flutter_wkwebview"
+          ],
+          "web": [
+            "device_info_plus",
+            "file_picker_web",
+            "firebase_analytics_web",
+            "firebase_auth_web",
+            "firebase_core_web",
+            "firebase_messaging_web",
+            "flutter_email_sender_web",
+            "flutter_keyboard_visibility_web",
+            "flutter_local_notifications_web",
+            "flutter_secure_storage_web",
+            "fluttertoast",
+            "google_sign_in_web",
+            "image_picker_for_web",
+            "package_info_plus",
+            "permission_handler_html",
+            "share_plus",
+            "shared_preferences_web",
+            "sign_in_with_apple_web",
+            "url_launcher_web"
+          ],
+          "windows": [
+            "device_info_plus",
+            "file_selector_windows",
+            "firebase_auth",
+            "firebase_core",
+            "flutter_email_sender_windows",
+            "flutter_keyboard_visibility_windows",
+            "flutter_local_notifications_windows",
+            "flutter_secure_storage_windows",
+            "image_picker_windows",
+            "jni",
+            "package_info_plus",
+            "path_provider_windows",
+            "permission_handler_windows",
+            "share_plus",
+            "shared_preferences_windows",
+            "url_launcher_windows",
+            "windows_file_picker"
+          ]
+        }
+      },
+      "ios-packaged-linkage-and-floor": {
+        "outcome": "PASS",
+        "platforms": {
+          "iphoneos": {
+            "asset_linkage": {
+              "arm64": "Frameworks/objective_c.framework/objective_c"
+            },
+            "binary_receipt_sha256": "a6c600e1d836db9966be223efad17b7f3f7aef579ea9a88236678ddcb58b3ce2",
+            "classes": [
+              "FPPDeviceInfoPlusPlugin",
+              "FilePickerPlugin",
+              "FLTFirebaseCorePlugin",
+              "FirebaseAnalyticsPlugin",
+              "FLTFirebaseAuthPlugin",
+              "FLTFirebaseMessagingPlugin",
+              "FlutterEmailSenderPlugin",
+              "FlutterKeyboardVisibilityPlugin",
+              "FlutterLocalNotificationsPlugin",
+              "FlutterSecureStorageDarwinPlugin",
+              "FluttertoastPlugin",
+              "GoogleSignInPlugin",
+              "ImagePickerPlugin",
+              "InAppReviewPlugin",
+              "KakaoFlutterSdkCommonPlugin",
+              "KakaoFlutterSdkAuthPlugin",
+              "FPPPackageInfoPlusPlugin",
+              "PermissionHandlerPlugin",
+              "FPPSharePlusPlugin",
+              "SharedPreferencesPlugin",
+              "SignInWithApplePlugin",
+              "SqflitePlugin",
+              "URLLauncherPlugin",
+              "VibrationPlugin",
+              "WebViewFlutterPlugin",
+              "FLTGoogleMobileAdsPlugin"
+            ],
+            "count": 42,
+            "floor": [
+              "15.0"
+            ],
+            "runner_archs": [
+              "arm64"
+            ],
+            "runner_sha256": "066c98e845618a6e2df6179d0a4bcc38617ac9c452f2712e90fc42d5784b7e64"
+          },
+          "iphonesimulator": {
+            "asset_linkage": {
+              "arm64": "Frameworks/objective_c.framework/objective_c",
+              "x86_64": "Frameworks/objective_c.framework/objective_c"
+            },
+            "binary_receipt_sha256": "7f7f50f14ab585f256567f7379ac324b19beeab9b3342f6c43f8831a0e66fffd",
+            "classes": [
+              "FPPDeviceInfoPlusPlugin",
+              "FilePickerPlugin",
+              "FLTFirebaseCorePlugin",
+              "FirebaseAnalyticsPlugin",
+              "FLTFirebaseAuthPlugin",
+              "FLTFirebaseMessagingPlugin",
+              "FlutterEmailSenderPlugin",
+              "FlutterKeyboardVisibilityPlugin",
+              "FlutterLocalNotificationsPlugin",
+              "FlutterSecureStorageDarwinPlugin",
+              "FluttertoastPlugin",
+              "GoogleSignInPlugin",
+              "ImagePickerPlugin",
+              "InAppReviewPlugin",
+              "KakaoFlutterSdkCommonPlugin",
+              "KakaoFlutterSdkAuthPlugin",
+              "FPPPackageInfoPlusPlugin",
+              "PermissionHandlerPlugin",
+              "FPPSharePlusPlugin",
+              "SharedPreferencesPlugin",
+              "SignInWithApplePlugin",
+              "SqflitePlugin",
+              "URLLauncherPlugin",
+              "VibrationPlugin",
+              "WebViewFlutterPlugin",
+              "FLTGoogleMobileAdsPlugin"
+            ],
+            "count": 44,
+            "floor": [
+              "15.0"
+            ],
+            "runner_archs": [
+              "x86_64",
+              "arm64"
+            ],
+            "runner_sha256": "c87d794627fc5f2f97fc48bed84b104263001d0f940fb0f0138010510d5cea59"
+          }
+        }
+      },
+      "ios-pods-resolution": {
+        "cocoapods": "1.17.0",
+        "deployment_lock_equals_manifest_before_after": true,
+        "direct_dependencies": 27,
+        "outcome": "PASS",
+        "pod_and_subspec_count": 71,
+        "pod_root_count": 52,
+        "pod_spec_checksums": {
+          "AppAuth": "b19b479e4e20f31869ce3fc2302312dc3fce98b8",
+          "AppCheckCore": "be8fce5469f68d7f6a29aa94b25f097409ff7fdc",
+          "Firebase": "e3c5ab38229ae085490d02398d97b9f5374bbe6e",
+          "FirebaseAnalytics": "e9f8c369447e453da23f0455a06e4910bad10de0",
+          "FirebaseAppCheckInterop": "bd4b791ffaed7ae719304af6369d243ddee5e4a0",
+          "FirebaseAuth": "8c38236f67e5e3dd6aacf3e0c46b3eed31e9c820",
+          "FirebaseAuthInterop": "f1ad187a0052276ad49a990538accfdf36fc595d",
+          "FirebaseCore": "ab948de5d99e69aeed3cd6f5ace263ce795b2559",
+          "FirebaseCoreExtension": "201c78d7491a273d61d8afbf491214276a951e6d",
+          "FirebaseCoreInternal": "656b1c2fd5a1c5976183dc54b73deda78fb26ee3",
+          "FirebaseInstallations": "f70a49eed611f5602f373e40974b3b01556ac217",
+          "FirebaseMessaging": "c15f48126adbe8b4d3238a5e1fa24bab3ad3e472",
+          "Flutter": "71a624a5bc0c04062bf19101d501e466baf2fb47",
+          "GTMAppAuth": "d5a53b9611d30bb40d92293f72f12c3ac3a08321",
+          "GTMSessionFetcher": "a6d2b2aa203485893d4511ff64642dc811f7c09f",
+          "Google-Mobile-Ads-SDK": "868e0a62cf09e990ce7ac0a593072857a1ba83a3",
+          "GoogleAdsOnDeviceConversion": "41f168313b305040f4af27093d3c0af5ba46a9a3",
+          "GoogleAppMeasurement": "f2f676480e4c97936df934aa181bc29caea46975",
+          "GoogleDataTransport": "a24e58982ab3ba2f64d79613e027fe7f57e88539",
+          "GoogleSignIn": "6c0681460b202440022a4029ac0cbd71ef72068f",
+          "GoogleUserMessagingPlatform": "befe603da6501006420c206222acd449bba45a9c",
+          "GoogleUtilities": "7dc09b3fa9ecb5c2298b952313d14628b61b9da3",
+          "PromisesObjC": "752c3227f599e3467650e47ea36f433eeb10c273",
+          "PromisesSwift": "217dea0fd5d2ad65222a109c48698add13cc1c5b",
+          "RecaptchaInterop": "11e0b637842dfb48308d242afc3f448062325aba",
+          "device_info_plus": "21fcca2080fbcd348be798aa36c3e5ed849eefbe",
+          "file_picker_darwin": "4c2b9a50ea44cb3b071381ea0cf48591bdd80251",
+          "firebase_analytics": "265eecffd23abea7c79d2efb5f84094eb2767afa",
+          "firebase_auth": "4ad937c83288c4881e7630880cc68b816fae3238",
+          "firebase_core": "3dfbdbe1869428da5f0f89dc721c4ab9998357ac",
+          "firebase_messaging": "ce26daf5b0a5b59b3819f438a39daf858a361ed5",
+          "flutter_email_sender_method_channel": "3cdf55e371535e9dbda4a6c6284deea9185635f7",
+          "flutter_keyboard_visibility": "0486dadf8b88700306b906d6521a6f38ca3b33ba",
+          "flutter_local_notifications": "643a3eda1ce1c0599413ca31672536d423dee214",
+          "flutter_secure_storage_darwin": "46e401699982ee74142909676535e0f6a7321e58",
+          "fluttertoast": "1a1c71b9fbdf68f5fef34d2c548d5038ac51c0ea",
+          "google_mobile_ads": "b01c3081664fbaa3199582e094a5be95225511ce",
+          "google_sign_in_ios": "806534db1c1dd465bbc8c1f495bdf7c69cf6f08f",
+          "image_picker_ios": "872ad7b7cb44bf470e7324191b51ee0e26f45cb9",
+          "in_app_review": "7dd1ea365263f834b8464673f9df72c80c17c937",
+          "kakao_flutter_sdk_auth": "1f222ff4735c0229aa4a3a49c1e35a5595da603f",
+          "kakao_flutter_sdk_common": "ec07067489eb7f13396845ccbeefed8d25fcce49",
+          "nanopb": "fad817b59e0457d11a5dfbde799381cd727c1275",
+          "package_info_plus": "af8e2ca6888548050f16fa2f1938db7b5a5df499",
+          "permission_handler_apple": "92d754bbaa7361d436db2d6c3c1c2a0fdcec462e",
+          "share_plus": "eccd7beb7cea61271aeed1800e8ccb2b952c0c7f",
+          "shared_preferences_foundation": "a7c3904f2dedb3701dd1903cb152ef5e7df92422",
+          "sign_in_with_apple": "5e34677a4e74c5f42760f41b3bbe05343e84d171",
+          "sqflite_darwin": "20b2a3a3b70e43edae938624ce550a3cbf66a3d0",
+          "url_launcher_ios": "7a95fa5b60cc718a708b8f2966718e93db0cef1b",
+          "vibration": "ca8104a8875b9c493e15b21b04e456befd0ff6eb",
+          "webview_flutter_wkwebview": "8ebf4fded22593026f7dbff1fbff31ea98573c8d"
+        },
+        "pods_lock": "d9c7152cbaf3e923a56ecae69948c3d5e8190325a376c3fdf8747137e07967db",
+        "swiftpm_enabled": {
+          "ios": false,
+          "macos": false
+        }
+      }
+    },
+    "G3/android-release": {
+      "api24-first-cold": {
+        "job": 150569830220,
+        "observations": [
+          "U2_PRODUCT_LOGIN_READY first API24",
+          "U2_PRODUCT_LOGIN_READY cold API24",
+          "U2_KAKAO_TYPED_ACCESS_DENIED",
+          "U2_KAKAO_CANCEL_PASS"
+        ],
+        "outcome": "PASS",
+        "processes": [
+          [
+            "first",
+            "none",
+            "2638"
+          ],
+          [
+            "cold",
+            "2638",
+            "2753"
+          ],
+          [
+            "kakao-cancel",
+            "2753",
+            "2875"
+          ]
+        ]
+      },
+      "bundle-package-contract": {
+        "compile_sdk": 37,
+        "manifest_sha256": "73b132eec7fe201245907a26c21875033fe8d1326702910763223906897f0aba",
+        "min_sdk": 24,
+        "outcome": "PASS",
+        "resources_sha256": "23cfb4b2be7dee575779be8ee20d805f26f5451b3ffe0e6d372c20376e587230",
+        "target_sdk": 36,
+        "universal_apk_sha256": "7551c6a4e1e00fc8188adf1675537eef54859a48e704fb5d853c5ad0a603f4e3"
+      },
+      "release-aab": {
+        "outcome": "PASS",
+        "same_cert_as_apk": true,
+        "sha256": "f33d3ee669c0ae8afd181a807b031ca28b508ea42f8e08cb820b45528680cbe9"
+      },
+      "release-apk": {
+        "app_version_code": 122,
+        "ephemeral_cert_sha256": "e7b4abd9b139c5e99f790cce61424404d9970d1a5b6504f56519b500f421c16d",
+        "outcome": "PASS",
+        "sha256": "c5ec71a71c921db993acea45f79bd7e7589de138ace7ab9cdc262dbe2ff9bb27"
+      }
+    },
+    "G3/ios-simulator": {
+      "simulator-debug-build": {
+        "configuration": "Debug",
+        "job_id": 150564921295,
+        "outcome": "PASS",
+        "runner_sha256": "c87d794627fc5f2f97fc48bed84b104263001d0f940fb0f0138010510d5cea59"
+      },
+      "simulator-mach-o-floor": {
+        "floors": [
+          "15.0"
+        ],
+        "image_count": 44,
+        "outcome": "PASS",
+        "runner_archs": [
+          "x86_64",
+          "arm64"
+        ],
+        "tracked_input_drift": []
+      },
+      "simulator-plugin-linkage": {
+        "ffi_asset_by_architecture": {
+          "arm64": "Frameworks/objective_c.framework/objective_c",
+          "x86_64": "Frameworks/objective_c.framework/objective_c"
+        },
+        "outcome": "PASS",
+        "registered_classes": [
+          "FPPDeviceInfoPlusPlugin",
+          "FilePickerPlugin",
+          "FLTFirebaseCorePlugin",
+          "FirebaseAnalyticsPlugin",
+          "FLTFirebaseAuthPlugin",
+          "FLTFirebaseMessagingPlugin",
+          "FlutterEmailSenderPlugin",
+          "FlutterKeyboardVisibilityPlugin",
+          "FlutterLocalNotificationsPlugin",
+          "FlutterSecureStorageDarwinPlugin",
+          "FluttertoastPlugin",
+          "GoogleSignInPlugin",
+          "ImagePickerPlugin",
+          "InAppReviewPlugin",
+          "KakaoFlutterSdkCommonPlugin",
+          "KakaoFlutterSdkAuthPlugin",
+          "FPPPackageInfoPlusPlugin",
+          "PermissionHandlerPlugin",
+          "FPPSharePlusPlugin",
+          "SharedPreferencesPlugin",
+          "SignInWithApplePlugin",
+          "SqflitePlugin",
+          "URLLauncherPlugin",
+          "VibrationPlugin",
+          "WebViewFlutterPlugin",
+          "FLTGoogleMobileAdsPlugin"
+        ]
+      }
+    }
+  },
+  "product_revision": "944b764ec7e7b0bb152de747197760f66639c302",
+  "raw_job_sha256": {
+    "150564921295": "d7a8bbb276a6357502f78d4c2fcbcb384e37261199b5b32b85ba76475a018af1",
+    "150569830220": "66845b90010d93c9182c5d5115ad97b9f4fa76dee15ea5c40618a25684460a94"
+  },
+  "reviewer": "/root/hosted"
+}
