@@ -1,0 +1,44 @@
+name: Supero U9 SQLite recovery
+on:
+  push:
+    branches: [agent/issue-14-supero-u9]
+    paths:
+      - '.github/workflows/supero-u9-cache.yml'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/transitives/cache_*'
+      - 'flutter/pubspec.lock'
+permissions: {}
+jobs:
+  cache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.gradle/caches/modules-2/files-2.1
+          key: supero-u2-public-maven-v1-${{ runner.os }}-cache-probe
+          restore-keys: supero-u2-public-maven-v1-${{ runner.os }}-
+      - name: Build two synthetic cache clients with a disposable signer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git init product-checkout
+          cd product-checkout
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          probe=docs/features/supero-stack-upgrade-u9/evidence/transitives
+          git restore --source="$GITHUB_SHA" --worktree -- "$probe"/cache_{build.sh,probe.dart,device.sh}
+          bash "$probe/cache_build.sh"
+      - name: Replace, restore and cold launch in a route-less guest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/product-checkout"
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          API=30 U2_DEVICE_TEST=product bash docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal/boot_guest.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sqlite-recovery
+          path: ${{ runner.temp }}/cache-receipts/
+          if-no-files-found: error

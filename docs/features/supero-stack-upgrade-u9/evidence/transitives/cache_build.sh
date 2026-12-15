@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+test "$GITHUB_ACTIONS" = true
+test "$GITHUB_REPOSITORY" = TaikoYamaguchi/sdb_trainer
+test "$GITHUB_REF" = refs/heads/agent/issue-14-supero-u9
+test "$PWD" = "$RUNNER_TEMP/product-checkout"
+test ! -e "$HOME/.android/debug.keystore"
+lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
+probe=docs/features/supero-stack-upgrade-u9/evidence/transitives
+previous=1ac8f7484a71af735524fc816364a077aae00c04
+out="$RUNNER_TEMP/cache-receipts"
+mkdir "$out"
+sdk="$RUNNER_TEMP/flutter-sdk"
+git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$sdk"
+test "$(git -C "$sdk" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
+flutter --version | tee "$out/sdk.txt"
+sha256sum "$probe"/cache_* > "$out/probe.sha256"
+for side in previous candidate; do
+  (
+    rev=$GITHUB_SHA
+    lock=23ed15491983ec740c258e5f19c704c8b1879d95218c070e4179ee725989c786
+    if [[ "$side" = previous ]]; then
+      rev=$previous
+      lock=ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65
+      git init "$RUNNER_TEMP/previous/product-checkout"
+      cd "$RUNNER_TEMP/previous/product-checkout"
+      git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+      git fetch --no-tags --depth=1 --filter=blob:none origin "$rev"
+    fi
+    git restore --source="$rev" --worktree -- "$lab"/{prepare_product.py,product_cancel.dart,ProductCancelActivity.kt,gradle_retry.sh,boot_guest.sh}
+    git rev-parse "$rev" "$rev:flutter" "$rev:third_party" > "$out/$side.git"
+    python3 "$lab/prepare_product.py" "$rev"
+    cp "$RUNNER_TEMP/product-checkout/$probe/cache_probe.dart" flutter/lib/u9_cache_probe.dart
+    retry="$PWD/$lab/gradle_retry.sh"
+    cd flutter
+    python3 tool/verify_storage_source.py
+    echo "$lock  pubspec.lock" | sha256sum -c -
+    flutter pub get --enforce-lockfile
+    bash "$retry" flutter build apk --release --no-pub --target-platform android-x64 --build-number 122 \
+      --target lib/u9_cache_probe.dart --dart-define="PROBE_SIDE=$side"
+    echo "$lock  pubspec.lock" | sha256sum -c -
+    apk="$RUNNER_TEMP/$side.apk"
+    cp build/app/outputs/flutter-apk/app-release.apk "$apk"
+    "$tools/apksigner" verify --print-certs "$apk" > "$out/$side.cert"
+    "$tools/aapt" dump badging "$apk" > "$out/$side.badging"
+    grep -E "^package: name='com.tk_lck.supero' versionCode='122' " "$out/$side.badging"
+    grep -E '^Signer #1 certificate SHA-256 digest: [0-9a-f]{64}$' "$out/$side.cert" > "$out/$side.signer"
+    sha256sum "$apk" > "$out/$side.sha256"
+    sha256sum pubspec.lock lib/u9_cache_probe.dart > "$out/$side.inputs"
+  )
+done
+cmp "$out/previous.signer" "$out/candidate.signer"
+test "$(wc -l < "$out/previous.signer")" -eq 1
+test "$(cut -d' ' -f1 "$out/previous.sha256")" != "$(cut -d' ' -f1 "$out/candidate.sha256")"
+# Only this synthetic checkout fills the guest hook. The ordinary API 24 job is separate.
+test ! -e "$lab/product_device.sh"
+cp "$probe/cache_device.sh" "$lab/product_device.sh"
