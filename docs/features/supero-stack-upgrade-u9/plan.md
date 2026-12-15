@@ -65,3 +65,7 @@ Apply the [Flutter, Dart and ten direct Pub package amendment](evidence/mobile-d
 ## December 12 server registry cutoff
 
 Apply the [FastAPI and Uvicorn qualification plan](evidence/server-dec12/plan.md) on the published mobile and service inputs. Preserve the owner-selected Firebase Admin 7.8.0 / HTTPX 0.28.1 combination and the independently measured strict-resolution failure. Verify the deployed process, old and new clients, the worker, both databases, recovery, dependency provenance and actual fixture load. [Official package records](evidence/server-dec12/package-registry.json) · [Independent preflight](evidence/server-dec12/preflight-review.md)
+
+## Nine transitive dependencies after the December 16 handoff
+
+The [server plan review](evidence/server-dec12/plan-review.md) scored 99/100. The stale-receipt refusal was exercised and the [independent publication review](evidence/server-dec12/publication.md) checked the preserved inputs and both load studies. Follow the [scoped Pub amendment](evidence/transitives/plan.md) at `1ac8f7484a71af735524fc816364a077aae00c04`. The refreshed solver adds transaction-end detection in sqflite_common 2.5.18+1. Verify real SQLite recovery, sign-in isolation, HTTP handling and the caller and native paths on these bytes. Preserve the seven constraints, seventeen additional outdated records, release failures and field requirements. Product edits require a new Step 5 decision.
