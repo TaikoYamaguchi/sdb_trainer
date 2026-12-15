@@ -77,3 +77,30 @@ On `dd6796f241db84093306eed0d33193d30321328a`, session `/root/joined_review` rec
 | before.json and after.json | `c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f` |
 | Original scan bindings | `e5da19595571d3572c1889aee5ce5bc4dac09b5f58273b9e8ee5f57fa4d411ae` |
 | Saved ARM64 image | `80e3d84dd2d2e24472dacbbea8961b6d0b1979ecf9c74257a4d35d02775d5675` |
+
+## Isolated performance repeat
+
+The first local study above retains the original observations including the second pair's regression. To remove competing workloads, the author ran `python3 -B solo.py` in a dedicated local ARM64 VM. The first preparation [refused the nested workspace](load/idle/solo-refusal.txt). The next [stopped during cleanup](load/idle/solo-uri.txt) because the SQL URI shadowed the engine URI. Each attempt left an empty engine. The corrected driver uses a direct test projection and distinct addresses. No interrupted sample enters either completed comparison.
+
+[Process output](load/idle/process.txt) records G0 preconnection controls, four runs and shutdown. [Before](load/idle/solo-before.json) and [after](load/idle/solo-after.json) there were no containers, volumes or non-default networks. The [image inventory](load/idle/solo-bindings.json) binds both loaded manifest digests to their frozen index, layers and distributions. Each of the four separate projects used 300 requests. Baseline, candidate, candidate and baseline p95 values were 18.225, 18.838, 19.542 and 19.643 ms. The [pooled result](load/idle/comparison.json) was 19.345 → 19.289 ms (−0.29%), with no errors in 600 requests per arm. Both synthetic thresholds held. G7 still needs a representative matched staging run.
+
+[Hosted qualification on 34112359](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49676629545) exited 1. G1/all-latest and G3/analyzer failed, thirteen groups remain blocked and independent full qualification remains pending.
+
+Session `/root/joined_review` audited these 13 files on `34112359992f834fcbc8e9e08bcac6d7e6254766` with Git, SHA-256, jq, rg and read-only Python comparisons. **Scoped synthetic PASS, 99/100.** Host contention and representative workload remain unknown. The workspace refusal and address collision are resolved. The reviewer reconstructed 1,600 request identities, the 5 s warmup and 15 s measurement, SQL and resource invariants, both 104-distribution inventories, all twelve layers on both sides and owned teardown. Neither providers nor credentials were used. Pair p95 changes were +3.364% and −0.514%. Dispatch lag reached 30.853 ms (−1). Timing starts at dispatch, so a repeatable improvement cannot be inferred. The reviewer inspected stored records without live runtime access.
+
+```text
+85a860f3885a2c100417ef84c6ba15bf5de5669cc406e918bba21e18fc202e8c  1-baseline.json
+875d0593f34d2b673de8ab6eff907f9316acd9ef7d91e66a1dc7e79772708925  2-candidate.json
+5e2936c9eb15f7e62994887689a9f02747cac97573d30717d512dcadab8f1d34  3-candidate.json
+82c692ac634b8e883acd7dd62831ce2af72d4e26aac6354b6148f9b6a19a84b9  4-baseline.json
+304a84214849951e8da6672e2f1c7dd4860f64f5f182c8fe3467f27358c5a84f  comparison.json
+94456b6e0887a5d5465ad598e5bbbbfff5c4b75fea65ee92daeb4c8d417fcabf  process.txt
+c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f  solo-after.json
+c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f  solo-before.json
+d5fd40affafe8a55f42e5f5cd72e443dc125e3907f262e567ce36411a398207f  solo-bindings.json
+78081f87d585c1cbe8b963052e1e332700734d5e235d9c3365598f4b68c075e2  solo-refusal.txt
+9bcbee6a9b5cfc0373c858f91240c0ce47f5133f8a74e3f72ea666ed175fcabd  solo-run.py
+d99c18ab31a5ef77ea60b7b564d7481a3a1abae8386795f07c1f7ba913563b11  solo-uri.txt
+b47ac1d5f8a73c8584528d2397e5c53d5616af705e1c529756873aba07b04ea3  solo.py
+8a4532cfded2cf7809ecc10da7871c797df84e2883ff14d94df103159c6c68cb  solo.log
+```

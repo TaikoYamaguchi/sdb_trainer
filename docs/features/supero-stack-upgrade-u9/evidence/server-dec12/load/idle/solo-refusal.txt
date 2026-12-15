@@ -1,0 +1,5 @@
+4fb670a0f20744848976871c995e31f45a33ab656eb43d62a3b4bde27dabebcb  solo.log
+22b47e48f9c489df61a7836345ce451f2022865b4e3384df262e4851f369bece  solo-run.py
+e1d97e51d757c49a0ef2e391954705582d9044bba1c5594ba02c24a758f3bedd  solo.py
+c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f  solo-after.json
+{"containers": [], "volumes": [], "networks": ["bridge", "host", "none"]}
