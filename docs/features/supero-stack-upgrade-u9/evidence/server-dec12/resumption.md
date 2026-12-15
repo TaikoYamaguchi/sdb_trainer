@@ -1,0 +1,58 @@
+# Issue 14 recovery and independent checks
+
+Job `job_20261215T232055Z_4ce02548192c` resumed `supero-stack-upgrade-u9` at `067c2c42b3fcd9512ca6d5440e139adccaa53912`. The merged master base is `4d8c1d06775e44975a36cb0940be507ddfe38e85`. [Server plan](plan.md) SHA-256 `9dac16a29ece83d7daa727f55185e72ec93b0f74c12985ec4cac7cf3cc6cdea5` governs product `be749c730fe6ea5362d7f6afa63599ca679515c6`. Its backend tree `f46f1444754de48b1ecc79d6b5af8aa7066efe6a` persists at the [mobile publication](../mobile-dec12/hosted-review.md). The [December 12 owner direction](https://github.com/TaikoYamaguchi/sdb_trainer/issues/14#issuecomment-7646946218) accepts admin verification for engineering progression and the tested Firebase Admin 7.8.0 / HTTPX 0.28.1 tuple. No field attestation is inferred.
+
+## Release findings
+
+[Hosted verification on the mobile publication](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49673909869) passed eleven gate tests, then withheld qualification. The current candidate differs from the historical matrix, independent full qualification is pending, G1/all-latest and G3/analyzer fail, and thirteen rows are blocked. The field, advisory, auxiliary and operational evidence requirements in the [release report](../../result.md) remain open.
+
+## Independent mobile publication review
+
+Session `/root/mobile_publication` verified remote `7036dae5264b742759031ce3bc173a9989f535ec`, tree `cefa2603a207c0b9334cdf98d1ec156e58b99ec0`. Scoped PASS, 99/100. The two high findings were resolved. The CBC retry is present with its original failure, retained GCM counts once, and the corrected historical collector captured the paired classpaths. Android displayed 40 names with the 61-test aggregate (−1). iOS displayed all 61, matching the 61 local identities. The reviewer used Git remote and object checks, gh api/run, SHA-256, gzip, jq and Python comparisons for 58 source hashes, ten logs, six archives and 23 members. The reviewer did not dispatch CI or exercise devices or providers. The run above finished after the review.
+
+| Mobile file | SHA-256 at publication |
+|---|---|
+| hosted.json.gz | `06f0249af2a608a5fe10a430c1f10c7ae307ba37fbb2b4a71591567660d6a757` |
+| android-corrected.json.gz | `a4374a7ae19865aa46cd8c34a84e4a67e8d772da559429626610381938c49d52` |
+| hosted-review.md | `f22480a9a664ace825d3883220691e093e2fd0ef74288c08f4dff573775378d9` |
+| maven-advisory.json | `7772e6c660a4a6040e7acdf0013ae5b3acc778e8b74b147f9c1333962646bbf1` |
+| native-members.json | `3b0c4e9f8e3d224586bcc6d961d7e717538686cb8b8eb9291fc48524e40628cd` |
+| result.md | `7f114e04fe87a5867fd3ab3d677d03c4cf95a065aa9ad1b9d12aa5fdad167783` |
+
+## Worker, process and database evidence
+
+Session `/root/server_receipts` first returned **needs revision, 79/100** at the resumed head. The two exact-image overlays lacked completion and teardown (high, −9). The worker restart-policy run stopped mid-case (high, −7). SQL and worker image IDs differed from the installed freeze (medium, −5). The original PG12/PG19 member, SQL, wire and graph receipts survived the interruption. The reviewer verified the original 59 regression and 64 graph entries, 52 test identities and 28 client observations and eleven SQL snapshots per engine.
+
+The author ran `python3 -B scripts/u6_rehearsal.py negative` and `python3 -B scripts/u8_rehearsal.py negative` in the issue tree and synthetic projection. With all 76 refusals checked, the author verified labels, mounts, network, project and image ownership before removing only the interrupted test resources. The first identity check stopped because the restart test replaces both backend and worker containers. The second checked the replacement containers against the generated models and exact image before teardown. The [archive](runtime-receipts.tar.gz) preserves the original observations and `review/owned.log` for 68b3580a79f6, 9cf60541d756 and dbeee06ff328. Independent project-filtered checks also covered the completed fixtures.
+
+On the published mobile parent the author ran `python3 -B exact_overlay.py dev` and `python3 -B exact_overlay.py prod`, then `python3 -B complete.py` and `python3 -B typed.py`. Each [overlay](overlays.json) used the same frozen API and worker image, six healthy services on an internal network, and zero public ports. Restarted PostgreSQL, Redis and worker recovered. Both held requests returned 206 and committed two views. The blocked requests returned 503 with no committed view. Each overlay refused nine unsafe cases and drained five tasks in 82.61 s and 82.69 s respectively. The original production-style rebuild and its psycopg2 metadata differences remain separate. The [image comparison](runtime-audit.json) ties both SQL R3 arms at 512ff633 to all twelve filesystem layers of 648f6dcb.
+
+The interrupted U5 overlay was first replayed on a fresh build with `python3 -B worker.py <projection> be749c730fe6ea5362d7f6afa63599ca679515c6`. To remove uncertainty over separate builds, the author ran `python3 -B pin.py CASE` for matrix, expanded, boundaries, edges, envelopes, drain and overlay. The wrapper supplied the frozen image under a unique test tag, checked the live runner ID and retained the existing PG19, Redis and preconnection controls. Each arm ran seven safety cases and all 52 baseline tests before its scenario, then removed its owned fixture. `python3 -B worker-reconcile.py` checked the [actual effects](g6-observations.json) against the U5 decision. The two matrices recorded 25 sends / 13 accepts for twelve intents and 73 / 37 for 33. Pre-effect broker gaps recovered once each. Both restart policies saw one acceptance after a pre-effect stall and two after an ambiguous prior acceptance. Three sends exhausted the budget even when no reply returned. Redelivery and duplicate ACKs produced no further sends.
+
+The same independent session rechecked the corrections on `7036dae5264b742759031ce3bc173a9989f535ec` using Git, jq, SHA-256 and Python archive and oracle comparisons. **Scoped PASS, 98/100.** No high or medium finding remained. The earlier backlog, Redis backout, synthetic credential, legacy example and handoff have source-level coverage only (−2). The reviewer verified 127 archive members, 61 original hashes and 32 image records. The review was read-only and did not independently launch Docker, access databases or exercise external services. This verdict covers only the artifacts below.
+
+| Server artifact | Reviewed SHA-256 |
+|---|---|
+| [Runtime audit](runtime-audit.json) | `6c3481f28ad5fff9e885724f0f303d06d2744963dacd339f45299507cb4dff5e` |
+| [Runtime manifest](runtime-files.json) | `9254f5404bafdce5d2ac3fa39bc9cae35e3d620fbd9077c13419edf1418dd717` |
+| [Raw receipts](runtime-receipts.tar.gz) | `9d9e6ac9f40f39388693a53a595fbf943814fe7dba52c680bae6c05b04e6be15` |
+| [Worker observations](g6-observations.json) | `22c421a1b0ccc4e2bf69de43d156ab19ea4ae436ca6c0f917a475c3bf010b3a0` |
+| [Overlays](overlays.json) | `159120f6bb602ec4078c9b19f327fc5cad430568a70882c877757ed99ecc690d` |
+| [Server identities](server-members.json) | `25b3bc0579b8fc96638159b013271137f199fde103c61c5edec2d99cfdc450c1` |
+
+The archived drivers are execution records. They refer to the original synthetic projections, local image IDs and scratch directories. They require equivalent isolated inputs before replay. Private fixture configuration and generated keys are excluded.
+
+## Local synthetic load
+
+Session `/root/joined_review` independently recomputed the [ABBA comparison](load/comparison.json) on parent `7036dae5264b742759031ce3bc173a9989f535ec` against the same server plan. **Pooled synthetic threshold PASS, 98/100. Representative staging BLOCKED.** The reviewer used `git rev-parse`, `git diff --name-only`, `git show`, SHA-256, jq and Python to recompute all 1,600 HTTP observations. The author ran `python3 -B load.py <synthetic-candidate-projection>` with the [recorded driver](load/load.py), [client](../performance/client.py), isolated PG19 projects, two fixed data rows, and matching resource limits. Each of two workers scheduled ten requests per second. Each run excluded its first 100 responses, then measured 300. The driver checked the immutable images and unchanged SQL rows, verified ownership before removal and checked absence at teardown.
+
+| Order | Runtime | Measured p95 | Measured errors |
+|---|---|---:|---:|
+| [1](load/1-baseline.json) | Previous | 16.162 ms | 0/300 |
+| [2](load/2-candidate.json) | Candidate | 17.396 ms | 0/300 |
+| [3](load/3-candidate.json) | Candidate | 20.498 ms | 0/300 |
+| [4](load/4-baseline.json) | Previous | 18.458 ms | 0/300 |
+
+Nearest rank 570 of 600 increased from 17.767 to 18.977 ms (+6.8104%). The error-rate change was 0.000 percentage points. The pooled comparison meets the 10% and 0.1 percentage-point limits. The first pair increased 7.635% and the second increased **11.052%**, above the latency threshold individually. The largest measured dispatch delay was 41.116 ms. Timing uncertainty cost two points. Four unrelated containers stayed active, and the ELK replay used a separate concurrent VM. A loopback test of one Uvicorn process cannot establish representative performance or attribute the change to one package.
+
+The comparison SHA-256 is `3cb53a4db871898dc9f1cb305d10c0e49a1bcf8190143f9aa90aaacc94529ba2`. Its driver, client and four raw hashes are embedded. The [driver log](load/load.log) SHA-256 is `f1336aa5548e09861ce8fa9bbf84965927a843001b43c10e458a37e8f0936a23`, and the [client image](load/client-image.log) receipt SHA-256 is `f80bd8aea2d0f99b5c8c4907968bbf251f43f03d7c5ec6cea291363b08242307`. This review did not access Docker or databases directly.

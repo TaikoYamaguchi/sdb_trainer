@@ -1,0 +1,192 @@
+{
+  "previous": "944b764ec7e7b0bb152de747197760f66639c302",
+  "current": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "old_image": "sha256:66f600d203dc6a2ba86283f8d06973be48d663a7f98e889279b78a6650e0c5e4",
+  "new_image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+  "postgres": "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+  "client_image": "python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d",
+  "sql_image": "sha256:512ff633b6d8a5de8a76e4ee18afe0e4fc8c296dd1079cae922c6c0f450830b9",
+  "sql_layers": [
+    "sha256:ce12a7779f0f6797952f883bfbfb73bb97fd6f0bfba539360cd1115b9d4339d6",
+    "sha256:f80690fd79eb9aa46f372f4dc7a8c82cdca64f71eee0e14a49498c6ddcabd125",
+    "sha256:daf9e35469d203e6f124f6a241f94ed4627fcfee64c7dad858c793cabd5b49fc",
+    "sha256:44734926190abe4c2ce9a576a7f32d2548dc2b10a05043e705e17e9be392b767",
+    "sha256:a10612c26cb949899094ea3ab6e4146fde04e4fb23017a819f56b86535a66ab9",
+    "sha256:54eae3a980c52cf971ecca6e10f731bf0f8e1a4753c1f6d86a99b864e13ad0e8",
+    "sha256:6f059d2b874d6945f3f1ebfcad4b88b574e77b0acbb8513bad8004762c58aa49",
+    "sha256:c815d2d7481ab4de566c550cc54cbea39496c6ad74faff17e86620218a6d8a23",
+    "sha256:0a77d615de9a751be2f48631d449dfa55e9fcd0fe5fe9660b40c90278b110d3e",
+    "sha256:6205894b558ad51c7ab04d3e6f6a998c692a97c46dd244cf840e56c6c8b49e50",
+    "sha256:37c0fa77ae172fbe4810eb95db41f4ec81e6d0a0830cb28005dd9e6c2902ff54",
+    "sha256:cbed3443656c14b71efcd110f98370a40f0b705bd5aad82877ee66fb893617f6"
+  ],
+  "frozen_layers": [
+    "sha256:ce12a7779f0f6797952f883bfbfb73bb97fd6f0bfba539360cd1115b9d4339d6",
+    "sha256:f80690fd79eb9aa46f372f4dc7a8c82cdca64f71eee0e14a49498c6ddcabd125",
+    "sha256:daf9e35469d203e6f124f6a241f94ed4627fcfee64c7dad858c793cabd5b49fc",
+    "sha256:44734926190abe4c2ce9a576a7f32d2548dc2b10a05043e705e17e9be392b767",
+    "sha256:a10612c26cb949899094ea3ab6e4146fde04e4fb23017a819f56b86535a66ab9",
+    "sha256:54eae3a980c52cf971ecca6e10f731bf0f8e1a4753c1f6d86a99b864e13ad0e8",
+    "sha256:6f059d2b874d6945f3f1ebfcad4b88b574e77b0acbb8513bad8004762c58aa49",
+    "sha256:c815d2d7481ab4de566c550cc54cbea39496c6ad74faff17e86620218a6d8a23",
+    "sha256:0a77d615de9a751be2f48631d449dfa55e9fcd0fe5fe9660b40c90278b110d3e",
+    "sha256:6205894b558ad51c7ab04d3e6f6a998c692a97c46dd244cf840e56c6c8b49e50",
+    "sha256:37c0fa77ae172fbe4810eb95db41f4ec81e6d0a0830cb28005dd9e6c2902ff54",
+    "sha256:cbed3443656c14b71efcd110f98370a40f0b705bd5aad82877ee66fb893617f6"
+  ],
+  "driver_sha256": "51e9bbffcc18f4c9bfe7cb585ab1294fbd3e4f336069368b8e49a866dee8a458",
+  "client_sha256": "ce10ce173af5cfb4bd41505ff915b44ccb69e47827d1f95a59040e4fead9bbcd",
+  "runs": [
+    {
+      "arm": "baseline",
+      "project": "supero_u6_a8a4086966ee",
+      "network": "supero_u6_a8a4086966ee_net",
+      "volume": "supero_u6_a8a4086966ee_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 16.162,
+      "raw": "1-baseline.json",
+      "raw_sha256": "51efcbbe681cf662ff8307971a68d20a3e66a7fa1c1a8e27cd06387b69b80948",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 4,
+      "other_running_after": 4
+    },
+    {
+      "arm": "candidate",
+      "project": "supero_u6_661558a07357",
+      "network": "supero_u6_661558a07357_net",
+      "volume": "supero_u6_661558a07357_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 17.396,
+      "raw": "2-candidate.json",
+      "raw_sha256": "5a04eec254d409bf74aff97760668e3af8e49112459f242d484eacd29431d70e",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 4,
+      "other_running_after": 4
+    },
+    {
+      "arm": "candidate",
+      "project": "supero_u6_117e806a0edf",
+      "network": "supero_u6_117e806a0edf_net",
+      "volume": "supero_u6_117e806a0edf_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 20.498,
+      "raw": "3-candidate.json",
+      "raw_sha256": "9a51467f19eac4c46f566e2c53af8237a74f72ae2e0e6f6773687baef14a48de",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 4,
+      "other_running_after": 4
+    },
+    {
+      "arm": "baseline",
+      "project": "supero_u6_e048382a0695",
+      "network": "supero_u6_e048382a0695_net",
+      "volume": "supero_u6_e048382a0695_data",
+      "g0": {
+        "passed": true,
+        "ddl": [
+          "create_all",
+          "create_all",
+          "drop_all"
+        ],
+        "all_ddl_targets_verified": true,
+        "counts": {
+          "credential_read": 0,
+          "provider": 0
+        },
+        "synthetic_jwt": true,
+        "dependency_overrides_restored": true,
+        "disabled_providers": 3
+      },
+      "before_rows_sha256": "47cdda4cb7eb3b333ff2a1d95bcfbd3f2e1638b461d44864e46ed9f6d4a6359e",
+      "warmup_count": 100,
+      "warmup_errors": 0,
+      "measured_count": 300,
+      "measured_errors": 0,
+      "p95_ms": 18.458,
+      "raw": "4-baseline.json",
+      "raw_sha256": "19b4b4f42fd09e921133c65791b7f5eb8077dc499d7096ae44f113ec92717dd2",
+      "unchanged_rows": true,
+      "cleanup_verified": true,
+      "other_running_before": 4,
+      "other_running_after": 4
+    }
+  ],
+  "ambient_ids_sha256": "c2a5399b42cfddbee974222b81f0f390db04840b4690d29b5c526342a5e2ca41",
+  "baseline": {
+    "requests": 600,
+    "errors": 0,
+    "p95_ms": 17.767
+  },
+  "candidate": {
+    "requests": 600,
+    "errors": 0,
+    "p95_ms": 18.977
+  },
+  "p95_regression_percent": 6.810378792142746,
+  "error_rate_delta_pp": 0.0,
+  "synthetic_threshold": "PASS",
+  "representative_staging": "BLOCKED"
+}

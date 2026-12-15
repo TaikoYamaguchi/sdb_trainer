@@ -1,0 +1,2511 @@
+{
+  "product": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "members": {
+    "G0/preconnection": {
+      "u0:01-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:02-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:03-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:04-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:05-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:06-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:07-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:08-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:09-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:10-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:11-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:12-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:13-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:14-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:15-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:16-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:17-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:18-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:19-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:20-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:21-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:22-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:23-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:24-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:25-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:26-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:27-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:28-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:29-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:30-config": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:31-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:32-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:33-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:34-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:35-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:36-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:37-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:38-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:39-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:40-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:41-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:42-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:43-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:44-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:45-session": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:46-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:47-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:48-conftest": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:49-bind": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:50-firebase": {
+        "rejected": false,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:51-dbapi_driver": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:52-dbapi_host": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:53-dbapi_dbname": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:54-dbapi_user": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:55-dbapi_password": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:56-dbapi_port": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:57-dbapi_options": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u0:58-dbapi_positional": {
+        "rejected": true,
+        "observation": "guard result and sentinel counters",
+        "passed": true,
+        "counters": {
+          "engine": 0,
+          "connect": 0,
+          "create": 0,
+          "drop": 0,
+          "app_main": 0,
+          "credential_read": 0,
+          "provider": 0
+        }
+      },
+      "u6:bad-host": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "target",
+        "error": "U6: unexpected database target"
+      },
+      "u6:bad-db-name": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "target",
+        "error": "U6: unexpected database target"
+      },
+      "u6:bad-token": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "target",
+        "error": "U6: unexpected database target"
+      },
+      "u6:foreign-label": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "ownership",
+        "error": "U6: resource ownership mismatch"
+      },
+      "u6:migration-target": {
+        "rejected": true,
+        "observation": "child caught UnsafeTestTarget and checked module sentinels",
+        "exit_code": 0
+      },
+      "u6:same-restore-target": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "restore",
+        "error": "U6: source and destination must be distinct"
+      },
+      "u8:workspace": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "runtime",
+        "error": "unexpected U8 workspace"
+      },
+      "u8:socket": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "runtime",
+        "error": "unexpected U8 socket"
+      },
+      "u8:project": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "project_name",
+        "error": "invalid U8 project"
+      },
+      "u8:volume-key": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "resource",
+        "error": "invalid fixture resource"
+      },
+      "u8:resource-kind": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "resource",
+        "error": "invalid fixture resource"
+      },
+      "u8:traversal": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "resource",
+        "error": "invalid fixture resource"
+      },
+      "u8:host": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "endpoint",
+        "error": "invalid fixture HTTP target"
+      },
+      "u8:authority": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "endpoint",
+        "error": "invalid fixture HTTP target"
+      },
+      "u8:scheme": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "endpoint",
+        "error": "invalid fixture HTTP target"
+      },
+      "u8:newline": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "endpoint",
+        "error": "invalid fixture HTTP target"
+      },
+      "u8:missing-label": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "owned",
+        "error": "unexpected resource ownership"
+      },
+      "u8:mismatched-name": {
+        "rejected": true,
+        "observation": "caught ValueError",
+        "function": "owned",
+        "error": "unexpected resource ownership"
+      }
+    },
+    "G2/backend-suite": {
+      "app/api/api_v1/routers/tests/test_auth.py::test_login": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_login",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_login",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_signup": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_signup",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_signup",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_resignup": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_resignup",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_resignup",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_wrong_password": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_wrong_password",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_wrong_password",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_wrong_login": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_wrong_login",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_wrong_login",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[invalid]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[invalid]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[invalid]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[$2b$12$broken]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[$2b$12$broken]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_malformed_hash[$2b$12$broken]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[None]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[None]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[None]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims1]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims1]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims1]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims2]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims2]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims2]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims3]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims3]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims3]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims4]": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims4]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_invalid_bearer[claims4]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_auth.py::test_old_long_utf8_password": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_old_long_utf8_password",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_auth.py::test_old_long_utf8_password",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_comments.py::test_per_history_comments_group_replies_and_exclude_other_histories": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_comments.py::test_per_history_comments_group_replies_and_exclude_other_histories",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_comments.py::test_per_history_comments_group_replies_and_exclude_other_histories",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_users.py::test_get_users": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_get_users",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_get_users",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_users.py::test_unauthenticated_routes": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_unauthenticated_routes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_unauthenticated_routes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_users.py::test_unauthorized_routes": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_unauthorized_routes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_unauthorized_routes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_users.py::test_retired_account_paths": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_retired_account_paths",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_retired_account_paths",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/api/api_v1/routers/tests/test_users.py::test_current_account_get_edit_delete": {
+        "pg12": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_current_account_get_edit_delete",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/api/api_v1/routers/tests/test_users.py::test_current_account_get_edit_delete",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_main.py::test_read_main": {
+        "pg12": {
+          "node": "app/tests/test_main.py::test_read_main",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_main.py::test_read_main",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_tasks.py::test_example_task": {
+        "pg12": {
+          "node": "app/tests/test_tasks.py::test_example_task",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_tasks.py::test_example_task",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_real_session_targets": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_real_session_targets",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_real_session_targets",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_middleware_target_with_override": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_target_with_override",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_target_with_override",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_middleware_closes_on_exception": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_closes_on_exception",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_closes_on_exception",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_outer_transaction_rollback": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_outer_transaction_rollback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_outer_transaction_rollback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_firebase_send_disabled": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_firebase_send_disabled",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_firebase_send_disabled",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_late_delete_failure_and_success": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_late_delete_failure_and_success",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_late_delete_failure_and_success",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[success]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[success]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[success]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[handled]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[handled]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[handled]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[exception]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[exception]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[exception]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[cancel]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[cancel]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[cancel]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[commit_failure]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[commit_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_request_transaction_lifecycle[commit_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_response_validation_rolls_back_flushed_workout": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_response_validation_rolls_back_flushed_workout",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_response_validation_rolls_back_flushed_workout",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_concurrent_requests_isolate_commits_and_binds": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_concurrent_requests_isolate_commits_and_binds",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_concurrent_requests_isolate_commits_and_binds",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_history_notifications[anonymous]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[anonymous]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[anonymous]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_history_notifications[mixed]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[mixed]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[mixed]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_history_notifications[commit_failure]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[commit_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[commit_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_history_notifications[delivery_failure]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_wire_coercion_and_datetime": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_wire_coercion_and_datetime",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_wire_coercion_and_datetime",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_six_json_types_and_indexes": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_six_json_types_and_indexes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_six_json_types_and_indexes",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_workout_database_roundtrip": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_workout_database_roundtrip",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_workout_database_roundtrip",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_multipart_resize_and_readback": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_multipart_resize_and_readback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_multipart_resize_and_readback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[histories]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[histories]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[histories]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[interviews]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[interviews]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_paginated_response_boundaries[interviews]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_framework_validation_on_wire": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_framework_validation_on_wire",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_framework_validation_on_wire",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_non_request_write_owner[False]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_non_request_write_owner[False]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_non_request_write_owner[False]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_non_request_write_owner[True]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_non_request_write_owner[True]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_non_request_write_owner[True]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[invalid]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[invalid]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[invalid]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[3]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[3]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[3]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      },
+      "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[body2]": {
+        "pg12": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[body2]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372"
+        },
+        "pg19": {
+          "node": "app/tests/test_u1_transactions.py::test_plain_model_rejects_non_object_bodies[body2]",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1"
+        }
+      }
+    },
+    "G0/positive-binds": {
+      "app/tests/test_u0_safety.py::test_real_session_targets": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_real_session_targets",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_real_session_targets",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_middleware_target_with_override": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_target_with_override",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_target_with_override",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_middleware_closes_on_exception": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_closes_on_exception",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_middleware_closes_on_exception",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_outer_transaction_rollback": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_outer_transaction_rollback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_outer_transaction_rollback",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_firebase_send_disabled": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_firebase_send_disabled",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_firebase_send_disabled",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_dbapi_guards_before_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      },
+      "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect": {
+        "pg12": {
+          "node": "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "da54a1bcdfbb73df73dbc280c038afa3d93bb13bc10532c98afcf011263e3372",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        },
+        "pg19": {
+          "node": "app/tests/test_u0_safety.py::test_guarded_engine_cannot_switch_to_an_unguarded_connect",
+          "pytest_outcome": "PASSED",
+          "collect_exit": 0,
+          "pytest_exit": 0,
+          "cleanup_verified": true,
+          "run_log": "9ee20602a0ea4da08ac87e839f91aaab4a1bf41fa00ffe2df5bbe13f22efc0f1",
+          "real_bind": {
+            "passed": true,
+            "ddl": [
+              "create_all",
+              "create_all",
+              "drop_all"
+            ],
+            "all_ddl_targets_verified": true,
+            "counts": {
+              "credential_read": 0,
+              "provider": 0
+            },
+            "synthetic_jwt": true,
+            "dependency_overrides_restored": true,
+            "disabled_providers": 3
+          }
+        }
+      }
+    },
+    "G1/resolution": {
+      "selected-python-graph": {
+        "distributions": 104,
+        "pip_check": "No broken requirements found.",
+        "image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+        "requirements_sha256": "e5d08f30603668f6965840b9f1cab3b51d35fa6dc55dd32acf6ac23720b10fec",
+        "packages_sha256": "5888210b75186767929ba248e417c4ffbeee03bb100b0cbf28faeb85059cc614",
+        "freeze_sha256": "1530be417862d42447da5eccc7ff7aee5490b8fe7b2150b78a5ff0e435c63e02"
+      }
+    },
+    "G2/api-wire-contract": {
+      "pg12/openapi": {
+        "before_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "after_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "differences": [],
+        "paths": 70,
+        "operations": 76,
+        "schemas": 45
+      },
+      "pg12/responses": {
+        "before_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "after_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "differences": [],
+        "observed_keys": [
+          "create_workout",
+          "delete_workout",
+          "history_page_empty",
+          "invalid_workout",
+          "login",
+          "missing_workout",
+          "protected_list_admin",
+          "protected_list_anonymous",
+          "read_workout",
+          "removed_item",
+          "removed_me",
+          "root",
+          "update_workout",
+          "workout_required"
+        ]
+      },
+      "pg12/wire": {
+        "before_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "after_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "differences": [],
+        "observed_keys": [
+          "anonymous_list",
+          "duplicate_email",
+          "duplicate_nickname",
+          "fixed_bearer",
+          "fixed_bearer_sha256",
+          "form_duplicate",
+          "form_malformed",
+          "form_new",
+          "image",
+          "json_registration",
+          "login",
+          "page_1",
+          "page_2",
+          "regular_list",
+          "retired_DELETE",
+          "retired_GET",
+          "retired_PUT",
+          "retired_me",
+          "root",
+          "self_delete",
+          "upload",
+          "upload_denied",
+          "workout_create",
+          "workout_delete",
+          "workout_invalid",
+          "workout_null",
+          "workout_omitted",
+          "workout_read",
+          "workout_update",
+          "wrong_password"
+        ]
+      },
+      "pg19/openapi": {
+        "before_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "after_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "differences": [],
+        "paths": 70,
+        "operations": 76,
+        "schemas": 45
+      },
+      "pg19/responses": {
+        "before_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "after_sha256": "e2d55932e1621b19ff58bad0a71620f327050e03803656eab84005fe2c7a18d9",
+        "differences": [],
+        "observed_keys": [
+          "create_workout",
+          "delete_workout",
+          "history_page_empty",
+          "invalid_workout",
+          "login",
+          "missing_workout",
+          "protected_list_admin",
+          "protected_list_anonymous",
+          "read_workout",
+          "removed_item",
+          "removed_me",
+          "root",
+          "update_workout",
+          "workout_required"
+        ]
+      },
+      "pg19/wire": {
+        "before_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "after_sha256": "0544db1508d2c42bf4098fa60f53283f4df95ebee56cb27971b56b56b224a9ef",
+        "differences": [],
+        "observed_keys": [
+          "anonymous_list",
+          "duplicate_email",
+          "duplicate_nickname",
+          "fixed_bearer",
+          "fixed_bearer_sha256",
+          "form_duplicate",
+          "form_malformed",
+          "form_new",
+          "image",
+          "json_registration",
+          "login",
+          "page_1",
+          "page_2",
+          "regular_list",
+          "retired_DELETE",
+          "retired_GET",
+          "retired_PUT",
+          "retired_me",
+          "root",
+          "self_delete",
+          "upload",
+          "upload_denied",
+          "workout_create",
+          "workout_delete",
+          "workout_invalid",
+          "workout_null",
+          "workout_omitted",
+          "workout_read",
+          "workout_update",
+          "wrong_password"
+        ]
+      },
+      "pg19/comments-collection": {
+        "path": "/api/comments",
+        "status": 200,
+        "ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "sha256": "643f47a1f2b6a5879fa64e6e6fb8483f7b9c38939126d7822e008d920e7738fe",
+        "fixture_sha256": "47c687e604a212a43d264b6b86d469be6a11543e4e2f086d7d14a2f88f2ad31b"
+      },
+      "pg19/comments-ordered-thread": {
+        "path": "/api/comments/10",
+        "status": 200,
+        "ids": [
+          1,
+          4,
+          5,
+          2,
+          3
+        ],
+        "sha256": "643f47a1f2b6a5879fa64e6e6fb8483f7b9c38939126d7822e008d920e7738fe",
+        "fixture_sha256": "47c687e604a212a43d264b6b86d469be6a11543e4e2f086d7d14a2f88f2ad31b"
+      },
+      "pg19/comments-other-history": {
+        "path": "/api/comments/11",
+        "status": 200,
+        "ids": [
+          6
+        ],
+        "sha256": "643f47a1f2b6a5879fa64e6e6fb8483f7b9c38939126d7822e008d920e7738fe",
+        "fixture_sha256": "47c687e604a212a43d264b6b86d469be6a11543e4e2f086d7d14a2f88f2ad31b"
+      },
+      "pg19/comments-empty-history": {
+        "path": "/api/comments/12",
+        "status": 200,
+        "ids": [],
+        "sha256": "643f47a1f2b6a5879fa64e6e6fb8483f7b9c38939126d7822e008d920e7738fe",
+        "fixture_sha256": "47c687e604a212a43d264b6b86d469be6a11543e4e2f086d7d14a2f88f2ad31b"
+      }
+    },
+    "G5/synthetic-restore": {
+      "pg12-to-pg19": {
+        "crud": {
+          "CRUD": [
+            "create",
+            "read",
+            "update",
+            "read",
+            "delete",
+            "fresh-session absence"
+          ],
+          "id": 20
+        },
+        "acknowledged_source_marker": {
+          "entity": "push_attempt",
+          "lost_rows": 0,
+          "primary_key": [
+            1,
+            2
+          ]
+        },
+        "source_offline": true,
+        "backup_sha256": {
+          "database.dump": "32344de019c9f7c3ff95da604ff7f63e8ae63b322c11d6df57cd896ebf08c406",
+          "metadata.json": "e6c7b8ca652c10a3fb9665584a4e2045084be3281a8ad718661f3e4bc8a8fad3",
+          "roles.sql": "3de7393afe8b0b24b565fb8bbc2eea3e322b3a2daa6122b5439909b7122e7590"
+        },
+        "source_manifest": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2",
+        "forward_manifest": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2"
+      },
+      "native-pg12-restore": {
+        "crud": {
+          "CRUD": [
+            "create",
+            "read",
+            "update",
+            "read",
+            "delete",
+            "fresh-session absence"
+          ],
+          "id": 20
+        },
+        "acknowledged_source_marker": {
+          "entity": "push_attempt",
+          "lost_rows": 0,
+          "primary_key": [
+            1,
+            2
+          ]
+        },
+        "source_offline": true,
+        "backup_sha256": {
+          "database.dump": "18613658e67f829996362c13bee51961b18c6c382b1de9a653632324ccbd718e",
+          "metadata.json": "e6c7b8ca652c10a3fb9665584a4e2045084be3281a8ad718661f3e4bc8a8fad3",
+          "roles.sql": "2b4e87f9c321f26c92a7bd3d5765972cdc955a75922eaebfc8cf8f0d6e9494e6"
+        },
+        "source_manifest": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2",
+        "forward_manifest": "3eeb63399e727feb773d6f1e8a73997db4b7d147164176abc2388651fd4c05c2"
+      }
+    },
+    "G5/post-write-reconciliation": {
+      "second-fence-through-verified-crud": {
+        "changed_sequences": {
+          "push_intent_id_seq": [
+            [
+              41,
+              true
+            ],
+            [
+              42,
+              true
+            ]
+          ],
+          "workout_id_seq": [
+            [
+              20,
+              false
+            ],
+            [
+              20,
+              true
+            ]
+          ]
+        },
+        "rollback_crud": {
+          "CRUD": [
+            "create",
+            "read",
+            "update",
+            "read",
+            "delete",
+            "fresh-session absence"
+          ],
+          "id": 20
+        },
+        "no_unreconciled_rows": true,
+        "postcutover_last_acknowledged": {
+          "entity": "push_attempt",
+          "lost_rows": 0,
+          "primary_key": [
+            1,
+            3
+          ],
+          "spent_slots": 3
+        },
+        "reconciled_seconds": 22.783
+      }
+    }
+  }
+}

@@ -1,0 +1,655 @@
+{
+  "candidate": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "session": "job_20261215T232055Z_4ce02548192c",
+  "product_sha": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "overlays": {
+    "dev": {
+      "overlay": "dev",
+      "architecture": "linux/arm64",
+      "project": "supero_u7_ed257ff286e9",
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.18,
+        "drain_stop_start_seconds": [
+          12.38,
+          0.03,
+          0.33
+        ],
+        "old_postmaster": "2026-12-15 23:24:02.208747+00",
+        "new_postmaster": "2026-12-15 23:26:12.148678+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.11,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed",
+      "image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+      "runtime_services": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ],
+      "published_ports": 0,
+      "internal_network": true,
+      "http_status": 200,
+      "tls_status": 200,
+      "proxy_timeout_status": 504,
+      "upload": {
+        "bytes": 51380224,
+        "over": 413,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54"
+      },
+      "worker": {
+        "drained": 5,
+        "ready_seconds": 21.21,
+        "drained_seconds": 82.61
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 8.983,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "15d5c240a94a4aa8bb310f5700632d00",
+            "bffb33486ba44fe68bd95cab30162bee"
+          ]
+        },
+        "redis": {
+          "seconds": 7.888,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "15d5c240a94a4aa8bb310f5700632d00",
+            "7305eb8a4e86431da8c84f5d2db87ac8"
+          ]
+        },
+        "worker": {
+          "seconds": 11.023,
+          "during": [
+            "200",
+            "200",
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "c1d61b754dea4e9c8df64ebf4c7a0599",
+            "d86c398d2a004adbaf357a0bd7a1e55d"
+          ]
+        }
+      },
+      "raw_receipt_sha256": "89f1ada7126be1ef2f58a9a690f08cce42c6cc7e400538ce65f11441f05be315",
+      "raw_receipt_path": "review/exact-dev/result.json",
+      "process_receipt_sha256": "e991bd6acfb5fcb7ca91b5943ade0cc1ced64adcf7207a81dcd7768b730c331f",
+      "process_receipt_path": "review/exact-dev/processes.json",
+      "raw_isolated_sha256": "812c56f7172a57c032d5eb6e218e9e2efbd344fc6e4fc87f5dd8304a86fa48af",
+      "process_image_ids": {
+        "backend": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+        "worker": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b"
+      }
+    },
+    "prod": {
+      "overlay": "prod",
+      "architecture": "linux/arm64",
+      "project": "supero_u7_b931540e930e",
+      "startup_coordination": {
+        "pre_ready_exit": 143,
+        "crossed_mounts_unchanged": 2
+      },
+      "coordinated_restart": {
+        "statuses": [
+          206,
+          206
+        ],
+        "views_delta": 2,
+        "held_seconds": 12.3,
+        "drain_stop_start_seconds": [
+          12.6,
+          0.04,
+          0.36
+        ],
+        "old_postmaster": "2026-12-15 23:24:02.049418+00",
+        "new_postmaster": "2026-12-15 23:26:11.919318+00"
+      },
+      "admission_timeout": {
+        "status": 503,
+        "seconds": 50.05,
+        "views_delta": 0,
+        "exclusive_lock_available": true
+      },
+      "connections": {
+        "before": [
+          2,
+          0
+        ],
+        "after": [
+          2,
+          0
+        ]
+      },
+      "fail_closed": {
+        "stale_worker": 1,
+        "prior_worker": 1,
+        "missing_tls": 1,
+        "mismatched_tls": 1,
+        "wrong_media": 1,
+        "wrong_admin_store": 1,
+        "wrong_writable_admin": 1,
+        "no_active_admin": 1,
+        "wrong_pg_admission": 1
+      },
+      "cleanup": "owned containers, internal networks and volumes removed",
+      "image": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+      "runtime_services": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ],
+      "published_ports": 0,
+      "internal_network": true,
+      "http_status": 200,
+      "tls_status": 200,
+      "proxy_timeout_status": 504,
+      "upload": {
+        "bytes": 51380224,
+        "over": 413,
+        "sha256": "60d1d58a5f8202a184ee89c480e4cc518fd11c7b5f77ffc0954b08089493fa54"
+      },
+      "worker": {
+        "drained": 5,
+        "ready_seconds": 21.3,
+        "drained_seconds": 82.69
+      },
+      "restart": {
+        "postgres": {
+          "seconds": 6.561,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "64118ff1363a4cdeb4a57e5ab485b311",
+            "ec74f4a1f9ec4ea9b3a573d013cfd400"
+          ]
+        },
+        "redis": {
+          "seconds": 7.909,
+          "during": [
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "64118ff1363a4cdeb4a57e5ab485b311",
+            "2112d767b00b4af3b333f6dc1e6de440"
+          ]
+        },
+        "worker": {
+          "seconds": 10.779,
+          "during": [
+            "200",
+            "200",
+            "200"
+          ],
+          "after": {
+            "retrieved": 51380224
+          },
+          "committed_views_delta": 1,
+          "fresh_worker_ack": [
+            "2fe1d66cf0be457d83555cfadbffe068",
+            "9e3d025e2f6547daabcb60832f56f205"
+          ]
+        }
+      },
+      "raw_receipt_sha256": "0959d9358f0c848b07361050da0645e50e101de6664432aaae1ee54d863b133c",
+      "raw_receipt_path": "review/exact-prod/result.json",
+      "process_receipt_sha256": "b21d887c15a2edf441e250e5a8b46382a1aa636c82d912078a89b60d9402a277",
+      "process_receipt_path": "review/exact-prod/processes.json",
+      "raw_isolated_sha256": "365cd0fd2a4ee253f994fe0adb64117fcbfed9d635f99b7946291fdfea445f48",
+      "process_image_ids": {
+        "backend": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b",
+        "worker": "sha256:648f6dcb7e1c6694f30bbb3c21ec1f77b7fcf7bafd858c58f600f8a222beeb9b"
+      }
+    }
+  },
+  "case_ids": [
+    "dev",
+    "prod"
+  ],
+  "member_evidence": {
+    "dev": [
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "overlay"
+        ],
+        "equals": "dev"
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "runtime_services"
+        ],
+        "equals": [
+          "backend",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "published_ports"
+        ],
+        "equals": 0
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "internal_network"
+        ],
+        "equals": true
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "http_status"
+        ],
+        "equals": 200
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "tls_status"
+        ],
+        "equals": 200
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "proxy_timeout_status"
+        ],
+        "equals": 504
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "cleanup"
+        ],
+        "equals": "owned containers, internal networks and volumes removed"
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "coordinated_restart",
+          "statuses"
+        ],
+        "equals": [
+          206,
+          206
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "coordinated_restart",
+          "views_delta"
+        ],
+        "equals": 2
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "admission_timeout",
+          "status"
+        ],
+        "equals": 503
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "admission_timeout",
+          "views_delta"
+        ],
+        "equals": 0
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "admission_timeout",
+          "exclusive_lock_available"
+        ],
+        "equals": true
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "postgres",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "postgres",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "15d5c240a94a4aa8bb310f5700632d00",
+          "bffb33486ba44fe68bd95cab30162bee"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "redis",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "redis",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "15d5c240a94a4aa8bb310f5700632d00",
+          "7305eb8a4e86431da8c84f5d2db87ac8"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "worker",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "dev",
+          "restart",
+          "worker",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "c1d61b754dea4e9c8df64ebf4c7a0599",
+          "d86c398d2a004adbaf357a0bd7a1e55d"
+        ]
+      }
+    ],
+    "prod": [
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "overlay"
+        ],
+        "equals": "prod"
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "runtime_services"
+        ],
+        "equals": [
+          "backend",
+          "nginx",
+          "pgadmin",
+          "postgres",
+          "redis",
+          "worker"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "published_ports"
+        ],
+        "equals": 0
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "internal_network"
+        ],
+        "equals": true
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "http_status"
+        ],
+        "equals": 200
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "tls_status"
+        ],
+        "equals": 200
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "proxy_timeout_status"
+        ],
+        "equals": 504
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "cleanup"
+        ],
+        "equals": "owned containers, internal networks and volumes removed"
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "coordinated_restart",
+          "statuses"
+        ],
+        "equals": [
+          206,
+          206
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "coordinated_restart",
+          "views_delta"
+        ],
+        "equals": 2
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "admission_timeout",
+          "status"
+        ],
+        "equals": 503
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "admission_timeout",
+          "views_delta"
+        ],
+        "equals": 0
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "admission_timeout",
+          "exclusive_lock_available"
+        ],
+        "equals": true
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "postgres",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "postgres",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "64118ff1363a4cdeb4a57e5ab485b311",
+          "ec74f4a1f9ec4ea9b3a573d013cfd400"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "redis",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "redis",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "64118ff1363a4cdeb4a57e5ab485b311",
+          "2112d767b00b4af3b333f6dc1e6de440"
+        ]
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "worker",
+          "committed_views_delta"
+        ],
+        "equals": 1
+      },
+      {
+        "keys": [
+          "overlays",
+          "prod",
+          "restart",
+          "worker",
+          "fresh_worker_ack"
+        ],
+        "equals": [
+          "2fe1d66cf0be457d83555cfadbffe068",
+          "9e3d025e2f6547daabcb60832f56f205"
+        ]
+      }
+    ]
+  }
+}
