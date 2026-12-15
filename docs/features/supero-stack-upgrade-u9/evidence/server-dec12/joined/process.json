@@ -1,0 +1,29 @@
+{
+  "original": "357f7569b56666b3478a5fa9cbf34d5124622d0b76a0bfe51e007d3f82ac7d91",
+  "run": "e4f1a617d70e552bb48927ded273798f30490dca5dd71d97eb775b66b5b4e7ad",
+  "runner": "a434cf690dd3bd4f28c1c3ee55f37d9707b85c7162533ca51d74eae2f1ca9231",
+  "source_runner": "52a05283bff6561a3d0589b33fceb17764da74bc82ecf1daacb979f71ce29c0f",
+  "wrapper_logs": {
+    "vm-start.log": "eca92a3d219679eb86a6f88e6b197f93068d2c8d21bd9b754aca04aeab23fc21",
+    "vm-stop.log": "27506ed345462bd0038302236c23142f4fb94c06f534af52dda670cb470bb58a",
+    "joined-u6.log": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "joined-u8.log": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+    "load-image.log": "c163df3a2b9876c46623c7b6aaa20a0bde557d30edf9ee85bf3468fc8e7fceff",
+    "first-join/joined.log": "da2a5cacbf3883051c49bae40c56d849918a6193dc7704e5cc9e1393b4a1d43e",
+    "first-join/after.json": "c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f",
+    "first-join/vm-stop.log": "199cbf8d0346bdc677ca289a583f608a7566190edd9c4ac1061f88506374ddbc"
+  },
+  "first_image_lookup": "config digest unavailable as image ID, stopped before fixtures",
+  "first_cleanup": {
+    "containers": [],
+    "volumes": [],
+    "networks": [
+      "bridge",
+      "host",
+      "none"
+    ]
+  },
+  "loaded": "Loaded image ID: sha256:2dabc50a9c051396d8743f8083c9e1258dca8b366722cdf33391ee65e1e4e8e8",
+  "receipt": "702d9cfb71cd53f8c8d823ff1ec3d0f6351da406f9f221f43a8e2b148822b769",
+  "stopped": "time=\"2026-12-16T08:41:38+09:00\" level=info msg=done"
+}

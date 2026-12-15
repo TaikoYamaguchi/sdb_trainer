@@ -1,0 +1,17 @@
+{
+  "revision": "be749c730fe6ea5362d7f6afa63599ca679515c6",
+  "session_id": 45654,
+  "wrapper_exit": 0,
+  "fixture_exit": 0,
+  "vm_stop_exit": 0,
+  "wrapper_sha256": "357f7569b56666b3478a5fa9cbf34d5124622d0b76a0bfe51e007d3f82ac7d91",
+  "logs": {
+    "joined-u6-negative.log": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "joined-u8-negative.log": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+    "joined-vm-start.log": "f85928f8cd262233837d23658b93417d7e78a6df11feed72457fec9b072300e4",
+    "joined-fetch.log": "f84bf34b2f6d710da5879de10303d262fc9253fa4f424fd7419364d62ee4e13c",
+    "joined-exact.log": "d71c72ab0413ed5fbc1e066fa7b670870d882a2b75d4b66d040445fb99e8c614",
+    "joined-vm-stop.log": "2cd203abb18b21f33cab06c4a45c6d4ef8ea7c1cce44ced563a844a21cbfab28"
+  },
+  "receipt_sha256": "510eb086ca2ef2a3bf25ca7e8412994f1a37112c9cfd8ed009bdf4e25e386944"
+}

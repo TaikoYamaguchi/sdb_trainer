@@ -1,0 +1,6 @@
+joined-u6 0
+joined-u8 0
+vm-start 0
+load-image 0
+joined-run 0
+vm-stop 0

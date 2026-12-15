@@ -1,0 +1,9 @@
+G0: existing 58 and six U6 preconnection rejections passed
+ELK baseline and restore supero_u8_75a2928ccd196fc0
+Starting 8.14.3 baseline
+Snapshot and fresh 8.14.3 restore
+Starting bridge 8.19.26
+Starting target 9.5.7
+Target ingestion, failures and restart
+Nine-service startup
+/Users/chanwook.lee/PJ/.u8-41ebbedff1/share/supero_u8_75a2928ccd196fc0/receipt.json
