@@ -58,7 +58,14 @@ for phase in 0 1 2 3; do
   if [[ $phase != 0 ]]; then grep -F "U9_SQLITE SQL $phase " "$receipt"; fi
   echo "$identity pid=$pid apk=$hash" >> "$receipt"
 done
-test "$(awk '/^package:/ {print $3}' "$out"/phase-*.txt | sort -u | wc -l)" = 2
+# Fields are package, UID, PID and installed APK digest, in that order.
+awk '
+  /^package:/ {
+    if (NF != 4 || $3 !~ /^pid=[0-9]+$/ || $4 !~ /^apk=[0-9a-f]+$/ || seen[$3]++) exit 1
+    apk[++n]=$4
+  }
+  END { if (n!=4 || apk[1]==apk[2] || apk[1]!=apk[3] || apk[1]!=apk[4]) exit 1 }
+' "$out"/phase-{0,1,2,3}.txt
 guest shell am force-stop "$pkg"
 guest uninstall "$pkg" | grep -Fx Success
 test -z "$(guest shell pm list packages "$pkg")"
