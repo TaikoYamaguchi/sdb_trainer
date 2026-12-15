@@ -5,14 +5,14 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Scoped server plan approved at 4d07d5d64fa0032fb6cdd58089f9b068c020dff5. Independent review SHA-256 246c4c4ea29491069fdb1d0192ccd0de692f8ecc9b964ae9c6d457a263584ae7. Separate mobile hosted/publication and release gates remain in force.",
+  "summary": "Independent /root/transitive_plan approved scoped readiness at c96dd0d96d23e418f53479bdafa9967352b18696. Review SHA-256 8470b0d4e5f9ffc85abce9f9aa937e942bdd8c116b7c2a0decaf7423c5f28ec4. Product, publication and release gates remain separate.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "server-dec12/plan.md, package-registry.json, backend/Dockerfile and requirements.txt. Verified exact predecessor, frozen deploy/build boundaries and official old/new selected releases."
+        "evidence/transitives/plan.md and trial.json. Exact predecessor and superseded trial agree with the named solver deltas."
       ],
       "deductions": ""
     },
@@ -21,7 +21,7 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "server-dec12/plan.md specifies the actual Compose backend and worker startup, API contract, both database versions and three client cohorts. The normal freeze reader and recovery entry points must select the image-bound actual inventory."
+        "evidence/transitives/plan.md and trial.json. Lock-only app change, isolated identity and feed caller tests, native registration, migration and identity contracts."
       ],
       "deductions": ""
     },
@@ -30,7 +30,7 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Strict failure retained; fence, revert, recover accepted SQL writes and make a fresh old-server write. U6/G0 controls and G6/G7 conditions survive candidate changes."
+        "evidence/transitives/plan.md and trial.json. Re-review on drift, owned emulator, identical previous APK, rollback and cold reopen."
       ],
       "deductions": ""
     },
@@ -39,16 +39,16 @@
       "earned": 14,
       "max": 15,
       "evidence": [
-        "52 identical baseline cases verified on both PG versions; plan specifies actual candidate timing, contexts, full flows, receiver and independent outcomes. The normal current-freeze reader stale-input negative is implicit."
+        "evidence/transitives/plan.md and trial.json. Tracked configuration, identities, native and SQL observations."
       ],
-      "deductions": "Stale freeze-receipt refusal test is implicit."
+      "deductions": "RFC 850 boundary cases implicit."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Only two backend pins plus the bounded evidence/reader correction and directed verification. Historical snapshots, independent mobile publication, required field inputs and G0\u2013G7 govern separate outcomes."
+        "evidence/transitives/plan.md and trial.json. Issue 14 continuation without feature expansion or field waiver."
       ],
       "deductions": ""
     }
@@ -56,12 +56,12 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "Preflight gaps in actual Uvicorn/worker startup, PG12 regression, image-bound graph and recovery after fresh writes are addressed. One minor test-specificity deduction remains."
+    "summary": "The parser checklist leaves RFC 850 date rollover implicit. Its identified consumers are web-only."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "ec7a4d63de0426098b161bab023960053eafc153dbe48e8e7d8320fc40924dec"
+      "sha256": "d28924a84b680651a123a9fdb51ae09764bf7a313b1e7b0c6c1794d0051f31e6"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
