@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 image cache backout
+
+Stop the candidate on unexpected image identity, rendering, retry, storage or native drift. Retain the logs and compare the [six product inputs](evidence/image-cache-dec16/product.sha256). Revert **only a78c1a74b66a3e16505d28cef55a31cd6e59bac0** in a separately reviewed repair. Restore the manifest, Pub lock and all three CI consumers together. Keep 89644b1fd6acf2cec3314b24f0a638b4c0d44ca1 in force. Its tree 2d1c192820b729bade62a1f3a036c35e9d0bba76 and Pub digest 1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0 were verified by [isolated inversion and replay](evidence/image-cache-dec16/local.tar.gz). Full inversion was a private index check only. Never publish the unguarded predecessor.
+
+Repeat enforced resolution, image rendering, storage recovery, default analysis and the mobile suites against the repaired SHA. No schema migration or data reset is required. Preserve account revocation and workout edits. A shipped installation needs a separately verified, correctly signed forward fix with higher build number. The synthetic SQLite backout cannot authorize a downgrade. Require separate authorization and independent capacity review before any iOS simulator creation. Leave the earlier U3 resources untouched and their disposal unconfirmed.
+
 ## December 16 Uvicorn backout
 
 Keep 54dc721fd911bc3b068bcbe5d5f832781fb34ba6 and 4beb456207f799b01322cca9e791cfafbe5ad84d together. The first changes the wheel and U0 guards. The second binds the freeze. An intermediate checkout alone is insufficient for the gate.
