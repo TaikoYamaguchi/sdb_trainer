@@ -1,6 +1,6 @@
 # U9 integrated regression and release review
 
-**December 16 Pub families.** The [17-package update](evidence/pub-dec16/result.md) at 2c1c5968 preserves all 61 original cases and 194 analyzer infos. All 653 overlapping regression executions passed. The SDK can retry a refused Android background registration on a later call. Seven constrained Pub entries, the G1 and G3 failures and thirteen blocked groups remain.
+**December 16 Pub families.** The [17-package update](evidence/pub-dec16/result.md) at 2c1c5968 preserves all 61 original cases and 194 analyzer infos. All [653 overlapping regression executions](evidence/pub-dec16/local-review.md) passed. [Android, unsigned iOS and recovery](evidence/pub-dec16/hosted.md) passed after two CBC retries. The SDK can retry a refused Android background registration on a later call. Seven constrained Pub entries, the G1 and G3 failures and thirteen blocked groups remain.
 
 **December 16 G3 review.** The [state factory and title color batch](evidence/analyzer/state-api/result.md) at `14179043e3977a947bb36890bd117e2eb77bf829` removed 37 diagnostics without a new occurrence. All 61 original tests passed on each revision. The final local replay matched 653 executions across overlapping groups. [Hosted Android builds, both update cohorts, simulator and unsigned iOS release](evidence/analyzer/state-api/hosted.md) passed after Android retries. Default analysis exited 1 with 194 infos. G1, G3 and the thirteen blocked groups still prevent full qualification and a Draft PR.
 

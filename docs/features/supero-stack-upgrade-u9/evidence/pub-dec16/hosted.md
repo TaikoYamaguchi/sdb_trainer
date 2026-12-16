@@ -1,0 +1,27 @@
+# Native builds and recovery on 2c1c5968
+
+All five mobile workflows passed on `2c1c59680050bef90c23f7c971d8cbdcefd2d8a5` after two failed CBC jobs. [U9 qualification](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152588/job/153095208398) remains failed. Test-signed Android builds and an unsigned Apple build provide no distribution or field approval.
+
+[Job observations and hashes](hosted.json.gz) · [SQLite observations](guest.json) · [Collection scripts and native audit](native.tar.gz) · [File hashes](native-members.json)
+
+| Hosted check | Observed result |
+| --- | --- |
+| [Android release](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152592/job/153095208461) | APK and AAB had a matching test signer. API 24 first launch, cold launch and typed Kakao cancellation passed in three processes. Expanded output reported 61 passes with 49 distinct case names visible. [Local machine events](local.tar.gz) and iOS identified all 61. |
+| [Android updates](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152667) | Both prior CBC and GCM installations updated from 121 to 122 on API 30. The checks verified same signer within each upgrade, outage and retry, restart, revoked and expired sessions, channel continuity and timer presence then cancellation. |
+| [Historical forward recovery](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152608) | Both cohorts exercised the historical widget control and repair. The emulator refused downgrade. Versions 121 → 122 → 123 retained UID and signer. The receiver observed one create and one edit for workout 731. Both cohorts preserved weight 52 through repeat reads. These jobs exercise the historical repair inputs. |
+| [SQLite recovery](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152754/job/153095208487) | Four launches on one UID with four different PIDs. Previous 55f941cd, candidate, identical previous APK and cold reopen. The synthetic cache preserved legacy, new and edited entries after backout. Verified both locks, test APK identities and one disposable signer. A stale in-progress snapshot was rejected on initial collection. Re-reading the completed record from the corrected scratch path matched the downloaded snapshot. |
+| [iOS](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152596/job/153095208587) | Clean deployment-mode Pods and both lock checks passed. Simulator Debug and unsigned iPhoneOS Release retained iOS 15, 26 registered plugins and notification macros. Verified 44 simulator and 42 device Mach-O images. |
+
+The release APK SHA-256 is `f3a258c612c056f658a95694f3fd58b030b7f635e6c14a8c85ab54e5af8bb461`. The AAB SHA-256 is `68b90e466c38be3e53fe09fc9bb8e6d896954ead20d83eb8f38b52c19ff486d6`.
+
+## Resolution and advisories
+
+The adjacent release and debug configurations each retained 172 of 177 Maven selections. Firebase BoM moved from 35.2.0 to 35.3.0, installations 20.0.0 to 20.0.1, messaging 26.0.2 to 26.0.3, Play Services basement 18.9.0 to 18.10.0 and tasks 18.4.0 to 18.4.1. All eight changed AARs matched upstream bytes. The two BoM POMs and resolved trees are recorded separately. Guava 33.8.0-android, Ads 25.5.0 and UMP 4.0.0 remained selected. The prior configurations matched the published G3 build. The only indexed hit among 196 Maven queries was Guava 31.1-android in the historical 178-module control. The two open High nanopb findings still require disposition.
+
+## Attempts and commands
+
+[Normal CBC attempt 1](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152667/job/153095209246) and [forward CBC attempt 1](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152608/job/153095209176) failed when Maven Central returned 429 for javawriter and ASM while building the prior app. Ran `gh run rerun 49700152667 --failed` and `gh run rerun 49700152608 --failed` against the same repository and SHA. [Normal CBC retry](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152667/job/153103292700) and [forward CBC retry](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152608/job/153105166746) passed. Both carried-forward GCM jobs matched the earlier timestamps and log hashes. Each counts once.
+
+The workflows ran `flutter test --no-pub --reporter expanded`, `flutter build apk --release --no-pub --build-number 122`, `flutter build appbundle --release --no-pub --build-number 122`, `pod install --deployment`, `flutter build ios --simulator --verbose` and `flutter build ios --release --no-codesign --verbose`. The [Android product](../../../../../.github/workflows/supero-u2-product.yml), [updates](../../../../../.github/workflows/supero-u2-update.yml), [forward](../../../../../.github/workflows/supero-u9-forward-fix.yml), [SQLite](../../../../../.github/workflows/supero-u9-cache.yml) and [iOS](../../../../../.github/workflows/supero-u3-ios.yml) workflows give the complete bootstrap, Gradle and guest commands.
+
+Local collection used `python3 -B observe.py`, `python3 -B watch.py`, `python3 -B bom.py`, `python3 -B maven_review.py`, `python3 -B native_delta.py` and `bash native-check.sh`. The last driver runs fetch.py, refresh.py, review_mobile.py, check-guest.py and seal.py. It checks 12 job records including two carried-forward successes and five artifact ZIPs. The collector expects the recorded sibling workspaces with the previous G3 ZIPs and the locked Ads archive. Artifact and job digests remain in the repository after hosted retention expires.

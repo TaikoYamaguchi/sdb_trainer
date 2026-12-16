@@ -1,0 +1,134 @@
+{
+  "sqlite": {
+    "id": 49700152754,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "2c1c59680050bef90c23f7c971d8cbdcefd2d8a5",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152754",
+    "status": "completed",
+    "conclusion": "success",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153095208487,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T02:17:16Z",
+            "completed_at": "2026-12-16T02:38:12Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152754/job/153095208487",
+            "runner_name": "GitHub Actions 1000000330",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 95136,
+              "sha256": "0c72afad7713c6cfa85ab206697238a912e716f7633bb481e6281267f5728d63"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16956192522,
+        "name": "sqlite-recovery",
+        "archive_sha256": "33561b2d68eb080a6639d426d0aff897809bc53b7adc4babf1378040412713c0",
+        "bytes": 7544,
+        "members": {
+          "candidate.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "candidate.git": "d3843edc4278fcecba9f379351b7ab1f4d09dc1692ac0b005ecdfbd2edb454e5",
+          "candidate.cert": "3d02470d4cfd11129cf3d2e6754cd7e0db33146b531da0483bd5922ea0b2068b",
+          "candidate.inputs": "ae30f98ebcbbb635674a036754c2a110e9128936df386f422d980c09596ed43c",
+          "candidate.sha256": "5746a2aef38b3527593d8a86f1efbc7859d13a36995940c6329c851c271ba428",
+          "candidate.signer": "b984bd79e402e53d755228d517455fd40e7b718761ff4c0f25e5bda2abf6cb69",
+          "completed.txt": "b423d76b0af17189311e648d1d13f5bca83c9f2b081ef8886e06f896cda822af",
+          "phase-0.txt": "7657fc4bc574cc9d36bab0b22084e41ac50cc1fa768ef65c841e431070666e56",
+          "phase-1.txt": "3ffbc7fba8bd1c3f93cf22b35912f55c852c45f98f0e8a04768d55b34b15a09d",
+          "phase-2.txt": "18c353cb39872652e03f11e7dcb4c7ecf730353c888368404d5ed162b21aa6c1",
+          "phase-3.txt": "8b09a8a892ea1ed3ea4fb185f9707fc27a9c96892d136baf88ce6d4e1bb84185",
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "3d02470d4cfd11129cf3d2e6754cd7e0db33146b531da0483bd5922ea0b2068b",
+          "previous.git": "0e877a158801580f2c5232db95bf8bc95d3b3fee1a92d0d6c11b9ad8ee1ee38e",
+          "previous.inputs": "0a3a1e12e8755ab0e1f798b8e523cb5c3910c9ff1a7d2cb9ec9c0f65e245d87f",
+          "previous.sha256": "ebf1a7ef70cf26a2442dbcf88aa445a49cd10ace3aef59c19436b352e964e3d1",
+          "previous.signer": "b984bd79e402e53d755228d517455fd40e7b718761ff4c0f25e5bda2abf6cb69",
+          "probe.sha256": "c5f94c08739c6a085cb4bfed73270ec5fd47a8bdfc20cdc11ae51c0af8f349f1",
+          "sdk.txt": "5bc25bfeb1164fca16ed236b19b46d700c79729190e4fb847fc11b58bd61564e"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "5e190b66cd990e12a41519834e3ef0a39a1b9ae8e89f9f4af19b8b93da16ca1d",
+      "cache_build.sh": "46ae9554aca22ef8af853fb96e094161f061b791e16d96ab3e3ffee3f2d83846"
+    },
+    "observations": [
+      {
+        "uid": "10130",
+        "pid": "2286",
+        "apk": "0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4",
+        "record": "U9_SQLITE PASS 0 previous 2286 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2286 apk=0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2417",
+        "apk": "bf5eedefa20da4225ad7a2adca198c95ae322cf619993b7d7f4a702e08f0e941",
+        "record": "U9_SQLITE SQL 1 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 1 candidate 2417 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2417 apk=bf5eedefa20da4225ad7a2adca198c95ae322cf619993b7d7f4a702e08f0e941\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2522",
+        "apk": "0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4",
+        "record": "U9_SQLITE SQL 2 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 2 previous 2522 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2522 apk=0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2613",
+        "apk": "0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4",
+        "record": "U9_SQLITE SQL 3 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 3 previous 2613 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2613 apk=0dfd8098079fa90b064d577ddf578c0551a2020a9cc475e3eec56ef757cf42b4\n"
+      }
+    ],
+    "signer": "ce08176dfa6d2c4148e7d59d32352aa8b40c703df8b340b8e251969bc6d24231"
+  }
+}
