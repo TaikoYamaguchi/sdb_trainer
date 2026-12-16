@@ -54,3 +54,7 @@ All 653 executions across 53 commands matched the previous transitive candidate 
 - Ran `python3 -B extended.py` to compare all raw identities with the archived previous candidate, check the projected inputs and index the evidence. The recorded drivers refer to machine-local paths. For the contract replay, unpack the [eight original fixture files](contract-inputs.tar.gz) under a scratch directory and set the driver’s hist variable to that directory. The consumer and model inputs are isolated copies. The matching prior fixtures and argument lists are in the [transitive local archive](../../transitives/local.tar.gz) and [plugin archive](../../transitives/plugins.tar.gz).
 
 No backend suite, API import, database, broker, service, store, deployment, signed device, real provider, representative recovery, staging load, scanner or auxiliary data command ran in this source-only batch. Existing server, service and field observations retain their own revisions. Production access and merge are outside scope.
+
+## Hosted results
+
+[Android and iOS results, failed attempts and qualification](hosted.md) · [Independent review](native-review.md)
