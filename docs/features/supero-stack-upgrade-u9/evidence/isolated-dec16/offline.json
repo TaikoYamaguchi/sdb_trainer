@@ -1,0 +1,152 @@
+{
+  "base_tree": "190f7880cb6019698f99cf11d4bf76df93da7f20",
+  "sha256": {
+    "files-first": "a2d24a83dd4fb7fb3cf856d9b2dac5580c0b50c9bc4e2d75952444b1b2801afb",
+    "files": "bc6f3be0cfdc727072abd8ce6eda9760a5c23611672c8d0ba22a0cb38bbeb37e",
+    "exact-first.log": "1a82bc6615a122d97b0b95c2632f316869e555d8e99fb139bb88352b37157d5a",
+    "exact.log": "0de68cb4f6f90513fa9c92a8bb5cfddfafcb9e2380e25b9a6989e206c902148c",
+    "gate-corrected": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf",
+    "neg6": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "neg8": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+    "check": "0553528fa67f943827c5153de327449fd651055a54686b0fa097e9bc64163d6d",
+    "lint-first": "4d4b316359bf10e4976b2d6df06f8b2448b77716a49574ca233827a88ab66f9d",
+    "lint-second": "23aefb03976ca0ead9cf68e5bced9f9c021aee33cb917ffa79b97921c7d1ab84",
+    "replay.sh": "3fa960290a10b2ccd8ac4e518a8c1c6f8e9bfcd2cf42869759ef6dc3507c400c"
+  },
+  "replays": [
+    {
+      "revision": "883ffc1c840db1fed689fd3168577941c0994828",
+      "manifest": [
+        "5545afb090050e0cc3949d60bb1a8b26d109d7755eec3eca1837addc53afb2b6  .github/workflows/supero-u9-storage.yml",
+        "b4070f2702b4267932f2df6b5cf99e01934cd342c44d869579dc994c79823cb9  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/build.py",
+        "8a5b8b3d09efd944e157a89c8505a15c5446eae0beda990cbb6942f69388cc25  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/device.py",
+        "228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/inputs.json",
+        "de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.lock",
+        "2024ea61b9d64476fb5ab1bb61a4297d53b97dc33f0117a6d9a89fbe691bb197  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.yaml",
+        "7260e174206be32c940dec9c92513d300d9b730f283c744a86431efd08a42534  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/test_device.py"
+      ],
+      "observations": [
+        "No issues found!",
+        "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+        "refused shell/lib/main.dart copy drift main.dart",
+        "refused shell/lib/src/utils/account_session.dart copy drift account_session.dart",
+        "refused third_party/flutter_secure_storage/pubspec.yaml local storage drift",
+        "refused shell/pubspec.lock fixture drift",
+        "refused shell/ios/Runner/GeneratedPluginRegistrant.m registration mismatch",
+        "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+        "test_boot (__main__.Lifecycle.test_boot) ... ok",
+        "test_bootstatus (__main__.Lifecycle.test_bootstatus) ... ok",
+        "test_delete (__main__.Lifecycle.test_delete) ... ok",
+        "test_existing (__main__.Lifecycle.test_existing) ... ok",
+        "test_failure_recover (__main__.Lifecycle.test_failure_recover) ... ok",
+        "test_failure_seed (__main__.Lifecycle.test_failure_seed) ... ok",
+        "test_foreign (__main__.Lifecycle.test_foreign) ... ok",
+        "test_install (__main__.Lifecycle.test_install) ... ok",
+        "test_invalid (__main__.Lifecycle.test_invalid) ... ok",
+        "test_missing (__main__.Lifecycle.test_missing) ... ok",
+        "test_path (__main__.Lifecycle.test_path) ... ok",
+        "test_premature (__main__.Lifecycle.test_premature) ... ok",
+        "test_retained (__main__.Lifecycle.test_retained) ... ok",
+        "test_reused (__main__.Lifecycle.test_reused) ... ok",
+        "test_shutdown (__main__.Lifecycle.test_shutdown) ... ok",
+        "test_stale (__main__.Lifecycle.test_stale) ... ok",
+        "test_still_booted (__main__.Lifecycle.test_still_booted) ... ok",
+        "test_success (__main__.Lifecycle.test_success) ... ok",
+        "test_terminate (__main__.Lifecycle.test_terminate) ... ok",
+        "test_unready (__main__.Lifecycle.test_unready) ... ok",
+        "Ran 20 tests in 0.024s",
+        "OK"
+      ],
+      "actionlint_exit": 1,
+      "actionlint": [
+        ".github/workflows/supero-u9-storage.yml:11:14: label \"xcode-27\" is unknown. available labels are \"windows-latest\", \"windows-latest-8-cores\", \"windows-2025\", \"windows-2025-vs2026\", \"windows-2022\", \"windows-11-arm\", \"ubuntu-slim\", \"ubuntu-latest\", \"ubuntu-latest-4-cores\", \"ubuntu-latest-8-cores\", \"ubuntu-latest-16-cores\", \"ubuntu-24.04\", \"ubuntu-24.04-arm\", \"ubuntu-22.04\", \"ubuntu-22.04-arm\", \"macos-latest\", \"macos-latest-xlarge\", \"macos-latest-large\", \"macos-26-intel\", \"macos-26-xlarge\", \"macos-26-large\", \"macos-26\", \"macos-15-intel\", \"macos-15-xlarge\", \"macos-15-large\", \"macos-15\", \"macos-14-xlarge\", \"macos-14-large\", \"macos-14\", \"self-hosted\", \"x64\", \"arm\", \"arm64\", \"linux\", \"macos\", \"windows\". if it is a custom label for self-hosted runner, set list of labels in actionlint.yaml config file [runner-label]",
+        ".github/workflows/supero-u9-storage.yml:17:22: context \"runner\" is not allowed here. available contexts are \"github\", \"inputs\", \"matrix\", \"needs\", \"secrets\", \"strategy\", \"vars\". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]"
+      ],
+      "inverse_matches_base": true
+    },
+    {
+      "revision": "efd22acc89c63a1583ef9ea5a0f54ac8b7265a80",
+      "manifest": [
+        "43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605  .github/workflows/supero-u9-storage.yml",
+        "b4070f2702b4267932f2df6b5cf99e01934cd342c44d869579dc994c79823cb9  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/build.py",
+        "8a5b8b3d09efd944e157a89c8505a15c5446eae0beda990cbb6942f69388cc25  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/device.py",
+        "228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/inputs.json",
+        "de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.lock",
+        "2024ea61b9d64476fb5ab1bb61a4297d53b97dc33f0117a6d9a89fbe691bb197  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.yaml",
+        "7260e174206be32c940dec9c92513d300d9b730f283c744a86431efd08a42534  docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/test_device.py"
+      ],
+      "observations": [
+        "No issues found!",
+        "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+        "refused shell/lib/main.dart copy drift main.dart",
+        "refused shell/lib/src/utils/account_session.dart copy drift account_session.dart",
+        "refused third_party/flutter_secure_storage/pubspec.yaml local storage drift",
+        "refused shell/pubspec.lock fixture drift",
+        "refused shell/ios/Runner/GeneratedPluginRegistrant.m registration mismatch",
+        "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+        "test_boot (__main__.Lifecycle.test_boot) ... ok",
+        "test_bootstatus (__main__.Lifecycle.test_bootstatus) ... ok",
+        "test_delete (__main__.Lifecycle.test_delete) ... ok",
+        "test_existing (__main__.Lifecycle.test_existing) ... ok",
+        "test_failure_recover (__main__.Lifecycle.test_failure_recover) ... ok",
+        "test_failure_seed (__main__.Lifecycle.test_failure_seed) ... ok",
+        "test_foreign (__main__.Lifecycle.test_foreign) ... ok",
+        "test_install (__main__.Lifecycle.test_install) ... ok",
+        "test_invalid (__main__.Lifecycle.test_invalid) ... ok",
+        "test_missing (__main__.Lifecycle.test_missing) ... ok",
+        "test_path (__main__.Lifecycle.test_path) ... ok",
+        "test_premature (__main__.Lifecycle.test_premature) ... ok",
+        "test_retained (__main__.Lifecycle.test_retained) ... ok",
+        "test_reused (__main__.Lifecycle.test_reused) ... ok",
+        "test_shutdown (__main__.Lifecycle.test_shutdown) ... ok",
+        "test_stale (__main__.Lifecycle.test_stale) ... ok",
+        "test_still_booted (__main__.Lifecycle.test_still_booted) ... ok",
+        "test_success (__main__.Lifecycle.test_success) ... ok",
+        "test_terminate (__main__.Lifecycle.test_terminate) ... ok",
+        "test_unready (__main__.Lifecycle.test_unready) ... ok",
+        "Ran 20 tests in 0.025s",
+        "OK"
+      ],
+      "actionlint_exit": 1,
+      "actionlint": [
+        ".github/workflows/supero-u9-storage.yml:11:14: label \"xcode-27\" is unknown. available labels are \"windows-latest\", \"windows-latest-8-cores\", \"windows-2025\", \"windows-2025-vs2026\", \"windows-2022\", \"windows-11-arm\", \"ubuntu-slim\", \"ubuntu-latest\", \"ubuntu-latest-4-cores\", \"ubuntu-latest-8-cores\", \"ubuntu-latest-16-cores\", \"ubuntu-24.04\", \"ubuntu-24.04-arm\", \"ubuntu-22.04\", \"ubuntu-22.04-arm\", \"macos-latest\", \"macos-latest-xlarge\", \"macos-latest-large\", \"macos-26-intel\", \"macos-26-xlarge\", \"macos-26-large\", \"macos-26\", \"macos-15-intel\", \"macos-15-xlarge\", \"macos-15-large\", \"macos-15\", \"macos-14-xlarge\", \"macos-14-large\", \"macos-14\", \"self-hosted\", \"x64\", \"arm\", \"arm64\", \"linux\", \"macos\", \"windows\". if it is a custom label for self-hosted runner, set list of labels in actionlint.yaml config file [runner-label]"
+      ],
+      "inverse_matches_base": true
+    }
+  ],
+  "commands": {
+    "neg6": [
+      "G0: existing 58 and six U6 preconnection rejections passed"
+    ],
+    "neg8": [
+      "12 preconnection refusals"
+    ],
+    "check": [
+      "...........",
+      "----------------------------------------------------------------------",
+      "Ran 11 tests in 0.052s",
+      "",
+      "OK"
+    ],
+    "gate-corrected": [
+      "U9 qualification withheld",
+      "candidate changed",
+      "independent qualification pending",
+      "G1/all-latest FAIL",
+      "G3/analyzer FAIL",
+      "G3/ios-signed-archive BLOCKED",
+      "G4/android-old-new BLOCKED",
+      "G4/clear-logout-retry BLOCKED",
+      "G4/identity-assurance BLOCKED",
+      "G4/ios-old-new BLOCKED",
+      "G4/real-oauth BLOCKED",
+      "G4/real-push BLOCKED",
+      "G5/representative-recovery BLOCKED",
+      "G7/advisories BLOCKED",
+      "G7/old-client-backout BLOCKED",
+      "G7/operational-checklist BLOCKED",
+      "G7/representative-load BLOCKED",
+      "auxiliary/usage-and-qualification BLOCKED"
+    ]
+  }
+}

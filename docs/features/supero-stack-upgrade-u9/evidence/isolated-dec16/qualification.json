@@ -1,0 +1,72 @@
+{
+  "id": 153326172367,
+  "name": "qualification",
+  "workflow_name": "Supero U9 integration qualification",
+  "head_sha": "efd22acc89c63a1583ef9ea5a0f54ac8b7265a80",
+  "head_branch": "agent/issue-14-supero-u9",
+  "run_id": 49770030564,
+  "run_attempt": 1,
+  "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49770030564/job/153326172367",
+  "conclusion": "failure",
+  "labels": [
+    "ubuntu-24.04"
+  ],
+  "started_at": "2026-12-16T10:00:31Z",
+  "completed_at": "2026-12-16T10:01:46Z",
+  "steps": [
+    [
+      "Set up job",
+      "success",
+      "2026-12-16T10:00:31Z",
+      "2026-12-16T10:00:31Z"
+    ],
+    [
+      "Materialize only the verification inputs",
+      "success",
+      "2026-12-16T10:00:31Z",
+      "2026-12-16T10:01:42Z"
+    ],
+    [
+      "Prove preconnection refusals before any application test",
+      "success",
+      "2026-12-16T10:01:42Z",
+      "2026-12-16T10:01:44Z"
+    ],
+    [
+      "Check exact candidate and independent qualification evidence",
+      "failure",
+      "2026-12-16T10:01:44Z",
+      "2026-12-16T10:01:45Z"
+    ],
+    [
+      "Complete job",
+      "success",
+      "2026-12-16T10:01:45Z",
+      "2026-12-16T10:01:45Z"
+    ]
+  ],
+  "log_sha256": "63a5f5567954d60c5488698ffe3ca2b5996498c2b627d549a4d09efd4f876064",
+  "observations": [
+    "G0: existing 58 and six U6 preconnection rejections passed",
+    "12 preconnection refusals",
+    "Ran 11 tests in 0.044s",
+    "U9 qualification withheld",
+    "candidate changed",
+    "independent qualification pending",
+    "G1/all-latest FAIL",
+    "G3/analyzer FAIL",
+    "G3/ios-signed-archive BLOCKED",
+    "G4/android-old-new BLOCKED",
+    "G4/clear-logout-retry BLOCKED",
+    "G4/identity-assurance BLOCKED",
+    "G4/ios-old-new BLOCKED",
+    "G4/real-oauth BLOCKED",
+    "G4/real-push BLOCKED",
+    "G5/representative-recovery BLOCKED",
+    "G7/advisories BLOCKED",
+    "G7/old-client-backout BLOCKED",
+    "G7/operational-checklist BLOCKED",
+    "G7/representative-load BLOCKED",
+    "auxiliary/usage-and-qualification BLOCKED"
+  ]
+}

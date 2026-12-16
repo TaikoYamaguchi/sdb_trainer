@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 16 isolated iOS measurement.** The [storage-only shell](evidence/isolated-dec16/result.md) built and verified the locked Darwin plugin on a new hosted VM. After bootstatus succeeded, the ownership and Booted state check timed out before installation. Neither launch ran. Shutdown and deletion were confirmed for the new simulator only. Earlier disposal remains unconfirmed. Native erasure, physical G4 and U9 qualification remain blocked.
+
 **December 16 iOS logout.** The [interrupted-clear comparison](evidence/clear-dec16/result.md) reproduced stale legacy account values across retry and restart. The scoped change passed 74 Flutter cases and five fresh-process checks. G3 remains at 194 infos. Android emulator checks passed. [Three iOS attempts](evidence/clear-dec16/hosted.md) failed before the Keychain check. Last simulator cleanup is unconfirmed. Physical behavior, signed upgrades and U9 remain open.
 
 **December 16 Nginx rehearsal.** The [G6 replay](evidence/nginx-dec16/result.md) verified one 404 with transport exit zero at each fixture stage. The forced delay reproduced a possible startup race. The historical cause remains unknown. Document counts stayed at 4 legacy, 14 target, 14 rollback and 15 after admission. The pinned nine-service run accepted three synthetic notifications and left an empty engine. Overall qualification remains blocked.

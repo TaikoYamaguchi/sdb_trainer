@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 storage-only shell
+
+The [isolated measurement](evidence/isolated-dec16/result.md) stopped before installation at the post-boot inventory check. The new simulator was confirmed shut down and absent after deletion. Leave it and the earlier hosted resources untouched. Prior disposal remains unconfirmed. Preserve both failures. Do not retry on unchanged evidence or extend these timeouts. Before another measurement establish a concrete runner remedy or a verified healthy fresh standard hosted environment. Require independent review, new ownership, successful readiness, both process receipts and confirmed cleanup. A simulator cannot replace signed physical upgrade evidence.
+
+To remove this fixture, reverse the seven additions in the diff from 03b1e26bb81feb533dec5df4e08ddfa7be9f1c98 to efd22acc89c63a1583ef9ea5a0f54ac8b7265a80 as a unit. These are the isolated storage workflow and evidence/isolated-dec16/fixture. Retain the evidence outside that subdirectory, the iOS product fix, U3 and all qualification checks. The isolated index reversal restored tree 190f7880cb6019698f99cf11d4bf76df93da7f20. No installed app or data rollback is needed for this run.
+
 ## December 16 iOS sign-out recovery
 
 Keep protected UI closed on a storage error. Retry account restoration after storage becomes available. Confirm a revoked record, both legacy fields absent, no verifier call and intact settings and workout state before re-entry. Never log field values, clear all storage or overwrite a newer account. If ownership changes, stop the stale operation. An interruption before revocation was committed needs a separate investigation.

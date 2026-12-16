@@ -1,0 +1,21 @@
+{
+  "base": "f150723a8d29a3d7baa2b284567c38a00dc2c20e",
+  "head": "efd22acc89c63a1583ef9ea5a0f54ac8b7265a80",
+  "branch": "agent/issue-14-supero-u9",
+  "commits": 4,
+  "files": {
+    ".github/workflows/supero-u9-storage.yml": "43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/control-review.md": "b754238cdc972cb40de83b91272bf4a6cdbb44b294e51df8df5d24e103bedaa7",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/control.json": "ce922b83b48f624d9f9d00552e6b4611db1dba5fe4d059e308e6c576a34f1e37",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/build.py": "b4070f2702b4267932f2df6b5cf99e01934cd342c44d869579dc994c79823cb9",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/device.py": "8a5b8b3d09efd944e157a89c8505a15c5446eae0beda990cbb6942f69388cc25",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/inputs.json": "228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.lock": "de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/pubspec.yaml": "2024ea61b9d64476fb5ab1bb61a4297d53b97dc33f0117a6d9a89fbe691bb197",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/test_device.py": "7260e174206be32c940dec9c92513d300d9b730f283c744a86431efd08a42534",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/plan-review.json": "34aa0f2063523f4edfff563386ed417926a68db25b9019dc5a6c07d3042216f8",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/plan.md": "eef0762acb74c0861b0dc4174dfab7d1b24cef6437530aff9bb4cc25c048193a",
+    "docs/features/supero-stack-upgrade-u9/plan-validation.yaml": "34aa0f2063523f4edfff563386ed417926a68db25b9019dc5a6c07d3042216f8",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "9b9f771c1ee2f957c70766d4738ef362b0bfbe531f5227f4f1417360be1b905d"
+  }
+}
