@@ -11,17 +11,25 @@ model = "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro"
 
 
 def sim(*args, env=None, timeout=90):
-    result = subprocess.run(
-        ["xcrun", "simctl", *args], env=env, capture_output=True,
-        text=True, timeout=timeout, check=True,
-    )
-    return result.stdout.strip()
+    start = time.perf_counter()
+    outcome = "failed"
+    try:
+        result = subprocess.run(
+            ["xcrun", "simctl", *args], env=env, capture_output=True,
+            text=True, timeout=timeout, check=True,
+        )
+        outcome = "passed"
+        return result.stdout.strip()
+    finally:
+        elapsed = time.perf_counter() - start
+        print(f"simctl {args[0]} {outcome} in {elapsed:.1f}s", flush=True)
 
 
 def probe(device):
     sim("boot", device)
     sim("bootstatus", device, "-b", timeout=240)
-    sim("install", device, "build/ios/iphonesimulator/Runner.app")
+    # Installation is setup. The two storage checks retain their own deadlines.
+    sim("install", device, "build/ios/iphonesimulator/Runner.app", timeout=420)
     data = Path(sim("get_app_container", device, bundle, "data"))
     if not data.is_absolute() or device not in data.parts:
         raise RuntimeError("Unexpected simulator data directory")

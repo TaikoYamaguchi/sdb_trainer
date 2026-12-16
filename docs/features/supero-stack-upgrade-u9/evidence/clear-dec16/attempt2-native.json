@@ -1,0 +1,82 @@
+{
+  "revision": "201a4ebb11976b3f8fdeb006b0b0e30eeff1ea74",
+  "job": {
+    "run": 49746305049,
+    "workflow": "Supero U3 iOS native build",
+    "attempt": 2,
+    "job": 153264265094,
+    "name": "ios",
+    "conclusion": "failure",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Verify Apple toolchain",
+        "success"
+      ],
+      [
+        "Prepare the application and pinned SDK",
+        "success"
+      ],
+      [
+        "Resolve locked Dart dependencies and install Pods in a clean tree",
+        "success"
+      ],
+      [
+        "Save resolved lock",
+        "success"
+      ],
+      [
+        "Run offline application tests",
+        "success"
+      ],
+      [
+        "Compile and verify the simulator product",
+        "success"
+      ],
+      [
+        "Compile and verify the unsigned release",
+        "success"
+      ],
+      [
+        "Save verification receipts",
+        "success"
+      ],
+      [
+        "Check interrupted logout on a disposable iOS simulator",
+        "failure"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49746305049/job/153264265094",
+    "log_sha256": "4ae7047414ccedffe6e5ef361f4beddad6335c7718ca4e5aaff20938925d67be",
+    "observations": [
+      "01:21 +74: All tests passed!",
+      "Owned simulator deleted",
+      "subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'install', '69BC85A7-A47C-487D-A9D4-9C9A9EA65E48', 'build/ios/iphonesimulator/Runner.app']' timed out after 90 seconds"
+    ]
+  },
+  "artifacts": {
+    "ios-native-receipts": {
+      "id": 16979100749,
+      "digest": "sha256:77c6822e0f75f5892777825ab49975abe8a0e7adaf06d4c8a717521dc43bd7f2",
+      "size_in_bytes": 16274
+    },
+    "ios-pods-lock": {
+      "id": 16977975808,
+      "digest": "sha256:31f204cc3f4f371f8b089bfefdb8472fc0a3c7260cb6fd3608daaeae4494ba1f",
+      "size_in_bytes": 3749
+    }
+  },
+  "files": {
+    "ios-second/iphoneos.json": "cdf7e41fb0258cc6127ce3227af906d4ba0ca8d04e2be63e7bd9f2f834b45f43",
+    "ios-second/iphonesimulator.json": "c9827eb30b2841168fd36a2719e8ae34ecf747a7ca1c24a558d51957bdecdb87",
+    "ios-second/synthetic-inputs.json": "f3248a27cabd7e448755f7d0df53dbc4f06ce974411189dac01470b1f66a2c54",
+    "pods-second/Podfile.lock": "cec9b228be6079458541899004d3fdf0e6a17a989780db1516741d7fa9d3db65"
+  }
+}
