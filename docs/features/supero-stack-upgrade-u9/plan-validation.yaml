@@ -5,62 +5,64 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Session /root/isolated_plan reviewed issue 14 at 9ce79b0d24bf7a789c4f3f50411a9cb62085268e. No blocker or medium finding. Low test detail in amendment items 3–4. Check for a premature recovery marker after seed termination as part of the required fresh-receipt control. Verified the applicable source, workflow filters, locks, all 16 control file hashes and four saved job logs. No new build, simulator, provider, device, backend or CI execution. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved only for the scoped isolated measurement. Native behavior remains unmeasured. Prior disposal is unconfirmed and full qualification remains withheld. Independent candidate, evidence, correction and publication reviews still required.",
+  "summary": "Independent session /root/health_plan reviewed issue 14 at 931d6c946270061e7297c5f5abc2219b4956ac49. No blocker or medium finding. Low test detail for accepted-path UUID redaction in device.py line 114. Checked Git bytes, saved raw control log, XNU mapping, workflow, drivers, Dart scenario and qualification boundaries. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for implementation of the bounded prospective health gate only. This review ran no device, CI, application or backend tests. Exact candidate review must precede the single hosted fixture push and same-VM admission must precede creation. No causal conclusion, prior U3 disposal confirmation, physical G4 or U9 qualification. G1, G3, operational, provider, G7 and auxiliary requirements remain open.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "U9 plan.md links evidence/isolated-dec16/plan.md SHA-256 eef0762acb74c0861b0dc4174dfab7d1b24cef6437530aff9bb4cc25c048193a. The outer hashes match spec.md. Only the U9 plan and three isolated evidence files changed since f150723a.",
-        "clear-dec16/simulator.dart SHA-256 eacd5da5297f7f46a89cb0f3e18688d531e53e4ba6e79c4ecd95a53c56b522d8 lines 21–78 require iOS and matching ownership, five empty keys, seed readback, cold readback, a throwing verifier, both legacy values absent and generations 2, 3 and 4 with settings retained. account_session.dart lines 60–84, 100–114 and 296–313 verify the same owner, finish targeted erasure and return before verification."
+        "U9 plan.md line 113 links evidence/health-dec16/plan.md SHA-256 18e0512dc61f8c52ace6435e6ace0b3f789b6fbdd0018ad51f647c94fc8a32bb and control.md 6f146692c04023243771891fe28a2e8feec84cdf9d561e1666b9d5a6dc0e637a. Outer spec and phase hashes match spec.md line 9.",
+        "Independently matched all 32 ordered observations in job 153326172389 raw log 2425e34bdecec678d9df66cae6b61514c43c0890d709deacd713d5b2e9d76569 to hosted.json ef466cf35d0ac26dd006cb99c35759884566e3562e42d091ca1193fa399cbedf. Three CPUs and post-build load 13.70 would fail the prospective 4.5 guard. Inventory took 1.94 s before creation, timed out at 97.53 s after bootstatus, then succeeded in 19.35 s. This supports adding independent resource and responsiveness checks without attributing a cause.",
+        "Sections 1 and 2 require three consecutive five-second deltas, CPU idle and load, pressure, disk on both paths and timely inventory. XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea bsd/kern/kern_memorystatus_notify.c lines 1776–1799 and 1885–1910 plus bsd/sys/event_private.h lines 301–303 map normal, warning and critical to 1, 2 and 4."
       ],
-      "deductions": "None. The two processes exercise the real session path through erasure, re-entry and logout. User-visible full-app claims remain excluded."
+      "deductions": "None. Multiple current readings and historical load distinguish this test from an unchanged replay. They cannot establish future availability."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "flutter/pubspec.yaml lines 1, 53–54 and 123 require sdb_trainer package imports, local storage and disabled SPM. flutter/pubspec.lock lines 678–692 pin 11.2.0+supero.1 and Darwin 0.4.3 at a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21. third_party/flutter_secure_storage/pubspec.yaml selects the Darwin plugin on iOS.",
-        "Podfile iOS 15 and Podfile.lock lines 100, 238, 305–306, 363 and 396 bind the local Darwin pod 10.0.0, checksum 46e401699982ee74142909676535e0f6a7321e58 and CocoaPods 1.17.0. U3 checks Xcode 27.2 27B52. The shell must use a separate bundle without APS and Apple Sign In."
+        "Workflow supero-u9-storage.yml 43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605 lines 3–46 restrict branch, paths, hosted ARM64, SHA, first attempt and build before device.py. build.py lines 140–154 recheck inputs, packages and pods. Fixture inputs.json 228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90 matches the logged build.",
+        "device.py lines 55–71 and 109–132 check prior UUID exclusion, owned model, name, runtime and transitions through deletion. The final screened inventory replaces the initial inventory. clear-dec16/simulator.dart eacd5da5297f7f46a89cb0f3e18688d531e53e4ba6e79c4ecd95a53c56b522d8 lines 21–78 enforces the two-process scenario, empty keys, seed, restoration with throwing verifier, targeted erasure, generation changes and retained settings."
       ],
-      "deductions": "None. Matching copies, enforced subset lock, native source, registration and build checks cover the storage boundary without product edits."
+      "deductions": "None. The preflight changes admission only. Existing ownership, lock, storage and receipt conditions remain mandatory."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "evidence/isolated-dec16/control.json SHA-256 ce922b83b48f624d9f9d00552e6b4611db1dba5fe4d059e308e6c576a34f1e37 matches saved logs for installation timeouts 153246664188 and 153264265094 with deletion, readiness and both cleanup timeouts 153282036397, and withheld qualification 153314438445.",
-        "Items 1 and 3–5 require a fresh VM, name and inventory proof, exact returned UUID, ready state before installation, the original 240/420/90 second bounds, cleanup in finally with observed shutdown and absence, no reruns and no old target."
+        "Health plan items 1–3 cap the checks at 30 rounds and 180 monotonic seconds, bound commands by remaining time, reject late or failed probes, reset on valid busy data and prohibit device creation on rejection. Five-second read-only inventory includes parsing. The field limits in recovery.md lines 3–7 remain.",
+        "device.py 8a5b8b3d09efd944e157a89c8505a15c5446eae0beda990cbb6942f69388cc25 lines 74–132 requires fresh markers, unique positive PIDs, termination, 240 s bootstatus, 420 s install, 90 s defaults, finally cleanup, ownership checks, Shutdown and absence. The job limit remains 40 minutes. Exhausting it would leave execution blocked."
       ],
-      "deductions": "None. Unknown ownership prohibits mutation. Missing readiness, receipt or cleanup prevents success."
+      "deductions": "None. Command failures are terminal, and the policy separates busy readings from invalid measurements. Rollback is offline with no retrigger."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Items 3–4 require stale, failed and missing receipt tests, distinct PIDs, successful termination, input drift, timeout and teardown controls. The prior clear-dec16/simulator.py checks the phase marker immediately before each launch. simulator.dart line 33 uses fixed phase filenames."
+        "Health plan item 4 specifies boundary simulation, resets, bad samples, deadlines, no creation on rejection and one creation on acceptance. Existing test_device.py lines 82–116 cover 20 lifecycle scenarios including a premature recovery receipt.",
+        "Low. device.py line 114 currently prints the created UUID. test_device.py checks unpublished subprocess output but does not check that identifier. The general sanitized-output criterion should be exercised on the accepted path as well as on rejection. Capture both streams and assert the synthetic UUID and inventory canary are absent even when ownership fails."
       ],
-      "deductions": "One point. The offline test list does not explicitly distinguish a recovery marker created during seed from one present before initial launch. Exercise both and recheck recovery absence immediately before launching recovery to enforce the existing freshness rule."
+      "deductions": "One point. The offline list does not explicitly call out redaction of the existing success-path UUID. The no-UUID requirement itself is clear."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        ".github/workflows/supero-u3-ios.yml lines 2–15 exclude the new isolated directory. supero-u9.yml runs on the branch independently. Items 1 and 5 confine changes to the separate fixture and evidence, retain U3 and U9, and specify reversible removal with historical evidence preserved.",
-        "U9 spec.md lines 20 and 25 keep synthetic, signed device and provider results separate. The amendment leaves all release conditions open and excludes backend, signing, credential, publication of binaries and deployment work."
+        "Only three planning files differ from f0f9f48e. Health plan items 3–5 retain one isolated push, exact candidate review before CI, separate evidence and publication checks, unchanged U3 and U9, and no retry. Workflow paths exclude evidence-only publication.",
+        "Outer phase plan lines 123–132, total spec lines 126–133 and U9 spec lines 22–29 reserve physical, provider, recovery and operating gates. Schema changes, migrations and deployment are outside this fixture."
       ],
-      "deductions": "None. The measurement addresses a distinct native boundary. Backend migration and production lifecycle changes are outside this fixture."
+      "deductions": "None. No extra authorization, product changes or relaxation of qualification is implied."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "9b9f771c1ee2f957c70766d4738ef362b0bfbe531f5227f4f1417360be1b905d"
+      "sha256": "121bdda9becf8e25c16d4b7f6776b1c1ff0958895c01572a2071911f8ade49af"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
@@ -70,6 +72,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan requires fresh receipts and stale-marker tests. The fixed phase filenames also permit a specific inter-launch stale-marker control that is implicit in the test list."
+    "summary": "The plan forbids logging UUIDs and requires sanitized output tests. The existing success path prints a UUID. Explicitly exercise that redaction in offline acceptance and ownership-failure checks."
   }
 }
