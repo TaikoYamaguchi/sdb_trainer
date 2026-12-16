@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 17 AMD64 PostgreSQL evidence at e1883d86.** [The emulated restore and backout](evidence/pg-amd64-dec17/result.md) retained the fourth write. The rebuild has 12 fewer High findings and both Critical findings remain. Keep the pin and withhold qualification.
+
 **December 17 PostgreSQL 19.0 comparison at 22f513b8.** [The rebuild](evidence/pg19-dec17/result.md) updates nine Debian packages and removes 12 High rows from the matched ARM64 scan. Both Critical rows remain. The isolated four-row backout passed. Keep the current digest pending a fresh full rehearsal with sufficient disk space. Qualification stays blocked.
 
 **December 17 clean Pub evidence at fb0a849b.** [Online enforcement from an empty cache and offline replay](evidence/empty-pub-dec17/result.md) both exited 0. The driver failed its final ordered comparison. All 240 records matched by name. Five native verdicts remain withheld and overall qualification stays blocked.
