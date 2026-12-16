@@ -1074,7 +1074,7 @@
       },
       "metadata_sha256": "c39864368bdbf4656a7120a494fdf9223b223a5cd882a338dffd78233ad1c163",
       "name": "psycopg2",
-      "record_sha256": "961c181272163f897aa9016db0afe47af737bc81a0281a679b68426d087f6b4e",
+      "record_sha256": "764346638910baf39b4985a73ddc1327de003f36ad846297f91de26639881bd1",
       "tags": [
         "cp315-cp315-linux_aarch64"
       ],
@@ -1535,12 +1535,12 @@
   ],
   "psycopg2_binary": {
     "name": "_psycopg.cpython-315-aarch64-linux-gnu.so",
-    "sha256": "44272a46b7ad936831aa5270e9ddac5556ed4067a08356beb2014a4bd5d84b34"
+    "sha256": "d71af0d6fe627abc0cc96040798761206821b715b027c7e8b19bd664143dbf97"
   },
   "python": "3.15.3 (main, Dec  8 2026, 22:17:10) [GCC 14.2.0]",
-  "revision": "c6eb9534cdc6097f74bbdb95bc3c33f233697afb",
+  "revision": "dadd1fd78577f9d4e2e015b1a7797dc67cf52181",
   "requirements_sha256": "86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793",
-  "image_id": "sha256:c6f270c1c5ae2ae1f94a6f96b8f6e16bd401faced4fe37800e7fe81e7b7a3545",
+  "image_id": "sha256:c181d021c8461e32d5ab521ee7424cd91286a3fcecf6c1bfccc6102a590b7f5c",
   "packages": [
     "aiofiles==25.1.0",
     "aiohappyeyeballs==2.7.1",
@@ -1656,8 +1656,8 @@
   },
   "builder_image": "python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8",
   "base_image": "python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d",
-  "dockerfile_sha256": "798828fecd1fa6053c782fd6c126acd9f9afcbbe4995bbe3a6ba242dffa39ff2",
-  "runner_sha256": "68a5c4fdaf630073ef081aaaf636080b588fd54834fb934ab56a0c515fa18242",
-  "system_inventory_sha256": "ab6d7752a83b8fd8837128019a2e29533f6ee0a08f05d73042b7ff22a9543264",
-  "arm64_manifest": "sha256:86cca4f2f03ec207a1396dda5b081509b977f8ad99d9b99fea12320f874eb364"
+  "dockerfile_sha256": "3b4f9b259e60a6405ece50387a7f654bb75ccb14b24ee34a45b21ae00b48d522",
+  "runner_sha256": "b0be36afd9e7829ada4f02f6f8fb47b0c64b993ac452c279fe9d92b9e2aaaf8c",
+  "system_inventory_sha256": "23107752d653ec77467688f04e02fab07e1997d0a3fbc8a0680adc1ddd932e2f",
+  "arm64_manifest": "sha256:2cd78a22bf7af62df06a6abfe53d106ccf35fe909ed80f3fa0ce7df535afaa46"
 }

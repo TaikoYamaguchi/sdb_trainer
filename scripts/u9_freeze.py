@@ -30,7 +30,7 @@ def canonical(name):
 
 
 # The reviewed image receipt also pins transitive versions, ABI and installed file hashes.
-PYTHON_RECEIPT_SHA256 = "db7cae75f789a94a460c5f333308f9cf2960294102781ca45a03e6fd9523f85a"
+PYTHON_RECEIPT_SHA256 = "dcef85ffaff294fb3631a65983baf281a6ed3b95c84282b0ab255319c5a0cec4"
 
 
 def deployed_python():
