@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/g7_plan on b925492711583a518087781614f339d5f6836906. Critical and High inherited release risks remain from unresolved advisories and reachability. Strict G1, G3, signing, devices, test providers, representative operations, recovery, performance and auxiliary evidence remain open. Low testability gap on two PostgreSQL package policy hashes. No scoped plan blocker. Read-only Git, local file, archive, metadata and log checks. No registry fetch, package install, scanner replay, runtime, DB, provider, CI or device execution. Score: 99/100 (30+25+20+14+10). Approved for the bounded Step 5 plan only. Candidate and publication unverified.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "The amendment at evidence/g7-dec16/plan.md SHA-256 7ef10914038e8b812d19df96bc82f126f4697d0d300c74692b475eb0a580fe0f has the published parent 06020eed06c9e633e5d791fd62816ffca0fc4cc0 with master 4d8c1d06 in its ancestry. The only changes are that plan, control-review.md cf2a0d5a9de761ab55e1465f046a292992edeac404b8936f2e62870491ecd996 and the U9 link. The merged total and phase hashes match the U9 spec.",
+        "Recomputed every sorted six-field row from both server-dec16 scratch reports and the clean scan 6af843d7f6df78c34019602c7d52a9d8dd0b3fc1006b331116c46ef1c82f4d60 against fresh-image-advisories.json f4c868c8af29e4e46fc7ea941676d1f9014c28b10f03db74349367d4ef0bd39c. All 496 rows, 274 IDs, 6 Critical, 490 High and 173 fixed fields agree. Verified scanner eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2 and DB 67f734782ff74ce9279c93ef3e65d550eb8b2b1f6afbc48c8e072d20d6ddf261. The clean archive e790c129a4dec7a94068b1363a2e40bae2511ae6df49befb1925a8e461163591 manifest and config hashes verify and all 12 DiffIDs match its report.",
+        "Scratch python3.json 024dce8cfd4c4d59e4fd47e1f932c9992edfd290e2616cfb7bd2541aed5314d8 and pull.log identify 3.15.3 d7b6a37a with Linux ARM64 6d997eff and AMD64 78fdee7f. current-base.log d88fe8d8b625e26db7e7af4c83df761d725061e2785dd31120c0ba9ef274b702 shows the previous Debian versions alongside pip 26.3, msgpack 1.2.4, urllib3 2.8.0 and setuptools 70.3.0. This supports the separate package and two-copy checks."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "backend/Dockerfile:1 and scripts/u0_baseline.py:143,213 must change together. scripts/u9_freeze.py:36-68 validates the Dockerfile and requirements against a pinned receipt before querying. The plan retains these checks, exact direct dependencies and the separate strict HTTPX comparison. No schema, API, client, permission or persistent state contract is changed.",
+        "The inherited server protocol and U5 decision 03b864ff00d956ec5b47da9be85ec9cb988728e2d836af76575215104d6a71ae specify actual receiver counts and retries through exhaustion, restart, suppression and duplicate delivery. U9 spec lines 24-28 and the amendment cover client writes through Uvicorn, both database versions and backout with six final rows per engine."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "G0 precedes discovery, imports and DB access. Recovery lines 5-22 require owned isolated fixtures, local Colima, internal networking and capture-only services. The amendment requires refusing absent or unauthenticated versions, isolating incompatible changes and re-reviewing a changed selection. It preserves prior failures and restores the full runtime diff.",
+        "Remaining header and library advisories, both pip copies and the two upstream nanopb findings are explicitly separate. flutter/ios/Podfile.lock:195-199 retains encode and decode 3.30910.0. Unknown reachability and vendor gaps still block G7 under spec line 35."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Clean before/result.json 2eae85611263ac7002c14735f4ad2ff0b74133bd819d26b999cea8382c0d2721 records 52 matching collection and execution identities per engine with zero exits, G0, pip check and cleanup. The candidate requires fresh application, ABI, worker, joined and backout receipts and comparable ABBA samples with both adverse results and thresholds.",
+        "Scratch dual.log bdf205ae3e8fe50a8a75dcc91fa66252ff5ddb0f07724f8ecf175d3b77bf496f and download.log 1d863ef880bfc531d6cb1c6a93864337bf41703bb3afbd5cff65e30051e83978 have matching InRelease digests. All six security package hashes per target and the PostgreSQL metapackage agree with policy records. There are 18 downloads across the two targets. The two _apt fallback warnings concern sandbox permissions inside the disposable container."
+      ],
+      "deductions": "Low, −1. The signed index comparison is specified generally. dual.sh omits postgresql-client-common and postgresql-client-17 from apt-cache show although download.sh pins them. Capture both extra advertised hashes per applicable architecture alongside downloaded digests in the candidate evidence to make the full comparison independently repeatable."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "The issue-specific amendment supersedes only the earlier Python hold and keeps package targets and trial scope bounded. No live provider, exploit, production, merge or deployment action. Hosted CI and independent candidate, changed-evidence and publication reviews remain required. Mobile and auxiliary changes are outside this batch."
+      ],
+      "deductions": ""
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The plan requires comparing downloaded hashes with signed package evidence, but the initial policy capture covers the PostgreSQL metapackage without the two explicitly pinned client dependencies."
+  },
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "758c588e87c7e741b31104dcc866bbafdca1756d2b1b12e9fa526805a798b3b8"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ]
+}
