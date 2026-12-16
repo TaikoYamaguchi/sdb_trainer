@@ -1,0 +1,1200 @@
+{
+  "counts": {
+    "different": 15,
+    "equal": 57,
+    "missing": 3
+  },
+  "observations": [
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments",
+        "status"
+      ],
+      "index": 0,
+      "member": "pg19/comments-collection",
+      "source": "comments.json / capture.result",
+      "value": 200
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments",
+        "observed_ids"
+      ],
+      "index": 1,
+      "member": "pg19/comments-collection",
+      "source": "comments.json / capture.result",
+      "value": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments",
+        "rows"
+      ],
+      "index": 2,
+      "member": "pg19/comments-collection",
+      "source": "comments.json / capture.result",
+      "value": [
+        {
+          "content": "comment-1",
+          "history_id": 10,
+          "id": 1,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-2",
+          "history_id": 10,
+          "id": 2,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-3",
+          "history_id": 10,
+          "id": 3,
+          "reply_id": 2,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-4",
+          "history_id": 10,
+          "id": 4,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-5",
+          "history_id": 10,
+          "id": 5,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-6",
+          "history_id": 11,
+          "id": 6,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        }
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/12",
+        "status"
+      ],
+      "index": 0,
+      "member": "pg19/comments-empty-history",
+      "source": "comments.json / capture.result",
+      "value": 200
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/12",
+        "observed_ids"
+      ],
+      "index": 1,
+      "member": "pg19/comments-empty-history",
+      "source": "comments.json / capture.result",
+      "value": []
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/12",
+        "rows"
+      ],
+      "index": 2,
+      "member": "pg19/comments-empty-history",
+      "source": "comments.json / capture.result",
+      "value": []
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/10",
+        "status"
+      ],
+      "index": 0,
+      "member": "pg19/comments-ordered-thread",
+      "source": "comments.json / capture.result",
+      "value": 200
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/10",
+        "observed_ids"
+      ],
+      "index": 1,
+      "member": "pg19/comments-ordered-thread",
+      "source": "comments.json / capture.result",
+      "value": [
+        1,
+        4,
+        5,
+        2,
+        3
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/10",
+        "rows"
+      ],
+      "index": 2,
+      "member": "pg19/comments-ordered-thread",
+      "source": "comments.json / capture.result",
+      "value": [
+        {
+          "content": "comment-1",
+          "history_id": 10,
+          "id": 1,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-4",
+          "history_id": 10,
+          "id": 4,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-5",
+          "history_id": 10,
+          "id": 5,
+          "reply_id": 1,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-2",
+          "history_id": 10,
+          "id": 2,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        },
+        {
+          "content": "comment-3",
+          "history_id": 10,
+          "id": 3,
+          "reply_id": 2,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        }
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/11",
+        "status"
+      ],
+      "index": 0,
+      "member": "pg19/comments-other-history",
+      "source": "comments.json / capture.result",
+      "value": 200
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/11",
+        "observed_ids"
+      ],
+      "index": 1,
+      "member": "pg19/comments-other-history",
+      "source": "comments.json / capture.result",
+      "value": [
+        6
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G2/api-wire-contract",
+      "historical_keys": [
+        "observations",
+        "/api/comments/11",
+        "rows"
+      ],
+      "index": 2,
+      "member": "pg19/comments-other-history",
+      "source": "comments.json / capture.result",
+      "value": [
+        {
+          "content": "comment-6",
+          "history_id": 11,
+          "id": 6,
+          "reply_id": 0,
+          "writer_email": "fixture@example.invalid",
+          "writer_nickname": "writer"
+        }
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "accepted_at_receiver"
+      ],
+      "index": 14,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": 1
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "ordered_observations"
+      ],
+      "index": 15,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": [
+        "PATCH /api/history/comment/edit",
+        "POST /api/temp/historyimages/7",
+        "GET /api/history/<synthetic-account>"
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "selected_file"
+      ],
+      "index": 16,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": "pending.png"
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "multipart_bytes_checked"
+      ],
+      "index": 17,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": true
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "response_dropped_before_headers"
+      ],
+      "index": 18,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": true
+    },
+    {
+      "comparison": "equal",
+      "group": "G4/feed-uncertainty",
+      "historical_keys": [
+        "supplemental",
+        "append-lost-reply",
+        "pending_selection_after_refresh"
+      ],
+      "index": 19,
+      "member": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+      "source": "mobile.json / supplemental.append-lost-reply",
+      "value": true
+    },
+    {
+      "comparison": "missing",
+      "group": "G6/joined-client",
+      "historical_keys": [
+        "exit"
+      ],
+      "index": 1,
+      "member": "receiver-posts",
+      "source": "joined-run-receipt.json / joined.journal",
+      "value": null
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-client",
+      "historical_keys": [
+        "rows"
+      ],
+      "index": 2,
+      "member": "receiver-posts",
+      "source": "joined-run-receipt.json / joined.journal",
+      "value": [
+        {
+          "accepted": true,
+          "token": "u9184349781141follower"
+        },
+        {
+          "accepted": true,
+          "token": "u9184349781141author"
+        },
+        {
+          "accepted": true,
+          "token": "u9184349781141writer"
+        }
+      ]
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-client",
+      "historical_keys": [
+        "worker_id"
+      ],
+      "index": 3,
+      "member": "receiver-posts",
+      "source": "joined-run-receipt.json / joined.journal",
+      "value": "b70b3885194b6780200a26e2303d77715d2c187613a28034459aff8d1cc5e5ab"
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "revision"
+      ],
+      "index": 0,
+      "member": "candidate-inputs",
+      "source": "joined-run-receipt.json / source",
+      "value": "54dc721fd911bc3b068bcbe5d5f832781fb34ba6"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "app/db/crud_comment.py"
+      ],
+      "index": 5,
+      "member": "candidate-inputs",
+      "source": "context.json",
+      "value": "a262d0a7a5b3cf04ceb855cde9eabe74942a4403e89bbbf0f0956e353fa76f2e"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "app/api/api_v1/routers/tests/test_comments.py"
+      ],
+      "index": 6,
+      "member": "candidate-inputs",
+      "source": "context.json",
+      "value": "de5d63408f88664d0816caec5f485e87fc948f5a6a016e72835ee0a313ef2f90"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "networks",
+        "supero_u7_bd4ff4cfc3e8_net",
+        "internal"
+      ],
+      "index": 0,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": true
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "networks",
+        "supero_u7_bd4ff4cfc3e8_net",
+        "member_ids"
+      ],
+      "index": 1,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": [
+        "0f993afca80dad69cb925aeb2e889a96db1c469a55077001a9dcade1e84c66f4",
+        "551bdd55eb5ecde78c82d49f955410530fa1ab29794f79150c520fd9e4f74c75",
+        "a94e586c00b7e8000c07412c99ed7659c6ce8a01503a0dd6b5b2787a198bce96",
+        "b06f3782bea249d36de8d078b32c3563c1c1139b6532b00569ee592616961eb3",
+        "b70b3885194b6780200a26e2303d77715d2c187613a28034459aff8d1cc5e5ab",
+        "c1a88ecd628fb20e29d0b564a8c2f539d7ff4664e78d93d2f3b63287f106d5a3",
+        "d0bac090b9cd437bf8a7b2ae2bcaa1a12f213e5296bc49d155a3fd6c030487e7",
+        "d62b008774458655b5371e1bbf3428be9c01de613aa496c2deaafce80960cff3",
+        "d9c539d23b98743ef598bac6224ac6794eb8f0ac58f101fa7f6cd6bef91658c1"
+      ]
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "backend",
+        "networks"
+      ],
+      "index": 2,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "backend",
+        "privileged"
+      ],
+      "index": 3,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "backend",
+        "ports"
+      ],
+      "index": 4,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "elasticsearch",
+        "networks"
+      ],
+      "index": 5,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "elasticsearch",
+        "privileged"
+      ],
+      "index": 6,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "elasticsearch",
+        "ports"
+      ],
+      "index": 7,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "kibana",
+        "networks"
+      ],
+      "index": 8,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "kibana",
+        "privileged"
+      ],
+      "index": 9,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "kibana",
+        "ports"
+      ],
+      "index": 10,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "logstash",
+        "networks"
+      ],
+      "index": 11,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "logstash",
+        "privileged"
+      ],
+      "index": 12,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "logstash",
+        "ports"
+      ],
+      "index": 13,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "nginx",
+        "networks"
+      ],
+      "index": 14,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "nginx",
+        "privileged"
+      ],
+      "index": 15,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "nginx",
+        "ports"
+      ],
+      "index": 16,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "pgadmin",
+        "networks"
+      ],
+      "index": 17,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "pgadmin",
+        "privileged"
+      ],
+      "index": 18,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "pgadmin",
+        "ports"
+      ],
+      "index": 19,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "postgres",
+        "networks"
+      ],
+      "index": 20,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "postgres",
+        "privileged"
+      ],
+      "index": 21,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "postgres",
+        "ports"
+      ],
+      "index": 22,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "redis",
+        "networks"
+      ],
+      "index": 23,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "redis",
+        "privileged"
+      ],
+      "index": 24,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "redis",
+        "ports"
+      ],
+      "index": 25,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "worker",
+        "networks"
+      ],
+      "index": 26,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / network name joined to ID",
+      "value": {
+        "supero_u7_13c265f4f687_net": "fc946022eeec4a769ee70aaaa1a983ec72024c85adb86b6d3465dfbce3f8d9f6"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "worker",
+        "privileged"
+      ],
+      "index": 27,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": false
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "worker",
+        "ports"
+      ],
+      "index": 28,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": {}
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "nginx",
+        "mounts",
+        4
+      ],
+      "index": 29,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / volume by destination",
+      "value": {
+        "destination": "/var/log/nginx",
+        "read_write": true,
+        "source": "supero_u7_13c265f4f687_logs",
+        "type": "volume"
+      }
+    },
+    {
+      "comparison": "different",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "logstash",
+        "mounts",
+        3
+      ],
+      "index": 30,
+      "member": "closed-network-and-mounts",
+      "source": "joined-run-receipt.json / joined.observed / volume by destination",
+      "value": {
+        "destination": "/var/log/nginx",
+        "read_write": false,
+        "source": "supero_u7_13c265f4f687_logs",
+        "type": "volume"
+      }
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "backend",
+        "health"
+      ],
+      "index": 1,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "elasticsearch",
+        "health"
+      ],
+      "index": 3,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "kibana",
+        "health"
+      ],
+      "index": 5,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "logstash",
+        "health"
+      ],
+      "index": 7,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "nginx",
+        "health"
+      ],
+      "index": 9,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "pgadmin",
+        "health"
+      ],
+      "index": 11,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "postgres",
+        "health"
+      ],
+      "index": 13,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "redis",
+        "health"
+      ],
+      "index": 15,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "services",
+        "worker",
+        "health"
+      ],
+      "index": 17,
+      "member": "nine-service-health",
+      "source": "joined-run-receipt.json / joined.observed",
+      "value": "healthy"
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "containers"
+      ],
+      "index": 0,
+      "member": "owned-teardown",
+      "source": "after.json",
+      "value": []
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "volumes"
+      ],
+      "index": 1,
+      "member": "owned-teardown",
+      "source": "after.json",
+      "value": []
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "networks"
+      ],
+      "index": 2,
+      "member": "owned-teardown",
+      "source": "after.json",
+      "value": [
+        "bridge",
+        "host",
+        "none"
+      ]
+    },
+    {
+      "comparison": "missing",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "vm_socket_exists_after_deletion"
+      ],
+      "index": 3,
+      "member": "owned-teardown",
+      "source": "after.json",
+      "value": null
+    },
+    {
+      "comparison": "missing",
+      "group": "G6/joined-startup",
+      "historical_keys": [
+        "private_profile_list_after_deletion"
+      ],
+      "index": 4,
+      "member": "owned-teardown",
+      "source": "after.json",
+      "value": null
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "dev",
+        "runtime_services"
+      ],
+      "index": 1,
+      "member": "dev",
+      "source": "dev.json",
+      "value": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "dev",
+        "published_ports"
+      ],
+      "index": 2,
+      "member": "dev",
+      "source": "dev.json",
+      "value": 0
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "dev",
+        "internal_network"
+      ],
+      "index": 3,
+      "member": "dev",
+      "source": "dev.json",
+      "value": true
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "prod",
+        "runtime_services"
+      ],
+      "index": 1,
+      "member": "prod",
+      "source": "prod.json",
+      "value": [
+        "backend",
+        "nginx",
+        "pgadmin",
+        "postgres",
+        "redis",
+        "worker"
+      ]
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "prod",
+        "published_ports"
+      ],
+      "index": 2,
+      "member": "prod",
+      "source": "prod.json",
+      "value": 0
+    },
+    {
+      "comparison": "equal",
+      "group": "G6/proxy-db-restart",
+      "historical_keys": [
+        "overlays",
+        "prod",
+        "internal_network"
+      ],
+      "index": 3,
+      "member": "prod",
+      "source": "prod.json",
+      "value": true
+    }
+  ],
+  "revision": "e84c61d39f7e69b85f0c7b32e972fe80163bb952",
+  "source_hashes": {
+    "evidence/isolated-receipts-dec16/comments.json": "6db72e57f83dacfe85016ed144e9249be146ed7f7f2db43483b9e40000a143a4",
+    "evidence/isolated-receipts-dec16/context.json": "c697135df871cf56d3495a2765f939102c1d11d166a4ed422c8076d90ad8bc16",
+    "evidence/isolated-receipts-dec16/control.jsonl": "83539595597108904ea8490466e5421aba39fae92e9ea3a18e7fe92c8f377f21",
+    "evidence/isolated-receipts-dec16/dev.json": "569463ae947b5ccdd2cdf05c5e162a0e74d5b3f599e65cb795fde5a70482c2da",
+    "evidence/isolated-receipts-dec16/mobile-preflight.json": "687cf79a10c4bed58e4f631e0362bfaccf05749d59b6369579bf0293b4789e45",
+    "evidence/isolated-receipts-dec16/mobile.json": "49c63b7e24969ba4fcd217dbb7eb574ec5b076f2085609248a717851f3b1182e",
+    "evidence/isolated-receipts-dec16/observer.jsonl": "acea539204970c44a9a7a5abba5c03588a9beee34c18bdd95c9478c555acda71",
+    "evidence/isolated-receipts-dec16/prod.json": "a37291b7a9ac044afe64fd50e013591a47027741f1e4e3bd4eeea409d8000b38",
+    "evidence/matrix-dec16/comparison.json": "79944d1c850c013b6080a25a883e716e8a8d8c626b3c0f62c7da126116667c17",
+    "evidence/uvicorn-dec16/joined-members.json": "99b5071a04292ef13bf1626e2a8c625072c40b8f3c1a799ffc289d39de606fd5",
+    "evidence/uvicorn-dec16/joined.tar.gz": "970c2ffc0cd4ecc8efb55ec70583910257c9c573ab18abf4eb6a1bbcb541f8e3",
+    "evidence/uvicorn-dec16/workers-members.json": "ec4faf48c3daf72f676e3a5c36e4602a92760fbe224a61f6cbf01f9ed7a3cf35",
+    "evidence/uvicorn-dec16/workers.tar.gz": "6aaedf7be2e40adce7fbb96b3478debe3344ffe9ba3ea293276ba8556f15dbee",
+    "qualification-review.json": "7fe406c8a2c2b41c3e371a4cbe2dd3680b4d82ea51b0f8e15e0abd5153ec3ee9"
+  },
+  "timings": {
+    "pinned": {
+      "full": {
+        "elapsed_seconds": 45.002,
+        "exit": 0,
+        "wait_budget_seconds": 240,
+        "within_budget": true
+      },
+      "postgres": {
+        "elapsed_seconds": 3.728,
+        "exit": 0,
+        "wait_budget_seconds": 120,
+        "within_budget": true
+      },
+      "project": "supero_u7_13c265f4f687"
+    },
+    "rebuilt": {
+      "full": {
+        "elapsed_seconds": 47.297,
+        "exit": 0,
+        "wait_budget_seconds": 240,
+        "within_budget": true
+      },
+      "postgres": {
+        "elapsed_seconds": 3.741,
+        "exit": 0,
+        "wait_budget_seconds": 120,
+        "within_budget": true
+      },
+      "project": "supero_u7_07482dcbc093"
+    }
+  }
+}
