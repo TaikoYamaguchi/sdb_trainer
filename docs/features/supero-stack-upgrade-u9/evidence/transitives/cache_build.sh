@@ -46,7 +46,12 @@ for side in previous candidate; do
     "$tools/apksigner" verify --print-certs "$apk" > "$out/$side.cert"
     "$tools/aapt" dump badging "$apk" > "$out/$side.badging"
     grep -E "^package: name='com.tk_lck.supero' versionCode='122' " "$out/$side.badging"
-    grep -E '^Signer #1 certificate SHA-256 digest: [0-9a-f]{64}$' "$out/$side.cert" > "$out/$side.signer"
+    # Build Tools 37 prints "V2 Signer:" instead of the older "Signer #1".
+    awk '/certificate SHA-256 digest:/ {print $NF}' "$out/$side.cert" | sort -u > "$out/$side.signer"
+    test "$(wc -l < "$out/$side.signer")" -eq 1
+    grep -Ex '[0-9a-f]{64}' "$out/$side.signer"
+    keytool -exportcert -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey |
+      sha256sum | cut -d' ' -f1 | cmp - "$out/$side.signer"
     sha256sum "$apk" > "$out/$side.sha256"
     sha256sum pubspec.lock lib/u9_cache_probe.dart > "$out/$side.inputs"
   )
