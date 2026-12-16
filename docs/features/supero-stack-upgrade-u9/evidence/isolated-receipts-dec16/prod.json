@@ -1,0 +1,109 @@
+{
+  "context": "db33c9c0d6da3d75acbe44bd715dc8b7ed725065ace6aa79a189ab2e6be7cd4a",
+  "elapsed_seconds": 48.758,
+  "engine": [
+    "colima",
+    "linux",
+    "aarch64",
+    "4",
+    "6198095872"
+  ],
+  "guards": {
+    "u6": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "u8": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5"
+  },
+  "host_free_KiB": 28880272,
+  "image": "sha256:5dd51d76b23437a15428dd109a07cacd686283d4c3dd0e2e80ae03788bd9e469",
+  "images": {
+    "dpage/pgadmin4:9.20@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+    "nginx:1.30.9@sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+    "postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030"
+  },
+  "internal_network": true,
+  "members": [
+    "0852d7600cdbc3c67e9dea8b9faf525c228bb152146e0e643f4d2d3a4c65560d",
+    "0bcedfe7413a625813549cc53ed906c24b7782b2aae03e579c811608abf9f7e7",
+    "23806a8f06d74e77465fcb1082190b93e652edb6728cc3c2b536442d20efd307",
+    "240bb54b57247e1574de9472975287ddcfc9b5bfc790f3f84ecc042cf68d9365",
+    "324288e5c3a3a34671e580e7bab54b14e6cc8f82e9f9bd23c8bf28f0379741f4",
+    "74003ec3d909653a44a64d71d6b4e0099d4197978a19e81dfc2c76d1b84ad0dd"
+  ],
+  "owned_cleanup": true,
+  "project": "supero_u7_cf67bb4bb75f",
+  "published_ports": 0,
+  "ready_seconds": 41.306,
+  "revision": "e84c61d39f7e69b85f0c7b32e972fe80163bb952",
+  "runtime_services": [
+    "backend",
+    "nginx",
+    "pgadmin",
+    "postgres",
+    "redis",
+    "worker"
+  ],
+  "services": {
+    "backend": {
+      "health": "healthy",
+      "id": "240bb54b57247e1574de9472975287ddcfc9b5bfc790f3f84ecc042cf68d9365",
+      "image": "sha256:5dd51d76b23437a15428dd109a07cacd686283d4c3dd0e2e80ae03788bd9e469",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    },
+    "nginx": {
+      "health": "healthy",
+      "id": "74003ec3d909653a44a64d71d6b4e0099d4197978a19e81dfc2c76d1b84ad0dd",
+      "image": "sha256:b179244a74b5b647730df8d34d15de47fc5bcdc670b698b7a4f5599b0fcff5dc",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    },
+    "pgadmin": {
+      "health": "healthy",
+      "id": "324288e5c3a3a34671e580e7bab54b14e6cc8f82e9f9bd23c8bf28f0379741f4",
+      "image": "sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    },
+    "postgres": {
+      "health": "healthy",
+      "id": "23806a8f06d74e77465fcb1082190b93e652edb6728cc3c2b536442d20efd307",
+      "image": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    },
+    "redis": {
+      "health": "healthy",
+      "id": "0852d7600cdbc3c67e9dea8b9faf525c228bb152146e0e643f4d2d3a4c65560d",
+      "image": "sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    },
+    "worker": {
+      "health": "healthy",
+      "id": "0bcedfe7413a625813549cc53ed906c24b7782b2aae03e579c811608abf9f7e7",
+      "image": "sha256:5dd51d76b23437a15428dd109a07cacd686283d4c3dd0e2e80ae03788bd9e469",
+      "networks": {
+        "supero_u7_cf67bb4bb75f_net": "026179e562de033257163a08cfa28b1e071d04b49f416a55938f63a4a904290e"
+      },
+      "ports": {},
+      "privileged": false
+    }
+  },
+  "vm_available_KiB": 4153292,
+  "vm_free_KiB": 15651460
+}

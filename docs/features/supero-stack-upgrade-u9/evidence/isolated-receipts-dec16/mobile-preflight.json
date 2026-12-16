@@ -1,0 +1,17 @@
+{
+  "engine": [
+    "colima",
+    "linux",
+    "aarch64",
+    "4",
+    "6198095872"
+  ],
+  "guards": {
+    "u6": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "u8": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5"
+  },
+  "host_free_KiB": 28962504,
+  "revision": "e84c61d39f7e69b85f0c7b32e972fe80163bb952",
+  "vm_available_KiB": 3578048,
+  "vm_free_KiB": 15581732
+}

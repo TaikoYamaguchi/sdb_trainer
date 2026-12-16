@@ -1,0 +1,77 @@
+{
+  "after_get_options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb",
+  "control": {
+    "args": [
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/append_lost_reply_test.dart"
+    ],
+    "case": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+    "exit": 0,
+    "passed": 1,
+    "skipped": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "903a2762a8ffa8dd84900854ff4b4534214cb2ae1552f1bcd3841c6be6412590"
+  },
+  "control_source": "d56ad9914dd1b4e52b7b31d1389ba3fef9e02c0d4460c3e7293b3ffadfa760d2",
+  "fixture": "d56ad9914dd1b4e52b7b31d1389ba3fef9e02c0d4460c3e7293b3ffadfa760d2",
+  "framework": "493b58a7f990b9f69491a0116208c713946ece77",
+  "inputs": 628,
+  "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+  "observer": {
+    "args": [
+      "test",
+      "--no-pub",
+      "--machine",
+      "test/append_lost_reply_test.dart"
+    ],
+    "case": "append_lost_reply_test.dart::lost reply after a received multipart append holds the selection and prevents another send",
+    "exit": 0,
+    "passed": 1,
+    "skipped": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "bffb872d630758fb43bdad916edf133ecba76bed028e20b9bb1e018dc63261f0"
+  },
+  "observer_source": "1c49547771d40966417d6be62ff229ea17ce36e28943af0c37059f4e3793fc35",
+  "projection": "dd2e8f726c75df8dc4460712e54f54bde22288caee8ecc06290499e05879c681",
+  "resolve": {
+    "args": [
+      "pub",
+      "get",
+      "--offline",
+      "--enforce-lockfile"
+    ],
+    "exit": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8"
+  },
+  "revision": "e84c61d39f7e69b85f0c7b32e972fe80163bb952",
+  "sdk": {
+    "args": [
+      "--version",
+      "--machine"
+    ],
+    "exit": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "1fb6c92c982155033521a3bac1662ac66952a8d4e68a1d2f0bd12944f8149825"
+  },
+  "supplemental": {
+    "append-lost-reply": {
+      "accepted_at_receiver": 1,
+      "multipart_bytes_checked": true,
+      "ordered_observations": [
+        "PATCH /api/history/comment/edit",
+        "POST /api/temp/historyimages/7",
+        "GET /api/history/<synthetic-account>"
+      ],
+      "pending_selection_after_refresh": true,
+      "response_dropped_before_headers": true,
+      "selected_file": "pending.png"
+    }
+  },
+  "versions": [
+    "3.50.3",
+    "3.14.3"
+  ]
+}
