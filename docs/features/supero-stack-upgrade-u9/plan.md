@@ -101,3 +101,7 @@ Apply the [builder comparison](evidence/builder-dec16/plan.md) to the published 
 ## December 16 Nginx rehearsal
 
 Apply the [one-shot event plan](evidence/nginx-dec16/plan.md) to the published builder candidate. Step 5 previously scored 99/100 on builder work. This amendment uses its measured archive unchanged and does not regenerate package sets. The earlier package discovery helper still requires explicit comparison before any reuse.
+
+## December 16 interrupted iOS sign-out
+
+The [prior Step 5 review](evidence/nginx-dec16/plan-review.json) scored the rehearsal plan 99/100. Its delayed-start check released on a readiness miss. A separate [G4 control](evidence/clear-dec16/control.tar.gz) on fcb6413d now requires the [session recovery amendment](evidence/clear-dec16/plan.md) and independent review before product edits. Physical G4 and the other qualification gaps remain open.
