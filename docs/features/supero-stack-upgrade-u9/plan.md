@@ -93,3 +93,7 @@ Apply the [two-stage runtime comparison](evidence/runtime-dec16/plan.md) to the 
 ### Runtime correction after the worker overlay failure
 
 The [corrected selection](evidence/runtime-dec16/plan.md#restore-process-and-library-support) supersedes the 18-package-only trial. The first implementation failed during external worker signalling. Keep the original test intact.
+
+## December 16 build dependencies
+
+Apply the [builder comparison](evidence/builder-dec16/plan.md) to the published two-stage recipe. The runtime protocol and all release gates continue to apply.

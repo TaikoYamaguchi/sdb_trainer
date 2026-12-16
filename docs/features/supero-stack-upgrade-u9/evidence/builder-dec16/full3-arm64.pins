@@ -1,0 +1,6 @@
+libc-bin=2.41-12+deb13u6
+libc-dev-bin=2.41-12+deb13u6
+libc6-dev=2.41-12+deb13u6
+libc6=2.41-12+deb13u6
+libunbound8=1.26.3-0+deb13u1
+linux-libc-dev=6.12.121-1
