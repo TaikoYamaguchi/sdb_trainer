@@ -23,9 +23,9 @@ class InventoryTests(unittest.TestCase):
             shutil.copyfile(freeze.ROOT / "backend" / name, root / "backend" / name)
         (root / "scripts").mkdir()
         shutil.copyfile(freeze.ROOT / "scripts/u0_baseline.py", root / "scripts/u0_baseline.py")
-        self.receipt = root / "builder-dec16/python-freeze.json"
+        self.receipt = root / "uvicorn-dec16/python-freeze.json"
         self.receipt.parent.mkdir()
-        shutil.copyfile(freeze.DOC / "builder-dec16/python-freeze.json", self.receipt)
+        shutil.copyfile(freeze.DOC / "uvicorn-dec16/python-freeze.json", self.receipt)
         self.enterContext(patch.multiple(freeze, ROOT=root, DOC=root))
 
     def test_current(self):
