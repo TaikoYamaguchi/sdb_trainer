@@ -166,10 +166,10 @@ class myFlexibleSpaceBar extends StatefulWidget {
   }
 
   @override
-  State<myFlexibleSpaceBar> createState() => _myFlexibleSpaceBarState();
+  State<myFlexibleSpaceBar> createState() => _MyFlexibleSpaceBarState();
 }
 
-class _myFlexibleSpaceBarState extends State<myFlexibleSpaceBar> {
+class _MyFlexibleSpaceBarState extends State<myFlexibleSpaceBar> {
   bool _getEffectiveCenterTitle(ThemeData theme) {
     if (widget.centerTitle != null) {
       return widget.centerTitle!;

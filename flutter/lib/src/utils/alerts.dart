@@ -197,13 +197,13 @@ class showsimpleAlerts extends StatefulWidget {
   int eindex;
   dynamic specificvar;
   @override
-  ShowsimpleAlertsState createState() => _showsimpleAlertsState._();
+  ShowsimpleAlertsState createState() => _ShowsimpleAlertsState._();
 }
 
-typedef ShowsimpleAlertsState = _showsimpleAlertsState;
+typedef ShowsimpleAlertsState = _ShowsimpleAlertsState;
 
-class _showsimpleAlertsState extends State<showsimpleAlerts> {
-  _showsimpleAlertsState._();
+class _ShowsimpleAlertsState extends State<showsimpleAlerts> {
+  _ShowsimpleAlertsState._();
 
   // layer 1: delete, 2: add ex cancel
   String title = '';
@@ -525,13 +525,13 @@ class newOnermAlerts extends StatefulWidget {
   dynamic sets;
   dynamic exercise;
   @override
-  NewOnermAlertsState createState() => _newOnermAlertsState._();
+  NewOnermAlertsState createState() => _NewOnermAlertsState._();
 }
 
-typedef NewOnermAlertsState = _newOnermAlertsState;
+typedef NewOnermAlertsState = _NewOnermAlertsState;
 
-class _newOnermAlertsState extends State<newOnermAlerts> {
-  _newOnermAlertsState._();
+class _NewOnermAlertsState extends State<newOnermAlerts> {
+  _NewOnermAlertsState._();
 
   Widget _closeNewOnermButton(dynamic context) {
     return SizedBox(
@@ -833,13 +833,13 @@ class setWeightAlert extends StatefulWidget {
   int pindex;
   int eindex;
   @override
-  SetWeightAlertState createState() => _setWeightAlertState._();
+  SetWeightAlertState createState() => _SetWeightAlertState._();
 }
 
-typedef SetWeightAlertState = _setWeightAlertState;
+typedef SetWeightAlertState = _SetWeightAlertState;
 
-class _setWeightAlertState extends State<setWeightAlert> {
-  _setWeightAlertState._();
+class _SetWeightAlertState extends State<setWeightAlert> {
+  _SetWeightAlertState._();
 
   dynamic _userProvider;
   dynamic _workoutProvider;
