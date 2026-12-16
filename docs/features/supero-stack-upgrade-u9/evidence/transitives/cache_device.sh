@@ -36,7 +36,9 @@ for phase in 0 1 2 3; do
   if [[ $phase = 0 ]]; then original=$identity; fi
   test "$identity" = "$original"
   guest logcat -c
-  guest shell am start -W -n "$pkg/.MainActivity" | grep -Fx 'Status: ok'
+  # This probe has no Flutter view. Require a new live PID and its phase-specific
+  # SQL receipt below, without waiting for a first display that may never occur.
+  guest shell am start -n "$pkg/.MainActivity"
   for attempt in {1..60}; do
     pid=$(guest shell pidof "$pkg" || true)
     if [[ "$pid" =~ ^[0-9]+$ ]]; then
