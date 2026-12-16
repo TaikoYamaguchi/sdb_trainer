@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/builder_plan examined ee1d0b29a47972a0814b4137ad1f282c8cc8a523. High inherited exposure in both images remains unqualified. Low replay drift risk in trial.py is detailed under testability. No unresolved plan blocker. Read-only Git, source, artifact and package-log checks. No signature re-fetch, fresh build, registry, Docker, scanner, service, DB, CI, provider or device execution. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for this Step 5 comparison only. Qualification and PR remain withheld pending the actual gates.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "U9 plan links evidence/builder-dec16/plan.md b7e8adfc1dcdcd1eb0084ca43abd17792d229fcd959c69a1c64798ea95eb1bb5. Verified both commits since 74ab01fdb2d30dd737eb2e22d6125f9155b0eef6 change only plan and control evidence. The merged total c3f4f16a0b470d5af50511d0b0e6aff677f2af381b0e9f6268c5a47a73897b85 and phase b2f31d3c67573f2d81de49627b67f97a510ae0f22f09efc88f0dc3e4de7cd178 match the spec.",
+        "Independent parsing found the complete ARM64 APT simulation sets of 47 and six packages. Slim closures 0a5f0db329081d7c33852239c042649b1d314fc9a106156c5e38b4e7729ccbf0 and 45180b84c27c152c85e8cbad3fcfb608d8352a995ca655bca7ca58816ce00957 include CPU-specific toolchains and rpcsvc-proto versions. AMD64 has 48 available binaries including libquadmath0. Full fallback 2593764551a9da458583c42083c32316a6711225773e4920f433ea413b0f1b4a covers Linux headers, glibc and unbound updates on both architectures."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "backend/Dockerfile lines 1–12 and scripts/u0_baseline.py lines 102–120 and 151–162 identify both stages and the staged hash gate. scripts/u9_freeze.py lines 41–69 binds the recipe, runner, locks, requirements and installed graph. Preserve the runtime stage, 103 selected distributions, pip and Admin 7.8.0 / HTTPX 0.28.1. Strict trial remains separate.",
+        "The plan requires independent stage mutations to replace the global substitution in scripts/tests/test_u9_freeze.py line 74 and a real stale runner mutation after the full base disappears. Native loads, ELF and RECORD differences, psycopg2, process tools and child supervision must be measured on new builds. No API, persistence, app lifecycle or UI change."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "control-negatives.json 445e2e4493273b853a9fbf416a70871d3e274043ed26355bf8a6459a0b0c52d4 matches the six source digests and 76 observations with no parent Docker or socket attempts. Repeat G0, verify Colima identity and headroom and require owned teardown and a private empty engine before service work.",
+        "Compare all scanner rows and image layers against the same database, separate runtime from builder and package absence from fixes, and retain unresolved header and vendor rows. Changed full fallback requires independent re-review. Inverse and real old/new/old reconciled writes cover backout. Preserve failed observations."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Independently matched each of 94 slim and 11 full downloads to package, version, architecture, decoded filename, APT SHA-256 and the reviewed pin sets. Both transcripts carry identical three InRelease hashes. slim4.log 2670531601c28c5ab441bce569f6a2fd679f7f7b1bfb720914a1690360b78ca1 and full3.log 870dab69620d56c9820fd31d307414a8314aaa202ccc1af930da2a12744a2224 match scratch.",
+        "The linked runtime and G7 protocols cover both 52-case PostgreSQL suites, fresh clients, API, recovery, observed worker outcomes, overlays, nine services and matched ABBA with 100 warmups and 300 samples per leg. Retain the 10% p95 and 0.1 pp error thresholds."
+      ],
+      "deductions": "Low, minus one. trial.py generates pin files from logs. A replay of vendor.sh discovers current candidates and could regenerate different files without detecting drift on its own. Reproduce in fresh scratch and compare all four generated files to the reviewed Git bytes before candidate use. All four matched in this review."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Builder-only comparison with explicit ARM64 execution and AMD64 availability limits. No scanner exception, metadata removal, production, deployment or merge. Independent candidate, changed evidence, correction and remote reviews and real CI remain required. Strict G1, G3, unassessed G7 and all field decisions remain open."
+      ],
+      "deductions": "None."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "570703780065295b2027187e94ea666de2f141beb9856d5e77087e1930cfbddf"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The discovery helper emits fresh pins without independently comparing them to the committed sets. Current transcripts and all four exact sets matched."
+  }
+}
