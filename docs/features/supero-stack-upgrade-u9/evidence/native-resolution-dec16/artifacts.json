@@ -1,0 +1,26 @@
+[
+  {
+    "digest": "sha256:bf683c50979625918d520bee5f1a886c79b9267d8e742e43782a0466285505b5",
+    "head": "a78c1a74b66a3e16505d28cef55a31cd6e59bac0",
+    "id": 17003325542,
+    "size_in_bytes": 3749
+  },
+  {
+    "digest": "sha256:8a7668afacdbb1ec26827b06ee4fd9c52a1ae505ff23e6e11b87d689353e8aba",
+    "head": "a78c1a74b66a3e16505d28cef55a31cd6e59bac0",
+    "id": 17003929454,
+    "size_in_bytes": 16276
+  },
+  {
+    "digest": "sha256:8d68a42173b1664a386e4105d7e5f736a64a32040581e96b37bd6a0dedf4f006",
+    "head": "a78c1a74b66a3e16505d28cef55a31cd6e59bac0",
+    "id": 17004451405,
+    "size_in_bytes": 9835
+  },
+  {
+    "digest": "sha256:904a7ad13c121c8b85552570b844842458b982563f7c9a5965cad72f85411761",
+    "head": "a78c1a74b66a3e16505d28cef55a31cd6e59bac0",
+    "id": 17004860671,
+    "size_in_bytes": 125237
+  }
+]

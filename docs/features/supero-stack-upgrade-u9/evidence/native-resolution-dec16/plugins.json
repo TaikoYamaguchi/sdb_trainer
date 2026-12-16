@@ -1,0 +1,1340 @@
+{
+  "checksums_sha256": "1c3101baa396a4a5c0b047ed8b9e4fd52514c91dbe65c96fc7aa6fe7483322a7",
+  "dependencies": [
+    {
+      "dependencies": [],
+      "name": "android_file_picker"
+    },
+    {
+      "dependencies": [],
+      "name": "device_info_plus"
+    },
+    {
+      "dependencies": [],
+      "name": "file_picker_darwin"
+    },
+    {
+      "dependencies": [],
+      "name": "file_picker_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "file_picker_web"
+    },
+    {
+      "dependencies": [],
+      "name": "file_selector_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "file_selector_macos"
+    },
+    {
+      "dependencies": [],
+      "name": "file_selector_windows"
+    },
+    {
+      "dependencies": [],
+      "name": "firebase_core_web"
+    },
+    {
+      "dependencies": [
+        "firebase_core_web"
+      ],
+      "name": "firebase_core"
+    },
+    {
+      "dependencies": [
+        "firebase_core",
+        "firebase_core_web"
+      ],
+      "name": "firebase_analytics_web"
+    },
+    {
+      "dependencies": [
+        "firebase_analytics_web",
+        "firebase_core"
+      ],
+      "name": "firebase_analytics"
+    },
+    {
+      "dependencies": [
+        "firebase_core",
+        "firebase_core_web"
+      ],
+      "name": "firebase_auth_web"
+    },
+    {
+      "dependencies": [
+        "firebase_auth_web",
+        "firebase_core"
+      ],
+      "name": "firebase_auth"
+    },
+    {
+      "dependencies": [
+        "firebase_core",
+        "firebase_core_web"
+      ],
+      "name": "firebase_messaging_web"
+    },
+    {
+      "dependencies": [
+        "firebase_core",
+        "firebase_messaging_web"
+      ],
+      "name": "firebase_messaging"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_email_sender_method_channel"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_keyboard_visibility_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_keyboard_visibility_macos"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_keyboard_visibility_web"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_keyboard_visibility_windows"
+    },
+    {
+      "dependencies": [
+        "flutter_keyboard_visibility_linux",
+        "flutter_keyboard_visibility_macos",
+        "flutter_keyboard_visibility_web",
+        "flutter_keyboard_visibility_windows"
+      ],
+      "name": "flutter_keyboard_visibility"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_local_notifications_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_local_notifications_web"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_local_notifications_windows"
+    },
+    {
+      "dependencies": [
+        "flutter_local_notifications_linux",
+        "flutter_local_notifications_windows",
+        "flutter_local_notifications_web"
+      ],
+      "name": "flutter_local_notifications"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_plugin_android_lifecycle"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_secure_storage_darwin"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_secure_storage_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "flutter_secure_storage_web"
+    },
+    {
+      "dependencies": [],
+      "name": "fluttertoast"
+    },
+    {
+      "dependencies": [],
+      "name": "google_sign_in_android"
+    },
+    {
+      "dependencies": [],
+      "name": "google_sign_in_ios"
+    },
+    {
+      "dependencies": [],
+      "name": "google_sign_in_web"
+    },
+    {
+      "dependencies": [
+        "google_sign_in_android",
+        "google_sign_in_ios",
+        "google_sign_in_web"
+      ],
+      "name": "google_sign_in"
+    },
+    {
+      "dependencies": [
+        "flutter_plugin_android_lifecycle"
+      ],
+      "name": "image_picker_android"
+    },
+    {
+      "dependencies": [],
+      "name": "image_picker_for_web"
+    },
+    {
+      "dependencies": [],
+      "name": "image_picker_ios"
+    },
+    {
+      "dependencies": [
+        "file_selector_linux"
+      ],
+      "name": "image_picker_linux"
+    },
+    {
+      "dependencies": [
+        "file_selector_macos"
+      ],
+      "name": "image_picker_macos"
+    },
+    {
+      "dependencies": [
+        "file_selector_windows"
+      ],
+      "name": "image_picker_windows"
+    },
+    {
+      "dependencies": [
+        "image_picker_android",
+        "image_picker_for_web",
+        "image_picker_ios",
+        "image_picker_linux",
+        "image_picker_macos",
+        "image_picker_windows"
+      ],
+      "name": "image_picker"
+    },
+    {
+      "dependencies": [],
+      "name": "in_app_review"
+    },
+    {
+      "dependencies": [],
+      "name": "jni"
+    },
+    {
+      "dependencies": [
+        "jni"
+      ],
+      "name": "jni_flutter"
+    },
+    {
+      "dependencies": [],
+      "name": "package_info_plus"
+    },
+    {
+      "dependencies": [
+        "jni",
+        "jni_flutter"
+      ],
+      "name": "path_provider_android"
+    },
+    {
+      "dependencies": [],
+      "name": "path_provider_foundation"
+    },
+    {
+      "dependencies": [],
+      "name": "path_provider_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "path_provider_windows"
+    },
+    {
+      "dependencies": [
+        "path_provider_android",
+        "path_provider_foundation",
+        "path_provider_linux",
+        "path_provider_windows"
+      ],
+      "name": "path_provider"
+    },
+    {
+      "dependencies": [
+        "path_provider"
+      ],
+      "name": "flutter_secure_storage_windows"
+    },
+    {
+      "dependencies": [
+        "flutter_secure_storage_darwin",
+        "flutter_secure_storage_linux",
+        "flutter_secure_storage_web",
+        "flutter_secure_storage_windows"
+      ],
+      "name": "flutter_secure_storage"
+    },
+    {
+      "dependencies": [],
+      "name": "permission_handler_android"
+    },
+    {
+      "dependencies": [],
+      "name": "permission_handler_apple"
+    },
+    {
+      "dependencies": [],
+      "name": "permission_handler_html"
+    },
+    {
+      "dependencies": [],
+      "name": "permission_handler_windows"
+    },
+    {
+      "dependencies": [
+        "permission_handler_android",
+        "permission_handler_apple",
+        "permission_handler_html",
+        "permission_handler_windows"
+      ],
+      "name": "permission_handler"
+    },
+    {
+      "dependencies": [
+        "jni"
+      ],
+      "name": "shared_preferences_android"
+    },
+    {
+      "dependencies": [],
+      "name": "shared_preferences_foundation"
+    },
+    {
+      "dependencies": [
+        "path_provider_linux"
+      ],
+      "name": "shared_preferences_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "shared_preferences_web"
+    },
+    {
+      "dependencies": [
+        "path_provider_windows"
+      ],
+      "name": "shared_preferences_windows"
+    },
+    {
+      "dependencies": [
+        "shared_preferences_android",
+        "shared_preferences_foundation",
+        "shared_preferences_linux",
+        "shared_preferences_web",
+        "shared_preferences_windows"
+      ],
+      "name": "shared_preferences"
+    },
+    {
+      "dependencies": [
+        "shared_preferences"
+      ],
+      "name": "kakao_flutter_sdk_common"
+    },
+    {
+      "dependencies": [
+        "shared_preferences",
+        "kakao_flutter_sdk_common"
+      ],
+      "name": "kakao_flutter_sdk_auth"
+    },
+    {
+      "dependencies": [],
+      "name": "sign_in_with_apple_web"
+    },
+    {
+      "dependencies": [
+        "sign_in_with_apple_web"
+      ],
+      "name": "sign_in_with_apple"
+    },
+    {
+      "dependencies": [],
+      "name": "sqflite_android"
+    },
+    {
+      "dependencies": [],
+      "name": "sqflite_darwin"
+    },
+    {
+      "dependencies": [
+        "sqflite_android",
+        "sqflite_darwin"
+      ],
+      "name": "sqflite"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_android"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_ios"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_linux"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_macos"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_web"
+    },
+    {
+      "dependencies": [],
+      "name": "url_launcher_windows"
+    },
+    {
+      "dependencies": [
+        "url_launcher_web",
+        "url_launcher_windows",
+        "url_launcher_linux"
+      ],
+      "name": "share_plus"
+    },
+    {
+      "dependencies": [
+        "url_launcher_android",
+        "url_launcher_ios",
+        "url_launcher_linux",
+        "url_launcher_macos",
+        "url_launcher_web",
+        "url_launcher_windows"
+      ],
+      "name": "url_launcher"
+    },
+    {
+      "dependencies": [
+        "url_launcher"
+      ],
+      "name": "flutter_email_sender_linux"
+    },
+    {
+      "dependencies": [
+        "url_launcher"
+      ],
+      "name": "flutter_email_sender_web"
+    },
+    {
+      "dependencies": [
+        "url_launcher"
+      ],
+      "name": "flutter_email_sender_windows"
+    },
+    {
+      "dependencies": [
+        "flutter_email_sender_linux",
+        "flutter_email_sender_method_channel",
+        "flutter_email_sender_web",
+        "flutter_email_sender_windows"
+      ],
+      "name": "flutter_email_sender"
+    },
+    {
+      "dependencies": [],
+      "name": "vibration"
+    },
+    {
+      "dependencies": [],
+      "name": "webview_flutter_android"
+    },
+    {
+      "dependencies": [],
+      "name": "webview_flutter_wkwebview"
+    },
+    {
+      "dependencies": [
+        "webview_flutter_android",
+        "webview_flutter_wkwebview"
+      ],
+      "name": "webview_flutter"
+    },
+    {
+      "dependencies": [
+        "webview_flutter_android",
+        "webview_flutter_wkwebview",
+        "webview_flutter"
+      ],
+      "name": "google_mobile_ads"
+    },
+    {
+      "dependencies": [],
+      "name": "windows_file_picker"
+    },
+    {
+      "dependencies": [
+        "android_file_picker",
+        "file_picker_darwin",
+        "file_picker_linux",
+        "windows_file_picker",
+        "file_picker_web"
+      ],
+      "name": "file_picker"
+    }
+  ],
+  "hosted_receipts": 233,
+  "package_graph_sha256": "6ac0915dc74ce4bb9fd3852d0342f261f370dee214957c380ea49867d14259ec",
+  "platforms": {
+    "android": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "android_file_picker",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "firebase_core",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_analytics",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_messaging",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_method_channel",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_plugin_android_lifecycle",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "fluttertoast",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "google_sign_in_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "flutter_plugin_android_lifecycle"
+        ],
+        "dev_dependency": false,
+        "name": "image_picker_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "in_app_review",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "jni",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "jni"
+        ],
+        "dev_dependency": false,
+        "name": "jni_flutter",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "kakao_flutter_sdk_common",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "kakao_flutter_sdk_common"
+        ],
+        "dev_dependency": false,
+        "name": "kakao_flutter_sdk_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "jni",
+          "jni_flutter"
+        ],
+        "dev_dependency": false,
+        "name": "path_provider_android",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "permission_handler_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "share_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "jni"
+        ],
+        "dev_dependency": false,
+        "name": "shared_preferences_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sign_in_with_apple",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sqflite_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "vibration",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "webview_flutter_android",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "webview_flutter_android"
+        ],
+        "dev_dependency": false,
+        "name": "google_mobile_ads",
+        "native_build": true
+      }
+    ],
+    "ios": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_picker_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "firebase_core",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_analytics",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_messaging",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_method_channel",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "fluttertoast",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "google_sign_in_ios",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "image_picker_ios",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "in_app_review",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "kakao_flutter_sdk_common",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "kakao_flutter_sdk_common"
+        ],
+        "dev_dependency": false,
+        "name": "kakao_flutter_sdk_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "path_provider_foundation",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "permission_handler_apple",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "share_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "shared_preferences_foundation",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sign_in_with_apple",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sqflite_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_ios",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "vibration",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "webview_flutter_wkwebview",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [
+          "webview_flutter_wkwebview"
+        ],
+        "dev_dependency": false,
+        "name": "google_mobile_ads",
+        "native_build": true
+      }
+    ],
+    "linux": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_picker_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_selector_linux",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage_linux",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "file_selector_linux"
+        ],
+        "dev_dependency": false,
+        "name": "image_picker_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "jni",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "path_provider_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [
+          "path_provider_linux"
+        ],
+        "dev_dependency": false,
+        "name": "shared_preferences_linux",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_linux",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "url_launcher_linux"
+        ],
+        "dev_dependency": false,
+        "name": "share_plus",
+        "native_build": false
+      }
+    ],
+    "macos": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_picker_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_selector_macos",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "firebase_core",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_analytics",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_messaging",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_method_channel",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility_macos",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "google_sign_in_ios",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [
+          "file_selector_macos"
+        ],
+        "dev_dependency": false,
+        "name": "image_picker_macos",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "in_app_review",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "path_provider_foundation",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "share_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "shared_preferences_foundation",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sign_in_with_apple",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sqflite_darwin",
+        "native_build": true,
+        "shared_darwin_source": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_macos",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "webview_flutter_wkwebview",
+        "native_build": true,
+        "shared_darwin_source": true
+      }
+    ],
+    "web": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_picker_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "firebase_core_web"
+      },
+      {
+        "dependencies": [
+          "firebase_core_web"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_analytics_web"
+      },
+      {
+        "dependencies": [
+          "firebase_core_web"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_auth_web"
+      },
+      {
+        "dependencies": [
+          "firebase_core_web"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_messaging_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "fluttertoast"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "google_sign_in_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "image_picker_for_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "permission_handler_html"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "shared_preferences_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "sign_in_with_apple_web"
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_web"
+      },
+      {
+        "dependencies": [
+          "url_launcher_web"
+        ],
+        "dev_dependency": false,
+        "name": "share_plus"
+      }
+    ],
+    "windows": [
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "device_info_plus",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "file_selector_windows",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "firebase_core",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "firebase_core"
+        ],
+        "dev_dependency": false,
+        "name": "firebase_auth",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_email_sender_windows",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_keyboard_visibility_windows",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_local_notifications_windows",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "flutter_secure_storage_windows",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "file_selector_windows"
+        ],
+        "dev_dependency": false,
+        "name": "image_picker_windows",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "jni",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "package_info_plus",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "path_provider_windows",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "permission_handler_windows",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "path_provider_windows"
+        ],
+        "dev_dependency": false,
+        "name": "shared_preferences_windows",
+        "native_build": false
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "url_launcher_windows",
+        "native_build": true
+      },
+      {
+        "dependencies": [
+          "url_launcher_windows"
+        ],
+        "dev_dependency": false,
+        "name": "share_plus",
+        "native_build": true
+      },
+      {
+        "dependencies": [],
+        "dev_dependency": false,
+        "name": "windows_file_picker",
+        "native_build": false
+      }
+    ]
+  },
+  "raw": {
+    "candidate": "836b7906391cc2ff31f62c8f99d02a64b82863587d55aea7406893f1e0d44db3",
+    "confirmed": "06bbdc5fbb9a7f2d1748eb61fd2e4ad1d4bb9e8c1934d4f4a2c4597f6e3db662"
+  }
+}
