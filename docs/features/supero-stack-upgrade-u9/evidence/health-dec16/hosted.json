@@ -1,0 +1,74 @@
+{
+  "id": 153349488031,
+  "name": "storage",
+  "workflow_name": "Supero U9 isolated iOS storage",
+  "head_sha": "50b9ddb9749ece7a92850bd51b38a87d91193d6f",
+  "head_branch": "agent/issue-14-supero-u9",
+  "run_id": 49776824591,
+  "run_attempt": 1,
+  "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49776824591/job/153349488031",
+  "conclusion": "failure",
+  "labels": [
+    "xcode-27"
+  ],
+  "started_at": "2026-12-16T10:49:11Z",
+  "completed_at": "2026-12-16T10:53:26Z",
+  "steps": [
+    [
+      "Set up job",
+      "success",
+      "2026-12-16T10:49:12Z",
+      "2026-12-16T10:49:12Z"
+    ],
+    [
+      "Admit only a fresh standard VM and the event revision",
+      "success",
+      "2026-12-16T10:49:12Z",
+      "2026-12-16T10:49:40Z"
+    ],
+    [
+      "Build and verify the storage-only simulator shell",
+      "success",
+      "2026-12-16T10:49:40Z",
+      "2026-12-16T10:52:59Z"
+    ],
+    [
+      "Check readiness, cold revocation and teardown on one new simulator",
+      "failure",
+      "2026-12-16T10:52:59Z",
+      "2026-12-16T10:53:12Z"
+    ],
+    [
+      "Complete job",
+      "success",
+      "2026-12-16T10:53:12Z",
+      "2026-12-16T10:53:17Z"
+    ]
+  ],
+  "log_sha256": "1571af106256bb6fb698f5e7b2795f533daa5a8dec7f3fc322772206244c6193",
+  "observations": [
+    "Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387",
+    "source 50b9ddb9749ece7a92850bd51b38a87d91193d6f",
+    "resources {\"free_bytes\": 48453406720, \"ram_bytes\": 7516192768, \"cpus\": 3, \"load\": [89.94775390625, 51.58544921875, 21.5703125]}",
+    "Xcode 27.2 27B52 simulator 27.2 CocoaPods 1.17.0 Flutter 3.50.3 Dart 3.14.3 493b58a7f990b9f69491a0116208c713946ece77 228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90",
+    "probe toolchain passed 50.19s",
+    "probe shell passed 40.28s",
+    "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+    "probe pub passed 2.85s",
+    "verified storage pod 10.0.0 46e401699982ee74142909676535e0f6a7321e58 fcd3b3f0d4fe01ba84cb506cef3fb0bf631e965ff10f68a5c4bbf99a53de76dd",
+    "probe pods passed 1.84s",
+    "probe build passed 100.09s",
+    "verified 45 package identities, local 51, Darwin 0.4.3, sole storage registration de6ec155f5e687ecf133e9b97dfec7646e5458e1ef02f32fe55ae7fa13e039fc",
+    "verified storage pod 10.0.0 46e401699982ee74142909676535e0f6a7321e58 fcd3b3f0d4fe01ba84cb506cef3fb0bf631e965ff10f68a5c4bbf99a53de76dd",
+    "verified dev.supero.storageprobe arm64 simulator minimum 15.0 f6ac543811a04bbf1db7618ab1cd7f69d0d1dea821b3fe631f215456b1de4189",
+    "probe parity passed 3.82s",
+    "resources {\"free_bytes\": 45329883136, \"ram_bytes\": 7516192768, \"cpus\": 3, \"load\": [13.79248046875, 31.470703125, 19.1748046875]}",
+    "probe cpu passed 5.55s",
+    "probe pressure passed 0.01s",
+    "probe disk passed 0.00s",
+    "health {\"cpus\": 3, \"idle_pct\": 3.89, \"load1\": 13.08837890625, \"pressure\": 1, \"free_min\": 45330329600, \"sample\": 1, \"streak\": 0, \"seconds\": 5.56}",
+    "probe cpu failed 5.71s",
+    "probe admission failed 11.27s",
+    "probe measurement failed 11.27s"
+  ]
+}

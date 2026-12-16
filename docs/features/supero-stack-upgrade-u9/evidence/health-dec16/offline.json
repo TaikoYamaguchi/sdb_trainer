@@ -1,0 +1,142 @@
+{
+  "base": "f0f9f48e1f58e43b5c111f3147b466f5ce73da85",
+  "revision": "50b9ddb9749ece7a92850bd51b38a87d91193d6f",
+  "parent": "e608df5d64272158b2417dcaaf8a24051dd296c5",
+  "inverse": "78ea0ea95c7e964b87eb74d46e0e3afa3f899012",
+  "files": {
+    "docs/features/supero-stack-upgrade-u9/evidence/health-dec16/control.md": "6f146692c04023243771891fe28a2e8feec84cdf9d561e1666b9d5a6dc0e637a",
+    "docs/features/supero-stack-upgrade-u9/evidence/health-dec16/plan-review.json": "ce76f60760215fb7ffef61a9cf6ad5b0eef2d01a7e40ef2c04daef97b78a6503",
+    "docs/features/supero-stack-upgrade-u9/evidence/health-dec16/plan.md": "18e0512dc61f8c52ace6435e6ace0b3f789b6fbdd0018ad51f647c94fc8a32bb",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/device.py": "25e05e46bc429a350c5448ce1e86f35e2e8b048a8b9e7310b6a267467ccf924b",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/test_device.py": "176b510f190957b52f7e3013fc0412c16f3bf7ca6c50beeedb0c522d341c81bf",
+    "docs/features/supero-stack-upgrade-u9/plan-validation.yaml": "ce76f60760215fb7ffef61a9cf6ad5b0eef2d01a7e40ef2c04daef97b78a6503",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "121bdda9becf8e25c16d4b7f6776b1c1ff0958895c01572a2071911f8ade49af"
+  },
+  "observations": {
+    "cases": {
+      "sha256": "277851279135c591359ac30ba814e38b98dfe8c14bd21dd1c42edea8744657bf",
+      "exit": 0,
+      "lines": [
+        "test_bad_list (__main__.Admission.test_bad_list) ... ok",
+        "test_busy (__main__.Admission.test_busy) ... ok",
+        "test_cpus (__main__.Admission.test_cpus) ... ok",
+        "test_critical (__main__.Admission.test_critical) ... ok",
+        "test_deadline (__main__.Admission.test_deadline) ... ok",
+        "test_duplicate (__main__.Admission.test_duplicate) ... ok",
+        "test_duplicate_field (__main__.Admission.test_duplicate_field) ... ok",
+        "test_empty (__main__.Admission.test_empty) ... ok",
+        "test_error (__main__.Admission.test_error) ... ok",
+        "test_final_deadline (__main__.Admission.test_final_deadline) ... ok",
+        "test_home (__main__.Admission.test_home) ... ok",
+        "test_late (__main__.Admission.test_late) ... ok",
+        "test_late_pressure (__main__.Admission.test_late_pressure) ... ok",
+        "test_list_timeout (__main__.Admission.test_list_timeout) ... ok",
+        "test_load (__main__.Admission.test_load) ... ok",
+        "test_malformed (__main__.Admission.test_malformed) ... ok",
+        "test_missing (__main__.Admission.test_missing) ... ok",
+        "test_nan (__main__.Admission.test_nan) ... ok",
+        "test_runtime (__main__.Admission.test_runtime) ... ok",
+        "test_shape (__main__.Admission.test_shape) ... ok",
+        "test_short (__main__.Admission.test_short) ... ok",
+        "test_single (__main__.Admission.test_single) ... ok",
+        "test_slow_list (__main__.Admission.test_slow_list) ... ok",
+        "test_timeout (__main__.Admission.test_timeout) ... ok",
+        "test_transient (__main__.Admission.test_transient) ... ok",
+        "test_unknown (__main__.Admission.test_unknown) ... ok",
+        "test_warning (__main__.Admission.test_warning) ... ok",
+        "test_workspace (__main__.Admission.test_workspace) ... ok",
+        "test_boot (__main__.Lifecycle.test_boot) ... ok",
+        "test_bootstatus (__main__.Lifecycle.test_bootstatus) ... ok",
+        "test_delete (__main__.Lifecycle.test_delete) ... ok",
+        "test_existing (__main__.Lifecycle.test_existing) ... ok",
+        "test_failure_recover (__main__.Lifecycle.test_failure_recover) ... ok",
+        "test_failure_seed (__main__.Lifecycle.test_failure_seed) ... ok",
+        "test_foreign (__main__.Lifecycle.test_foreign) ... ok",
+        "test_install (__main__.Lifecycle.test_install) ... ok",
+        "test_invalid (__main__.Lifecycle.test_invalid) ... ok",
+        "test_missing (__main__.Lifecycle.test_missing) ... ok",
+        "test_path (__main__.Lifecycle.test_path) ... ok",
+        "test_premature (__main__.Lifecycle.test_premature) ... ok",
+        "test_retained (__main__.Lifecycle.test_retained) ... ok",
+        "test_reused (__main__.Lifecycle.test_reused) ... ok",
+        "test_shutdown (__main__.Lifecycle.test_shutdown) ... ok",
+        "test_stale (__main__.Lifecycle.test_stale) ... ok",
+        "test_still_booted (__main__.Lifecycle.test_still_booted) ... ok",
+        "test_success (__main__.Lifecycle.test_success) ... ok",
+        "test_terminate (__main__.Lifecycle.test_terminate) ... ok",
+        "test_unready (__main__.Lifecycle.test_unready) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 48 tests in 0.050s",
+        "",
+        "OK"
+      ]
+    },
+    "neg6": {
+      "sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "exit": 0,
+      "lines": [
+        "G0: existing 58 and six U6 preconnection rejections passed"
+      ]
+    },
+    "neg8": {
+      "sha256": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "exit": 0,
+      "lines": [
+        "12 preconnection refusals"
+      ]
+    },
+    "checker": {
+      "sha256": "3431f30e3b401ef777064c9cdfe705f3698341c6d9cda4464a588a9cdb7cc933",
+      "exit": 0,
+      "lines": [
+        "...........",
+        "----------------------------------------------------------------------",
+        "Ran 11 tests in 0.051s",
+        "",
+        "OK"
+      ]
+    },
+    "gate": {
+      "sha256": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf",
+      "exit": 1,
+      "lines": [
+        "U9 qualification withheld",
+        "candidate changed",
+        "independent qualification pending",
+        "G1/all-latest FAIL",
+        "G3/analyzer FAIL",
+        "G3/ios-signed-archive BLOCKED",
+        "G4/android-old-new BLOCKED",
+        "G4/clear-logout-retry BLOCKED",
+        "G4/identity-assurance BLOCKED",
+        "G4/ios-old-new BLOCKED",
+        "G4/real-oauth BLOCKED",
+        "G4/real-push BLOCKED",
+        "G5/representative-recovery BLOCKED",
+        "G7/advisories BLOCKED",
+        "G7/old-client-backout BLOCKED",
+        "G7/operational-checklist BLOCKED",
+        "G7/representative-load BLOCKED",
+        "auxiliary/usage-and-qualification BLOCKED"
+      ]
+    },
+    "inputs": {
+      "sha256": "245b6d6dc66f6210440f344105be3d3b63c7757e727f6daf3b1b2c46a2334546",
+      "exit": 0,
+      "lines": [
+        "Matched {'sources': 8, 'local': 51, 'darwin': 9}",
+        "flutter 95f64d77e0a6db07d791293dcf02fa9706f68ba3",
+        "third_party/flutter_secure_storage d1675153ead4c821370d9a318e5398af565b75a7",
+        ".github/workflows 3f6b597338dfe2c7ba89d7929fa56d72032d371e"
+      ]
+    },
+    "inverse": {
+      "sha256": "0f30bafc123244f2148d1df711fa00af3a0c732a8c38111a6c78eafed97dbe24",
+      "exit": 0,
+      "lines": [
+        "78ea0ea95c7e964b87eb74d46e0e3afa3f899012"
+      ]
+    }
+  }
+}

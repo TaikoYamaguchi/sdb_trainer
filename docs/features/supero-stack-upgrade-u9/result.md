@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 16 runner health.** The [single fresh VM comparison](evidence/health-dec16/result.md) passed the isolated build. Idle CPU was 3.89% with load 13.09 on three CPUs. The second CPU probe failed for an unknown reason. Admission stopped before any driver inventory or device creation. No Keychain result or new cleanup obligation. Prior U3 disposal remains unconfirmed. U9 qualification still fails.
+
 **December 16 isolated iOS measurement.** The [storage-only shell](evidence/isolated-dec16/result.md) built and verified the locked Darwin plugin on a new hosted VM. After bootstatus succeeded, the ownership and Booted state check timed out before installation. Neither launch ran. Shutdown and deletion were confirmed for the new simulator only. Earlier disposal remains unconfirmed. Native erasure, physical G4 and U9 qualification remain blocked.
 
 **December 16 iOS logout.** The [interrupted-clear comparison](evidence/clear-dec16/result.md) reproduced stale legacy account values across retry and restart. The scoped change passed 74 Flutter cases and five fresh-process checks. G3 remains at 194 infos. Android emulator checks passed. [Three iOS attempts](evidence/clear-dec16/hosted.md) failed before the Keychain check. Last simulator cleanup is unconfirmed. Physical behavior, signed upgrades and U9 remain open.

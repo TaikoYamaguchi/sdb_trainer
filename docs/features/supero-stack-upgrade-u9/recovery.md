@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 runner admission
+
+[Admission failed](evidence/health-dec16/result.md) before simulator creation. There is no new simulator or app state to remove. Do not retry, extend deadlines or contact earlier resources. Keep the unconfirmed U3 disposal separate. A further attempt requires separate scope, independent review and a concrete remedy for the missing CPU evidence. Preserve the fail-closed check, real locked plugin, both process receipts and verified cleanup as requirements.
+
+For an offline backout, reverse only the device.py and test_device.py diff from e608df5d64272158b2417dcaaf8a24051dd296c5 to 50b9ddb9749ece7a92850bd51b38a87d91193d6f in an isolated index at the latter revision. The [rehearsal](evidence/health-dec16/commands.md) restored parent tree 78ea0ea95c7e964b87eb74d46e0e3afa3f899012. Retain the evidence. Do not push that reversal to the watched branch because it would run the unguarded fixture. No app, workflow or production reversal is required.
+
 ## December 16 storage-only shell
 
 The [isolated measurement](evidence/isolated-dec16/result.md) stopped before installation at the post-boot inventory check. The new simulator was confirmed shut down and absent after deletion. Leave it and the earlier hosted resources untouched. Prior disposal remains unconfirmed. Preserve both failures. Do not retry on unchanged evidence or extend these timeouts. Before another measurement establish a concrete runner remedy or a verified healthy fresh standard hosted environment. Require independent review, new ownership, successful readiness, both process receipts and confirmed cleanup. A simulator cannot replace signed physical upgrade evidence.

@@ -1,0 +1,16 @@
+# Fresh runner rejected before simulator creation
+
+**G4 remains blocked.** The single [hosted comparison](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49776824591/job/153349488031) on 50b9ddb9749ece7a92850bd51b38a87d91193d6f stopped during CPU sampling. The driver never called simulator inventory or creation. No new simulator needed disposal. The previous isolated job confirmed its own deletion. The earlier U3 disposal remains unconfirmed.
+
+| Boundary | Evidence |
+| --- | --- |
+| Build | The standard xcode-27 ARM64 VM had 3 CPUs and 7 GiB. Flutter 3.50.3, Dart 3.14.3, Xcode 27.2 27B52, simulator SDK 27.2 and CocoaPods 1.17.0 passed the unchanged checks. The same 45 package identities, 51 local files, Darwin 0.4.3, storage pod 10.0.0, registration and lock checks passed. Compilation took 100.09 seconds. The new Runner binary digest differs from the prior build. No binary reproducibility claim. |
+| First round | One-minute load was 89.95 before build and 13.79 before sampling. Over the first measured interval, idle CPU was 3.89% against the 40% minimum. Load was 13.09 against the 4.5 ceiling. Pressure was normal and minimum free space was 45,330,329,600 bytes. No inventory was eligible. Streak zero. |
+| Second round | CPU stage failed after 5.71 seconds. The stage reported failure, not a timeout. No second metric set was emitted. The sanitized log cannot distinguish command failure, parsing or another CPU-stage validation error. Admission failed after 11.27 seconds. No repeated command or additional attempt. |
+| Native behavior | Zero driver inventory, creation, boot, installation or launch calls. No seed or recovery receipt. Keychain persistence, cold restore, verifier count, settings, workout, re-entry and logout remain unobserved. The storage-only shell lacks full app assets, other plugins, APS and Apple sign-in entitlements, signing identity and physical upgrade history. |
+
+[Hosted receipt](hosted.json) · [Control](control.md) · [Thresholds](plan.md) · [Commands and exclusions](commands.md) · [Offline results and published candidate review](local-review.md) · [Recovery](../../recovery.md)
+
+The updated driver requires three consecutive acceptable rounds and uses the last inventory for UUID exclusion. It reports aggregate durations and outcomes and omits simulator identifiers. The earlier 90-second post-boot inventory failure has no established cause. This run cannot show whether the gate improves post-boot behavior. Preserve both observations. Before any separately authorized future comparison, distinguish CPU read failure from format or validation failure using safe categorical diagnostics and offline fixtures. Do not infer a parser defect or retry based on timing alone.
+
+[U9 qualification](qualification.json) failed with the original 18 decision lines. Strict G1 and G3 analyzer still fail. Firebase Admin 7.8.0 with HTTPX 0.28.1 remains the engineering pair. Independent integrated acceptance, signed archive, physical cohorts, identity, real test OAuth and push, representative G5 recovery against approved loss, recovery and write-interruption limits, G7 advisories, backout, checklist, matched staging load and auxiliary use or supported exclusion remain open. No PR, waiver, release, deployment or merge.
