@@ -1,5 +1,13 @@
 # Qualification and rollback handoff
 
+## December 16 Uvicorn backout
+
+Keep 54dc721fd911bc3b068bcbe5d5f832781fb34ba6 and 4beb456207f799b01322cca9e791cfafbe5ad84d together. The first changes the wheel and U0 guards. The second binds the freeze. An intermediate checkout alone is insufficient for the gate.
+
+1. If HTTP selection, lifecycle, health, writes, notification effects or load regress, stop admission to the owned fixture. Capture its exact image, acknowledged writes and attempt journal, then drain inflight work before switching versions. Preserve pending intents and spent slots. Never replay an ambiguous external effect solely to reconcile a missing reply.
+2. In an isolated index at 4beb4562 reverse the [six files](evidence/uvicorn-dec16/product.sha256) since 5131e5c1fb097ee5e053cc8361a511e96455226d as one change. The [inverse rehearsal](evidence/uvicorn-dec16/graph.tar.gz) restored tree 97cfa5abf064c834218751b8fd9c0261014964d5 and all six predecessor freeze tests passed. Keep the dated evidence separately. Verify the 0.57.0 wheel b43db6f4fd31710c256e4f026f06c04a3a299e41941894a5ceba3b96c137e374, old runner checksums and builder-dec16 receipt e327a48b3489c820ac8c2f4d2d0e64da74835adef682d56c7f5263a5020c638c. There is no schema or service configuration change.
+3. Repeat G0, compare the reconstructed predecessor with the [clean control](evidence/uvicorn-dec16/regression.md), and exercise loopback health, reload and graceful shutdown. Compare all acknowledged rows and client reads, stored media, broker outcomes, attempt slots and actual receiver counts through backout. Block on any mismatch or unverified recovery target. Preserve the prior Nginx harness correction. This is a synthetic procedure only. Real changes require a separately approved target, backups, capacity, recovery objectives and current authorization.
+
 ## December 16 CPU measurement
 
 The [single comparison](evidence/cpu-dec16/result.md) exhausted all 30 rounds with zero eligible samples. No device was created. Leave prior resources untouched. Do not retry for timing or load alone. Further measurement needs separately authorized, independently reviewed runner capacity evidence with the same safety requirements. Require both cold process receipts and confirmed teardown. Physical qualification remains separate.
