@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 16 qualification at 941d3258 remains blocked.** The [34-group comparison](evidence/matrix-dec16/result.md) locates all 65 historical Flutter IDs across two runs and separates 13 additional clear cases. It preserves the old matrix and review. Strict G1 and default analysis fail, 13 groups remain blocked and no previous approval transfers. [Member comparisons](evidence/matrix-dec16/comparison.json) · [Replay and rollback](evidence/matrix-dec16/commands.md)
+
 **December 16 Android Maven reuse.** Both update and both forward-fix jobs passed on a00c3acd with no logged 429 or throttle retry. The [four hosted results](evidence/maven-dec16/result.md) cover synthetic Android API 30 only. Strict G1, G3 and 13 blocked groups still withhold qualification. [Backout](recovery.md)
 
 **December 16 Flutter image cache.** [Three package updates](evidence/image-cache-dec16/result.md) preserved all library sources, 74 ordinary tests and the 194 analyzer infos. [Hosted results](evidence/image-cache-dec16/hosted.md) show Android release, SQLite backout and the GCM update passed. Three prior-app builds hit HTTP 429. Both iOS builds passed and U3 refused device creation. G1, G3 and the remaining qualification requirements still block a PR. [Rollback](recovery.md) keeps the guard in force.
