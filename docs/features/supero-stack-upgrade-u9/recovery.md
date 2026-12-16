@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 iOS sign-out recovery
+
+Keep protected UI closed on a storage error. Retry account restoration after storage becomes available. Confirm a revoked record, both legacy fields absent, no verifier call and intact settings and workout state before re-entry. Never log field values, clear all storage or overwrite a newer account. If ownership changes, stop the stale operation. An interruption before revocation was committed needs a separate investigation.
+
+For a source backout, reverse the six-file product change 201a4ebb11976b3f8fdeb006b0b0e30eeff1ea74 as one unit, retaining the [recorded evidence](evidence/clear-dec16/commands.md). Its isolated inverse restored the exact parent tree. The predecessor reproduced incomplete erasure. Keep affected installations closed and use a separately verified same-signer forward fix. Require physical upgrade, cold restart, failed clear, successful retry and re-login evidence with generated test accounts before field approval. No downgrade, signing or rollout is authorized.
+
 ## December 16 rehearsal backout
 
 This correction affects the synthetic ELK writer only. Stop the rehearsal, retain its receipt and verify removal by ID and label. Preserve resources with uncertain ownership. There is no application, data, image or production configuration change to reverse.

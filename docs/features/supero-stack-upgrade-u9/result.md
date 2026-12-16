@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 16 iOS logout.** The [interrupted-clear comparison](evidence/clear-dec16/result.md) reproduced stale legacy account values across retry and restart. The scoped change passed 74 Flutter cases and five fresh-process checks. G3 remains at 194 infos. Physical Keychain behavior, signed upgrades and U9 qualification remain open.
+
 **December 16 Nginx rehearsal.** The [G6 replay](evidence/nginx-dec16/result.md) verified one 404 with transport exit zero at each fixture stage. The forced delay reproduced a possible startup race. The historical cause remains unknown. Document counts stayed at 4 legacy, 14 target, 14 rollback and 15 after admission. The pinned nine-service run accepted three synthetic notifications and left an empty engine. Overall qualification remains blocked.
 
 **December 16 build stage.** The [builder comparison](evidence/builder-dec16/result.md) supersedes the full builder inventory below. The slim builder retains 2 Critical and 86 High rows. Runtime remains at 61 High and zero Critical. [PG and client regression](evidence/builder-dec16/regression.md), [worker observations](evidence/builder-dec16/workers.md) and [joined replay and load](evidence/builder-dec16/integration.md) cover the isolated ARM64 fixtures. The legacy Nginx failure remains recorded. G1 and G3 fail and 13 groups remain blocked. Qualification is withheld.
