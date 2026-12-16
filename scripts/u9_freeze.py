@@ -29,9 +29,15 @@ def canonical(name):
     return re.sub("[-_.]+", "-", name).lower()
 
 
+# The reviewed image receipt also pins transitive versions, ABI and installed file hashes.
+PYTHON_RECEIPT_SHA256 = "471be2d6ed450cbc71b693c677f5f50aaf8ef4f8efc09f5a6920ce6d9b60f1b4"
+
+
 def deployed_python():
-    path = DOC / "server-dec12/python-freeze.json"
+    path = DOC / "server-dec16/python-freeze.json"
     raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PYTHON_RECEIPT_SHA256:
+        raise ValueError("The Python inventory differs from the reviewed image receipt")
     snapshot = json.loads(raw)
     requirements = (ROOT / "backend/requirements.txt").read_bytes()
     dockerfile = (ROOT / "backend/Dockerfile").read_bytes()
@@ -59,10 +65,10 @@ def deployed_python():
 
 
 def main():
+    python, python_source = deployed_python()
     lock = yaml(ROOT / "flutter/pubspec.lock")["packages"]
     pods = yaml(ROOT / "flutter/ios/Podfile.lock")
     old = json.loads((U0 / "direct-registry.json").read_text())
-    python, python_source = deployed_python()
     hosted = {n: p["version"] for n, p in lock.items() if p["source"] == "hosted"}
     js = {p["name"]: p["version"] for p in json.loads((U0 / "package-audit.json").read_text())["packages"]
           if p["ecosystem"] == "npm"}
