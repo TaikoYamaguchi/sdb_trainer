@@ -1,6 +1,7 @@
 """Hosted-only, one newly created simulator. Never select a default device."""
 from contextlib import contextmanager
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -52,16 +53,92 @@ def sim(*args, **options):
         return run("xcrun", "simctl", *args, **options)
 
 
-def inventory():
-    devices = json.loads(sim("list", "devices", "--json"))["devices"]
+def inventory(timeout=90):
+    def unique(pairs):
+        fields = dict(pairs)
+        require(len(fields) == len(pairs), "duplicate inventory field")
+        return fields
+
+    raw = sim("list", "devices", "--json", timeout=timeout)
+    devices = json.loads(raw, object_pairs_hook=unique)["devices"]
+    require(isinstance(devices, dict) and RUNTIME in devices, "missing simulator runtime")
     found = {}
     for runtime, rows in devices.items():
+        require(isinstance(rows, list), "invalid inventory")
         for row in rows:
             key = str(uuid.UUID(row["udid"])).upper()
             require(key not in found, "ambiguous inventory")
             found[key] = (runtime, row)
-    require(RUNTIME in devices, "missing simulator runtime")
     return found
+
+
+def window(start, limit, deadline):
+    remaining = min(start + limit, deadline) - time.monotonic()
+    require(remaining > 0, "health deadline")
+    return remaining
+
+
+def cpu_idle(output):
+    # Only the second aggregate reflects the measured interval.
+    lines = [line.strip() for line in output.splitlines() if line.startswith("CPU usage:")]
+    require(len(lines) == 2, "missing CPU interval")
+    number = r"([0-9]+(?:\.[0-9]+)?)%"
+    match = re.fullmatch(rf"CPU usage:\s+{number} user,\s+{number} sys,\s+{number} idle", lines[1])
+    require(match, "invalid CPU interval")
+    values = [float(n) for n in match.groups()]
+    require(max(values) <= 100 and abs(sum(values) - 100) <= 0.1, "invalid CPU totals")
+    return values[2]
+
+
+def sample(deadline):
+    start = time.monotonic()
+    with stage("cpu"):
+        output = run("/usr/bin/top", "-l", "2", "-s", "5", "-n", "0",
+                     env=dict(os.environ, LC_ALL="C"), timeout=window(start, 10, deadline))
+        idle = cpu_idle(output)
+        require(time.monotonic() - start >= 5, "short CPU interval")
+        window(start, 10, deadline)
+        cpus, load = os.cpu_count(), os.getloadavg()[0]
+        require(type(cpus) is int and cpus >= 3 and math.isfinite(load) and load >= 0,
+                "invalid capacity")
+    with stage("pressure"):
+        check = time.monotonic()
+        level = run("/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level",
+                    timeout=window(check, 3, deadline))
+        window(check, 3, deadline)
+        require(level in ("1", "2", "4"), "invalid pressure")
+    with stage("disk"):
+        spaces = [shutil.disk_usage(path).free for path in (".", Path.home())]
+        require(all(type(n) is int and n >= 0 for n in spaces), "invalid disk sample")
+    return dict(cpus=cpus, idle_pct=idle, load1=load, pressure=int(level), free_min=min(spaces))
+
+
+def preflight():
+    deadline = time.monotonic() + 180
+    streak = 0
+    for index in range(1, 31):
+        start = time.monotonic()
+        metrics = sample(deadline)
+        ready = (metrics["idle_pct"] >= 40 and metrics["load1"] <= 1.5 * metrics["cpus"]
+                 and metrics["pressure"] == 1 and metrics["free_min"] >= 16 * 2**30)
+        if ready:
+            check = time.monotonic()
+            try:
+                before = inventory(timeout=window(check, 5, deadline))
+                window(check, 5, deadline)
+            except Exception:
+                print("health", json.dumps(dict(metrics, sample=index, inventory="blocked",
+                                                seconds=round(time.monotonic() - start, 3))), flush=True)
+                raise
+            streak += 1
+        else:
+            streak = 0
+        print("health", json.dumps(dict(metrics, sample=index, streak=streak,
+                                        seconds=round(time.monotonic() - start, 3))), flush=True)
+        require(time.monotonic() < deadline, "health deadline")
+        if streak == 3:
+            return before
+    raise RuntimeError("insufficient sustained headroom")
 
 
 def check_owner(device, name):
@@ -107,11 +184,11 @@ def launches(device):
 
 
 def measure():
-    before = inventory()
+    with stage("admission"):
+        before = preflight()
     name = "U9-" + uuid.uuid4().hex
     device = str(uuid.UUID(sim("create", name, MODEL, RUNTIME))).upper()
     require(device not in before, "preexisting device")
-    print("new simulator", device, flush=True)
     try:
         with stage("readiness"):
             require(check_owner(device, name) == "Shutdown", "unexpected initial state")
@@ -136,5 +213,9 @@ if __name__ == "__main__":
     require(os.environ.get("RUNNER_ENVIRONMENT") == "github-hosted" and
             os.environ.get("GITHUB_RUN_ATTEMPT") == "1", "hosted first attempt only")
     resources()
-    with stage("measurement"):
-        measure()
+    try:
+        with stage("measurement"):
+            measure()
+    except Exception:
+        # Exceptions can contain identifiers, command arguments or raw device data.
+        raise SystemExit("measurement blocked") from None
