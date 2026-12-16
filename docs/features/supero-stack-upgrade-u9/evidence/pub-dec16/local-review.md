@@ -1,0 +1,10 @@
+# Independent local evidence review
+
+Session `/root/pub_evidence` approved the corrected evidence at 67ef59ade7f708a9403b83f0ccea6fab0b027932 for 2c1c59680050bef90c23f7c971d8cbdcefd2d8a5. No remaining local evidence blocker.
+
+1. Release blocked. [Qualification job 153095208398](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49700152588/job/153095208398) matched the local G1 and G3 failures and 13 blocked groups. Log SHA-256 7a0b7b53b9d546e0c6ba17f1743b06b82dfe946b72f221ca1b034c8e98bbc924. Native, publication and field checks remain separate.
+2. Low, resolved. The first report at 3ad515d8 described 340 HTTP requests. The reviewer verified the [correction](result.md) at fe7e0f59eaca1194246c76cdb8efca6ec8d00594cc6caa4c6154d390cf1d46de against one batch with 233 Pub, 104 PyPI and three npm queries.
+3. Reconciled all 501 indexed members and 626 files on each of eleven projections. Local archive 157f4f67d126b20cd960a59735ca68946ba1ef7c87ce63d6bfb06382fbf2ae9a and expanded archive a420de762e6705bf8b0fcb01029c84260684f4102dfeca03889d3781f8e466f9 match scratch. Confirmed 194 unchanged diagnostic tuples and all 61 original passes in the three primary runs. All 53 expanded groups matched previous raw case multisets with 653 executions, 639 distinct file and name pairs and no skips. Both focused runs passed 14 cases per revision. The background SDK test showed two registration calls on the candidate and a failed assertion with one on the inverse. Verified default picker, provider cleanup, analytics and SVG checks.
+4. Checked the exact patch and inverse tree from [product review](product-review.md), Pod lock, all 25 public Pod responses, seven constraints and platform registrations.
+
+Correctness 30, contracts 25, failure handling 20, testability 15 and scope 10. Final score 100/100 after correction. No remaining deductions. Read-only Git, archives, source, scratch, events and hosted qualification log comparisons. No independent Flutter execution, native build, provider, database or field testing.
