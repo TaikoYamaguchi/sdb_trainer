@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 16 Uvicorn 0.58.0.** [The controlled comparison](evidence/uvicorn-dec16/result.md) preserved h11 and asyncio, HTTP reload, client writes, database recovery, worker outcomes and joined rollback. Synthetic p95 rose 3.894% with zero errors. Strict HTTPX resolution and the default analyzer still fail. Keep the 13 blocked groups and overall qualification open. [Commands](evidence/uvicorn-dec16/commands.md) · [Recovery](recovery.md)
+
 **December 16 CPU correction.** [All 30 new intervals](evidence/cpu-dec16/result.md) decoded. The VM remained below 40% idle and above the load ceiling throughout. Admission stopped before simulator inventory or creation. No Keychain or device result. Earlier U3 disposal remains unknown. G4 and U9 are blocked.
 
 **December 16 runner health.** The [single fresh VM comparison](evidence/health-dec16/result.md) passed the isolated build. Idle CPU was 3.89% with load 13.09 on three CPUs. The second CPU probe failed for an unknown reason. Admission stopped before any driver inventory or device creation. No Keychain result or new cleanup obligation. Prior U3 disposal remains unconfirmed. U9 qualification still fails.
