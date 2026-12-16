@@ -30,11 +30,11 @@ def canonical(name):
 
 
 # The reviewed image receipt also pins transitive versions, ABI and installed file hashes.
-PYTHON_RECEIPT_SHA256 = "dcef85ffaff294fb3631a65983baf281a6ed3b95c84282b0ab255319c5a0cec4"
+PYTHON_RECEIPT_SHA256 = "e327a48b3489c820ac8c2f4d2d0e64da74835adef682d56c7f5263a5020c638c"
 
 
 def deployed_python():
-    path = DOC / "runtime-dec16/python-freeze.json"
+    path = DOC / "builder-dec16/python-freeze.json"
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PYTHON_RECEIPT_SHA256:
         raise ValueError("The Python inventory differs from the reviewed image receipt")

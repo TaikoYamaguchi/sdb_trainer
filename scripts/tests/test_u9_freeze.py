@@ -23,9 +23,9 @@ class InventoryTests(unittest.TestCase):
             shutil.copyfile(freeze.ROOT / "backend" / name, root / "backend" / name)
         (root / "scripts").mkdir()
         shutil.copyfile(freeze.ROOT / "scripts/u0_baseline.py", root / "scripts/u0_baseline.py")
-        self.receipt = root / "runtime-dec16/python-freeze.json"
+        self.receipt = root / "builder-dec16/python-freeze.json"
         self.receipt.parent.mkdir()
-        shutil.copyfile(freeze.DOC / "runtime-dec16/python-freeze.json", self.receipt)
+        shutil.copyfile(freeze.DOC / "builder-dec16/python-freeze.json", self.receipt)
         self.enterContext(patch.multiple(freeze, ROOT=root, DOC=root))
 
     def test_current(self):
@@ -68,10 +68,16 @@ class InventoryTests(unittest.TestCase):
     def test_only_reviewed_stages_can_build(self):
         path = freeze.ROOT / "backend/Dockerfile"
         recipe = path.read_text()
-        for image in (baseline.BUILDER_IMAGE, baseline.PYTHON_IMAGE, None):
-            with self.subTest(stage=image):
-                replacement = "python:3.15.3@sha256:" + "0" * 64
-                altered = recipe.replace(image, replacement) if image else recipe + "FROM " + replacement + "\n"
+        replacement = "python:3.15.3@sha256:" + "0" * 64
+        # The two stages share a base. Substitute only one FROM at a time.
+        builder = f"FROM {baseline.BUILDER_IMAGE} AS builder"
+        runtime = f"FROM {baseline.PYTHON_IMAGE}\n"
+        for stage, altered in (
+            ("builder", recipe.replace(builder, f"FROM {replacement} AS builder")),
+            ("runtime", recipe.replace(runtime, f"FROM {replacement}\n")),
+            ("extra", recipe + f"FROM {replacement}\n"),
+        ):
+            with self.subTest(stage=stage):
                 self.assertNotEqual(altered, recipe)
                 path.write_text(altered)
                 with self.assertRaises(RuntimeError):
@@ -80,7 +86,10 @@ class InventoryTests(unittest.TestCase):
 
     def test_stale_runner(self):
         runner = freeze.ROOT / "scripts/u0_baseline.py"
-        runner.write_bytes(runner.read_bytes().replace(b"python:3.15.3@", b"python:3.15.2@"))
+        original = runner.read_bytes()
+        changed = original.replace(baseline.BUILDER_IMAGE.encode(), b"python:3.15.2", 1)
+        self.assertNotEqual(original, changed)
+        runner.write_bytes(changed)
         self.refused()
 
     def test_new_digest_does_not_bypass_pin_validation(self):
