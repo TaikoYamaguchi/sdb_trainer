@@ -30,18 +30,20 @@ def canonical(name):
 
 
 # The reviewed image receipt also pins transitive versions, ABI and installed file hashes.
-PYTHON_RECEIPT_SHA256 = "471be2d6ed450cbc71b693c677f5f50aaf8ef4f8efc09f5a6920ce6d9b60f1b4"
+PYTHON_RECEIPT_SHA256 = "ced90b5b944c3ae2c69ca2ff4fb1260076f2af25c95c7b2256dc858c746c8a2f"
 
 
 def deployed_python():
-    path = DOC / "server-dec16/python-freeze.json"
+    path = DOC / "g7-dec16/python-freeze.json"
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PYTHON_RECEIPT_SHA256:
         raise ValueError("The Python inventory differs from the reviewed image receipt")
     snapshot = json.loads(raw)
     requirements = (ROOT / "backend/requirements.txt").read_bytes()
     dockerfile = (ROOT / "backend/Dockerfile").read_bytes()
-    if (hashlib.sha256(requirements).hexdigest() != snapshot["requirements_sha256"] or
+    runner = (ROOT / "scripts/u0_baseline.py").read_bytes()
+    if (hashlib.sha256(runner).hexdigest() != snapshot["runner_sha256"] or
+            hashlib.sha256(requirements).hexdigest() != snapshot["requirements_sha256"] or
             hashlib.sha256(dockerfile).hexdigest() != snapshot["dockerfile_sha256"] or
             dockerfile.splitlines()[0].decode() != "FROM " + snapshot["base_image"]):
         raise ValueError("The Python inventory does not match the current backend build inputs")

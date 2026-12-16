@@ -20,9 +20,11 @@ class InventoryTests(unittest.TestCase):
         (root / "backend").mkdir()
         for name in ("Dockerfile", "requirements.txt"):
             shutil.copyfile(freeze.ROOT / "backend" / name, root / "backend" / name)
-        self.receipt = root / "server-dec16/python-freeze.json"
+        (root / "scripts").mkdir()
+        shutil.copyfile(freeze.ROOT / "scripts/u0_baseline.py", root / "scripts/u0_baseline.py")
+        self.receipt = root / "g7-dec16/python-freeze.json"
         self.receipt.parent.mkdir()
-        shutil.copyfile(freeze.DOC / "server-dec16/python-freeze.json", self.receipt)
+        shutil.copyfile(freeze.DOC / "g7-dec16/python-freeze.json", self.receipt)
         self.enterContext(patch.multiple(freeze, ROOT=root, DOC=root))
 
     def test_current(self):
@@ -58,6 +60,11 @@ class InventoryTests(unittest.TestCase):
             path.write_bytes(raw + b"\n")
             self.refused()
             path.write_bytes(raw)
+
+    def test_stale_runner(self):
+        runner = freeze.ROOT / "scripts/u0_baseline.py"
+        runner.write_bytes(runner.read_bytes().replace(b"python:3.15.3@", b"python:3.15.2@"))
+        self.refused()
 
     def test_new_digest_does_not_bypass_pin_validation(self):
         snapshot = json.loads(self.receipt.read_bytes())
