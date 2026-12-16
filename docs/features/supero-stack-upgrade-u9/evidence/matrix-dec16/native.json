@@ -1,0 +1,82 @@
+{
+  "G1/native-freeze": {
+    "android-package-and-floor": {
+      "agp": "9.3.3",
+      "compile_sdk": 37,
+      "gradle": "9.5.0",
+      "java_temurin": "17.0.21.1+2",
+      "min_sdk": 24,
+      "package": "com.tk_lck.supero",
+      "target_sdk": 36,
+      "version_code": 122,
+      "version_name": "1.5.9"
+    },
+    "android-runtime-gav": {
+      "observed_resolved_coordinates": 177
+    },
+    "ios-packaged-linkage-and-floor": {
+      "floor": "15.0",
+      "release_architectures": [
+        "arm64"
+      ],
+      "release_images": 42,
+      "simulator_architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "simulator_images": 44
+    },
+    "ios-pods-resolution": {
+      "dependency_count": 27,
+      "pod_and_subspec_count": 71,
+      "pods_lock_sha256": "cec9b228be6079458541899004d3fdf0e6a17a989780db1516741d7fa9d3db65"
+    }
+  },
+  "G3/android-release": {
+    "api24-first-cold": {
+      "observed": [
+        "U2_PRODUCT_LOGIN_READY first API24",
+        "U2_PRODUCT_LOGIN_READY cold API24",
+        "U2_KAKAO_CANCEL_PASS"
+      ],
+      "run": 49801455418
+    },
+    "bundle-package-contract": {
+      "universal_apk_sha256": "4792de12b22b9817a1eb29a67c85768aff18933c728c44383c76359c37e2308e"
+    },
+    "release-aab": {
+      "sha256": "00eef5f667b85526d173a78a7121becfe246ca42161733f9b7aa7c0a83cba8d8"
+    },
+    "release-apk": {
+      "app_version_code": 122,
+      "ephemeral_cert_sha256": "16f11c3fea5e36a0824c3875c13803ff46942bf11e131a74a7284d9ea93dd7ad",
+      "sha256": "7ddb021675a13792d3dce75963b9862d879a15fa9d0dfe24e73ee26d4d35d0c8"
+    }
+  },
+  "G3/ios-simulator": {
+    "simulator-debug-build": {
+      "conclusion": "success",
+      "configuration": "Debug",
+      "runner_sha256": "5554e1f6fa63d0c03f2e1403a642e073f775f6c0bcffced0b7ac4664b575fce0",
+      "step": "Compile and verify the simulator product"
+    },
+    "simulator-mach-o-floor": {
+      "image_count": 44,
+      "input_drift": [],
+      "runner_architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "unique_image_floors": [
+        "15.0"
+      ]
+    },
+    "simulator-plugin-linkage": {
+      "ffi_asset_by_architecture": {
+        "arm64": "Frameworks/objective_c.framework/objective_c",
+        "x86_64": "Frameworks/objective_c.framework/objective_c"
+      },
+      "registered_classes": 26
+    }
+  }
+}

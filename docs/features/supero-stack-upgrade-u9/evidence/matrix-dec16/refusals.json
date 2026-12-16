@@ -1,0 +1,115 @@
+{
+  "members": {
+    "u6:bad-host": {
+      "function": "target",
+      "error": "U6: unexpected database target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u6:bad-db-name": {
+      "function": "target",
+      "error": "U6: unexpected database target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u6:bad-token": {
+      "function": "target",
+      "error": "U6: unexpected database target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u6:foreign-label": {
+      "function": "ownership",
+      "error": "U6: resource ownership mismatch",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u6:migration-target": {
+      "rejected": true,
+      "exit_code": 0,
+      "observation": "child caught UnsafeTestTarget and checked module sentinels"
+    },
+    "u6:same-restore-target": {
+      "function": "restore",
+      "error": "U6: source and destination must be distinct",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:workspace": {
+      "function": "runtime",
+      "error": "unexpected U8 workspace",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:socket": {
+      "function": "runtime",
+      "error": "unexpected U8 socket",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:project": {
+      "function": "project_name",
+      "error": "invalid U8 project",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:volume-key": {
+      "function": "resource",
+      "error": "invalid fixture resource",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:resource-kind": {
+      "function": "resource",
+      "error": "invalid fixture resource",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:traversal": {
+      "function": "resource",
+      "error": "invalid fixture resource",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:host": {
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:authority": {
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:scheme": {
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:newline": {
+      "function": "endpoint",
+      "error": "invalid fixture HTTP target",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:missing-label": {
+      "function": "owned",
+      "error": "unexpected resource ownership",
+      "observation": "caught ValueError",
+      "rejected": true
+    },
+    "u8:mismatched-name": {
+      "function": "owned",
+      "error": "unexpected resource ownership",
+      "observation": "caught ValueError",
+      "rejected": true
+    }
+  },
+  "parent_audit_observed_attempts": {
+    "socket.connect": 0,
+    "docker_process": 0
+  }
+}
