@@ -1,0 +1,21 @@
+{
+  "bind-entry.sh": "7bd254c74109bc6c37f8af3bbf28f5008b741d13cc5f654c157007af7a286923",
+  "bindings.json": "45709a88a9f9b682a3961bd05ace3b20b997d3a0e55d813c81386957ce8e9cf6",
+  "bindings.log": "dbe9b353f046efb0b8bcfd9776eab1924dda4dbcd402dde403921cf80a1cb48b",
+  "candidate-data-installed.json": "df26ecfbd932357107eab5139cdfdc7cb5d82b5264cd16bbc50e4d2d2e101b84",
+  "candidate-observed-installed.json": "df26ecfbd932357107eab5139cdfdc7cb5d82b5264cd16bbc50e4d2d2e101b84",
+  "candidate-observed.log": "99850d7b72f4312f97c7d3569fe067f5912211afee52403a698e2d6674a3b290",
+  "candidate-run.json": "60abb5df335044936a31baac4758b016bc5b0856f7972adaa31326b1b5c8ac43",
+  "candidate-suite-installed.json": "df26ecfbd932357107eab5139cdfdc7cb5d82b5264cd16bbc50e4d2d2e101b84",
+  "control-data-installed.json": "584f674e79d166cf0c01c1fb338bc4c7e5d1776ed088d08f185b0c5cc57b64b6",
+  "control-observed-installed.json": "584f674e79d166cf0c01c1fb338bc4c7e5d1776ed088d08f185b0c5cc57b64b6",
+  "control-observed.log": "e39a9c24d1eb96decfce19bb138b0e3ff1f84038e2149a9f98f1171ae0a1d84e",
+  "control-run.json": "43aa789ef351111b991a28c260dc8bc0a05d9224620ee17832bbbacc7aaf7085",
+  "control-suite-installed.json": "6b4aa47fe54947fb6b258122376ee08d90b4886afa20b13cb2e944cc5573f7e3",
+  "first-binding.log": "a224bdb1164041a3ac710e440735d2ff4a0a888aba87406eb18458d1f13f0dfe",
+  "first-binding.py": "10ea0c6865a1f4ff8a4d71afbaf93e1c0b42ce004834fba9439cfbadf36ba95b",
+  "identify.py": "89c832027d4091cec88659a280ff5a5d80e2a2723a673f3063844acca7e6a81e",
+  "monitor/docker": "de09f1aee9e14b22af663fda442a1b3d2a9d1b87625713d759c336e8cc89bd83",
+  "observer-failed.log": "6a8eb0ba58ba8ef1ad062b4a15df05336a764c287134702b15ad17b4bd854520",
+  "observer-failed.py": "a9246e09497abb2916ce50bcf2361ec13b689cbc0ac802d8bdd4ecd4ade4637f"
+}

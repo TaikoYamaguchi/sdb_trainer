@@ -1,0 +1,11 @@
+{
+  "bind-fresh.py": "e90553b9d66e9e99c1bcdc62b7782aeffa053de24faa5c04e23916f22106b57f",
+  "db-retry.log": "1d1cb5b26a2f3985732ab0d7a3f3b4fa2c3aaea15ad77cd9c2bb7db0d719ec87",
+  "fresh-bindings.json": "0dcc26e863f5d9101f6c914b528e709f6e43e8308d9c2b96573f484aebe844b9",
+  "fresh-image-advisories.json": "f4c868c8af29e4e46fc7ea941676d1f9014c28b10f03db74349367d4ef0bd39c",
+  "fresh.log": "b0df575422d510257f605e7bf8e3f25ce87f0e5d3d721a8a9f097179c063781f",
+  "native-osv.json": "281dc2c48bff73d12a55099f7da9b7fe4e96b170d38a645a21e091029965005e",
+  "native.log": "94b6a24c014f764f7cba4fd6d4101c727a88f4c7ec7e235f6aba786fec180d89",
+  "native_inventory.py": "4f17e36d8f25e9d3b536ca55c29397a54a0dfb6d626b4737561a7a4d6e9d02a3",
+  "scan-fresh.py": "c049919b73a07fedb8bdf739e593ee96c7cc1902b14da28d093615e0201d4d5c"
+}
