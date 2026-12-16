@@ -1,0 +1,14 @@
+2026-12-17T01:01:30+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-17T01:01:32+09:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-17T01:01:32+09:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=148
+2026-12-17T01:01:32+09:00	INFO	Number of language-specific files	num=1
+2026-12-17T01:01:32+09:00	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-17T01:01:32+09:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+old 590ccdecfd4adbce29ae1af137739fac51b5db2b3421e0c6592cff51ef1ade49 3c44f9a0a9e3ee18e4a8e6265c6098f32b67d3da250b5721e25dafa37612d4d1 106
+2026-12-17T01:01:34+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-17T01:01:36+09:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-17T01:01:36+09:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=148
+2026-12-17T01:01:36+09:00	INFO	Number of language-specific files	num=1
+2026-12-17T01:01:36+09:00	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-17T01:01:36+09:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+new f07db8ca4678def5cd0e456e05b0a43457761a77c83f40a9b4efc35933034b81 c7f9d9f14673c602d1dd92dfe62cdef5a1ddd5c9fa17472a695277431f90e423 94

@@ -1,0 +1,4945 @@
+{
+  "amd64": {
+    "after": {
+      "child": "daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372",
+      "config": "a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657",
+      "control_count": 47,
+      "entries": 10470,
+      "groups": {
+        "extension": [
+          223,
+          "314ec0d2728349860fd65b402c77681d4e528689439046fed4573cd8fd947bee"
+        ],
+        "locale": [
+          15,
+          "a2503c4281429de9a4ea38b83de658a14449b0da69f7c3ffa5df68a45e7d1379"
+        ],
+        "pg_bin": [
+          36,
+          "9163b9cb07d6b5145511035a2793a4454f2b6061640014641cd523866c1acfc0"
+        ],
+        "pg_lib": [
+          1291,
+          "a37947cf091efba64c37b1b3f70450e49515132a1ac81a207c5ce1bb04e66a3e"
+        ],
+        "pg_share": [
+          507,
+          "c167e9870b9cb41aaf71b3a1e436205a3ca76c0098c29ca54056ef5552b4cac8"
+        ],
+        "system_lib": [
+          1763,
+          "bea8dd365b538edd745efb6373997d715bc3323fcd566dc8ab5a4e7bca06d602"
+        ]
+      },
+      "inventory_sha256": "7d61cb505159b8044e620e46f33ba18b1e235a04247bdbe057e2f985be12b6c3",
+      "layers": [
+        [
+          81254400,
+          3269,
+          0,
+          0
+        ],
+        [
+          16384,
+          19,
+          0,
+          0
+        ],
+        [
+          16136704,
+          386,
+          1,
+          0
+        ],
+        [
+          11840000,
+          59,
+          0,
+          0
+        ],
+        [
+          41697792,
+          1134,
+          1,
+          0
+        ],
+        [
+          4342272,
+          173,
+          0,
+          0
+        ],
+        [
+          1536,
+          1,
+          0,
+          0
+        ],
+        [
+          7680,
+          5,
+          0,
+          0
+        ],
+        [
+          354207232,
+          6182,
+          0,
+          0
+        ],
+        [
+          102400,
+          12,
+          0,
+          0
+        ],
+        [
+          20992,
+          5,
+          0,
+          0
+        ],
+        [
+          3072,
+          4,
+          0,
+          0
+        ]
+      ],
+      "packages": {
+        "adduser:all": [
+          "3.152",
+          null
+        ],
+        "apt:amd64": [
+          "3.0.4",
+          null
+        ],
+        "base-files:amd64": [
+          "13.8+deb13u8",
+          null
+        ],
+        "base-passwd:amd64": [
+          "3.6.7",
+          null
+        ],
+        "bash:amd64": [
+          "5.2.37-2+b10",
+          "bash (5.2.37-2)"
+        ],
+        "bsdutils:amd64": [
+          "1:2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "coreutils:amd64": [
+          "9.7-3",
+          null
+        ],
+        "dash:amd64": [
+          "0.5.12-12",
+          null
+        ],
+        "debconf:all": [
+          "1.5.91",
+          null
+        ],
+        "debian-archive-keyring:all": [
+          "2025.1",
+          null
+        ],
+        "debianutils:amd64": [
+          "5.23.2",
+          null
+        ],
+        "diffutils:amd64": [
+          "1:3.10-4",
+          null
+        ],
+        "dirmngr:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "dpkg:amd64": [
+          "1.22.22",
+          null
+        ],
+        "findutils:amd64": [
+          "4.10.0-3",
+          null
+        ],
+        "gcc-14-base:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "gnupg-l10n:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gnupg:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gpg-agent:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpg:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgconf:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgsm:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "grep:amd64": [
+          "3.11-4",
+          null
+        ],
+        "gzip:amd64": [
+          "1.13-1+deb13u1",
+          null
+        ],
+        "hostname:amd64": [
+          "3.25",
+          null
+        ],
+        "init-system-helpers:all": [
+          "1.69~deb13u1",
+          null
+        ],
+        "less:amd64": [
+          "668-1",
+          null
+        ],
+        "libacl1:amd64": [
+          "2.3.2-2+b1",
+          "acl (2.3.2-2)"
+        ],
+        "libapparmor1:amd64": [
+          "4.1.0-1",
+          "apparmor"
+        ],
+        "libapt-pkg7.0:amd64": [
+          "3.0.4",
+          "apt"
+        ],
+        "libassuan9:amd64": [
+          "3.0.2-2",
+          "libassuan"
+        ],
+        "libattr1:amd64": [
+          "1:2.5.2-3",
+          "attr"
+        ],
+        "libaudit-common:all": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libaudit1:amd64": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libblkid1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libbsd0:amd64": [
+          "0.12.2-2",
+          "libbsd"
+        ],
+        "libbz2-1.0:amd64": [
+          "1.0.8-6",
+          "bzip2"
+        ],
+        "libc-bin:amd64": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libc-l10n:all": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libc6:amd64": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libcap-ng0:amd64": [
+          "0.8.5-4+b1",
+          "libcap-ng (0.8.5-4)"
+        ],
+        "libcap2:amd64": [
+          "1:2.75-10+deb13u1+b3",
+          "libcap2 (1:2.75-10+deb13u1)"
+        ],
+        "libcom-err2:amd64": [
+          "1.47.2-3+b12",
+          "e2fsprogs (1.47.2-3)"
+        ],
+        "libcrypt1:amd64": [
+          "1:4.4.38-1",
+          "libxcrypt"
+        ],
+        "libdb5.3t64:amd64": [
+          "5.3.28+dfsg2-9",
+          "db5.3"
+        ],
+        "libdebconfclient0:amd64": [
+          "0.280",
+          "cdebconf"
+        ],
+        "libedit2:amd64": [
+          "3.1-20250104-1",
+          "libedit"
+        ],
+        "libffi8:amd64": [
+          "3.4.8-2",
+          "libffi"
+        ],
+        "libgcc-s1:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libgcrypt20:amd64": [
+          "1.11.0-7+deb13u1",
+          null
+        ],
+        "libgdbm-compat4t64:amd64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgdbm6t64:amd64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgmp10:amd64": [
+          "2:6.3.0+dfsg-3",
+          "gmp"
+        ],
+        "libgnutls30t64:amd64": [
+          "3.8.9-3+deb13u4",
+          "gnutls28"
+        ],
+        "libgpg-error0:amd64": [
+          "1.51-4",
+          "libgpg-error"
+        ],
+        "libgssapi-krb5-2:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libhogweed6t64:amd64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libicu76:amd64": [
+          "76.1-4",
+          "icu"
+        ],
+        "libidn2-0:amd64": [
+          "2.3.8-2",
+          "libidn2"
+        ],
+        "libjson-perl:all": [
+          "4.10000-1",
+          null
+        ],
+        "libk5crypto3:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkeyutils1:amd64": [
+          "1.6.3-6",
+          "keyutils"
+        ],
+        "libkrb5-3:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkrb5support0:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libksba8:amd64": [
+          "1.6.7-2+b1",
+          "libksba (1.6.7-2)"
+        ],
+        "liblastlog2-2:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libldap2:amd64": [
+          "2.6.10+dfsg-1",
+          "openldap"
+        ],
+        "libllvm19:amd64": [
+          "1:19.1.7-3+b1",
+          "llvm-toolchain-19 (1:19.1.7-3)"
+        ],
+        "liblz4-1:amd64": [
+          "1.10.0-4",
+          "lz4"
+        ],
+        "liblzma5:amd64": [
+          "5.8.1-1+deb13u2",
+          "xz-utils"
+        ],
+        "libmd0:amd64": [
+          "1.1.0-2+b1",
+          "libmd (1.1.0-2)"
+        ],
+        "libmount1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libncursesw6:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libnettle8t64:amd64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libnpth0t64:amd64": [
+          "1.8-3",
+          "npth"
+        ],
+        "libnss-wrapper:amd64": [
+          "1.1.16-1",
+          "nss-wrapper"
+        ],
+        "libnuma1:amd64": [
+          "2.0.19-1",
+          "numactl"
+        ],
+        "libp11-kit0:amd64": [
+          "0.25.5-3",
+          "p11-kit"
+        ],
+        "libpam-modules-bin:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-modules:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-runtime:all": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam0g:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpcre2-8-0:amd64": [
+          "10.46-1~deb13u3",
+          "pcre2"
+        ],
+        "libperl5.40:amd64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "libpq5:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "libproc2-0:amd64": [
+          "2:4.0.4-9",
+          "procps"
+        ],
+        "libreadline8t64:amd64": [
+          "8.2-6",
+          "readline"
+        ],
+        "libsasl2-2:amd64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libsasl2-modules-db:amd64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libseccomp2:amd64": [
+          "2.6.0-2",
+          "libseccomp"
+        ],
+        "libselinux1:amd64": [
+          "3.8.1-1",
+          "libselinux"
+        ],
+        "libsemanage-common:all": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsemanage2:amd64": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsepol2:amd64": [
+          "3.8.1-1",
+          "libsepol"
+        ],
+        "libsmartcols1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libsqlite3-0:amd64": [
+          "3.46.1-7+deb13u2",
+          "sqlite3"
+        ],
+        "libssl3t64:amd64": [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ],
+        "libstdc++6:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libsystemd-shared:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libsystemd0:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libtasn1-6:amd64": [
+          "4.20.0-2+deb13u1",
+          null
+        ],
+        "libtext-charwidth-perl:amd64": [
+          "0.04-11+b4",
+          "libtext-charwidth-perl (0.04-11)"
+        ],
+        "libtext-wrapi18n-perl:all": [
+          "0.06-10",
+          null
+        ],
+        "libtinfo6:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libudev1:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libunistring5:amd64": [
+          "1.3-2",
+          "libunistring"
+        ],
+        "liburing2:amd64": [
+          "2.9-1",
+          "liburing"
+        ],
+        "libuuid1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libxml2:amd64": [
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          null
+        ],
+        "libxslt1.1:amd64": [
+          "1.1.35-1.2+deb13u3",
+          "libxslt"
+        ],
+        "libxxhash0:amd64": [
+          "0.8.3-2",
+          "xxhash"
+        ],
+        "libz3-4:amd64": [
+          "4.13.3-1",
+          "z3"
+        ],
+        "libzstd1:amd64": [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ],
+        "locales:all": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "login.defs:all": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "login:amd64": [
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "mawk:amd64": [
+          "1.3.4.20250131-1",
+          null
+        ],
+        "mount:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "ncurses-base:all": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "ncurses-bin:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "netbase:all": [
+          "6.5",
+          null
+        ],
+        "openssl-provider-legacy:amd64": [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ],
+        "openssl:amd64": [
+          "3.5.10-1~deb13u1",
+          null
+        ],
+        "passwd:amd64": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "perl-base:amd64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl-modules-5.40:all": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl:amd64": [
+          "5.40.1-6+deb13u1",
+          null
+        ],
+        "pinentry-curses:amd64": [
+          "1.3.1-2",
+          "pinentry"
+        ],
+        "postgresql-19-jit:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-19:amd64": [
+          "19.0-2.pgdg13+1",
+          null
+        ],
+        "postgresql-client-19:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-client-common:all": [
+          "297.pgdg13+1",
+          "postgresql-common"
+        ],
+        "postgresql-common:all": [
+          "297.pgdg13+1",
+          null
+        ],
+        "procps:amd64": [
+          "2:4.0.4-9",
+          null
+        ],
+        "readline-common:all": [
+          "8.2-6",
+          "readline"
+        ],
+        "sed:amd64": [
+          "4.9-2+deb13u1",
+          null
+        ],
+        "sensible-utils:all": [
+          "0.0.25",
+          null
+        ],
+        "sqv:amd64": [
+          "1.3.0-3+b2",
+          "rust-sequoia-sqv (1.3.0-3)"
+        ],
+        "ssl-cert:all": [
+          "1.1.3",
+          null
+        ],
+        "systemd:amd64": [
+          "257.13-1~deb13u1",
+          null
+        ],
+        "sysvinit-utils:amd64": [
+          "3.14-4",
+          "sysvinit"
+        ],
+        "tar:amd64": [
+          "1.35+dfsg-3.1",
+          null
+        ],
+        "tzdata:all": [
+          "2026f-0+deb13u1",
+          null
+        ],
+        "ucf:all": [
+          "3.0052",
+          null
+        ],
+        "util-linux:amd64": [
+          "2.41.5-0+deb13u1",
+          null
+        ],
+        "xz-utils:amd64": [
+          "5.8.1-1+deb13u2",
+          null
+        ],
+        "zlib1g:amd64": [
+          "1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "zlib"
+        ],
+        "zstd:amd64": [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      },
+      "states": {
+        "install ok installed": 148
+      }
+    },
+    "before": {
+      "child": "3fb624f672a1cb628d0bdc0f533cffad31345421eedf16ab1f85ed1ea0d07d2e",
+      "config": "d4bc84774caeb69f85d1453368c340824392d6ca9bca20ba8594b7f47ffa39e2",
+      "control_count": 47,
+      "entries": 10470,
+      "groups": {
+        "extension": [
+          223,
+          "314ec0d2728349860fd65b402c77681d4e528689439046fed4573cd8fd947bee"
+        ],
+        "locale": [
+          15,
+          "a2503c4281429de9a4ea38b83de658a14449b0da69f7c3ffa5df68a45e7d1379"
+        ],
+        "pg_bin": [
+          36,
+          "9163b9cb07d6b5145511035a2793a4454f2b6061640014641cd523866c1acfc0"
+        ],
+        "pg_lib": [
+          1291,
+          "a37947cf091efba64c37b1b3f70450e49515132a1ac81a207c5ce1bb04e66a3e"
+        ],
+        "pg_share": [
+          507,
+          "c167e9870b9cb41aaf71b3a1e436205a3ca76c0098c29ca54056ef5552b4cac8"
+        ],
+        "system_lib": [
+          1763,
+          "cfa8dd53c640656c446b9bf7a58c553abfad5dcff31de3e992220cbb8fc1b30b"
+        ]
+      },
+      "inventory_sha256": "74e855e37519f69f65f174e19c3d41e155cad159de71a681e753fd3fb3489d81",
+      "layers": [
+        [
+          81254400,
+          3269,
+          0,
+          0
+        ],
+        [
+          16384,
+          19,
+          0,
+          0
+        ],
+        [
+          16136704,
+          386,
+          1,
+          0
+        ],
+        [
+          3656704,
+          35,
+          0,
+          0
+        ],
+        [
+          26182144,
+          799,
+          1,
+          0
+        ],
+        [
+          3483136,
+          163,
+          0,
+          0
+        ],
+        [
+          1536,
+          1,
+          0,
+          0
+        ],
+        [
+          7680,
+          5,
+          0,
+          0
+        ],
+        [
+          354188288,
+          6182,
+          0,
+          0
+        ],
+        [
+          102400,
+          12,
+          0,
+          0
+        ],
+        [
+          20992,
+          5,
+          0,
+          0
+        ],
+        [
+          3072,
+          4,
+          0,
+          0
+        ]
+      ],
+      "packages": {
+        "adduser:all": [
+          "3.152",
+          null
+        ],
+        "apt:amd64": [
+          "3.0.4",
+          null
+        ],
+        "base-files:amd64": [
+          "13.8+deb13u8",
+          null
+        ],
+        "base-passwd:amd64": [
+          "3.6.7",
+          null
+        ],
+        "bash:amd64": [
+          "5.2.37-2+b10",
+          "bash (5.2.37-2)"
+        ],
+        "bsdutils:amd64": [
+          "1:2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "coreutils:amd64": [
+          "9.7-3",
+          null
+        ],
+        "dash:amd64": [
+          "0.5.12-12",
+          null
+        ],
+        "debconf:all": [
+          "1.5.91",
+          null
+        ],
+        "debian-archive-keyring:all": [
+          "2025.1",
+          null
+        ],
+        "debianutils:amd64": [
+          "5.23.2",
+          null
+        ],
+        "diffutils:amd64": [
+          "1:3.10-4",
+          null
+        ],
+        "dirmngr:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "dpkg:amd64": [
+          "1.22.22",
+          null
+        ],
+        "findutils:amd64": [
+          "4.10.0-3",
+          null
+        ],
+        "gcc-14-base:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "gnupg-l10n:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gnupg:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gpg-agent:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpg:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgconf:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgsm:amd64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "grep:amd64": [
+          "3.11-4",
+          null
+        ],
+        "gzip:amd64": [
+          "1.13-1+deb13u1",
+          null
+        ],
+        "hostname:amd64": [
+          "3.25",
+          null
+        ],
+        "init-system-helpers:all": [
+          "1.69~deb13u1",
+          null
+        ],
+        "less:amd64": [
+          "668-1",
+          null
+        ],
+        "libacl1:amd64": [
+          "2.3.2-2+b1",
+          "acl (2.3.2-2)"
+        ],
+        "libapparmor1:amd64": [
+          "4.1.0-1",
+          "apparmor"
+        ],
+        "libapt-pkg7.0:amd64": [
+          "3.0.4",
+          "apt"
+        ],
+        "libassuan9:amd64": [
+          "3.0.2-2",
+          "libassuan"
+        ],
+        "libattr1:amd64": [
+          "1:2.5.2-3",
+          "attr"
+        ],
+        "libaudit-common:all": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libaudit1:amd64": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libblkid1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libbsd0:amd64": [
+          "0.12.2-2",
+          "libbsd"
+        ],
+        "libbz2-1.0:amd64": [
+          "1.0.8-6",
+          "bzip2"
+        ],
+        "libc-bin:amd64": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libc-l10n:all": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libc6:amd64": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libcap-ng0:amd64": [
+          "0.8.5-4+b1",
+          "libcap-ng (0.8.5-4)"
+        ],
+        "libcap2:amd64": [
+          "1:2.75-10+deb13u1+b3",
+          "libcap2 (1:2.75-10+deb13u1)"
+        ],
+        "libcom-err2:amd64": [
+          "1.47.2-3+b12",
+          "e2fsprogs (1.47.2-3)"
+        ],
+        "libcrypt1:amd64": [
+          "1:4.4.38-1",
+          "libxcrypt"
+        ],
+        "libdb5.3t64:amd64": [
+          "5.3.28+dfsg2-9",
+          "db5.3"
+        ],
+        "libdebconfclient0:amd64": [
+          "0.280",
+          "cdebconf"
+        ],
+        "libedit2:amd64": [
+          "3.1-20250104-1",
+          "libedit"
+        ],
+        "libffi8:amd64": [
+          "3.4.8-2",
+          "libffi"
+        ],
+        "libgcc-s1:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libgcrypt20:amd64": [
+          "1.11.0-7+deb13u1",
+          null
+        ],
+        "libgdbm-compat4t64:amd64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgdbm6t64:amd64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgmp10:amd64": [
+          "2:6.3.0+dfsg-3",
+          "gmp"
+        ],
+        "libgnutls30t64:amd64": [
+          "3.8.9-3+deb13u4",
+          "gnutls28"
+        ],
+        "libgpg-error0:amd64": [
+          "1.51-4",
+          "libgpg-error"
+        ],
+        "libgssapi-krb5-2:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libhogweed6t64:amd64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libicu76:amd64": [
+          "76.1-4",
+          "icu"
+        ],
+        "libidn2-0:amd64": [
+          "2.3.8-2",
+          "libidn2"
+        ],
+        "libjson-perl:all": [
+          "4.10000-1",
+          null
+        ],
+        "libk5crypto3:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkeyutils1:amd64": [
+          "1.6.3-6",
+          "keyutils"
+        ],
+        "libkrb5-3:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkrb5support0:amd64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libksba8:amd64": [
+          "1.6.7-2+b1",
+          "libksba (1.6.7-2)"
+        ],
+        "liblastlog2-2:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libldap2:amd64": [
+          "2.6.10+dfsg-1",
+          "openldap"
+        ],
+        "libllvm19:amd64": [
+          "1:19.1.7-3+b1",
+          "llvm-toolchain-19 (1:19.1.7-3)"
+        ],
+        "liblz4-1:amd64": [
+          "1.10.0-4",
+          "lz4"
+        ],
+        "liblzma5:amd64": [
+          "5.8.1-1+deb13u2",
+          "xz-utils"
+        ],
+        "libmd0:amd64": [
+          "1.1.0-2+b1",
+          "libmd (1.1.0-2)"
+        ],
+        "libmount1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libncursesw6:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libnettle8t64:amd64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libnpth0t64:amd64": [
+          "1.8-3",
+          "npth"
+        ],
+        "libnss-wrapper:amd64": [
+          "1.1.16-1",
+          "nss-wrapper"
+        ],
+        "libnuma1:amd64": [
+          "2.0.19-1",
+          "numactl"
+        ],
+        "libp11-kit0:amd64": [
+          "0.25.5-3",
+          "p11-kit"
+        ],
+        "libpam-modules-bin:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-modules:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-runtime:all": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam0g:amd64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpcre2-8-0:amd64": [
+          "10.46-1~deb13u3",
+          "pcre2"
+        ],
+        "libperl5.40:amd64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "libpq5:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "libproc2-0:amd64": [
+          "2:4.0.4-9",
+          "procps"
+        ],
+        "libreadline8t64:amd64": [
+          "8.2-6",
+          "readline"
+        ],
+        "libsasl2-2:amd64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libsasl2-modules-db:amd64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libseccomp2:amd64": [
+          "2.6.0-2",
+          "libseccomp"
+        ],
+        "libselinux1:amd64": [
+          "3.8.1-1",
+          "libselinux"
+        ],
+        "libsemanage-common:all": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsemanage2:amd64": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsepol2:amd64": [
+          "3.8.1-1",
+          "libsepol"
+        ],
+        "libsmartcols1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libsqlite3-0:amd64": [
+          "3.46.1-7+deb13u2",
+          "sqlite3"
+        ],
+        "libssl3t64:amd64": [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        "libstdc++6:amd64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libsystemd-shared:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libsystemd0:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libtasn1-6:amd64": [
+          "4.20.0-2+deb13u1",
+          null
+        ],
+        "libtext-charwidth-perl:amd64": [
+          "0.04-11+b4",
+          "libtext-charwidth-perl (0.04-11)"
+        ],
+        "libtext-wrapi18n-perl:all": [
+          "0.06-10",
+          null
+        ],
+        "libtinfo6:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libudev1:amd64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libunistring5:amd64": [
+          "1.3-2",
+          "libunistring"
+        ],
+        "liburing2:amd64": [
+          "2.9-1",
+          "liburing"
+        ],
+        "libuuid1:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libxml2:amd64": [
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          null
+        ],
+        "libxslt1.1:amd64": [
+          "1.1.35-1.2+deb13u3",
+          "libxslt"
+        ],
+        "libxxhash0:amd64": [
+          "0.8.3-2",
+          "xxhash"
+        ],
+        "libz3-4:amd64": [
+          "4.13.3-1",
+          "z3"
+        ],
+        "libzstd1:amd64": [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        "locales:all": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "login.defs:all": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "login:amd64": [
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "mawk:amd64": [
+          "1.3.4.20250131-1",
+          null
+        ],
+        "mount:amd64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "ncurses-base:all": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "ncurses-bin:amd64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "netbase:all": [
+          "6.5",
+          null
+        ],
+        "openssl-provider-legacy:amd64": [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        "openssl:amd64": [
+          "3.5.9-1~deb13u1",
+          null
+        ],
+        "passwd:amd64": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "perl-base:amd64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl-modules-5.40:all": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl:amd64": [
+          "5.40.1-6+deb13u1",
+          null
+        ],
+        "pinentry-curses:amd64": [
+          "1.3.1-2",
+          "pinentry"
+        ],
+        "postgresql-19-jit:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-19:amd64": [
+          "19.0-2.pgdg13+1",
+          null
+        ],
+        "postgresql-client-19:amd64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-client-common:all": [
+          "297.pgdg13+1",
+          "postgresql-common"
+        ],
+        "postgresql-common:all": [
+          "297.pgdg13+1",
+          null
+        ],
+        "procps:amd64": [
+          "2:4.0.4-9",
+          null
+        ],
+        "readline-common:all": [
+          "8.2-6",
+          "readline"
+        ],
+        "sed:amd64": [
+          "4.9-2+deb13u1",
+          null
+        ],
+        "sensible-utils:all": [
+          "0.0.25",
+          null
+        ],
+        "sqv:amd64": [
+          "1.3.0-3+b2",
+          "rust-sequoia-sqv (1.3.0-3)"
+        ],
+        "ssl-cert:all": [
+          "1.1.3",
+          null
+        ],
+        "systemd:amd64": [
+          "257.13-1~deb13u1",
+          null
+        ],
+        "sysvinit-utils:amd64": [
+          "3.14-4",
+          "sysvinit"
+        ],
+        "tar:amd64": [
+          "1.35+dfsg-3.1",
+          null
+        ],
+        "tzdata:all": [
+          "2026f-0+deb13u1",
+          null
+        ],
+        "ucf:all": [
+          "3.0052",
+          null
+        ],
+        "util-linux:amd64": [
+          "2.41.5-0+deb13u1",
+          null
+        ],
+        "xz-utils:amd64": [
+          "5.8.1-1+deb13u2",
+          null
+        ],
+        "zlib1g:amd64": [
+          "1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "zlib"
+        ],
+        "zstd:amd64": [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ]
+      },
+      "states": {
+        "install ok installed": 148
+      }
+    },
+    "config_delta": {},
+    "file_delta": {
+      "etc/ld.so.cache": [
+        [
+          "file",
+          "60af3a59b552772ad69297dd9b889873f50d2182ab964a63f35e47de2698e4ed",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9e5af4e41a04f131f049018854d1df83580ff42a19e19dc29096c81034bbd832",
+          420,
+          0,
+          0
+        ]
+      ],
+      "etc/machine-id": [
+        [
+          "file",
+          "e2af424b6e72b153917b498282e075ada13252fbb74e29a9be779dbb0e01f9da",
+          292,
+          0,
+          0
+        ],
+        [
+          "file",
+          "6ca6b4b9adc0272d47204f8ddb7dc78a30842ca3575f90890baa0f9eb64b1d95",
+          292,
+          0,
+          0
+        ]
+      ],
+      "etc/shadow": [
+        [
+          "file",
+          "fb8ede7e85bf30519a1804bbff8ab8afb08ae1e22dfe4e84058b401f47b7dde5",
+          416,
+          0,
+          42
+        ],
+        [
+          "file",
+          "cc1611ab32c3fe7e309de207c71c0b0953298c3427206310990f93ede4633eb8",
+          416,
+          0,
+          42
+        ]
+      ],
+      "etc/shadow-": [
+        [
+          "file",
+          "f1debe3367005a504c6dd26d340e0026afaf02a94507830c5f797b6c8a1cccf9",
+          416,
+          0,
+          42
+        ],
+        [
+          "file",
+          "ea9d8fe905d5d5bb9583e08d2c620326b3cca231bb18c8d970543f0a45e3392a",
+          416,
+          0,
+          42
+        ]
+      ],
+      "etc/ssl/certs/ssl-cert-snakeoil.pem": [
+        [
+          "file",
+          "2566fda1f39d3addf1efebc9f0f34280175a43028c5afb96f6a773987295c2b2",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "b411e8e9401cbf32d58db0084b6a68286381e7c564bfaccd5502d570fe2990ba",
+          420,
+          0,
+          0
+        ]
+      ],
+      "etc/ssl/private/ssl-cert-snakeoil.key": [
+        [
+          "file",
+          "92145dccec2ef74bb59c35489c464e63eebd71604857fff7eabc8b6213f4e14f",
+          416,
+          0,
+          101
+        ],
+        [
+          "file",
+          "206e1cb333ee1452c6da5fa97e528c67b341f72bdd896e9d0dbffffa027dc47a",
+          416,
+          0,
+          101
+        ]
+      ],
+      "root/.wget-hsts": [
+        [
+          "file",
+          "05668a26fab989b20a4fbceb23b047de331afd585baafa301c4bed90e8a1f8a6",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "83c48d5a1ad51fa08c6b4e4ba37af50d2e5bb197a58a9530ca29965fec71a8e5",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/getconf": [
+        [
+          "file",
+          "22f5819ccc055459d681f0f136d86ffd65fddf58198562ee8a7907847195be93",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "26351dd8e1ff13afc65141fcacb652c9d6df52a1d2bb667c6c345c51c4af69dc",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/getent": [
+        [
+          "file",
+          "10301089c28ae41a2e250ebe12995ffb4f265efed03e9a564a085cddfc221cf8",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "33d3fc9efe2cf2204548d703f8592a8e2f41767008ec8cd02bfd69df64447635",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/iconv": [
+        [
+          "file",
+          "dd5ae41fb26008d228828132732466b9b35b28d621371bcd7a78f25fbe431e9f",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "5411e866ab8dbf4787bb8b2db4a7d38873d9d124e80e26a1e5e274bfe93a58ed",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/ldd": [
+        [
+          "file",
+          "61ebb570e8f97e3b4799db100b2031f5cdf18a3652f4cc2747948477b599b64a",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "ecb830a701ce671cd4aabef3c91e36e394e627e051b3fcc2a12aa207015f6f72",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/locale": [
+        [
+          "file",
+          "b96cfc791c4205b5772f0c8a2845b337b1bddbe362e94955767cb81cf58706dc",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "1da6e7655e5407583b288c5c3ed2aa15c12171fafedef687c96c5cd957271a66",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/localedef": [
+        [
+          "file",
+          "4a7f91a8aec9ed05fd5b8f7e4e7d4eea733795dba6dc964d1aa3969878aaa823",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "723b35245fd3e1f8854eda6a941662a0261b2da6db11ac7f1805655246c33ea0",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/openssl": [
+        [
+          "file",
+          "238d03b1d3a7f5aa3c9cf8171d483a32c227df0f5a606a55ab31f154c8aa60be",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "f2c0a1d66c49d2c4ba6988afaa4e44a3218846152c9f2fdfe9e7680e19854a76",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/pldd": [
+        [
+          "file",
+          "288ee2ab11fa65e18fe5745394497b3a7aad34a914e893f081c1e50699b5f850",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "99f3790958b69002733e34132f17054086b9372d5e8bba1ebab35306b943628b",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/pzstd": [
+        [
+          "file",
+          "23c6a620d828de53b543c0132a03650fc74cd57a170e2b5961e2df7f558fef94",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9646b0faedc6fe99e762e6c818b4ad255d46148e4c599c6464a07ea30d89c095",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/tzselect": [
+        [
+          "file",
+          "e0d07f629b04fb1f44c97f0cb5ea39e7ba20b8976d7ec613e358c22a291bc5c0",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "7aee48ef6102debb3c950ff47f60b65adf09574cddebf97e0fe21397ef45f527",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/zdump": [
+        [
+          "file",
+          "1cc015a4ff7907c6a3461e0c51e5ea117ff8c931b42c34d9f875e51a086aac36",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "2276257bf769ce25773b0c1f9979350babc0ac47117949079739a3ee211dd185",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/zstd": [
+        [
+          "file",
+          "3eb7744cf8fd1ecd46d617098ee870b3e7911fe570ffaba662c1c5b7d6456020",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "3db77c98f0ff3f06c6216116c57af09f3e668e0655172f9be983ee0737d2d9b0",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/ssl/misc/tsget.pl": [
+        [
+          "file",
+          "fee910d574dbd19f0623ad50b804a2c79e0ac793c7a10996fcf656f9574b2256",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9e35efae761ac6fbc63622eea4816e00aee15cd7093efe6645a482778c2ff02d",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/engines-3/afalg.so": [
+        [
+          "file",
+          "98bbe2dc4f1ba3af6302a168abe1ee326fd30961f73adcd2dc40f0063ef702b1",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "417cca48ada89fd1022d9ef6cbd31d9e30625f2bc19674dddb1283c821e68bcb",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/engines-3/loader_attic.so": [
+        [
+          "file",
+          "6f3f7a2b43f973bb6ef86f4e52fbecffd36702bd7c8938e86f8e55edde88050c",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "10e7c1c18b9302774c55e95dd55f3693c9c0f326c56904cea3e3feee67114f82",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/engines-3/padlock.so": [
+        [
+          "file",
+          "72102fc277f866a8fa3e98eb727d5fd5064fe2a2d2231117eb8d0eaf8d9a6fef",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "68e5dbc2a4ad75fc20df098cd7b4d38c921bf2c5813f177f5355d7bd5b629aba",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/gconv/IBM1390.so": [
+        [
+          "file",
+          "f351a6491163142536db032d61de465c1d780571f6e0add6df6b2f11b2c02950",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "712e72f3c3e2a0eee872f6b6670e0e99e9d7eb204750eae44c111ecf97332183",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/gconv/IBM1399.so": [
+        [
+          "file",
+          "eb156a2296ff5d9305a84df9d48708a0a24df9af3ea433d67e22ed7bfa5a4f15",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "158c535c8c0f9f323889e98f088057cd92845134709822805c2614734e45737c",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/gconv/ISO-2022-CN-EXT.so": [
+        [
+          "file",
+          "24d5bc05c04999eebdbe991f4b322944c3ec611bb69482f38c820e60069f7160",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "401650261913ff9e2e5b719c3c69c1bdf5ab8c7abf57cecacbab736c64bf24d4",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/gconv/UHC.so": [
+        [
+          "file",
+          "ffddebb6d64d0b55094b248a6074b06b071e5c04ec0b36049f8d93b1021b9cf7",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "8347e37a6395c62b3705690e6f2991fcee4647b6d54531d1697088e3733aa575",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": [
+        [
+          "file",
+          "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "b2df024c2ba0a5885e975534a53531a4af5294a1427deb5518ceea2280e8fdd5",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/libc.so.6": [
+        [
+          "file",
+          "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c66a84daaeb6dc9e981282f22685037ba36914860f749c45dff6ab4273f4ffde",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/libcrypto.so.3": [
+        [
+          "file",
+          "a4e00ad0bb09d820ba5c41672567e965d4ca03153f7842751ef243355a569805",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "95b6c56e628dbd98abd9b4a3c1b1e9784352d9209a05d29eb31e11aeb20178ab",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/libssl.so.3": [
+        [
+          "file",
+          "a890bcf10b78b752135a035809a10792330ff9b9c2ae3bb2239d7a08a5a6610b",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "3a1d053113aa86882196c6d649222261e2e12cb5bc279a434952124cc4fcff20",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7": [
+        [
+          "file",
+          "27f07c9a49c2c956bcfb64cd4712976586a66facbf15fc7f09bc37413b5f2b21",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "2b6086dc619ad12d716a5a6a6cec162b7ff9a71bd772b1d07b51751c503afefd",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so": [
+        [
+          "file",
+          "47af7436924d44b49719792780eaee3c472df720908cb969f00c940c219cba45",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "85fb605ab4d2a72683d7d80b65dc0073fde913f087218dac30bac9612b0e85a7",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/local/bin/docker-entrypoint.sh": [
+        [
+          "file",
+          "48647812e68165e2943abe82a1a7cb8364d6e9f8b6b6aefc179868b66a327c46",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "8f8c9ccf8f7040f7d3493f4e0d3c402db9eecc1a32e03cef04da3e429f742c70",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/iconvconfig": [
+        [
+          "file",
+          "a69767b4ee7c7bda20a0661e8a36df5d654b7e3140436e75082a5d055da5ffbd",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "0603ba4e4a886598644ad57bfb009084dd09065cca27aeced7cbb7797f43c98a",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/ldconfig": [
+        [
+          "file",
+          "12ada6f9710fa5a5100f6c610a6547efb882eba2a82d07249a1b6c3c9e02e587",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "009384d426c2a8775cb61d24ce44ca922773af814e1291c8028da61fc15a3549",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/zic": [
+        [
+          "file",
+          "eb862c5fd99c88121463b092573a4fc61331dbae2425315dfa4e24b10c396677",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "a5542ce5701ce1830e4dc6d3dd8b01cc4c812b8168d8760f789e1f65d94b2186",
+          493,
+          0,
+          0
+        ]
+      ],
+      "var/cache/debconf/templates.dat": [
+        [
+          "file",
+          "9e16bfb89a4946574c59d8a6a7d2a7e5ca72fdad0dce90923b757c97f243129f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "67ef4d13e24d22893ae806dd0ad481eb25d81526b82b51ef7f34925bdf245cdb",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/cache/debconf/templates.dat-old": [
+        [
+          "file",
+          "9e16bfb89a4946574c59d8a6a7d2a7e5ca72fdad0dce90923b757c97f243129f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "67ef4d13e24d22893ae806dd0ad481eb25d81526b82b51ef7f34925bdf245cdb",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/cache/ldconfig/aux-cache": [
+        [
+          "file",
+          "eb2ca5819fc2196316de6820c80d8cdff9c6bb7f43a3108c4a02a145429842f9",
+          384,
+          0,
+          0
+        ],
+        [
+          "file",
+          "a7cfb35f61224c882a4b9234b0a510a4cc1b9413973ec40f64610bc252955ed9",
+          384,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc-bin.md5sums": [
+        [
+          "file",
+          "4d09cabcfd54ef30d7a547c3006e3f9cef6212761d5647ba975298828c95ebe7",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4b6b4b0fb6031ee9934a7fe40f2e92fee26b69c51f200ef8cfae33d1c6f3feb5",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc-l10n.md5sums": [
+        [
+          "file",
+          "d7d3a614a2d1eb612c44e4fba6cabfde7427b57375a336440adb1300f462e039",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4e0a84a9e5cd90483b0dd08af198583e10a8c74ec6ddd72a2e54ed72a07d49d7",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc6:amd64.md5sums": [
+        [
+          "file",
+          "b33d75408552ba24ffd63fda4296e2bf7b79b3e7f99ac9adfc691b26de96c2e4",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c080b0ba5a0a10da8c03f3be2173cfecb27c9882a2cb7cca82083c8e3df55db9",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libssl3t64:amd64.md5sums": [
+        [
+          "file",
+          "76c040e58351c904c8aaf84516d2c56853b69c0db2110513b9877acebc336397",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "ddd2e011b0ce2352b134f5830d15c89028dd496fc5b24809019bf1372981da92",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libssl3t64:amd64.shlibs": [
+        [
+          "file",
+          "c115effd88fa1297f4189964ba1bab87e2a898396e142962fd3f6cd5d039c3f7",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "26d27b0db21e5f19928787bbb3c91ead4e8325280165f6a1c0a35fbe4718d9b6",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libzstd1:amd64.md5sums": [
+        [
+          "file",
+          "efb1f21c7ceb49b436c319336551395135fa01e8a65eed096721d74c35647d52",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9b1bab33e3dcfacd7a28c74a72dd9165f48ef9d97d8fb878f3ec38ca61ddc57f",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libzstd1:amd64.triggers": [
+        [
+          "file",
+          "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/locales.md5sums": [
+        [
+          "file",
+          "4f89145288d7f3961a3e42c8391e55c2d4a40a519a77d71960e4b72945cd3ace",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "087fcc3a46c34f8bfec34c2c6612a9b15d87d0138e2ea15c8b0c856e73189f49",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/openssl-provider-legacy.md5sums": [
+        [
+          "file",
+          "1725eaef05c4ac85fa597800c8fee4192c843fe5287ab336abd8389c2cc24642",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4e44a80fb2fb42c6abda05be6e59bb7bd63622d85ffe26c2acbdd01c4d35b959",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/openssl.md5sums": [
+        [
+          "file",
+          "7be7a964c35610d4739b99328a18a32b0398eaa4f8d3c2cad42ca369bafaf80f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "62806980ede47c8028d33b1706b74ce86ae609d088a30b987f7e006e5920291a",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/zstd.md5sums": [
+        [
+          "file",
+          "f91a517a7a84915a42bdea4d607d6243c9b7d2e067922315a81b014f9b410d11",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "dcc30df7cea56b45bd81e6ede381d996dd70e1d744572513bfdc033d3e6a5422",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/status": [
+        [
+          "file",
+          "2bc739d47be4cac96e83c513dd04353e47f4af229e2cf59ebc3119882b0792a8",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "0f85933a6741aedae6be088c15e6d358caab3c77ed43675f9fd6696b30be63d7",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/status-old": [
+        [
+          "file",
+          "64e9e24b0e921f555620d545d4d6527a21702aaa6ed4c8901a0a6e05cc60e7cf",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "65e3db5a40bd9b89d77fde4a3aabf9ea21d5e60c904524b11712eb8fa5a4dbbd",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/alternatives.log": [
+        [
+          "file",
+          "b29a98c35346ac0641ca205471536912dfe0eddb954c589c3bfdb1a9be6116ef",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c1e900fe60186dbd001e2e71d11af7fd8cd5ab000a4e32d5f32c55cbfcb98703",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/eipp.log.xz": [
+        [
+          "file",
+          "96ef69517f1d7c225e31afca4da3deff504489ab64db5be628851468e5539651",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "64d087f113f368f5da8da97f67b27ca4bdfe8fdd522bd3d65b0f1dfaaa1abe9a",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/history.log": [
+        [
+          "file",
+          "f37a2b94614ed8c06c3e8d2db9e8c892ce4b8a434fc42549ea0faee8cabda0d2",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "989f0b91c6357229f7f0cb35e8e18a832077289ed20a9f19c91501393c7c911d",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/term.log": [
+        [
+          "file",
+          "58e2373086c9b52f463d11a239881861b45c6ca97e0b2133d98082394b74fad9",
+          416,
+          0,
+          4
+        ],
+        [
+          "file",
+          "e470db6b465c996db4ae0b2602a4b46ca9a1f06894def6d08f78d42cbeb65b41",
+          416,
+          0,
+          4
+        ]
+      ],
+      "var/log/dpkg.log": [
+        [
+          "file",
+          "10d940991ffb89fee55194dbb7d270f0398e92b746e5b713fa0f2a4809de2cc9",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "da43e80a01388b35914a13268c53b6a914a1ab3608e05e5ebb944122f431e1c6",
+          420,
+          0,
+          0
+        ]
+      ]
+    },
+    "package_delta": {
+      "libc-bin:amd64": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libc-l10n:all": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libc6:amd64": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libssl3t64:amd64": [
+        [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ]
+      ],
+      "libzstd1:amd64": [
+        [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      ],
+      "locales:all": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "openssl-provider-legacy:amd64": [
+        [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ]
+      ],
+      "openssl:amd64": [
+        [
+          "3.5.9-1~deb13u1",
+          null
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          null
+        ]
+      ],
+      "zstd:amd64": [
+        [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      ]
+    }
+  },
+  "arm64": {
+    "after": {
+      "child": "753a971de9fba819bd67966456a66811da1c5365a14e220f6ae74f85df35184c",
+      "config": "9dbfaba38a0368181e5bb6189e40ad8d87c66b8901070948c007384ff9313028",
+      "control_count": 47,
+      "entries": 10472,
+      "groups": {
+        "extension": [
+          223,
+          "314ec0d2728349860fd65b402c77681d4e528689439046fed4573cd8fd947bee"
+        ],
+        "locale": [
+          15,
+          "a2503c4281429de9a4ea38b83de658a14449b0da69f7c3ffa5df68a45e7d1379"
+        ],
+        "pg_bin": [
+          36,
+          "4c07181443d534070187b5cafdf3dab9787bfbc8c74c0e3211c9297ca717343a"
+        ],
+        "pg_lib": [
+          1291,
+          "ff01156622aa20e0f95ebe22e9899a4d35eb8f72ac3a4f231fede362c4591964"
+        ],
+        "pg_share": [
+          507,
+          "c167e9870b9cb41aaf71b3a1e436205a3ca76c0098c29ca54056ef5552b4cac8"
+        ],
+        "system_lib": [
+          1769,
+          "ffd1dc91a24c544181ec1581d0e9cb847e9e035bc1c26551e36931a67904b248"
+        ]
+      },
+      "inventory_sha256": "9ccc9efee2e72fa58102f79a79c524680d7671de06f5b275aa95dfd5ee65a454",
+      "layers": [
+        [
+          103137280,
+          3264,
+          0,
+          0
+        ],
+        [
+          16384,
+          19,
+          0,
+          0
+        ],
+        [
+          17093120,
+          386,
+          1,
+          0
+        ],
+        [
+          11781120,
+          58,
+          0,
+          0
+        ],
+        [
+          52689408,
+          1133,
+          1,
+          0
+        ],
+        [
+          4166656,
+          173,
+          0,
+          0
+        ],
+        [
+          1536,
+          1,
+          0,
+          0
+        ],
+        [
+          7680,
+          5,
+          0,
+          0
+        ],
+        [
+          358106112,
+          6189,
+          0,
+          0
+        ],
+        [
+          102400,
+          12,
+          0,
+          0
+        ],
+        [
+          20992,
+          5,
+          0,
+          0
+        ],
+        [
+          3072,
+          4,
+          0,
+          0
+        ]
+      ],
+      "packages": {
+        "adduser:all": [
+          "3.152",
+          null
+        ],
+        "apt:arm64": [
+          "3.0.4",
+          null
+        ],
+        "base-files:arm64": [
+          "13.8+deb13u8",
+          null
+        ],
+        "base-passwd:arm64": [
+          "3.6.7",
+          null
+        ],
+        "bash:arm64": [
+          "5.2.37-2+b10",
+          "bash (5.2.37-2)"
+        ],
+        "bsdutils:arm64": [
+          "1:2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "coreutils:arm64": [
+          "9.7-3",
+          null
+        ],
+        "dash:arm64": [
+          "0.5.12-12",
+          null
+        ],
+        "debconf:all": [
+          "1.5.91",
+          null
+        ],
+        "debian-archive-keyring:all": [
+          "2025.1",
+          null
+        ],
+        "debianutils:arm64": [
+          "5.23.2",
+          null
+        ],
+        "diffutils:arm64": [
+          "1:3.10-4",
+          null
+        ],
+        "dirmngr:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "dpkg:arm64": [
+          "1.22.22",
+          null
+        ],
+        "findutils:arm64": [
+          "4.10.0-3",
+          null
+        ],
+        "gcc-14-base:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "gnupg-l10n:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gnupg:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gpg-agent:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpg:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgconf:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgsm:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "grep:arm64": [
+          "3.11-4+b1",
+          "grep (3.11-4)"
+        ],
+        "gzip:arm64": [
+          "1.13-1+deb13u1",
+          null
+        ],
+        "hostname:arm64": [
+          "3.25",
+          null
+        ],
+        "init-system-helpers:all": [
+          "1.69~deb13u1",
+          null
+        ],
+        "less:arm64": [
+          "668-1",
+          null
+        ],
+        "libacl1:arm64": [
+          "2.3.2-2+b1",
+          "acl (2.3.2-2)"
+        ],
+        "libapparmor1:arm64": [
+          "4.1.0-1",
+          "apparmor"
+        ],
+        "libapt-pkg7.0:arm64": [
+          "3.0.4",
+          "apt"
+        ],
+        "libassuan9:arm64": [
+          "3.0.2-2",
+          "libassuan"
+        ],
+        "libattr1:arm64": [
+          "1:2.5.2-3",
+          "attr"
+        ],
+        "libaudit-common:all": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libaudit1:arm64": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libblkid1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libbsd0:arm64": [
+          "0.12.2-2",
+          "libbsd"
+        ],
+        "libbz2-1.0:arm64": [
+          "1.0.8-6",
+          "bzip2"
+        ],
+        "libc-bin:arm64": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libc-l10n:all": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libc6:arm64": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "libcap-ng0:arm64": [
+          "0.8.5-4+b1",
+          "libcap-ng (0.8.5-4)"
+        ],
+        "libcap2:arm64": [
+          "1:2.75-10+deb13u1+b3",
+          "libcap2 (1:2.75-10+deb13u1)"
+        ],
+        "libcom-err2:arm64": [
+          "1.47.2-3+b12",
+          "e2fsprogs (1.47.2-3)"
+        ],
+        "libcrypt1:arm64": [
+          "1:4.4.38-1",
+          "libxcrypt"
+        ],
+        "libdb5.3t64:arm64": [
+          "5.3.28+dfsg2-9",
+          "db5.3"
+        ],
+        "libdebconfclient0:arm64": [
+          "0.280",
+          "cdebconf"
+        ],
+        "libedit2:arm64": [
+          "3.1-20250104-1",
+          "libedit"
+        ],
+        "libffi8:arm64": [
+          "3.4.8-2",
+          "libffi"
+        ],
+        "libgcc-s1:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libgcrypt20:arm64": [
+          "1.11.0-7+deb13u1",
+          null
+        ],
+        "libgdbm-compat4t64:arm64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgdbm6t64:arm64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgmp10:arm64": [
+          "2:6.3.0+dfsg-3",
+          "gmp"
+        ],
+        "libgnutls30t64:arm64": [
+          "3.8.9-3+deb13u4",
+          "gnutls28"
+        ],
+        "libgpg-error0:arm64": [
+          "1.51-4",
+          "libgpg-error"
+        ],
+        "libgssapi-krb5-2:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libhogweed6t64:arm64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libicu76:arm64": [
+          "76.1-4",
+          "icu"
+        ],
+        "libidn2-0:arm64": [
+          "2.3.8-2",
+          "libidn2"
+        ],
+        "libjson-perl:all": [
+          "4.10000-1",
+          null
+        ],
+        "libk5crypto3:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkeyutils1:arm64": [
+          "1.6.3-6",
+          "keyutils"
+        ],
+        "libkrb5-3:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkrb5support0:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libksba8:arm64": [
+          "1.6.7-2+b1",
+          "libksba (1.6.7-2)"
+        ],
+        "liblastlog2-2:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libldap2:arm64": [
+          "2.6.10+dfsg-1",
+          "openldap"
+        ],
+        "libllvm19:arm64": [
+          "1:19.1.7-3+b1",
+          "llvm-toolchain-19 (1:19.1.7-3)"
+        ],
+        "liblz4-1:arm64": [
+          "1.10.0-4",
+          "lz4"
+        ],
+        "liblzma5:arm64": [
+          "5.8.1-1+deb13u2",
+          "xz-utils"
+        ],
+        "libmd0:arm64": [
+          "1.1.0-2+b1",
+          "libmd (1.1.0-2)"
+        ],
+        "libmount1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libncursesw6:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libnettle8t64:arm64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libnpth0t64:arm64": [
+          "1.8-3",
+          "npth"
+        ],
+        "libnss-wrapper:arm64": [
+          "1.1.16-1",
+          "nss-wrapper"
+        ],
+        "libnuma1:arm64": [
+          "2.0.19-1",
+          "numactl"
+        ],
+        "libp11-kit0:arm64": [
+          "0.25.5-3",
+          "p11-kit"
+        ],
+        "libpam-modules-bin:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-modules:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-runtime:all": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam0g:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpcre2-8-0:arm64": [
+          "10.46-1~deb13u3",
+          "pcre2"
+        ],
+        "libperl5.40:arm64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "libpq5:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "libproc2-0:arm64": [
+          "2:4.0.4-9",
+          "procps"
+        ],
+        "libreadline8t64:arm64": [
+          "8.2-6",
+          "readline"
+        ],
+        "libsasl2-2:arm64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libsasl2-modules-db:arm64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libseccomp2:arm64": [
+          "2.6.0-2",
+          "libseccomp"
+        ],
+        "libselinux1:arm64": [
+          "3.8.1-1",
+          "libselinux"
+        ],
+        "libsemanage-common:all": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsemanage2:arm64": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsepol2:arm64": [
+          "3.8.1-1",
+          "libsepol"
+        ],
+        "libsmartcols1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libsqlite3-0:arm64": [
+          "3.46.1-7+deb13u2",
+          "sqlite3"
+        ],
+        "libssl3t64:arm64": [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ],
+        "libstdc++6:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libsystemd-shared:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libsystemd0:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libtasn1-6:arm64": [
+          "4.20.0-2+deb13u1",
+          null
+        ],
+        "libtext-charwidth-perl:arm64": [
+          "0.04-11+b4",
+          "libtext-charwidth-perl (0.04-11)"
+        ],
+        "libtext-wrapi18n-perl:all": [
+          "0.06-10",
+          null
+        ],
+        "libtinfo6:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libudev1:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libunistring5:arm64": [
+          "1.3-2",
+          "libunistring"
+        ],
+        "liburing2:arm64": [
+          "2.9-1",
+          "liburing"
+        ],
+        "libuuid1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libxml2:arm64": [
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          null
+        ],
+        "libxslt1.1:arm64": [
+          "1.1.35-1.2+deb13u3",
+          "libxslt"
+        ],
+        "libxxhash0:arm64": [
+          "0.8.3-2",
+          "xxhash"
+        ],
+        "libz3-4:arm64": [
+          "4.13.3-1",
+          "z3"
+        ],
+        "libzstd1:arm64": [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ],
+        "locales:all": [
+          "2.41-12+deb13u6",
+          "glibc"
+        ],
+        "login.defs:all": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "login:arm64": [
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "mawk:arm64": [
+          "1.3.4.20250131-1",
+          null
+        ],
+        "mount:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "ncurses-base:all": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "ncurses-bin:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "netbase:all": [
+          "6.5",
+          null
+        ],
+        "openssl-provider-legacy:arm64": [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ],
+        "openssl:arm64": [
+          "3.5.10-1~deb13u1",
+          null
+        ],
+        "passwd:arm64": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "perl-base:arm64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl-modules-5.40:all": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl:arm64": [
+          "5.40.1-6+deb13u1",
+          null
+        ],
+        "pinentry-curses:arm64": [
+          "1.3.1-2",
+          "pinentry"
+        ],
+        "postgresql-19-jit:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-19:arm64": [
+          "19.0-2.pgdg13+1",
+          null
+        ],
+        "postgresql-client-19:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-client-common:all": [
+          "297.pgdg13+1",
+          "postgresql-common"
+        ],
+        "postgresql-common:all": [
+          "297.pgdg13+1",
+          null
+        ],
+        "procps:arm64": [
+          "2:4.0.4-9",
+          null
+        ],
+        "readline-common:all": [
+          "8.2-6",
+          "readline"
+        ],
+        "sed:arm64": [
+          "4.9-2+deb13u1",
+          null
+        ],
+        "sensible-utils:all": [
+          "0.0.25",
+          null
+        ],
+        "sqv:arm64": [
+          "1.3.0-3+b2",
+          "rust-sequoia-sqv (1.3.0-3)"
+        ],
+        "ssl-cert:all": [
+          "1.1.3",
+          null
+        ],
+        "systemd:arm64": [
+          "257.13-1~deb13u1",
+          null
+        ],
+        "sysvinit-utils:arm64": [
+          "3.14-4",
+          "sysvinit"
+        ],
+        "tar:arm64": [
+          "1.35+dfsg-3.1",
+          null
+        ],
+        "tzdata:all": [
+          "2026f-0+deb13u1",
+          null
+        ],
+        "ucf:all": [
+          "3.0052",
+          null
+        ],
+        "util-linux:arm64": [
+          "2.41.5-0+deb13u1",
+          null
+        ],
+        "xz-utils:arm64": [
+          "5.8.1-1+deb13u2",
+          null
+        ],
+        "zlib1g:arm64": [
+          "1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "zlib"
+        ],
+        "zstd:arm64": [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      },
+      "states": {
+        "install ok installed": 148
+      }
+    },
+    "before": {
+      "child": "7a2d71c02bf63a2296900a86e9a2c889a3eea22f9004e1ea343ceb4586aa57e6",
+      "config": "0b9282c26220c9d285240dd8bc8158c6faac4fa49ddfb76d3b335b2215239f60",
+      "control_count": 47,
+      "entries": 10472,
+      "groups": {
+        "extension": [
+          223,
+          "314ec0d2728349860fd65b402c77681d4e528689439046fed4573cd8fd947bee"
+        ],
+        "locale": [
+          15,
+          "a2503c4281429de9a4ea38b83de658a14449b0da69f7c3ffa5df68a45e7d1379"
+        ],
+        "pg_bin": [
+          36,
+          "4c07181443d534070187b5cafdf3dab9787bfbc8c74c0e3211c9297ca717343a"
+        ],
+        "pg_lib": [
+          1291,
+          "ff01156622aa20e0f95ebe22e9899a4d35eb8f72ac3a4f231fede362c4591964"
+        ],
+        "pg_share": [
+          507,
+          "c167e9870b9cb41aaf71b3a1e436205a3ca76c0098c29ca54056ef5552b4cac8"
+        ],
+        "system_lib": [
+          1769,
+          "35fde9a83801b883968f59321249dca7496ffc76cdde94facc7bb6153bcf5258"
+        ]
+      },
+      "inventory_sha256": "c043a5a386f955cfeabbe9311e2afc3e42c09ab0ef19568d806174c80d190f40",
+      "layers": [
+        [
+          103137280,
+          3264,
+          0,
+          0
+        ],
+        [
+          16384,
+          19,
+          0,
+          0
+        ],
+        [
+          17093120,
+          386,
+          1,
+          0
+        ],
+        [
+          3713024,
+          35,
+          0,
+          0
+        ],
+        [
+          26182144,
+          799,
+          1,
+          0
+        ],
+        [
+          3414528,
+          163,
+          0,
+          0
+        ],
+        [
+          1536,
+          1,
+          0,
+          0
+        ],
+        [
+          7680,
+          5,
+          0,
+          0
+        ],
+        [
+          358087168,
+          6189,
+          0,
+          0
+        ],
+        [
+          102400,
+          12,
+          0,
+          0
+        ],
+        [
+          20992,
+          5,
+          0,
+          0
+        ],
+        [
+          3072,
+          4,
+          0,
+          0
+        ]
+      ],
+      "packages": {
+        "adduser:all": [
+          "3.152",
+          null
+        ],
+        "apt:arm64": [
+          "3.0.4",
+          null
+        ],
+        "base-files:arm64": [
+          "13.8+deb13u8",
+          null
+        ],
+        "base-passwd:arm64": [
+          "3.6.7",
+          null
+        ],
+        "bash:arm64": [
+          "5.2.37-2+b10",
+          "bash (5.2.37-2)"
+        ],
+        "bsdutils:arm64": [
+          "1:2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "coreutils:arm64": [
+          "9.7-3",
+          null
+        ],
+        "dash:arm64": [
+          "0.5.12-12",
+          null
+        ],
+        "debconf:all": [
+          "1.5.91",
+          null
+        ],
+        "debian-archive-keyring:all": [
+          "2025.1",
+          null
+        ],
+        "debianutils:arm64": [
+          "5.23.2",
+          null
+        ],
+        "diffutils:arm64": [
+          "1:3.10-4",
+          null
+        ],
+        "dirmngr:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "dpkg:arm64": [
+          "1.22.22",
+          null
+        ],
+        "findutils:arm64": [
+          "4.10.0-3",
+          null
+        ],
+        "gcc-14-base:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "gnupg-l10n:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gnupg:all": [
+          "2.4.7-21+deb13u1",
+          "gnupg2"
+        ],
+        "gpg-agent:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpg:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgconf:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "gpgsm:arm64": [
+          "2.4.7-21+deb13u1+b5",
+          "gnupg2 (2.4.7-21+deb13u1)"
+        ],
+        "grep:arm64": [
+          "3.11-4+b1",
+          "grep (3.11-4)"
+        ],
+        "gzip:arm64": [
+          "1.13-1+deb13u1",
+          null
+        ],
+        "hostname:arm64": [
+          "3.25",
+          null
+        ],
+        "init-system-helpers:all": [
+          "1.69~deb13u1",
+          null
+        ],
+        "less:arm64": [
+          "668-1",
+          null
+        ],
+        "libacl1:arm64": [
+          "2.3.2-2+b1",
+          "acl (2.3.2-2)"
+        ],
+        "libapparmor1:arm64": [
+          "4.1.0-1",
+          "apparmor"
+        ],
+        "libapt-pkg7.0:arm64": [
+          "3.0.4",
+          "apt"
+        ],
+        "libassuan9:arm64": [
+          "3.0.2-2",
+          "libassuan"
+        ],
+        "libattr1:arm64": [
+          "1:2.5.2-3",
+          "attr"
+        ],
+        "libaudit-common:all": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libaudit1:arm64": [
+          "1:4.0.2-2+deb13u1",
+          "audit"
+        ],
+        "libblkid1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libbsd0:arm64": [
+          "0.12.2-2",
+          "libbsd"
+        ],
+        "libbz2-1.0:arm64": [
+          "1.0.8-6",
+          "bzip2"
+        ],
+        "libc-bin:arm64": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libc-l10n:all": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libc6:arm64": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "libcap-ng0:arm64": [
+          "0.8.5-4+b1",
+          "libcap-ng (0.8.5-4)"
+        ],
+        "libcap2:arm64": [
+          "1:2.75-10+deb13u1+b3",
+          "libcap2 (1:2.75-10+deb13u1)"
+        ],
+        "libcom-err2:arm64": [
+          "1.47.2-3+b12",
+          "e2fsprogs (1.47.2-3)"
+        ],
+        "libcrypt1:arm64": [
+          "1:4.4.38-1",
+          "libxcrypt"
+        ],
+        "libdb5.3t64:arm64": [
+          "5.3.28+dfsg2-9",
+          "db5.3"
+        ],
+        "libdebconfclient0:arm64": [
+          "0.280",
+          "cdebconf"
+        ],
+        "libedit2:arm64": [
+          "3.1-20250104-1",
+          "libedit"
+        ],
+        "libffi8:arm64": [
+          "3.4.8-2",
+          "libffi"
+        ],
+        "libgcc-s1:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libgcrypt20:arm64": [
+          "1.11.0-7+deb13u1",
+          null
+        ],
+        "libgdbm-compat4t64:arm64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgdbm6t64:arm64": [
+          "1.24-2",
+          "gdbm"
+        ],
+        "libgmp10:arm64": [
+          "2:6.3.0+dfsg-3",
+          "gmp"
+        ],
+        "libgnutls30t64:arm64": [
+          "3.8.9-3+deb13u4",
+          "gnutls28"
+        ],
+        "libgpg-error0:arm64": [
+          "1.51-4",
+          "libgpg-error"
+        ],
+        "libgssapi-krb5-2:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libhogweed6t64:arm64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libicu76:arm64": [
+          "76.1-4",
+          "icu"
+        ],
+        "libidn2-0:arm64": [
+          "2.3.8-2",
+          "libidn2"
+        ],
+        "libjson-perl:all": [
+          "4.10000-1",
+          null
+        ],
+        "libk5crypto3:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkeyutils1:arm64": [
+          "1.6.3-6",
+          "keyutils"
+        ],
+        "libkrb5-3:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libkrb5support0:arm64": [
+          "1.21.3-5+deb13u2",
+          "krb5"
+        ],
+        "libksba8:arm64": [
+          "1.6.7-2+b1",
+          "libksba (1.6.7-2)"
+        ],
+        "liblastlog2-2:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libldap2:arm64": [
+          "2.6.10+dfsg-1",
+          "openldap"
+        ],
+        "libllvm19:arm64": [
+          "1:19.1.7-3+b1",
+          "llvm-toolchain-19 (1:19.1.7-3)"
+        ],
+        "liblz4-1:arm64": [
+          "1.10.0-4",
+          "lz4"
+        ],
+        "liblzma5:arm64": [
+          "5.8.1-1+deb13u2",
+          "xz-utils"
+        ],
+        "libmd0:arm64": [
+          "1.1.0-2+b1",
+          "libmd (1.1.0-2)"
+        ],
+        "libmount1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libncursesw6:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libnettle8t64:arm64": [
+          "3.10.1-1",
+          "nettle"
+        ],
+        "libnpth0t64:arm64": [
+          "1.8-3",
+          "npth"
+        ],
+        "libnss-wrapper:arm64": [
+          "1.1.16-1",
+          "nss-wrapper"
+        ],
+        "libnuma1:arm64": [
+          "2.0.19-1",
+          "numactl"
+        ],
+        "libp11-kit0:arm64": [
+          "0.25.5-3",
+          "p11-kit"
+        ],
+        "libpam-modules-bin:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-modules:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam-runtime:all": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpam0g:arm64": [
+          "1.7.0-5",
+          "pam"
+        ],
+        "libpcre2-8-0:arm64": [
+          "10.46-1~deb13u3",
+          "pcre2"
+        ],
+        "libperl5.40:arm64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "libpq5:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "libproc2-0:arm64": [
+          "2:4.0.4-9",
+          "procps"
+        ],
+        "libreadline8t64:arm64": [
+          "8.2-6",
+          "readline"
+        ],
+        "libsasl2-2:arm64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libsasl2-modules-db:arm64": [
+          "2.1.28+dfsg1-9",
+          "cyrus-sasl2"
+        ],
+        "libseccomp2:arm64": [
+          "2.6.0-2",
+          "libseccomp"
+        ],
+        "libselinux1:arm64": [
+          "3.8.1-1",
+          "libselinux"
+        ],
+        "libsemanage-common:all": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsemanage2:arm64": [
+          "3.8.1-1",
+          "libsemanage"
+        ],
+        "libsepol2:arm64": [
+          "3.8.1-1",
+          "libsepol"
+        ],
+        "libsmartcols1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libsqlite3-0:arm64": [
+          "3.46.1-7+deb13u2",
+          "sqlite3"
+        ],
+        "libssl3t64:arm64": [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        "libstdc++6:arm64": [
+          "14.2.0-19",
+          "gcc-14"
+        ],
+        "libsystemd-shared:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libsystemd0:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libtasn1-6:arm64": [
+          "4.20.0-2+deb13u1",
+          null
+        ],
+        "libtext-charwidth-perl:arm64": [
+          "0.04-11+b4",
+          "libtext-charwidth-perl (0.04-11)"
+        ],
+        "libtext-wrapi18n-perl:all": [
+          "0.06-10",
+          null
+        ],
+        "libtinfo6:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "libudev1:arm64": [
+          "257.13-1~deb13u1",
+          "systemd"
+        ],
+        "libunistring5:arm64": [
+          "1.3-2",
+          "libunistring"
+        ],
+        "liburing2:arm64": [
+          "2.9-1",
+          "liburing"
+        ],
+        "libuuid1:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "libxml2:arm64": [
+          "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+          null
+        ],
+        "libxslt1.1:arm64": [
+          "1.1.35-1.2+deb13u3",
+          "libxslt"
+        ],
+        "libxxhash0:arm64": [
+          "0.8.3-2",
+          "xxhash"
+        ],
+        "libz3-4:arm64": [
+          "4.13.3-1",
+          "z3"
+        ],
+        "libzstd1:arm64": [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        "locales:all": [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        "login.defs:all": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "login:arm64": [
+          "1:4.16.0-2+really2.41.5-0+deb13u1",
+          "util-linux (2.41.5-0+deb13u1)"
+        ],
+        "mawk:arm64": [
+          "1.3.4.20250131-1",
+          null
+        ],
+        "mount:arm64": [
+          "2.41.5-0+deb13u1",
+          "util-linux"
+        ],
+        "ncurses-base:all": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "ncurses-bin:arm64": [
+          "6.5+20250216-2",
+          "ncurses"
+        ],
+        "netbase:all": [
+          "6.5",
+          null
+        ],
+        "openssl-provider-legacy:arm64": [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        "openssl:arm64": [
+          "3.5.9-1~deb13u1",
+          null
+        ],
+        "passwd:arm64": [
+          "1:4.17.4-2",
+          "shadow"
+        ],
+        "perl-base:arm64": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl-modules-5.40:all": [
+          "5.40.1-6+deb13u1",
+          "perl"
+        ],
+        "perl:arm64": [
+          "5.40.1-6+deb13u1",
+          null
+        ],
+        "pinentry-curses:arm64": [
+          "1.3.1-2",
+          "pinentry"
+        ],
+        "postgresql-19-jit:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-19:arm64": [
+          "19.0-2.pgdg13+1",
+          null
+        ],
+        "postgresql-client-19:arm64": [
+          "19.0-2.pgdg13+1",
+          "postgresql-19"
+        ],
+        "postgresql-client-common:all": [
+          "297.pgdg13+1",
+          "postgresql-common"
+        ],
+        "postgresql-common:all": [
+          "297.pgdg13+1",
+          null
+        ],
+        "procps:arm64": [
+          "2:4.0.4-9",
+          null
+        ],
+        "readline-common:all": [
+          "8.2-6",
+          "readline"
+        ],
+        "sed:arm64": [
+          "4.9-2+deb13u1",
+          null
+        ],
+        "sensible-utils:all": [
+          "0.0.25",
+          null
+        ],
+        "sqv:arm64": [
+          "1.3.0-3+b2",
+          "rust-sequoia-sqv (1.3.0-3)"
+        ],
+        "ssl-cert:all": [
+          "1.1.3",
+          null
+        ],
+        "systemd:arm64": [
+          "257.13-1~deb13u1",
+          null
+        ],
+        "sysvinit-utils:arm64": [
+          "3.14-4",
+          "sysvinit"
+        ],
+        "tar:arm64": [
+          "1.35+dfsg-3.1",
+          null
+        ],
+        "tzdata:all": [
+          "2026f-0+deb13u1",
+          null
+        ],
+        "ucf:all": [
+          "3.0052",
+          null
+        ],
+        "util-linux:arm64": [
+          "2.41.5-0+deb13u1",
+          null
+        ],
+        "xz-utils:arm64": [
+          "5.8.1-1+deb13u2",
+          null
+        ],
+        "zlib1g:arm64": [
+          "1:1.3.dfsg+really1.3.1-1+deb13u1",
+          "zlib"
+        ],
+        "zstd:arm64": [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ]
+      },
+      "states": {
+        "install ok installed": 148
+      }
+    },
+    "config_delta": {},
+    "file_delta": {
+      "etc/ld.so.cache": [
+        [
+          "file",
+          "3b24ee427c667e0cc309127bc7428cc75ac66354cf8771ca4e3d10977152b83c",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4a193fd359c64f8096802987b0c94556432c6d8a6b7c0fe9f02561bee1759c62",
+          420,
+          0,
+          0
+        ]
+      ],
+      "etc/machine-id": [
+        [
+          "file",
+          "2686098269068417cf19eb51e25841057ec6be3206ba3b2f9f53d23630d9a863",
+          292,
+          0,
+          0
+        ],
+        [
+          "file",
+          "7e9617abbfe4abc282e2f4942ce12e012748d15cd9054537395713713f291353",
+          292,
+          0,
+          0
+        ]
+      ],
+      "etc/shadow": [
+        [
+          "file",
+          "fb8ede7e85bf30519a1804bbff8ab8afb08ae1e22dfe4e84058b401f47b7dde5",
+          416,
+          0,
+          42
+        ],
+        [
+          "file",
+          "cc1611ab32c3fe7e309de207c71c0b0953298c3427206310990f93ede4633eb8",
+          416,
+          0,
+          42
+        ]
+      ],
+      "etc/shadow-": [
+        [
+          "file",
+          "f1debe3367005a504c6dd26d340e0026afaf02a94507830c5f797b6c8a1cccf9",
+          416,
+          0,
+          42
+        ],
+        [
+          "file",
+          "ea9d8fe905d5d5bb9583e08d2c620326b3cca231bb18c8d970543f0a45e3392a",
+          416,
+          0,
+          42
+        ]
+      ],
+      "etc/ssl/certs/ssl-cert-snakeoil.pem": [
+        [
+          "file",
+          "71ee3482cd0ff874debacd8f72ca8f82d08040fb764e27635a549521d079762f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "22cc841382dda44d17f65cd3f5adf3db9f0dc55ea228f023ca8314e7fa72189e",
+          420,
+          0,
+          0
+        ]
+      ],
+      "etc/ssl/private/ssl-cert-snakeoil.key": [
+        [
+          "file",
+          "38d5af962411a21d010feba15823e8c2c745303f5c96a4cd7e1777c4fe34902c",
+          416,
+          0,
+          101
+        ],
+        [
+          "file",
+          "ead6fb47066a635a6e7678197ab2b26ec4f1582b10f2f65f0a6eb7ac33d6a10d",
+          416,
+          0,
+          101
+        ]
+      ],
+      "root/.wget-hsts": [
+        [
+          "file",
+          "01551759cd23ac260c9399fbed39ff2ca4c2a99c51f1d13750dcb24aeaf211dc",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "0b7bf1389515439b4b318d6130f9893541be547b68c1a087eb5885e5d06624d0",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/getconf": [
+        [
+          "file",
+          "5e01c127589058c5067e541a387a6c2f59c689929139cd7ba7ce1fc4d2c19bfa",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "5e23af85fed8430d1e39cd14b4745d9edcc60b912e7755a6ea562aba7b182d86",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/getent": [
+        [
+          "file",
+          "e86226e1df52a353af5999217b7404ebc5f2056603899022a99628d6bae28e4d",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "7a7fdf8877869ceec39a3cff0257c8b2bc3cdf3b927ceafea14191ea63c881a2",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/iconv": [
+        [
+          "file",
+          "5f78c508dd42663a4643d8ec9c824cea9e07fe20ea928050451722c3c87d5202",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "eeeb6868beedee9a28f52a8e463bb9742c2b60f429337de6ba98c0cc59fad333",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/ldd": [
+        [
+          "file",
+          "9a5e13319216770bd2d7d8f6eb2bf7d2e5f67beb0778a63e1b41ff311455f3af",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "d948a668614105111430d5a07abb9478d6fa3fb7ff9a3be2712591d6d98b6de7",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/locale": [
+        [
+          "file",
+          "43d861c0cbc9af711fb40268163521608bccfa0897d18db66815113f41b75a6d",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "f396a821c908b627a7624b841d745a0d888d1cc44a0f5f78cc41105898ee14ad",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/localedef": [
+        [
+          "file",
+          "98205ff3a56045ebb60f2161cd88869b3f5bb34f1d52d53c442add17c3d0502e",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "2d5f485a6fdc5dc261cbc47c31e0d66354d4a7c4a8c840f36958893a5e8ae257",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/openssl": [
+        [
+          "file",
+          "c2b0dcd88146430308c9205f73d245a3712112fbddfce1767ea04f3522cea368",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "54e167c5cf01d5a47b8341c025c9827248fb685f788edaf4c7545fb0dfcff74c",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/pldd": [
+        [
+          "file",
+          "10dfa4b75ab428707271394cffbbc35faec5cb395953cd004a13c555352ca722",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "0ca301c5a0f35d1a9e38703a82051b621b909495906ec5fd714fbaf7aa8dcbe2",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/pzstd": [
+        [
+          "file",
+          "77866a8bf262a8651226151416a36e6e4f3e7fbdf201c64725b60be65ebf801b",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "40f2c0a7202dc65570d32872dff325ed8b741d5e7772392fd9896f374b1edf05",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/tzselect": [
+        [
+          "file",
+          "e0d07f629b04fb1f44c97f0cb5ea39e7ba20b8976d7ec613e358c22a291bc5c0",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "7aee48ef6102debb3c950ff47f60b65adf09574cddebf97e0fe21397ef45f527",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/zdump": [
+        [
+          "file",
+          "4d10cbbf252a9facb94743cdd67b500e11af58ee82a65254543391c8b2ba8517",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "999d30fb179de75625ce1518da1517f0fbd700a765f35a89a22d31f363ec0c0d",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/bin/zstd": [
+        [
+          "file",
+          "d1c353e40c4df2f11cf35c244980bf6e105764093da60ed0f0f2b388c1317c3e",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "f8fef04009a3324e1f961ffc1319d9ddc27a3ec01fc8c917be3ef55f504075db",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/engines-3/afalg.so": [
+        [
+          "file",
+          "9d2ed7874cdb1b5d127899ea0fb232cb5e811d902daa14a3fff353ab93a7607d",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "27bde1d27a13603cab9cc15957cd00e190ffc2a10d07b109ae554c847d4f2892",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/engines-3/loader_attic.so": [
+        [
+          "file",
+          "5ed65daed467e10a925a3b7581e02a5d0ead0717e4eb17f2bf854a665471d921",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "2cb7c4f7a4e51aac4a2dec5c67d101ed9e984aaa7b0aaa97fad3cd8b91f02d66",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/gconv/IBM1390.so": [
+        [
+          "file",
+          "53c3ac70cec1030e561b7924d7713aafd0ebd5ec6f46fd1487fbb4ee8f52a343",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "ad3126ffa1d8950e975771b30144a8ca2087ec24e74c340003912ee8717a1084",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/gconv/IBM1399.so": [
+        [
+          "file",
+          "eef9b8f222b24028411f97622945fe2bf246e41b2136fe44799899a94fd6169e",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "46d29303ba9bc728ca32fed4bc7c4c4a6432542eeecc967fd3fb09e52e819989",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/gconv/ISO-2022-CN-EXT.so": [
+        [
+          "file",
+          "bc84c2865f5c8067145cc8acad53b37a62b85168f4f201e22feb921c00d4a956",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "85acd12d826a69d7477652f4812dac20b0d4a22b0b9791a505e11b730c74fb1d",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/gconv/UHC.so": [
+        [
+          "file",
+          "3f317dbfa07d34eeb13893fe04fdb0d95ee1eefc9e57199567d86cfe15aa96d7",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "170d21f4fcea339794c82aeb9e326668bedd00c03aa9db882a6ec8594921f46d",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": [
+        [
+          "file",
+          "8839358cf3489b3399256c8ad6daff5147e61023cc3dd584966dfb3eb1928035",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "e2fa552fc16cd677a7a2642944da3c00f8e53613d49d39ae6274c2e551d0fade",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/libc.so.6": [
+        [
+          "file",
+          "8ca3645e66bacafe8f1f0d3a1919ec2b1f3931ec99015beec432a88ec5a4704e",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "fc40e38df5df54fccfaa4fc3040dba6e299721a3d3e7b1024da8ae0ccd584170",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/libcrypto.so.3": [
+        [
+          "file",
+          "5626fa63f2ab0d5452dbe2e65636e9e80b61917c2cef667af556c10961c8445e",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "87b12581c9020d480a15144bbc4e2ab681074dc581a11f9daf7afed5839d0178",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/libmvec.so.1": [
+        [
+          "file",
+          "56a0c6ff299d2961dc75e94161164aef4721f490ee8bdb23c27ea806e1f1f13f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "b5568cf741dcecfb571744038318b2e0e8c062a4c8578e34abb6c12703d1299d",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/libssl.so.3": [
+        [
+          "file",
+          "a0867244ac5456ea260ba76d200e035dc9082a5650deef09012d1c51734ce50b",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c01593577a2df23db33dd6c8c72c0b424cf959cad6741da0a311c61a11982c97",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/libzstd.so.1.5.7": [
+        [
+          "file",
+          "1279c4edfbfb08878b5b7fb40d392c1bdc9b30100d9b7a019d4aefaf10d2046c",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "bc8e67f89084c778d5b5f31e6ca83184693a0552027be3da507c7493600c363f",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/aarch64-linux-gnu/ossl-modules/legacy.so": [
+        [
+          "file",
+          "7ca9fdf15f27c5ddf4c340e9b0ec66e5c20d9dd50bafb6a84058c23a80bd2930",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "6554daf33cf5862f5e43cb9828e895db80bdfd40b0edb4df06c3c3fc0d115479",
+          420,
+          0,
+          0
+        ]
+      ],
+      "usr/lib/ssl/misc/tsget.pl": [
+        [
+          "file",
+          "fee910d574dbd19f0623ad50b804a2c79e0ac793c7a10996fcf656f9574b2256",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9e35efae761ac6fbc63622eea4816e00aee15cd7093efe6645a482778c2ff02d",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/local/bin/docker-entrypoint.sh": [
+        [
+          "file",
+          "48647812e68165e2943abe82a1a7cb8364d6e9f8b6b6aefc179868b66a327c46",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "8f8c9ccf8f7040f7d3493f4e0d3c402db9eecc1a32e03cef04da3e429f742c70",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/iconvconfig": [
+        [
+          "file",
+          "f27b68b005f528ca178599e5152741dd6855a757462e5bec36ba400971d6f523",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "dacaf68fa8e50b301bfeb609cec3d91f7c9dd901312d84d8cd0793f5e5f6dec4",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/ldconfig": [
+        [
+          "file",
+          "d400783a424b72f3ac77c47b3774aca863cad9522122df312e0f792052783633",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "944c90e5ff7111f217ad9cea7b8310d98773c683c7c8d890d7c046082c2ecdfb",
+          493,
+          0,
+          0
+        ]
+      ],
+      "usr/sbin/zic": [
+        [
+          "file",
+          "a0c5f4615a11fd5533c8a5b661c1404c5e0b4de1bdf87e63659954258b032246",
+          493,
+          0,
+          0
+        ],
+        [
+          "file",
+          "92128d28fff948d77a35709faa488589f7070c9c8582e94a0a38d68fa6d999a2",
+          493,
+          0,
+          0
+        ]
+      ],
+      "var/cache/debconf/templates.dat": [
+        [
+          "file",
+          "9e16bfb89a4946574c59d8a6a7d2a7e5ca72fdad0dce90923b757c97f243129f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "67ef4d13e24d22893ae806dd0ad481eb25d81526b82b51ef7f34925bdf245cdb",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/cache/debconf/templates.dat-old": [
+        [
+          "file",
+          "9e16bfb89a4946574c59d8a6a7d2a7e5ca72fdad0dce90923b757c97f243129f",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "67ef4d13e24d22893ae806dd0ad481eb25d81526b82b51ef7f34925bdf245cdb",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/cache/ldconfig/aux-cache": [
+        [
+          "file",
+          "ebb31a8c01f5967cb0a3bf68f054f716757e374af38559922806afde20ab121d",
+          384,
+          0,
+          0
+        ],
+        [
+          "file",
+          "6f582f476fffd6dd8b23b9624b33ccd532015953185615267d24c8870f909448",
+          384,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc-bin.md5sums": [
+        [
+          "file",
+          "558dac9550cfc19e30c51754fb3745a22a8693aca2d294c48a8a8a32c7d2d8f4",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "b83c16170961005531e269b949760e073908a60beed42d73b0da59b83ce210dd",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc-l10n.md5sums": [
+        [
+          "file",
+          "d7d3a614a2d1eb612c44e4fba6cabfde7427b57375a336440adb1300f462e039",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4e0a84a9e5cd90483b0dd08af198583e10a8c74ec6ddd72a2e54ed72a07d49d7",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libc6:arm64.md5sums": [
+        [
+          "file",
+          "8a68adf33fd485e952e42402bc4c5be7fd3589af2ab546a22fd66189b1e2b8d9",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "897cfdbb07d060c3a46a3497e45359e673d60f551d83033fd10770cec4399811",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libssl3t64:arm64.md5sums": [
+        [
+          "file",
+          "8287e44ef97f543494435b428383b51207bd32fa6f05c1fffc9337f39015ca09",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "3dc105d11a5ff65a7c9407056e25135bf6d4ac25c39b7170acd4e02a245a4813",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libssl3t64:arm64.shlibs": [
+        [
+          "file",
+          "c115effd88fa1297f4189964ba1bab87e2a898396e142962fd3f6cd5d039c3f7",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "26d27b0db21e5f19928787bbb3c91ead4e8325280165f6a1c0a35fbe4718d9b6",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libzstd1:arm64.md5sums": [
+        [
+          "file",
+          "0fe95cccf4c2ae34cad9be0f11cca08eb9f7bda2c918816988fa8806be9d4e93",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "7ac124a0cb8c0ae118c03b91a04cb8dddd004165072668d669b9fdb827ebff1b",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/libzstd1:arm64.triggers": [
+        [
+          "file",
+          "d375177f2ddeec375a8af756e66177c556566ad114898ad292bfd205b4fcdd74",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "c67ab4558a59eb1e96d899a5bdbb153d6a2ab0e580f4acf5bfb1e4e6150ad2f4",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/locales.md5sums": [
+        [
+          "file",
+          "4f89145288d7f3961a3e42c8391e55c2d4a40a519a77d71960e4b72945cd3ace",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "087fcc3a46c34f8bfec34c2c6612a9b15d87d0138e2ea15c8b0c856e73189f49",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/openssl-provider-legacy.md5sums": [
+        [
+          "file",
+          "5640cabda2cc22ca9049e9f06dc6741c335eff051c928a797890b5a819407063",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "ca62471f76d6e643cfecf6b013cfc8e7d22f46c9bea11e7745acd40112f5d2f4",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/openssl.md5sums": [
+        [
+          "file",
+          "53a7a7d7e0691d96747680f8bd0265d00473ccafb4560da1f03545cb3b663d03",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "26206e7fc6cf271780e3db04853072071d05f8fc0515a091f7dcc9b2005347c8",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/info/zstd.md5sums": [
+        [
+          "file",
+          "9e7bdf5f6f32cfb84120f4d3818cef67a87aaf511730e16f6a9e41a30410c612",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "820f832a3d8a6df29dd3caa08d9d7c005653f48496e2fa660d332bf9acf56d33",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/status": [
+        [
+          "file",
+          "04cd6648d4f478ee4a948c706ad5605d417af09ce43c23ba33fb282d77294c04",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "a081870b6e48f4e998336092e20acd9cc564dae04ebd7132dd8654e9188417cd",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/lib/dpkg/status-old": [
+        [
+          "file",
+          "1a7543a68fe956224a3a1625b26ca18a3380175a853b7c88eda58390be93b7bb",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "730826872389851bcd12de4c2ec6a10ee77b3b25f279f2c086e6177ac69b200d",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/alternatives.log": [
+        [
+          "file",
+          "f8b57f8caac34ff9d592991c5cf9d3aeb4574acf068ef1909a48b723c6a26caa",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "4e9efd2d7646a207f00fe9a24c2f6495063e7e6fa27ad19418cc51d359cbcdef",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/eipp.log.xz": [
+        [
+          "file",
+          "e740d3073616bb79c7d46b6f89b40cbc28b9d0a88e6fa81b6784e6bb8beae245",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "d835d58ddfb330149c5f5974727fddf76341999793fae40aa506dbd1f70d9ced",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/history.log": [
+        [
+          "file",
+          "d3364581889b8c6ee02a32c329eaa2977227af2b6cd8542ac87294dab10faf59",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "9d42a99f372d56cf6cd038bb4bfdcc9e6877557910676eb6fee20e8e154fa2a8",
+          420,
+          0,
+          0
+        ]
+      ],
+      "var/log/apt/term.log": [
+        [
+          "file",
+          "a5db724f6be7fec35521cff9e8338dce0c49a8c85e769ad7b0d3d53e1ad8d702",
+          416,
+          0,
+          4
+        ],
+        [
+          "file",
+          "31cb85b59881ccdcb8db2734cd36cc88d9f5b09e7fcc8e99a1aefe56ee20224d",
+          416,
+          0,
+          4
+        ]
+      ],
+      "var/log/dpkg.log": [
+        [
+          "file",
+          "e32d9b0b19882d103a2146d4ff6bf2bf7d8b765d58cb3351bf0b3daa6ab90358",
+          420,
+          0,
+          0
+        ],
+        [
+          "file",
+          "88307c0e72deae3301b2c3e0ffc90d1ece752f0051589834ea1cfb5e44b108f5",
+          420,
+          0,
+          0
+        ]
+      ]
+    },
+    "package_delta": {
+      "libc-bin:arm64": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libc-l10n:all": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libc6:arm64": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "libssl3t64:arm64": [
+        [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ]
+      ],
+      "libzstd1:arm64": [
+        [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      ],
+      "locales:all": [
+        [
+          "2.41-12+deb13u5",
+          "glibc"
+        ],
+        [
+          "2.41-12+deb13u6",
+          "glibc"
+        ]
+      ],
+      "openssl-provider-legacy:arm64": [
+        [
+          "3.5.9-1~deb13u1",
+          "openssl"
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          "openssl"
+        ]
+      ],
+      "openssl:arm64": [
+        [
+          "3.5.9-1~deb13u1",
+          null
+        ],
+        [
+          "3.5.10-1~deb13u1",
+          null
+        ]
+      ],
+      "zstd:arm64": [
+        [
+          "1.5.7+dfsg-1",
+          "libzstd"
+        ],
+        [
+          "1.5.7+dfsg-1+deb13u1",
+          "libzstd"
+        ]
+      ]
+    }
+  },
+  "platforms": {
+    "4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e": [
+      {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      },
+      {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      },
+      {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      },
+      {
+        "architecture": "386",
+        "os": "linux"
+      },
+      {
+        "architecture": "ppc64le",
+        "os": "linux"
+      },
+      {
+        "architecture": "riscv64",
+        "os": "linux"
+      },
+      {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    ],
+    "ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553": [
+      {
+        "architecture": "amd64",
+        "os": "linux"
+      },
+      {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v5"
+      },
+      {
+        "architecture": "arm",
+        "os": "linux",
+        "variant": "v7"
+      },
+      {
+        "architecture": "arm64",
+        "os": "linux",
+        "variant": "v8"
+      },
+      {
+        "architecture": "386",
+        "os": "linux"
+      },
+      {
+        "architecture": "ppc64le",
+        "os": "linux"
+      },
+      {
+        "architecture": "riscv64",
+        "os": "linux"
+      },
+      {
+        "architecture": "s390x",
+        "os": "linux"
+      }
+    ]
+  },
+  "tag": "ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553"
+}

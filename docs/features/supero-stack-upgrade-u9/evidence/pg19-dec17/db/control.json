@@ -1,0 +1,61 @@
+{
+  "backup": [
+    4324,
+    "97469f9c0c9e45b7653bd85492a4dc3bded337efb24d0739019cfc2866904bea"
+  ],
+  "checks": "passed",
+  "cleanup": "absent by owned resource names",
+  "container": "3e04688f6c2ef61857605c709ebe24092febadd8cbcf3c2de8da3e2804b48cf6",
+  "image": "sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+  "initial": {
+    "archive": "off",
+    "collation": "C",
+    "ctype": "C",
+    "encoding": "UTF8",
+    "extensions": {
+      "hstore": "1.8",
+      "pg_trgm": "1.6",
+      "pgcrypto": "1.4",
+      "plpgsql": "1.0"
+    },
+    "hstore": "v",
+    "icu_version": "153.128",
+    "ordered": [
+      1,
+      3,
+      2
+    ],
+    "read": true,
+    "row_sha256": "22bd1bda6c4ba747b011a515b30c814aa053c270f27e19cbd36480636a7df035",
+    "seq": 3,
+    "server": "190000",
+    "trigram": 1,
+    "values": [
+      "alpha",
+      "\uc11c\uc6b8",
+      "caf\u00e9"
+    ],
+    "write": false
+  },
+  "layers": 12,
+  "leg": "control",
+  "mount": "/var/lib/postgresql",
+  "network": "4e725d8e9086490d9d1e9509334a18a174958d4c5a353fab66bedcfbda1e8fb0",
+  "network_members": 1,
+  "owner": "6b868ec75f72",
+  "preflight": {
+    "docker_free_KiB": 15651432,
+    "engine": [
+      "colima",
+      "linux",
+      "aarch64",
+      "4",
+      "6198095872"
+    ],
+    "host_free_KiB": 24650140,
+    "utc": "2026-12-16T16:02:44.536835+00:00",
+    "vm_available_KiB": 4195808
+  },
+  "published_ports": 0,
+  "ready": true
+}

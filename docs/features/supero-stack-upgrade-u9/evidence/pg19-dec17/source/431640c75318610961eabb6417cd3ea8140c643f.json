@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Dockerfile",
+    "path": "19/trixie/Dockerfile",
+    "sha": "abaa075ecc62590ae68ec93e6ab13808b538e39a",
+    "size": 10467,
+    "url": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/Dockerfile?ref=431640c75318610961eabb6417cd3ea8140c643f",
+    "html_url": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/Dockerfile",
+    "git_url": "https://api.github.com/repos/docker-library/postgres/git/blobs/abaa075ecc62590ae68ec93e6ab13808b538e39a",
+    "download_url": "https://raw.githubusercontent.com/docker-library/postgres/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/Dockerfile",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/Dockerfile?ref=431640c75318610961eabb6417cd3ea8140c643f",
+      "git": "https://api.github.com/repos/docker-library/postgres/git/blobs/abaa075ecc62590ae68ec93e6ab13808b538e39a",
+      "html": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/Dockerfile"
+    }
+  },
+  {
+    "name": "docker-ensure-initdb.sh",
+    "path": "19/trixie/docker-ensure-initdb.sh",
+    "sha": "e9b15ef77de5c9afe0a12ddff922af2a76e461de",
+    "size": 2317,
+    "url": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/docker-ensure-initdb.sh?ref=431640c75318610961eabb6417cd3ea8140c643f",
+    "html_url": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-ensure-initdb.sh",
+    "git_url": "https://api.github.com/repos/docker-library/postgres/git/blobs/e9b15ef77de5c9afe0a12ddff922af2a76e461de",
+    "download_url": "https://raw.githubusercontent.com/docker-library/postgres/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-ensure-initdb.sh",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/docker-ensure-initdb.sh?ref=431640c75318610961eabb6417cd3ea8140c643f",
+      "git": "https://api.github.com/repos/docker-library/postgres/git/blobs/e9b15ef77de5c9afe0a12ddff922af2a76e461de",
+      "html": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-ensure-initdb.sh"
+    }
+  },
+  {
+    "name": "docker-entrypoint.sh",
+    "path": "19/trixie/docker-entrypoint.sh",
+    "sha": "4f0c640ccba9957bfabdf729bc8233ce1cde5f3e",
+    "size": 14565,
+    "url": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/docker-entrypoint.sh?ref=431640c75318610961eabb6417cd3ea8140c643f",
+    "html_url": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-entrypoint.sh",
+    "git_url": "https://api.github.com/repos/docker-library/postgres/git/blobs/4f0c640ccba9957bfabdf729bc8233ce1cde5f3e",
+    "download_url": "https://raw.githubusercontent.com/docker-library/postgres/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-entrypoint.sh",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/docker-library/postgres/contents/19/trixie/docker-entrypoint.sh?ref=431640c75318610961eabb6417cd3ea8140c643f",
+      "git": "https://api.github.com/repos/docker-library/postgres/git/blobs/4f0c640ccba9957bfabdf729bc8233ce1cde5f3e",
+      "html": "https://github.com/docker-library/postgres/blob/431640c75318610961eabb6417cd3ea8140c643f/19/trixie/docker-entrypoint.sh"
+    }
+  }
+]

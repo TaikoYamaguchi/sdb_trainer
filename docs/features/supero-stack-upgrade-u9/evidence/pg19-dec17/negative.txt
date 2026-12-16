@@ -1,0 +1,11 @@
+refused ambiguous
+refused absent
+refused escape
+refused absolute
+refused no installed rows
+refused non-directory
+refused missing
+refused size
+refused hash
+refused uncompressed identity
+verified opaque directory, whiteout, links and delta

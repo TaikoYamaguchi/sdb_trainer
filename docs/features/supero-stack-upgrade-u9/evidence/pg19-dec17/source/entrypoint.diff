@@ -1,0 +1,8 @@
+--- 431640c/docker-entrypoint.sh
++++ 5f4fd26/docker-entrypoint.sh
+@@ -298,0 +299,5 @@
++	# a new database has no base backup yet, so nothing can use its WAL (see https://github.com/docker-library/postgres/pull/1439)
++	if [ -z "${DATABASE_ALREADY_EXISTS:-}" ]; then
++		set -- "$@" -c archive_mode=off
++	fi
++
