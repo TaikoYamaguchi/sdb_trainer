@@ -4,7 +4,6 @@ test "$GITHUB_ACTIONS" = true
 test "$GITHUB_REPOSITORY" = TaikoYamaguchi/sdb_trainer
 test "$GITHUB_REF" = refs/heads/agent/issue-14-supero-u9
 test "$PWD" = "$RUNNER_TEMP/product-checkout"
-test ! -e "$HOME/.android/debug.keystore"
 lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
 probe=docs/features/supero-stack-upgrade-u9/evidence/transitives
 previous=1ac8f7484a71af735524fc816364a077aae00c04
@@ -14,6 +13,12 @@ sdk="$RUNNER_TEMP/flutter-sdk"
 git clone --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$sdk"
 test "$(git -C "$sdk" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
 export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$sdk/bin:$JAVA_HOME_17_X64/bin:$PATH"
+# Reuse the regular U2 update projection and its explicit two-day signer.
+export U2_PRODUCT_UPDATE=1 U2_TEST_KEYSTORE="$RUNNER_TEMP/pair.jks"
+test ! -e "$U2_TEST_KEYSTORE"
+keytool -genkeypair -keystore "$U2_TEST_KEYSTORE" -storetype JKS \
+  -storepass u2-local-rehearsal -keypass u2-local-rehearsal -alias u2-rehearsal \
+  -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable SQLite Update'
 tools=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1 | xargs dirname)
 flutter --version | tee "$out/sdk.txt"
 sha256sum "$probe"/cache_* > "$out/probe.sha256"
@@ -29,9 +34,10 @@ for side in previous candidate; do
       git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
       git fetch --no-tags --depth=1 --filter=blob:none origin "$rev"
     fi
-    git restore --source="$rev" --worktree -- "$lab"/{prepare_product.py,product_cancel.dart,ProductCancelActivity.kt,gradle_retry.sh,boot_guest.sh}
+    git restore --source="$rev" --worktree -- "$lab"/{prepare_product.py,product_probe.dart,gradle_retry.sh,boot_guest.sh}
     git rev-parse "$rev" "$rev:flutter" "$rev:third_party" > "$out/$side.git"
     python3 "$lab/prepare_product.py" "$rev"
+    grep -Fx '            signingConfig signingConfigs.rehearsal' flutter/android/app/build.gradle
     cp "$RUNNER_TEMP/product-checkout/$probe/cache_probe.dart" flutter/lib/u9_cache_probe.dart
     retry="$PWD/$lab/gradle_retry.sh"
     cd flutter
@@ -50,7 +56,7 @@ for side in previous candidate; do
     awk '/certificate SHA-256 digest:/ {print $NF}' "$out/$side.cert" | sort -u > "$out/$side.signer"
     test "$(wc -l < "$out/$side.signer")" -eq 1
     grep -Ex '[0-9a-f]{64}' "$out/$side.signer"
-    keytool -exportcert -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey |
+    keytool -exportcert -keystore "$U2_TEST_KEYSTORE" -storepass u2-local-rehearsal -alias u2-rehearsal |
       sha256sum | cut -d' ' -f1 | cmp - "$out/$side.signer"
     sha256sum "$apk" > "$out/$side.sha256"
     sha256sum pubspec.lock lib/u9_cache_probe.dart > "$out/$side.inputs"
