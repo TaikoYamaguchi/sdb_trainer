@@ -5,64 +5,63 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Independent session /root/health_plan reviewed issue 14 at 931d6c946270061e7297c5f5abc2219b4956ac49. No blocker or medium finding. Low test detail for accepted-path UUID redaction in device.py line 114. Checked Git bytes, saved raw control log, XNU mapping, workflow, drivers, Dart scenario and qualification boundaries. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for implementation of the bounded prospective health gate only. This review ran no device, CI, application or backend tests. Exact candidate review must precede the single hosted fixture push and same-VM admission must precede creation. No causal conclusion, prior U3 disposal confirmation, physical G4 or U9 qualification. G1, G3, operational, provider, G7 and auxiliary requirements remain open.",
+  "summary": "Independent session /root/cpu_plan reviewed issue 14 at daf19f6a678b431d6bc938e5d4cfa9264e336ed0. No blocker or medium finding. Low test specificity for a malformed first sample followed by a valid second sample. The plan already requires both to be valid. Check this mixed case explicitly during implementation. Independently reproduced both decimal errors and all 750 rejects and matched the prior log. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for the bounded CPU correction only. Exact candidate, tests and inverse require separate review before the one allowed fixture push. No simulator, hosted binary, CI, backend or product execution in this review. Prior hosted cause and U3 disposal remain unknown. All field, qualification and release blockers remain.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "U9 plan.md line 113 links evidence/health-dec16/plan.md SHA-256 18e0512dc61f8c52ace6435e6ace0b3f789b6fbdd0018ad51f647c94fc8a32bb and control.md 6f146692c04023243771891fe28a2e8feec84cdf9d561e1666b9d5a6dc0e637a. Outer spec and phase hashes match spec.md line 9.",
-        "Independently matched all 32 ordered observations in job 153326172389 raw log 2425e34bdecec678d9df66cae6b61514c43c0890d709deacd713d5b2e9d76569 to hosted.json ef466cf35d0ac26dd006cb99c35759884566e3562e42d091ca1193fa399cbedf. Three CPUs and post-build load 13.70 would fail the prospective 4.5 guard. Inventory took 1.94 s before creation, timed out at 97.53 s after bootstatus, then succeeded in 19.35 s. This supports adding independent resource and responsiveness checks without attributing a cause.",
-        "Sections 1 and 2 require three consecutive five-second deltas, CPU idle and load, pressure, disk on both paths and timely inventory. XNU f6217f891ac0bb64f3d375211650a4c1ff8ca1ea bsd/kern/kern_memorystatus_notify.c lines 1776–1799 and 1885–1910 plus bsd/sys/event_private.h lines 301–303 map normal, warning and critical to 1, 2 and 4."
+        "U9 plan.md line 119 links cpu-dec16/plan.md SHA-256 9a9c1bf401d195c556949c97d9fc804b8322dc6a44b274478faad1ad16b7f6bc and control.md 6e2db279b6435571e6f30fe53097f7907b68394a04b91e728ee996bf5b45c256. Apple globalstats.c lines 307–360, SHA-256 a65d8b0a5863d7e2282becd7aae80241babe706fdbaefda56d82fa91e941afee, divides twice and prints the fractional integer without padding. The three floors lose less than three hundredths combined. A nonzero tenths reinterpretation adds at least nine hundredths, outside 9998–10000.",
+        "Ran unchanged device.py lines 81–90 SHA-256 25e05e46bc429a350c5448ce1e86f35e2e8b048a8b9e7310b6a267467ccf924b in memory. Both examples raised invalid CPU totals despite decoded sums of 9998 and 9999. Independent quotient and remainder generation reproduced 250 rejects for each of 1501, 1601 and 1801 rows. Across all 4903 rows the integer threshold of 4000 agreed with 5 times idle ticks >= 2 times total ticks."
       ],
-      "deductions": "None. Multiple current readings and historical load distinguish this test from an unchanged replay. They cannot establish future availability."
+      "deductions": "None. The amendment specifies an exact fail-closed total and threshold backed by source and deterministic controls."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "Workflow supero-u9-storage.yml 43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605 lines 3–46 restrict branch, paths, hosted ARM64, SHA, first attempt and build before device.py. build.py lines 140–154 recheck inputs, packages and pods. Fixture inputs.json 228f2350df137971204f8a5278b107220a4950ce06e872db11debbfe8d51fd90 matches the logged build.",
-        "device.py lines 55–71 and 109–132 check prior UUID exclusion, owned model, name, runtime and transitions through deletion. The final screened inventory replaces the initial inventory. clear-dec16/simulator.dart eacd5da5297f7f46a89cb0f3e18688d531e53e4ba6e79c4ecd95a53c56b522d8 lines 21–78 enforces the two-process scenario, empty keys, seed, restoration with throwing verifier, targeted erasure, generation changes and retained settings."
+        "Workflow supero-u9-storage.yml SHA-256 43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605 limits the trigger to the issue branch and paths. Its hosted first-attempt VM verifies event SHA and builds before device.py. Amendment items 1 and 2 retain idle_pct units, the measured interval and all non-CPU checks in sample and preflight at lines 93–141.",
+        "device.py lines 170–209 require two fresh receipts, distinct processes, owner checks, shutdown and absence. The preserved simulator.dart lines 21–78 SHA-256 eacd5da5297f7f46a89cb0f3e18688d531e53e4ba6e79c4ecd95a53c56b522d8 enforce empty keys, cold readback, revoked restore without verification, pair removal, activation, logout and retained settings. No storage schema or app API changes apply."
       ],
-      "deductions": "None. The preflight changes admission only. Existing ownership, lock, storage and receipt conditions remain mandatory."
+      "deductions": "None. Measurement, admission, owned lifecycle and storage assertions remain connected."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Health plan items 1–3 cap the checks at 30 rounds and 180 monotonic seconds, bound commands by remaining time, reject late or failed probes, reset on valid busy data and prohibit device creation on rejection. Five-second read-only inventory includes parsing. The field limits in recovery.md lines 3–7 remain.",
-        "device.py 8a5b8b3d09efd944e157a89c8505a15c5446eae0beda990cbb6942f69388cc25 lines 74–132 requires fresh markers, unique positive PIDs, termination, 240 s bootstatus, 420 s install, 90 s defaults, finally cleanup, ownership checks, Shutdown and absence. The job limit remains 40 minutes. Exhausting it would leave execution blocked."
+        "Matched all 23 ordered observations in health-dec16/hosted.json SHA-256 574fad2dfa0b6f7e2f9b79f817f28d7a059b58ef8efaf5a5d3eb72344e86f740 to the saved job 153349488031 raw bytes 1571af106256bb6fb698f5e7b2795f533daa5a8dec7f3fc322772206244c6193. No second aggregate accompanies the 5.71 second failed stage. The plan makes no causal attribution.",
+        "Amendment items 1–4, health-dec16/plan.md and recovery.md lines 3–7 retain three consecutive rounds, 10 second CPU budget, 180 second admission limit, 30 round cap and terminal failures before creation. Fixed diagnostic categories exclude raw data. Offline inverse must restore the parent tree without triggering the workflow."
       ],
-      "deductions": "None. Command failures are terminal, and the policy separates busy readings from invalid measurements. Rollback is offline with no retrigger."
+      "deductions": "None. Unavailable, malformed and busy readings have explicit handling, and no timeout expansion or retry is permitted."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Health plan item 4 specifies boundary simulation, resets, bad samples, deadlines, no creation on rejection and one creation on acceptance. Existing test_device.py lines 82–116 cover 20 lifecycle scenarios including a premature recovery receipt.",
-        "Low. device.py line 114 currently prints the created UUID. test_device.py checks unpublished subprocess output but does not check that identifier. The general sanitized-output criterion should be exercised on the accepted path as well as on rejection. Capture both streams and assert the synthetic UUID and inventory canary are absent even when ownership fails."
+        "Amendment item 3 preserves 48 cases in test_device.py SHA-256 176b510f190957b52f7e3013fc0412c16f3bf7ca6c50beeedb0c522d341c81bf and adds ground-truth sweep, threshold, bad encoding, command, zero-creation and two-stream redaction tests.",
+        "Low. The original parser at device.py lines 83–87 checks only the second line after counting two. Existing test_device.py lines 163–167 corrupt both rows. Explicitly test malformed first plus valid second to catch a missed first-line validation. Assert no inventory or creation and a fixed category."
       ],
-      "deductions": "One point. The offline list does not explicitly call out redaction of the existing success-path UUID. The no-UUID requirement itself is clear."
+      "deductions": "One point for the missing explicit mixed-row test vector. The two-row validation requirement itself is clear."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Only three planning files differ from f0f9f48e. Health plan items 3–5 retain one isolated push, exact candidate review before CI, separate evidence and publication checks, unchanged U3 and U9, and no retry. Workflow paths exclude evidence-only publication.",
-        "Outer phase plan lines 123–132, total spec lines 126–133 and U9 spec lines 22–29 reserve physical, provider, recovery and operating gates. Schema changes, migrations and deployment are outside this fixture."
+        "The diff against d1dc2203 is confined to three planning and control documents. Amendment item 4 restricts execution changes to device.py and test_device.py and requires pre-push review, one targeted measurement, separate evidence and remote review. Evidence-only paths fall outside storage triggers.",
+        "U9 spec.md lines 19–31 retain G0–G7 and auxiliary obligations. The isolated fixture cannot establish physical or provider results. No app, dependencies, locks, other workflow, deployment or migration changes are needed."
       ],
-      "deductions": "None. No extra authorization, product changes or relaxation of qualification is implied."
+      "deductions": "None. Scope and release boundaries agree with issue 14."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "121bdda9becf8e25c16d4b7f6776b1c1ff0958895c01572a2071911f8ade49af"
+      "sha256": "19c0e9d000cfecf39c997fabb3fefc1d872bc4fffebf01bb06d3e2fa2da30cba"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
@@ -72,6 +71,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan forbids logging UUIDs and requires sanitized output tests. The existing success path prints a UUID. Explicitly exercise that redaction in offline acceptance and ownership-failure checks."
+    "summary": "The plan requires two valid aggregates but its bad-encoding test list does not explicitly isolate corruption in the first line. The baseline validates only the second and its existing malformed case changes both."
   }
 }
