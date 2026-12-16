@@ -1,0 +1,144 @@
+{
+  "revision": "4aa9706f5938ba0f7dee7af091164591c3ce8889",
+  "branch": "agent/issue-14-supero-u9",
+  "jobs": [
+    {
+      "run": 49756954674,
+      "workflow": "Supero U9 integration qualification",
+      "attempt": 1,
+      "job": 153282037823,
+      "name": "qualification",
+      "conclusion": "failure",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Materialize only the verification inputs",
+          "success"
+        ],
+        [
+          "Prove preconnection refusals before any application test",
+          "success"
+        ],
+        [
+          "Check exact candidate and independent qualification evidence",
+          "failure"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49756954674/job/153282037823",
+      "log_sha256": "7bef884ff77711daa8031ea70f94f97d2db9ab703fcd311841a091a8ad2d30d1",
+      "observations": [
+        "U9 qualification withheld",
+        "candidate changed",
+        "independent qualification pending",
+        "G1/all-latest FAIL",
+        "G3/analyzer FAIL",
+        "G3/ios-signed-archive BLOCKED",
+        "G4/android-old-new BLOCKED",
+        "G4/clear-logout-retry BLOCKED",
+        "G4/identity-assurance BLOCKED",
+        "G4/ios-old-new BLOCKED",
+        "G4/real-oauth BLOCKED",
+        "G4/real-push BLOCKED",
+        "G5/representative-recovery BLOCKED",
+        "G7/advisories BLOCKED",
+        "G7/old-client-backout BLOCKED",
+        "G7/operational-checklist BLOCKED",
+        "G7/representative-load BLOCKED",
+        "auxiliary/usage-and-qualification BLOCKED"
+      ]
+    },
+    {
+      "run": 49756954590,
+      "workflow": "Supero U3 iOS native build",
+      "attempt": 1,
+      "job": 153282036397,
+      "name": "ios",
+      "conclusion": "failure",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Verify Apple toolchain",
+          "success"
+        ],
+        [
+          "Prepare the application and pinned SDK",
+          "success"
+        ],
+        [
+          "Resolve locked Dart dependencies and install Pods in a clean tree",
+          "success"
+        ],
+        [
+          "Save resolved lock",
+          "success"
+        ],
+        [
+          "Run offline application tests",
+          "success"
+        ],
+        [
+          "Compile and verify the simulator product",
+          "success"
+        ],
+        [
+          "Compile and verify the unsigned release",
+          "success"
+        ],
+        [
+          "Save verification receipts",
+          "success"
+        ],
+        [
+          "Check interrupted logout on a disposable iOS simulator",
+          "failure"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49756954590/job/153282036397",
+      "log_sha256": "da0829d599dacea5ab86897b16d0bc81b9ef1d72393dd0ea9c89508ee6af3508",
+      "observations": [
+        "02:04 +74: All tests passed!",
+        "simctl create passed in 6.8s",
+        "simctl boot passed in 14.0s",
+        "simctl bootstatus failed in 246.8s",
+        "simctl shutdown failed in 101.6s",
+        "simctl delete failed in 107.9s",
+        "subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'bootstatus', '247E570E-AF30-481A-A555-37E2889BE2A9', '-b']' timed out after 240 seconds",
+        "subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'shutdown', '247E570E-AF30-481A-A555-37E2889BE2A9']' timed out after 90 seconds",
+        "subprocess.TimeoutExpired: Command '['xcrun', 'simctl', 'delete', '247E570E-AF30-481A-A555-37E2889BE2A9']' timed out after 90 seconds"
+      ],
+      "cleanup": "unconfirmed"
+    }
+  ],
+  "artifacts": {
+    "ios-native-receipts": {
+      "id": 16979694966,
+      "digest": "sha256:f1091728663eb676e28e537b251dcfb28f80f8c428b0e2df044b2c20e91e38ca",
+      "size_in_bytes": 16277
+    },
+    "ios-pods-lock": {
+      "id": 16979028053,
+      "digest": "sha256:547e17ff4e6ba5ea68c2925a826194958936910141e56492098442599c285593",
+      "size_in_bytes": 3749
+    }
+  },
+  "files": {
+    "ios-third/iphoneos.json": "7297e64378b5532c44d65c51d2977cd569d186f16691a049d1b013e3ea5a3b45",
+    "ios-third/iphonesimulator.json": "cae72e61ef11288a06eff0870587cffb16098e9aa64e08214c30695677edb921",
+    "ios-third/synthetic-inputs.json": "7efd96e2761c42bbbc5b4f12297790c0abfb94939c9b077fc4c56f3ad6674ff0",
+    "pods-third/Podfile.lock": "cec9b228be6079458541899004d3fdf0e6a17a989780db1516741d7fa9d3db65"
+  }
+}

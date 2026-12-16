@@ -25,3 +25,7 @@ The only observed writer uses AccountSessions.platform. The queue orders cleanup
 All 61 original identities and 13 additions passed without skips. Five separate Flutter processes recovered the baseline interruption shapes. Another 15 mobile supplements and 13 earlier regression cases passed, including the loopback lost-reply upload. Both default analyses exited 1 with byte-identical normalized lists of 194 infos. The tracked lint file was restored after SDK setup in each projection. No diagnostic was suppressed.
 
 [Hosted U9 qualification](https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49746305034/job/153246664061) exited 1. All 18 gate lines matched the local run. Preserve the compatible Firebase Admin 7.8.0 and HTTPX 0.28.1 engineering pair, strict G1 failure, G3 contract conflicts and all 13 blocked groups. The historical qualification matrix was left intact. Reopening requires independent review of the exact integrated candidate and the [field and operational evidence](../../recovery.md).
+
+## Native boundary
+
+[Hosted Android and iOS results](hosted.md) include the two initial failed attempts and the separately reviewed simulator driver correction. Android release and both emulator updates passed. All three iOS jobs passed the ordinary tests and main native builds but failed before the real storage check. The last simulator did not confirm deletion. No native Keychain pass or release qualification is recorded.
