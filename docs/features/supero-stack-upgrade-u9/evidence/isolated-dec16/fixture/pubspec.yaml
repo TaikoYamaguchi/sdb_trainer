@@ -1,0 +1,14 @@
+name: sdb_trainer
+description: Isolated simulator storage measurement
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.14.3 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_secure_storage:
+    path: ../third_party/flutter_secure_storage
+flutter:
+  config:
+    enable-swift-package-manager: false

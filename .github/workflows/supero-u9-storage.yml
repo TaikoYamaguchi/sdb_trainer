@@ -1,0 +1,46 @@
+name: Supero U9 isolated iOS storage
+on:
+  push:
+    branches: [agent/issue-14-supero-u9]
+    paths:
+      - '.github/workflows/supero-u9-storage.yml'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/**'
+permissions: {}
+jobs:
+  storage:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      COCOAPODS_DISABLE_STATS: 'true'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      PUB_CACHE: ${{ runner.temp }}/probe-cache
+      LAB: docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16
+    steps:
+      - name: Admit only a fresh standard VM and the event revision
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$GITHUB_REPOSITORY" = TaikoYamaguchi/sdb_trainer
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_REF" = refs/heads/agent/issue-14-supero-u9
+          test "$(uname -m)" = arm64
+          echo "source $GITHUB_SHA"
+          git init -q .
+          git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
+          git fetch -q --no-tags --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git restore --source=FETCH_HEAD --worktree -- "$LAB/fixture" "$LAB/../clear-dec16/simulator.dart" \
+            flutter/lib/src/utils/{account_session,app_storage}.dart flutter/pubspec.lock \
+            flutter/ios/{Podfile,Podfile.lock,Flutter/Debug.xcconfig,Flutter/Release.xcconfig} \
+            third_party/flutter_secure_storage
+          git clone -q --depth=1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
+          test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          echo "$RUNNER_TEMP/sdk/bin" >> "$GITHUB_PATH"
+      - name: Build and verify the storage-only simulator shell
+        timeout-minutes: 18
+        run: python3 -B "$LAB/fixture/build.py"
+      - name: Check readiness, cold revocation and teardown on one new simulator
+        run: python3 -B "$LAB/fixture/device.py"
