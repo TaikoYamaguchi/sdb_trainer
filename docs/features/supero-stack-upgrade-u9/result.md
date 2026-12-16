@@ -1,5 +1,7 @@
 # U9 integrated regression and release review
 
+**December 17 resolution and native evidence at 0e313849.** [The remaining 22 comparisons](evidence/native-resolution-dec16/result.md) yield 11 matches, five differences and six withheld values. The online cache condition and five native verdicts remain open. Qualification stays blocked.
+
 **December 16 isolated measurements at e84c61d3.** [PG19 comments, multipart reply loss and service inspections](evidence/isolated-receipts-dec16/result.md) cover 75 previously unbound checks. The two joined runs have separate timing pairs. Three records remain unavailable. Qualification stays blocked and the historical matrix and review are unchanged.
 
 **December 16 qualification at 941d3258 remains blocked.** The [34-group comparison](evidence/matrix-dec16/result.md) locates all 65 historical Flutter IDs across two runs and separates 13 additional clear cases. It preserves the old matrix and review. Strict G1 and default analysis fail, 13 groups remain blocked and no previous approval transfers. [Member comparisons](evidence/matrix-dec16/comparison.json) · [Replay and rollback](evidence/matrix-dec16/commands.md)

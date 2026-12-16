@@ -1,0 +1,16 @@
+test_absent_case (__main__.QualificationTest.test_absent_case) ... ok
+test_blocked_case (__main__.QualificationTest.test_blocked_case) ... ok
+test_changed_evidence (__main__.QualificationTest.test_changed_evidence) ... ok
+test_complete_synthetic_evidence (__main__.QualificationTest.test_complete_synthetic_evidence) ... ok
+test_independent_inventory_rejects_replacement_or_deleted_case (__main__.QualificationTest.test_independent_inventory_rejects_replacement_or_deleted_case) ... ok
+test_missing_author (__main__.QualificationTest.test_missing_author) ... ok
+test_observed_outcome_overrules_a_passing_matrix (__main__.QualificationTest.test_observed_outcome_overrules_a_passing_matrix) ... ok
+test_skipped_or_empty (__main__.QualificationTest.test_skipped_or_empty) ... ok
+test_stale_candidate_or_review (__main__.QualificationTest.test_stale_candidate_or_review) ... ok
+test_unbound_oracle_and_missing_oracle (__main__.QualificationTest.test_unbound_oracle_and_missing_oracle) ... ok
+test_unsupported_pass (__main__.QualificationTest.test_unsupported_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.048s
+
+OK

@@ -1,0 +1,11 @@
+test_changed_inputs (__main__.InventoryTests.test_changed_inputs) ... ok
+test_current (__main__.InventoryTests.test_current) ... ok
+test_new_digest_does_not_bypass_pin_validation (__main__.InventoryTests.test_new_digest_does_not_bypass_pin_validation) ... ok
+test_only_reviewed_stages_can_build (__main__.InventoryTests.test_only_reviewed_stages_can_build) ... ok
+test_stale_runner (__main__.InventoryTests.test_stale_runner) ... ok
+test_substitution (__main__.InventoryTests.test_substitution) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK
