@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://api.github.com/advisories/GHSA-p24j-vqcp-x988",
+    "http_status": 404,
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/security-advisories/global-advisories#get-a-global-security-advisory",
+      "status": "404"
+    }
+  },
+  {
+    "url": "https://api.github.com/advisories/GHSA-9w99-4pfq-6396",
+    "http_status": 404,
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/security-advisories/global-advisories#get-a-global-security-advisory",
+      "status": "404"
+    }
+  }
+]
