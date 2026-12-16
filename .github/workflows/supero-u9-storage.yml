@@ -14,7 +14,6 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       COCOAPODS_DISABLE_STATS: 'true'
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
-      PUB_CACHE: ${{ runner.temp }}/probe-cache
       LAB: docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16
     steps:
       - name: Admit only a fresh standard VM and the event revision
@@ -39,6 +38,7 @@ jobs:
           git clone -q --depth=1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/sdk"
           test "$(git -C "$RUNNER_TEMP/sdk" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
           echo "$RUNNER_TEMP/sdk/bin" >> "$GITHUB_PATH"
+          echo "PUB_CACHE=$RUNNER_TEMP/probe-cache" >> "$GITHUB_ENV"
       - name: Build and verify the storage-only simulator shell
         timeout-minutes: 18
         run: python3 -B "$LAB/fixture/build.py"
