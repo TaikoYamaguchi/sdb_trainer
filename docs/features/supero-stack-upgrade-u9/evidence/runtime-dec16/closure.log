@@ -1,0 +1,611 @@
+docker.io/library/python@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d: Pulling from library/python
+Digest: sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+Status: Image is up to date for python@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+docker.io/library/python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d
+Python 3.15.3 (main, Dec  8 2026, 22:17:10) [GCC 14.2.0]
+adduser	3.152
+apt	3.0.4
+base-files	13.8+deb13u8
+base-passwd	3.6.7
+bash	5.2.37-2+b10
+bsdutils	1:2.41.5-0+deb13u1
+ca-certificates	20250419+deb13u1
+coreutils	9.7-3
+dash	0.5.12-12
+debconf	1.5.91
+debian-archive-keyring	2025.1
+debianutils	5.23.2
+diffutils	1:3.10-4
+dpkg	1.22.22
+findutils	4.10.0-3
+gcc-14-base:arm64	14.2.0-19
+grep	3.11-4+b1
+gzip	1.13-1+deb13u1
+hostname	3.25
+init-system-helpers	1.69~deb13u1
+libacl1:arm64	2.3.2-2+b1
+libapt-pkg7.0:arm64	3.0.4
+libattr1:arm64	1:2.5.2-3
+libaudit-common	1:4.0.2-2+deb13u1
+libaudit1:arm64	1:4.0.2-2+deb13u1
+libblkid1:arm64	2.41.5-0+deb13u1
+libbsd0:arm64	0.12.2-2
+libbz2-1.0:arm64	1.0.8-6
+libc-bin	2.41-12+deb13u6
+libc6:arm64	2.41-12+deb13u6
+libcap-ng0:arm64	0.8.5-4+b1
+libcap2:arm64	1:2.75-10+deb13u1+b3
+libcrypt1:arm64	1:4.4.38-1
+libdb5.3t64:arm64	5.3.28+dfsg2-9
+libdebconfclient0:arm64	0.280
+libffi8:arm64	3.4.8-2
+libgcc-s1:arm64	14.2.0-19
+libgdbm6t64:arm64	1.24-2
+libgmp10:arm64	2:6.3.0+dfsg-3
+libhogweed6t64:arm64	3.10.1-1
+liblastlog2-2:arm64	2.41.5-0+deb13u1
+liblz4-1:arm64	1.10.0-4
+liblzma5:arm64	5.8.1-1+deb13u2
+libmd0:arm64	1.1.0-2+b1
+libmount1:arm64	2.41.5-0+deb13u1
+libmpdec4:arm64	4.0.1-5
+libncursesw6:arm64	6.5+20250216-2
+libnettle8t64:arm64	3.10.1-1
+libpam-modules:arm64	1.7.0-5
+libpam-modules-bin	1.7.0-5
+libpam-runtime	1.7.0-5
+libpam0g:arm64	1.7.0-5
+libpcre2-8-0:arm64	10.46-1~deb13u3
+libreadline8t64:arm64	8.2-6
+libseccomp2:arm64	2.6.0-2
+libselinux1:arm64	3.8.1-1
+libsemanage-common	3.8.1-1
+libsemanage2:arm64	3.8.1-1
+libsepol2:arm64	3.8.1-1
+libsmartcols1:arm64	2.41.5-0+deb13u1
+libsqlite3-0:arm64	3.46.1-7+deb13u2
+libssl3t64:arm64	3.5.10-1~deb13u1
+libstdc++6:arm64	14.2.0-19
+libsystemd0:arm64	257.13-1~deb13u1
+libtinfo6:arm64	6.5+20250216-2
+libudev1:arm64	257.13-1~deb13u1
+libuuid1:arm64	2.41.5-0+deb13u1
+libxxhash0:arm64	0.8.3-2
+libzstd1:arm64	1.5.7+dfsg-1+deb13u1
+login	1:4.16.0-2+really2.41.5-0+deb13u1
+login.defs	1:4.17.4-2
+mawk	1.3.4.20250131-1
+mount	2.41.5-0+deb13u1
+ncurses-base	6.5+20250216-2
+ncurses-bin	6.5+20250216-2
+netbase	6.5
+openssl	3.5.10-1~deb13u1
+openssl-provider-legacy	3.5.10-1~deb13u1
+passwd	1:4.17.4-2
+perl-base	5.40.1-6+deb13u1
+readline-common	8.2-6
+sed	4.9-2+deb13u1
+sqv	1.3.0-3+b2
+sysvinit-utils	3.14-4
+tar	1.35+dfsg-3.1
+tzdata	2026f-0+deb13u1
+util-linux	2.41.5-0+deb13u1
+zlib1g:arm64	1:1.3.dfsg+really1.3.1-1+deb13u1
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [330 kB]
+Fetched 10.0 MB in 17s (601 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono libatomic1 libbrotli1
+  libexpat1 libfontconfig1 libfreetype6 libglib2.0-0t64 libgraphite2-3
+  libpng16-16t64 libproc2-0 libtcl8.6 libx11-6 libx11-data libxau6 libxcb1
+  libxdmcp6 libxext6 libxft2 libxrender1 libxss1 x11-common
+Suggested packages:
+  low-memory-monitor tcl8.6 tk8.6
+Recommended packages:
+  libglib2.0-data shared-mime-info xdg-user-dirs psmisc linux-sysctl-defaults
+The following NEW packages will be installed:
+  fontconfig-config fonts-dejavu-core fonts-dejavu-mono libatomic1 libbrotli1
+  libexpat1 libfontconfig1 libfreetype6 libfribidi0 libglib2.0-0t64
+  libgraphite2-3 libharfbuzz0b libpng16-16t64 libproc2-0 libtcl8.6 libtk8.6
+  libx11-6 libx11-data libxau6 libxcb1 libxdmcp6 libxext6 libxft2 libxrender1
+  libxss1 procps x11-common
+0 upgraded, 27 newly installed, 0 to remove and 2 not upgraded.
+Inst libexpat1 (2.9.0-1~deb13u1 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Inst libproc2-0 (2:4.0.4-9 Debian:13.8/stable [arm64])
+Inst procps (2:4.0.4-9 Debian:13.8/stable [arm64])
+Inst fonts-dejavu-mono (2.37-8 Debian:13.8/stable [all])
+Inst fonts-dejavu-core (2.37-8 Debian:13.8/stable [all])
+Inst fontconfig-config (2.15.0-2.3 Debian:13.8/stable [arm64])
+Inst libatomic1 (14.2.0-19 Debian:13.8/stable [arm64])
+Inst libbrotli1 (1.1.0-2+deb13u1 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Inst libpng16-16t64 (1.6.48-1+deb13u6 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Inst libfreetype6 (2.13.3+dfsg-1+deb13u2 Debian:13.8/stable [arm64])
+Inst libfontconfig1 (2.15.0-2.3 Debian:13.8/stable [arm64])
+Inst libfribidi0 (1.0.16-1 Debian:13.8/stable [arm64])
+Inst libglib2.0-0t64 (2.84.4-3~deb13u5 Debian:13.8/stable [arm64])
+Inst libgraphite2-3 (1.3.14-2+deb13u1 Debian:13.8/stable [arm64])
+Inst libharfbuzz0b (10.2.0-1+deb13u1 Debian:13.8/stable [arm64])
+Inst libtcl8.6 (8.6.16+dfsg-1 Debian:13.8/stable [arm64])
+Inst libxau6 (1:1.0.11-1 Debian:13.8/stable [arm64])
+Inst libxdmcp6 (1:1.1.5-1 Debian:13.8/stable [arm64])
+Inst libxcb1 (1.17.0-2+b1 Debian:13.8/stable [arm64])
+Inst libx11-data (2:1.8.12-1 Debian:13.8/stable [all])
+Inst libx11-6 (2:1.8.12-1 Debian:13.8/stable [arm64])
+Inst libxrender1 (1:0.9.12-1 Debian:13.8/stable [arm64])
+Inst libxft2 (2.3.6-1+b4 Debian:13.8/stable [arm64])
+Inst libxext6 (2:1.3.4-1+b3 Debian:13.8/stable [arm64])
+Inst x11-common (1:7.7+24+deb13u1 Debian:13.8/stable [all])
+Inst libxss1 (1:1.2.3-1+b3 Debian:13.8/stable [arm64])
+Inst libtk8.6 (8.6.16-1 Debian:13.8/stable [arm64])
+Conf libexpat1 (2.9.0-1~deb13u1 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Conf libproc2-0 (2:4.0.4-9 Debian:13.8/stable [arm64])
+Conf procps (2:4.0.4-9 Debian:13.8/stable [arm64])
+Conf fonts-dejavu-mono (2.37-8 Debian:13.8/stable [all])
+Conf fonts-dejavu-core (2.37-8 Debian:13.8/stable [all])
+Conf fontconfig-config (2.15.0-2.3 Debian:13.8/stable [arm64])
+Conf libatomic1 (14.2.0-19 Debian:13.8/stable [arm64])
+Conf libbrotli1 (1.1.0-2+deb13u1 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Conf libpng16-16t64 (1.6.48-1+deb13u6 Debian:13.8/stable, Debian-Security:13/stable-security [arm64])
+Conf libfreetype6 (2.13.3+dfsg-1+deb13u2 Debian:13.8/stable [arm64])
+Conf libfontconfig1 (2.15.0-2.3 Debian:13.8/stable [arm64])
+Conf libfribidi0 (1.0.16-1 Debian:13.8/stable [arm64])
+Conf libglib2.0-0t64 (2.84.4-3~deb13u5 Debian:13.8/stable [arm64])
+Conf libgraphite2-3 (1.3.14-2+deb13u1 Debian:13.8/stable [arm64])
+Conf libharfbuzz0b (10.2.0-1+deb13u1 Debian:13.8/stable [arm64])
+Conf libtcl8.6 (8.6.16+dfsg-1 Debian:13.8/stable [arm64])
+Conf libxau6 (1:1.0.11-1 Debian:13.8/stable [arm64])
+Conf libxdmcp6 (1:1.1.5-1 Debian:13.8/stable [arm64])
+Conf libxcb1 (1.17.0-2+b1 Debian:13.8/stable [arm64])
+Conf libx11-data (2:1.8.12-1 Debian:13.8/stable [all])
+Conf libx11-6 (2:1.8.12-1 Debian:13.8/stable [arm64])
+Conf libxrender1 (1:0.9.12-1 Debian:13.8/stable [arm64])
+Conf libxft2 (2.3.6-1+b4 Debian:13.8/stable [arm64])
+Conf libxext6 (2:1.3.4-1+b3 Debian:13.8/stable [arm64])
+Conf x11-common (1:7.7+24+deb13u1 Debian:13.8/stable [all])
+Conf libxss1 (1:1.2.3-1+b3 Debian:13.8/stable [arm64])
+Conf libtk8.6 (8.6.16-1 Debian:13.8/stable [arm64])
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Hit:2 http://deb.debian.org/debian trixie-updates InRelease
+Hit:3 http://deb.debian.org/debian-security trixie-security InRelease
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+Fetched 10.0 MB in 31s (327 kB/s)
+Reading package lists...
+a0f74f341b307c49ae779332172f74b15669c734d8fd19a8909834b28d30b851  /var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_InRelease
+1f472c3948075a474203203d7b7bf2e1582e61d89f2d4125330e8726313dcdef  /var/lib/apt/lists/deb.debian.org_debian_dists_trixie-updates_InRelease
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_InRelease
+libexpat1:arm64=2.9.0-1~deb13u1 libexpat1:amd64=2.9.0-1~deb13u1
+libproc2-0:arm64=2:4.0.4-9 libproc2-0:amd64=2:4.0.4-9
+procps:arm64=2:4.0.4-9 procps:amd64=2:4.0.4-9
+fonts-dejavu-mono=2.37-8
+fonts-dejavu-core=2.37-8
+fontconfig-config:arm64=2.15.0-2.3 fontconfig-config:amd64=2.15.0-2.3
+libatomic1:arm64=14.2.0-19 libatomic1:amd64=14.2.0-19
+libbrotli1:arm64=1.1.0-2+deb13u1 libbrotli1:amd64=1.1.0-2+deb13u1
+libpng16-16t64:arm64=1.6.48-1+deb13u6 libpng16-16t64:amd64=1.6.48-1+deb13u6
+libfreetype6:arm64=2.13.3+dfsg-1+deb13u2 libfreetype6:amd64=2.13.3+dfsg-1+deb13u2
+libfontconfig1:arm64=2.15.0-2.3 libfontconfig1:amd64=2.15.0-2.3
+libfribidi0:arm64=1.0.16-1 libfribidi0:amd64=1.0.16-1
+libglib2.0-0t64:arm64=2.84.4-3~deb13u5 libglib2.0-0t64:amd64=2.84.4-3~deb13u5
+libgraphite2-3:arm64=1.3.14-2+deb13u1 libgraphite2-3:amd64=1.3.14-2+deb13u1
+libharfbuzz0b:arm64=10.2.0-1+deb13u1 libharfbuzz0b:amd64=10.2.0-1+deb13u1
+libtcl8.6:arm64=8.6.16+dfsg-1 libtcl8.6:amd64=8.6.16+dfsg-1
+libxau6:arm64=1:1.0.11-1 libxau6:amd64=1:1.0.11-1
+libxdmcp6:arm64=1:1.1.5-1 libxdmcp6:amd64=1:1.1.5-1
+libxcb1:arm64=1.17.0-2+b1 libxcb1:amd64=1.17.0-2+b1
+libx11-data=2:1.8.12-1
+libx11-6:arm64=2:1.8.12-1 libx11-6:amd64=2:1.8.12-1
+libxrender1:arm64=1:0.9.12-1 libxrender1:amd64=1:0.9.12-1
+libxft2:arm64=2.3.6-1+b4 libxft2:amd64=2.3.6-1+b4
+libxext6:arm64=2:1.3.4-1+b3 libxext6:amd64=2:1.3.4-1+b3
+x11-common=1:7.7+24+deb13u1
+libxss1:arm64=1:1.2.3-1+b3 libxss1:amd64=1:1.2.3-1+b3
+libtk8.6:arm64=8.6.16-1 libtk8.6:amd64=8.6.16-1
+Package: libexpat1
+Source: expat
+Version: 2.9.0-1~deb13u1
+Architecture: arm64
+Filename: pool/main/e/expat/libexpat1_2.9.0-1~deb13u1_arm64.deb
+SHA256: d9e1c50fcdad079fe16d77f1578adcc763be1bf7f2da7fa8adca7010b0c84c83
+Package: libexpat1
+Source: expat
+Version: 2.9.0-1~deb13u1
+Architecture: amd64
+Filename: pool/main/e/expat/libexpat1_2.9.0-1~deb13u1_amd64.deb
+SHA256: feff874772cae904ae4d24e917b35664952bec4b4ae9100a4edda5a7fa746832
+Package: libproc2-0
+Source: procps
+Version: 2:4.0.4-9
+Architecture: arm64
+Filename: pool/main/p/procps/libproc2-0_4.0.4-9_arm64.deb
+SHA256: e81069b58fe82223c71fcd74c760cb0fd3b0e61792fbaf2e5675fd948dc16dba
+Package: libproc2-0
+Source: procps
+Version: 2:4.0.4-9
+Architecture: amd64
+Filename: pool/main/p/procps/libproc2-0_4.0.4-9_amd64.deb
+SHA256: c9d61caab1b2ddfc3f17edb95be31b9809fcb2daf27d853dff615bc4ebd08b4b
+Package: procps
+Version: 2:4.0.4-9
+Architecture: arm64
+Filename: pool/main/p/procps/procps_4.0.4-9_arm64.deb
+SHA256: 9afd4ad2e8da92322715114fb9555c63ce92f6c72bf72867e76ab2d6a7a3b541
+Package: procps
+Version: 2:4.0.4-9
+Architecture: amd64
+Filename: pool/main/p/procps/procps_4.0.4-9_amd64.deb
+SHA256: 4db90bb6776772fc52585d6b1fbfc52ec2a85480e1b4363b743fbb2ffa2a5375
+Package: fonts-dejavu-mono
+Source: fonts-dejavu
+Version: 2.37-8
+Architecture: all
+Filename: pool/main/f/fonts-dejavu/fonts-dejavu-mono_2.37-8_all.deb
+SHA256: 3003e98a5debfdeadc7040a7f715fe9fe6fb67f68deacf6049b54e30f07fc014
+Package: fonts-dejavu-core
+Source: fonts-dejavu
+Version: 2.37-8
+Architecture: all
+Filename: pool/main/f/fonts-dejavu/fonts-dejavu-core_2.37-8_all.deb
+SHA256: 86635b3d25b3655fc11cb3ecc3af59f0bf19643b02b94f2de48bd10253cdba12
+Package: fontconfig-config
+Source: fontconfig
+Version: 2.15.0-2.3
+Architecture: arm64
+Filename: pool/main/f/fontconfig/fontconfig-config_2.15.0-2.3_arm64.deb
+SHA256: 10f643f467b51cf25fc18d1945bc61246dd8d8d1fe6bc712a2b1712c74ebc4d6
+Package: fontconfig-config
+Source: fontconfig
+Version: 2.15.0-2.3
+Architecture: amd64
+Filename: pool/main/f/fontconfig/fontconfig-config_2.15.0-2.3_amd64.deb
+SHA256: 0475c00d02660c07a15085051818625331bb502e053242106aaaa1f2ddb41225
+Package: libatomic1
+Source: gcc-14
+Version: 14.2.0-19
+Architecture: arm64
+Filename: pool/main/g/gcc-14/libatomic1_14.2.0-19_arm64.deb
+SHA256: 7ccff90234484bf21ae5ecb79d25b6a84b2f4038f65dd139085b2e3a937cd8dc
+Package: libatomic1
+Source: gcc-14
+Version: 14.2.0-19
+Architecture: amd64
+Filename: pool/main/g/gcc-14/libatomic1_14.2.0-19_amd64.deb
+SHA256: 212b399aae2f7299203d261a57e49372e09565a9a5ea971905f94a3960366c05
+Package: libbrotli1
+Source: brotli
+Version: 1.1.0-2+deb13u1
+Architecture: arm64
+Filename: pool/main/b/brotli/libbrotli1_1.1.0-2+deb13u1_arm64.deb
+SHA256: a8caceeddd3a407888234ef488e0a773299e05fac703c8695166a0a9bc86587f
+Package: libbrotli1
+Source: brotli
+Version: 1.1.0-2+deb13u1
+Architecture: amd64
+Filename: pool/main/b/brotli/libbrotli1_1.1.0-2+deb13u1_amd64.deb
+SHA256: db46824c60fee46aff3cc0be3e5f736bc606cae669b1fb17516a41e8073251a9
+Package: libpng16-16t64
+Source: libpng1.6
+Version: 1.6.48-1+deb13u6
+Architecture: arm64
+Filename: pool/main/libp/libpng1.6/libpng16-16t64_1.6.48-1+deb13u6_arm64.deb
+SHA256: 57177299a638e30032a7191cc32a1b25fe4de7565164d770685d6d7f56771317
+Package: libpng16-16t64
+Source: libpng1.6
+Version: 1.6.48-1+deb13u6
+Architecture: amd64
+Filename: pool/main/libp/libpng1.6/libpng16-16t64_1.6.48-1+deb13u6_amd64.deb
+SHA256: 0f8034d1c2547760430c81e8d87e5d6acd533a3493c80cf76dbecd0343b6773c
+Package: libfreetype6
+Source: freetype
+Version: 2.13.3+dfsg-1+deb13u2
+Architecture: arm64
+Filename: pool/main/f/freetype/libfreetype6_2.13.3+dfsg-1+deb13u2_arm64.deb
+SHA256: e743a5b04183fcc2fc8347abadcecb30c82528012bd446f8168195bd1552721a
+Package: libfreetype6
+Source: freetype
+Version: 2.13.3+dfsg-1+deb13u2
+Architecture: amd64
+Filename: pool/main/f/freetype/libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb
+SHA256: b57a449c874f2cc126a48149daa27b8d1a8935fbf1609ccfe28ca1610d00ee29
+Package: libfontconfig1
+Source: fontconfig
+Version: 2.15.0-2.3
+Architecture: arm64
+Filename: pool/main/f/fontconfig/libfontconfig1_2.15.0-2.3_arm64.deb
+SHA256: 872781cf62926b68c34a4302a3caae334ff8d4d83a2b2477f8fb454460aadc99
+Package: libfontconfig1
+Source: fontconfig
+Version: 2.15.0-2.3
+Architecture: amd64
+Filename: pool/main/f/fontconfig/libfontconfig1_2.15.0-2.3_amd64.deb
+SHA256: 7ae91ec59857cc8e375eb2bdd371a4a69daea38f7787d06d474a847867d852b1
+Package: libfribidi0
+Source: fribidi
+Version: 1.0.16-1
+Architecture: arm64
+Filename: pool/main/f/fribidi/libfribidi0_1.0.16-1_arm64.deb
+SHA256: 5f5bfdf6ef126b0a38f8ebb8751cbbb845fe2cd4e1dd5258d241be243e09897f
+Package: libfribidi0
+Source: fribidi
+Version: 1.0.16-1
+Architecture: amd64
+Filename: pool/main/f/fribidi/libfribidi0_1.0.16-1_amd64.deb
+SHA256: f8c35ec8606d0843bd3cf020c6cfa39ddfe717ec58ed826b5855ba9927eb0d55
+Package: libglib2.0-0t64
+Source: glib2.0
+Version: 2.84.4-3~deb13u5
+Architecture: arm64
+Filename: pool/main/g/glib2.0/libglib2.0-0t64_2.84.4-3~deb13u5_arm64.deb
+SHA256: d446f0ea85fb9dc411219ce861e59e5eabe1981c796918771a7d2aa97cc72481
+Package: libglib2.0-0t64
+Source: glib2.0
+Version: 2.84.4-3~deb13u5
+Architecture: amd64
+Filename: pool/main/g/glib2.0/libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb
+SHA256: e2baf92c57d1db1753e5781a61450d9a01e7833c7bd2dfe87776a6811c11ecc2
+Package: libgraphite2-3
+Source: graphite2
+Version: 1.3.14-2+deb13u1
+Architecture: arm64
+Filename: pool/main/g/graphite2/libgraphite2-3_1.3.14-2+deb13u1_arm64.deb
+SHA256: b0c3414b113de62be1dc28fa2c899ac0856256e2f094d92c36c3275a5053311a
+Package: libgraphite2-3
+Source: graphite2
+Version: 1.3.14-2+deb13u1
+Architecture: amd64
+Filename: pool/main/g/graphite2/libgraphite2-3_1.3.14-2+deb13u1_amd64.deb
+SHA256: 1769ba3ed3c1fc75b7fbe02678e32aa24391205813eceef4e1e3500015d12ee3
+Package: libharfbuzz0b
+Source: harfbuzz
+Version: 10.2.0-1+deb13u1
+Architecture: arm64
+Filename: pool/main/h/harfbuzz/libharfbuzz0b_10.2.0-1+deb13u1_arm64.deb
+SHA256: 3ff928f981b54b491ee12e4cf68558cc5d61c652bdab276cd4c4c3fbbcee16ca
+Package: libharfbuzz0b
+Source: harfbuzz
+Version: 10.2.0-1+deb13u1
+Architecture: amd64
+Filename: pool/main/h/harfbuzz/libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb
+SHA256: 932165b933e5eb633293afe984a983ebe89cb27c923ce7208626f1da6c0c7941
+Package: libtcl8.6
+Source: tcl8.6
+Version: 8.6.16+dfsg-1
+Architecture: arm64
+Filename: pool/main/t/tcl8.6/libtcl8.6_8.6.16+dfsg-1_arm64.deb
+SHA256: 7a9f7eda696d505657a6cf54550fe50d4684bd79dc888d6b72f486f8066a14f5
+Package: libtcl8.6
+Source: tcl8.6
+Version: 8.6.16+dfsg-1
+Architecture: amd64
+Filename: pool/main/t/tcl8.6/libtcl8.6_8.6.16+dfsg-1_amd64.deb
+SHA256: 7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a
+Package: libxau6
+Source: libxau
+Version: 1:1.0.11-1
+Architecture: arm64
+Filename: pool/main/libx/libxau/libxau6_1.0.11-1_arm64.deb
+SHA256: ac1061728670f4626adaa1288953a0e6fb801c9cae72ee1c3231e63e2609d23a
+Package: libxau6
+Source: libxau
+Version: 1:1.0.11-1
+Architecture: amd64
+Filename: pool/main/libx/libxau/libxau6_1.0.11-1_amd64.deb
+SHA256: 689a9f0e0ba3e2c65431f864871e303ee904de69dd28abfc462663fae030227f
+Package: libxdmcp6
+Source: libxdmcp
+Version: 1:1.1.5-1
+Architecture: arm64
+Filename: pool/main/libx/libxdmcp/libxdmcp6_1.1.5-1_arm64.deb
+SHA256: e10bbb0802181992ecf091e9425171850eee16068729c109214ba4924f81fb52
+Package: libxdmcp6
+Source: libxdmcp
+Version: 1:1.1.5-1
+Architecture: amd64
+Filename: pool/main/libx/libxdmcp/libxdmcp6_1.1.5-1_amd64.deb
+SHA256: 0740dc760916b2008b45417a42a8fd7dd5de370fb57d31373f15034cda8acf0b
+Package: libxcb1
+Source: libxcb (1.17.0-2)
+Version: 1.17.0-2+b1
+Architecture: arm64
+Filename: pool/main/libx/libxcb/libxcb1_1.17.0-2+b1_arm64.deb
+SHA256: d0178198e80ed4cacdececabe2c112ec88c7a9258cc11a55b8e267ab14a90d82
+Package: libxcb1
+Source: libxcb (1.17.0-2)
+Version: 1.17.0-2+b1
+Architecture: amd64
+Filename: pool/main/libx/libxcb/libxcb1_1.17.0-2+b1_amd64.deb
+SHA256: 5c222a72d11b866447da31693254f738430726e3e065a384e82687b2fd2f978b
+Package: libx11-data
+Source: libx11
+Version: 2:1.8.12-1
+Architecture: all
+Filename: pool/main/libx/libx11/libx11-data_1.8.12-1_all.deb
+SHA256: c54f87069888f80ba4da586da6147d74c7598ccdd8b90906dbc4271fa414c738
+Package: libx11-6
+Source: libx11
+Version: 2:1.8.12-1
+Architecture: arm64
+Filename: pool/main/libx/libx11/libx11-6_1.8.12-1_arm64.deb
+SHA256: 646f2d3f2165c8eebceb7f4aaca31e97a818bb11a045964833a9f764b738bac2
+Package: libx11-6
+Source: libx11
+Version: 2:1.8.12-1
+Architecture: amd64
+Filename: pool/main/libx/libx11/libx11-6_1.8.12-1_amd64.deb
+SHA256: b5a3fd3bf8c8fd0364bfb9bea00dcba7fc301229bd02dded084632d31f5b0fb3
+Package: libxrender1
+Source: libxrender
+Version: 1:0.9.12-1
+Architecture: arm64
+Filename: pool/main/libx/libxrender/libxrender1_0.9.12-1_arm64.deb
+SHA256: 28396c96e460288d5851913121b053609f7ff34f996d78d7a38c1d2b6ab9f006
+Package: libxrender1
+Source: libxrender
+Version: 1:0.9.12-1
+Architecture: amd64
+Filename: pool/main/libx/libxrender/libxrender1_0.9.12-1_amd64.deb
+SHA256: 9d042dfd5e613be1e02e6ddd0c5c4adef19c5eb08f6db838c2eba672c496dca4
+Package: libxft2
+Source: xft (2.3.6-1)
+Version: 2.3.6-1+b4
+Architecture: arm64
+Filename: pool/main/x/xft/libxft2_2.3.6-1+b4_arm64.deb
+SHA256: c8053babb508229092aa98e80d9efb58eb157fe92781476edf5be2e21891c368
+Package: libxft2
+Source: xft (2.3.6-1)
+Version: 2.3.6-1+b4
+Architecture: amd64
+Filename: pool/main/x/xft/libxft2_2.3.6-1+b4_amd64.deb
+SHA256: 0226da7b9186ab7a9f78efcbbefa7ce3b3b398745e1909e124a3d58471fa0edc
+Package: libxext6
+Source: libxext (2:1.3.4-1)
+Version: 2:1.3.4-1+b3
+Architecture: arm64
+Filename: pool/main/libx/libxext/libxext6_1.3.4-1+b3_arm64.deb
+SHA256: 27cf208c6d2924b22ed3b9ceff304b992e1f07ef7b0ef00239585595581dac99
+Package: libxext6
+Source: libxext (2:1.3.4-1)
+Version: 2:1.3.4-1+b3
+Architecture: amd64
+Filename: pool/main/libx/libxext/libxext6_1.3.4-1+b3_amd64.deb
+SHA256: fc618ec40465e5ce48622606299cb47833efc3fb235ba15543b81f850722f443
+Package: x11-common
+Source: xorg
+Version: 1:7.7+24+deb13u1
+Architecture: all
+Filename: pool/main/x/xorg/x11-common_7.7+24+deb13u1_all.deb
+SHA256: 57a981938506b26dc552f19cafeaa8c04e9b59dc7508509151f8507a9d4e5f24
+Package: libxss1
+Source: libxss (1:1.2.3-1)
+Version: 1:1.2.3-1+b3
+Architecture: arm64
+Filename: pool/main/libx/libxss/libxss1_1.2.3-1+b3_arm64.deb
+SHA256: ffbdfe7ee0644984dfe7577a22edee74f1e3b2dd76721417c8e45aed9388a220
+Package: libxss1
+Source: libxss (1:1.2.3-1)
+Version: 1:1.2.3-1+b3
+Architecture: amd64
+Filename: pool/main/libx/libxss/libxss1_1.2.3-1+b3_amd64.deb
+SHA256: 302d4a97800429fa0d67ae2e0e8e3adc1228b12d25d3d3cca6c9d24eeff40a6c
+Package: libtk8.6
+Source: tk8.6
+Version: 8.6.16-1
+Architecture: arm64
+Filename: pool/main/t/tk8.6/libtk8.6_8.6.16-1_arm64.deb
+SHA256: b852fdd017cce982dd693fceed9f37f6deae399de306f14b147b88e8101a189c
+Package: libtk8.6
+Source: tk8.6
+Version: 8.6.16-1
+Architecture: amd64
+Filename: pool/main/t/tk8.6/libtk8.6_8.6.16-1_amd64.deb
+SHA256: 1241ce0b77475093756dd1ac8063f4d8de90e64146583c3a8fc47802627456ef
+Get:1 http://deb.debian.org/debian trixie/main arm64 libbrotli1 arm64 1.1.0-2+deb13u1 [294 kB]
+Get:2 http://deb.debian.org/debian trixie/main arm64 libexpat1 arm64 2.9.0-1~deb13u1 [114 kB]
+Get:3 http://deb.debian.org/debian trixie/main arm64 fontconfig-config arm64 2.15.0-2.3 [318 kB]
+Get:4 http://deb.debian.org/debian trixie/main arm64 libfontconfig1 arm64 2.15.0-2.3 [387 kB]
+Get:5 http://deb.debian.org/debian trixie/main arm64 fonts-dejavu-core all 2.37-8 [840 kB]
+Get:6 http://deb.debian.org/debian trixie/main arm64 fonts-dejavu-mono all 2.37-8 [489 kB]
+Get:7 http://deb.debian.org/debian trixie/main arm64 libfreetype6 arm64 2.13.3+dfsg-1+deb13u2 [422 kB]
+Get:8 http://deb.debian.org/debian trixie/main arm64 libfribidi0 arm64 1.0.16-1 [26.5 kB]
+Get:9 http://deb.debian.org/debian trixie/main arm64 libatomic1 arm64 14.2.0-19 [10.1 kB]
+Get:10 http://deb.debian.org/debian trixie/main arm64 libglib2.0-0t64 arm64 2.84.4-3~deb13u5 [1429 kB]
+Get:11 http://deb.debian.org/debian trixie/main arm64 libgraphite2-3 arm64 1.3.14-2+deb13u1 [70.3 kB]
+Get:12 http://deb.debian.org/debian trixie/main arm64 libharfbuzz0b arm64 10.2.0-1+deb13u1 [442 kB]
+Get:13 http://deb.debian.org/debian trixie/main arm64 libpng16-16t64 arm64 1.6.48-1+deb13u6 [275 kB]
+Get:14 http://deb.debian.org/debian trixie/main arm64 libx11-6 arm64 2:1.8.12-1 [795 kB]
+Get:15 http://deb.debian.org/debian trixie/main arm64 libx11-data all 2:1.8.12-1 [343 kB]
+Get:16 http://deb.debian.org/debian trixie/main arm64 libxau6 arm64 1:1.0.11-1 [20.6 kB]
+Get:17 http://deb.debian.org/debian trixie/main arm64 libxcb1 arm64 1.17.0-2+b1 [143 kB]
+Get:18 http://deb.debian.org/debian trixie/main arm64 libxdmcp6 arm64 1:1.1.5-1 [27.8 kB]
+Get:19 http://deb.debian.org/debian trixie/main arm64 libxext6 arm64 2:1.3.4-1+b3 [49.2 kB]
+Get:20 http://deb.debian.org/debian trixie/main arm64 libxrender1 arm64 1:0.9.12-1 [27.0 kB]
+Get:21 http://deb.debian.org/debian trixie/main arm64 libxss1 arm64 1:1.2.3-1+b3 [17.1 kB]
+Get:22 http://deb.debian.org/debian trixie/main arm64 libproc2-0 arm64 2:4.0.4-9 [62.8 kB]
+Get:23 http://deb.debian.org/debian trixie/main arm64 procps arm64 2:4.0.4-9 [871 kB]
+Get:24 http://deb.debian.org/debian trixie/main arm64 libtcl8.6 arm64 8.6.16+dfsg-1 [984 kB]
+Get:25 http://deb.debian.org/debian trixie/main arm64 libtk8.6 arm64 8.6.16-1 [741 kB]
+Get:26 http://deb.debian.org/debian trixie/main arm64 libxft2 arm64 2.3.6-1+b4 [51.6 kB]
+Get:27 http://deb.debian.org/debian trixie/main arm64 x11-common all 1:7.7+24+deb13u1 [217 kB]
+Get:28 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+Get:29 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+Get:30 http://deb.debian.org/debian trixie/main amd64 fontconfig-config amd64 2.15.0-2.3 [318 kB]
+Get:31 http://deb.debian.org/debian trixie/main amd64 libfontconfig1 amd64 2.15.0-2.3 [392 kB]
+Get:32 http://deb.debian.org/debian trixie/main amd64 libfreetype6 amd64 2.13.3+dfsg-1+deb13u2 [452 kB]
+Get:33 http://deb.debian.org/debian trixie/main amd64 libfribidi0 amd64 1.0.16-1 [26.5 kB]
+Get:34 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+Get:35 http://deb.debian.org/debian trixie/main amd64 libglib2.0-0t64 amd64 2.84.4-3~deb13u5 [1521 kB]
+Get:36 http://deb.debian.org/debian trixie/main amd64 libgraphite2-3 amd64 1.3.14-2+deb13u1 [75.2 kB]
+Get:37 http://deb.debian.org/debian trixie/main amd64 libharfbuzz0b amd64 10.2.0-1+deb13u1 [479 kB]
+Get:38 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+Get:39 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+Get:40 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+Get:41 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+Get:42 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+Get:43 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+Get:44 http://deb.debian.org/debian trixie/main amd64 libxrender1 amd64 1:0.9.12-1 [27.9 kB]
+Get:45 http://deb.debian.org/debian trixie/main amd64 libxss1 amd64 1:1.2.3-1+b3 [17.0 kB]
+Get:46 http://deb.debian.org/debian trixie/main amd64 libproc2-0 amd64 2:4.0.4-9 [65.6 kB]
+Get:47 http://deb.debian.org/debian trixie/main amd64 procps amd64 2:4.0.4-9 [882 kB]
+Get:48 http://deb.debian.org/debian trixie/main amd64 libtcl8.6 amd64 8.6.16+dfsg-1 [1042 kB]
+Get:49 http://deb.debian.org/debian trixie/main amd64 libtk8.6 amd64 8.6.16-1 [793 kB]
+Get:50 http://deb.debian.org/debian trixie/main amd64 libxft2 amd64 2.3.6-1+b4 [54.5 kB]
+Fetched 17.4 MB in 45s (384 kB/s)
+0475c00d02660c07a15085051818625331bb502e053242106aaaa1f2ddb41225  fontconfig-config_2.15.0-2.3_amd64.deb
+10f643f467b51cf25fc18d1945bc61246dd8d8d1fe6bc712a2b1712c74ebc4d6  fontconfig-config_2.15.0-2.3_arm64.deb
+86635b3d25b3655fc11cb3ecc3af59f0bf19643b02b94f2de48bd10253cdba12  fonts-dejavu-core_2.37-8_all.deb
+3003e98a5debfdeadc7040a7f715fe9fe6fb67f68deacf6049b54e30f07fc014  fonts-dejavu-mono_2.37-8_all.deb
+212b399aae2f7299203d261a57e49372e09565a9a5ea971905f94a3960366c05  libatomic1_14.2.0-19_amd64.deb
+7ccff90234484bf21ae5ecb79d25b6a84b2f4038f65dd139085b2e3a937cd8dc  libatomic1_14.2.0-19_arm64.deb
+db46824c60fee46aff3cc0be3e5f736bc606cae669b1fb17516a41e8073251a9  libbrotli1_1.1.0-2+deb13u1_amd64.deb
+a8caceeddd3a407888234ef488e0a773299e05fac703c8695166a0a9bc86587f  libbrotli1_1.1.0-2+deb13u1_arm64.deb
+feff874772cae904ae4d24e917b35664952bec4b4ae9100a4edda5a7fa746832  libexpat1_2.9.0-1~deb13u1_amd64.deb
+d9e1c50fcdad079fe16d77f1578adcc763be1bf7f2da7fa8adca7010b0c84c83  libexpat1_2.9.0-1~deb13u1_arm64.deb
+7ae91ec59857cc8e375eb2bdd371a4a69daea38f7787d06d474a847867d852b1  libfontconfig1_2.15.0-2.3_amd64.deb
+872781cf62926b68c34a4302a3caae334ff8d4d83a2b2477f8fb454460aadc99  libfontconfig1_2.15.0-2.3_arm64.deb
+b57a449c874f2cc126a48149daa27b8d1a8935fbf1609ccfe28ca1610d00ee29  libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb
+e743a5b04183fcc2fc8347abadcecb30c82528012bd446f8168195bd1552721a  libfreetype6_2.13.3+dfsg-1+deb13u2_arm64.deb
+f8c35ec8606d0843bd3cf020c6cfa39ddfe717ec58ed826b5855ba9927eb0d55  libfribidi0_1.0.16-1_amd64.deb
+5f5bfdf6ef126b0a38f8ebb8751cbbb845fe2cd4e1dd5258d241be243e09897f  libfribidi0_1.0.16-1_arm64.deb
+e2baf92c57d1db1753e5781a61450d9a01e7833c7bd2dfe87776a6811c11ecc2  libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb
+d446f0ea85fb9dc411219ce861e59e5eabe1981c796918771a7d2aa97cc72481  libglib2.0-0t64_2.84.4-3~deb13u5_arm64.deb
+1769ba3ed3c1fc75b7fbe02678e32aa24391205813eceef4e1e3500015d12ee3  libgraphite2-3_1.3.14-2+deb13u1_amd64.deb
+b0c3414b113de62be1dc28fa2c899ac0856256e2f094d92c36c3275a5053311a  libgraphite2-3_1.3.14-2+deb13u1_arm64.deb
+932165b933e5eb633293afe984a983ebe89cb27c923ce7208626f1da6c0c7941  libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb
+3ff928f981b54b491ee12e4cf68558cc5d61c652bdab276cd4c4c3fbbcee16ca  libharfbuzz0b_10.2.0-1+deb13u1_arm64.deb
+0f8034d1c2547760430c81e8d87e5d6acd533a3493c80cf76dbecd0343b6773c  libpng16-16t64_1.6.48-1+deb13u6_amd64.deb
+57177299a638e30032a7191cc32a1b25fe4de7565164d770685d6d7f56771317  libpng16-16t64_1.6.48-1+deb13u6_arm64.deb
+c9d61caab1b2ddfc3f17edb95be31b9809fcb2daf27d853dff615bc4ebd08b4b  libproc2-0_2%3a4.0.4-9_amd64.deb
+e81069b58fe82223c71fcd74c760cb0fd3b0e61792fbaf2e5675fd948dc16dba  libproc2-0_2%3a4.0.4-9_arm64.deb
+7cfa070ca822e572a91bf1719f6ac7d9b464dc8da4142ea68cbd31aeac2fc52a  libtcl8.6_8.6.16+dfsg-1_amd64.deb
+7a9f7eda696d505657a6cf54550fe50d4684bd79dc888d6b72f486f8066a14f5  libtcl8.6_8.6.16+dfsg-1_arm64.deb
+1241ce0b77475093756dd1ac8063f4d8de90e64146583c3a8fc47802627456ef  libtk8.6_8.6.16-1_amd64.deb
+b852fdd017cce982dd693fceed9f37f6deae399de306f14b147b88e8101a189c  libtk8.6_8.6.16-1_arm64.deb
+b5a3fd3bf8c8fd0364bfb9bea00dcba7fc301229bd02dded084632d31f5b0fb3  libx11-6_2%3a1.8.12-1_amd64.deb
+646f2d3f2165c8eebceb7f4aaca31e97a818bb11a045964833a9f764b738bac2  libx11-6_2%3a1.8.12-1_arm64.deb
+c54f87069888f80ba4da586da6147d74c7598ccdd8b90906dbc4271fa414c738  libx11-data_2%3a1.8.12-1_all.deb
+689a9f0e0ba3e2c65431f864871e303ee904de69dd28abfc462663fae030227f  libxau6_1%3a1.0.11-1_amd64.deb
+ac1061728670f4626adaa1288953a0e6fb801c9cae72ee1c3231e63e2609d23a  libxau6_1%3a1.0.11-1_arm64.deb
+5c222a72d11b866447da31693254f738430726e3e065a384e82687b2fd2f978b  libxcb1_1.17.0-2+b1_amd64.deb
+d0178198e80ed4cacdececabe2c112ec88c7a9258cc11a55b8e267ab14a90d82  libxcb1_1.17.0-2+b1_arm64.deb
+0740dc760916b2008b45417a42a8fd7dd5de370fb57d31373f15034cda8acf0b  libxdmcp6_1%3a1.1.5-1_amd64.deb
+e10bbb0802181992ecf091e9425171850eee16068729c109214ba4924f81fb52  libxdmcp6_1%3a1.1.5-1_arm64.deb
+fc618ec40465e5ce48622606299cb47833efc3fb235ba15543b81f850722f443  libxext6_2%3a1.3.4-1+b3_amd64.deb
+27cf208c6d2924b22ed3b9ceff304b992e1f07ef7b0ef00239585595581dac99  libxext6_2%3a1.3.4-1+b3_arm64.deb
+0226da7b9186ab7a9f78efcbbefa7ce3b3b398745e1909e124a3d58471fa0edc  libxft2_2.3.6-1+b4_amd64.deb
+c8053babb508229092aa98e80d9efb58eb157fe92781476edf5be2e21891c368  libxft2_2.3.6-1+b4_arm64.deb
+9d042dfd5e613be1e02e6ddd0c5c4adef19c5eb08f6db838c2eba672c496dca4  libxrender1_1%3a0.9.12-1_amd64.deb
+28396c96e460288d5851913121b053609f7ff34f996d78d7a38c1d2b6ab9f006  libxrender1_1%3a0.9.12-1_arm64.deb
+302d4a97800429fa0d67ae2e0e8e3adc1228b12d25d3d3cca6c9d24eeff40a6c  libxss1_1%3a1.2.3-1+b3_amd64.deb
+ffbdfe7ee0644984dfe7577a22edee74f1e3b2dd76721417c8e45aed9388a220  libxss1_1%3a1.2.3-1+b3_arm64.deb
+4db90bb6776772fc52585d6b1fbfc52ec2a85480e1b4363b743fbb2ffa2a5375  procps_2%3a4.0.4-9_amd64.deb
+9afd4ad2e8da92322715114fb9555c63ce92f6c72bf72867e76ab2d6a7a3b541  procps_2%3a4.0.4-9_arm64.deb
+57a981938506b26dc552f19cafeaa8c04e9b59dc7508509151f8507a9d4e5f24  x11-common_1%3a7.7+24+deb13u1_all.deb
