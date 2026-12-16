@@ -12,10 +12,14 @@ class ProfileNickname extends StatefulWidget {
   const ProfileNickname({super.key});
 
   @override
-  _ProfileNicknameState createState() => _ProfileNicknameState();
+  ProfileNicknameState createState() => _ProfileNicknameState._();
 }
 
+typedef ProfileNicknameState = _ProfileNicknameState;
+
 class _ProfileNicknameState extends State<ProfileNickname> {
+  _ProfileNicknameState._();
+
   bool isLoading = false;
   dynamic _userProvider;
   dynamic _hisProvider;

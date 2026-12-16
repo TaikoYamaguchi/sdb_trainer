@@ -197,10 +197,14 @@ class showsimpleAlerts extends StatefulWidget {
   int eindex;
   dynamic specificvar;
   @override
-  _showsimpleAlertsState createState() => _showsimpleAlertsState();
+  ShowsimpleAlertsState createState() => _showsimpleAlertsState._();
 }
 
+typedef ShowsimpleAlertsState = _showsimpleAlertsState;
+
 class _showsimpleAlertsState extends State<showsimpleAlerts> {
+  _showsimpleAlertsState._();
+
   // layer 1: delete, 2: add ex cancel
   String title = '';
   String subtitle = '';
@@ -521,10 +525,14 @@ class newOnermAlerts extends StatefulWidget {
   dynamic sets;
   dynamic exercise;
   @override
-  _newOnermAlertsState createState() => _newOnermAlertsState();
+  NewOnermAlertsState createState() => _newOnermAlertsState._();
 }
 
+typedef NewOnermAlertsState = _newOnermAlertsState;
+
 class _newOnermAlertsState extends State<newOnermAlerts> {
+  _newOnermAlertsState._();
+
   Widget _closeNewOnermButton(dynamic context) {
     return SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -825,10 +833,14 @@ class setWeightAlert extends StatefulWidget {
   int pindex;
   int eindex;
   @override
-  _setWeightAlertState createState() => _setWeightAlertState();
+  SetWeightAlertState createState() => _setWeightAlertState._();
 }
 
+typedef SetWeightAlertState = _setWeightAlertState;
+
 class _setWeightAlertState extends State<setWeightAlert> {
+  _setWeightAlertState._();
+
   dynamic _userProvider;
   dynamic _workoutProvider;
   dynamic _routinemenuProvider;

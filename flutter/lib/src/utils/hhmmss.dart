@@ -19,10 +19,14 @@ class TimeInputField extends StatefulWidget {
       required this.index});
 
   @override
-  _TimeInputFieldState createState() => _TimeInputFieldState();
+  TimeInputFieldState createState() => _TimeInputFieldState._();
 }
 
+typedef TimeInputFieldState = _TimeInputFieldState;
+
 class _TimeInputFieldState extends State<TimeInputField> {
+  _TimeInputFieldState._();
+
   List<TextEditingController> timectrllist = [
     TextEditingController(),
     TextEditingController(),

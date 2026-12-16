@@ -30,10 +30,14 @@ class ProgramDownload extends StatefulWidget {
   });
 
   @override
-  _ProgramDownloadState createState() => _ProgramDownloadState();
+  ProgramDownloadState createState() => _ProgramDownloadState._();
 }
 
+typedef ProgramDownloadState = _ProgramDownloadState;
+
 class _ProgramDownloadState extends State<ProgramDownload> {
+  _ProgramDownloadState._();
+
   dynamic _userProvider;
   dynamic _famousdataProvider;
   dynamic _workoutProvider;

@@ -15,10 +15,14 @@ class AppNotification extends StatefulWidget {
   const AppNotification({super.key});
 
   @override
-  _AppNotificationState createState() => _AppNotificationState();
+  AppNotificationState createState() => _AppNotificationState._();
 }
 
+typedef AppNotificationState = _AppNotificationState;
+
 class _AppNotificationState extends State<AppNotification> {
+  _AppNotificationState._();
+
   dynamic _userProvider;
   dynamic _popProvider;
   dynamic _notificationprovider;

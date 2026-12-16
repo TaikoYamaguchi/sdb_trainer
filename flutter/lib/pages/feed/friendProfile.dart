@@ -16,10 +16,14 @@ class FriendProfile extends StatefulWidget {
   FriendProfile({super.key, required this.user});
 
   @override
-  _FriendProfileState createState() => _FriendProfileState();
+  FriendProfileState createState() => _FriendProfileState._();
 }
 
+typedef FriendProfileState = _FriendProfileState;
+
 class _FriendProfileState extends State<FriendProfile> {
+  _FriendProfileState._();
+
   dynamic _userProvider;
   dynamic _hisProvider;
   @override

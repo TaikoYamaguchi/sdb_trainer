@@ -616,11 +616,15 @@ class KeepAlivePage extends StatefulWidget {
   const KeepAlivePage({super.key, required this.child});
 
   @override
-  _KeepAlivePageState createState() => _KeepAlivePageState();
+  KeepAlivePageState createState() => _KeepAlivePageState._();
 }
+
+typedef KeepAlivePageState = _KeepAlivePageState;
 
 class _KeepAlivePageState extends State<KeepAlivePage>
     with AutomaticKeepAliveClientMixin {
+  _KeepAlivePageState._();
+
   @override
   Widget build(BuildContext context) {
     /// Dont't forget this

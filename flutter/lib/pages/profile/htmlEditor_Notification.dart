@@ -12,10 +12,14 @@ class NotificationHtmlEditor extends StatefulWidget {
   const NotificationHtmlEditor({super.key});
 
   @override
-  _NotificationHtmlEditorState createState() => _NotificationHtmlEditorState();
+  NotificationHtmlEditorState createState() => _NotificationHtmlEditorState._();
 }
 
+typedef NotificationHtmlEditorState = _NotificationHtmlEditorState;
+
 class _NotificationHtmlEditorState extends State<NotificationHtmlEditor> {
+  _NotificationHtmlEditorState._();
+
   final _editor = GlobalKey<NotificationEditorState>();
   final _notiNameCtrl = TextEditingController();
   NotificationSubmission? _submission;

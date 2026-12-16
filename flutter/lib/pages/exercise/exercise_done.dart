@@ -18,10 +18,14 @@ class ExerciseDone extends StatefulWidget {
       required this.sdbdata});
 
   @override
-  _ExerciseDoneState createState() => _ExerciseDoneState();
+  ExerciseDoneState createState() => _ExerciseDoneState._();
 }
 
+typedef ExerciseDoneState = _ExerciseDoneState;
+
 class _ExerciseDoneState extends State<ExerciseDone> {
+  _ExerciseDoneState._();
+
   final _cardKey = GlobalKey<FeedCardState>();
   dynamic _btnDisabled;
   final TextEditingController _exerciseCommentCtrl =

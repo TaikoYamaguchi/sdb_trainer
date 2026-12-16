@@ -21,11 +21,15 @@ class FriendHistory extends StatefulWidget {
   FriendHistory({super.key, required this.sdbdata});
 
   @override
-  _FriendHistoryState createState() => _FriendHistoryState();
+  FriendHistoryState createState() => _FriendHistoryState._();
 }
+
+typedef FriendHistoryState = _FriendHistoryState;
 
 class _FriendHistoryState extends State<FriendHistory>
     with TickerProviderStateMixin {
+  _FriendHistoryState._();
+
   dynamic _userProvider;
   dynamic _themeProvider;
   dynamic _exProvider;

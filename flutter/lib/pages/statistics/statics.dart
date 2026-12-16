@@ -28,10 +28,14 @@ class Calendar extends StatefulWidget {
   const Calendar({super.key});
 
   @override
-  _CalendarState createState() => _CalendarState();
+  CalendarState createState() => _CalendarState._();
 }
 
+typedef CalendarState = _CalendarState;
+
 class _CalendarState extends State<Calendar> with TickerProviderStateMixin {
+  _CalendarState._();
+
   late Map<DateTime, List<SDBdata>> selectedEvents;
   List<Exercises>? _sdbChartData = [];
   CalendarFormat _calendarFormat = CalendarFormat.month;

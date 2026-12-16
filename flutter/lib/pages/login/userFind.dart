@@ -7,10 +7,14 @@ class UserFindPage extends StatefulWidget {
   const UserFindPage({super.key});
 
   @override
-  _UserFindPageState createState() => _UserFindPageState();
+  UserFindPageState createState() => _UserFindPageState._();
 }
 
+typedef UserFindPageState = _UserFindPageState;
+
 class _UserFindPageState extends State<UserFindPage> {
+  _UserFindPageState._();
+
   bool isLoading = false;
   final bool _isPhoneEmpty = false;
   bool _isVerification = false;

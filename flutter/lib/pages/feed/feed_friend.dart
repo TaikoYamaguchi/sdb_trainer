@@ -13,10 +13,14 @@ class FeedFriend extends StatefulWidget {
   const FeedFriend({super.key});
 
   @override
-  _FeedFriendState createState() => _FeedFriendState();
+  FeedFriendState createState() => _FeedFriendState._();
 }
 
+typedef FeedFriendState = _FeedFriendState;
+
 class _FeedFriendState extends State<FeedFriend> {
+  _FeedFriendState._();
+
   dynamic _userProvider;
 
   @override

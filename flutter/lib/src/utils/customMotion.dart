@@ -14,10 +14,14 @@ class CustomMotion extends StatefulWidget {
       required this.motionWidget});
 
   @override
-  _CustomMotionState createState() => _CustomMotionState();
+  CustomMotionState createState() => _CustomMotionState._();
 }
 
+typedef CustomMotionState = _CustomMotionState;
+
 class _CustomMotionState extends State<CustomMotion> {
+  _CustomMotionState._();
+
   dynamic controller;
   dynamic myListener;
   bool isClosed = true;

@@ -29,11 +29,15 @@ class EachWorkoutDetails extends StatefulWidget {
   EachWorkoutDetails({super.key, required this.rindex});
 
   @override
-  _EachWorkoutDetailsState createState() => _EachWorkoutDetailsState();
+  EachWorkoutDetailsState createState() => _EachWorkoutDetailsState._();
 }
+
+typedef EachWorkoutDetailsState = _EachWorkoutDetailsState;
 
 class _EachWorkoutDetailsState extends State<EachWorkoutDetails>
     with TickerProviderStateMixin {
+  _EachWorkoutDetailsState._();
+
   final _listViewKey = GlobalKey();
   bool dragstart = false;
   final ScrollController _scroller = ScrollController();

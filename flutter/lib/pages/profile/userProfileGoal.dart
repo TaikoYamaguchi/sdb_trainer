@@ -12,10 +12,14 @@ class ProfileGoal extends StatefulWidget {
   const ProfileGoal({super.key});
 
   @override
-  _ProfileGoalState createState() => _ProfileGoalState();
+  ProfileGoalState createState() => _ProfileGoalState._();
 }
 
+typedef ProfileGoalState = _ProfileGoalState;
+
 class _ProfileGoalState extends State<ProfileGoal> {
+  _ProfileGoalState._();
+
   bool isLoading = false;
   dynamic _userProvider;
   dynamic _exProvider;

@@ -13,10 +13,14 @@ class NameInputDialog extends StatefulWidget {
   int rindex;
   NameInputDialog({super.key, required this.rindex});
   @override
-  _NameInputDialogState createState() => _NameInputDialogState();
+  NameInputDialogState createState() => _NameInputDialogState._();
 }
 
+typedef NameInputDialogState = _NameInputDialogState;
+
 class _NameInputDialogState extends State<NameInputDialog> {
+  _NameInputDialogState._();
+
   dynamic _userProvider;
   dynamic _workoutProvider;
   dynamic backupwddata;

@@ -13,10 +13,14 @@ class FeedFriendEdit extends StatefulWidget {
   const FeedFriendEdit({super.key});
 
   @override
-  _FeedFriendEditState createState() => _FeedFriendEditState();
+  FeedFriendEditState createState() => _FeedFriendEditState._();
 }
 
+typedef FeedFriendEditState = _FeedFriendEditState;
+
 class _FeedFriendEditState extends State<FeedFriendEdit> {
+  _FeedFriendEditState._();
+
   dynamic _usersdata;
   dynamic _userProvider;
   var friendsInputSwitch = false;

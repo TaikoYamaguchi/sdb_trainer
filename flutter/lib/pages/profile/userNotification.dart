@@ -12,10 +12,14 @@ class UserNotification extends StatefulWidget {
   const UserNotification({super.key});
 
   @override
-  _UserNotificationState createState() => _UserNotificationState();
+  UserNotificationState createState() => _UserNotificationState._();
 }
 
+typedef UserNotificationState = _UserNotificationState;
+
 class _UserNotificationState extends State<UserNotification> {
+  _UserNotificationState._();
+
   @override
   void initState() {
     super.initState();

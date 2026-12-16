@@ -35,11 +35,15 @@ class EachExerciseDetails extends StatefulWidget {
       required this.rindex});
 
   @override
-  _EachExerciseDetailsState createState() => _EachExerciseDetailsState();
+  EachExerciseDetailsState createState() => _EachExerciseDetailsState._();
 }
+
+typedef EachExerciseDetailsState = _EachExerciseDetailsState;
 
 class _EachExerciseDetailsState extends State<EachExerciseDetails>
     with TickerProviderStateMixin, WorkoutRecording<EachExerciseDetails> {
+  _EachExerciseDetailsState._();
+
   dynamic _userProvider;
   dynamic _exProvider;
   dynamic _themeProvider;

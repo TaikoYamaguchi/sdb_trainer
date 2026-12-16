@@ -9,10 +9,14 @@ class ProfileBody extends StatefulWidget {
   const ProfileBody({super.key});
 
   @override
-  _ProfileBodyState createState() => _ProfileBodyState();
+  ProfileBodyState createState() => _ProfileBodyState._();
 }
 
+typedef ProfileBodyState = _ProfileBodyState;
+
 class _ProfileBodyState extends State<ProfileBody> {
+  _ProfileBodyState._();
+
   bool isLoading = false;
   dynamic _userProvider;
   dynamic _userHeightCtrl;

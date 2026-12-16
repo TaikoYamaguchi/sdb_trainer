@@ -32,10 +32,14 @@ class StaticsExerciseDetails extends StatefulWidget {
       this.presentingFeed, this.historyOrigin});
 
   @override
-  _StaticsExerciseDetailsState createState() => _StaticsExerciseDetailsState();
+  StaticsExerciseDetailsState createState() => _StaticsExerciseDetailsState._();
 }
 
+typedef StaticsExerciseDetailsState = _StaticsExerciseDetailsState;
+
 class _StaticsExerciseDetailsState extends State<StaticsExerciseDetails> {
+  _StaticsExerciseDetailsState._();
+
   dynamic _userProvider;
   dynamic _hisProvider;
   double top = 0;

@@ -504,11 +504,15 @@ class ExpandableCustomIcon extends StatefulWidget {
   });
 
   @override
-  _ExpandableIconState createState() => _ExpandableIconState();
+  ExpandableCustomIconState createState() => _ExpandableIconState._();
 }
+
+typedef ExpandableCustomIconState = _ExpandableIconState;
 
 class _ExpandableIconState extends State<ExpandableCustomIcon>
     with SingleTickerProviderStateMixin {
+  _ExpandableIconState._();
+
   late AnimationController _controller;
   late Animation<double> _animation;
 

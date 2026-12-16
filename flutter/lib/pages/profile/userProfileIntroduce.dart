@@ -11,10 +11,14 @@ class ProfileIntroduce extends StatefulWidget {
   const ProfileIntroduce({super.key});
 
   @override
-  _ProfileIntroduceState createState() => _ProfileIntroduceState();
+  ProfileIntroduceState createState() => _ProfileIntroduceState._();
 }
 
+typedef ProfileIntroduceState = _ProfileIntroduceState;
+
 class _ProfileIntroduceState extends State<ProfileIntroduce> {
+  _ProfileIntroduceState._();
+
   bool isLoading = false;
   dynamic _userProvider;
   dynamic _hisProvider;

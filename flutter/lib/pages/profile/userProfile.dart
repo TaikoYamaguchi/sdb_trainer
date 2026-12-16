@@ -17,10 +17,14 @@ class UserProfile extends StatefulWidget {
   const UserProfile({super.key});
 
   @override
-  _UserProfileState createState() => _UserProfileState();
+  UserProfileState createState() => _UserProfileState._();
 }
 
+typedef UserProfileState = _UserProfileState;
+
 class _UserProfileState extends State<UserProfile> {
+  _UserProfileState._();
+
   dynamic _userProvider;
   dynamic _popProvider;
 

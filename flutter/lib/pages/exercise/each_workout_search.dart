@@ -26,11 +26,15 @@ class EachWorkoutSearch extends StatefulWidget {
   EachWorkoutSearch({super.key, required this.rindex});
 
   @override
-  _EachWorkoutSearchState createState() => _EachWorkoutSearchState();
+  EachWorkoutSearchState createState() => _EachWorkoutSearchState._();
 }
+
+typedef EachWorkoutSearchState = _EachWorkoutSearchState;
 
 class _EachWorkoutSearchState extends State<EachWorkoutSearch>
     with TickerProviderStateMixin {
+  _EachWorkoutSearchState._();
+
   dynamic _userProvider;
   dynamic _workoutProvider;
   dynamic _famousdataProvider;

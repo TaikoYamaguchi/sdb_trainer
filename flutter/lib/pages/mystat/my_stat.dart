@@ -16,10 +16,14 @@ class MyStat extends StatefulWidget {
   const MyStat({super.key});
 
   @override
-  _MyStatState createState() => _MyStatState();
+  MyStatState createState() => _MyStatState._();
 }
 
+typedef MyStatState = _MyStatState;
+
 class _MyStatState extends State<MyStat> with TickerProviderStateMixin {
+  _MyStatState._();
+
   List<Widget> statSliders = [];
 
   late Map<DateTime, List<SDBdata>> selectedEvents;

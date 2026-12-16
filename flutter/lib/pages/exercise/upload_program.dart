@@ -21,10 +21,14 @@ class ProgramUpload extends StatefulWidget {
   });
 
   @override
-  _ProgramUploadState createState() => _ProgramUploadState();
+  ProgramUploadState createState() => _ProgramUploadState._();
 }
 
+typedef ProgramUploadState = _ProgramUploadState;
+
 class _ProgramUploadState extends State<ProgramUpload> {
+  _ProgramUploadState._();
+
   dynamic _famousdataProvider;
   dynamic _btnDisabled;
   final TextEditingController _famousimageCtrl =

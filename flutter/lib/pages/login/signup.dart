@@ -26,10 +26,14 @@ class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
 
   @override
-  _SignUpPageState createState() => _SignUpPageState();
+  SignUpPageState createState() => _SignUpPageState._();
 }
 
+typedef SignUpPageState = _SignUpPageState;
+
 class _SignUpPageState extends State<SignUpPage> {
+  _SignUpPageState._();
+
   dynamic _loginState;
   SessionAttempt? _signupAttempt;
   dynamic _userProvider;

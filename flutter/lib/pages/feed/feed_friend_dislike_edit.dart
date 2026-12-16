@@ -11,10 +11,14 @@ class FeedFriendDislikeEdit extends StatefulWidget {
   const FeedFriendDislikeEdit({super.key});
 
   @override
-  _FeedFriendDislikeEditState createState() => _FeedFriendDislikeEditState();
+  FeedFriendDislikeEditState createState() => _FeedFriendDislikeEditState._();
 }
 
+typedef FeedFriendDislikeEditState = _FeedFriendDislikeEditState;
+
 class _FeedFriendDislikeEditState extends State<FeedFriendDislikeEdit> {
+  _FeedFriendDislikeEditState._();
+
   dynamic _userProvider;
 
   @override
