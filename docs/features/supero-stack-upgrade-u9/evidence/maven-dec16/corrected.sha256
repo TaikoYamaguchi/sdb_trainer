@@ -1,0 +1,5 @@
+32308e18c6dfd689bad53eadf2ff7e2e0f6a1baafee345af72b281114eba7d5c  .github/workflows/supero-u2-update.yml
+b9213a3ff9a1c84113c64aa4ce18cea4db599a625843b0a19ed667f071bddb0b  .github/workflows/supero-u9-forward-fix.yml
+c2176ae4c22fd2329c01a7b37044236ec18e854a9d0d1072ec89e896978ee89b  docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/central.json
+d5b76ab2b6b8ea3c45bd8a6a48e1f77983230aded8aa3cf30a34cfda39a53595  docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/prior.gradle
+2ac619a9966cb06a3d35b4c8d3be0eb5dc04a9e3de96989dd204f6c032bf1a8d  docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/reuse.py

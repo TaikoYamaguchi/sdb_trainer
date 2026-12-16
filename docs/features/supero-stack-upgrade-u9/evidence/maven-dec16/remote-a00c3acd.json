@@ -1,0 +1,25 @@
+{
+  "base": "8a6dcfc83343c3ba387b1dfe299fa827d86f790e",
+  "revision": "a00c3acde03c1aa627a1a7646ed70d7cf2fe7533",
+  "branch": "agent/issue-14-supero-u9",
+  "commits": [
+    "865697f1da025ca16a443a2c0689c3a6b9f3676f",
+    "e9306fe415821ca81cb566d68b4f067113a5c029",
+    "57ce252e80f498ac6eca72d2bb775e975995933a",
+    "a00c3acde03c1aa627a1a7646ed70d7cf2fe7533"
+  ],
+  "files": {
+    ".github/workflows/supero-u2-update.yml": "32308e18c6dfd689bad53eadf2ff7e2e0f6a1baafee345af72b281114eba7d5c",
+    ".github/workflows/supero-u9-forward-fix.yml": "b9213a3ff9a1c84113c64aa4ce18cea4db599a625843b0a19ed667f071bddb0b",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/control-review.md": "da1a191d061706b86e0861b243624ba9c111178388469c90714e9bda3323add3",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/control.md": "ee8f3a8a85d2659400ff02e1a278324ded353dc264fd40ed7a530cf0df6ef850",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/control.tar.gz": "20d5bd35b835e657625a9bc8f12fb08994554c8fada60b420526efd7cb6c3033",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/central.json": "c2176ae4c22fd2329c01a7b37044236ec18e854a9d0d1072ec89e896978ee89b",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/prior.gradle": "d5b76ab2b6b8ea3c45bd8a6a48e1f77983230aded8aa3cf30a34cfda39a53595",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/reuse.py": "2ac619a9966cb06a3d35b4c8d3be0eb5dc04a9e3de96989dd204f6c032bf1a8d",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/plan-review.json": "9bc478d9a00a34545b5afda1293f4d6ca5ddf86142d2e489c7abfc360dad7fc4",
+    "docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/plan.md": "993100e28faa20df2f34f9648eda048ee928ac7bf1481ba35cf44cc8e898a0fb",
+    "docs/features/supero-stack-upgrade-u9/plan-validation.yaml": "9bc478d9a00a34545b5afda1293f4d6ca5ddf86142d2e489c7abfc360dad7fc4",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "aef530ee291e9316a3ebc3b6b92e4b07891b3e341c3cbda909dedadc7fa8714f"
+  }
+}

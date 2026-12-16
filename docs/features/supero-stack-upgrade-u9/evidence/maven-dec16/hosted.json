@@ -1,0 +1,818 @@
+{
+  "qualification": {
+    "id": 49812036514,
+    "name": "Supero U9 integration qualification",
+    "head_sha": "a00c3acde03c1aa627a1a7646ed70d7cf2fe7533",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812036514",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153471366042,
+            "name": "qualification",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-16T13:49:53Z",
+            "completed_at": "2026-12-16T13:51:48Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812036514/job/153471366042",
+            "runner_name": "GitHub Actions 1000000384",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Materialize only the verification inputs",
+                "completed",
+                "success"
+              ],
+              [
+                "Prove preconnection refusals before any application test",
+                "completed",
+                "success"
+              ],
+              [
+                "Check exact candidate and independent qualification evidence",
+                "completed",
+                "failure"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 5597,
+              "sha256": "376c144279ff84d3371e6937c66df5e7621d7e4fcc734fde78540c9de6696eea"
+            },
+            "checks": {
+              "gate_exit": 1,
+              "checker_tests": 11,
+              "failed": [
+                "G1/all-latest",
+                "G3/analyzer"
+              ],
+              "blocked": [
+                "G3/ios-signed-archive",
+                "G4/android-old-new",
+                "G4/clear-logout-retry",
+                "G4/identity-assurance",
+                "G4/ios-old-new",
+                "G4/real-oauth",
+                "G4/real-push",
+                "G5/representative-recovery",
+                "G7/advisories",
+                "G7/old-client-backout",
+                "G7/operational-checklist",
+                "G7/representative-load",
+                "auxiliary/usage-and-qualification"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  },
+  "updates": {
+    "id": 49812036466,
+    "name": "Supero U2 full application update",
+    "head_sha": "a00c3acde03c1aa627a1a7646ed70d7cf2fe7533",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u2-update.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812036466",
+    "status": "completed",
+    "conclusion": "success",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153471364249,
+            "name": "update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T13:49:53Z",
+            "completed_at": "2026-12-16T14:12:15Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812036466/job/153471364249",
+            "runner_name": "GitHub Actions 1000000380",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Reuse public Maven artifacts for the isolated builds",
+                "completed",
+                "success"
+              ],
+              [
+                "Select prior and updated application inputs and generate an ephemeral signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the coherent prior app with the locally issued synthetic credential",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the full updated product with the same signer and check package identity",
+                "completed",
+                "success"
+              ],
+              [
+                "Verify the widget control and build the signed forward fix",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Install over both prior account states and exercise the real protected routes",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 110698,
+              "sha256": "9661ddce0acec46301172fd539a797dbc21d1786319ddbd6cf3e690f28469103"
+            },
+            "cache": [
+              "supero-u2-public-maven-v1-Linux-update-10.0.0"
+            ],
+            "admission": [
+              "Maven verified: javawriter 3",
+              "Maven standard resolution: asm",
+              "Maven verified: kotlin-bom 2",
+              "Maven prior hook removed",
+              "Maven prior activation: observed"
+            ],
+            "retries": [],
+            "429": {},
+            "failed_steps": [],
+            "skipped_steps": [
+              "Verify the widget control and build the signed forward fix"
+            ],
+            "cleanup_orphans": true,
+            "checks": {
+              "process_boundaries": [
+                [
+                  "seed",
+                  "none",
+                  "2224"
+                ],
+                [
+                  "prior-cold",
+                  "2224",
+                  "2346"
+                ],
+                [
+                  "product-outage",
+                  "2346",
+                  "2521"
+                ],
+                [
+                  "product-restore",
+                  "2521",
+                  "2631"
+                ],
+                [
+                  "product-logout",
+                  "2631",
+                  "2737"
+                ],
+                [
+                  "product-revoked",
+                  "2737",
+                  "2849"
+                ],
+                [
+                  "seed",
+                  "2849",
+                  "3013"
+                ],
+                [
+                  "prior-cold",
+                  "3013",
+                  "3080"
+                ],
+                [
+                  "product-expired",
+                  "3080",
+                  "3170"
+                ],
+                [
+                  "product-revoked",
+                  "3170",
+                  "3269"
+                ]
+              ],
+              "cohort": "GCM",
+              "same_signer_sha256": "e89f497ac96ae07da5e556486f07fe0150f5257bd3f32e9143b90e0945f72080",
+              "prior_apk": "dde8ea2ba56414b098f303c3337cd9373e5b7b9303b8ab76793058a4c16373b0",
+              "updated_apk": "ce49ac972e7587d2e2b7304c728b4246620ec078443622642dec0f97328e5d96",
+              "observations": [
+                "U2_LAB_PRIOR_PASS seed",
+                "U2_LAB_PRIOR_PASS prior-cold",
+                "U2_PRODUCT_OUTAGE_CLOSED",
+                "U2_PRODUCT_UPDATE_PASS product-after-retry",
+                "U2_PRODUCT_UPDATE_PASS product-restore",
+                "U2_PRODUCT_UPDATE_PASS product-revoked",
+                "U2_PRODUCT_UPDATE_PASS product-revoked",
+                "U2_LAB_PRIOR_PASS seed",
+                "U2_LAB_PRIOR_PASS prior-cold",
+                "U2_PRODUCT_UPDATE_PASS product-expired",
+                "U2_PRODUCT_UPDATE_PASS product-revoked"
+              ],
+              "channel_observations": [
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "timer_observations": [
+                "true",
+                "false"
+              ]
+            },
+            "uninstall_success_count": 2
+          },
+          {
+            "id": 153471364794,
+            "name": "update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T13:49:53Z",
+            "completed_at": "2026-12-16T14:05:15Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812036466/job/153471364794",
+            "runner_name": "GitHub Actions 1000000381",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Reuse public Maven artifacts for the isolated builds",
+                "completed",
+                "success"
+              ],
+              [
+                "Select prior and updated application inputs and generate an ephemeral signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the coherent prior app with the locally issued synthetic credential",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the full updated product with the same signer and check package identity",
+                "completed",
+                "success"
+              ],
+              [
+                "Verify the widget control and build the signed forward fix",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Install over both prior account states and exercise the real protected routes",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 166373,
+              "sha256": "8c1f3c9a96ca8fd33bd71f957fa919a4289870c80d5b7176253d6387bc6c021e"
+            },
+            "cache": [
+              "supero-u2-public-maven-v1-Linux-update-9.2.2"
+            ],
+            "admission": [
+              "Maven verified: javawriter 3",
+              "Maven verified: asm 3",
+              "Maven verified: kotlin-bom 2",
+              "Maven prior hook removed",
+              "Maven prior activation: observed"
+            ],
+            "retries": [],
+            "429": {},
+            "failed_steps": [],
+            "skipped_steps": [
+              "Verify the widget control and build the signed forward fix"
+            ],
+            "cleanup_orphans": true,
+            "checks": {
+              "process_boundaries": [
+                [
+                  "seed",
+                  "none",
+                  "2309"
+                ],
+                [
+                  "prior-cold",
+                  "2309",
+                  "2396"
+                ],
+                [
+                  "product-outage",
+                  "2396",
+                  "2575"
+                ],
+                [
+                  "product-restore",
+                  "2575",
+                  "2689"
+                ],
+                [
+                  "product-logout",
+                  "2689",
+                  "2793"
+                ],
+                [
+                  "product-revoked",
+                  "2793",
+                  "2900"
+                ],
+                [
+                  "seed",
+                  "2900",
+                  "3044"
+                ],
+                [
+                  "prior-cold",
+                  "3044",
+                  "3111"
+                ],
+                [
+                  "product-expired",
+                  "3111",
+                  "3200"
+                ],
+                [
+                  "product-revoked",
+                  "3200",
+                  "3300"
+                ]
+              ],
+              "cohort": "CBC",
+              "same_signer_sha256": "34b80c8691f55dcc712db12172205e9f00dc7fc35cc929b26cb626e2d14763af",
+              "prior_apk": "5f66e9f71dc2825bbef9a41c3f40c57d38adec2ea74f5c675d5ed7d9745323ba",
+              "updated_apk": "c028cc428c09855fbe9e1252ba0e20cab601a45b8e2720a0656235fd90b62338",
+              "observations": [
+                "U2_LAB_PRIOR_PASS seed",
+                "U2_LAB_PRIOR_PASS prior-cold",
+                "U2_PRODUCT_OUTAGE_CLOSED",
+                "U2_PRODUCT_UPDATE_PASS product-after-retry",
+                "U2_PRODUCT_UPDATE_PASS product-restore",
+                "U2_PRODUCT_UPDATE_PASS product-revoked",
+                "U2_PRODUCT_UPDATE_PASS product-revoked",
+                "U2_LAB_PRIOR_PASS seed",
+                "U2_LAB_PRIOR_PASS prior-cold",
+                "U2_PRODUCT_UPDATE_PASS product-expired",
+                "U2_PRODUCT_UPDATE_PASS product-revoked"
+              ],
+              "channel_observations": [
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    5,
+                    0
+                  ]
+                },
+                {
+                  "Supero": [
+                    5,
+                    0
+                  ],
+                  "high_importance_channel": [
+                    5,
+                    0
+                  ]
+                }
+              ],
+              "timer_observations": [
+                "true",
+                "false"
+              ]
+            },
+            "uninstall_success_count": 2
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  },
+  "forward": {
+    "id": 49812037794,
+    "name": "Supero U9 Android forward fix",
+    "head_sha": "a00c3acde03c1aa627a1a7646ed70d7cf2fe7533",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-forward-fix.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812037794",
+    "status": "completed",
+    "conclusion": "success",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153471364969,
+            "name": "recovery / update (9.2.2, CBC, 2fb329303f3863d2c5846e54b2985c52d2fe6ba1, 3.22.3, b0850beeb25f6d5b10426284f50...",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T13:49:53Z",
+            "completed_at": "2026-12-16T14:10:51Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812037794/job/153471364969",
+            "runner_name": "GitHub Actions 1000000383",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Reuse public Maven artifacts for the isolated builds",
+                "completed",
+                "success"
+              ],
+              [
+                "Select prior and updated application inputs and generate an ephemeral signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the coherent prior app with the locally issued synthetic credential",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the full updated product with the same signer and check package identity",
+                "completed",
+                "success"
+              ],
+              [
+                "Verify the widget control and build the signed forward fix",
+                "completed",
+                "success"
+              ],
+              [
+                "Install over both prior account states and exercise the real protected routes",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 125791,
+              "sha256": "f8a4dbd1e0f283cfbc838f66dad384107857b5ffbd8d0e8ae13f4965a25315b3"
+            },
+            "cache": [
+              "supero-u2-public-maven-v1-Linux-update-9.2.2"
+            ],
+            "admission": [
+              "Maven verified: javawriter 3",
+              "Maven verified: asm 3",
+              "Maven verified: kotlin-bom 2",
+              "Maven prior hook removed",
+              "Maven prior activation: observed"
+            ],
+            "retries": [],
+            "429": {},
+            "failed_steps": [],
+            "skipped_steps": [],
+            "cleanup_orphans": true,
+            "checks": {
+              "cohort": "CBC",
+              "installed_version_uid_hash_certificate": [
+                [
+                  "121",
+                  "10130",
+                  "201acd13520a79417a6bb8180b5ccd28b6b72a7de20cf0cf62c9e4fa6d18b059",
+                  "V2 Signer: certificate SHA-256 digest: 1cf8a50a8ff9318429ea78f9a1bf60155cbaa6f90e89536df516d2e687494f88"
+                ],
+                [
+                  "122",
+                  "10130",
+                  "0297d2ea04c3b7db01b4dcd0a5eddcc98f4350819547e577c4602db178298fce",
+                  "V2 Signer: certificate SHA-256 digest: 1cf8a50a8ff9318429ea78f9a1bf60155cbaa6f90e89536df516d2e687494f88"
+                ],
+                [
+                  "123",
+                  "10130",
+                  "9c8b2fc5d6168ad6fd4a941b072dbe8bb7ff08107a08cd8d031596e6e82b9d65",
+                  "V2 Signer: certificate SHA-256 digest: 1cf8a50a8ff9318429ea78f9a1bf60155cbaa6f90e89536df516d2e687494f88"
+                ],
+                [
+                  "123",
+                  "10130",
+                  "9c8b2fc5d6168ad6fd4a941b072dbe8bb7ff08107a08cd8d031596e6e82b9d65",
+                  "V2 Signer: certificate SHA-256 digest: 1cf8a50a8ff9318429ea78f9a1bf60155cbaa6f90e89536df516d2e687494f88"
+                ]
+              ],
+              "processes": [
+                [
+                  "seed",
+                  "none",
+                  "2310"
+                ],
+                [
+                  "prior-cold",
+                  "2310",
+                  "2386"
+                ],
+                [
+                  "forward-write",
+                  "2386",
+                  "2507"
+                ],
+                [
+                  "forward-read",
+                  "2507",
+                  "2639"
+                ],
+                [
+                  "forward-read",
+                  "2639",
+                  "2761"
+                ]
+              ],
+              "widgets": [
+                [
+                  "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+                  "1",
+                  "f1d3ad09b3bec910e0be146b4b55988aaca4628f5fc49a9a4179f9441f9386bb",
+                  "[{'name': 'confirm', 'observed': ['U9_DISCARD confirm restored=[0] filters=1'], 'result': 'success'}, {'name': 'dismiss', 'observed': ['U9_DISCARD dismiss restored=[] filters=0'], 'result': 'success'}, {'name': 'confirmAfterRemoval', 'observed': ['U9_DISCARD confirmAfterRemoval restored=[0] filters=1'], 'result': 'error'}]"
+                ],
+                [
+                  "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+                  "0",
+                  "363dddc559f83a392915a775f0964e7b19ed4bd133cff6ad9aba1bda2a0e8655",
+                  "[{'name': 'confirm', 'observed': ['U9_DISCARD confirm restored=[0] filters=1'], 'result': 'success'}, {'name': 'dismiss', 'observed': ['U9_DISCARD dismiss restored=[] filters=0'], 'result': 'success'}, {'name': 'confirmAfterRemoval', 'observed': ['U9_DISCARD confirmAfterRemoval restored=[] filters=0'], 'result': 'success'}]"
+                ]
+              ],
+              "observed_marks": [
+                "U9_FORWARD_PASS forward-write",
+                "U9_FORWARD_PASS forward-read",
+                "U9_FORWARD_PASS forward-read"
+              ],
+              "creates": 1,
+              "edits": 1,
+              "attempts": 2,
+              "workout_id": 731,
+              "marker": "u9-dd3e00b6a37afd1b",
+              "weight": 52,
+              "receiver_sha256": "f27a6fa9962297380c7c52d313dcd11cf4a939e8e89f4442f3c618fce6a89a79",
+              "downgrade_refused": true
+            },
+            "uninstall_success_count": 1
+          },
+          {
+            "id": 153471365570,
+            "name": "recovery / update (10.0.0, GCM, b1f1add7ec9d9ba1fe2ed5b77975696b34427f3f, 3.50.2, 7ba05ddf9b7af365a5d690bd7c...",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T13:49:53Z",
+            "completed_at": "2026-12-16T14:07:14Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49812037794/job/153471365570",
+            "runner_name": "GitHub Actions 1000000382",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Reuse public Maven artifacts for the isolated builds",
+                "completed",
+                "success"
+              ],
+              [
+                "Select prior and updated application inputs and generate an ephemeral signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the coherent prior app with the locally issued synthetic credential",
+                "completed",
+                "success"
+              ],
+              [
+                "Build the full updated product with the same signer and check package identity",
+                "completed",
+                "success"
+              ],
+              [
+                "Verify the widget control and build the signed forward fix",
+                "completed",
+                "success"
+              ],
+              [
+                "Install over both prior account states and exercise the real protected routes",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 111278,
+              "sha256": "c5735dc7c277c77f9cc4c5e762b18cc8b10530b202bcf5aef56bd8f83ea4dae1"
+            },
+            "cache": [
+              "supero-u2-public-maven-v1-Linux-update-10.0.0"
+            ],
+            "admission": [
+              "Maven verified: javawriter 3",
+              "Maven standard resolution: asm",
+              "Maven verified: kotlin-bom 2",
+              "Maven prior hook removed",
+              "Maven prior activation: observed"
+            ],
+            "retries": [],
+            "429": {},
+            "failed_steps": [],
+            "skipped_steps": [],
+            "cleanup_orphans": true,
+            "checks": {
+              "cohort": "GCM",
+              "installed_version_uid_hash_certificate": [
+                [
+                  "121",
+                  "10130",
+                  "3ee98bb4a0051b13cb70c03c80f4b7a4d348558a5951c9081736de733fc45e82",
+                  "V2 Signer: certificate SHA-256 digest: 703e1669a787221d49b81d07be7cd5603301812815dc5320d39c8eb4378b2647"
+                ],
+                [
+                  "122",
+                  "10130",
+                  "b0d668fd913aeb27a99d65953cabfc15089a10f6482202cd8e6eedd1dc8b2665",
+                  "V2 Signer: certificate SHA-256 digest: 703e1669a787221d49b81d07be7cd5603301812815dc5320d39c8eb4378b2647"
+                ],
+                [
+                  "123",
+                  "10130",
+                  "1428a85127f9f900999d8e2f6e73d55dd0adfc5a94a45343a76192dee351c3e7",
+                  "V2 Signer: certificate SHA-256 digest: 703e1669a787221d49b81d07be7cd5603301812815dc5320d39c8eb4378b2647"
+                ],
+                [
+                  "123",
+                  "10130",
+                  "1428a85127f9f900999d8e2f6e73d55dd0adfc5a94a45343a76192dee351c3e7",
+                  "V2 Signer: certificate SHA-256 digest: 703e1669a787221d49b81d07be7cd5603301812815dc5320d39c8eb4378b2647"
+                ]
+              ],
+              "processes": [
+                [
+                  "seed",
+                  "none",
+                  "2290"
+                ],
+                [
+                  "prior-cold",
+                  "2290",
+                  "2366"
+                ],
+                [
+                  "forward-write",
+                  "2366",
+                  "2491"
+                ],
+                [
+                  "forward-read",
+                  "2491",
+                  "2622"
+                ],
+                [
+                  "forward-read",
+                  "2622",
+                  "2748"
+                ]
+              ],
+              "widgets": [
+                [
+                  "af95d62016af1c6c4df9568e9d65cbd55b4bab74",
+                  "1",
+                  "bc6c3b02a878dba7ff158603581d01c609caa5c47ed1983fe2991f8d77c28fda",
+                  "[{'name': 'confirm', 'observed': ['U9_DISCARD confirm restored=[0] filters=1'], 'result': 'success'}, {'name': 'dismiss', 'observed': ['U9_DISCARD dismiss restored=[] filters=0'], 'result': 'success'}, {'name': 'confirmAfterRemoval', 'observed': ['U9_DISCARD confirmAfterRemoval restored=[0] filters=1'], 'result': 'error'}]"
+                ],
+                [
+                  "c9d43ad86ab872b4d5ca0bb048e6c5a442263d24",
+                  "0",
+                  "93ed6cd9bac85e26047a01f74fdff4e4310785cb484d1949038d327ef8196d14",
+                  "[{'name': 'confirm', 'observed': ['U9_DISCARD confirm restored=[0] filters=1'], 'result': 'success'}, {'name': 'dismiss', 'observed': ['U9_DISCARD dismiss restored=[] filters=0'], 'result': 'success'}, {'name': 'confirmAfterRemoval', 'observed': ['U9_DISCARD confirmAfterRemoval restored=[] filters=0'], 'result': 'success'}]"
+                ]
+              ],
+              "observed_marks": [
+                "U9_FORWARD_PASS forward-write",
+                "U9_FORWARD_PASS forward-read",
+                "U9_FORWARD_PASS forward-read"
+              ],
+              "creates": 1,
+              "edits": 1,
+              "attempts": 2,
+              "workout_id": 731,
+              "marker": "u9-db92f8e62ce6e884",
+              "weight": 52,
+              "receiver_sha256": "b8c7b6b030908c3abb69b089c6a8942b818dffa4f55c2b67bd2e057f40bdbf82",
+              "downgrade_refused": true
+            },
+            "uninstall_success_count": 1
+          }
+        ]
+      }
+    ],
+    "artifacts": []
+  }
+}

@@ -1,5 +1,9 @@
 # Qualification and rollback handoff
 
+## December 16 Android Maven backout
+
+If resolution, selected variants, provenance or isolation differ, stop the affected job and preserve the logs. [Five files](evidence/maven-dec16/corrected.sha256) implement this prior-build comparison. In a private index at a00c3acde03c1aa627a1a7646ed70d7cf2fe7533 reverse the complete diff from e9306fe415821ca81cb566d68b4f067113a5c029. The [offline inverse](evidence/maven-dec16/offline.tar.gz) restored tree e78c5f666259b5af26c54f68790de02d9aa46f7a. The two files-only controls again required eight HEADs each. Keep history and receipts. No app downgrade, database operation, cache deletion or workflow rerun. Any hosted backout requires a separately reviewed change. U3 refusal remains in effect and historical disposal remains unknown.
+
 ## December 16 image cache backout
 
 Stop the candidate on unexpected image identity, rendering, retry, storage or native drift. Retain the logs and compare the [six product inputs](evidence/image-cache-dec16/product.sha256). Revert **only a78c1a74b66a3e16505d28cef55a31cd6e59bac0** in a separately reviewed repair. Restore the manifest, Pub lock and all three CI consumers together. Keep 89644b1fd6acf2cec3314b24f0a638b4c0d44ca1 in force. Its tree 2d1c192820b729bade62a1f3a036c35e9d0bba76 and Pub digest 1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0 were verified by [isolated inversion and replay](evidence/image-cache-dec16/local.tar.gz). Full inversion was a private index check only. Never publish the unguarded predecessor.
