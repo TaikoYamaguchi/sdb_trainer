@@ -73,3 +73,7 @@ The [server plan review](evidence/server-dec12/plan-review.md) scored 99/100. Th
 ## December 16 G3 continuation on Flutter 3.50.3
 
 The [previous Step 5 review](evidence/transitives/plan-review.md) scored 99/100. Its RFC 850 boundary finding is covered by the [parser replay](evidence/transitives/result.md). Apply the [state factory and remaining diagnostics amendment](evidence/analyzer/state-api/plan.md) to the Default Flutter analyzer section. The new control replaces its historical compiler and starting revision for this continuation. All release criteria remain in force.
+
+## December 16 Pub families on the published G3 product
+
+The [G3 Step 5 report](evidence/analyzer/state-api/plan-review.json) scored 99/100. The [appearance replay](evidence/analyzer/state-api/result.md) addresses the nonfinite input distinction. The published handoff at 55f941cd supersedes the 09217bb0 planning checkpoint. Apply the [seventeen-package amendment](evidence/pub-dec16/plan.md) only after separate control and Step 5 review. Keep all release and field gates.
