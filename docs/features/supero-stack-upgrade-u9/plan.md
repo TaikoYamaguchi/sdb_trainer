@@ -77,3 +77,7 @@ The [previous Step 5 review](evidence/transitives/plan-review.md) scored 99/100.
 ## December 16 Pub families on the published G3 product
 
 The [G3 Step 5 report](evidence/analyzer/state-api/plan-review.json) scored 99/100. The [appearance replay](evidence/analyzer/state-api/result.md) addresses the nonfinite input distinction. The published handoff at 55f941cd supersedes the 09217bb0 planning checkpoint. Apply the [seventeen-package amendment](evidence/pub-dec16/plan.md) only after separate control and Step 5 review. Keep all release and field gates.
+
+## December 16 Python packages
+
+Follow the [four-pin amendment](evidence/server-dec16/plan.md) and [control](evidence/server-dec16/control.tar.gz) on published 8f4345c3. The previous Step 5 scored 99/100 on the Pub amendment. Its picker limitation and field requirements remain open. Distinguish cached and rebuilt predecessors from the measured candidate, include the real Redis client and a network-disabled Twilio recorder, and repeat server qualification before considering release.
