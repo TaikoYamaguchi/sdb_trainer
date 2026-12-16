@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:1a259f9f79a86883b0a7992302912f0f829b9539863793c52e437e8fd523552d",
+    "size": 5120
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6",
+      "size": 30198034
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:26aefa947d546023cf3b89d5c341be204e5305f766de7559df33866d32b52960",
+      "size": 4613728
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:3b46703d0db5cfd81c3ce0aac85fda7920931f670f6e93f2d974150f3b63d3da",
+      "size": 19550007
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:09e6ee6d821bc16a20ba07205684d7db9ba3241b0c61c0de2a967f331eed5318",
+      "size": 248
+    }
+  ],
+  "annotations": {
+    "com.docker.official-images.bashbrew.arch": "arm64v8",
+    "org.opencontainers.image.base.digest": "sha256:65d15c0ac2dd6639a130a05ffaf36b9d60697ef8d07125d79aecaaa9871bc97b",
+    "org.opencontainers.image.base.name": "debian:trixie-slim",
+    "org.opencontainers.image.created": "2026-12-08T22:10:03Z",
+    "org.opencontainers.image.revision": "f1fcb08066ab2a5cddd2de42570e6e7d737d0488",
+    "org.opencontainers.image.source": "https://github.com/docker-library/python.git#f1fcb08066ab2a5cddd2de42570e6e7d737d0488:3.15/slim-trixie",
+    "org.opencontainers.image.url": "https://hub.docker.com/_/python",
+    "org.opencontainers.image.version": "3.15.3-slim-trixie"
+  }
+}

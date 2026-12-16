@@ -85,3 +85,7 @@ Follow the [four-pin amendment](evidence/server-dec16/plan.md) and [control](evi
 ## December 16 G7 image remediation
 
 Follow the [defensive image comparison](evidence/g7-dec16/plan.md) for the backend runtime and its verification inputs. This supersedes the December 16 Python 3.15.2 hold only for the specified image trial.
+
+## December 16 runtime packaging
+
+Apply the [two-stage runtime comparison](evidence/runtime-dec16/plan.md) to the published G7 image. It changes the packaging trial and its guards only. The previous Step 5 review scored 99/100. Bind both PostgreSQL package policy hashes and retain independent qualification.
