@@ -97,3 +97,7 @@ The [corrected selection](evidence/runtime-dec16/plan.md#restore-process-and-lib
 ## December 16 build dependencies
 
 Apply the [builder comparison](evidence/builder-dec16/plan.md) to the published two-stage recipe. The runtime protocol and all release gates continue to apply.
+
+## December 16 Nginx rehearsal
+
+Apply the [one-shot event plan](evidence/nginx-dec16/plan.md) to the published builder candidate. Step 5 previously scored 99/100 on builder work. This amendment uses its measured archive unchanged and does not regenerate package sets. The earlier package discovery helper still requires explicit comparison before any reuse.
