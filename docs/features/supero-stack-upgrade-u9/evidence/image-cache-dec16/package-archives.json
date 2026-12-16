@@ -1,0 +1,549 @@
+{
+  "utc": "2026-12-16T12:42:11.414884+00:00",
+  "old_lock_sha256": "1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0",
+  "new_lock_sha256": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+  "packages": {
+    "cached_network_image": {
+      "latest": "4.1.2",
+      "changed": [
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "example/pubspec.yaml",
+        "pubspec.yaml"
+      ],
+      "files": {
+        "before": {
+          "CONTRIBUTING.md": "df73e3928c7293ccaf52f32f6c60a039e709f0aa1f050a80c41ea04e35c647c8",
+          "CHANGELOG.md": "16ccc4f83330632e353b4452ffce04f21cc4dda9e36eba0f95f08d322725cd79",
+          "pubspec.yaml": "91099c50964ca699001208e12dbc0aa3f38ec324c075c0a1a74b39a9cecd5509",
+          "README.md": "c1b49cbc749f6a6926337ab046f4ef25afe9fe3d678d863b036fab2b6ab30ddd",
+          "lib/src/cached_image_widget.dart": "851f7f7b5c132f7738b2e739047e4949da0e603b845c20d09500b594b3bd71ba",
+          "lib/src/image_provider/multi_image_stream_completer.dart": "7ba22a11750689880ad69efb84419c46b7832d11a734e46f591c762153cc10d7",
+          "lib/src/image_provider/cached_network_image_provider.dart": "be4abc8a91ab0d5ce22faceb914e925f58f0a6cd55b98d3cced730065ae43085",
+          "lib/src/image_provider/_image_loader.dart": "20d346f614d2104202ca13811925b893ac0e2f6795fd071ca14985a645b2e392",
+          "lib/cached_network_image.dart": "c61c2cc3725088fed27105a006e2115509d310f0d4a13d8235e103fb19d3aec3",
+          "CODE_OF_CONDUCT.md": "bcd1e700c18f46f69cefbdb9931551ba289463d56cea519042832a638d46c79c",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e",
+          "example/linux/my_application.cc": "dd1fce2290c64f6d2b52422b525cc08f889f62b5f7063761bc3705004287397a",
+          "example/linux/my_application.h": "a044da4b485c93d0e1a79c62356b22c8856dd2bab537ffb6a9446fc905131316",
+          "example/linux/CMakeLists.txt": "c47959e7aa220862d948c5c1a92e0c6b1a84e96ee7af6f39f0aada2eb3ecc1e8",
+          "example/linux/flutter/generated_plugin_registrant.cc": "c824516e905193619e6fdf309231e0da38a8ec9b94ad72f0bb96c68d8d285e22",
+          "example/linux/flutter/generated_plugins.cmake": "7c8761a6f3e8967f53a4b67eaf821c7a147f2d52670892205c30780ed50fe23a",
+          "example/linux/flutter/CMakeLists.txt": "787189e2623313cfee590a0b553338eb9fc68b3af922ddd77c5d39c75f989aeb",
+          "example/linux/flutter/generated_plugin_registrant.h": "00f93bb5b1faefdede8f6065df327522900fb0b8efee86bacf424fd947ed14bb",
+          "example/linux/main.cc": "ea23f7cdf74091d63bba29ef60486370b766157b848f0cfe62bd8b1c1695a0c1",
+          "example/android/app/src/debug/AndroidManifest.xml": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b",
+          "example/android/app/src/main/AndroidManifest.xml": "2f2a5c9461a64c873824237eed515f831166f0428e67d05e1f464fe36e954ae6",
+          "example/android/app/src/main/kotlin/com/example/example/MainActivity.kt": "096057ecd951f62e89e0e09d5d9160cad23ba02891fb48658bbfa88344a05760",
+          "example/android/app/src/main/res/values/styles.xml": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9",
+          "example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+          "example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+          "example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+          "example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+          "example/android/app/src/main/res/drawable/launch_background.xml": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a",
+          "example/android/app/src/main/res/values-night/styles.xml": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f",
+          "example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+          "example/android/app/src/main/res/drawable-v21/launch_background.xml": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478",
+          "example/android/app/src/profile/AndroidManifest.xml": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b",
+          "example/android/app/build.gradle": "5730e44ff839ad4f2a7b23657ed7233e506dfce3d5d28d7301f7f8af2527913e",
+          "example/android/gradle.properties": "09d5e3e76c355b0ff0146fbd9819a112301b690bc1205b0050da7a665e52673c",
+          "example/android/settings.gradle": "b360313d187beed3169f2139130ac5778adbde87718470099ca41fe36a92defd",
+          "example/android/gradle/wrapper/gradle-wrapper.properties": "4549cb1688def0065d44b71089f996a822c7185d7c92e5e40a711b2308daf6d1",
+          "example/android/build.gradle": "37bb5e2370be94561043add48ffcc5a939b438f226fc0666a6a1e6a826794d1a",
+          "example/pubspec.yaml": "33fc79a9d2ec894d89d328dd8d23e31463535a854b8aad63285a3b18c161d42f",
+          "example/ios/Podfile": "4dddcf4bfce8ca896695a97e36c458871f05a0099b028286182e3383ba1c7d57",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": "a9b21eb6f4271385655a8771f76e29eef8c1107d7879cbcfc567e6619d1f716a",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": "836c918cb613249eba0483a6b02fa3df3c1c0a89a315ee4d3b88509b83c7ab73",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": "7770183009e914112de7d8ef1d235a6a30c5834424858e0d2f8253f6b8d31926",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": "cab10a0d391ec5bc09ef50ce49e8ad401cee7ef03707ec0923a222c5c2b3d212",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": "3b1e214f466ffedff74baa5598ad5c4421130eea6bc8d57b8fe23435e8280ae4",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": "7c61c42fc7b657d9cf314d32a4ec458f0647c3aaf360be1b9377857266ec2499",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": "4209a49e44a92ec40a327d3455eb1b1c153ee83d75de1c2be0a12ab18b2ff9de",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": "5dee24dc104ac76dc162e42ae0beb163d426bf365562ee28ba7b3ad368559a60",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": "41c7d42f6e61f8fe7f30b1ffa2256aecbc9682be06d18c4a3062043e1a2e547c",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": "5d7e5bdf01b93802bc973345b3a78c038907147625035952a08a115a563b7f81",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": "c6e6d3b215ae744a9c391f4c4d44157eff5e739d6ad6c39f9bfa5df66dddd267",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": "e677d701ffe4af7bc2935098d6b3984cc9ab7ace573e6900955a5535b12410cf",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": "a985b626c4f7546a8ba392d135e9226c3547c8e2b46895f5f2bdf40d7b14ef9f",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": "ccc7950fd5f5b82067c85f667940a9d59189151460761ece8098ca78daa19469",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Info.plist": "af7e2234b6d57c5f8a4c35538052b6d25eeb1c8b9d4d6569a2eeede9ce9c388d",
+          "example/ios/Runner/AppDelegate.swift": "7591937491f594f2ad2360bc057c5d1cf6a6dc40c9195450f8426cfcb451744e",
+          "example/ios/Runner/Runner-Bridging-Header.h": "1a8d11d01d1cc92c650c9c9ed35299240052d4683a15a719a2315ef44185e074",
+          "example/ios/Runner/Base.lproj/LaunchScreen.storyboard": "857e61203b3deafb05766d8fcda898b86a7cb6f3d5e385ecc9926c4d698215e9",
+          "example/ios/Runner/Base.lproj/Main.storyboard": "fd367b6c43006d61b730f674970dd48b9f662c8f2264e52ffc1558102a2c9f2d",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f",
+          "example/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme": "12477af7dbb2b8e35229e0ee4639839d94438cbf5f5a1ed2483e6de29e333a55",
+          "example/ios/Runner.xcodeproj/project.pbxproj": "afe16a8c78f772ada53b4a20eec2b55941926057f5188f23ec8b42dd3f12b3e3",
+          "example/ios/Runner.xcworkspace/contents.xcworkspacedata": "46c3c9702ff7c5584e11c954d943cfb6e07fb26e3fbd072ddbc0f388aa352de1",
+          "example/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f",
+          "example/ios/Flutter/Release.xcconfig": "75abb819a9de1e0e41c835e7307bc64a506cac25a9a5c0b0d8253fa1c3d5d422",
+          "example/ios/Flutter/Debug.xcconfig": "690b8a8b1ae15ddd29b241429963e971bbc6720ab22f154cf8cf6b085b6d4925",
+          "example/ios/Flutter/AppFrameworkInfo.plist": "4844be22b72d16d6f6013ce5a2240728c730ef1fef9cf43a5c55198b18614802",
+          "example/ios/RunnerTests/RunnerTests.swift": "5e8f4908dacea6f29b2a790e4d38bf5fded69096063f9a27a2f21584d62b30c0",
+          "example/README.md": "e2241ef1b3134d81b9a651b37716aeb2137e73d8a20dddd26d2e51c5b4a662c8",
+          "example/lib/main.dart": "0be0db44efd5ff390e1041abde322117b9912f4d5ffefb144aefa5d980850705",
+          "example/web/manifest.json": "7feffe71d6f01c61634fb6508601dd1b281be07397c4c23fa548e42b58995651",
+          "example/web/favicon.png": "7ab2525f4b86b65d3e4c70358a17e5a1aaf6f437f99cbcc046dad73d59bb9015",
+          "example/web/icons/Icon-512.png": "baccb205ae45f0b421be1657259b4943ac40c95094ab877f3bcbe12cd544dcbe",
+          "example/web/icons/Icon-maskable-512.png": "6aee06cdcab6b2aef74b1734c4778f4421d2da100b0ff9e52b21b55240202929",
+          "example/web/icons/Icon-192.png": "3dce99077602f70421c1c6b2a240bc9b83d64d86681d45f2154143310c980be3",
+          "example/web/icons/Icon-maskable-192.png": "d2c842e22a9f4ec9d996b23373a905c88d9a203b220c5c151885ad621f974b5c",
+          "example/web/index.html": "533e3e2a08e82e7f52d41f7bc98a902526d01e7e7eec6f1d059845270dce632f",
+          "example/windows/runner/flutter_window.h": "38e0fcd3a0b83895852ec295cb70d90179c0dcd40d58f065eb5232a4ecd84898",
+          "example/windows/runner/utils.cpp": "dc2ee94d43116f959a4abd42557f71d07acc631abbffe03b11489dbeed35bedb",
+          "example/windows/runner/win32_window.h": "7dd03746b19dcf3542829b2f6e8ed40a2714ce5f2cb3b0e23f0118a2fcf62d62",
+          "example/windows/runner/win32_window.cpp": "9065f31ccf746cf8b390121f958f9e959033af864aed779597066625ed56bc36",
+          "example/windows/runner/flutter_window.cpp": "dd185884c0b5301d400b58f12ebb36b1c8b326531597e531b40e44a6eeb0e943",
+          "example/windows/runner/Runner.rc": "46c55207ccbb11b8dc770d7f1fa9519adc4acaac27fb38399cfd3ef6d815dbbf",
+          "example/windows/runner/CMakeLists.txt": "34119ec122e36940235ef4bc245fcfb43b6960ed443e28af1a8d833a81209b9e",
+          "example/windows/runner/utils.h": "95a7f7dddb832997cefa937a96f89472332277e75734a5de553610760b744b03",
+          "example/windows/runner/resources/app_icon.ico": "c098d3fc85cacff98b8e69811b48e9f0d852fcee278132d794411d978869cbf8",
+          "example/windows/runner/runner.exe.manifest": "c359297996f4d967b7768fa93ea1e01fb21c8e95c3f2041f101f0904e94bb333",
+          "example/windows/runner/main.cpp": "bc68fc87bbcf8690f7909aa84d8a1dc2001b38673150fe3a09e22ab3421e6e39",
+          "example/windows/runner/resource.h": "1fa98588b04561590ba1cf0521ab86a9db4a878312f21c9d5861d965ddd8d1ae",
+          "example/windows/CMakeLists.txt": "8c437256c5041dd82b75b2e6cd185a85765dd844c6ae742ee5348066db1196f2",
+          "example/windows/flutter/generated_plugin_registrant.cc": "a7527f0f96901d37a8bc68556978ed134f7af5ce22eb0afd911955d3baeac257",
+          "example/windows/flutter/generated_plugins.cmake": "5d3fba3dfaaa59b2ef25581ed86b0039139d5555d0be423322eeea820909fc8c",
+          "example/windows/flutter/CMakeLists.txt": "1fe418971b6f41bb35ceb3d64113a835f3f6f171ecaa707bf232492b57a588d6",
+          "example/windows/flutter/generated_plugin_registrant.h": "dbc11635d7b1ba1887adf40df5b83d634e9c3ab0bee34510c71528bb4d73602a",
+          "example/analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0",
+          "example/macos/Podfile": "52f88d96de720d809bfe86133260a333403a2e21c0cddbdc7e0c6bce8656ac30",
+          "example/macos/Runner/MainFlutterWindow.swift": "65c9613c11bcedfa51416b16c975d8ba6ff12b405fc19d60db8755d92e86d9fe",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png": "ae8c4458e41f1e28b1e851ed87d3268d4a0351ceea427fa2a84cc94ddfb6d4c5",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png": "15591f03f31313af6fd644ed0512106cc04365130b8b73244f1cfa6dddfb4400",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png": "6ad229623498e5f1277800db3ab7cb11faf85eb2569e1213f7d8e55003c07b42",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png": "cc6928b5adfc00dbf526192e2705dd9af641cdf20ab4c6c7ca7cd4936dca59f0",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": "bc6ba8105ca69651aeeb77358851590de295dca04681a1d58c0f449641c242f3",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png": "0a91c6c1bf242e54ee179e34629e9ef3e8a6d286c0fce01e302280a8be9277e6",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png": "416efd77cde932d42ef34168da24dd428a495b1f4f34bbbd125a18d2add186a2",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png": "6232e5815af17e25e0268b2fec7aea9e068cc92ec709e9605c2b31df4ff2a313",
+          "example/macos/Runner/Info.plist": "f253e89c512b3a9a81bc5cdd7a14bf932470f835f261654a808ea4549cd94aad",
+          "example/macos/Runner/AppDelegate.swift": "41f9f536f420b84027a13fc061f99e95951504f67dae394aec4e512b979267c7",
+          "example/macos/Runner/Release.entitlements": "b746c74b201e6af4e0864fbd1f4f629f96156a7ec4b7208bc995d0a5089bb592",
+          "example/macos/Runner/DebugProfile.entitlements": "ebaab2b9992173de422c33e1fbab7f6e31acaa2213956097ac8cefd894a91ac8",
+          "example/macos/Runner/Base.lproj/MainMenu.xib": "be9e9ef8469d3262370e0f0b855ed163cbf9c8362c59e330b2ffe63b86fa42f4",
+          "example/macos/Runner/Configs/Release.xcconfig": "7a6a4b4d973a23052fa0a0388dd261e32d311d7b66ba1bfc3b914b361808ac61",
+          "example/macos/Runner/Configs/AppInfo.xcconfig": "14805b49cc2d7f2150e9f24a6cc9e8c4899a1deb41470c08c566ee85d0270441",
+          "example/macos/Runner/Configs/Warnings.xcconfig": "0e341a392b16ad302d12890aa3dac9257a6c10ece685437604259a85341645a3",
+          "example/macos/Runner/Configs/Debug.xcconfig": "8067d533ef6593760baad9a9855a786a7a77470fcc3f0925ec04fe43bc1ac4b0",
+          "example/macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme": "bfb5458a726c3409135a24d9b71a8afd81b6292c2490254471e0e25392b2147a",
+          "example/macos/Runner.xcodeproj/project.pbxproj": "316ebd27ad2b2fe606447c6db8b678e10e00b20997ea4bdefed0e92b40e64547",
+          "example/macos/Runner.xcworkspace/contents.xcworkspacedata": "46c3c9702ff7c5584e11c954d943cfb6e07fb26e3fbd072ddbc0f388aa352de1",
+          "example/macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/macos/Flutter/GeneratedPluginRegistrant.swift": "db81012d1f07ada5e4b211289863e1d7b2d342597a2b4612c7855ff8d207c0fd",
+          "example/macos/Flutter/Flutter-Release.xcconfig": "d575f436f8bab30d7096792396e73b65db242edc01913c4123d2c29e713b3a6d",
+          "example/macos/Flutter/Flutter-Debug.xcconfig": "802714a37a8fd3065fb3d8e21cbcfbb3147c7ad25f25934b64590085aa9f5b28",
+          "example/macos/RunnerTests/RunnerTests.swift": "6bc180bc77c7def7a21d197233e25dff42cc493ab9d294632edafc18fdf0ac44",
+          "test/image_provider_test.dart": "4038580e3ea56e744cf2abf215d203a5ee9861c5d4eb49227915579062e2989c",
+          "test/image_data.dart": "d5e028c5ea5d91fa379c535e58aba4a4f4e1b6cd7b03e40450ff7816831263e9",
+          "test/image_stream_completer_test.dart": "563b526468afca8d5064c5cfe2a7f8b3dc0faa104defee6deb545875221d8f7e",
+          "test/image_widget_test.dart": "1a3d1beaea7777ef0de5ed883c010a0b32cd10ad56be2ac626073960140e924d",
+          "test/image_cache_manager_test.dart": "167cadc2bdd48162c41b7296963a17a5e16c8a64939ba6534e5c97509ae25784",
+          "test/rendering_tester.dart": "19d96e353d6d357a426e99976719a1c5d4fa029634631f4226679292e4298196",
+          "test/fake_cache_manager.dart": "3971d6757a269b0e3f396643e0ce3a7c9b763a38e5a33fe3149c1a7a4d1b9f6f",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0"
+        },
+        "after": {
+          "CONTRIBUTING.md": "f30f1fe033ebf82f2a0400e73ae277f730f4c7e6dcb3daeffb6629c82e0aeb13",
+          "CHANGELOG.md": "dc91f712132a0f84bcbaaa312bb2ca65d80d3ac53d5616d40b9547d8d35debe6",
+          "pubspec.yaml": "e78f5fe13fd6ece7327ee31b3b52da490570141cdd807e39d836a4f478126f7d",
+          "README.md": "c1b49cbc749f6a6926337ab046f4ef25afe9fe3d678d863b036fab2b6ab30ddd",
+          "lib/src/cached_image_widget.dart": "851f7f7b5c132f7738b2e739047e4949da0e603b845c20d09500b594b3bd71ba",
+          "lib/src/image_provider/multi_image_stream_completer.dart": "7ba22a11750689880ad69efb84419c46b7832d11a734e46f591c762153cc10d7",
+          "lib/src/image_provider/cached_network_image_provider.dart": "be4abc8a91ab0d5ce22faceb914e925f58f0a6cd55b98d3cced730065ae43085",
+          "lib/src/image_provider/_image_loader.dart": "20d346f614d2104202ca13811925b893ac0e2f6795fd071ca14985a645b2e392",
+          "lib/cached_network_image.dart": "c61c2cc3725088fed27105a006e2115509d310f0d4a13d8235e103fb19d3aec3",
+          "CODE_OF_CONDUCT.md": "bcd1e700c18f46f69cefbdb9931551ba289463d56cea519042832a638d46c79c",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e",
+          "example/linux/my_application.cc": "dd1fce2290c64f6d2b52422b525cc08f889f62b5f7063761bc3705004287397a",
+          "example/linux/my_application.h": "a044da4b485c93d0e1a79c62356b22c8856dd2bab537ffb6a9446fc905131316",
+          "example/linux/CMakeLists.txt": "c47959e7aa220862d948c5c1a92e0c6b1a84e96ee7af6f39f0aada2eb3ecc1e8",
+          "example/linux/flutter/generated_plugin_registrant.cc": "c824516e905193619e6fdf309231e0da38a8ec9b94ad72f0bb96c68d8d285e22",
+          "example/linux/flutter/generated_plugins.cmake": "7c8761a6f3e8967f53a4b67eaf821c7a147f2d52670892205c30780ed50fe23a",
+          "example/linux/flutter/CMakeLists.txt": "787189e2623313cfee590a0b553338eb9fc68b3af922ddd77c5d39c75f989aeb",
+          "example/linux/flutter/generated_plugin_registrant.h": "00f93bb5b1faefdede8f6065df327522900fb0b8efee86bacf424fd947ed14bb",
+          "example/linux/main.cc": "ea23f7cdf74091d63bba29ef60486370b766157b848f0cfe62bd8b1c1695a0c1",
+          "example/android/app/src/debug/AndroidManifest.xml": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b",
+          "example/android/app/src/main/AndroidManifest.xml": "2f2a5c9461a64c873824237eed515f831166f0428e67d05e1f464fe36e954ae6",
+          "example/android/app/src/main/kotlin/com/example/example/MainActivity.kt": "096057ecd951f62e89e0e09d5d9160cad23ba02891fb48658bbfa88344a05760",
+          "example/android/app/src/main/res/values/styles.xml": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9",
+          "example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180",
+          "example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81",
+          "example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540",
+          "example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef",
+          "example/android/app/src/main/res/drawable/launch_background.xml": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a",
+          "example/android/app/src/main/res/values-night/styles.xml": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f",
+          "example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa",
+          "example/android/app/src/main/res/drawable-v21/launch_background.xml": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478",
+          "example/android/app/src/profile/AndroidManifest.xml": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b",
+          "example/android/app/build.gradle": "5730e44ff839ad4f2a7b23657ed7233e506dfce3d5d28d7301f7f8af2527913e",
+          "example/android/gradle.properties": "09d5e3e76c355b0ff0146fbd9819a112301b690bc1205b0050da7a665e52673c",
+          "example/android/settings.gradle": "b360313d187beed3169f2139130ac5778adbde87718470099ca41fe36a92defd",
+          "example/android/gradle/wrapper/gradle-wrapper.properties": "4549cb1688def0065d44b71089f996a822c7185d7c92e5e40a711b2308daf6d1",
+          "example/android/build.gradle": "37bb5e2370be94561043add48ffcc5a939b438f226fc0666a6a1e6a826794d1a",
+          "example/pubspec.yaml": "0b10e517dc8b15e06515edf0c398ddc0b38abf2a87224ad9f51056495fd40ae9",
+          "example/ios/Podfile": "4dddcf4bfce8ca896695a97e36c458871f05a0099b028286182e3383ba1c7d57",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": "b9ad02cf6576a04d1b6806ac02a2431481b448dd0c2e505ce25842d1f7c4730b",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": "a9b21eb6f4271385655a8771f76e29eef8c1107d7879cbcfc567e6619d1f716a",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": "836c918cb613249eba0483a6b02fa3df3c1c0a89a315ee4d3b88509b83c7ab73",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": "7770183009e914112de7d8ef1d235a6a30c5834424858e0d2f8253f6b8d31926",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": "cab10a0d391ec5bc09ef50ce49e8ad401cee7ef03707ec0923a222c5c2b3d212",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": "3b1e214f466ffedff74baa5598ad5c4421130eea6bc8d57b8fe23435e8280ae4",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": "19be171481dc71a0b2803ebcd01dd8b0c5fd5778dee34c0a3cabc948c225f24e",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": "7c61c42fc7b657d9cf314d32a4ec458f0647c3aaf360be1b9377857266ec2499",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": "4209a49e44a92ec40a327d3455eb1b1c153ee83d75de1c2be0a12ab18b2ff9de",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": "5dee24dc104ac76dc162e42ae0beb163d426bf365562ee28ba7b3ad368559a60",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": "41c7d42f6e61f8fe7f30b1ffa2256aecbc9682be06d18c4a3062043e1a2e547c",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": "5d7e5bdf01b93802bc973345b3a78c038907147625035952a08a115a563b7f81",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": "c6e6d3b215ae744a9c391f4c4d44157eff5e739d6ad6c39f9bfa5df66dddd267",
+          "example/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": "e677d701ffe4af7bc2935098d6b3984cc9ab7ace573e6900955a5535b12410cf",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md": "a985b626c4f7546a8ba392d135e9226c3547c8e2b46895f5f2bdf40d7b14ef9f",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json": "ccc7950fd5f5b82067c85f667940a9d59189151460761ece8098ca78daa19469",
+          "example/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png": "93ae7d494fad0fb30cbf3ae746a39c4bc7a0f8bbf87fbb587a3f3c01f3c5ce20",
+          "example/ios/Runner/Info.plist": "af7e2234b6d57c5f8a4c35538052b6d25eeb1c8b9d4d6569a2eeede9ce9c388d",
+          "example/ios/Runner/AppDelegate.swift": "7591937491f594f2ad2360bc057c5d1cf6a6dc40c9195450f8426cfcb451744e",
+          "example/ios/Runner/Runner-Bridging-Header.h": "1a8d11d01d1cc92c650c9c9ed35299240052d4683a15a719a2315ef44185e074",
+          "example/ios/Runner/Base.lproj/LaunchScreen.storyboard": "857e61203b3deafb05766d8fcda898b86a7cb6f3d5e385ecc9926c4d698215e9",
+          "example/ios/Runner/Base.lproj/Main.storyboard": "fd367b6c43006d61b730f674970dd48b9f662c8f2264e52ffc1558102a2c9f2d",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f",
+          "example/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme": "12477af7dbb2b8e35229e0ee4639839d94438cbf5f5a1ed2483e6de29e333a55",
+          "example/ios/Runner.xcodeproj/project.pbxproj": "afe16a8c78f772ada53b4a20eec2b55941926057f5188f23ec8b42dd3f12b3e3",
+          "example/ios/Runner.xcworkspace/contents.xcworkspacedata": "46c3c9702ff7c5584e11c954d943cfb6e07fb26e3fbd072ddbc0f388aa352de1",
+          "example/ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings": "11b247bc6796892d67c9a821d18604db4dd6a880981b34f38460b9866e6b247f",
+          "example/ios/Flutter/Release.xcconfig": "75abb819a9de1e0e41c835e7307bc64a506cac25a9a5c0b0d8253fa1c3d5d422",
+          "example/ios/Flutter/Debug.xcconfig": "690b8a8b1ae15ddd29b241429963e971bbc6720ab22f154cf8cf6b085b6d4925",
+          "example/ios/Flutter/AppFrameworkInfo.plist": "4844be22b72d16d6f6013ce5a2240728c730ef1fef9cf43a5c55198b18614802",
+          "example/ios/RunnerTests/RunnerTests.swift": "5e8f4908dacea6f29b2a790e4d38bf5fded69096063f9a27a2f21584d62b30c0",
+          "example/README.md": "e2241ef1b3134d81b9a651b37716aeb2137e73d8a20dddd26d2e51c5b4a662c8",
+          "example/lib/main.dart": "0be0db44efd5ff390e1041abde322117b9912f4d5ffefb144aefa5d980850705",
+          "example/web/manifest.json": "7feffe71d6f01c61634fb6508601dd1b281be07397c4c23fa548e42b58995651",
+          "example/web/favicon.png": "7ab2525f4b86b65d3e4c70358a17e5a1aaf6f437f99cbcc046dad73d59bb9015",
+          "example/web/icons/Icon-512.png": "baccb205ae45f0b421be1657259b4943ac40c95094ab877f3bcbe12cd544dcbe",
+          "example/web/icons/Icon-maskable-512.png": "6aee06cdcab6b2aef74b1734c4778f4421d2da100b0ff9e52b21b55240202929",
+          "example/web/icons/Icon-192.png": "3dce99077602f70421c1c6b2a240bc9b83d64d86681d45f2154143310c980be3",
+          "example/web/icons/Icon-maskable-192.png": "d2c842e22a9f4ec9d996b23373a905c88d9a203b220c5c151885ad621f974b5c",
+          "example/web/index.html": "533e3e2a08e82e7f52d41f7bc98a902526d01e7e7eec6f1d059845270dce632f",
+          "example/windows/runner/flutter_window.h": "38e0fcd3a0b83895852ec295cb70d90179c0dcd40d58f065eb5232a4ecd84898",
+          "example/windows/runner/utils.cpp": "dc2ee94d43116f959a4abd42557f71d07acc631abbffe03b11489dbeed35bedb",
+          "example/windows/runner/win32_window.h": "7dd03746b19dcf3542829b2f6e8ed40a2714ce5f2cb3b0e23f0118a2fcf62d62",
+          "example/windows/runner/win32_window.cpp": "9065f31ccf746cf8b390121f958f9e959033af864aed779597066625ed56bc36",
+          "example/windows/runner/flutter_window.cpp": "dd185884c0b5301d400b58f12ebb36b1c8b326531597e531b40e44a6eeb0e943",
+          "example/windows/runner/Runner.rc": "46c55207ccbb11b8dc770d7f1fa9519adc4acaac27fb38399cfd3ef6d815dbbf",
+          "example/windows/runner/CMakeLists.txt": "34119ec122e36940235ef4bc245fcfb43b6960ed443e28af1a8d833a81209b9e",
+          "example/windows/runner/utils.h": "95a7f7dddb832997cefa937a96f89472332277e75734a5de553610760b744b03",
+          "example/windows/runner/resources/app_icon.ico": "c098d3fc85cacff98b8e69811b48e9f0d852fcee278132d794411d978869cbf8",
+          "example/windows/runner/runner.exe.manifest": "c359297996f4d967b7768fa93ea1e01fb21c8e95c3f2041f101f0904e94bb333",
+          "example/windows/runner/main.cpp": "bc68fc87bbcf8690f7909aa84d8a1dc2001b38673150fe3a09e22ab3421e6e39",
+          "example/windows/runner/resource.h": "1fa98588b04561590ba1cf0521ab86a9db4a878312f21c9d5861d965ddd8d1ae",
+          "example/windows/CMakeLists.txt": "8c437256c5041dd82b75b2e6cd185a85765dd844c6ae742ee5348066db1196f2",
+          "example/windows/flutter/generated_plugin_registrant.cc": "a7527f0f96901d37a8bc68556978ed134f7af5ce22eb0afd911955d3baeac257",
+          "example/windows/flutter/generated_plugins.cmake": "5d3fba3dfaaa59b2ef25581ed86b0039139d5555d0be423322eeea820909fc8c",
+          "example/windows/flutter/CMakeLists.txt": "1fe418971b6f41bb35ceb3d64113a835f3f6f171ecaa707bf232492b57a588d6",
+          "example/windows/flutter/generated_plugin_registrant.h": "dbc11635d7b1ba1887adf40df5b83d634e9c3ab0bee34510c71528bb4d73602a",
+          "example/analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0",
+          "example/macos/Podfile": "52f88d96de720d809bfe86133260a333403a2e21c0cddbdc7e0c6bce8656ac30",
+          "example/macos/Runner/MainFlutterWindow.swift": "65c9613c11bcedfa51416b16c975d8ba6ff12b405fc19d60db8755d92e86d9fe",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_32.png": "ae8c4458e41f1e28b1e851ed87d3268d4a0351ceea427fa2a84cc94ddfb6d4c5",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_128.png": "15591f03f31313af6fd644ed0512106cc04365130b8b73244f1cfa6dddfb4400",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_64.png": "6ad229623498e5f1277800db3ab7cb11faf85eb2569e1213f7d8e55003c07b42",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_16.png": "cc6928b5adfc00dbf526192e2705dd9af641cdf20ab4c6c7ca7cd4936dca59f0",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": "bc6ba8105ca69651aeeb77358851590de295dca04681a1d58c0f449641c242f3",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png": "0a91c6c1bf242e54ee179e34629e9ef3e8a6d286c0fce01e302280a8be9277e6",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png": "416efd77cde932d42ef34168da24dd428a495b1f4f34bbbd125a18d2add186a2",
+          "example/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_1024.png": "6232e5815af17e25e0268b2fec7aea9e068cc92ec709e9605c2b31df4ff2a313",
+          "example/macos/Runner/Info.plist": "f253e89c512b3a9a81bc5cdd7a14bf932470f835f261654a808ea4549cd94aad",
+          "example/macos/Runner/AppDelegate.swift": "41f9f536f420b84027a13fc061f99e95951504f67dae394aec4e512b979267c7",
+          "example/macos/Runner/Release.entitlements": "b746c74b201e6af4e0864fbd1f4f629f96156a7ec4b7208bc995d0a5089bb592",
+          "example/macos/Runner/DebugProfile.entitlements": "ebaab2b9992173de422c33e1fbab7f6e31acaa2213956097ac8cefd894a91ac8",
+          "example/macos/Runner/Base.lproj/MainMenu.xib": "be9e9ef8469d3262370e0f0b855ed163cbf9c8362c59e330b2ffe63b86fa42f4",
+          "example/macos/Runner/Configs/Release.xcconfig": "7a6a4b4d973a23052fa0a0388dd261e32d311d7b66ba1bfc3b914b361808ac61",
+          "example/macos/Runner/Configs/AppInfo.xcconfig": "14805b49cc2d7f2150e9f24a6cc9e8c4899a1deb41470c08c566ee85d0270441",
+          "example/macos/Runner/Configs/Warnings.xcconfig": "0e341a392b16ad302d12890aa3dac9257a6c10ece685437604259a85341645a3",
+          "example/macos/Runner/Configs/Debug.xcconfig": "8067d533ef6593760baad9a9855a786a7a77470fcc3f0925ec04fe43bc1ac4b0",
+          "example/macos/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme": "bfb5458a726c3409135a24d9b71a8afd81b6292c2490254471e0e25392b2147a",
+          "example/macos/Runner.xcodeproj/project.pbxproj": "316ebd27ad2b2fe606447c6db8b678e10e00b20997ea4bdefed0e92b40e64547",
+          "example/macos/Runner.xcworkspace/contents.xcworkspacedata": "46c3c9702ff7c5584e11c954d943cfb6e07fb26e3fbd072ddbc0f388aa352de1",
+          "example/macos/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist": "dfa0f9bb85b95ccba9c6811adadf8cb407fb5d52088e89db83ebc308ec448542",
+          "example/macos/Flutter/GeneratedPluginRegistrant.swift": "db81012d1f07ada5e4b211289863e1d7b2d342597a2b4612c7855ff8d207c0fd",
+          "example/macos/Flutter/Flutter-Release.xcconfig": "d575f436f8bab30d7096792396e73b65db242edc01913c4123d2c29e713b3a6d",
+          "example/macos/Flutter/Flutter-Debug.xcconfig": "802714a37a8fd3065fb3d8e21cbcfbb3147c7ad25f25934b64590085aa9f5b28",
+          "example/macos/RunnerTests/RunnerTests.swift": "6bc180bc77c7def7a21d197233e25dff42cc493ab9d294632edafc18fdf0ac44",
+          "test/image_provider_test.dart": "4038580e3ea56e744cf2abf215d203a5ee9861c5d4eb49227915579062e2989c",
+          "test/image_data.dart": "d5e028c5ea5d91fa379c535e58aba4a4f4e1b6cd7b03e40450ff7816831263e9",
+          "test/image_stream_completer_test.dart": "563b526468afca8d5064c5cfe2a7f8b3dc0faa104defee6deb545875221d8f7e",
+          "test/image_widget_test.dart": "1a3d1beaea7777ef0de5ed883c010a0b32cd10ad56be2ac626073960140e924d",
+          "test/image_cache_manager_test.dart": "167cadc2bdd48162c41b7296963a17a5e16c8a64939ba6534e5c97509ae25784",
+          "test/rendering_tester.dart": "19d96e353d6d357a426e99976719a1c5d4fa029634631f4226679292e4298196",
+          "test/fake_cache_manager.dart": "3971d6757a269b0e3f396643e0ce3a7c9b763a38e5a33fe3149c1a7a4d1b9f6f",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0"
+        }
+      },
+      "metadata_sha256": "de2b94220b965b76897b115b28a84da922cca04282cced5f369890911a3d53ac",
+      "before": {
+        "version": "4.1.1",
+        "sha256": "0becf4bda824759d5e1a0b3b6a7cdd5e195fa22ddd44a0ec4aa6665059f5928c",
+        "source": "hosted",
+        "dependency": "direct main",
+        "source_url": "https://pub.dev/api/packages/cached_network_image/versions/4.1.1",
+        "metadata_sha256": "d14d4fed74fc3525658d84b84592f0e397182c0b8ba20458aa76f132e8f73296",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image-4.1.1.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "octo_image": "^2.1.1",
+          "material_ui": "^1.3.0",
+          "flutter_cache_manager": "^3.5.0",
+          "cached_network_image_web": "^2.0.0",
+          "cached_network_image_platform_interface": "^5.0.0"
+        }
+      },
+      "after": {
+        "version": "4.1.2",
+        "sha256": "b7791a38ad1ad9ff36f8fb732f7a2c27068639996de5f81f94af090defa102b7",
+        "source": "hosted",
+        "dependency": "direct main",
+        "source_url": "https://pub.dev/api/packages/cached_network_image/versions/4.1.2",
+        "metadata_sha256": "1ac4e83e987ba4088913e3e6cb1c915c33a53e2d496be296b155992c5867a06e",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image-4.1.2.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "octo_image": "^2.1.1",
+          "material_ui": "^1.2.0",
+          "flutter_cache_manager": "^3.5.0",
+          "cached_network_image_web": "^2.0.0",
+          "cached_network_image_platform_interface": "^5.0.0"
+        }
+      }
+    },
+    "cached_network_image_platform_interface": {
+      "latest": "5.0.5",
+      "changed": [
+        "CHANGELOG.md",
+        "pubspec.yaml"
+      ],
+      "files": {
+        "before": {
+          "test/cached_network_image_platform_interface_test.dart": "3ae3d103d29547d03a0735ee3eea2adf7d4bb87220b5057c5733f874877d2295",
+          "README.md": "af39caf48c3d97072b6cd3832256e49af0ebad408f49208336a0fb0b5d81d070",
+          "lib/cached_network_image_platform_interface.dart": "428dadbd9f06f35f63fbcddc3ed9574ba38de211ddd01c7d2ce283c31cef899b",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0",
+          "CHANGELOG.md": "a13ee9f65fefa9c029d6b16ac9283cfa6c38004e590aeea4c21f5737b3486bcf",
+          "pubspec.yaml": "8f72650c20db2c08a1db6af58b45b198e381593f9af60f8057dfbcd022b2a1ad",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "after": {
+          "CHANGELOG.md": "7c55e8682c5da6ab6fc295869aa66e9e7d530b1a5147cbab749ba5015038a58f",
+          "pubspec.yaml": "9e999c2c17091ca7b1b7ae0867d531ab75c875ec2af7d410ebd7b377e4b2d28b",
+          "README.md": "af39caf48c3d97072b6cd3832256e49af0ebad408f49208336a0fb0b5d81d070",
+          "lib/cached_network_image_platform_interface.dart": "428dadbd9f06f35f63fbcddc3ed9574ba38de211ddd01c7d2ce283c31cef899b",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e",
+          "test/cached_network_image_platform_interface_test.dart": "3ae3d103d29547d03a0735ee3eea2adf7d4bb87220b5057c5733f874877d2295",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0"
+        }
+      },
+      "metadata_sha256": "0f5e2fb90fb1da877176654c33040fceecbcb9a28760afa329494aeae7f2b0c2",
+      "before": {
+        "version": "5.0.4",
+        "sha256": "fc48eb93237498afdb88fb2273867e32ec27b01c365e5a19ccc0de5bb11dbccb",
+        "source": "hosted",
+        "dependency": "transitive",
+        "source_url": "https://pub.dev/api/packages/cached_network_image_platform_interface/versions/5.0.4",
+        "metadata_sha256": "6487242c15a6115c72241b50e963798e9362cbec682ff18e94241b8efb446e7b",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image_platform_interface-5.0.4.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.3.0",
+          "flutter_cache_manager": "^3.5.0"
+        }
+      },
+      "after": {
+        "version": "5.0.5",
+        "sha256": "46c2c90161aa1103994aaf34d85f41847ede7b26b7f284f737adbc14acb67943",
+        "source": "hosted",
+        "dependency": "transitive",
+        "source_url": "https://pub.dev/api/packages/cached_network_image_platform_interface/versions/5.0.5",
+        "metadata_sha256": "0047e584e09114b38a8ded98eb3436794914efa76f56779050852507686c2e1d",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image_platform_interface-5.0.5.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.2.0",
+          "flutter_cache_manager": "^3.5.0"
+        }
+      }
+    },
+    "cached_network_image_web": {
+      "latest": "2.0.6",
+      "changed": [
+        "CHANGELOG.md",
+        "pubspec.yaml"
+      ],
+      "files": {
+        "before": {
+          "test/cached_network_image_web_test.dart": "b7014293fabcaf16135209c2f6bb15025486209991dff67f3c71c8a79ae847a2",
+          "README.md": "69443de683f7eb57e18af86e3e93b6c6114dbc0886c345b7337b457868fb8f29",
+          "lib/cached_network_image_web.dart": "d2e69c5b887d0286485c726b7c096ca26e41ec635d2f35b690abe90be9e2797b",
+          "lib/src/create_image_codec_from_url_web.dart": "92fb808b8b69cf6b140348603a0e2fe3d21489b5f34161c73df316e1db54cbea",
+          "lib/src/create_image_codec_from_url_stub.dart": "4896a1f89bd59115e82a321f5d997a4d8c1445d1b3441b4bc678af989155a4a4",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0",
+          "CHANGELOG.md": "998f838b26355362c1c9c4e07898b2148024ca6d353a70a330031eb8d9cccce1",
+          "pubspec.yaml": "071eaa5db4bcd0eaf9e65c622b5d53f16c8857f86c3e6a3b9e9a1bae12cdbbe5",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "after": {
+          "CHANGELOG.md": "8d0b5f92da91c01323b17e1a665625f87f0ed8288c1a1819d818e668e4cea34b",
+          "pubspec.yaml": "bf80ca890829d8eb751887f5124c263d81212b5807d322fd3f7a7dae82ba6928",
+          "README.md": "69443de683f7eb57e18af86e3e93b6c6114dbc0886c345b7337b457868fb8f29",
+          "lib/src/create_image_codec_from_url_stub.dart": "4896a1f89bd59115e82a321f5d997a4d8c1445d1b3441b4bc678af989155a4a4",
+          "lib/src/create_image_codec_from_url_web.dart": "92fb808b8b69cf6b140348603a0e2fe3d21489b5f34161c73df316e1db54cbea",
+          "lib/cached_network_image_web.dart": "d2e69c5b887d0286485c726b7c096ca26e41ec635d2f35b690abe90be9e2797b",
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e",
+          "test/cached_network_image_web_test.dart": "b7014293fabcaf16135209c2f6bb15025486209991dff67f3c71c8a79ae847a2",
+          "analysis_options.yaml": "f57abb82d8e4a5e5a8bf34849e4049a1d84eb25ec2f294c31c5410c426dde7c0"
+        }
+      },
+      "metadata_sha256": "891e4d2bbc2c8e7c501a343ca0ed60b870db85cd7e0f835321b9c478efd062c8",
+      "before": {
+        "version": "2.0.5",
+        "sha256": "f75209409e5a723054e5769e49df86f4f1e5c03eaf94aac69ccddfa00373380d",
+        "source": "hosted",
+        "dependency": "transitive",
+        "source_url": "https://pub.dev/api/packages/cached_network_image_web/versions/2.0.5",
+        "metadata_sha256": "446c3a18a33e3e0eeec9075e5856f3bd712cc9957bfff81ba223a09b006dcfe4",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image_web-2.0.5.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "web": "^1.1.1",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.3.0",
+          "flutter_cache_manager": "^3.5.0",
+          "cached_network_image_platform_interface": "^5.0.0"
+        }
+      },
+      "after": {
+        "version": "2.0.6",
+        "sha256": "ad7823f8a993217a1c0a5ea2e4aba1db14a055510789d1ec2b4759557ce35e9d",
+        "source": "hosted",
+        "dependency": "transitive",
+        "source_url": "https://pub.dev/api/packages/cached_network_image_web/versions/2.0.6",
+        "metadata_sha256": "0dfcec9bd1a8924f91a261716f5bceec6dd1039229fc81d349b2f47c51d793d1",
+        "archive_url": "https://pub.dev/api/archives/cached_network_image_web-2.0.6.tar.gz",
+        "license_sha256": {
+          "LICENSE": "31b6d676e72277911cfee3688ca9411387eb5ce7a2f722cef30bbea0bcbee60e"
+        },
+        "environment": {
+          "sdk": "^3.12.0",
+          "flutter": ">=3.44.0"
+        },
+        "dependencies": {
+          "web": "^1.1.1",
+          "flutter": {
+            "sdk": "flutter"
+          },
+          "material_ui": "^1.2.0",
+          "flutter_cache_manager": "^3.5.0",
+          "cached_network_image_platform_interface": "^5.0.0"
+        }
+      }
+    }
+  },
+  "count": 239,
+  "higher_constrained": {
+    "animated_checkmark": {
+      "installed": "1.0.1",
+      "published": "3.1.0",
+      "metadata_sha256": "b6468c2333d8b9ec561783c77cd3d606b12454476c83608c6d1b375b63718c52"
+    },
+    "cross_file": {
+      "installed": "0.3.5+5",
+      "published": "0.4.0",
+      "metadata_sha256": "346d799a440b3426aabaa575c5197077ad011630dd2680f179ba16de1b89ea22"
+    },
+    "material_color_utilities": {
+      "installed": "0.13.0",
+      "published": "0.13.1",
+      "metadata_sha256": "1decb81ae693e1450f5f03d5a9ec89a8ee8a3c22d1040a7bd55d9aee1f08ea26"
+    },
+    "pointycastle": {
+      "installed": "3.9.1",
+      "published": "4.0.0",
+      "metadata_sha256": "45f35855f49bdc88d4ebccf60fe64506accbd860585349e7c48c2fd7e33f6beb"
+    },
+    "test_api": {
+      "installed": "0.7.14",
+      "published": "0.7.16",
+      "metadata_sha256": "1128c8a802505e49f803222fe349b98ff02f017315b96d711bce1662d323d6e7"
+    },
+    "widget_event": {
+      "installed": "1.11.0",
+      "published": "2.0.1",
+      "metadata_sha256": "6f399cb2f02ebe3507c5a14a65a699e787d2d3a635e9e14d2db407d42e490d16"
+    },
+    "xml": {
+      "installed": "7.0.1",
+      "published": "7.2.0",
+      "metadata_sha256": "b7f51ebb3322df75233a179ab511d5fb53f4a21a9988a5d6aa42a761939a6ed2"
+    }
+  }
+}

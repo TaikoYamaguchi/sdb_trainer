@@ -121,3 +121,7 @@ The [last review](evidence/health-dec16/plan-review.json) scored 99/100. The fix
 ## December 16 Uvicorn auto selection
 
 Follow the [bounded Uvicorn comparison](evidence/uvicorn-dec16/plan.md) on 09bb41d6. The previous [Step 5](evidence/cpu-dec16/plan-review.json) scored 99/100. The mixed CPU sample case was addressed in that fixture. Runner capacity and physical evidence remain open. No further device run is authorized here.
+
+## December 16 image cache releases
+
+The [preceding validation](evidence/uvicorn-dec16/plan-review.json) scored 99/100. The serving-child observation addressed the reload timing finding. Follow the [image cache amendment](evidence/image-cache-dec16/plan.md) at 0fde6163. U3 must fail before device creation until a separate runner capacity decision. The outstanding qualification gates remain unchanged.
