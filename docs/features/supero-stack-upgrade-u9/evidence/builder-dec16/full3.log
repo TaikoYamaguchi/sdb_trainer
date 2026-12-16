@@ -1,0 +1,143 @@
+python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8
+Hit:1 http://deb.debian.org/debian trixie InRelease
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+Get:6 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+Get:7 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+Get:9 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [330 kB]
+Fetched 20.0 MB in 5s (3775 kB/s)
+Reading package lists...
+a0f74f341b307c49ae779332172f74b15669c734d8fd19a8909834b28d30b851  /var/lib/apt/lists/deb.debian.org_debian-security_dists_trixie-security_InRelease
+1f472c3948075a474203203d7b7bf2e1582e61d89f2d4125330e8726313dcdef  /var/lib/apt/lists/deb.debian.org_debian_dists_trixie-updates_InRelease
+bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870  /var/lib/apt/lists/deb.debian.org_debian_dists_trixie_InRelease
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  libc-bin libc-dev-bin libc6 libc6-dev libunbound8 linux-libc-dev
+6 upgraded, 0 newly installed, 0 to remove and 21 not upgraded.
+Inst libc6-dev [2.41-12+deb13u5] (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64]) []
+Inst libc-dev-bin [2.41-12+deb13u5] (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64]) []
+Inst linux-libc-dev [6.12.118-1] (6.12.121-1 Debian-Security:13/stable-security [all]) []
+Inst libc6 [2.41-12+deb13u5] (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Conf libc6 (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Inst libc-bin [2.41-12+deb13u5] (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Conf libc-bin (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Inst libunbound8 [1.26.2-0+deb13u1] (1.26.3-0+deb13u1 Debian-Security:13/stable-security [arm64])
+Conf libc6-dev (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Conf libc-dev-bin (2.41-12+deb13u6 Debian-Security:13/stable-security [arm64])
+Conf linux-libc-dev (6.12.121-1 Debian-Security:13/stable-security [all])
+Conf libunbound8 (1.26.3-0+deb13u1 Debian-Security:13/stable-security [arm64])
+libc6-dev:arm64=2.41-12+deb13u6
+libc6-dev:amd64=2.41-12+deb13u6
+libc-dev-bin:arm64=2.41-12+deb13u6
+libc-dev-bin:amd64=2.41-12+deb13u6
+linux-libc-dev=6.12.121-1
+libc6:arm64=2.41-12+deb13u6
+libc6:amd64=2.41-12+deb13u6
+libc-bin:arm64=2.41-12+deb13u6
+libc-bin:amd64=2.41-12+deb13u6
+libunbound8:arm64=1.26.3-0+deb13u1
+libunbound8:amd64=1.26.3-0+deb13u1
+Package: libc6-dev
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: arm64
+Depends: libc6 (= 2.41-12+deb13u6), libc-dev-bin (= 2.41-12+deb13u6), linux-libc-dev, libcrypt-dev, rpcsvc-proto
+Filename: pool/updates/main/g/glibc/libc6-dev_2.41-12+deb13u6_arm64.deb
+SHA256: 8d673c98e7eace49037a0133dbb17dd0387ce7d23bee6d9b717df0c4f0e04a77
+Package: libc6-dev
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: amd64
+Depends: libc6 (= 2.41-12+deb13u6), libc-dev-bin (= 2.41-12+deb13u6), linux-libc-dev, libcrypt-dev, rpcsvc-proto
+Filename: pool/updates/main/g/glibc/libc6-dev_2.41-12+deb13u6_amd64.deb
+SHA256: 42cd121817d11f30cf61dde1c7697a7e011264f41f349aef184b221e73190dd1
+Package: libc-dev-bin
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: arm64
+Depends: libc6 (>> 2.41), libc6 (<< 2.42)
+Filename: pool/updates/main/g/glibc/libc-dev-bin_2.41-12+deb13u6_arm64.deb
+SHA256: 56eaf5a97b1b12df308e6be124f3db6dfe051dde218d0a24eb0fb6a4ddfe3634
+Package: libc-dev-bin
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: amd64
+Depends: libc6 (>> 2.41), libc6 (<< 2.42)
+Filename: pool/updates/main/g/glibc/libc-dev-bin_2.41-12+deb13u6_amd64.deb
+SHA256: 6078b0dd67c9a542fef737e8a1ddff540cddceb8d122a71191e1d7f402a1786e
+Package: linux-libc-dev
+Source: linux
+Version: 6.12.121-1
+Architecture: all
+Filename: pool/updates/main/l/linux/linux-libc-dev_6.12.121-1_all.deb
+SHA256: 7fbca56fa4db7ae4c5595b443eb3ff4dec98ab1294a79140d19e6dc9fb8c8904
+Package: libc6
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: arm64
+Depends: libgcc-s1
+Filename: pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_arm64.deb
+SHA256: ebcfd639bfc151e63d4826ea573aebc2a1cda2e0558b544fe712ea0fbd58ac30
+Package: libc6
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: amd64
+Depends: libgcc-s1
+Filename: pool/updates/main/g/glibc/libc6_2.41-12+deb13u6_amd64.deb
+SHA256: e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e
+Package: libc-bin
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: arm64
+Depends: libc6 (>> 2.41), libc6 (<< 2.42)
+Filename: pool/updates/main/g/glibc/libc-bin_2.41-12+deb13u6_arm64.deb
+SHA256: 4974b72a1dbe563e3331c9072a670707773bd4c416cb06d3aad7c1962703e468
+Package: libc-bin
+Source: glibc
+Version: 2.41-12+deb13u6
+Architecture: amd64
+Depends: libc6 (>> 2.41), libc6 (<< 2.42)
+Filename: pool/updates/main/g/glibc/libc-bin_2.41-12+deb13u6_amd64.deb
+SHA256: dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0
+Package: libunbound8
+Source: unbound
+Version: 1.26.3-0+deb13u1
+Architecture: arm64
+Depends: libc6 (>= 2.38), libevent-2.1-7t64 (>= 2.1.8-stable), libssl3t64 (>= 3.4.0)
+Filename: pool/updates/main/u/unbound/libunbound8_1.26.3-0+deb13u1_arm64.deb
+SHA256: 9f8bd89a5560973ee99ce4c403ed17967de20c55c5f26896454e541ee7c297fd
+Package: libunbound8
+Source: unbound
+Version: 1.26.3-0+deb13u1
+Architecture: amd64
+Depends: libc6 (>= 2.38), libevent-2.1-7t64 (>= 2.1.8-stable), libssl3t64 (>= 3.4.0)
+Filename: pool/updates/main/u/unbound/libunbound8_1.26.3-0+deb13u1_amd64.deb
+SHA256: 217bb66a2a08d1ea2007a5d9758643ca872dea99601721484e4032779c74a373
+Get:1 http://deb.debian.org/debian-security trixie-security/main arm64 libc-bin arm64 2.41-12+deb13u6 [553 kB]
+Get:2 http://deb.debian.org/debian-security trixie-security/main arm64 libc-dev-bin arm64 2.41-12+deb13u6 [60.2 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security/main arm64 libc6 arm64 2.41-12+deb13u6 [2481 kB]
+Get:4 http://deb.debian.org/debian-security trixie-security/main arm64 libc6-dev arm64 2.41-12+deb13u6 [1627 kB]
+Get:5 http://deb.debian.org/debian-security trixie-security/main arm64 linux-libc-dev all 6.12.121-1 [3173 kB]
+Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 libunbound8 arm64 1.26.3-0+deb13u1 [598 kB]
+Get:7 http://deb.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+Get:8 http://deb.debian.org/debian-security trixie-security/main amd64 libc-dev-bin amd64 2.41-12+deb13u6 [61.0 kB]
+Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+Get:10 http://deb.debian.org/debian-security trixie-security/main amd64 libc6-dev amd64 2.41-12+deb13u6 [1993 kB]
+Get:11 http://deb.debian.org/debian-security trixie-security/main amd64 libunbound8 amd64 1.26.3-0+deb13u1 [645 kB]
+Fetched 14.7 MB in 1s (10.6 MB/s)
+dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0  libc-bin_2.41-12+deb13u6_amd64.deb
+4974b72a1dbe563e3331c9072a670707773bd4c416cb06d3aad7c1962703e468  libc-bin_2.41-12+deb13u6_arm64.deb
+6078b0dd67c9a542fef737e8a1ddff540cddceb8d122a71191e1d7f402a1786e  libc-dev-bin_2.41-12+deb13u6_amd64.deb
+56eaf5a97b1b12df308e6be124f3db6dfe051dde218d0a24eb0fb6a4ddfe3634  libc-dev-bin_2.41-12+deb13u6_arm64.deb
+42cd121817d11f30cf61dde1c7697a7e011264f41f349aef184b221e73190dd1  libc6-dev_2.41-12+deb13u6_amd64.deb
+8d673c98e7eace49037a0133dbb17dd0387ce7d23bee6d9b717df0c4f0e04a77  libc6-dev_2.41-12+deb13u6_arm64.deb
+e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e  libc6_2.41-12+deb13u6_amd64.deb
+ebcfd639bfc151e63d4826ea573aebc2a1cda2e0558b544fe712ea0fbd58ac30  libc6_2.41-12+deb13u6_arm64.deb
+217bb66a2a08d1ea2007a5d9758643ca872dea99601721484e4032779c74a373  libunbound8_1.26.3-0+deb13u1_amd64.deb
+9f8bd89a5560973ee99ce4c403ed17967de20c55c5f26896454e541ee7c297fd  libunbound8_1.26.3-0+deb13u1_arm64.deb
+7fbca56fa4db7ae4c5595b443eb3ff4dec98ab1294a79140d19e6dc9fb8c8904  linux-libc-dev_6.12.121-1_all.deb
