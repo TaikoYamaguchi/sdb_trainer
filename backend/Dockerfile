@@ -1,4 +1,67 @@
-FROM python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8 AS builder
+FROM python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS builder
+# gcc, libc headers and libpq headers for the locked psycopg2 source build.
+RUN set -eu; case "$(dpkg --print-architecture)" in \
+        arm64) set -- \
+            binutils-aarch64-linux-gnu=2.44-3 \
+            cpp-14-aarch64-linux-gnu=14.2.0-19 \
+            cpp-aarch64-linux-gnu=4:14.2.0-1 \
+            gcc-14-aarch64-linux-gnu=14.2.0-19 \
+            gcc-aarch64-linux-gnu=4:14.2.0-1 \
+            rpcsvc-proto=1.4.3-1+b1 ;; \
+        amd64) set -- \
+            binutils-x86-64-linux-gnu=2.44-3 \
+            cpp-14-x86-64-linux-gnu=14.2.0-19 \
+            cpp-x86-64-linux-gnu=4:14.2.0-1 \
+            gcc-14-x86-64-linux-gnu=14.2.0-19 \
+            gcc-x86-64-linux-gnu=4:14.2.0-1 \
+            libquadmath0=14.2.0-19 \
+            rpcsvc-proto=1.4.3-1 ;; \
+        *) echo "Unverified builder architecture" >&2; exit 1 ;; \
+    esac; \
+    apt-get update -o APT::Update::Error-Mode=any; \
+    apt-get install -y --no-install-recommends --no-remove "$@" \
+        binutils-common=2.44-3 \
+        binutils=2.44-3 \
+        cpp-14=14.2.0-19 \
+        cpp=4:14.2.0-1 \
+        gcc-14=14.2.0-19 \
+        gcc=4:14.2.0-1 \
+        libasan8=14.2.0-19 \
+        libatomic1=14.2.0-19 \
+        libbinutils=2.44-3 \
+        libc-dev-bin=2.41-12+deb13u6 \
+        libc6-dev=2.41-12+deb13u6 \
+        libcc1-0=14.2.0-19 \
+        libcom-err2=1.47.2-3+b12 \
+        libcrypt-dev=1:4.4.38-1 \
+        libctf-nobfd0=2.44-3 \
+        libctf0=2.44-3 \
+        libgcc-14-dev=14.2.0-19 \
+        libgomp1=14.2.0-19 \
+        libgprofng0=2.44-3 \
+        libgssapi-krb5-2=1.21.3-5+deb13u2 \
+        libhwasan0=14.2.0-19 \
+        libisl23=0.27-1 \
+        libitm1=14.2.0-19 \
+        libjansson4=2.14-2+b3 \
+        libk5crypto3=1.21.3-5+deb13u2 \
+        libkeyutils1=1.6.3-6 \
+        libkrb5-3=1.21.3-5+deb13u2 \
+        libkrb5support0=1.21.3-5+deb13u2 \
+        libldap2=2.6.10+dfsg-1 \
+        liblsan0=14.2.0-19 \
+        libmpc3=1.3.1-1+b3 \
+        libmpfr6=4.2.2-1 \
+        libpq-dev=17.12-0+deb13u1 \
+        libpq5=17.12-0+deb13u1 \
+        libsasl2-2=2.1.28+dfsg1-9 \
+        libsasl2-modules-db=2.1.28+dfsg1-9 \
+        libsframe1=2.44-3 \
+        libssl-dev=3.5.10-1~deb13u1 \
+        libtsan2=14.2.0-19 \
+        libubsan1=14.2.0-19 \
+        linux-libc-dev=6.12.121-1; \
+    rm -rf /var/lib/apt/lists/*
 WORKDIR /build
 COPY build.lock ./
 RUN python -m pip --isolated install --no-cache-dir --disable-pip-version-check \
