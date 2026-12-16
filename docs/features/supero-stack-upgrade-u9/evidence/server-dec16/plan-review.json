@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent session /root/server_plan at 24d15d65458d582bf74f71956f3baab6028362f5. High release blockers remain for G1 strict resolution, G3, unresolved G7 coverage, signed devices, test providers, representative recovery and performance, backout and auxiliary evidence. Low testability finding on HTTP serialization of pending SMS verification. No unresolved scoped plan blocker. Read-only Git, source, SHA-256, archive, solver, inventory and log review. No fresh registry retrieval, compilation, Docker, database, provider, device or CI execution. Score: 99/100. Step 5 approved for the four-pin amendment only. Product and publication require separate reviews.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "Commit 24d15d65458d582bf74f71956f3baab6028362f5 has sole parent 8f4345c30f2b21a7ddc7b6c9ee688993379da8b1 and contains master 4d8c1d06. The diff consists only of the amendment, its control, its review and the U9 plan link. server-dec16/plan.md d52d6889c53ce8b09b13dc42cb68d959ee3eaf13a15b658005f13a7f04cbc151 and control.tar.gz 78b0f47a6b9d3c3e0a6eb81797d5974b48c5a3a009bdc7ec1527ac664e08dc57 match. I recomputed all 30 entries of manifest 22c4192c185e8d3a4f0857f26abaa3b308e30ca06c9e6156e324765bd345a854 against the archive and scratch.",
+        "The predecessor matches backend/requirements.txt byte for byte. Candidate 86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793 changes only FastAPI, Uvicorn, redis and Twilio. Both 103-install reports match their 26 declarations. Cached f539b0c2e6c4b9d81ffbbe21368f366af198a6266a0dbc744471df2e21770888 versus clean ca49ad1f9db79b88c5b467ceeb1068b1a3feeee67523d65cb80defe07ade8043 installed inventories differ by eight transitives. Clean adds only pip 26.2.2 to the control solve. The plan explicitly separates this drift, compiled psycopg2 and base pip."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "The merged total spec G0–G7, phase plan U9 and U5 delivery decision match the designated SHA-256 values. The server-dec12 plan requires both reload-enabled Uvicorn on port 8888 (backend/app/main.py:202) and the loopback transition. Both PG engines must recover old and new writes after fencing. docker-compose.yml:30 keeps the server at Redis 8.12.2.",
+        "auth.py:194–223 and crud.py:99–102 support the proposed missing-account suppression and approved-only lookup. scripts/u0_baseline.py:101–139 disables live SMS. The separate transport recorder and network-disabled synthetic projection preserve the provider boundary. U5 attempts, acceptance, redelivery and terminal outcomes remain bounded by the durable intent."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "The strict report is empty and exit 1 names Admin 7.8.0 and HTTPX 0.28.1 against requested 0.29.0. A changed subset requires another solve and independent review. The new digest and negative cases address the historical reader in scripts/u9_freeze.py:32–66, which currently checks only image ID syntax and internal consistency for transitive versions.",
+        "The inherited server plan, resumption and publication findings cover worker recovery, reloader fencing, separate PG12/PG19 restore and backout with new writes, operator thresholds, ABBA adverse pairs, full image advisory coverage and recorded CI failure. No failed observation is waived."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "I reparsed the raw cached and rebuilt PG12 and PG19 test logs and their collect/run member arrays. The same 52 passed including seven safety cases in all four runs. Results 8f327538264fa8bf333f5c58086b0ff25ec8c3a66827cbd970f847f61b1ac713 and 54c431f7949e1b4f1bcc7cfcbce63b0e0d03abeeb59287beaef3b7bc9cea8009 record owned cleanup. The guard receipt includes the disabled Firebase case in its 76 checks.",
+        "Low. PATCH /userFindVerify has a User response model. The pending branch may return None before serialization. A direct helper assertion alone would miss the resulting FastAPI response behavior. Compare both HTTP status and normalized response or validation error on each arm in addition to the proposed recorder and lookup assertions."
+      ],
+      "deductions": "One point for leaving the pending verification HTTP response comparison implicit in the broader API comparison. The existing plan already preserves the API contract and specifies the failure branch."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Only the four pin changes and matching freeze, provenance, tests and evidence are planned. The amendment retains unsupported-platform uncertainty, the G3 failure, independent candidate, changed-evidence and remote publication checks and operational limits. No new mobile, server image, production or deployment change is authorized."
+      ],
+      "deductions": ""
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The pending Twilio status and account lookup are explicit, but the HTTP behavior of a missing User result under the route response model is implicit."
+  },
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "5f62f2598127736ffc92ce33ac099fe7300d7e36b4f783f90f71bd8a01549614"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ]
+}

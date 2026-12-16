@@ -5,15 +5,15 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Independent session /root/pub_plan reviewed f355165cd52464a625ebf7835caafc93fa53eb51. Release blockers remain for G1, G3 analyzer exit 1, G7 advisories, signing, field providers, devices, representative performance, recovery and auxiliary evidence. Low testability finding on the picker callback bypass. No implementation-readiness blocker. Read-only Git, SHA-256, archived event, JSON, YAML, source, workflow, plugin and native lock inspection. No live solver, registry retrieval, build, provider, database, device or CI execution. Score: 99/100. Scoped Step 5 approved. Product, evidence and publication reviews still required.",
+  "summary": "Independent session /root/server_plan at 24d15d65458d582bf74f71956f3baab6028362f5. High release blockers remain for G1 strict resolution, G3, unresolved G7 coverage, signed devices, test providers, representative recovery and performance, backout and auxiliary evidence. Low testability finding on HTTP serialization of pending SMS verification. No unresolved scoped plan blocker. Read-only Git, source, SHA-256, archive, solver, inventory and log review. No fresh registry retrieval, compilation, Docker, database, provider, device or CI execution. Score: 99/100. Step 5 approved for the four-pin amendment only. Product and publication require separate reviews.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "At f355165cd52464a625ebf7835caafc93fa53eb51, evidence/pub-dec16/plan.md SHA-256 e98b45a1e1d471f00dc6f5f4a5f7ec5205ca59ebfc6e340d26837bdeb2b1960c matches the trial. Control archive b5091870ca4b6056e24b32e41ea66fbbd96ad0af7b949b8a084d8fab1d1e10e8 contains the tracked predecessor lock. I parsed both 239-entry locks and manifests, checked eight direct repins, nine transitive changes and seven unchanged constraints against all four columns of the recorded inventory. Trial manifest cd7194316ca1deb528f9c4b36340a65c845b9dea99c3406604803394386f671f, lock 1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0.",
-        "Both versions of all 17 changed entries match the lock checksums and cached license hashes in package-archives.json c19fdc0a824c529b6e1336e8e179ce17e7e651e27a971670d25d3f3059191218. Both 233-query OSV inventories in registry.json 685b2a29b9269289feb543b44a1a1c96c584f3e8ebd0862ebf533186ff808150 cover their exact hosted sets with no reported matches. Native advisories remain separately required."
+        "Commit 24d15d65458d582bf74f71956f3baab6028362f5 has sole parent 8f4345c30f2b21a7ddc7b6c9ee688993379da8b1 and contains master 4d8c1d06. The diff consists only of the amendment, its control, its review and the U9 plan link. server-dec16/plan.md d52d6889c53ce8b09b13dc42cb68d959ee3eaf13a15b658005f13a7f04cbc151 and control.tar.gz 78b0f47a6b9d3c3e0a6eb81797d5974b48c5a3a009bdc7ec1527ac664e08dc57 match. I recomputed all 30 entries of manifest 22c4192c185e8d3a4f0857f26abaa3b308e30ca06c9e6156e324765bd345a854 against the archive and scratch.",
+        "The predecessor matches backend/requirements.txt byte for byte. Candidate 86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793 changes only FastAPI, Uvicorn, redis and Twilio. Both 103-install reports match their 26 declarations. Cached f539b0c2e6c4b9d81ffbbe21368f366af198a6266a0dbc744471df2e21770888 versus clean ca49ad1f9db79b88c5b467ceeb1068b1a3feeee67523d65cb80defe07ade8043 installed inventories differ by eight transitives. Clean adds only pip 26.2.2 to the control solve. The plan explicitly separates this drift, compiled psycopg2 and base pip."
       ],
       "deductions": ""
     },
@@ -22,8 +22,8 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "login.dart 342–352 and 493, provider_sessions.dart 18–47, firebase_fcm.dart 13–34 and 98–142 and notification_editor.dart 189–223 support the planned Apple credential, serialized cleanup, analytics, installation acknowledgement, cancellation, file order and disposal checks. No storage, wire or provider contract change.",
-        "Native trial d4b63489a041f676f9569a0f2163fee0a0e725b0521691068f4b6d0309879514 yields Podfile.lock cec9b228be6079458541899004d3fdf0e6a17a989780db1516741d7fa9d3db65. Only four plugin versions and their spec checksums change. firebase_core 5.3.0 ios/firebase_sdk_version.rb selects 12.19.3 and android/gradle.properties selects 35.3.0. Android app minSdk 24 and Podfile iOS 15 remain required."
+        "The merged total spec G0–G7, phase plan U9 and U5 delivery decision match the designated SHA-256 values. The server-dec12 plan requires both reload-enabled Uvicorn on port 8888 (backend/app/main.py:202) and the loopback transition. Both PG engines must recover old and new writes after fencing. docker-compose.yml:30 keeps the server at Redis 8.12.2.",
+        "auth.py:194–223 and crud.py:99–102 support the proposed missing-account suppression and approved-only lookup. scripts/u0_baseline.py:101–139 disables live SMS. The separate transport recorder and network-disabled synthetic projection preserve the provider boundary. U5 attempts, acceptance, redelivery and terminal outcomes remain bounded by the durable intent."
       ],
       "deductions": ""
     },
@@ -32,7 +32,8 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Plan rejects an incompatible family pending subset re-resolution and new review. It restores the complete product diff, including both native CI consumers and previous lock, and requires a checked predecessor, update, reinstall and cold reopen. cache_build.sh isolates signing. The normal and forward workflows trigger on the lock. Historical cohorts, typed cancellation, sign-out, opt-out, retry, and actual qualification failure remain observable."
+        "The strict report is empty and exit 1 names Admin 7.8.0 and HTTPX 0.28.1 against requested 0.29.0. A changed subset requires another solve and independent review. The new digest and negative cases address the historical reader in scripts/u9_freeze.py:32–66, which currently checks only image ID syntax and internal consistency for transitive versions.",
+        "The inherited server plan, resumption and publication findings cover worker recovery, reloader fencing, separate PG12/PG19 restore and backout with new writes, operator thresholds, ABBA adverse pairs, full image advisory coverage and recorded CI failure. No failed observation is waived."
       ],
       "deductions": ""
     },
@@ -41,17 +42,17 @@
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Counted 61 successful non-skipped ordinary cases and matched all 194 occurrence records to state-api/local.tar.gz. Original, expanded and hosted checks are separate. supero-u3-ios.yml lines 58 and 111 check Pub before and after, with deployment and manifest checks. paired-release.sh and cache_build.sh both need the new previous revision. All are in scope.",
-        "Low. editor_route_test.dart 247 supplies pickImages, bypassing the default FilePicker.pickFiles(type: FileType.image) call in notification_editor.dart 196–197. Check one success and cancellation through the default path with an isolated platform double, inspecting insertion or absence in the actual editor. Keep the existing injected stale-result case unchanged."
+        "I reparsed the raw cached and rebuilt PG12 and PG19 test logs and their collect/run member arrays. The same 52 passed including seven safety cases in all four runs. Results 8f327538264fa8bf333f5c58086b0ff25ec8c3a66827cbd970f847f61b1ac713 and 54c431f7949e1b4f1bcc7cfcbce63b0e0d03abeeb59287beaef3b7bc9cea8009 record owned cleanup. The guard receipt includes the disabled Firebase case in its 76 checks.",
+        "Low. PATCH /userFindVerify has a User response model. The pending branch may return None before serialization. A direct helper assertion alone would miss the resulting FastAPI response behavior. Compare both HTTP status and normalized response or validation error on each arm in addition to the proposed recorder and lookup assertions."
       ],
-      "deductions": "One point for leaving the default picker versus injected callback distinction implicit in the fixture instructions."
+      "deductions": "One point for leaving the pending verification HTTP response comparison implicit in the broader API comparison. The existing plan already preserves the API contract and specifies the failure branch."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Parent 55f941cde13c35c8e33be15557bb7cb7b22cce41 contains 4d8c1d06775e44975a36cb0940be507ddfe38e85. Only the U9 plan and scoped evidence changed. Merged total c3f4f16a0b470d5af50511d0b0e6aff677f2af381b0e9f6268c5a47a73897b85 and phase b2f31d3c67573f2d81de49627b67f97a510ae0f22f09efc88f0dc3e4de7cd178 retain independent G0–G7 obligations. Backend and production changes are outside this amendment."
+        "Only the four pin changes and matching freeze, provenance, tests and evidence are planned. The amendment retains unsupported-platform uncertainty, the G3 failure, independent candidate, changed-evidence and remote publication checks and operational limits. No new mobile, server image, production or deployment change is authorized."
       ],
       "deductions": ""
     }
@@ -59,12 +60,12 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The planned picker success and cancellation cases do not explicitly distinguish the widget injection seam from the default package entry point."
+    "summary": "The pending Twilio status and account lookup are explicit, but the HTTP behavior of a missing User result under the route response model is implicit."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "8b264b641e0fbe21a5a19b9231891d5a488b57a41359285a0df343718c7ae64a"
+      "sha256": "5f62f2598127736ffc92ce33ac099fe7300d7e36b4f783f90f71bd8a01549614"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
