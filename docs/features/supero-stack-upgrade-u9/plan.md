@@ -105,3 +105,7 @@ Apply the [one-shot event plan](evidence/nginx-dec16/plan.md) to the published b
 ## December 16 interrupted iOS sign-out
 
 The [prior Step 5 review](evidence/nginx-dec16/plan-review.json) scored the rehearsal plan 99/100. Its delayed-start check released on a readiness miss. A separate [G4 control](evidence/clear-dec16/control.tar.gz) on fcb6413d now requires the [session recovery amendment](evidence/clear-dec16/plan.md) and independent review before product edits. Physical G4 and the other qualification gaps remain open.
+
+## December 16 isolated iOS storage measurement
+
+The [previous Step 5 review](evidence/clear-dec16/plan-review.json) scored 99/100. The U3 job staged the probe from Git but all three attempts stopped before launch. Follow the [isolated fixture amendment](evidence/isolated-dec16/plan.md) only for this separate measurement. Keep the original workflow, deadlines, failed evidence, teardown uncertainty and release gates intact.
