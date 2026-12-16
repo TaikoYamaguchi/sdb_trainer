@@ -89,3 +89,7 @@ Follow the [defensive image comparison](evidence/g7-dec16/plan.md) for the backe
 ## December 16 runtime packaging
 
 Apply the [two-stage runtime comparison](evidence/runtime-dec16/plan.md) to the published G7 image. It changes the packaging trial and its guards only. The previous Step 5 review scored 99/100. Bind both PostgreSQL package policy hashes and retain independent qualification.
+
+### Runtime correction after the worker overlay failure
+
+The [corrected selection](evidence/runtime-dec16/plan.md#restore-process-and-library-support) supersedes the 18-package-only trial. The first implementation failed during external worker signalling. Keep the original test intact.
