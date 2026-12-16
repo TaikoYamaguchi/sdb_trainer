@@ -34,3 +34,20 @@ The [run records](load.tar.gz) and [hash index](load-members.json) cover four is
 | Warmup errors | 0 / 200 | 0 / 200 |
 
 Both pairs regressed (+6.429% and +6.563%). Pooled latency regressed **7.692%** with no error-rate change. Maximum dispatch lag was 25.837 ms. This sample stayed within the 10% and 0.1 percentage point limits. Keep the observed slowdown in the staging comparison. Do not infer a cause or production outcome from four local runs.
+
+## Reproduction and review
+
+The [scratch drivers](drivers.tar.gz) and [hashes](drivers-members.json) include vm_receipts.py, its archive_receipts.py import, the fixture path, image bindings, and packaging commands. Use these in a fresh scratch reproduction with the other bundles and allowlisted inputs. The verifier reads the live fixture receipts and repackages evidence. Redirect its archive destination to an empty directory before rerunning. Do not execute archive_receipts.py as a standalone command. Its historical main block was unused. For offline inspection, read the indexed copies of joined-exact-receipt.json, joined-run-receipt.json and solo-load/comparison.json directly.
+
+Session /root/g7_integration reviewed dd073770771bca364e76ad0efbaa77dacc51b7bd. Scoped PASS 99/100 (30/25/20/14/10). High inherited limits on device and staging conclusions remain. Low testability deduction of one point for the missing verifier, now included above. The reviewer compared 21 joined, 14 load and 24 redelivery members, image bindings, both rollbacks, three receiver matches, all nine service identities and the two stopped VM runs. Recalculation of all requests, pairs, pooled rates and maximum dispatch lag agreed. Read-only Git, shell, archive, Python, JSON and hash analysis. No live runtime, DB, network, device, provider, CI, publication or release decision.
+
+| Input at dd073770 | SHA-256 |
+|---|---|
+| integration.md | 2a11459227884bf2dd916231801e1af65041bddc1d08a7f9b5b73891343a2f36 |
+| joined-members.json | 8e6ff4e674ac81bdbeb2203383958efe0ced49a8a817b9fd952b036f479b6015 |
+| joined.tar.gz | 0e2ac4da1c760baaf2bd731b28ec6c9711e472fedcdf0f056b65051c59e24f49 |
+| load-members.json | ec9c4d587341e91d353a015485ef659ec4f2189ed88a01362d35bf5ce7777ab7 |
+| load.tar.gz | 6643ea52b03ebbe42515b92af67bc7f2ac82db2cd0e7575380d4a6f75aa6f0c2 |
+| U9 result.md | 2012db05c8cf2acc0c1f83bf55be29d5c5f92046d519fd010709ed3807dde5f9 |
+| joined-run-receipt.json | c98eca632bfd81e91756e36110af9d5eb29d37566260a79e87ad15886b4081a8 |
+| solo-load/comparison.json | 7207586eeefbb41bf4c5ef62c0a4a23fc9e387c03e81a5af737c928a526765d8 |
