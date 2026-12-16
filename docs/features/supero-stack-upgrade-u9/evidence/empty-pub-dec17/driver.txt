@@ -1,0 +1,12 @@
+Projected 625 tracked paths at fb0a849b1b944fce8d9f264033e4891c9ab85d54 with synthetic configuration
+setup 0
+online 0
+offline 0
+Traceback (most recent call last):
+  File "docs/features/supero-stack-upgrade-u9/evidence/empty-pub-dec17/measure.py", line 250, in <module>
+    measure(Path(sys.argv[1]))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "docs/features/supero-stack-upgrade-u9/evidence/empty-pub-dec17/measure.py", line 244, in measure
+    assert online == offline
+           ^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,4 @@
+Two captures reproduced. Ordered comparison failed. Package positions changed: 84
+Identical by name including all fields, roots, dependency lists and checksums: 240
+G1/resolution locked-dart-graph [0] resolution.exit = 0
+Changed edge and duplicate refused

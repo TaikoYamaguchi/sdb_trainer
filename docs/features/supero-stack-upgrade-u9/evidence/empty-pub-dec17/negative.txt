@@ -1,0 +1,10 @@
+four other CONNECT destinations refused
+hidden seed refused
+aliased cache refused
+url refused
+path refused
+SDK substitution refused
+wrong hash refused
+missing hash refused
+version drift refused
+duplicate replacing package refused

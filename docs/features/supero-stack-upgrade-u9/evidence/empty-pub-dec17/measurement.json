@@ -1,0 +1,112 @@
+{
+  "base": "fb0a849b1b944fce8d9f264033e4891c9ab85d54",
+  "driver": "5ef0532591181b77c5edbdc58072436613d47791aff597e5a08c0d05f3545c57",
+  "free_bytes": 29220290560,
+  "g0": {
+    "refusals.json": "1fe97ceed1bbec2c9df30e550ee65db37ebee2c41c45e5fc85efd2148324ecf0",
+    "u0.json": "f54557c7446352c3d1005f40e06df4a9f69f8d276395edb8e1a16d9b713c236d",
+    "u6.txt": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+    "u8.txt": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5"
+  },
+  "inputs": 628,
+  "offline": {
+    "after": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb"
+    },
+    "args": [
+      "pub",
+      "get",
+      "--offline",
+      "--enforce-lockfile"
+    ],
+    "before": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+    },
+    "capture": "e6b15ccc35d1c1b4583171ba1d5c44c2894ea25586557f8f82d30e38f69e7479",
+    "exit": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "9cfdfef690207e69f9a7514d6a819a2049ae40165ce1a0ff74ee231fc260e1b8",
+    "verified": {
+      "config": "aa411aa288e5efa46f4904689184c1e827cbafda6bd51878762f1b6e943394dc",
+      "graph": "6ac0915dc74ce4bb9fd3852d0342f261f370dee214957c380ea49867d14259ec",
+      "hosted": 233,
+      "local": 1,
+      "sdk": 5,
+      "verified_roots": 240,
+      "versions": 239
+    }
+  },
+  "online": {
+    "after": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "566e00492c17d5216aabf65c0a3f2f968d141e8ee982742e752cb2a9496db8cb"
+    },
+    "args": [
+      "pub",
+      "get",
+      "--enforce-lockfile"
+    ],
+    "before": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+    },
+    "capture": "97bd64fec8b186c5261cfb06cea93dd99a5b643bd592edebb186b18902a8a71d",
+    "exit": 0,
+    "initial_cache": {
+      "entries": [],
+      "inode": 91642427
+    },
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "da6d440b4aef9974f365c85fba11fec8a7d2afcbb6349f5ad6cc8a411e365639",
+    "verified": {
+      "config": "aa411aa288e5efa46f4904689184c1e827cbafda6bd51878762f1b6e943394dc",
+      "graph": "1db6e825c0c39a28e1aeb30391f084136c9c7ee8396f3b4537ad03d064c90957",
+      "hosted": 233,
+      "local": 1,
+      "sdk": 5,
+      "verified_roots": 240,
+      "versions": 239
+    }
+  },
+  "preloads_excluded": 201,
+  "prior": "8e13caa444e5a13e3c8fda7bbf9cc5c573a51d80fc7c2d9b1ed50dbfc13f8210",
+  "projection": "dd2e8f726c75df8dc4460712e54f54bde22288caee8ecc06290499e05879c681",
+  "projector": "da1e7a937092c05d8e3b8cd91d7a469cf8109ae8cd7cea261e22ec8f9f0364c6",
+  "sdk": {
+    "bin/cache/dart-sdk/bin/dart": "5c24e539615371c23640cd9a55b3ad67fef0b5569544430cf55128a5be8c9f47",
+    "bin/cache/dart-sdk/bin/dartaotruntime": "771e5f5ea7a17ad5c2a2754e148acf52a13965abca2d0c05ac8ca4806a00ccea",
+    "bin/cache/dart-sdk/bin/snapshots/dartdev_aot.dart.snapshot": "c29c2ffd293096c0eb20f17b03405b3baf63d5cc788391467c5c39e4466aba9e",
+    "bin/cache/flutter_tools.snapshot": "6875152772f588145f14b22a97a47479ca6f60d72b00cc254f012d43137b604d",
+    "bin/dart": "446e63e382b331c327cd17b001b025c2cb11c18ceddd2b34bfcd65cfb8cdecc2",
+    "bin/flutter": "7d486c33b30a0cf1ea5146231c68bb8f966cdb4e087c5cd8b37e14513f536e7d"
+  },
+  "setup": {
+    "after": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+    },
+    "args": [
+      "--version",
+      "--machine"
+    ],
+    "before": {
+      "lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+      "manifest": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa",
+      "options": "8d5495befc5cfbf19180cf122f6884f8337e2b26371c2445602df41fe547ed62"
+    },
+    "exit": 0,
+    "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout": "45548587ace4a06c98a1d7a78d29225758834fbb25656de8b7c0a58fd201d922"
+  },
+  "tunnels": {
+    "denied": 0,
+    "pub_dev": 475
+  }
+}
