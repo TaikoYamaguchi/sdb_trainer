@@ -75,11 +75,13 @@ def prior_build(home, sdk, root):
             out.write((HERE / 'prior.gradle').read_text())
         try:
             yield {'U9_MAVEN_ROOT': tmp, 'U9_TOOLS': str(sdk / 'packages/flutter_tools/gradle')}
-            if not (repo.parent / 'activated').is_file():
-                raise RuntimeError('Missing prior Gradle activation')
         finally:
             hook.unlink()
-        print('Maven prior hook removed', flush=True)
+            print('Maven prior hook removed', flush=True)
+            activated = (repo.parent / 'activated').is_file()
+            print('Maven prior activation:', 'observed' if activated else 'unconfirmed', flush=True)
+        if not activated:
+            raise RuntimeError('Missing prior Gradle activation')
 
 
 def check_inputs(sdk, prior):
