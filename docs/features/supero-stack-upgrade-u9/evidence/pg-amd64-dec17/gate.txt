@@ -1,0 +1,18 @@
+U9 qualification withheld
+candidate changed
+independent qualification pending
+G1/all-latest FAIL
+G3/analyzer FAIL
+G3/ios-signed-archive BLOCKED
+G4/android-old-new BLOCKED
+G4/clear-logout-retry BLOCKED
+G4/identity-assurance BLOCKED
+G4/ios-old-new BLOCKED
+G4/real-oauth BLOCKED
+G4/real-push BLOCKED
+G5/representative-recovery BLOCKED
+G7/advisories BLOCKED
+G7/old-client-backout BLOCKED
+G7/operational-checklist BLOCKED
+G7/representative-load BLOCKED
+auxiliary/usage-and-qualification BLOCKED

@@ -1,0 +1,110 @@
+{
+  "archive": "46ff537a12ec7675ec6a0a703fb71795c709cb67a697491696a8a82589b3dd26",
+  "backup": [
+    4336,
+    "46ca0e005853b680df390f66d75af2d74c620c461cabf2a48ef479c7028e62a4"
+  ],
+  "checks": "passed",
+  "cleanup": "absent by owned resource names",
+  "committed": {
+    "archive": "off",
+    "collation": "C",
+    "ctype": "C",
+    "encoding": "UTF8",
+    "extensions": {
+      "hstore": "1.8",
+      "pg_trgm": "1.6",
+      "pgcrypto": "1.4",
+      "plpgsql": "1.0"
+    },
+    "hstore": "v",
+    "icu_version": "153.128",
+    "ordered": [
+      4,
+      1,
+      3,
+      2
+    ],
+    "read": true,
+    "row_sha256": "2c81772a8f23339109fb722758ef20000bb68bca6c1412eb3008bca581bc9902",
+    "seq": 4,
+    "server": "190000",
+    "trigram": 1,
+    "values": [
+      "alpha",
+      "\uc11c\uc6b8",
+      "caf\u00e9",
+      "after-cut"
+    ],
+    "write": false
+  },
+  "container": "d5d42fd5ee0bd3bf50306b148ce75e4a2cb8f4cb248d3daa64dc14617bc2d34f",
+  "debian": "amd64",
+  "executable": "postgres (PostgreSQL) 19.0 (Debian 19.0-2.pgdg13+1)",
+  "image": "sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372",
+  "imported": true,
+  "initial": {
+    "archive": "off",
+    "collation": "C",
+    "ctype": "C",
+    "encoding": "UTF8",
+    "extensions": {
+      "hstore": "1.8",
+      "pg_trgm": "1.6",
+      "pgcrypto": "1.4",
+      "plpgsql": "1.0"
+    },
+    "hstore": "v",
+    "icu_version": "153.128",
+    "ordered": [
+      1,
+      3,
+      2
+    ],
+    "read": true,
+    "row_sha256": "22bd1bda6c4ba747b011a515b30c814aa053c270f27e19cbd36480636a7df035",
+    "seq": 3,
+    "server": "190000",
+    "trigram": 1,
+    "values": [
+      "alpha",
+      "\uc11c\uc6b8",
+      "caf\u00e9"
+    ],
+    "write": false
+  },
+  "layers": 12,
+  "leg": "rebuild",
+  "machine": "x86_64",
+  "mount": "/var/lib/postgresql",
+  "network": "520a807ebf9f849b4f283963960cc332fce20774d775d3a8ceb8ebb02542a229",
+  "network_members": 1,
+  "owner": "609d1c82771e",
+  "platform": "linux/amd64",
+  "preflight": {
+    "binfmt": [
+      "enabled",
+      "enabled",
+      "interpreter /usr/bin/qemu-x86_64",
+      "flags: POCF",
+      "offset 0",
+      "magic 7f454c4602010100000000000000000002003e00",
+      "mask fffffffffffefe00fffffffffffffffffeffffff"
+    ],
+    "docker_free_KiB": 14516212,
+    "engine": [
+      "colima",
+      "linux",
+      "aarch64",
+      "4",
+      "6198095872"
+    ],
+    "host_free_KiB": 22304344,
+    "utc": "2026-12-16T16:26:08.578522+00:00",
+    "vm_available_KiB": 4104364
+  },
+  "published_ports": 0,
+  "ready": true,
+  "ready_seconds": 6.522,
+  "server_build": "PostgreSQL 19.0 (Debian 19.0-2.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit"
+}

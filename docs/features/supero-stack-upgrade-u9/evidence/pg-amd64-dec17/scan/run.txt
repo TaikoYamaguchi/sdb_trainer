@@ -1,0 +1,22 @@
+431640c75318610961eabb6417cd3ea8140c643f-Dockerfile: OK
+431640c75318610961eabb6417cd3ea8140c643f-docker-ensure-initdb.sh: OK
+431640c75318610961eabb6417cd3ea8140c643f-docker-entrypoint.sh: OK
+431640c75318610961eabb6417cd3ea8140c643f.json: OK
+5f4fd2610c1a678ef1bc7ec2962e39f32d895387-Dockerfile: OK
+5f4fd2610c1a678ef1bc7ec2962e39f32d895387-docker-ensure-initdb.sh: OK
+5f4fd2610c1a678ef1bc7ec2962e39f32d895387-docker-entrypoint.sh: OK
+5f4fd2610c1a678ef1bc7ec2962e39f32d895387.json: OK
+2026-12-17T01:24:11+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-17T01:24:14+09:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-17T01:24:14+09:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=148
+2026-12-17T01:24:14+09:00	INFO	Number of language-specific files	num=1
+2026-12-17T01:24:14+09:00	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-17T01:24:14+09:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+old 3f527917677376cc3dc70b845631aff22bf0829dd0de327f7dd022d0dac2a30c 2ab11b02579936028736a97dc1ffbd13fc6cd198c9b55863a2e7a934215aec0c Counter({'HIGH': 104, 'CRITICAL': 2})
+2026-12-17T01:24:24+09:00	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-17T01:24:26+09:00	INFO	Detected OS	family="debian" version="13.8"
+2026-12-17T01:24:26+09:00	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=148
+2026-12-17T01:24:26+09:00	INFO	Number of language-specific files	num=1
+2026-12-17T01:24:26+09:00	INFO	[gobinary] Detecting vulnerabilities...
+2026-12-17T01:24:26+09:00	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+new 46ff537a12ec7675ec6a0a703fb71795c709cb67a697491696a8a82589b3dd26 cbb87fd5f235493f7bc7ee91152b8a0d963ad6b890c55e91e7753640a749a130 Counter({'HIGH': 92, 'CRITICAL': 2})

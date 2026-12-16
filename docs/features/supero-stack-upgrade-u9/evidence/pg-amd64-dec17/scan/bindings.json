@@ -1,0 +1,238 @@
+{
+  "preflight": {
+    "engine": [
+      "colima",
+      "linux",
+      "aarch64",
+      "4",
+      "6198095872"
+    ],
+    "host_free_KiB": 24621956,
+    "docker_free_KiB": 15060136,
+    "vm_available_KiB": 4196280,
+    "binfmt": [
+      "enabled",
+      "enabled",
+      "interpreter /usr/bin/qemu-x86_64",
+      "flags: POCF",
+      "offset 0",
+      "magic 7f454c4602010100000000000000000002003e00",
+      "mask fffffffffffefe00fffffffffffffffffeffffff"
+    ],
+    "utc": "2026-12-16T16:24:01.423779+00:00"
+  },
+  "hashes": {
+    "trivy.db": "67f734782ff74ce9279c93ef3e65d550eb8b2b1f6afbc48c8e072d20d6ddf261",
+    "metadata.json": "b0d55883cc20e2ba82d83b46cf59de8637ea20ac01de262634cc556ee613bc36",
+    "trivy": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2"
+  },
+  "old": {
+    "index": "4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+    "manifest": "3fb624f672a1cb628d0bdc0f533cffad31345421eedf16ab1f85ed1ea0d07d2e",
+    "config": "d4bc84774caeb69f85d1453368c340824392d6ca9bca20ba8594b7f47ffa39e2",
+    "diff_ids": [
+      "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+      "sha256:7aa7d91f4797e4d18a3959f5aa6bb89c0521c87588c34ea9e5ef65faa3b652e6",
+      "sha256:020712764ed2726aa31604614a0920fee4278663be2d47404af6d334a3a4e997",
+      "sha256:635d673bf55b5e75d05e87f31ada55bab711777318f67cef72d0b924d152087f",
+      "sha256:308d250841dc2ad97239b5bf89a5ce6da01689443110b66a1a65f35b29a13dd9",
+      "sha256:10dd37ab0ec79ea3d9648d001467a9101d2f64c26019a5d759d815b46ddd77ee",
+      "sha256:ba98c47bd65328ceb14a2154f508eca3c6d61a8cfdb3f24e98191e7feba20a7c",
+      "sha256:a87a3356aeaf98851868013d066915de3c86183a683d7e2f253d283d2cf2e17a",
+      "sha256:6e5cff327fdf04c62552a48af804ea01380260fb27d20f8aee77d49b90c3e360",
+      "sha256:6a8b532f1f5fe306eef42b6d300b2de6df7b3fea7189ed823ffceae5aa126228",
+      "sha256:6fa56e78c64a38ffeeb71173eb08f8c4bb3fdc6f49d6ace8ab3f59c99e842c9d",
+      "sha256:06840133c1242ade54a948f45305f80b9fefedd4c0d0f851770b42ddbe1b3940"
+    ],
+    "archive": "3f527917677376cc3dc70b845631aff22bf0829dd0de327f7dd022d0dac2a30c",
+    "preflight": {
+      "engine": [
+        "colima",
+        "linux",
+        "aarch64",
+        "4",
+        "6198095872"
+      ],
+      "host_free_KiB": 22658068,
+      "docker_free_KiB": 15060136,
+      "vm_available_KiB": 4193908,
+      "binfmt": [
+        "enabled",
+        "enabled",
+        "interpreter /usr/bin/qemu-x86_64",
+        "flags: POCF",
+        "offset 0",
+        "magic 7f454c4602010100000000000000000002003e00",
+        "mask fffffffffffefe00fffffffffffffffffeffffff"
+      ],
+      "utc": "2026-12-16T16:24:08.779442+00:00"
+    },
+    "source": {
+      "revision": "431640c75318610961eabb6417cd3ea8140c643f",
+      "inventory": "74e855e37519f69f65f174e19c3d41e155cad159de71a681e753fd3fb3489d81",
+      "entries": 10470,
+      "packages": 148,
+      "controls": 47
+    },
+    "scan": "2ab11b02579936028736a97dc1ffbd13fc6cd198c9b55863a2e7a934215aec0c",
+    "severities": {
+      "HIGH": 104,
+      "CRITICAL": 2
+    },
+    "ids": 51
+  },
+  "new": {
+    "index": "ffa9a6909478743bc0d0ad74a0540bba05b2986730665aa4ad8b092ec0422553",
+    "manifest": "daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372",
+    "config": "a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657",
+    "diff_ids": [
+      "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+      "sha256:7702f391341e63a1467667884dab7fb9c77a8438d3a2e6d128aeceb364e9b7b3",
+      "sha256:31a0fbb45abdd270f16b75bcd337f635afbe855a9708a1f81b77b5f29fcff596",
+      "sha256:847dd78a2b6bfd66151a2ba78e940ab9c7c35ca390c202ad1be6d83ac8d4cb24",
+      "sha256:25241af95ff779845187b0f81aa033541e26141a86ab8453d82d66b8eec8c3d1",
+      "sha256:b61d4939e546e489f7af99032ed4fdc79b97fdb5dc745fa45dc84fa7b1cdf757",
+      "sha256:c297b93ba1ec97c5547e2659522cba204204b0836336a9357ab694c4bf75f9eb",
+      "sha256:bb8cf2a3ae4e0988923df96822c5b78072b0f3bb3973296f2c84f2be38573fac",
+      "sha256:ba4eafe3045e0c92b6839ae71258f22258ab6d73b61cc5d07cfad7d572b452e4",
+      "sha256:715b52e8e13010867f5b71d4257261305054dc0d7ba9e3d8dea6edaca799c414",
+      "sha256:f09a7327a66330ee29f34d72268a91bafa0a7830e11b4b7a5212e2cb8c18171c",
+      "sha256:e35c00ff4b17d382b3852c5fa89e79973bd6fef96924de45f15a6039c355d7c9"
+    ],
+    "archive": "46ff537a12ec7675ec6a0a703fb71795c709cb67a697491696a8a82589b3dd26",
+    "preflight": {
+      "engine": [
+        "colima",
+        "linux",
+        "aarch64",
+        "4",
+        "6198095872"
+      ],
+      "host_free_KiB": 22488512,
+      "docker_free_KiB": 15060136,
+      "vm_available_KiB": 4194248,
+      "binfmt": [
+        "enabled",
+        "enabled",
+        "interpreter /usr/bin/qemu-x86_64",
+        "flags: POCF",
+        "offset 0",
+        "magic 7f454c4602010100000000000000000002003e00",
+        "mask fffffffffffefe00fffffffffffffffffeffffff"
+      ],
+      "utc": "2026-12-16T16:24:20.954771+00:00"
+    },
+    "source": {
+      "revision": "5f4fd2610c1a678ef1bc7ec2962e39f32d895387",
+      "inventory": "7d61cb505159b8044e620e46f33ba18b1e235a04247bdbe057e2f985be12b6c3",
+      "entries": 10470,
+      "packages": 148,
+      "controls": 47
+    },
+    "scan": "cbb87fd5f235493f7bc7ee91152b8a0d963ad6b890c55e91e7753640a749a130",
+    "severities": {
+      "HIGH": 92,
+      "CRITICAL": 2
+    },
+    "ids": 47
+  },
+  "removed": [
+    [
+      "debian",
+      "CVE-2026-107494",
+      "HIGH",
+      "libssl3t64",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-107494",
+      "HIGH",
+      "openssl",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-107494",
+      "HIGH",
+      "openssl-provider-legacy",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-124709",
+      "HIGH",
+      "libssl3t64",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-124709",
+      "HIGH",
+      "openssl",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-124709",
+      "HIGH",
+      "openssl-provider-legacy",
+      "3.5.9-1~deb13u1",
+      "3.5.10-1~deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-124851",
+      "HIGH",
+      "libzstd1",
+      "1.5.7+dfsg-1",
+      "1.5.7+dfsg-1+deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-124851",
+      "HIGH",
+      "zstd",
+      "1.5.7+dfsg-1",
+      "1.5.7+dfsg-1+deb13u1"
+    ],
+    [
+      "debian",
+      "CVE-2026-136270",
+      "HIGH",
+      "libc-bin",
+      "2.41-12+deb13u5",
+      "2.41-12+deb13u6"
+    ],
+    [
+      "debian",
+      "CVE-2026-136270",
+      "HIGH",
+      "libc-l10n",
+      "2.41-12+deb13u5",
+      "2.41-12+deb13u6"
+    ],
+    [
+      "debian",
+      "CVE-2026-136270",
+      "HIGH",
+      "libc6",
+      "2.41-12+deb13u5",
+      "2.41-12+deb13u6"
+    ],
+    [
+      "debian",
+      "CVE-2026-136270",
+      "HIGH",
+      "locales",
+      "2.41-12+deb13u5",
+      "2.41-12+deb13u6"
+    ]
+  ],
+  "added": []
+}
