@@ -117,3 +117,7 @@ The [prior Step 5 review](evidence/isolated-dec16/plan-review.json) scored 99/10
 ## December 16 aggregate CPU measurement
 
 The [last review](evidence/health-dec16/plan-review.json) scored 99/100. The fixture tests now check UUID redaction. A [fresh control](evidence/cpu-dec16/control.md) identifies a separate decoding defect. Follow the [CPU amendment](evidence/cpu-dec16/plan.md) for a single isolated comparison. Retain all existing limits and qualification failures.
+
+## December 16 Uvicorn auto selection
+
+Follow the [bounded Uvicorn comparison](evidence/uvicorn-dec16/plan.md) on 09bb41d6. The previous [Step 5](evidence/cpu-dec16/plan-review.json) scored 99/100. The mixed CPU sample case was addressed in that fixture. Runner capacity and physical evidence remain open. No further device run is authorized here.
