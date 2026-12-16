@@ -98,6 +98,29 @@ def validate_config(env):
     return config
 
 
+# All isolated backend builders, including U6 and U9, enter through stage().
+BUILDER_IMAGE = 'python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8'
+PYTHON_IMAGE = 'python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d'
+BUILD_INPUTS = {
+    'Dockerfile': '798828fecd1fa6053c782fd6c126acd9f9afcbbe4995bbe3a6ba242dffa39ff2',
+    '.dockerignore': '3c20d7bc4365acc99895eb9050b76e062c3c8a95e613f89826d0a679956ecf52',
+    'build.lock': '5301a1816c6053a5b3c45a01adfa8ed7f35a5520492509ea2f71605cec501c1f',
+    'runtime.lock': 'f9eb4b76ef1deacb5c02b09ecd5d5d81d1b7bd72d2fdf83925babc068962f8d3',
+    'requirements.txt': '86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793',
+}
+
+
+def verify_build_inputs(context):
+    for name, expected in BUILD_INPUTS.items():
+        path = context / name
+        if path.is_symlink() or digest(path) != expected:
+            raise RuntimeError(f'unqualified backend build input: {name}')
+    stages = [line for line in (context / 'Dockerfile').read_text().splitlines()
+              if line.upper().startswith('FROM ')]
+    if stages != [f'FROM {BUILDER_IMAGE} AS builder', f'FROM {PYTHON_IMAGE}']:
+        raise RuntimeError('unexpected backend build stages')
+
+
 def stage(target):
     target.mkdir(parents=True, exist_ok=False)
     paths = command(['git', 'ls-files', 'backend/app']).stdout.splitlines()
@@ -125,7 +148,7 @@ def stage(target):
         else:
             shutil.copyfile(source, dest)
         included.append(name)
-    for name in ('requirements.txt', 'conftest.py', 'test_safety.py', 'u0_probe.py', 'Dockerfile', 'pyproject.toml'):
+    for name in (*BUILD_INPUTS, 'conftest.py', 'test_safety.py', 'u0_probe.py', 'pyproject.toml'):
         source = ROOT/'backend'/name
         if source.is_symlink():
             raise RuntimeError('source symlink prohibited')
@@ -136,11 +159,11 @@ def stage(target):
 def verification_user(*args, **kwargs):
     raise RuntimeError("G0: SMS disabled in disposable baseline")
 ''')
+    verify_build_inputs(target)
     return included
 
 
 # U1 runs on the exact U0 baseline PostgreSQL and Redis images.
-PYTHON_IMAGE = 'python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8'
 POSTGRES_IMAGE = 'postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c'
 REDIS_IMAGE = 'redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738'
 
@@ -210,8 +233,6 @@ def main():
         run.mkdir(parents=True, exist_ok=False)
         command([sys.executable, str(ROOT/'scripts/u0_negative.py')], logfile=run/'negative.json')
         included = stage(run/'context')
-        if (run/'context/Dockerfile').read_text().splitlines()[0] != 'FROM ' + PYTHON_IMAGE:
-            raise RuntimeError('runtime Dockerfile does not match the qualified Python image')
         env = dict(ENV, SUPERO_TEST_RUN_ID=token, SUPERO_TEST_PROJECT=project,
                    U0_BUILD_CONTEXT=str(run/'context'),
                    U0_POSTGRES_IMAGE=local_service_image(POSTGRES_IMAGE,run/'postgres-image.log'),
