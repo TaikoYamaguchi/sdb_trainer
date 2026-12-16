@@ -78,29 +78,60 @@ def window(start, limit, deadline):
     return remaining
 
 
+class InvalidCPU(RuntimeError):
+    """Only fixed, non-sensitive aggregate failure codes."""
+
+
 def cpu_idle(output):
-    # Only the second aggregate reflects the measured interval.
-    lines = [line.strip() for line in output.splitlines() if line.startswith("CPU usage:")]
-    require(len(lines) == 2, "missing CPU interval")
-    number = r"([0-9]+(?:\.[0-9]+)?)%"
-    match = re.fullmatch(rf"CPU usage:\s+{number} user,\s+{number} sys,\s+{number} idle", lines[1])
-    require(match, "invalid CPU interval")
-    values = [float(n) for n in match.groups()]
-    require(max(values) <= 100 and abs(sum(values) - 100) <= 0.1, "invalid CPU totals")
-    return values[2]
+    # Darwin top's globalstats.c prints the two integers without zero padding.
+    # A suffix .7 means seven hundredths. Require its canonical spelling.
+    number = r"((?:0|[1-9][0-9]{0,2})\.(?:0|[1-9][0-9]?))%"
+    pattern = rf"CPU usage: {number} user, {number} sys, {number} idle"
+    lines = [line for line in output.splitlines() if line.lstrip().startswith("CPU usage")]
+    if len(lines) != 2:
+        raise InvalidCPU("interval-count")
+    for line in lines:
+        match = re.fullmatch(pattern, line.rstrip(" "))
+        if not match:
+            raise InvalidCPU("format")
+        values = []
+        for field in match.groups():
+            whole, part = field.split(".")
+            values.append(100 * int(whole) + int(part))
+        if max(values) > 10000:
+            raise InvalidCPU("range")
+        # Three truncated shares lose strictly less than three hundredths.
+        if not 9998 <= sum(values) <= 10000:
+            raise InvalidCPU("total")
+    return values[2]  # Only the second aggregate measures the requested interval.
 
 
 def sample(deadline):
     start = time.monotonic()
     with stage("cpu"):
-        output = run("/usr/bin/top", "-l", "2", "-s", "5", "-n", "0",
-                     env=dict(os.environ, LC_ALL="C"), timeout=window(start, 10, deadline))
-        idle = cpu_idle(output)
-        require(time.monotonic() - start >= 5, "short CPU interval")
-        window(start, 10, deadline)
-        cpus, load = os.cpu_count(), os.getloadavg()[0]
-        require(type(cpus) is int and cpus >= 3 and math.isfinite(load) and load >= 0,
-                "invalid capacity")
+        reason = "timing"
+        try:
+            timeout = window(start, 10, deadline)
+            reason = "command"
+            output = run("/usr/bin/top", "-l", "2", "-s", "5", "-n", "0",
+                         env=dict(os.environ, LC_ALL="C"), timeout=timeout)
+            idle = cpu_idle(output)
+            reason = "timing"
+            require(time.monotonic() - start >= 5, "short CPU interval")
+            window(start, 10, deadline)
+            reason = "capacity"
+            cpus, load = os.cpu_count(), os.getloadavg()[0]
+            require(type(cpus) is int and cpus >= 3 and math.isfinite(load) and load >= 0,
+                    "invalid capacity")
+        except Exception as exc:
+            if isinstance(exc, InvalidCPU):
+                reason = str(exc)
+            elif isinstance(exc, subprocess.TimeoutExpired):
+                reason = "timeout"
+            elif isinstance(exc, UnicodeDecodeError):
+                reason = "decode"
+            print("cpu failure", reason, flush=True)
+            raise
     with stage("pressure"):
         check = time.monotonic()
         level = run("/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level",
@@ -110,7 +141,7 @@ def sample(deadline):
     with stage("disk"):
         spaces = [shutil.disk_usage(path).free for path in (".", Path.home())]
         require(all(type(n) is int and n >= 0 for n in spaces), "invalid disk sample")
-    return dict(cpus=cpus, idle_pct=idle, load1=load, pressure=int(level), free_min=min(spaces))
+    return dict(cpus=cpus, idle_hundredths=idle, load1=load, pressure=int(level), free_min=min(spaces))
 
 
 def preflight():
@@ -119,7 +150,9 @@ def preflight():
     for index in range(1, 31):
         start = time.monotonic()
         metrics = sample(deadline)
-        ready = (metrics["idle_pct"] >= 40 and metrics["load1"] <= 1.5 * metrics["cpus"]
+        idle = metrics.pop("idle_hundredths")
+        metrics["idle_pct"] = idle / 100
+        ready = (idle >= 4000 and metrics["load1"] <= 1.5 * metrics["cpus"]
                  and metrics["pressure"] == 1 and metrics["free_min"] >= 16 * 2**30)
         if ready:
             check = time.monotonic()

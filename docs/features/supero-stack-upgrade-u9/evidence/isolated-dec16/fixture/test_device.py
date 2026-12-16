@@ -1,5 +1,5 @@
 """Exercise the lifecycle entirely offline. No subprocess may reach simctl."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
 import json
 from pathlib import Path
@@ -34,7 +34,7 @@ class Lifecycle(unittest.TestCase):
             self.assertTrue(0 < kw["timeout"] <= 10)
             self.samples += 1
             self.tick(5)
-            reply = "CPU usage: 100% user, 0% sys, 0% idle\nCPU usage: 50% user, 10% sys, 40% idle "
+            reply = "CPU usage: 100.0% user, 0.0% sys, 0.0% idle\nCPU usage: 50.0% user, 10.0% sys, 40.0% idle "
             return subprocess.CompletedProcess(cmd, 0, stdout=reply.encode())
         if cmd[0] == "/usr/sbin/sysctl":
             self.assertEqual(cmd[1:], ("-n", "kern.memorystatus_vm_pressure_level"))
@@ -98,7 +98,7 @@ class Lifecycle(unittest.TestCase):
         self.case = case
         if case == "existing":
             self.devices = [dict(udid=self.udid)]
-        with patch("subprocess.run", self.simulate), redirect_stdout(self.output), \
+        with patch("subprocess.run", self.simulate), redirect_stdout(self.output), redirect_stderr(self.output), \
                 patch("os.cpu_count", return_value=3), patch("os.getloadavg", return_value=(4.5, 0, 0)), \
                 patch("shutil.disk_usage", return_value=SimpleNamespace(free=16 * 2**30)), \
                 patch("time.monotonic", lambda: self.now), patch("time.sleep", self.tick):
@@ -160,11 +160,24 @@ class Admission(unittest.TestCase):
                 raise subprocess.TimeoutExpired(cmd, timeout, output=b"private")
             self.now += {"short": 4, "late": 10, "deadline": 6}.get(self.case, 5)
             idle = 39 if self.case == "busy" or (self.case == "transient" and self.rounds == 3) else 40
-            reply = "CPU usage: 50% user, 10% sys, 40% idle\n"
+            reply = "CPU usage: 50.0% user, 10.0% sys, 40.0% idle\n"
             if self.case != "single":
-                reply += f"CPU usage: {90-idle}% user, 10% sys, {idle}% idle"
+                reply += f"CPU usage: {90-idle}.0% user, 10.0% sys, {idle}.0% idle"
             if self.case == "malformed":
-                reply = reply.replace("40% idle", "99% idle")
+                reply = reply.replace("40.0% idle", "99.0% idle")
+            if self.case == "bad-first":
+                reply = reply.replace("50.0%", "private", 1)
+            if self.case == "padded":
+                reply = reply.replace("40.0%", "40.00%")
+            if self.case == "range":
+                reply = reply.replace("40.0%", "100.1%")
+            if self.case == "decode":
+                return subprocess.CompletedProcess(cmd, 0, stdout=b"private\xff")
+            if self.case == "cpu-exit":
+                return subprocess.CompletedProcess(cmd, 1, stdout=b"private")
+            if self.case == "edge":
+                reply = reply.replace("50.0% user, 10.0% sys, 40.0% idle",
+                                      "50.1% user, 10.0% sys, 39.99% idle")
         elif cmd[0] == "/usr/sbin/sysctl":
             self.now += 3 if self.case == "late-pressure" else 0
             reply = {"warning": "2", "critical": "4", "unknown": "8", "empty": ""}.get(self.case, "1")
@@ -207,7 +220,7 @@ class Admission(unittest.TestCase):
     def exercise(self, case):
         self.case = case
         load = {"load": 4.51, "nan": float("nan"), "deadline": 20}.get(case, 4.5)
-        with patch("subprocess.run", self.command), redirect_stdout(self.output), \
+        with patch("subprocess.run", self.command), redirect_stdout(self.output), redirect_stderr(self.output), \
                 patch("time.monotonic", lambda: self.now), patch("shutil.disk_usage", self.space), \
                 patch("os.cpu_count", return_value=None if case == "cpus" else 3), \
                 patch("os.getloadavg", return_value=(load, 0, 0)):
@@ -216,15 +229,25 @@ class Admission(unittest.TestCase):
         log = self.output.getvalue()
         self.assertNotIn("private", log)
         self.assertNotIn(self.last, log)
+        failures = {"bad-first": "format", "padded": "format", "single": "interval-count",
+                    "range": "range", "malformed": "total", "decode": "decode",
+                    "cpu-exit": "command", "missing": "command", "timeout": "timeout",
+                    "short": "timing", "late": "timing", "deadline": "timing",
+                    "cpus": "capacity", "nan": "capacity"}
+        diagnostics = [line for line in log.splitlines() if line.startswith("cpu failure ")]
+        self.assertEqual(diagnostics, ["cpu failure " + failures[case]] if case in failures else [])
+        self.assertNotIn("CPU usage", log)
         if case == "transient":
             self.assertEqual((self.rounds, self.lists, self.created), (6, 5, 1))
             self.assertEqual([json.loads(x[7:])["streak"] for x in log.splitlines()
                               if x.startswith("health ")], [1, 2, 0, 1, 2, 3])
             self.assertIn("probe admission passed", log)
+            self.assertEqual([json.loads(x[7:])["idle_pct"] for x in log.splitlines()
+                              if x.startswith("health ")], [40, 40, 39, 40, 40, 40])
         else:
             self.assertEqual(self.created, 0)
             self.assertIn("probe admission failed", log)
-            if case in ("busy", "load", "warning", "critical", "workspace", "home", "deadline"):
+            if case in ("busy", "edge", "load", "warning", "critical", "workspace", "home", "deadline"):
                 self.assertEqual((self.rounds, self.lists), (30, 0))
             elif case == "final-deadline":
                 self.assertEqual((self.rounds, self.lists, self.now), (3, 3, 180))
@@ -234,12 +257,55 @@ class Admission(unittest.TestCase):
                                                          "duplicate", "duplicate-field", "runtime", "shape")))
 
 
-for scenario in ("busy", "transient", "load", "warning", "critical", "workspace", "home", "deadline",
+for scenario in ("bad-first", "padded", "range", "decode", "cpu-exit", "edge",
+                 "busy", "transient", "load", "warning", "critical", "workspace", "home", "deadline",
                  "short", "late", "late-pressure", "single", "malformed", "unknown", "empty", "missing",
                  "timeout", "error", "cpus", "nan", "list-timeout", "slow-list", "bad-list", "runtime",
                  "duplicate", "duplicate-field", "shape", "final-deadline"):
     setattr(Admission, "test_" + scenario.replace("-", "_"),
             lambda self, scenario=scenario: self.exercise(scenario))
+
+
+class Aggregate(unittest.TestCase):
+    first = "CPU usage: 100.0% user, 0.0% sys, 0.0% idle\n"
+
+    def decode(self, user, system, idle):
+        return device.cpu_idle(self.first + f"CPU usage: {user}% user, {system}% sys, {idle}% idle ")
+
+    def test_local_intervals(self):
+        self.assertEqual(self.decode("6.46", "3.45", "90.7"), 9007)
+        self.assertEqual(self.decode("5.2", "2.48", "92.49"), 9249)
+
+    def test_tick_sweeps(self):
+        for total in (1500, 1600, 1800):
+            def encode(ticks):
+                whole, remainder = divmod(100 * ticks, total)
+                return f"{whole}.{100 * remainder // total}"
+
+            for idle in range(total + 1):
+                user = (total - idle) // 2
+                observed = self.decode(encode(user), encode(total - idle - user), encode(idle))
+                self.assertEqual(observed, idle * 10000 // total, (total, idle))
+
+    def test_boundaries(self):
+        self.assertEqual(self.decode("50.1", "10.0", "39.99"), 3999)
+        self.assertEqual(self.decode("49.98", "10.0", "40.0"), 4000)
+        self.assertEqual(self.decode("0.0", "0.0", "100.0"), 10000)
+        for user in ("49.97", "50.1"):
+            with self.assertRaisesRegex(device.InvalidCPU, "total"):
+                self.decode(user, "10.0", "40.0")
+
+    def test_no_format_fallback(self):
+        for value in ("40", "040.0", "40.00", "40.01", "40.000", "+40.0", "-40.0",
+                      "40e0", "40.", "NaN", "４０.0", "40.0%", ""):
+            with self.subTest(value=value), self.assertRaisesRegex(device.InvalidCPU, "format"):
+                self.decode("50.0", "10.0", value)
+        # Ordinary decimal interpretation alone would make this total 100%.
+        with self.assertRaisesRegex(device.InvalidCPU, "total"):
+            self.decode("49.5", "10.0", "40.5")
+        for data in ("", self.first, self.first * 3):
+            with self.assertRaisesRegex(device.InvalidCPU, "interval-count"):
+                device.cpu_idle(data)
 
 
 if __name__ == "__main__":
