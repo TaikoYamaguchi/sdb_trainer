@@ -1,6 +1,6 @@
 # Hosted G4 checks on 201a4ebb
 
-All runs used 201a4ebb11976b3f8fdeb006b0b0e30eeff1ea74. The [first-attempt record](attempt1-native.json) includes step outcomes, selected observations, job log hashes, artifact digests and the 20 downloaded file hashes. [Local inverse and correction](correction-review.md)
+The initial Android and iOS runs used 201a4ebb11976b3f8fdeb006b0b0e30eeff1ea74. The [first-attempt record](attempt1-native.json) includes step outcomes, selected observations, job log hashes, artifact digests and the 20 downloaded file hashes. [Local inverse and correction](correction-review.md)
 
 ## Android
 
