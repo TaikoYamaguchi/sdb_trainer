@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import u0_baseline as baseline
 import u9_freeze as freeze
 
 
@@ -18,16 +19,17 @@ class InventoryTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
         (root / "backend").mkdir()
-        for name in ("Dockerfile", "requirements.txt"):
+        for name in baseline.BUILD_INPUTS:
             shutil.copyfile(freeze.ROOT / "backend" / name, root / "backend" / name)
         (root / "scripts").mkdir()
         shutil.copyfile(freeze.ROOT / "scripts/u0_baseline.py", root / "scripts/u0_baseline.py")
-        self.receipt = root / "g7-dec16/python-freeze.json"
+        self.receipt = root / "runtime-dec16/python-freeze.json"
         self.receipt.parent.mkdir()
-        shutil.copyfile(freeze.DOC / "g7-dec16/python-freeze.json", self.receipt)
+        shutil.copyfile(freeze.DOC / "runtime-dec16/python-freeze.json", self.receipt)
         self.enterContext(patch.multiple(freeze, ROOT=root, DOC=root))
 
     def test_current(self):
+        baseline.verify_build_inputs(freeze.ROOT / "backend")
         packages, source = freeze.deployed_python()
         self.assertEqual(source["sha256"], freeze.PYTHON_RECEIPT_SHA256)
         self.assertEqual(len(packages), 104)
@@ -54,12 +56,27 @@ class InventoryTests(unittest.TestCase):
         self.refused()
 
     def test_changed_inputs(self):
-        for name in ("Dockerfile", "requirements.txt"):
+        for name in baseline.BUILD_INPUTS:
             path = freeze.ROOT / "backend" / name
             raw = path.read_bytes()
             path.write_bytes(raw + b"\n")
             self.refused()
+            with self.assertRaises(RuntimeError):
+                baseline.verify_build_inputs(path.parent)
             path.write_bytes(raw)
+
+    def test_only_reviewed_stages_can_build(self):
+        path = freeze.ROOT / "backend/Dockerfile"
+        recipe = path.read_text()
+        for image in (baseline.BUILDER_IMAGE, baseline.PYTHON_IMAGE, None):
+            with self.subTest(stage=image):
+                replacement = "python:3.15.3@sha256:" + "0" * 64
+                altered = recipe.replace(image, replacement) if image else recipe + "FROM " + replacement + "\n"
+                self.assertNotEqual(altered, recipe)
+                path.write_text(altered)
+                with self.assertRaises(RuntimeError):
+                    baseline.verify_build_inputs(path.parent)
+                self.refused()
 
     def test_stale_runner(self):
         runner = freeze.ROOT / "scripts/u0_baseline.py"

@@ -30,11 +30,11 @@ def canonical(name):
 
 
 # The reviewed image receipt also pins transitive versions, ABI and installed file hashes.
-PYTHON_RECEIPT_SHA256 = "ced90b5b944c3ae2c69ca2ff4fb1260076f2af25c95c7b2256dc858c746c8a2f"
+PYTHON_RECEIPT_SHA256 = "db7cae75f789a94a460c5f333308f9cf2960294102781ca45a03e6fd9523f85a"
 
 
 def deployed_python():
-    path = DOC / "g7-dec16/python-freeze.json"
+    path = DOC / "runtime-dec16/python-freeze.json"
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != PYTHON_RECEIPT_SHA256:
         raise ValueError("The Python inventory differs from the reviewed image receipt")
@@ -42,10 +42,14 @@ def deployed_python():
     requirements = (ROOT / "backend/requirements.txt").read_bytes()
     dockerfile = (ROOT / "backend/Dockerfile").read_bytes()
     runner = (ROOT / "scripts/u0_baseline.py").read_bytes()
+    stages = [line for line in dockerfile.decode().splitlines() if line.upper().startswith("FROM ")]
+    inputs = {name: hashlib.sha256((ROOT / "backend" / name).read_bytes()).hexdigest()
+              for name in (".dockerignore", "build.lock", "runtime.lock")}
     if (hashlib.sha256(runner).hexdigest() != snapshot["runner_sha256"] or
             hashlib.sha256(requirements).hexdigest() != snapshot["requirements_sha256"] or
             hashlib.sha256(dockerfile).hexdigest() != snapshot["dockerfile_sha256"] or
-            dockerfile.splitlines()[0].decode() != "FROM " + snapshot["base_image"]):
+            inputs != snapshot["build_inputs"] or
+            stages != ["FROM " + snapshot["builder_image"] + " AS builder", "FROM " + snapshot["base_image"]]):
         raise ValueError("The Python inventory does not match the current backend build inputs")
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", snapshot["image_id"]):
         raise ValueError("The Python inventory has no immutable image ID")
@@ -107,6 +111,7 @@ def main():
                for q, row in zip(queries, result) if row.get("vulns")]
     spec_inputs = ["flutter/pubspec.lock", "flutter/ios/Podfile.lock", "flutter/pubspec.yaml",
                    "flutter/.flutter-version", "backend/Dockerfile", "backend/requirements.txt",
+                   "backend/.dockerignore", "backend/build.lock", "backend/runtime.lock",
                    "docker-compose.yml", "docker-compose.dev.yml", "docker-compose.prod.yml",
                    "flutter/android/settings.gradle", "flutter/android/app/build.gradle",
                    "flutter/android/gradle/wrapper/gradle-wrapper.properties",
