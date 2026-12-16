@@ -109,3 +109,7 @@ The [prior Step 5 review](evidence/nginx-dec16/plan-review.json) scored the rehe
 ## December 16 isolated iOS storage measurement
 
 The [previous Step 5 review](evidence/clear-dec16/plan-review.json) scored 99/100. The U3 job staged the probe from Git but all three attempts stopped before launch. Follow the [isolated fixture amendment](evidence/isolated-dec16/plan.md) only for this separate measurement. Keep the original workflow, deadlines, failed evidence, teardown uncertainty and release gates intact.
+
+## December 16 fresh runner health
+
+The [prior Step 5 review](evidence/isolated-dec16/plan-review.json) scored 99/100. The inter-launch premature marker case is covered. The [control](evidence/health-dec16/control.md) shows variable responsiveness after the build. Apply the [health checks](evidence/health-dec16/plan.md) before any new simulator creation. Retain the isolated fixture contract, deadlines, historical uncertainty and all qualification gates.
