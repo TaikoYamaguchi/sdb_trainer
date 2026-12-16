@@ -1,5 +1,14 @@
 # Qualification and rollback handoff
 
+## December 16 builder backout
+
+The [slim builder](evidence/builder-dec16/result.md) replaces the build stage only. Pair ad1c20579772b15b1830334ee8832552a624a09d with 13a9cc81b45411d12b58b2e7cc293e1b79a0b81d. For this change the previous runtime is already slim. The older runtime packaging backout below is a different operation.
+
+1. Fence fixture writes and producers. Preserve acknowledged writes, media checksums, accepted receiver events, pending messages, reserved slots, attempts and deadlines. Drain active, delayed and unacknowledged tasks. Keep ambiguous intents fenced until reconciled. Never reset an attempt budget.
+2. In a disposable projection, use the [graph archive](evidence/builder-dec16/graph.tar.gz) inverse.py procedure to reverse only backend/Dockerfile, scripts/u0_baseline.py, scripts/u9_freeze.py and scripts/tests/test_u9_freeze.py between 74ab01fdb2d30dd737eb2e22d6125f9155b0eef6 and 13a9cc81. Check the reverse patch before applying it. Match the old input hashes, old receipt dcef85ffaff294fb3631a65983baf281a6ed3b95c84282b0ab255319c5a0cec4 and six original refusal tests. Retain both inventories and all dated receipts. This change has no schema or lock migration.
+3. Use only the verified prior synthetic runtime archive, SHA-256 2c292079b828d62ba5e55b9db893740b7954ed3758a6ba2e146610d0e2fdc61e, ARM64 manifest 6425f26bf26e804f7f4488b132d987ac57cb9f62767d89046034e3ee38ba1d78. Check the nine layers and inventory against the control. The archives are local and contain test substitutions. Never deploy them.
+4. Repeat the [historical and fresh writes](evidence/builder-dec16/regression.md) through the prior server. Check every acknowledged row, media, queue, delivery decision and receiver count before reopening a fixture. A missing write, unexpected acceptance, identity mismatch or unverified recovery objective blocks progress. The synthetic run cannot establish operational RPO, RTO, write pause or authorization to release.
+
 ## December 16 runtime packaging backout
 
 The [runtime comparison](evidence/runtime-dec16/result.md) pairs product dadd1fd78577f9d4e2e015b1a7797dc67cf52181 with the measured freeze at 90758fa8fca0e43c7005947bedbdf5e7249134d1. Preserve the original archive and Python inventory before any rehearsal. The inverse in [graph.tar.gz](evidence/runtime-dec16/graph.tar.gz) was tested only in scratch.
