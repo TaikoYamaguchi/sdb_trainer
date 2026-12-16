@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Session /root/nginx_plan reviewed e931fd8563160308a867dbcec69369eacd935151. No blocking or medium findings. Low delayed-success fixture detail under testability. Read-only inspection of evaluated Git bytes, scripts and archived observations. No fresh VM, application, DB, scanner, CI, provider or device run. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for the scoped G6 plan only. Independent control review remains required before edits. U9 qualification and PR remain withheld.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "The merged total and phase SHA-256 match spec.md line 9. The only changes since 7494d8d1115cc61dd9e1cae330139cc8a3eebbe8 are the control archive and plan documents. The linked evidence/nginx-dec16/plan.md SHA-256 is 26df4d9aa479330dc331effa8c47a1aa9f299ab5838f594b106f07cd28bcc987.",
+        "u8_fixture.py start returns after docker start. u8_stack.py prepare supplies listen 80 with return 404. A wildcard IPv4 LISTEN check inside the verified container is non-writing. The real client remains the only HTTP observation. The legacy, target and admitted triples at u8_rehearsal.py:80, u8_target.py:170 and u8_compose.py:145 exhaust the active callers."
+      ],
+      "deductions": "None. The plan separates listener readiness from HTTP and event success."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "The three path and query strings, legacy versus current config, no-proxy internal client, single attempt, transport exit zero and exact 404 are explicit. u8_stack.py http currently drops the unchecked transport code. The new fixture operation leaves generic Kibana and Elasticsearch contracts intact.",
+        "u8_rehearsal.py:85-113 preserves the four-event cut, u8_target.py:275-286 and 323-363 preserve fourteen hits and identical rollback events, u8_compose.py:144-161 checks exactly one new admitted URL. u9_stack.py:218-251 requires three matching receiver effects after restored service admission."
+      ],
+      "deductions": "None. No application schema, app UI or storage migration applies to this harness operation."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "The shared 25-second monotonic budget covers polling and the single request including bounded inspection and exec. u8_fixture.py verify recursively inspects owned volumes. The deadline must reach those nested calls. Probe errors, timeouts and nonzero transport with a 404 fail independently.",
+        "A safe attempt record precedes startup and survives stop failure. u8_rehearsal.py run writes the report before cleanup. u9_stack.py main retains the same object under elk and writes in a nested finally. Unobserved fields stay null. The plan excludes bodies, stderr and credentials and preserves label and ID checks."
+      ],
+      "deductions": "None. Failure persistence and cleanup responsibility are specified for both entry points."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "builder-dec16/drivers.tar.gz SHA-256 00646024716bd7810c889b6dad42685b131ef0f5bbcbfa70fdfe09a4c1acd346 shows the failure at the legacy assertion and an empty joined object without a status. The historical cause stays unknown.",
+        "nginx-dec16/control.tar.gz SHA-256 3cff47be76ecf865e75b59495882426327ee4e1284aba23cace7f03d44052132 contains race.py and separate logs for supero_u8_e9e522c6aa33b669. One curl exited 7 with status 000. Release produced a listener, zero access lines and empty teardown. The planned matrix covers delay, timeout, malformed status, unexpected HTTP, transport, probe, cleanup, non-Nginx callers, live counts, scanned image binding and inverse."
+      ],
+      "deductions": "Low, minus 1. The archived race.py releases only after curl. Reusing it literally for the new delayed-success case would deadlock until timeout. In the candidate test release the barrier after the first observed readiness miss, then require exactly one logged event. This is a bounded fixture detail and the required success and timeout outcomes are clear."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Spec G0 and G6, the plan's joined ownership section and amendment items 4-5 require preconnection controls, fresh synthetic resources, private ARM64 Colima only, measured image and live identities, service budgets, cleanup, independent correction and publication reviews, and actual CI. No changes to production configuration, package selections, deployment or release authority."
+      ],
+      "deductions": "None. G1, G3, G7 and all missing field evidence remain separate qualification limits."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "5ea86a0087129e895beb8b6fcbf3a41b00946cf871461404f00de94aeb2e5a7f"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The baseline release trigger follows curl in race.py. The planned delayed-success test has to release on a readiness miss before curl can run."
+  }
+}
