@@ -1,0 +1,5 @@
+# Published candidate and local evidence
+
+Independent session /root/cpu_local verified 80ec644795215a9c7a908103dea30e3726c02326, master ancestry and all seven decoded GitHub blobs across three commits since d1dc2203. The remote receipt SHA-256 was 286513dcec33a9604d574af059afd220eaf0805c579ee92433c955a0889b8bd4. Passed for candidate publication and offline evidence, 100/100 with no deductions, findings or blockers in this scope.
+
+The reviewer checked candidate-review.md, commands.md, offline.json and candidate.sha256 in that order by SHA-256 manifest 2d62707d889c1afe8921b7b4faa42e731aa0d1cf56ca4032853af86b96e65335. All nine observation files matched [offline.json](offline.json) SHA-256 0106dac857c5da8bd07518cbeba2e4e8205e2bd5ecae00369b75c0e545442898. Verified original and added identities, development failure, the 18 qualification lines and [reverse patch and tree](candidate-review.md). Checked CPU categories and boundaries and unchanged Flutter, storage and workflow trees. This review ran no new tests or simulator, old host, backend or external cache access. Hosted CI, final publication, physical G4 and U9 qualification require separate evidence.

@@ -1,0 +1,169 @@
+{
+  "base": "d1dc2203d24429ce43031baf9199abe8bb077c03",
+  "revision": "80ec644795215a9c7a908103dea30e3726c02326",
+  "parent": "8aa28c714552e860a09ceb3f76934add6efca585",
+  "inverse": "cdb33b61754f17ca23da880b1be0f36c567f72ce",
+  "files": {
+    "docs/features/supero-stack-upgrade-u9/evidence/cpu-dec16/control.md": "6e2db279b6435571e6f30fe53097f7907b68394a04b91e728ee996bf5b45c256",
+    "docs/features/supero-stack-upgrade-u9/evidence/cpu-dec16/plan-review.json": "3465190a0e1c4095732584e98337970786bd10b494862d5e8165cde146ffa280",
+    "docs/features/supero-stack-upgrade-u9/evidence/cpu-dec16/plan.md": "9a9c1bf401d195c556949c97d9fc804b8322dc6a44b274478faad1ad16b7f6bc",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/device.py": "db1a1738a5b2f31443ee67c19cbd3cd8a6a6aedb255b7d851923d919d3f98154",
+    "docs/features/supero-stack-upgrade-u9/evidence/isolated-dec16/fixture/test_device.py": "2c69f68149e45389134ab5f97ccdf1e5ccc69d5a0a49ad95ab32d380c4b40ab2",
+    "docs/features/supero-stack-upgrade-u9/plan-validation.yaml": "3465190a0e1c4095732584e98337970786bd10b494862d5e8165cde146ffa280",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "19c0e9d000cfecf39c997fabb3fefc1d872bc4fffebf01bb06d3e2fa2da30cba"
+  },
+  "observations": {
+    "cases": {
+      "sha256": "61abafc3faad16abd8158a78113b9f112858561eca7ffc1f251a5db134d9ea1d",
+      "exit": 0,
+      "lines": [
+        "test_bad_first (__main__.Admission.test_bad_first) ... ok",
+        "test_bad_list (__main__.Admission.test_bad_list) ... ok",
+        "test_busy (__main__.Admission.test_busy) ... ok",
+        "test_cpu_exit (__main__.Admission.test_cpu_exit) ... ok",
+        "test_cpus (__main__.Admission.test_cpus) ... ok",
+        "test_critical (__main__.Admission.test_critical) ... ok",
+        "test_deadline (__main__.Admission.test_deadline) ... ok",
+        "test_decode (__main__.Admission.test_decode) ... ok",
+        "test_duplicate (__main__.Admission.test_duplicate) ... ok",
+        "test_duplicate_field (__main__.Admission.test_duplicate_field) ... ok",
+        "test_edge (__main__.Admission.test_edge) ... ok",
+        "test_empty (__main__.Admission.test_empty) ... ok",
+        "test_error (__main__.Admission.test_error) ... ok",
+        "test_final_deadline (__main__.Admission.test_final_deadline) ... ok",
+        "test_home (__main__.Admission.test_home) ... ok",
+        "test_late (__main__.Admission.test_late) ... ok",
+        "test_late_pressure (__main__.Admission.test_late_pressure) ... ok",
+        "test_list_timeout (__main__.Admission.test_list_timeout) ... ok",
+        "test_load (__main__.Admission.test_load) ... ok",
+        "test_malformed (__main__.Admission.test_malformed) ... ok",
+        "test_missing (__main__.Admission.test_missing) ... ok",
+        "test_nan (__main__.Admission.test_nan) ... ok",
+        "test_padded (__main__.Admission.test_padded) ... ok",
+        "test_range (__main__.Admission.test_range) ... ok",
+        "test_runtime (__main__.Admission.test_runtime) ... ok",
+        "test_shape (__main__.Admission.test_shape) ... ok",
+        "test_short (__main__.Admission.test_short) ... ok",
+        "test_single (__main__.Admission.test_single) ... ok",
+        "test_slow_list (__main__.Admission.test_slow_list) ... ok",
+        "test_timeout (__main__.Admission.test_timeout) ... ok",
+        "test_transient (__main__.Admission.test_transient) ... ok",
+        "test_unknown (__main__.Admission.test_unknown) ... ok",
+        "test_warning (__main__.Admission.test_warning) ... ok",
+        "test_workspace (__main__.Admission.test_workspace) ... ok",
+        "test_boundaries (__main__.Aggregate.test_boundaries) ... ok",
+        "test_local_intervals (__main__.Aggregate.test_local_intervals) ... ok",
+        "test_no_format_fallback (__main__.Aggregate.test_no_format_fallback) ... ok",
+        "test_tick_sweeps (__main__.Aggregate.test_tick_sweeps) ... ok",
+        "test_boot (__main__.Lifecycle.test_boot) ... ok",
+        "test_bootstatus (__main__.Lifecycle.test_bootstatus) ... ok",
+        "test_delete (__main__.Lifecycle.test_delete) ... ok",
+        "test_existing (__main__.Lifecycle.test_existing) ... ok",
+        "test_failure_recover (__main__.Lifecycle.test_failure_recover) ... ok",
+        "test_failure_seed (__main__.Lifecycle.test_failure_seed) ... ok",
+        "test_foreign (__main__.Lifecycle.test_foreign) ... ok",
+        "test_install (__main__.Lifecycle.test_install) ... ok",
+        "test_invalid (__main__.Lifecycle.test_invalid) ... ok",
+        "test_missing (__main__.Lifecycle.test_missing) ... ok",
+        "test_path (__main__.Lifecycle.test_path) ... ok",
+        "test_premature (__main__.Lifecycle.test_premature) ... ok",
+        "test_retained (__main__.Lifecycle.test_retained) ... ok",
+        "test_reused (__main__.Lifecycle.test_reused) ... ok",
+        "test_shutdown (__main__.Lifecycle.test_shutdown) ... ok",
+        "test_stale (__main__.Lifecycle.test_stale) ... ok",
+        "test_still_booted (__main__.Lifecycle.test_still_booted) ... ok",
+        "test_success (__main__.Lifecycle.test_success) ... ok",
+        "test_terminate (__main__.Lifecycle.test_terminate) ... ok",
+        "test_unready (__main__.Lifecycle.test_unready) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 58 tests in 0.072s",
+        "",
+        "OK"
+      ]
+    },
+    "neg6": {
+      "sha256": "0cffd7071a2fc10f4e8d0ee321ada458e4dacec50c65562c23493eed13a2a0df",
+      "exit": 0,
+      "lines": [
+        "G0: existing 58 and six U6 preconnection rejections passed"
+      ]
+    },
+    "neg8": {
+      "sha256": "6fe5b60edb1201bfd494aa83897c144369ad7d8e5c545727826a213bded05ac5",
+      "exit": 0,
+      "lines": [
+        "12 preconnection refusals"
+      ]
+    },
+    "checker": {
+      "sha256": "0553528fa67f943827c5153de327449fd651055a54686b0fa097e9bc64163d6d",
+      "exit": 0,
+      "lines": [
+        "...........",
+        "----------------------------------------------------------------------",
+        "Ran 11 tests in 0.052s",
+        "",
+        "OK"
+      ]
+    },
+    "gate": {
+      "sha256": "f2a4a8b4892d9e9294772e9817802c7a8713c2dea322ee6a44acdd039d068eaf",
+      "exit": 1,
+      "lines": [
+        "U9 qualification withheld",
+        "candidate changed",
+        "independent qualification pending",
+        "G1/all-latest FAIL",
+        "G3/analyzer FAIL",
+        "G3/ios-signed-archive BLOCKED",
+        "G4/android-old-new BLOCKED",
+        "G4/clear-logout-retry BLOCKED",
+        "G4/identity-assurance BLOCKED",
+        "G4/ios-old-new BLOCKED",
+        "G4/real-oauth BLOCKED",
+        "G4/real-push BLOCKED",
+        "G5/representative-recovery BLOCKED",
+        "G7/advisories BLOCKED",
+        "G7/old-client-backout BLOCKED",
+        "G7/operational-checklist BLOCKED",
+        "G7/representative-load BLOCKED",
+        "auxiliary/usage-and-qualification BLOCKED"
+      ]
+    },
+    "inputs": {
+      "sha256": "245b6d6dc66f6210440f344105be3d3b63c7757e727f6daf3b1b2c46a2334546",
+      "exit": 0,
+      "lines": [
+        "Matched {'sources': 8, 'local': 51, 'darwin': 9}",
+        "flutter 95f64d77e0a6db07d791293dcf02fa9706f68ba3",
+        "third_party/flutter_secure_storage d1675153ead4c821370d9a318e5398af565b75a7",
+        ".github/workflows 3f6b597338dfe2c7ba89d7929fa56d72032d371e"
+      ]
+    },
+    "inverse": {
+      "sha256": "b29bb5716787dca64d0f40acc2e39c7de173c5e76d7e8b407c3c460a0df0fa47",
+      "exit": 0,
+      "lines": [
+        "cdb33b61754f17ca23da880b1be0f36c567f72ce"
+      ]
+    },
+    "storage": {
+      "sha256": "aff6271a23d20da210d15ef8f8978b461f381f0e91a2e222cc2ee8115adc7612",
+      "exit": 0,
+      "lines": [
+        "Verified 51 local storage source files"
+      ]
+    },
+    "sample": {
+      "sha256": "62b78c8e5b9404892f10315e91f5241add54d98a50be00058eff60363d824f98",
+      "exit": 0,
+      "lines": [
+        "probe cpu passed 5.78s",
+        "probe pressure passed 0.00s",
+        "probe disk passed 0.00s",
+        "{'cpus': 10, 'idle_hundredths': 8407, 'load1': 2.94287109375, 'pressure': 1, 'free_min': 41112121344}"
+      ]
+    }
+  }
+}

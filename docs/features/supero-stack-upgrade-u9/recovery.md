@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 CPU measurement
+
+The [single comparison](evidence/cpu-dec16/result.md) exhausted all 30 rounds with zero eligible samples. No device was created. Leave prior resources untouched. Do not retry for timing or load alone. Further measurement needs separately authorized, independently reviewed runner capacity evidence with the same safety requirements. Require both cold process receipts and confirmed teardown. Physical qualification remains separate.
+
+For offline rollback at 80ec644795215a9c7a908103dea30e3726c02326 reverse only the fixture device.py and test_device.py diff since 8aa28c714552e860a09ceb3f76934add6efca585. The [separate index rehearsal](evidence/cpu-dec16/commands.md) restored tree cdb33b61754f17ca23da880b1be0f36c567f72ce. Keep the evidence. The predecessor reintroduces the decoding defect. Do not push the reversal to the watched branch. No application, plugin or workflow rollback needed.
+
 ## December 16 runner admission
 
 [Admission failed](evidence/health-dec16/result.md) before simulator creation. There is no new simulator or app state to remove. Do not retry, extend deadlines or contact earlier resources. Keep the unconfirmed U3 disposal separate. A further attempt requires separate scope, independent review and a concrete remedy for the missing CPU evidence. Preserve the fail-closed check, real locked plugin, both process receipts and verified cleanup as requirements.
