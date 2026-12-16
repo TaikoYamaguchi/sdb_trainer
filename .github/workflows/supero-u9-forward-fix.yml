@@ -3,6 +3,7 @@ on:
   push:
     branches: [agent/issue-14-supero-u9]
     paths:
+      - 'docs/features/supero-stack-upgrade-u9/evidence/maven-dec16/fixture/**'
       - 'flutter/pubspec.lock'
       - '.github/workflows/supero-u9-forward-fix.yml'
       - '.github/workflows/supero-u2-update.yml'

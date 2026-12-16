@@ -1,0 +1,42 @@
+{
+  "com/squareup/javawriter/2.5.0/javawriter-2.5.0.pom": [
+    2881,
+    "d932f2476f65ecd95dcd6fd8c568b3f466f6a482",
+    "e1abd7f1116cf5e0c59947693e2189208ec94296b2a3394c959e3511d399a7b0"
+  ],
+  "com/squareup/javawriter/2.5.0/javawriter-2.5.0.jar": [
+    12781,
+    "81241ff7078ef14f42ea2a8995fa09c096256e6b",
+    "fcfb09fb0ea0aa97d3cfe7ea792398081348e468f126b3603cb3803f240197f0"
+  ],
+  "org/ow2/asm/asm/9.1/asm-9.1.pom": [
+    2367,
+    "927153d04a920d5f06a9a4aefd5f6be60726117d",
+    "c683a90dd68f2b1788cbdfc4647ea9405ef5925b371c199f8fd39d44d3cede8d"
+  ],
+  "org/ow2/asm/asm/9.1/asm-9.1.jar": [
+    121790,
+    "a99500cf6eea30535eeac6be73899d048f8d12a8",
+    "cda4de455fab48ff0bcb7c48b4639447d4de859a7afc30a094a986f0936beba2"
+  ],
+  "org/ow2/ow2/1.5/ow2-1.5.pom": [
+    11230,
+    "d8edc69335f4d9f95f511716fb689c86fb0ebaae",
+    "0f8a1b116e760b8fe6389c51b84e4b07a70fc11082d4f936e453b583dd50b43b"
+  ],
+  "org/sonatype/oss/oss-parent/7/oss-parent-7.pom": [
+    4824,
+    "46b8a785b60a2767095b8611613b58577e96d4c9",
+    "b51f8867c92b6a722499557fc3a1fdea77bdf9ef574722fe90ce436a29559454"
+  ],
+  "org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.pom": [
+    4787,
+    "7d32d969d1f0759a0f745f028ed85a8bc356ed65",
+    "3c6d469e915fbb3096ac4cb8c2f46c79d027c3c590e658a10688a1571eb578d8"
+  ],
+  "org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.2.20/kotlin-gradle-plugins-bom-2.2.20.module": [
+    7063,
+    "b3db73dd3a53e682c2aac3d0c139cd80efe64e61",
+    "3fbb4575ae37c4a776aeb86d8ff93c6aa11b0cf2da75749c5320e25850b0229e"
+  ]
+}

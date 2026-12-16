@@ -1,0 +1,21 @@
+// Only the included Flutter tools build. Do not add project-level repositories.
+gradle.beforeSettings { settings ->
+    def root = System.getenv('U9_MAVEN_ROOT')
+    if (!root || settings.settingsDir.canonicalPath != System.getenv('U9_TOOLS')) return
+
+    def allowed = new groovy.json.JsonSlurper().parse(new File(root, 'allowed.json'))
+    def verified = { repos ->
+        repos.maven {
+            name = 'U9VerifiedCentral'
+            url = new File(root, 'central').toURI()
+            content {
+                allowed.each { gav -> includeVersion(gav[0], gav[1], gav[2]) }
+            }
+        }
+    }
+    verified(settings.dependencyResolutionManagement.repositories)
+    // Adding a plugin repository removes the implicit portal. Keep it explicitly.
+    verified(settings.pluginManagement.repositories)
+    settings.pluginManagement.repositories.gradlePluginPortal()
+    new File(root, 'activated').text = gradle.gradleVersion
+}
