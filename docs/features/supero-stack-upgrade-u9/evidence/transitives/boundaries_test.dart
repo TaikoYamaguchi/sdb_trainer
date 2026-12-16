@@ -131,19 +131,11 @@ void main() {
   );
   test('RFC 850 UTC year +50 inclusive, +51 rolls to preceding century', () {
     final now = DateTime.now().toUtc().year;
-    for (final n in [50, 51]) {
+    for (final (n, expectedYear) in [(50, now + 50), (51, now - 49)]) {
       final yy = ((now + n) % 100).toString().padLeft(2, '0');
-      final candidate = now - now % 100 + int.parse(yy);
       expect(
         parseHttpDate('Sunday, 06-Nov-$yy 08:49:37 GMT'),
-        DateTime.utc(
-          candidate > now + 50 ? candidate - 100 : candidate,
-          11,
-          6,
-          8,
-          49,
-          37,
-        ),
+        DateTime.utc(expectedYear, 11, 6, 8, 49, 37),
       );
     }
   });

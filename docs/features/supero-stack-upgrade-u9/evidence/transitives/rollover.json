@@ -1,0 +1,69 @@
+{
+  "fixture_sha256": "cddaf657e9d0d2c56885e9c49339725803d38b1f7b592ceb3f7a4d4d2532a318",
+  "control": {
+    "exit": 1,
+    "stdout_sha256": "dda8465242882804a764bcfe32ffc7c7225be8b7d4005355e081a35b1d260974",
+    "cases": [
+      [
+        "iOS host config, cancellation, account isolation and sign-out clear",
+        "success",
+        false
+      ],
+      [
+        "quoted multipart boundary and escaped filename survive parsing",
+        "success",
+        false
+      ],
+      [
+        "single-byte fragmentation, malformed, truncated and oversized chunks",
+        "success",
+        false
+      ],
+      [
+        "RFC 850 UTC year +50 inclusive, +51 rolls to preceding century",
+        "failure",
+        false
+      ],
+      [
+        "UUID v4 variant and cache key uniqueness",
+        "success",
+        false
+      ]
+    ],
+    "errors": [
+      "Expected: DateTime:<2076-11-06 08:49:37.000Z>\n  Actual: DateTime:<1976-11-06 08:49:37.000Z>\n"
+    ]
+  },
+  "candidate": {
+    "exit": 0,
+    "stdout_sha256": "c0e034cdaa289a28c9e14ecf53bac40713df09a658330bd38b1f93dd9f80290c",
+    "cases": [
+      [
+        "iOS host config, cancellation, account isolation and sign-out clear",
+        "success",
+        false
+      ],
+      [
+        "quoted multipart boundary and escaped filename survive parsing",
+        "success",
+        false
+      ],
+      [
+        "single-byte fragmentation, malformed, truncated and oversized chunks",
+        "success",
+        false
+      ],
+      [
+        "RFC 850 UTC year +50 inclusive, +51 rolls to preceding century",
+        "success",
+        false
+      ],
+      [
+        "UUID v4 variant and cache key uniqueness",
+        "success",
+        false
+      ]
+    ],
+    "errors": []
+  }
+}
