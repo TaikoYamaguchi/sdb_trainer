@@ -23,7 +23,7 @@ The candidate occurrence list in local.tar.gz is indexed from zero. Each ledger.
 
 | Count | Constraint and observed consequence |
 | ---: | --- |
-| 115 | 110 nonconstant names, three constants and two public class names. The resolved declarations include 90 public selectors, ten inferred state selectors, eight top-level bindings, five dynamic callbacks and two public types. No declaration is local to a function. Changing an identifier can break a Dart caller even if JSON keys stay unchanged. The old weight_goal consumer compiled and round-tripped on the original spelling. With the name changed it exited 254. |
+| 115 | 110 nonconstant names, three constants and two public class names. The resolved declarations include 90 public selectors, ten inferred state selectors, eight top-level bindings, five dynamic callbacks and two public types. No declaration is local to a function. Changing an identifier can break a Dart caller even if JSON keys stay unchanged. The old weight_goal consumer constructed BodyStat, read its field and verified the toJson key. It did not exercise fromJson. With the name changed it exited 254. |
 | 27 | Existing package URIs compile. Deleting them breaks imports. The tested forwarding export retains FILE_NAMES on the old path. |
 | 39 | Removing 36 child-only Containers or replacing the three width wrappers changes required ancestry. The focused comparison preserved the child rectangle but replaced its element and removed its Container ancestor for unconstrained, 120 and 20 widths. These probes establish a structural change. They do not establish a visible regression on each screen. |
 | 2 | Indicator and myFlexibleSpaceBar accept and discard keys. Both yield null in the fixture. Forwarding the key changes element matching. Indicator even accepts a non-Key argument. |
@@ -43,7 +43,7 @@ The work ran in PJ/scratch/u9-6d68d5e2. Archive paths refer to that run. Use an 
 
 ## Expanded caller regression
 
-[Raw executions and drivers](expanded.tar.gz) · [Member hashes](expanded-members.json)
+[Independent evidence review](evidence-review.md) · [Raw executions and drivers](expanded.tar.gz) · [Member hashes](expanded-members.json)
 
 All 653 executions across 53 commands matched the previous transitive candidate by suite filename and test name, without skips. This includes the 61 ordinary passes on 14179043. Groups overlap. The new factory, appearance and selector probes are counted separately. All five extra projections recorded the final product SHA and the same 626 input hashes. No original test file changed.
 
@@ -51,6 +51,6 @@ All 653 executions across 53 commands matched the previous transitive candidate 
 - Ran `bash regressions.sh <absolute-regression-projection>` with the previous path-provider drivers. The 361 passes include 110 workout cases, 185 statistics and deletion cases, nine pagination cases, 24 interview cases, one external consumer, four screen checks, 15 supplements including the loopback lost-reply multipart case and 13 earlier focused cases.
 - Ran `bash extra.sh extras` for 18 plugin tests, four path and ad cases, five boundary cases and three sharing cases. Ran `python3 -B contract.py 14179043e3977a947bb36890bd117e2eb77bf829` for the public spelling and forwarding controls.
 - Ran `python3 -B compat.py compat`, `python3 -B route.py route` and `python3 -B overlap.py overlap` for 78 compatibility, 90 route and 33 concurrency and ordering cases. The last group uses 25 separate commands. The static former-interface consumer also emitted two user_email fixture infos and exited 0. These fixture results are separate from the app analyzer.
-- Ran `python3 -B extended.py` to compare all raw identities with the archived previous candidate, check the projected inputs and index the evidence. The recorded drivers refer to machine-local paths. The matching prior fixtures and argument lists are in the [transitive local archive](../../transitives/local.tar.gz) and [plugin archive](../../transitives/plugins.tar.gz).
+- Ran `python3 -B extended.py` to compare all raw identities with the archived previous candidate, check the projected inputs and index the evidence. The recorded drivers refer to machine-local paths. For the contract replay, unpack the [eight original fixture files](contract-inputs.tar.gz) under a scratch directory and set the driver’s hist variable to that directory. The consumer and model inputs are isolated copies. The matching prior fixtures and argument lists are in the [transitive local archive](../../transitives/local.tar.gz) and [plugin archive](../../transitives/plugins.tar.gz).
 
 No backend suite, API import, database, broker, service, store, deployment, signed device, real provider, representative recovery, staging load, scanner or auxiliary data command ran in this source-only batch. Existing server, service and field observations retain their own revisions. Production access and merge are outside scope.
