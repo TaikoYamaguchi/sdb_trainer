@@ -125,3 +125,7 @@ Follow the [bounded Uvicorn comparison](evidence/uvicorn-dec16/plan.md) on 09bb4
 ## December 16 image cache releases
 
 The [preceding validation](evidence/uvicorn-dec16/plan-review.json) scored 99/100. The serving-child observation addressed the reload timing finding. Follow the [image cache amendment](evidence/image-cache-dec16/plan.md) at 0fde6163. U3 must fail before device creation until a separate runner capacity decision. The outstanding qualification gates remain unchanged.
+
+## December 16 Android Maven reuse
+
+The [preceding Step 5](evidence/image-cache-dec16/plan-review.json) scored 99/100. The image tests addressed minFrameDuration. Three prior builds still failed after exact cache hits. Follow the [bounded Maven plan](evidence/maven-dec16/plan.md) for those resolution paths. Retain the original failures and all qualification limits.

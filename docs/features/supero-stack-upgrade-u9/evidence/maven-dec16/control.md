@@ -1,0 +1,15 @@
+# Android prior-build control
+
+Issue 14 at 8a6dcfc83343c3ba387b1dfe299fa827d86f790e. Fresh GitHub job logs match the [reviewed SHA-256 values](../image-cache-dec16/hosted.json) on a78c1a74. [Control bundle](control.tar.gz) contains the aggregate receipts, collection code and exact public input index. No cache contents, signer or project data were downloaded from Actions.
+
+| Job | v1 update key suffix | Result |
+| --- | --- | --- |
+| 153434398117 / 153434399826 | 9.2.2 | Each recorded six HTTP 429 HEAD failures per javawriter 2.5.0 and ASM 9.1 POM inside :gradle:compileGroovy via AGP 7.3.0. |
+| 153434399323 | 10.0.0 | Six 429 HEAD failures on kotlin-gradle-plugins-bom 2.2.20 POM via Plugin Portal → Maven Central during included build classpath resolution. |
+| 153434398646 | 10.0.0 | Update passed. No inference of stable availability. |
+
+All four restored their exact keys. The three failures include both 30 and 90 second waits. GitHub cache IDs 11699640707 and 11699748857 are branch-scoped. Neither the key nor the API inventory proves individual file presence. Generated prior wrapper files from scratch/u2-prior-input-review.i0UuKB and matching pinned SDK sources confirm Gradle 8.4 after prepare_prior.py:133–134 and 9.5.0 respectively. Both SDK settings enforce FAIL_ON_PROJECT_REPOS. The current app and pinned forward builds use 9.5.0.
+
+[Gradle guidance](https://docs.gradle.org/current/userguide/dependency_caching.html) distinguishes the artifact store from repository-specific binary metadata. On Darwin arm64 with Temurin 17.0.21.1, both real Gradle versions resolved identical compile and runtime variants and JAR digests in a synthetic included build against 127.0.0.1. Cold caches made eight GETs. Preloading only files-2.1 made eight HEADs plus eight checksum GETs. A 429 fixture failed both versions with nine HEADs each. Metadata directories were 2.106 and 2.107. This isolates a mechanism. It neither inspects the hosted cache payload nor reproduces the entire Android graph or provider availability.
+
+In scratch/u9-maven-9de7c0, fetched logs with gh api --allow-escape-sequences repos/TaikoYamaguchi/sdb_trainer/actions/jobs/ID/logs redirected to ID.log and compared against scratch/u9-cache-a2413d. Used gh cache list with key supero-u2-public-maven-v1-Linux-update and JSON fields key,ref,id,sizeInBytes,createdAt,lastAccessedAt. Compared SDK raw upstream files at both revisions with local checkouts via python3 -B collect.py. To reproduce loopback resolution in a fresh scratch directory, run python3 -B origin.py, compare index.json, set JAVA_HOME and G84/G95 to the two Gradle executables as in tools.sh and run python3 -B measure.py cold files reject. The bin archives have SHA-256 3e1af3ae886920c3ac87f7a91f816c0c7c436f276a6eefdb3da152100fef72ae and 553c78f50dafcd54d65b9a444649057857469edf836431389695608536d6b746. JDK archive 2a88ccb044a8fb00957be93245da6357c11b55717511509d147cbcc5d93b2109. Preserve the [original failures and skipped steps](../image-cache-dec16/hosted.md).
