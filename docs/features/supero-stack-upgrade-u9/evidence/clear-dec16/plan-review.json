@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Session /root/clear_plan examined 85f1e45bfa9b8fe466a309cc130e0991bbf6e24a for issue 14. No blocker or medium finding. Low simulator input staging detail under testability. Read-only review of the plan, code, ownership, prior evidence, raw synthetic results and workflow. No new Flutter, simulator, backend, provider, device or CI execution. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for the scoped iOS recovery plan only. Keep independent control, code, evidence and publication reviews separate. U9 and release remain withheld.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "The outer total and phase hashes match U9 spec.md line 9. The December 16 section links evidence/clear-dec16/plan.md SHA-256 10634f80549f84dc43ddb468c2a6fb591c02fc752000123a97426d5fb793c63f. account_session.dart SHA-256 6c3b014958bdc8718a1907d276ad91c4ba26391ddeb0acc5b6143ff7729e135d returns revoked immediately at line 76 and can accept an incremented generation on retry at lines 302–326.",
+        "The only iOS account-key writer found is the private platform operation. The singleton and queue at lines 129 and 174–180 serialize it across activation, inspection and revoke. Runner/AppDelegate.swift registers the implicit engine, Info.plist disables multiple scenes and main.dart lines 36–40 do not mutate sessions. The amendment states the single-writer limit and accounts for the pair-before-marker window at lines 111–115."
+      ],
+      "deductions": "None. Both the ownership premise and the required delayed operation and stale-generation checks are supported by the current app."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "Items 1–3 preserve Android method dispatch at lines 61–68, non-iOS handling, the existing snapshot schema, app_storage.dart options, legacy verification at lines 269–286 and generation checks. Provider and push keys are distinct. historydata.dart lines 269–270 and notification_repository.dart line 160 still read legacy fields.",
+        "util.dart lines 32–44 and active_session_guard.dart lines 131–137 close protected state before awaiting revocation. login.dart lines 402–435 restore, clear account and expose retry on error. The plan tests those outcomes independently of actual key absence, settings, workout and timer preservation."
+      ],
+      "deductions": "None. No public API, key migration, dependency or server change is needed."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "Items 1–3 require confirmation of the written marker, the same revoked ownership immediately before each targeted delete and final marker and absence checks. An old expected generation, partial activation, no-op deletion, lost acknowledgement and persistent failure have distinct rejection or recovery expectations. Queued work must settle before admission.",
+        "Item 6 and recovery.md line 55 distinguish reversing source from a same-signer forward fix. A source backout reopens the bug and cannot admit an affected installation."
+      ],
+      "deductions": "None. This preserves failure propagation, pending retry and the precommit limit without promising cross-process atomicity."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Control archive SHA-256 f57103bd760ef808c5168f1e03e17d887e86c38d7634d3696ba3c9b47c2da283 matches the full member index. Both raw logs show five distinct test processes, each with a surviving key, zero retry deletes, zero verifier calls and login available. Items 3–4 specify a discriminating inverse, durable channel and UI tests, exact lock, original identities, analyzer occurrences and supplements.",
+        "The existing supero-u3-ios.yml initializes a partial repository and extracts selected scripts with git show. prepare_ios.py selects Flutter and storage paths. The proposed simulator target lives under U9 evidence, outside that projection."
+      ],
+      "deductions": "Low, minus 1. Item 5 does not spell out staging the separate simulator entry point. Use git show from the exact GITHUB_SHA for the probe and any driver in the new step, after the existing app checks. Do not assume a checkout of docs or broaden the projector. This is a bounded staging detail."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Items 4–6 bind the existing Flutter lock and synthetic projection, a new simulator UUID only, empty initial keys, sanitized output, bounded waits and owned teardown. The plan preserves real native builds and U9 CI. No live login, signing, physical-device, backend or production operations are authorized.",
+        "U9 spec.md lines 25–31 and outer phase plan lines 123–132 keep physical G4, G1, G3, G5, G7, providers, ancillary tools and release decisions outside a scoped pass."
+      ],
+      "deductions": "None. Scope matches the reproduced regression and verification request."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "60bb6c944808c50d9a7cad6429e6af10ca9fe56338d12e326af10661a3c6288b"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The U3 partial checkout omits the evidence directory containing the proposed simulator entry point. The new step must stage the named probe from the reviewed revision."
+  }
+}
