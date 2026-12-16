@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent Step 5 review by /root/cache_plan on 2e5297a73d67107d7a11e64f12e99c97318c4606 for issue 14. No blocker or medium finding. Low test detail in amendment item 4, add one minFrameDuration inequality check to the image provider fixture. This optional parameter is unused in current application sources and the implementation is unchanged. Reviewed merged plans, exact control, six local upstream archives and active code paths read-only. No live registry query, build, CI, simulator, backend or field execution in this review. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved only for the scoped implementation. Publication requires independent review of the actual refusal, product and evidence. Qualification is still withheld.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "U9 plan.md:125–127 links evidence/image-cache-dec16/plan.md SHA-256 f273814be76e9b39fb36bd139f7da6e3d729a608e6494b5c41625bad412caa84. Verified all 33 members of control.tar.gz SHA-256 7d202b5c39b72651ded4d8d186dd81e2537758b7c30d871e3b0991552f3f042e. The original lock matches 0fde616371ffbc6e64ccd42d58d64f3aa0c961d6. Parsed both locks and found only the requested three transitions among 239 entries, 233 hosted. Trial lock SHA-256 44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6.",
+        "Recomputed the six archive and individual file hashes against package-archives.json SHA-256 671794f64db2cd7f6188aa6a7b4558d5b92db32a58914a157a5abb589f5c9f76. All lib files, licenses and SDK ranges agree. material_ui remains 1.14.0. registry.json records two 233-entry OSV sets with no matches."
+      ],
+      "deductions": "Full credit. Reproducible bounded solves, content, version and native checks cover the dependency change."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "flutter/lib/src/widgets/notification_images.dart:69 and utils/feedCard.dart:276,972 exercise the provider and widget. Item 4 checks real decoding, cache identity, visible errors, eviction and retry alongside existing clear and plugin groups.",
+        ".github/workflows/supero-u3-ios.yml:59,112,135, transitives/cache_build.sh:9,28,31,45,49 and android-guava/paired-release.sh:6 are consistent with the item 3 rebindings. Old cohort and historical Guava inputs are distinct. U2 application, U2 update, forward fix, SQLite, U3 and U9 triggers include the candidate. supero-u9-storage.yml:4–7 excludes all proposed paths."
+      ],
+      "deductions": "Full credit. Active consumers, both comparison arms, plugin and storage contracts are accounted for."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "clear-dec16/simulator.py:57–58 currently enters create. U3 lines 129–136 fetch that entry point from the event revision and invoke it after the third digest check. Item 2 requires unconditional nonzero refusal without a subprocess or environment bypass. recovery.md:13,19 still requires a separate capacity decision and keeps prior disposal unresolved.",
+        "Items 3–5 require stale input rejection, independent checks before the combined push and restoration to a guarded predecessor. Unguarded full inversion is restricted to an offline index. No retry for load, silent skip or timeout relaxation."
+      ],
+      "deductions": "Full credit. The safety decision precedes the lock change and survives backout."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Control receipt has 74 distinct passing identities, exit 0, 194 analyzer infos and identical tracked inputs around analysis and tests. G0 outputs record 64 + 12 refusals, 11 gate tests passed and the actual gate refused qualification. Items 4–5 preserve those baselines and require hosted receipts by SHA.",
+        "Low. cached_network_image 4.1.2 lib/src/image_provider/cached_network_image_provider.dart:186–201 also uses minFrameDuration for equality and hashing. Item 4 lists URL, key, scale and dimensions. Add a pair differing only by minFrameDuration to the focused fixture on both locks."
+      ],
+      "deductions": "One point for omission of this optional identity dimension. No application usage found and identical library bytes preserve the behavior."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Merged total spec lines 126–137, phase plan lines 123–136, U9 spec lines 20–35 and amendment item 5 keep all-latest, analyzer, signed native, physical, provider, G5, G7 and auxiliary requirements. The archived gate reports two failures and 13 blocked groups.",
+        "Only the plan and scoped evidence changed from 0fde6163. No backend, storage migration, release, deployment or device authorization. Independent candidate, correction and publication gates remain required."
+      ],
+      "deductions": "Full credit. Dependencies and safety are bounded and distinct from final qualification."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "2527ede67879b508d35b314a0367ee807fcaff36fba982305827764ef7bfd6cd"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "Item 4 identifies the active image cache identity parameters but omits the optional minFrameDuration comparison present in both library releases. This is a minor test coverage detail."
+  }
+}
