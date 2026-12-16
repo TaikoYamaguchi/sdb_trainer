@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case_dir=$PWD/$1
+script=$2
+infile=$3
+outfile=$4
+exec env -i HOME="$case_dir/home" TMPDIR="$case_dir/tmp" PATH=/usr/bin:/bin:/opt/homebrew/bin CI=true DART_SUPPRESS_ANALYTICS=true sandbox-exec -f "$case_dir/offline.sb" "$case_dir/sdk/bin/cache/dart-sdk/bin/dart" --packages="$case_dir/sdk/packages/flutter_tools/.dart_tool/package_config.json" "$script" "$case_dir/work/flutter" "$infile" "$outfile" "$case_dir/sdk/bin/cache/dart-sdk"

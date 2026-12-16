@@ -69,3 +69,7 @@ Apply the [FastAPI and Uvicorn qualification plan](evidence/server-dec12/plan.md
 ## Nine transitive dependencies after the December 16 handoff
 
 The [server plan review](evidence/server-dec12/plan-review.md) scored 99/100. The stale-receipt refusal was exercised and the [independent publication review](evidence/server-dec12/publication.md) checked the preserved inputs and both load studies. Follow the [scoped Pub amendment](evidence/transitives/plan.md) at `1ac8f7484a71af735524fc816364a077aae00c04`. The refreshed solver adds transaction-end detection in sqflite_common 2.5.18+1. Verify real SQLite recovery, sign-in isolation, HTTP handling and the caller and native paths on these bytes. Preserve the seven constraints, seventeen additional outdated records, release failures and field requirements. Product edits require a new Step 5 decision.
+
+## December 16 G3 continuation on Flutter 3.50.3
+
+The [previous Step 5 review](evidence/transitives/plan-review.md) scored 99/100. Its RFC 850 boundary finding is covered by the [parser replay](evidence/transitives/result.md). Apply the [state factory and remaining diagnostics amendment](evidence/analyzer/state-api/plan.md) to the Default Flutter analyzer section. The new control replaces its historical compiler and starting revision for this continuation. All release criteria remain in force.
