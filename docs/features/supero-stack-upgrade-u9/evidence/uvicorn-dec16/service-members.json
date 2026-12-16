@@ -1,0 +1,12 @@
+{
+  "initial/observe.txt": "71c98d14f3d34e84431bf7c55d78be802e616b5ea0171ea17a66e77956c2226d",
+  "initial/service-before.json": "6be2e539c86a5ea650dc0fcf0d4049f5da0a8a05a8479237143d153edf0b7d07",
+  "initial/service-before.log": "b6ce20640af3631b3cdcbe76a25673da2ee01f447ceff2646670ab129909b164",
+  "initial/service.py": "77292d1a64efa7c1049ede911c7322e3975cd2f9da6de13e85f8b48dcfd59f20",
+  "observe.txt": "61755bbc8d58483b23ff419ad2c136e83fe7ace900e02e90f44ddf66b490703d",
+  "service-after.json": "b4caa6d7b45071630b342e0a5e446271ec87dd94eb11de9c4bcaa54dea5fd7eb",
+  "service-after.log": "b15912e9605752426cde47219df1a90c420c144264a7a8c05c1e92296eeecd76",
+  "service-before.json": "b4e70a7a90bd69749e8ef2a8c5d94466915d7f250bc8eb137e31762e77997806",
+  "service-before.log": "07c16757115d167c1a79eeb8b8b81f92afeecd417288a4aa497073630d186043",
+  "service.py": "5194b4f6e55d28f366775ac3b9364d0bcc18c081bb8e9ce6347adf2ce7a2aab5"
+}
