@@ -8,7 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from u8_fixture import ENV, REPO, Fixture, endpoint, require
+from u8_fixture import ENV, REPO, Fixture, endpoint, remaining, require
 
 BASE = "a677353cb017402283d96114f6e948ed3d7c4a39"
 OLD, BRIDGE, FINAL = "8.14.3", "8.19.26", "9.5.7"
@@ -411,6 +411,58 @@ class Stack(Fixture):
                 ("fixture-nginx.conf", "/etc/nginx/conf.d/default.conf"),
             ],
         )
+
+    def nginx_event(self, stage):
+        path = {
+            "legacy": "/fixture/live?omitted=1",
+            "target": "/fixture/new?hidden=1",
+            "admitted": "/fixture/admitted",
+        }[stage]
+        record = dict(stage=stage, phase="start", status=None, transport_exit=None, probes=0)
+        self.report.setdefault("nginx_events", []).append(record)
+        started = time.monotonic()
+        try:
+            self.nginx_writer(stage == "legacy")
+            # Share the original curl budget. A readiness GET would itself be ingested.
+            deadline = time.monotonic() + 25
+            record["phase"] = "listener"
+            while True:
+                record["probes"] += 1
+                probe = self.execute("nginx", "cat", "/proc/net/tcp", check=False, deadline=deadline)
+                require(probe.returncode == 0, "Nginx listener inspection failed")
+                # The generated server listens on IPv4 *:80. Linux TCP state 0A is LISTEN.
+                rows = (line.split() for line in probe.stdout.splitlines())
+                if any(len(row) >= 4 and row[1] == b"00000000:0050" and row[3] == b"0A" for row in rows):
+                    break
+                time.sleep(min(0.1, remaining(deadline)))
+
+            record["phase"] = "request"
+            record["ready_ms"] = round((time.monotonic() - started) * 1000)
+            client = self.name("client")
+            self.verify("container", client, deadline=deadline)
+            budget_ms = int(remaining(deadline) * 1000)
+            if not budget_ms:  # curl treats a zero limit as unlimited.
+                raise TimeoutError
+            response = self.docker(
+                "exec", "-i", self.ids[client], "curl", "-q", "--silent", "--noproxy", "*",
+                "--max-time", f"{budget_ms / 1000:.3f}", "--output", "/dev/null",
+                "--write-out", "%{http_code}", endpoint("nginx", path),
+                check=False, timeout=remaining(deadline),
+            )
+            record["transport_exit"] = response.returncode
+            if len(response.stdout) == 3 and response.stdout.isdigit():
+                record["status"] = int(response.stdout)
+            remaining(deadline)
+            require(response.returncode == 0 and record["status"] == 404, f"{stage} Nginx request failed")
+            record["phase"] = "stop"
+            self.stop("nginx")
+            record["phase"] = "complete"
+        except (TimeoutError, subprocess.TimeoutExpired):
+            record["timeout"] = True
+            raise TimeoutError(f"{stage} Nginx {record['phase']} timed out") from None
+        finally:
+            # On failure the enclosing rehearsal owns teardown and persists this report.
+            record["elapsed_ms"] = round((time.monotonic() - started) * 1000)
 
     def append(self, filename, data):
         require(filename in {"access.log", "access-u8.log"}, "unexpected log")

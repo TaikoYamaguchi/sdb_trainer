@@ -142,9 +142,7 @@ def normal_entry(s, expected):
             "unhealthy service",
         )
     require(events(s.search()) == events(expected), "admitted ordinary stack changed restored records")
-    s.nginx_writer(False)
-    require(s.http("nginx", "/fixture/admitted", checked=False)[0] == 404, "admitted request failed")
-    s.stop("nginx")
+    s.nginx_event("admitted")
     wait(lambda: len(s.search()) == len(expected) + 1, "post-admission Nginx event in Kibana")
     visible = s.search()
     require(

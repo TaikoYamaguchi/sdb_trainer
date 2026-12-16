@@ -167,9 +167,7 @@ def check_mapping_reject(s):
 def target_events(s):
     output_faults(s)
     s.start_ls()
-    s.nginx_writer(False)
-    require(s.http("nginx", "/fixture/new?hidden=1", checked=False)[0] == 404, "target Nginx request")
-    s.stop("nginx")
+    s.nginx_event("target")
     eq = line(STAMP_A)
     id_a, id_b, id_c = "2" * 32, "3" * 32, "4" * 32
     batch = (f"{eq} {id_a}\n{eq} {id_b}\n{eq} {id_a}\n").encode()

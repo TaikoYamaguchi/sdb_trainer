@@ -5,6 +5,7 @@ import os
 import re
 import secrets
 import subprocess
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -35,6 +36,15 @@ SERVICES = {*PRODUCTS, "nginx", "client", "maintenance"}
 def require(test, message):
     if not test:
         raise ValueError(message)
+
+
+def remaining(deadline):
+    if deadline is None:
+        return 150  # Default fixture Docker timeout.
+    seconds = deadline - time.monotonic()
+    if seconds <= 0:
+        raise TimeoutError("fixture deadline expired")
+    return seconds
 
 
 def runtime(root, socket):
@@ -143,8 +153,8 @@ class Fixture:
             raise RuntimeError(f"Docker {args[0]} failed ({p.returncode}): {p.stderr.decode()[-800:]}")
         return p
 
-    def inspect(self, kind, name):
-        p = self.docker(kind, "inspect", name, check=False)
+    def inspect(self, kind, name, *, deadline=None):
+        p = self.docker(kind, "inspect", name, check=False, timeout=remaining(deadline))
         if p.returncode:
             expected = {
                 "volume": f"get {name}: no such volume",
@@ -158,8 +168,8 @@ class Fixture:
             return None
         return json.loads(p.stdout)[0]
 
-    def verify(self, kind, name):
-        info = self.inspect(kind, name)
+    def verify(self, kind, name, *, deadline=None):
+        info = self.inspect(kind, name, deadline=deadline)
         require(info is not None, "fixture resource disappeared")
         owned(info, kind, name, self.token)
         if kind == "network":
@@ -180,7 +190,7 @@ class Fixture:
             for m in info["Mounts"]:
                 if m["Type"] == "volume":
                     require(m["Name"] in {self.volume(k) for k in VOLUMES}, "unexpected mounted volume")
-                    self.verify("volume", m["Name"])
+                    self.verify("volume", m["Name"], deadline=deadline)
                 else:
                     require(
                         m["Type"] == "bind"
@@ -271,11 +281,13 @@ class Fixture:
         self.docker("start", cid)
         return cid
 
-    def execute(self, service, *args, data=None, check=True, user=None):
+    def execute(self, service, *args, data=None, check=True, user=None, deadline=None):
         name = self.name(service)
-        self.verify("container", name)
+        self.verify("container", name, deadline=deadline)
         opts = ["-i"] + (["-u", user] if user else [])
-        return self.docker("exec", *opts, self.ids[name], *args, data=data, check=check)
+        return self.docker(
+            "exec", *opts, self.ids[name], *args, data=data, check=check, timeout=remaining(deadline)
+        )
 
     def stop(self, service):
         name = self.name(service)
