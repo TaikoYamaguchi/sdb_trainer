@@ -2,19 +2,16 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u9",
   "phaseId": "implementation_plan_validate",
-  "result": "approved",
-  "score": 99,
-  "blockers": [],
-  "summary": "Independent reviewer /root/g7_plan on b925492711583a518087781614f339d5f6836906. Critical and High inherited release risks remain from unresolved advisories and reachability. Strict G1, G3, signing, devices, test providers, representative operations, recovery, performance and auxiliary evidence remain open. Low testability gap on two PostgreSQL package policy hashes. No scoped plan blocker. Read-only Git, local file, archive, metadata and log checks. No registry fetch, package install, scanner replay, runtime, DB, provider, CI or device execution. Score: 99/100 (30+25+20+14+10). Approved for the bounded Step 5 plan only. Candidate and publication unverified.",
+  "summary": "Independent reviewer /root/runtime_plan examined 03a722696893d2478e966b0a1a485a783fd2c694. High inherited release risks remain open for advisory applicability and strict G1, G3, staging, recovery, signed devices, identity, test providers and auxiliary coverage. Low replay finding in the metadata collector is detailed under testability. No unresolved packaging plan blocker. Git, file, manifest, archive and log comparisons only. No registry requests, installs, Docker, application imports, DB, scanner execution, CI or device tests. Score: 99/100 (30+25+20+14+10). Approved only for the scoped Step 5 amendment. Candidate and publication require independent review.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "The amendment at evidence/g7-dec16/plan.md SHA-256 7ef10914038e8b812d19df96bc82f126f4697d0d300c74692b475eb0a580fe0f has the published parent 06020eed06c9e633e5d791fd62816ffca0fc4cc0 with master 4d8c1d06 in its ancestry. The only changes are that plan, control-review.md cf2a0d5a9de761ab55e1465f046a292992edeac404b8936f2e62870491ecd996 and the U9 link. The merged total and phase hashes match the U9 spec.",
-        "Recomputed every sorted six-field row from both server-dec16 scratch reports and the clean scan 6af843d7f6df78c34019602c7d52a9d8dd0b3fc1006b331116c46ef1c82f4d60 against fresh-image-advisories.json f4c868c8af29e4e46fc7ea941676d1f9014c28b10f03db74349367d4ef0bd39c. All 496 rows, 274 IDs, 6 Critical, 490 High and 173 fixed fields agree. Verified scanner eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2 and DB 67f734782ff74ce9279c93ef3e65d550eb8b2b1f6afbc48c8e072d20d6ddf261. The clean archive e790c129a4dec7a94068b1363a2e40bae2511ae6df49befb1925a8e461163591 manifest and config hashes verify and all 12 DiffIDs match its report.",
-        "Scratch python3.json 024dce8cfd4c4d59e4fd47e1f932c9992edfd290e2616cfb7bd2541aed5314d8 and pull.log identify 3.15.3 d7b6a37a with Linux ARM64 6d997eff and AMD64 78fdee7f. current-base.log d88fe8d8b625e26db7e7af4c83df761d725061e2785dd31120c0ba9ef274b702 shows the previous Debian versions alongside pip 26.3, msgpack 1.2.4, urllib3 2.8.0 and setuptools 70.3.0. This supports the separate package and two-copy checks."
+        "U9 plan lines 89-91 link evidence/runtime-dec16/plan.md SHA-256 278fcf844f0bf18c1c7f3b7a978edd8105567e28febbeeb2fb42a9d89cf20ce0. Its parent is published 4fa31a824d049307d304b7ce2183d8f7a8145516 and contains master 4d8c1d06. Merged total c3f4f16a0b470d5af50511d0b0e6aff677f2af381b0e9f6268c5a47a73897b85 and phase b2f31d3c67573f2d81de49627b67f97a510ae0f22f09efc88f0dc3e4de7cd178 match the spec.",
+        "Recomputed the prior advisory member 08fc885ee0f8bcb2bc0d6abc53e208c3c813febb1807bb0a5540296d19341d6e from g7-dec16/advisory.tar.gz. It has 324 rows, 105 IDs, 113 High and three Critical dev-package rows. The same-DB multiset comparison separates builder, final image, bundled copies, missing packages and uncertain reachability.",
+        "Slim index b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d and scratch python3.json 6e46b0a2a334ee95ca3d4dd619bb217be6e640a1cf38e900648bac5312d6a579 match both manifest files by hash. ARM64 e0bb595313891cad45940c52ae89d65252cc0daee5f41948a36a9af19751bf74 and AMD64 fd698d23392d9b50163cb9b688dd99d3efeffbbfcc652804bbdf881ded8bb377 have separate execution and availability claims."
       ],
       "deductions": ""
     },
@@ -23,8 +20,8 @@
       "earned": 25,
       "max": 25,
       "evidence": [
-        "backend/Dockerfile:1 and scripts/u0_baseline.py:143,213 must change together. scripts/u9_freeze.py:36-68 validates the Dockerfile and requirements against a pinned receipt before querying. The plan retains these checks, exact direct dependencies and the separate strict HTTPX comparison. No schema, API, client, permission or persistent state contract is changed.",
-        "The inherited server protocol and U5 decision 03b864ff00d956ec5b47da9be85ec9cb988728e2d836af76575215104d6a71ae specify actual receiver counts and retries through exhaustion, restart, suppression and duplicate delivery. U9 spec lines 24-28 and the amendment cover client writes through Uvicorn, both database versions and backout with six final rows per engine."
+        "metadata.json e2178f06faf3023b9cb5204d6a6ae18267702accd1de3e4d27eebd3cd9025584 has the exact 103 non-pip pins from g7-dec16/python-freeze.json and two additional builder tools. There are 123 file digests, 18 paired architecture selections and one source input for psycopg2. The plan keeps direct requirements, pip, ABI, distribution metadata and client contracts.",
+        "Compose lines 102-133, scripts/start-media.sh, backend/app/worker.py lines 51-87 and scripts/u6_rehearsal.py lines 209-245 and 321 identify Python entry points, store validation, process readiness and separate database clients. The plan preserves these plus native loading, TLS, timezones, Alembic and image processing. Existing API, data, notification and recovery contracts remain in force."
       ],
       "deductions": ""
     },
@@ -33,8 +30,8 @@
       "earned": 20,
       "max": 20,
       "evidence": [
-        "G0 precedes discovery, imports and DB access. Recovery lines 5-22 require owned isolated fixtures, local Colima, internal networking and capture-only services. The amendment requires refusing absent or unauthenticated versions, isolating incompatible changes and re-reviewing a changed selection. It preserves prior failures and restores the full runtime diff.",
-        "Remaining header and library advisories, both pip copies and the two upstream nanopb findings are explicitly separate. flutter/ios/Podfile.lock:195-199 retains encode and decode 3.30910.0. Unknown reachability and vendor gaps still block G7 under spec line 35."
+        "Checked six input digests and 76 recorded observations in control-negatives.json 69263104ff6235ca2d7aa4a4b9e6709d15840fb6215c2469ef2fc2b1f4c24442 with zero parent attempts. U9 plan lines 5 and 13-17 and recovery.md require preconnection checks, local isolated contexts, label-checked ownership, private joined networking and preservation of mismatched resources.",
+        "scripts/u0_baseline.py lines 101-144 and 212-214 have an existing first-line guard. U6 uses stage directly. The amendment requires staging to bind the entire recipe and lock inputs, plus refusal of either substituted image, extra stage and stale inputs before build or freeze lookup. scripts/u9_freeze.py lines 36-70 must retain receipt validation. The plan requires inverse input hashes, live old/new/old writes and retention of the prior product on incompatibility."
       ],
       "deductions": ""
     },
@@ -43,30 +40,33 @@
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Clean before/result.json 2eae85611263ac7002c14735f4ad2ff0b74133bd819d26b999cea8382c0d2721 records 52 matching collection and execution identities per engine with zero exits, G0, pip check and cleanup. The candidate requires fresh application, ABI, worker, joined and backout receipts and comparable ABBA samples with both adverse results and thresholds.",
-        "Scratch dual.log bdf205ae3e8fe50a8a75dcc91fa66252ff5ddb0f07724f8ecf175d3b77bf496f and download.log 1d863ef880bfc531d6cb1c6a93864337bf41703bb3afbd5cff65e30051e83978 have matching InRelease digests. All six security package hashes per target and the PostgreSQL metapackage agree with policy records. There are 18 downloads across the two targets. The two _apt fallback warnings concern sandbox permissions inside the disposable container."
+        "The 18 pins a4527f81f6b6fb89fe17afb1075eb1fc14f87f29deebcfc9ea8b7ff3b47244e6 match 14 ARM64, 14 AMD64 and four all-architecture policy entries. All 32 advertised and downloaded digest multisets agree in scratch packages.log 6def99342288df427cac0211f71db52cabf6a5127e7be762056a946e08e234e5 including the two PG client dependencies. slim.log 2e628e12c9043d0fe68e73d12ef92b748e6710ca498c709a48d772d915241035 preserves the conflicting multiarch libc-bin attempt.",
+        "Inherited g7-dec16 and server-dec16 protocols require 52 cases per PG engine, actual receiver and durable counts, both overlays, pinned nine-service replay, write reconciliation, exact image binding, comparable four-leg ABBA measurements and separate staging evidence."
       ],
-      "deductions": "Low, −1. The signed index comparison is specified generally. dual.sh omits postgresql-client-common and postgresql-client-17 from apt-cache show although download.sh pins them. Capture both extra advertised hashes per applicable architecture alongside downloaded digests in the candidate evidence to make the full comparison independently repeatable."
+      "deductions": "Low, minus one. The dated collector meta.py bc92da84b9ba51a86807e505592f8cb133079b813132d02fe2e8f7d02c20d7b8 queries unversioned setuptools and wheel metadata and normalizes the whole name/version key. For repeat captures use the two recorded version URLs and normalize only names. The build selection is already unambiguous in the plan and frozen hashes."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "The issue-specific amendment supersedes only the earlier Python hold and keeps package targets and trial scope bounded. No live provider, exploit, production, merge or deployment action. Hosted CI and independent candidate, changed-evidence and publication reviews remain required. Mobile and auxiliary changes are outside this batch."
+        "Only the scoped plan and its evidence changed. The two-stage trial preserves the tested Admin/HTTPX pair, strict failure, earlier slowdown and pending SMS result. Re-review of changed selection, candidate, evidence, corrections and publication remains required. U9 spec lines 22-35 and the amendment keep external qualification separate. No approval for live operations, release, waiver, merge or PR while failing."
       ],
       "deductions": ""
     }
   ],
+  "score": 99,
+  "result": "approved",
+  "blockers": [],
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan requires comparing downloaded hashes with signed package evidence, but the initial policy capture covers the PostgreSQL metapackage without the two explicitly pinned client dependencies."
+    "summary": "The discovery script uses moving build-tool metadata URLs. The plan and stored metadata fix the actual versions and artifact digests, so the issue affects replay of discovery only."
   },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "758c588e87c7e741b31104dcc866bbafdca1756d2b1b12e9fa526805a798b3b8"
+      "sha256": "5de2676252a57bd0b44d4b0448809054b0d399118b9f36e300b4b8610a6c3b21"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",

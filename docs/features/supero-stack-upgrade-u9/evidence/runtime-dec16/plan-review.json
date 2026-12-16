@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "summary": "Independent reviewer /root/runtime_plan examined 03a722696893d2478e966b0a1a485a783fd2c694. High inherited release risks remain open for advisory applicability and strict G1, G3, staging, recovery, signed devices, identity, test providers and auxiliary coverage. Low replay finding in the metadata collector is detailed under testability. No unresolved packaging plan blocker. Git, file, manifest, archive and log comparisons only. No registry requests, installs, Docker, application imports, DB, scanner execution, CI or device tests. Score: 99/100 (30+25+20+14+10). Approved only for the scoped Step 5 amendment. Candidate and publication require independent review.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "U9 plan lines 89-91 link evidence/runtime-dec16/plan.md SHA-256 278fcf844f0bf18c1c7f3b7a978edd8105567e28febbeeb2fb42a9d89cf20ce0. Its parent is published 4fa31a824d049307d304b7ce2183d8f7a8145516 and contains master 4d8c1d06. Merged total c3f4f16a0b470d5af50511d0b0e6aff677f2af381b0e9f6268c5a47a73897b85 and phase b2f31d3c67573f2d81de49627b67f97a510ae0f22f09efc88f0dc3e4de7cd178 match the spec.",
+        "Recomputed the prior advisory member 08fc885ee0f8bcb2bc0d6abc53e208c3c813febb1807bb0a5540296d19341d6e from g7-dec16/advisory.tar.gz. It has 324 rows, 105 IDs, 113 High and three Critical dev-package rows. The same-DB multiset comparison separates builder, final image, bundled copies, missing packages and uncertain reachability.",
+        "Slim index b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d and scratch python3.json 6e46b0a2a334ee95ca3d4dd619bb217be6e640a1cf38e900648bac5312d6a579 match both manifest files by hash. ARM64 e0bb595313891cad45940c52ae89d65252cc0daee5f41948a36a9af19751bf74 and AMD64 fd698d23392d9b50163cb9b688dd99d3efeffbbfcc652804bbdf881ded8bb377 have separate execution and availability claims."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "metadata.json e2178f06faf3023b9cb5204d6a6ae18267702accd1de3e4d27eebd3cd9025584 has the exact 103 non-pip pins from g7-dec16/python-freeze.json and two additional builder tools. There are 123 file digests, 18 paired architecture selections and one source input for psycopg2. The plan keeps direct requirements, pip, ABI, distribution metadata and client contracts.",
+        "Compose lines 102-133, scripts/start-media.sh, backend/app/worker.py lines 51-87 and scripts/u6_rehearsal.py lines 209-245 and 321 identify Python entry points, store validation, process readiness and separate database clients. The plan preserves these plus native loading, TLS, timezones, Alembic and image processing. Existing API, data, notification and recovery contracts remain in force."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "Checked six input digests and 76 recorded observations in control-negatives.json 69263104ff6235ca2d7aa4a4b9e6709d15840fb6215c2469ef2fc2b1f4c24442 with zero parent attempts. U9 plan lines 5 and 13-17 and recovery.md require preconnection checks, local isolated contexts, label-checked ownership, private joined networking and preservation of mismatched resources.",
+        "scripts/u0_baseline.py lines 101-144 and 212-214 have an existing first-line guard. U6 uses stage directly. The amendment requires staging to bind the entire recipe and lock inputs, plus refusal of either substituted image, extra stage and stale inputs before build or freeze lookup. scripts/u9_freeze.py lines 36-70 must retain receipt validation. The plan requires inverse input hashes, live old/new/old writes and retention of the prior product on incompatibility."
+      ],
+      "deductions": ""
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "The 18 pins a4527f81f6b6fb89fe17afb1075eb1fc14f87f29deebcfc9ea8b7ff3b47244e6 match 14 ARM64, 14 AMD64 and four all-architecture policy entries. All 32 advertised and downloaded digest multisets agree in scratch packages.log 6def99342288df427cac0211f71db52cabf6a5127e7be762056a946e08e234e5 including the two PG client dependencies. slim.log 2e628e12c9043d0fe68e73d12ef92b748e6710ca498c709a48d772d915241035 preserves the conflicting multiarch libc-bin attempt.",
+        "Inherited g7-dec16 and server-dec16 protocols require 52 cases per PG engine, actual receiver and durable counts, both overlays, pinned nine-service replay, write reconciliation, exact image binding, comparable four-leg ABBA measurements and separate staging evidence."
+      ],
+      "deductions": "Low, minus one. The dated collector meta.py bc92da84b9ba51a86807e505592f8cb133079b813132d02fe2e8f7d02c20d7b8 queries unversioned setuptools and wheel metadata and normalizes the whole name/version key. For repeat captures use the two recorded version URLs and normalize only names. The build selection is already unambiguous in the plan and frozen hashes."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "Only the scoped plan and its evidence changed. The two-stage trial preserves the tested Admin/HTTPX pair, strict failure, earlier slowdown and pending SMS result. Re-review of changed selection, candidate, evidence, corrections and publication remains required. U9 spec lines 22-35 and the amendment keep external qualification separate. No approval for live operations, release, waiver, merge or PR while failing."
+      ],
+      "deductions": ""
+    }
+  ],
+  "score": 99,
+  "result": "approved",
+  "blockers": [],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The discovery script uses moving build-tool metadata URLs. The plan and stored metadata fix the actual versions and artifact digests, so the issue affects replay of discovery only."
+  },
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "5de2676252a57bd0b44d4b0448809054b0d399118b9f36e300b4b8610a6c3b21"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ]
+}
