@@ -140,7 +140,7 @@ def verification_user(*args, **kwargs):
 
 
 # U1 runs on the exact U0 baseline PostgreSQL and Redis images.
-PYTHON_IMAGE = 'python:3.15.2@sha256:05b4c03bc012030c217aa4bcdb7bcb67f24e99701bb3ec73b365d0dd0e1f4d2d'
+PYTHON_IMAGE = 'python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8'
 POSTGRES_IMAGE = 'postgres:12@sha256:2f2a8c2a7d10862e7fba2602e304523554f9df8244c632dafe2628ccb398fb5c'
 REDIS_IMAGE = 'redis:7@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738'
 
