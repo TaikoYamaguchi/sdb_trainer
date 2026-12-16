@@ -1,0 +1,16 @@
+{
+  "load-summary.json": "6d16101a2f64a7504eb334eaf35da174d43e34f3192bd924cf3c5acd77c04260",
+  "solo-after.json": "c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f",
+  "solo-before.json": "c7b85fb814fec59d006afcef7cf20ceb1c62e10d2a05bf91d7efe1ce98ba1c5f",
+  "solo-bindings.json": "5fc3bede284d3f344567c85004d0afae1f7c39106ad0d3b818ed12ffbaf412af",
+  "solo-load/1-baseline.json": "4d3a49bbee06ba02322eb34db4691fad5167df3354082d5fd9a98d2fec77257d",
+  "solo-load/2-candidate.json": "9298e99f4f9fb879433f4b56c5e66fb80e5ba7593eebf289496821bda5fdb91e",
+  "solo-load/3-candidate.json": "467cb7ce73b2caf429a93cf5282ceb618809f682436f98ef0e6735b71383baea",
+  "solo-load/4-baseline.json": "59960ded1bcae4b5f31b66e78652bc977d3f294c576a2e2af57f433166f0af85",
+  "solo-load/client-image.log": "c1c10ff436595d4ef0c80b306d2aced6a73ab3356cdaba3196b101e767bc8a15",
+  "solo-load/comparison.json": "7207586eeefbb41bf4c5ef62c0a4a23fc9e387c03e81a5af737c928a526765d8",
+  "solo-load/pg19.log": "1943d41c2e927a6ea78175676a8cc3e8592683b6ae54d4ad3e23600d5851ac6a",
+  "solo-run.py": "991ec3c38a89cebb7924a8d298e9ba25ebd02e9b483b2ecb71305c7713722394",
+  "solo.log": "25961537739ef9ebd2371aed1bbed945aad35c740bf626c637dfa4fe6275f52a",
+  "solo.py": "1e183165c44d3a9bd655976d4e0b451edb93fd160ad5e1c706bdc2ff8ecba2ff"
+}
