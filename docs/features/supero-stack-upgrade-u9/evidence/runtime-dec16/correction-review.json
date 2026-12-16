@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/runtime_replan examined 64a3433a0132fed5c3280eaafe0abae5e9acdd36. High inherited product failure on standalone kill remains open until corrected implementation and live replay. The corrected plan addresses that failure and the missing native features. Low replay-helper gap detailed under testability. No unresolved plan blocker. Read-only Git, file, package-log and archive checks. No Docker, registry, scanner, application, DB, device, CI or production execution. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved only for Step 5. G1, G3, remaining G7, identity, devices, provider, staging, operational recovery and auxiliary gates remain open.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "The corrected selection in evidence/runtime-dec16/plan.md 6a77174284e5fed3b6ca4b7a6fa94a389c2386cc1fb2c184e0c74459b15a331b supersedes the first runtime after overlay_qualification.py lines 110 and 115 invoked an external kill command. The rejection archive 5ecd14bdc8a05b7626910aacfd4298c6e6368efed599050a27a0fa89399edaf2 matched its 34 entries with exit 127, owned teardown, 53 findings and exactly one _tkinter load error among 138 libraries.",
+        "The proposed procps/libproc2-0 pair restores process utilities. Tcl/Tk, HarfBuzz and FriBidi with their dependencies target the four lost Pillow features. All 45 package/version pairs occur in the control inventory. Actual loading and worker recovery must still pass."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "Reviewed pins a4527f81f6b6fb89fe17afb1075eb1fc14f87f29deebcfc9ea8b7ff3b47244e6 and runtime-additions b91d26cd0cd7dd559c283c2314857451245392034cbd5dbe402e29f7b0692bab against the unchanged two-stage Python ABI, 103-package graph, PG tools and explicit G0 staging contract in scripts/u0_baseline.py. Both builder and final substitutions, extra stage, lock drift, runner substitutions and stale inputs remain negative cases.",
+        "G2, G5 and G6 retain both 52-case suites, old/current clients, backup and restore, post-write backout, supervised worker and receiver counts. No schema, wire or storage contract change."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "The amendment requires new G0 and fresh labelled projections, inspected empty engine before private profile reuse, uncertainty preservation, independent review and inverse of both packaging and freeze if incompatible.",
+        "The full G7/server protocols remain linked. ABBA and nine-service tests retain adverse observations and thresholds, with no field qualification from synthetic results or runtime package absence."
+      ],
+      "deductions": "None."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Independently matched package, version, CPU and decoded download filename to SHA-256 for all 32 plus 50 binary rows. packages.log 6def99342288df427cac0211f71db52cabf6a5127e7be762056a946e08e234e5 and closure.log c2ccd0794b0fab06db3c1f544438c79f4325aa371fba79b2aa2a732b82c658bb. Both architectures have the full selection.",
+        "The unmodified overlay, standalone kill version, tool dependencies, all 138 native loads, Pillow features and codecs give concrete acceptance checks."
+      ],
+      "deductions": "Low, minus one. check_packages.py compares hash sets independently of filenames. A permutation of downloaded hash labels would evade that helper. Bind each decoded filename to its expected package, version, architecture and hash for durable replay. The independent per-file comparison found no mismatch."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "The correction changes only the required runtime closure and its receipt. The outer U9 phase and G0–G7 requirements remain authoritative. Independent candidate, evidence, publication and actual CI checks remain mandatory. No release, production, merge or unrelated upgrades."
+      ],
+      "deductions": "None."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "b95effcd12dc338489e6b2f3d6ca655e36ae5fbaf20d64b6a11c755368dc27d3"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The package helper preserves full hash sets but omits the direct filename to digest check. All 82 concrete pairs matched separately."
+  }
+}

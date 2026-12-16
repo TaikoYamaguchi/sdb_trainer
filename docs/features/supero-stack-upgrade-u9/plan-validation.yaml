@@ -2,75 +2,74 @@
   "version": 1,
   "taskId": "supero-stack-upgrade-u9",
   "phaseId": "implementation_plan_validate",
-  "summary": "Independent reviewer /root/runtime_plan examined 03a722696893d2478e966b0a1a485a783fd2c694. High inherited release risks remain open for advisory applicability and strict G1, G3, staging, recovery, signed devices, identity, test providers and auxiliary coverage. Low replay finding in the metadata collector is detailed under testability. No unresolved packaging plan blocker. Git, file, manifest, archive and log comparisons only. No registry requests, installs, Docker, application imports, DB, scanner execution, CI or device tests. Score: 99/100 (30+25+20+14+10). Approved only for the scoped Step 5 amendment. Candidate and publication require independent review.",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent reviewer /root/runtime_replan examined 64a3433a0132fed5c3280eaafe0abae5e9acdd36. High inherited product failure on standalone kill remains open until corrected implementation and live replay. The corrected plan addresses that failure and the missing native features. Low replay-helper gap detailed under testability. No unresolved plan blocker. Read-only Git, file, package-log and archive checks. No Docker, registry, scanner, application, DB, device, CI or production execution. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved only for Step 5. G1, G3, remaining G7, identity, devices, provider, staging, operational recovery and auxiliary gates remain open.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "U9 plan lines 89-91 link evidence/runtime-dec16/plan.md SHA-256 278fcf844f0bf18c1c7f3b7a978edd8105567e28febbeeb2fb42a9d89cf20ce0. Its parent is published 4fa31a824d049307d304b7ce2183d8f7a8145516 and contains master 4d8c1d06. Merged total c3f4f16a0b470d5af50511d0b0e6aff677f2af381b0e9f6268c5a47a73897b85 and phase b2f31d3c67573f2d81de49627b67f97a510ae0f22f09efc88f0dc3e4de7cd178 match the spec.",
-        "Recomputed the prior advisory member 08fc885ee0f8bcb2bc0d6abc53e208c3c813febb1807bb0a5540296d19341d6e from g7-dec16/advisory.tar.gz. It has 324 rows, 105 IDs, 113 High and three Critical dev-package rows. The same-DB multiset comparison separates builder, final image, bundled copies, missing packages and uncertain reachability.",
-        "Slim index b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d and scratch python3.json 6e46b0a2a334ee95ca3d4dd619bb217be6e640a1cf38e900648bac5312d6a579 match both manifest files by hash. ARM64 e0bb595313891cad45940c52ae89d65252cc0daee5f41948a36a9af19751bf74 and AMD64 fd698d23392d9b50163cb9b688dd99d3efeffbbfcc652804bbdf881ded8bb377 have separate execution and availability claims."
+        "The corrected selection in evidence/runtime-dec16/plan.md 6a77174284e5fed3b6ca4b7a6fa94a389c2386cc1fb2c184e0c74459b15a331b supersedes the first runtime after overlay_qualification.py lines 110 and 115 invoked an external kill command. The rejection archive 5ecd14bdc8a05b7626910aacfd4298c6e6368efed599050a27a0fa89399edaf2 matched its 34 entries with exit 127, owned teardown, 53 findings and exactly one _tkinter load error among 138 libraries.",
+        "The proposed procps/libproc2-0 pair restores process utilities. Tcl/Tk, HarfBuzz and FriBidi with their dependencies target the four lost Pillow features. All 45 package/version pairs occur in the control inventory. Actual loading and worker recovery must still pass."
       ],
-      "deductions": ""
+      "deductions": "None."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "metadata.json e2178f06faf3023b9cb5204d6a6ae18267702accd1de3e4d27eebd3cd9025584 has the exact 103 non-pip pins from g7-dec16/python-freeze.json and two additional builder tools. There are 123 file digests, 18 paired architecture selections and one source input for psycopg2. The plan keeps direct requirements, pip, ABI, distribution metadata and client contracts.",
-        "Compose lines 102-133, scripts/start-media.sh, backend/app/worker.py lines 51-87 and scripts/u6_rehearsal.py lines 209-245 and 321 identify Python entry points, store validation, process readiness and separate database clients. The plan preserves these plus native loading, TLS, timezones, Alembic and image processing. Existing API, data, notification and recovery contracts remain in force."
+        "Reviewed pins a4527f81f6b6fb89fe17afb1075eb1fc14f87f29deebcfc9ea8b7ff3b47244e6 and runtime-additions b91d26cd0cd7dd559c283c2314857451245392034cbd5dbe402e29f7b0692bab against the unchanged two-stage Python ABI, 103-package graph, PG tools and explicit G0 staging contract in scripts/u0_baseline.py. Both builder and final substitutions, extra stage, lock drift, runner substitutions and stale inputs remain negative cases.",
+        "G2, G5 and G6 retain both 52-case suites, old/current clients, backup and restore, post-write backout, supervised worker and receiver counts. No schema, wire or storage contract change."
       ],
-      "deductions": ""
+      "deductions": "None."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Checked six input digests and 76 recorded observations in control-negatives.json 69263104ff6235ca2d7aa4a4b9e6709d15840fb6215c2469ef2fc2b1f4c24442 with zero parent attempts. U9 plan lines 5 and 13-17 and recovery.md require preconnection checks, local isolated contexts, label-checked ownership, private joined networking and preservation of mismatched resources.",
-        "scripts/u0_baseline.py lines 101-144 and 212-214 have an existing first-line guard. U6 uses stage directly. The amendment requires staging to bind the entire recipe and lock inputs, plus refusal of either substituted image, extra stage and stale inputs before build or freeze lookup. scripts/u9_freeze.py lines 36-70 must retain receipt validation. The plan requires inverse input hashes, live old/new/old writes and retention of the prior product on incompatibility."
+        "The amendment requires new G0 and fresh labelled projections, inspected empty engine before private profile reuse, uncertainty preservation, independent review and inverse of both packaging and freeze if incompatible.",
+        "The full G7/server protocols remain linked. ABBA and nine-service tests retain adverse observations and thresholds, with no field qualification from synthetic results or runtime package absence."
       ],
-      "deductions": ""
+      "deductions": "None."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "The 18 pins a4527f81f6b6fb89fe17afb1075eb1fc14f87f29deebcfc9ea8b7ff3b47244e6 match 14 ARM64, 14 AMD64 and four all-architecture policy entries. All 32 advertised and downloaded digest multisets agree in scratch packages.log 6def99342288df427cac0211f71db52cabf6a5127e7be762056a946e08e234e5 including the two PG client dependencies. slim.log 2e628e12c9043d0fe68e73d12ef92b748e6710ca498c709a48d772d915241035 preserves the conflicting multiarch libc-bin attempt.",
-        "Inherited g7-dec16 and server-dec16 protocols require 52 cases per PG engine, actual receiver and durable counts, both overlays, pinned nine-service replay, write reconciliation, exact image binding, comparable four-leg ABBA measurements and separate staging evidence."
+        "Independently matched package, version, CPU and decoded download filename to SHA-256 for all 32 plus 50 binary rows. packages.log 6def99342288df427cac0211f71db52cabf6a5127e7be762056a946e08e234e5 and closure.log c2ccd0794b0fab06db3c1f544438c79f4325aa371fba79b2aa2a732b82c658bb. Both architectures have the full selection.",
+        "The unmodified overlay, standalone kill version, tool dependencies, all 138 native loads, Pillow features and codecs give concrete acceptance checks."
       ],
-      "deductions": "Low, minus one. The dated collector meta.py bc92da84b9ba51a86807e505592f8cb133079b813132d02fe2e8f7d02c20d7b8 queries unversioned setuptools and wheel metadata and normalizes the whole name/version key. For repeat captures use the two recorded version URLs and normalize only names. The build selection is already unambiguous in the plan and frozen hashes."
+      "deductions": "Low, minus one. check_packages.py compares hash sets independently of filenames. A permutation of downloaded hash labels would evade that helper. Bind each decoded filename to its expected package, version, architecture and hash for durable replay. The independent per-file comparison found no mismatch."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Only the scoped plan and its evidence changed. The two-stage trial preserves the tested Admin/HTTPX pair, strict failure, earlier slowdown and pending SMS result. Re-review of changed selection, candidate, evidence, corrections and publication remains required. U9 spec lines 22-35 and the amendment keep external qualification separate. No approval for live operations, release, waiver, merge or PR while failing."
+        "The correction changes only the required runtime closure and its receipt. The outer U9 phase and G0–G7 requirements remain authoritative. Independent candidate, evidence, publication and actual CI checks remain mandatory. No release, production, merge or unrelated upgrades."
       ],
-      "deductions": ""
+      "deductions": "None."
     }
   ],
-  "score": 99,
-  "result": "approved",
-  "blockers": [],
-  "cause": {
-    "category": "artifact_quality_issue",
-    "confidence": "high",
-    "summary": "The discovery script uses moving build-tool metadata URLs. The plan and stored metadata fix the actual versions and artifact digests, so the issue affects replay of discovery only."
-  },
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "5de2676252a57bd0b44d4b0448809054b0d399118b9f36e300b4b8610a6c3b21"
+      "sha256": "b95effcd12dc338489e6b2f3d6ca655e36ae5fbaf20d64b6a11c755368dc27d3"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
       "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
     }
-  ]
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The package helper preserves full hash sets but omits the direct filename to digest check. All 82 concrete pairs matched separately."
+  }
 }
