@@ -316,8 +316,11 @@ class _MyFlexibleSpaceBarState extends State<myFlexibleSpaceBar> {
           final double opacity = settings.toolbarOpacity;
           if (opacity > 0.0) {
             TextStyle titleStyle = theme.primaryTextTheme.titleLarge!;
+            final color = titleStyle.color!;
+            // Keep the original 8-bit rounding and debug range check.
+            assert(opacity >= 0.0 && opacity <= 1.0);
             titleStyle = titleStyle.copyWith(
-              color: titleStyle.color!.withOpacity(opacity),
+              color: color.withAlpha((255.0 * opacity).round()),
             );
             final bool effectiveCenterTitle = _getEffectiveCenterTitle(theme);
             final EdgeInsetsGeometry padding =
