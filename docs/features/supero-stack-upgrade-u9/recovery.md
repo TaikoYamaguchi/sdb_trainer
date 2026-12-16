@@ -1,5 +1,14 @@
 # Qualification and rollback handoff
 
+## December 16 runtime packaging backout
+
+The [runtime comparison](evidence/runtime-dec16/result.md) pairs product dadd1fd78577f9d4e2e015b1a7797dc67cf52181 with the measured freeze at 90758fa8fca0e43c7005947bedbdf5e7249134d1. Preserve the original archive and Python inventory before any rehearsal. The inverse in [graph.tar.gz](evidence/runtime-dec16/graph.tar.gz) was tested only in scratch.
+
+1. Stop new writes and producers. Record accepted writes, attachment hashes, broker state, intent slots and receiver acknowledgements. Drain active, delayed and unacknowledged work. If the queue is ambiguous, keep it fenced and reconcile against the durable ledger before retrying. Never reset attempt budgets or replay possible accepts blindly.
+2. Check and apply the reverse diff from 4fa31a824d049307d304b7ce2183d8f7a8145516 to 90758fa8 for exactly the seven packaging paths in inverse.py. This restores backend/Dockerfile, scripts/u0_baseline.py, scripts/u9_freeze.py and scripts/tests/test_u9_freeze.py and removes the added backend/.dockerignore, build.lock and runtime.lock. Verify restored bytes, [previous inventory](evidence/g7-dec16/python-freeze.json) and the original five refusal tests. Keep all historical reports. No migration is part of this change.
+3. In the isolated fixture, restore the fresh full-image archive with SHA-256 6c169bb0006279b3e57d3d702295dd217b2a2f147cd174a75e8bd60574391f8c and ARM64 manifest daa4bc09a5fec432c8bd24103ba860f95d4c3bb2b89fca98fa701c60765ff90d. Match config, layers and inventory for both API and worker. The earlier published scan used a separate manifest beginning 948a485f. These synthetic artifacts contain test substitutions. They are unsuitable for production.
+4. Recheck readiness, historical and current reads and writes, media, all acknowledged rows and queue counts before lifting a fixture fence. Stop for any missing write, inconsistent digest or unexplained receiver event. Consult the [fresh API backout](evidence/runtime-dec16/replay-review.md) and the database recovery procedure below. A real cutover still needs authorized targets, independently demonstrated recovery limits and a separate current decision.
+
 ## Reproduce the isolated run
 
 Use an empty issue projection under PJ, Linux ARM64 containers and generated records. Retain the source revision, file hashes, platform and per-command exit code for each run. The app projections replace service configuration and URLs with fixture values. The server projection stages approved Python sources, substitutes test signing material and disables SMS. The test Docker builds access public package registries during installation. Runtime clients and services use run-owned internal networks.
