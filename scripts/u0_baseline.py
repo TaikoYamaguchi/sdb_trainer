@@ -102,7 +102,7 @@ def validate_config(env):
 BUILDER_IMAGE = 'python:3.15.3@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8'
 PYTHON_IMAGE = 'python:3.15.3-slim-trixie@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d'
 BUILD_INPUTS = {
-    'Dockerfile': '798828fecd1fa6053c782fd6c126acd9f9afcbbe4995bbe3a6ba242dffa39ff2',
+    'Dockerfile': '3b4f9b259e60a6405ece50387a7f654bb75ccb14b24ee34a45b21ae00b48d522',
     '.dockerignore': '3c20d7bc4365acc99895eb9050b76e062c3c8a95e613f89826d0a679956ecf52',
     'build.lock': '5301a1816c6053a5b3c45a01adfa8ed7f35a5520492509ea2f71605cec501c1f',
     'runtime.lock': 'f9eb4b76ef1deacb5c02b09ecd5d5d81d1b7bd72d2fdf83925babc068962f8d3',
