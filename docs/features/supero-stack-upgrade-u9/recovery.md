@@ -1,5 +1,11 @@
 # Qualification and rollback handoff
 
+## December 16 rehearsal backout
+
+This correction affects the synthetic ELK writer only. Stop the rehearsal, retain its receipt and verify removal by ID and label. Preserve resources with uncertain ownership. There is no application, data, image or production configuration change to reverse.
+
+The [inverse check](evidence/nginx-dec16/commands.md) used a disposable directory containing the six script files at 11ce2144599bae7b4d7dfe2c1b0375333508e057. Apply only the reversed scripts diff from 7494d8d1115cc61dd9e1cae330139cc8a3eebbe8 to that test revision, checking it first. The rehearsal restored all five original file hashes and removed the added test in scratch. Preserve both sets of evidence and the branch history. The old harness can race startup and lose the transport result. A backout restores that limitation. Never replay the measured request against the same log segment to compensate for a failed attempt. Use a new owned project and repeat G0 and the entire affected journey.
+
 ## December 16 builder backout
 
 The [slim builder](evidence/builder-dec16/result.md) replaces the build stage only. Pair ad1c20579772b15b1830334ee8832552a624a09d with 13a9cc81b45411d12b58b2e7cc293e1b79a0b81d. For this change the previous runtime is already slim. The older runtime packaging backout below is a different operation.
