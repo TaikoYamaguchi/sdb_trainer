@@ -1,0 +1,542 @@
+{
+  "cache-rev": {
+    "id": 49678593022,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "6ae53fe1ddb224182df9762ee8337d151a48a3b9",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49678593022",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153021500128,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-15T23:56:18Z",
+            "completed_at": "2026-12-16T00:09:21Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49678593022/job/153021500128",
+            "runner_name": "GitHub Actions 1000000309",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "failure"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 36638,
+              "sha256": "77314408fba9be62dd88cbac5f7e8b8b1282a8710fe47806557e48d2c00a9e20"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16945776101,
+        "name": "sqlite-recovery",
+        "archive_sha256": "fffefc67d52fd1f6757211ba155ac69e20202b17347309992191da6faee9d828",
+        "bytes": 2852,
+        "members": {
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "ba1c7dea39827689a008692cdba2f9bf847023405e590a3c0c60062c4f0adb70",
+          "previous.git": "55de1ba22247b56b7b1708612afaf5b65a6ba28106f5199af52f766655fa0c36",
+          "previous.signer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "probe.sha256": "84f80a8fb7a473303980334fbf220201a2739e947bbadd44225b157e4c3698c4",
+          "sdk.txt": "2668c3f27fd2b9bfbe198328a33760103c9dd3bf20fd485fb100378f73a09e7f"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "dfd15114714d66dd5a43345fa9af05034d5341f2a16d4ef5ef59bd8a13320656",
+      "cache_build.sh": "75151d49fbccae3675047f80b08a2001b3a8025d203c596c941ca9c47887e186"
+    },
+    "failure": [
+      [
+        "Build two synthetic cache clients with a disposable signer",
+        "completed",
+        "failure"
+      ]
+    ]
+  },
+  "cache-r2": {
+    "id": 49678861853,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "0466478b0c3bf3b8328d44a4eb918fa093053f2a",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49678861853",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153022454976,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-15T23:58:05Z",
+            "completed_at": "2026-12-16T00:11:13Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49678861853/job/153022454976",
+            "runner_name": "GitHub Actions 1000000311",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "failure"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 35806,
+              "sha256": "08e6f6cac528e7adaf6bc678c4725b92ef24e33f5393b373e2f48b4176d8b933"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16946287610,
+        "name": "sqlite-recovery",
+        "archive_sha256": "3e114c3199a870620345d67b4a2d7833f43f049bb44e9719f47c6aaf2b69d165",
+        "bytes": 2871,
+        "members": {
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "5f0bfe3449611088801781a8c68b098eeb10b9d21a10efd3a0ad0bbf7da0644d",
+          "previous.git": "55de1ba22247b56b7b1708612afaf5b65a6ba28106f5199af52f766655fa0c36",
+          "previous.signer": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "probe.sha256": "372fe8b46788373ac7bf3cbe391acbde888711446621ef05fa705e4ac9984a0e",
+          "sdk.txt": "3084aebc3736555e807bea6298b768e7165c9e9ad6599716f746a457f14dd99a"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "7df98af08ec9efca398bb78aac06a2e8dbb1aa7177fb45d0b909af90a5732b3d",
+      "cache_build.sh": "75151d49fbccae3675047f80b08a2001b3a8025d203c596c941ca9c47887e186"
+    },
+    "failure": [
+      [
+        "Build two synthetic cache clients with a disposable signer",
+        "completed",
+        "failure"
+      ]
+    ]
+  },
+  "cache-r3": {
+    "id": 49680822010,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "78e3f9d1b1de0049a0365587d67951821a0f9d23",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49680822010",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153029337476,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-16T00:10:15Z",
+            "completed_at": "2026-12-16T00:25:53Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49680822010/job/153029337476",
+            "runner_name": "GitHub Actions 1000000312",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "failure"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 42519,
+              "sha256": "70ffe4f1824e182017ec65b8ddfcaa762112be42772dc6ac0dd32dd39843de28"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16945913075,
+        "name": "sqlite-recovery",
+        "archive_sha256": "45be4f7e58a4a015fde8abb156779e914d5305886c672d7c2c540ee21b7a0903",
+        "bytes": 5715,
+        "members": {
+          "candidate.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "candidate.git": "b0de70d5479f3046de8eb536aea9153ece2304e624e322313e100d20ca615c25",
+          "candidate.cert": "debed50d7cf4f8a826d5a1d2bffd5f72b77253b4a63b773924a1db16ede4ffba",
+          "candidate.signer": "ffd0218cf358ef826f87fa67b179a9ec435f31eb3d91ef0603b2d62180cb7f6a",
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "ec2623e0cc93319f9d25db733740e0a56dcd4b6f75870c6ec20c46df7835dde7",
+          "previous.git": "55de1ba22247b56b7b1708612afaf5b65a6ba28106f5199af52f766655fa0c36",
+          "previous.inputs": "348e9dc1c30e25fd2fe0a2fd1e7656bf7d30205f9804f56ccdc343ba5e35f76f",
+          "previous.sha256": "8e3f7c471167fbc3fb9b34f421713242a1129662ab3c1b1e688c86d5e5deed83",
+          "previous.signer": "8899067e52f18b66111560945847612ec8f529152f0ebaee0613c19565d68fba",
+          "probe.sha256": "3852d7265840b5f454e671d2aa21929bc0eab766408c87bb2bf4b13c02b9daad",
+          "sdk.txt": "405b1f2568c3ba25834d3cf415eff46e047a3ebfe53b3a3bb141712062a6d2bd"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "7df98af08ec9efca398bb78aac06a2e8dbb1aa7177fb45d0b909af90a5732b3d",
+      "cache_build.sh": "1b774b77285678e69215693d5ed5960df0eed6c240c5c619b7acc739e08120e8"
+    },
+    "failure": [
+      [
+        "Build two synthetic cache clients with a disposable signer",
+        "completed",
+        "failure"
+      ]
+    ]
+  },
+  "cache-r4": {
+    "id": 49681130235,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "637674373809f2fecb193fc07fd681dd473f0d0f",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49681130235",
+    "status": "completed",
+    "conclusion": "failure",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153030424016,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "failure",
+            "started_at": "2026-12-16T00:12:12Z",
+            "completed_at": "2026-12-16T00:30:09Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49681130235/job/153030424016",
+            "runner_name": "GitHub Actions 1000000316",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "failure"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "skipped"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 41116,
+              "sha256": "30fa3aa29b8d16b151d5677f6fa1e6c1a80ba850a00da205a5bd2e60cfe543de"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16947409134,
+        "name": "sqlite-recovery",
+        "archive_sha256": "b86f45d43058c0a3254c69f19c2e87d759f914ee0b88eb8d11d60a9ecfeaebf9",
+        "bytes": 5454,
+        "members": {
+          "candidate.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "candidate.cert": "a1200072dccfb6918e71d70136b1734544ae010ddd8bcdbe5c1cfcac4179c81f",
+          "candidate.git": "21c5074d7d7b659f37df2960e44d60448f7d424c152aa06a48dfd06c28dd5c32",
+          "candidate.signer": "5eddcd90828ca6d287a6951b29d0455327f9dc0a16d09e90850431939514bcb2",
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "1a9ca2c67e3c99852f2940e3a106cbd58adb361ba4f12f47a2bd12fe2a17aa92",
+          "previous.git": "55de1ba22247b56b7b1708612afaf5b65a6ba28106f5199af52f766655fa0c36",
+          "previous.inputs": "348e9dc1c30e25fd2fe0a2fd1e7656bf7d30205f9804f56ccdc343ba5e35f76f",
+          "previous.sha256": "55304300ee8dc9a42e0e0a05a83258824352e4602b33a4d5cf4d27b1cb323209",
+          "previous.signer": "e34f5d781268cc2bc7f3577b595ace879b7ad3fb8f9f3b7bf30d92c22bc9442e",
+          "probe.sha256": "29da9319c8982873ca3ac19efb0a6fbec479eb712b48be2be3fc7b3212c6e82c",
+          "sdk.txt": "a8592b2e6cb57a9f7315b63fe9d363d5b08f3250785ccaee91160f7f72a48083"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "5e190b66cd990e12a41519834e3ef0a39a1b9ae8e89f9f4af19b8b93da16ca1d",
+      "cache_build.sh": "1b774b77285678e69215693d5ed5960df0eed6c240c5c619b7acc739e08120e8"
+    },
+    "failure": [
+      [
+        "Build two synthetic cache clients with a disposable signer",
+        "completed",
+        "failure"
+      ]
+    ]
+  },
+  "cache-r5": {
+    "id": 49683577964,
+    "name": "Supero U9 SQLite recovery",
+    "head_sha": "dd0f49015479cc42510df47c970693f65ea19bf7",
+    "head_branch": "agent/issue-14-supero-u9",
+    "path": ".github/workflows/supero-u9-cache.yml",
+    "run_attempt": 1,
+    "event": "push",
+    "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49683577964",
+    "status": "completed",
+    "conclusion": "success",
+    "attempts": [
+      {
+        "number": 1,
+        "jobs": [
+          {
+            "id": 153038987831,
+            "name": "cache",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-16T00:27:48Z",
+            "completed_at": "2026-12-16T00:45:52Z",
+            "html_url": "https://github.com/TaikoYamaguchi/sdb_trainer/actions/runs/49683577964/job/153038987831",
+            "runner_name": "GitHub Actions 1000000318",
+            "steps": [
+              [
+                "Set up job",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Build two synthetic cache clients with a disposable signer",
+                "completed",
+                "success"
+              ],
+              [
+                "Replace, restore and cold launch in a route-less guest",
+                "completed",
+                "success"
+              ],
+              [
+                "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+                "completed",
+                "success"
+              ],
+              [
+                "Post Run actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9",
+                "completed",
+                "success"
+              ],
+              [
+                "Complete job",
+                "completed",
+                "success"
+              ]
+            ],
+            "log": {
+              "bytes": 98683,
+              "sha256": "5814e6727185360b84572d3f1be32bd9fc5528cc22cdae0f7be39220d3ceae30"
+            }
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 16949300056,
+        "name": "sqlite-recovery",
+        "archive_sha256": "9819d00d2491e6a5b786758b9da6902b45b931749126b8c71d27fa9b9b8732d3",
+        "bytes": 7581,
+        "members": {
+          "candidate.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "candidate.cert": "9213a4052736ca2f0ef2bd34143267bc2aa2aa95047c05c6f5f8620992325b51",
+          "candidate.git": "98d9096b9f10dfb7fb8e70e1b9e09869fd9f13fd99b7264ecf83ef436ddde1f5",
+          "candidate.inputs": "0a3a1e12e8755ab0e1f798b8e523cb5c3910c9ff1a7d2cb9ec9c0f65e245d87f",
+          "candidate.sha256": "18bf31b6e395fb4565c8b967ce71541c4934d1cc041e00037cec07cbf0ae7c79",
+          "candidate.signer": "6fd136170c07a425b9a05750826ec8cb89e322406be27433ed10c09e9cb4f497",
+          "completed.txt": "b423d76b0af17189311e648d1d13f5bca83c9f2b081ef8886e06f896cda822af",
+          "phase-0.txt": "d9e03596c095991217b0600407c1279f0da6266bfea5243920bb1bc9538ca743",
+          "phase-1.txt": "0f0a74d4ecd9d735bc68bf559a92739443a478f1c1a7cd3d24825e023d304a0d",
+          "phase-2.txt": "67215b5309e926ff380000d4461a90580dc90e1b2e027230e617b51883b7019d",
+          "phase-3.txt": "1b226b369bcfe27aed50892c5b6c7c7a49813ab00a2ef0062a71d52d5c072e5c",
+          "previous.badging": "c240f6fb9cf30a7d88f097e92c06b2fa4dd72f1a04c741a3df5eb4400f00f458",
+          "previous.cert": "9213a4052736ca2f0ef2bd34143267bc2aa2aa95047c05c6f5f8620992325b51",
+          "previous.git": "55de1ba22247b56b7b1708612afaf5b65a6ba28106f5199af52f766655fa0c36",
+          "previous.inputs": "348e9dc1c30e25fd2fe0a2fd1e7656bf7d30205f9804f56ccdc343ba5e35f76f",
+          "previous.sha256": "683e2d228f4c2eacde47718e3141c200a39178e97e2d5e04998b9fb3ba2cac88",
+          "previous.signer": "6fd136170c07a425b9a05750826ec8cb89e322406be27433ed10c09e9cb4f497",
+          "probe.sha256": "0e5e13c5eaa39d7d575966db96bd1503bfa5b3aca1c231d1edd0ab0aea27c3c3",
+          "sdk.txt": "4a111b7bde8845b4649c34baa56d637cead77ecaae72812b17e96096e586b144"
+        }
+      }
+    ],
+    "workflow_sha256": "6e1605e4ae956c8b6cf22bbf9a19408fdfee9dd609f26bac38b4e44f398141a2",
+    "inputs": {
+      "cache_probe.dart": "7b171c982946b8d5eb6135379910631fd4ca35f11b22f1be013c6344e8aa56fa",
+      "cache_device.sh": "5e190b66cd990e12a41519834e3ef0a39a1b9ae8e89f9f4af19b8b93da16ca1d",
+      "cache_build.sh": "6000ecaadee6e0c28a9184f30cf59432d6edaa15eafaf141834b84f6031df04a"
+    },
+    "observations": [
+      {
+        "uid": "10130",
+        "pid": "2256",
+        "apk": "cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f",
+        "record": "U9_SQLITE PASS 0 previous 2256 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2256 apk=cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2393",
+        "apk": "2548b21817b716e9c5e792028c3ce286ea25cecd62a2955c3c977ce3b3413260",
+        "record": "U9_SQLITE SQL 1 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 1 candidate 2393 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2393 apk=2548b21817b716e9c5e792028c3ce286ea25cecd62a2955c3c977ce3b3413260\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2506",
+        "apk": "cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f",
+        "record": "U9_SQLITE SQL 2 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 2 previous 2506 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2506 apk=cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f\n"
+      },
+      {
+        "uid": "10130",
+        "pid": "2599",
+        "apk": "cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f",
+        "record": "U9_SQLITE SQL 3 _id,url,relativePath,eTag,validTill,touched,key,length [[\"cacheObjectkey\",0,[\"key\"]]] [\"raw END\",\"after raw END\",\"batch END\",\"after batch END\",\"raw END TRANSACTION\",\"after raw END TRANSACTION\",\"batch END TRANSACTION\",\"after batch END TRANSACTION\",\"serial 0\",\"serial 1\",\"serial 2\"] 41:legacy:null 42:new:3 1:edited:6\nU9_SQLITE PASS 3 previous 2599 fresh=[]\npackage:com.tk_lck.supero uid:10130 pid=2599 apk=cbd3231a0725df2b6fc7d5247739a1dcc78e8cf3e8a1766f44c1ce55825a5a4f\n"
+      }
+    ],
+    "signer": "9cac694c52d986bc71b5f3d59c1611b50e2341ae04e123dbfdbda33c18136518"
+  }
+}
