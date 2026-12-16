@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "taskId": "supero-stack-upgrade-u9",
+  "phaseId": "implementation_plan_validate",
+  "result": "approved",
+  "score": 99,
+  "blockers": [],
+  "summary": "Independent session /root/uv_plan reviewed issue 14 at d13435b1188fee7549575f6ba817f6a2ac5e2761. No blockers or medium findings. Low test detail on the timestamp-only reload trigger, addressed by recording an increasing mtime, unchanged bytes and distinct child observations. Checked plans, source, both local wheel selectors and recorded controls. No network refetch, app, database, Docker, CI or device execution in this review. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for this Uvicorn comparison only. Independent product and evidence review, correction review, hosted CI and remote verification remain required. All field and qualification blockers remain.",
+  "dimensions": [
+    {
+      "name": "correctness",
+      "earned": 30,
+      "max": 30,
+      "evidence": [
+        "U9 plan.md lines 121–123 link evidence/uvicorn-dec16/plan.md SHA-256 d7e5aa3be8a29b666ea4e73c76b1ae312a459b92bb9c5da74958a3e1e5c1e0b0. Lines 5–7 match backend/requirements.txt:14, runtime.lock:101 and scripts/u0_baseline.py:108–109. The control input hashes are 86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793 and f9eb4b76ef1deacb5c02b09ecd5d5d81d1b7bd72d2fdf83925babc068962f8d3.",
+        "Verified the wheel bytes against registry.json 87ce88c21bdfd31bf1c920a347e9f8d10b1b6745d809eb86d6a3c530f2a233c1. The 0.58.0 wheel 438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e adds zttp and zuvloop precedence in protocols/http/auto.py and loops/auto.py. Neither optional package nor httptools or uvloop is locked. h11 0.16.0 is locked at line 41. All 26 recorded direct entries differ from published versions only for HTTPX and Uvicorn."
+      ],
+      "deductions": "Full credit. The exact lock and checksum edits preserve base image and hash enforcement, and both selectors have a live observation oracle."
+    },
+    {
+      "name": "contracts",
+      "earned": 25,
+      "max": 25,
+      "evidence": [
+        "docker-compose.yml:126–144 and backend/app/main.py:202 (file SHA-256 a6d437b89857681ade541afdff27ae92d63db8928a4f1375ef9e3aa63e3aa6e0) use python app/main.py with reload, auto HTTP and loop, and port 8888. The live observer must cover serving children on both images.",
+        "U9 spec.md:23–28 and amended plan items 2–4 retain old and fresh clients, PG12 and PG19 wire, post-write backout, bounded retries and the Nginx to receiver journey. scripts/u9_freeze.py:33–68 and scripts/tests/test_u9_freeze.py:26–96 require coordinated receipt and test path rebinding."
+      ],
+      "deductions": "Full credit. The plan separates instrumented service behavior, uninstrumented overlays, client reconciliation and actual receiver counts. No new schema, API or storage decisions apply."
+    },
+    {
+      "name": "failure_handling",
+      "earned": 20,
+      "max": 20,
+      "evidence": [
+        "Independent read of control-negatives.json 146fbd4b5f3328933f6390bbb0f232815917e1b0efc7e4b246aba5bce3ff7981 verified 76 members including 75 refusals and zero parent connection or Docker attempts. Amended plan items 2–5 retain positive target checks, owned teardown, correction or restoration and independent review.",
+        "recovery.md builder backout and Nginx rehearsal sections retain write fencing, intent budgets, data reconciliation and ownership checks. The amendment requires inversion against the current predecessor tree and keeps strict HTTPX 0.29.0 separate from the 7.8.0 / 0.28.1 engineering pair."
+      ],
+      "deductions": "Full credit. Preconnection guards, lifecycle, failed compatibility, stale freeze and rollback criteria remain enforceable."
+    },
+    {
+      "name": "testability",
+      "earned": 14,
+      "max": 15,
+      "evidence": [
+        "Low. Item 3 specifies a timestamp-only change. In both wheels supervisors/statreload.py establishes a first observation and checks mtime > old_time. An equal or older timestamp can miss the trigger. Record a strictly increasing watched .py timestamp with identical content digest, and capture the same parent plus distinct serving children across the reload.",
+        "control.json 2e7f2c11a61fc6dbfc1a2ece065afa9180cd62a77c4642726bb1a02b250e142d contains identical sets of 52 unique IDs for both collection and execution on both engines, zero exits, positive DDL checks and cleanup. Items 2–4 specify matched 100 warmup and 300 measured samples per ABBA leg, pooled and pair comparisons, and image binding."
+      ],
+      "deductions": "One point deducted for a reload trigger detail. The required distinct serving processes and live request observations already prevent a false pass."
+    },
+    {
+      "name": "scope",
+      "earned": 10,
+      "max": 10,
+      "evidence": [
+        "The merged total and phase hashes match U9 spec.md:9. Only U9 plan and control evidence changed since 09bb41d60af47affbb05bd1a5e7810ca62cdc190. Amendment item 5 keeps CI failure visible and retains G1, G3, G7, physical, signing, provider, identity, G5, operational and auxiliary gates. No device retry or release authority."
+      ],
+      "deductions": "Full credit. The change is a bounded backend comparison with no workflow, mobile or field expansion."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/plan.md",
+      "sha256": "c68fac16baee8a45ab289351d0e108f70408a0ae3de3a073700d6d93de16ed6d"
+    },
+    {
+      "path": "docs/features/supero-stack-upgrade-u9/spec.md",
+      "sha256": "d79f55effde0ceb83cce72f0604232567b241ec2d6e6fe07937a6108efe8720f"
+    }
+  ],
+  "cause": {
+    "category": "artifact_quality_issue",
+    "confidence": "high",
+    "summary": "The timestamp-only trigger in item 3 does not specify the increasing mtime required by both StatReload implementations. The existing requirement for a real reload and distinct serving processes rules out a false pass."
+  }
+}

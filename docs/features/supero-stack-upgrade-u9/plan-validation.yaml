@@ -5,63 +5,62 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Independent session /root/cpu_plan reviewed issue 14 at daf19f6a678b431d6bc938e5d4cfa9264e336ed0. No blocker or medium finding. Low test specificity for a malformed first sample followed by a valid second sample. The plan already requires both to be valid. Check this mixed case explicitly during implementation. Independently reproduced both decimal errors and all 750 rejects and matched the prior log. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for the bounded CPU correction only. Exact candidate, tests and inverse require separate review before the one allowed fixture push. No simulator, hosted binary, CI, backend or product execution in this review. Prior hosted cause and U3 disposal remain unknown. All field, qualification and release blockers remain.",
+  "summary": "Independent session /root/uv_plan reviewed issue 14 at d13435b1188fee7549575f6ba817f6a2ac5e2761. No blockers or medium findings. Low test detail on the timestamp-only reload trigger, addressed by recording an increasing mtime, unchanged bytes and distinct child observations. Checked plans, source, both local wheel selectors and recorded controls. No network refetch, app, database, Docker, CI or device execution in this review. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for this Uvicorn comparison only. Independent product and evidence review, correction review, hosted CI and remote verification remain required. All field and qualification blockers remain.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "U9 plan.md line 119 links cpu-dec16/plan.md SHA-256 9a9c1bf401d195c556949c97d9fc804b8322dc6a44b274478faad1ad16b7f6bc and control.md 6e2db279b6435571e6f30fe53097f7907b68394a04b91e728ee996bf5b45c256. Apple globalstats.c lines 307–360, SHA-256 a65d8b0a5863d7e2282becd7aae80241babe706fdbaefda56d82fa91e941afee, divides twice and prints the fractional integer without padding. The three floors lose less than three hundredths combined. A nonzero tenths reinterpretation adds at least nine hundredths, outside 9998–10000.",
-        "Ran unchanged device.py lines 81–90 SHA-256 25e05e46bc429a350c5448ce1e86f35e2e8b048a8b9e7310b6a267467ccf924b in memory. Both examples raised invalid CPU totals despite decoded sums of 9998 and 9999. Independent quotient and remainder generation reproduced 250 rejects for each of 1501, 1601 and 1801 rows. Across all 4903 rows the integer threshold of 4000 agreed with 5 times idle ticks >= 2 times total ticks."
+        "U9 plan.md lines 121–123 link evidence/uvicorn-dec16/plan.md SHA-256 d7e5aa3be8a29b666ea4e73c76b1ae312a459b92bb9c5da74958a3e1e5c1e0b0. Lines 5–7 match backend/requirements.txt:14, runtime.lock:101 and scripts/u0_baseline.py:108–109. The control input hashes are 86152a89d532fcc5224ae1ec421cb0cb4b015485d66d3a9788c879ee35c62793 and f9eb4b76ef1deacb5c02b09ecd5d5d81d1b7bd72d2fdf83925babc068962f8d3.",
+        "Verified the wheel bytes against registry.json 87ce88c21bdfd31bf1c920a347e9f8d10b1b6745d809eb86d6a3c530f2a233c1. The 0.58.0 wheel 438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e adds zttp and zuvloop precedence in protocols/http/auto.py and loops/auto.py. Neither optional package nor httptools or uvloop is locked. h11 0.16.0 is locked at line 41. All 26 recorded direct entries differ from published versions only for HTTPX and Uvicorn."
       ],
-      "deductions": "None. The amendment specifies an exact fail-closed total and threshold backed by source and deterministic controls."
+      "deductions": "Full credit. The exact lock and checksum edits preserve base image and hash enforcement, and both selectors have a live observation oracle."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "Workflow supero-u9-storage.yml SHA-256 43cdbf3b9719787173b0bb3e850de91752740c41e11d257683d37b2de7d29605 limits the trigger to the issue branch and paths. Its hosted first-attempt VM verifies event SHA and builds before device.py. Amendment items 1 and 2 retain idle_pct units, the measured interval and all non-CPU checks in sample and preflight at lines 93–141.",
-        "device.py lines 170–209 require two fresh receipts, distinct processes, owner checks, shutdown and absence. The preserved simulator.dart lines 21–78 SHA-256 eacd5da5297f7f46a89cb0f3e18688d531e53e4ba6e79c4ecd95a53c56b522d8 enforce empty keys, cold readback, revoked restore without verification, pair removal, activation, logout and retained settings. No storage schema or app API changes apply."
+        "docker-compose.yml:126–144 and backend/app/main.py:202 (file SHA-256 a6d437b89857681ade541afdff27ae92d63db8928a4f1375ef9e3aa63e3aa6e0) use python app/main.py with reload, auto HTTP and loop, and port 8888. The live observer must cover serving children on both images.",
+        "U9 spec.md:23–28 and amended plan items 2–4 retain old and fresh clients, PG12 and PG19 wire, post-write backout, bounded retries and the Nginx to receiver journey. scripts/u9_freeze.py:33–68 and scripts/tests/test_u9_freeze.py:26–96 require coordinated receipt and test path rebinding."
       ],
-      "deductions": "None. Measurement, admission, owned lifecycle and storage assertions remain connected."
+      "deductions": "Full credit. The plan separates instrumented service behavior, uninstrumented overlays, client reconciliation and actual receiver counts. No new schema, API or storage decisions apply."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "Matched all 23 ordered observations in health-dec16/hosted.json SHA-256 574fad2dfa0b6f7e2f9b79f817f28d7a059b58ef8efaf5a5d3eb72344e86f740 to the saved job 153349488031 raw bytes 1571af106256bb6fb698f5e7b2795f533daa5a8dec7f3fc322772206244c6193. No second aggregate accompanies the 5.71 second failed stage. The plan makes no causal attribution.",
-        "Amendment items 1–4, health-dec16/plan.md and recovery.md lines 3–7 retain three consecutive rounds, 10 second CPU budget, 180 second admission limit, 30 round cap and terminal failures before creation. Fixed diagnostic categories exclude raw data. Offline inverse must restore the parent tree without triggering the workflow."
+        "Independent read of control-negatives.json 146fbd4b5f3328933f6390bbb0f232815917e1b0efc7e4b246aba5bce3ff7981 verified 76 members including 75 refusals and zero parent connection or Docker attempts. Amended plan items 2–5 retain positive target checks, owned teardown, correction or restoration and independent review.",
+        "recovery.md builder backout and Nginx rehearsal sections retain write fencing, intent budgets, data reconciliation and ownership checks. The amendment requires inversion against the current predecessor tree and keeps strict HTTPX 0.29.0 separate from the 7.8.0 / 0.28.1 engineering pair."
       ],
-      "deductions": "None. Unavailable, malformed and busy readings have explicit handling, and no timeout expansion or retry is permitted."
+      "deductions": "Full credit. Preconnection guards, lifecycle, failed compatibility, stale freeze and rollback criteria remain enforceable."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Amendment item 3 preserves 48 cases in test_device.py SHA-256 176b510f190957b52f7e3013fc0412c16f3bf7ca6c50beeedb0c522d341c81bf and adds ground-truth sweep, threshold, bad encoding, command, zero-creation and two-stream redaction tests.",
-        "Low. The original parser at device.py lines 83–87 checks only the second line after counting two. Existing test_device.py lines 163–167 corrupt both rows. Explicitly test malformed first plus valid second to catch a missed first-line validation. Assert no inventory or creation and a fixed category."
+        "Low. Item 3 specifies a timestamp-only change. In both wheels supervisors/statreload.py establishes a first observation and checks mtime > old_time. An equal or older timestamp can miss the trigger. Record a strictly increasing watched .py timestamp with identical content digest, and capture the same parent plus distinct serving children across the reload.",
+        "control.json 2e7f2c11a61fc6dbfc1a2ece065afa9180cd62a77c4642726bb1a02b250e142d contains identical sets of 52 unique IDs for both collection and execution on both engines, zero exits, positive DDL checks and cleanup. Items 2–4 specify matched 100 warmup and 300 measured samples per ABBA leg, pooled and pair comparisons, and image binding."
       ],
-      "deductions": "One point for the missing explicit mixed-row test vector. The two-row validation requirement itself is clear."
+      "deductions": "One point deducted for a reload trigger detail. The required distinct serving processes and live request observations already prevent a false pass."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "The diff against d1dc2203 is confined to three planning and control documents. Amendment item 4 restricts execution changes to device.py and test_device.py and requires pre-push review, one targeted measurement, separate evidence and remote review. Evidence-only paths fall outside storage triggers.",
-        "U9 spec.md lines 19–31 retain G0–G7 and auxiliary obligations. The isolated fixture cannot establish physical or provider results. No app, dependencies, locks, other workflow, deployment or migration changes are needed."
+        "The merged total and phase hashes match U9 spec.md:9. Only U9 plan and control evidence changed since 09bb41d60af47affbb05bd1a5e7810ca62cdc190. Amendment item 5 keeps CI failure visible and retains G1, G3, G7, physical, signing, provider, identity, G5, operational and auxiliary gates. No device retry or release authority."
       ],
-      "deductions": "None. Scope and release boundaries agree with issue 14."
+      "deductions": "Full credit. The change is a bounded backend comparison with no workflow, mobile or field expansion."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "19c0e9d000cfecf39c997fabb3fefc1d872bc4fffebf01bb06d3e2fa2da30cba"
+      "sha256": "c68fac16baee8a45ab289351d0e108f70408a0ae3de3a073700d6d93de16ed6d"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
@@ -71,6 +70,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "The plan requires two valid aggregates but its bad-encoding test list does not explicitly isolate corruption in the first line. The baseline validates only the second and its existing malformed case changes both."
+    "summary": "The timestamp-only trigger in item 3 does not specify the increasing mtime required by both StatReload implementations. The existing requirement for a real reload and distinct serving processes rules out a false pass."
   }
 }
