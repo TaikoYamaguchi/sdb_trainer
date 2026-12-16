@@ -113,3 +113,7 @@ The [previous Step 5 review](evidence/clear-dec16/plan-review.json) scored 99/10
 ## December 16 fresh runner health
 
 The [prior Step 5 review](evidence/isolated-dec16/plan-review.json) scored 99/100. The inter-launch premature marker case is covered. The [control](evidence/health-dec16/control.md) shows variable responsiveness after the build. Apply the [health checks](evidence/health-dec16/plan.md) before any new simulator creation. Retain the isolated fixture contract, deadlines, historical uncertainty and all qualification gates.
+
+## December 16 aggregate CPU measurement
+
+The [last review](evidence/health-dec16/plan-review.json) scored 99/100. The fixture tests now check UUID redaction. A [fresh control](evidence/cpu-dec16/control.md) identifies a separate decoding defect. Follow the [CPU amendment](evidence/cpu-dec16/plan.md) for a single isolated comparison. Retain all existing limits and qualification failures.
