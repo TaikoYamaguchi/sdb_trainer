@@ -8,6 +8,8 @@
 | [cached_network_image_platform_interface](https://pub.dev/api/packages/cached_network_image_platform_interface/versions/5.0.5) | 5.0.4 | 5.0.5 | 46c2c90161aa1103994aaf34d85f41847ede7b26b7f284f737adbc14acb67943 |
 | [cached_network_image_web](https://pub.dev/api/packages/cached_network_image_web/versions/2.0.6) | 2.0.5 | 2.0.6 | ad7823f8a993217a1c0a5ea2e4aba1db14a055510789d1ec2b4759557ce35e9d |
 
+[Hosted native outcomes](hosted.md) separate successful builds and the GCM upgrade from three failed prior-app builds and mandatory iOS refusal. No affected workflow was rerun.
+
 ## Resolution and compatibility
 
 The [archive inventory](package-archives.json) compares both Pub API views, each downloaded archive and every regular member. All six releases were unretracted. Library and API sources, MIT licenses and SDK constraints matched by family. Preserve the MIT notices. The release manifests lower the material_ui constraint from ^1.3.0 to ^1.2.0. The [registry](https://pub.dev/api/packages/material_ui) marks 1.3.0 retracted. Both graphs still select 1.14.0 on Flutter 3.50.3 / Dart 3.14.3. Changes outside those manifests are changelogs, contributing guidance and the example manifest. Browser execution remains unmeasured.

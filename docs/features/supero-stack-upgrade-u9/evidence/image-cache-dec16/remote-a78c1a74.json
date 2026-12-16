@@ -1,0 +1,28 @@
+{
+  "base": "0fde616371ffbc6e64ccd42d58d64f3aa0c961d6",
+  "revision": "a78c1a74b66a3e16505d28cef55a31cd6e59bac0",
+  "branch": "agent/issue-14-supero-u9",
+  "commits": [
+    "2e5297a73d67107d7a11e64f12e99c97318c4606",
+    "5e0abc81eba57e33e3a48a909a124691404acebd",
+    "89644b1fd6acf2cec3314b24f0a638b4c0d44ca1",
+    "a78c1a74b66a3e16505d28cef55a31cd6e59bac0"
+  ],
+  "files": {
+    ".github/workflows/supero-u3-ios.yml": "2e9dbf14f1ac0a54bd9c7189c68d11be5331d9f4644d98017c03165a4804aff8",
+    "docs/features/supero-stack-upgrade-u9/evidence/android-guava/paired-release.sh": "062c873c9e4f8541a3df67a3c1c9abc296c4e4ed3ddba0065414294ab2474d41",
+    "docs/features/supero-stack-upgrade-u9/evidence/clear-dec16/simulator.py": "1f7d9cdca3160dfbe9b1268810d9c0d7a11c009f2a23db2a9ca8a1ed5ee7e561",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/control-members.json": "431a0273fc47d047f5a648fbc2c118fe4a1a90bc5c18364ec22b0adea8b19bc4",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/control-review.md": "91188eade14ed934a374154f50f5c2ecaa9354dd745c75045960beac46618fff",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/control.tar.gz": "7d202b5c39b72651ded4d8d186dd81e2537758b7c30d871e3b0991552f3f042e",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/package-archives.json": "671794f64db2cd7f6188aa6a7b4558d5b92db32a58914a157a5abb589f5c9f76",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/plan-review.json": "09ef126101e933344d444e9becc87a89af4ce6634f127089afedb31d70996d02",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/plan.md": "f273814be76e9b39fb36bd139f7da6e3d729a608e6494b5c41625bad412caa84",
+    "docs/features/supero-stack-upgrade-u9/evidence/image-cache-dec16/registry.json": "a037d8150507edba447dd0ec867cafe1a5dc9aee8f47007511a90b5fee1b339f",
+    "docs/features/supero-stack-upgrade-u9/evidence/transitives/cache_build.sh": "35ada1f60154272e1cfedf414b57f241bf8f177a86acc387055b5d92856da832",
+    "docs/features/supero-stack-upgrade-u9/plan-validation.yaml": "09ef126101e933344d444e9becc87a89af4ce6634f127089afedb31d70996d02",
+    "docs/features/supero-stack-upgrade-u9/plan.md": "2527ede67879b508d35b314a0367ee807fcaff36fba982305827764ef7bfd6cd",
+    "flutter/pubspec.lock": "44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6",
+    "flutter/pubspec.yaml": "e82c48a557b003f944d1293236da0f8e9127998b7ee86df96b003cadd4010caa"
+  }
+}
