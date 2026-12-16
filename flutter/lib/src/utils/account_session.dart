@@ -54,6 +54,35 @@ SessionSnapshot _snapshot(Map<Object?, Object?> value) {
 
 const _channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 const _record = '_supero_account_v1';
+
+// A committed revocation can outlive either legacy delete. Stay on the
+// serialized platform queue shared with activation until erasure is confirmed.
+Future<void> _finishIosRevocation(
+  String raw,
+  String? email,
+  String? token,
+) async {
+  Future<void> checkOwner() async {
+    if (await appStorage.read(key: _record) != raw) {
+      throw StateError('Session changed during sign-out');
+    }
+  }
+
+  if (email != null) {
+    await checkOwner();
+    await appStorage.delete(key: 'sdb_email');
+  }
+  if (token != null) {
+    await checkOwner();
+    await appStorage.delete(key: 'sdb_token');
+  }
+  if (await appStorage.read(key: 'sdb_email') != null ||
+      await appStorage.read(key: 'sdb_token') != null) {
+    throw StateError('Incomplete sign-out');
+  }
+  await checkOwner();
+}
+
 Future<SessionSnapshot> _platform(
   String method,
   Map<String, Object> args,
@@ -67,13 +96,22 @@ Future<SessionSnapshot> _platform(
     return _snapshot(reply);
   }
   // Keep the existing Keychain store and account keys on other mobile platforms.
-  Future<SessionSnapshot> inspect() async {
+  final ios = defaultTargetPlatform == TargetPlatform.iOS;
+  Future<SessionSnapshot> inspect({String? expectedRevocation}) async {
     final raw = await appStorage.read(key: _record);
+    if (expectedRevocation != null && raw != expectedRevocation) {
+      throw StateError('Unconfirmed sign-out');
+    }
     final email = await appStorage.read(key: 'sdb_email');
     final token = await appStorage.read(key: 'sdb_token');
     if (raw != null) {
       final record = _snapshot(jsonDecode(raw) as Map<String, dynamic>);
-      if (record.state == 'revoked') return record;
+      if (record.state == 'revoked') {
+        if (ios && (email != null || token != null)) {
+          await _finishIosRevocation(raw, email, token);
+        }
+        return record;
+      }
       if (record.state != 'active' ||
           record.email != email ||
           record.token != token) {
@@ -112,8 +150,10 @@ Future<SessionSnapshot> _platform(
     await appStorage.write(key: 'sdb_email', value: next.email);
     await appStorage.write(key: 'sdb_token', value: next.token);
   }
-  await appStorage.write(key: _record, value: jsonEncode(record));
+  final encoded = jsonEncode(record);
+  await appStorage.write(key: _record, value: encoded);
   if (!activate) {
+    if (ios) return inspect(expectedRevocation: encoded);
     await appStorage.delete(key: 'sdb_email');
     await appStorage.delete(key: 'sdb_token');
     if (await appStorage.read(key: 'sdb_email') != null ||

@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/supero-u3-ios.yml'
       - 'docs/features/supero-stack-upgrade-u3/evidence/*.py'
+      - 'docs/features/supero-stack-upgrade-u9/evidence/clear-dec16/simulator.*'
       - 'flutter/**'
       - 'third_party/flutter_secure_storage/**'
 permissions: {}
@@ -118,3 +119,18 @@ jobs:
           name: ios-native-receipts
           path: ${{ runner.temp }}/receipt/*.json
           if-no-files-found: ignore
+      - name: Check interrupted logout on a disposable iOS simulator
+        if: github.ref == 'refs/heads/agent/issue-14-supero-u9'
+        working-directory: ${{ runner.temp }}/product
+        shell: bash
+        run: |
+          set -euo pipefail
+          lab=docs/features/supero-stack-upgrade-u9/evidence/clear-dec16
+          git show "$GITHUB_SHA:$lab/simulator.dart" > flutter/lib/u9_simulator.dart
+          git show "$GITHUB_SHA:$lab/simulator.py" > "$RUNNER_TEMP/simulator.py"
+          cd flutter
+          flutter build ios --simulator --no-pub --target=lib/u9_simulator.dart
+          cmp "$RUNNER_TEMP/tracked.lock" ios/Podfile.lock
+          cmp ios/Podfile.lock ios/Pods/Manifest.lock
+          echo '1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0  pubspec.lock' | shasum -a 256 -c -
+          python3 -B "$RUNNER_TEMP/simulator.py"
