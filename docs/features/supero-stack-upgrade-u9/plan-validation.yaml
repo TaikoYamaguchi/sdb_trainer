@@ -5,63 +5,63 @@
   "result": "approved",
   "score": 99,
   "blockers": [],
-  "summary": "Independent Step 5 review by /root/cache_plan on 2e5297a73d67107d7a11e64f12e99c97318c4606 for issue 14. No blocker or medium finding. Low test detail in amendment item 4, add one minFrameDuration inequality check to the image provider fixture. This optional parameter is unused in current application sources and the implementation is unchanged. Reviewed merged plans, exact control, six local upstream archives and active code paths read-only. No live registry query, build, CI, simulator, backend or field execution in this review. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved only for the scoped implementation. Publication requires independent review of the actual refusal, product and evidence. Qualification is still withheld.",
+  "summary": "Independent Step 5 session /root/maven_plan at 865697f1da025ca16a443a2c0689c3a6b9f3676f, issue #14. No blocking or medium findings. Low, test detail in item 4. Include the plugin POM import when testing a cache containing the BOM POM but no .module, to show that this particular incomplete family still uses authoritative resolution. The plan already requires atomic admission and an incomplete-module case. Reviewed both workflows, generated wrappers, SDK inputs, raw hosted logs and offline fixtures read-only. No live cache payload inspection, build execution, CI, device or field test by this reviewer. Score: 99/100 (30 + 25 + 20 + 14 + 10). Approved for scoped implementation only. Hosted cache contents and real cohort outcomes remain unverified. No publishing or qualification approval.",
   "dimensions": [
     {
       "name": "correctness",
       "earned": 30,
       "max": 30,
       "evidence": [
-        "U9 plan.md:125–127 links evidence/image-cache-dec16/plan.md SHA-256 f273814be76e9b39fb36bd139f7da6e3d729a608e6494b5c41625bad412caa84. Verified all 33 members of control.tar.gz SHA-256 7d202b5c39b72651ded4d8d186dd81e2537758b7c30d871e3b0991552f3f042e. The original lock matches 0fde616371ffbc6e64ccd42d58d64f3aa0c961d6. Parsed both locks and found only the requested three transitions among 239 entries, 233 hosted. Trial lock SHA-256 44747b0db4a1a98459c0e122ffc9412d056b91902634ada8620e76a1ee206ae6.",
-        "Recomputed the six archive and individual file hashes against package-archives.json SHA-256 671794f64db2cd7f6188aa6a7b4558d5b92db32a58914a157a5abb589f5c9f76. All lib files, licenses and SDK ranges agree. material_ui remains 1.14.0. registry.json records two 233-entry OSV sets with no matches."
+        "U9 plan.md:129–131 links evidence/maven-dec16/plan.md SHA-256 993100e28faa20df2f34f9648eda048ee928ac7bf1481ba35cf44cc8e898a0fb. Control narrative ee8f3a8a85d2659400ff02e1a278324ded353dc264fd40ed7a530cf0df6ef850 and archive 20d5bd35b835e657625a9bc8f12fb08994554c8fada60b420526efd7cb6c3033 agree with the scratch receipts. Recomputed all eight artifact size, SHA-1 and SHA-256 tuples including parent POMs, platform POM and Gradle metadata.",
+        "Compared the four raw log digests with host-control.json. Jobs 153434398117 and 153434399826 each show 12 failed HEADs, 153434399323 shows six, 153434398646 zero. Both generated prior wrappers match the receipts. Cold and files-only observations agree across Gradle 8.4 and 9.5.0 with metadata-2.106 and metadata-2.107 respectively."
       ],
-      "deductions": "Full credit. Reproducible bounded solves, content, version and native checks cover the dependency change."
+      "deductions": "Full credit. The bounded verified families match the observed metadata failure paths and retain variant data."
     },
     {
       "name": "contracts",
       "earned": 25,
       "max": 25,
       "evidence": [
-        "flutter/lib/src/widgets/notification_images.dart:69 and utils/feedCard.dart:276,972 exercise the provider and widget. Item 4 checks real decoding, cache identity, visible errors, eviction and retry alongside existing clear and plugin groups.",
-        ".github/workflows/supero-u3-ios.yml:59,112,135, transitives/cache_build.sh:9,28,31,45,49 and android-guava/paired-release.sh:6 are consistent with the item 3 rebindings. Old cohort and historical Guava inputs are distinct. U2 application, U2 update, forward fix, SQLite, U3 and U9 triggers include the candidate. supero-u9-storage.yml:4–7 excludes all proposed paths."
+        "supero-u2-update.yml:3–10,32–61,95–114 and supero-u9-forward-fix.yml:5–19 wire four prior/update paths through the same workflow. Builds 122 and 123, package/signer comparisons and device steps follow at lines 115–151. Items 1–3 isolate the helper to build 121 and require cleanup including shared SDK reuse in forward GCM.",
+        "Both Flutter settings.gradle.kts hashes are 56fe45270044d31615e1d9b8aa1410511a05b83ef431c24613b7907f225f9779. Both reject project repositories. Old SDK includes AGP 7.3.0. New SDK requests Kotlin JVM 2.2.20 with implicit plugin portal. Plan covers both resolution paths and preserves ordinary repositories and SDK bytes."
       ],
-      "deductions": "Full credit. Active consumers, both comparison arms, plugin and storage contracts are accounted for."
+      "deductions": "Full credit. Correct entry points, lifecycle, release inputs and repository semantics."
     },
     {
       "name": "failure_handling",
       "earned": 20,
       "max": 20,
       "evidence": [
-        "clear-dec16/simulator.py:57–58 currently enters create. U3 lines 129–136 fetch that entry point from the event revision and invoke it after the third digest check. Item 2 requires unconditional nonzero refusal without a subprocess or environment bypass. recovery.md:13,19 still requires a separate capacity decision and keeps prior disposal unresolved.",
-        "Items 3–5 require stale input rejection, independent checks before the combined push and restoration to a guarded predecessor. Unguarded full inversion is restricted to an offline index. No retry for load, silent skip or timeout relaxation."
+        "Items 1–4 restrict restore to the exact version key and retain ordinary resolution on incomplete sets, refuse corrupt exact entries, links and stale targets, and prohibit added downloads, retries and unsafe fallback. gradle_retry.sh has existing waits of 30 and 90 seconds.",
+        "Item 5 requires a private inverse and no published retry. Prior failed evidence and denied iOS creation in recovery.md remain in force. No SDK, signing or release gate changes."
       ],
-      "deductions": "Full credit. The safety decision precedes the lock change and survives backout."
+      "deductions": "Full credit. Boundaries distinguish a cache miss, a failed integrity check and an authoritative repository failure."
     },
     {
       "name": "testability",
       "earned": 14,
       "max": 15,
       "evidence": [
-        "Control receipt has 74 distinct passing identities, exit 0, 194 analyzer infos and identical tracked inputs around analysis and tests. G0 outputs record 64 + 12 refusals, 11 gate tests passed and the actual gate refused qualification. Items 4–5 preserve those baselines and require hosted receipts by SHA.",
-        "Low. cached_network_image 4.1.2 lib/src/image_provider/cached_network_image_provider.dart:186–201 also uses minFrameDuration for equality and hashing. Item 4 lists URL, key, scale and dimensions. Add a pair differing only by minFrameDuration to the focused fixture on both locks."
+        "Control measure.py and six summaries show eight cold GETs versus eight HEADs and eight checksum GETs on files-only inputs. Both 429 controls exit 1 with nine HEADs each. Item 4 requires unchanged component/variant choices and digests, zero requests for the complete set, plugin import, negative paths, unlisted dependency, tree inverse and trigger checks.",
+        "The Kotlin Gradle plugin POM imports kotlin-gradle-plugins-bom at 2.2.20. The .module supplies apiElements and runtimeElements. Real hosted file presence is unknown."
       ],
-      "deductions": "One point for omission of this optional identity dimension. No application usage found and identical library bytes preserve the behavior."
+      "deductions": "One point. Exercise the explicitly planned missing-module case through the plugin import as well as direct dependency resolution. Item 4 currently lists these tests separately."
     },
     {
       "name": "scope",
       "earned": 10,
       "max": 10,
       "evidence": [
-        "Merged total spec lines 126–137, phase plan lines 123–136, U9 spec lines 20–35 and amendment item 5 keep all-latest, analyzer, signed native, physical, provider, G5, G7 and auxiliary requirements. The archived gate reports two failures and 13 blocked groups.",
-        "Only the plan and scoped evidence changed from 0fde6163. No backend, storage migration, release, deployment or device authorization. Independent candidate, correction and publication gates remain required."
+        "Checked merged total and phase hashes against spec.md:9, master ancestry, all eight workflow push filters and the four-file plan-only commit. Target paths select the update matrix, forward caller and U9 qualification. U3, Android product, SQLite and isolated storage do not match.",
+        "Item 5 preserves strict G1, G3, 13 blocked groups, unknown U3 disposal and operational limits. Database and application changes are outside this amendment."
       ],
-      "deductions": "Full credit. Dependencies and safety are bounded and distinct from final qualification."
+      "deductions": "Full credit. Scope is limited to synthetic Android CI input handling and evidence."
     }
   ],
   "artifacts": [
     {
       "path": "docs/features/supero-stack-upgrade-u9/plan.md",
-      "sha256": "2527ede67879b508d35b314a0367ee807fcaff36fba982305827764ef7bfd6cd"
+      "sha256": "aef530ee291e9316a3ebc3b6b92e4b07891b3e341c3cbda909dedadc7fa8714f"
     },
     {
       "path": "docs/features/supero-stack-upgrade-u9/spec.md",
@@ -71,6 +71,6 @@
   "cause": {
     "category": "artifact_quality_issue",
     "confidence": "high",
-    "summary": "Item 4 identifies the active image cache identity parameters but omits the optional minFrameDuration comparison present in both library releases. This is a minor test coverage detail."
+    "summary": "The plan specifies negative incomplete-family tests and plugin import coverage separately. Combining those two cases will make the GCM fallback evidence more precise."
   }
 }
