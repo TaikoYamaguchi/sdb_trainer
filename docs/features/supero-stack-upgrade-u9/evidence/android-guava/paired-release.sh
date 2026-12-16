@@ -3,7 +3,7 @@
 set -euo pipefail
 : "${RUNNER_TEMP:?}" "${GITHUB_SHA:?}"
 control=db32ba0ec848743e82e9f6db6f63e92edfc235b1
-previous=1ac8f7484a71af735524fc816364a077aae00c04
+previous=55f941cde13c35c8e33be15557bb7cb7b22cce41
 product="$RUNNER_TEMP/product-checkout"
 lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
 feature=docs/features/supero-stack-upgrade-u9

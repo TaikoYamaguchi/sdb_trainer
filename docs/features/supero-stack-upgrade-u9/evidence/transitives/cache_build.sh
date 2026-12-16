@@ -6,7 +6,7 @@ test "$GITHUB_REF" = refs/heads/agent/issue-14-supero-u9
 test "$PWD" = "$RUNNER_TEMP/product-checkout"
 lab=docs/features/supero-stack-upgrade-u2/evidence/android-rehearsal
 probe=docs/features/supero-stack-upgrade-u9/evidence/transitives
-previous=1ac8f7484a71af735524fc816364a077aae00c04
+previous=55f941cde13c35c8e33be15557bb7cb7b22cce41
 out="$RUNNER_TEMP/cache-receipts"
 mkdir "$out"
 sdk="$RUNNER_TEMP/flutter-sdk"
@@ -25,10 +25,10 @@ sha256sum "$probe"/cache_* > "$out/probe.sha256"
 for side in previous candidate; do
   (
     rev=$GITHUB_SHA
-    lock=23ed15491983ec740c258e5f19c704c8b1879d95218c070e4179ee725989c786
+    lock=1f42471b29da4e0100427893672e9a6b93e4a9fb1dcc16d467dbc56d0aced8e0
     if [[ "$side" = previous ]]; then
       rev=$previous
-      lock=ba14e16eedb78d1e07caf9bb4abbea2c530a83f90cdc3c30d2c528d498993d65
+      lock=23ed15491983ec740c258e5f19c704c8b1879d95218c070e4179ee725989c786
       git init "$RUNNER_TEMP/previous/product-checkout"
       cd "$RUNNER_TEMP/previous/product-checkout"
       git remote add origin https://github.com/TaikoYamaguchi/sdb_trainer.git
