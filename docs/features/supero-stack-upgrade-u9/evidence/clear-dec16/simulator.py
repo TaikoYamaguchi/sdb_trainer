@@ -54,7 +54,7 @@ def probe(device):
         print("Owned simulator Keychain", phase, "passed", flush=True)
 
 
-if __name__ == "__main__":
+def run_owned_probe():
     owned = str(uuid.UUID(sim("create", "U9-" + uuid.uuid4().hex, model, runtime))).upper()
     try:
         probe(owned)
@@ -64,3 +64,9 @@ if __name__ == "__main__":
         finally:
             sim("delete", owned)
             print("Owned simulator deleted", flush=True)
+
+
+if __name__ == "__main__":
+    # recovery.md requires a separate, reviewed capacity decision on a fresh VM.
+    # No runner flag or environment variable can grant that authorization.
+    raise SystemExit("U9 BLOCKED: simulator capacity evidence and authorization required before creation")
