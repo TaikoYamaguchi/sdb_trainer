@@ -81,3 +81,7 @@ The [G3 Step 5 report](evidence/analyzer/state-api/plan-review.json) scored 99/1
 ## December 16 Python packages
 
 Follow the [four-pin amendment](evidence/server-dec16/plan.md) and [control](evidence/server-dec16/control.tar.gz) on published 8f4345c3. The previous Step 5 scored 99/100 on the Pub amendment. Its picker limitation and field requirements remain open. Distinguish cached and rebuilt predecessors from the measured candidate, include the real Redis client and a network-disabled Twilio recorder, and repeat server qualification before considering release.
+
+## December 16 G7 image remediation
+
+Follow the [defensive image comparison](evidence/g7-dec16/plan.md) for the backend runtime and its verification inputs. This supersedes the December 16 Python 3.15.2 hold only for the specified image trial.
