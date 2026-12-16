@@ -4,7 +4,7 @@ Product dadd1fd78577f9d4e2e015b1a7797dc67cf52181 used ARM64 image sha256:c181d02
 
 ## Attempts and acceptances
 
-The [delivery contract](../../../supero-stack-upgrade/u5-delivery-decision.md) bounds requests to three per intent, including any transparent sends. Ambiguous replies can result in duplicate acceptance. Retry exhaustion can also leave a missed push. The basic 11-intent case recorded 25 requests and 13 accepts. The expanded case below includes the corresponding scenarios. Its totals stand alone.
+The [delivery contract](../../../supero-stack-upgrade/u5-delivery-decision.md) bounds requests to three per intent, including any transparent sends. Ambiguous replies can result in duplicate acceptance. Retry exhaustion can also leave a missed push. The basic matrix recorded 25 requests and 13 accepts for 12 intents, including a worker death after the receiver accepted intent 12. The expanded case below includes the corresponding scenarios. Its totals stand alone.
 
 | Producer | Intents | Slots | HTTP requests | Receiver accepts |
 | --- | ---: | ---: | ---: | ---: |
